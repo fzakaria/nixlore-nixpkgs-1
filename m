@@ -1,112 +1,171 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: replace pythonImportCheck(s) with pythonImportsCheck
-Date: Sat, 21 Dec 2024 15:02:46 +0000
-Message-ID: <367120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: replace pythonImportCheck(s) with pythonImportsCheck
+Date: Sat, 21 Dec 2024 15:02:47 +0000
+Message-ID: <367120.patch.0f4860c3cc22@nixpkgs.nixlore.dev>
+In-Reply-To: <367120@nixpkgs.nixlore.dev>
+References: <367120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367120/commits/0f4860c3cc227888ffc115756b44bda7dbd78cff
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Resurgence of #340809
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/django-cms/default.nix          | 2 +-
+ .../development/python-modules/django-filingcabinet/default.nix | 2 +-
+ pkgs/development/python-modules/django-json-widget/default.nix  | 2 +-
+ .../python-modules/djangocms-admin-style/default.nix            | 2 +-
+ pkgs/development/python-modules/djangocms-alias/default.nix     | 2 +-
+ .../python-modules/djangocms-text-ckeditor/default.nix          | 2 +-
+ pkgs/development/python-modules/meep/default.nix                | 2 +-
+ pkgs/development/python-modules/picologging/default.nix         | 2 +-
+ pkgs/development/python-modules/pycangjie/default.nix           | 2 +-
+ pkgs/development/python-modules/python-poppler/default.nix      | 2 +-
+ pkgs/development/python-modules/qtile-bonsai/default.nix        | 2 +-
+ 11 files changed, 11 insertions(+), 11 deletions(-)
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-
-  :x: 2 packages failed to build:
-
-- python311Packages.meep
-- python311Packages.pycangjie
-
-  :white_check_mark: 43 packages built:
-
-- ibus-engines.cangjie
-- litestar
-- litestar.dist
-- python311Packages.django-cms
-- python311Packages.django-cms.dist
-- python311Packages.django-filingcabinet
-- python311Packages.django-filingcabinet.dist
-- python311Packages.django-json-widget
-- python311Packages.django-json-widget.dist
-- python311Packages.djangocms-admin-style
-- python311Packages.djangocms-admin-style.dist
-- python311Packages.djangocms-alias
-- python311Packages.djangocms-alias.dist
-- python311Packages.djangocms-text-ckeditor
-- python311Packages.djangocms-text-ckeditor.dist
-- python311Packages.picologging
-- python311Packages.picologging.dist
-- python311Packages.python-poppler
-- python311Packages.python-poppler.dist
-- python311Packages.qtile-bonsai
-- python311Packages.qtile-bonsai.dist
-- python312Packages.django-cms
-- python312Packages.django-cms.dist
-- python312Packages.django-filingcabinet
-- python312Packages.django-filingcabinet.dist
-- python312Packages.django-json-widget
-- python312Packages.django-json-widget.dist
-- python312Packages.djangocms-admin-style
-- python312Packages.djangocms-admin-style.dist
-- python312Packages.djangocms-alias
-- python312Packages.djangocms-alias.dist
-- python312Packages.djangocms-text-ckeditor
-- python312Packages.djangocms-text-ckeditor.dist
-- python312Packages.meep
-- python312Packages.picologging
-- python312Packages.picologging.dist
-- python312Packages.pycangjie
-- python312Packages.python-poppler
-- python312Packages.python-poppler.dist
-- python312Packages.qtile-bonsai
-- python312Packages.qtile-bonsai.dist
-- python312Packages.weaviate-client
-- python312Packages.weaviate-client.dist
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367120
-base-commit: 4a68821f55e89e86d7431eea931142ae8b689fec
+diff --git a/pkgs/development/python-modules/django-cms/default.nix b/pkgs/development/python-modules/django-cms/default.nix
+index 06ddb23e699f..12082d2d5079 100644
+--- a/pkgs/development/python-modules/django-cms/default.nix
++++ b/pkgs/development/python-modules/django-cms/default.nix
+@@ -89,7 +89,7 @@ buildPythonPackage rec {
+     });
+   };
+ 
+-  pythonImportCheck = [ "cms" ];
++  pythonImportsCheck = [ "cms" ];
+ 
+   meta = {
+     description = "Lean enterprise content management powered by Django";
+diff --git a/pkgs/development/python-modules/django-filingcabinet/default.nix b/pkgs/development/python-modules/django-filingcabinet/default.nix
+index 85ea4c200a18..bbace0ec1af9 100644
+--- a/pkgs/development/python-modules/django-filingcabinet/default.nix
++++ b/pkgs/development/python-modules/django-filingcabinet/default.nix
+@@ -120,7 +120,7 @@ buildPythonPackage rec {
+     export PLAYWRIGHT_BROWSERS_PATH="${playwright-driver.browsers}"
+   '';
+ 
+-  pythonImportCheck = [ "filingcabinet" ];
++  pythonImportsCheck = [ "filingcabinet" ];
+ 
+   meta = {
+     description = "Django app that manages documents with pages, annotations and collections";
+diff --git a/pkgs/development/python-modules/django-json-widget/default.nix b/pkgs/development/python-modules/django-json-widget/default.nix
+index c42f778d61a6..8f0df1ac7219 100644
+--- a/pkgs/development/python-modules/django-json-widget/default.nix
++++ b/pkgs/development/python-modules/django-json-widget/default.nix
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     export DJANGO_SETTINGS_MODULE=tests.settings
+   '';
+ 
+-  pythonImportCheck = [ "django_json_widget" ];
++  pythonImportsCheck = [ "django_json_widget" ];
+ 
+   meta = {
+     description = "Alternative widget that makes it easy to edit the jsonfield field of django";
+diff --git a/pkgs/development/python-modules/djangocms-admin-style/default.nix b/pkgs/development/python-modules/djangocms-admin-style/default.nix
+index 98791482ec83..0d2233c148db 100644
+--- a/pkgs/development/python-modules/djangocms-admin-style/default.nix
++++ b/pkgs/development/python-modules/djangocms-admin-style/default.nix
+@@ -61,7 +61,7 @@ buildPythonPackage rec {
+     });
+   };
+ 
+-  pythonImportCheck = [ "djangocms_admin_style" ];
++  pythonImportsCheck = [ "djangocms_admin_style" ];
+ 
+   meta = {
+     description = "Django Theme tailored to the needs of django CMS";
+diff --git a/pkgs/development/python-modules/djangocms-alias/default.nix b/pkgs/development/python-modules/djangocms-alias/default.nix
+index cc5520594597..1de43fc28cc0 100644
+--- a/pkgs/development/python-modules/djangocms-alias/default.nix
++++ b/pkgs/development/python-modules/djangocms-alias/default.nix
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+   # Disable tests because dependency djangocms-versioning isn't packaged yet.
+   doCheck = false;
+ 
+-  pythonImportCheck = [ "djangocms_alias" ];
++  pythonImportsCheck = [ "djangocms_alias" ];
+ 
+   meta = {
+     description = "Lean enterprise content management powered by Django";
+diff --git a/pkgs/development/python-modules/djangocms-text-ckeditor/default.nix b/pkgs/development/python-modules/djangocms-text-ckeditor/default.nix
+index 006ff490534c..36ff0f0dc3fb 100644
+--- a/pkgs/development/python-modules/djangocms-text-ckeditor/default.nix
++++ b/pkgs/development/python-modules/djangocms-text-ckeditor/default.nix
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+   # Tests require module "djangocms-helper" which is not yet packaged
+   doCheck = false;
+ 
+-  pythonImportCheck = [ "djangocms_text_ckeditor" ];
++  pythonImportsCheck = [ "djangocms_text_ckeditor" ];
+ 
+   meta = {
+     description = "Text Plugin for django CMS using CKEditor 4";
+diff --git a/pkgs/development/python-modules/meep/default.nix b/pkgs/development/python-modules/meep/default.nix
+index 6bd726428989..167a151245a3 100644
+--- a/pkgs/development/python-modules/meep/default.nix
++++ b/pkgs/development/python-modules/meep/default.nix
+@@ -126,7 +126,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     mpiCheckPhaseHook
+   ];
+-  pythonImportCheck = [
++  pythonImportsCheck = [
+     "meep.mpb"
+   ];
+   checkPhase = ''
+diff --git a/pkgs/development/python-modules/picologging/default.nix b/pkgs/development/python-modules/picologging/default.nix
+index 80a96cb6161f..9484abee82fe 100644
+--- a/pkgs/development/python-modules/picologging/default.nix
++++ b/pkgs/development/python-modules/picologging/default.nix
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+     hypothesis
+   ];
+ 
+-  pythonImportCheck = [ "picologging" ];
++  pythonImportsCheck = [ "picologging" ];
+ 
+   meta = {
+     homepage = "https://github.com/microsoft/picologging";
+diff --git a/pkgs/development/python-modules/pycangjie/default.nix b/pkgs/development/python-modules/pycangjie/default.nix
+index d35d0b40943f..5554c55ede27 100644
+--- a/pkgs/development/python-modules/pycangjie/default.nix
++++ b/pkgs/development/python-modules/pycangjie/default.nix
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+     sqlite
+   ];
+ 
+-  pythonImportCheck = [ "cangjie" ];
++  pythonImportsCheck = [ "cangjie" ];
+ 
+   # `buildPythonApplication` skips checkPhase
+   postInstallCheck = ''
+diff --git a/pkgs/development/python-modules/python-poppler/default.nix b/pkgs/development/python-modules/python-poppler/default.nix
+index 85609035f009..d817dccfae79 100644
+--- a/pkgs/development/python-modules/python-poppler/default.nix
++++ b/pkgs/development/python-modules/python-poppler/default.nix
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportCheck = [ "poppler" ];
++  pythonImportsCheck = [ "poppler" ];
+ 
+   meta = {
+     description = "Python binding to poppler-cpp";
+diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
+index 0edd0eadd776..d8dbd3a8d680 100644
+--- a/pkgs/development/python-modules/qtile-bonsai/default.nix
++++ b/pkgs/development/python-modules/qtile-bonsai/default.nix
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     "tests/integration/test_widget.py"
+   ];
+ 
+-  pythonImportCheck = [ "qtile_bonsai" ];
++  pythonImportsCheck = [ "qtile_bonsai" ];
+ 
+   meta = {
+     changelog = "https://github.com/aravinda0/qtile-bonsai/releases/tag/${version}";

@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kraanzu" <kraanzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-cmd: 0.18.0 -> 0.18.1
-Date: Sat, 21 Dec 2024 15:18:14 +0000
-Message-ID: <367123.patch.e4915f866f3d@nixpkgs.nixlore.dev>
-In-Reply-To: <367123@nixpkgs.nixlore.dev>
-References: <367123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit-extras: init at 0.2.0
+Date: Sat, 21 Dec 2024 15:20:11 +0000
+Message-ID: <367067.rc1894645406@nixpkgs.nixlore.dev>
+In-Reply-To: <367067.rc1894642802@nixpkgs.nixlore.dev>
+References: <367067@nixpkgs.nixlore.dev> <367067.rc1894642802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367123/commits/e4915f866f3d230a1757b4849d4144b7c22b6499
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067#discussion_r1894645406
+X-GitHub-Login: kraanzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obs-cmd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/do/dooit-extras/package.nix b/pkgs/by-name/do/dooit-extras/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  pname = "dooit-extras";
+> +  version = "0.2.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dooit-org";
+> +    repo = "dooit-extras";
+> +    rev = "refs/tags/v${version}";
 
-diff --git a/pkgs/by-name/ob/obs-cmd/package.nix b/pkgs/by-name/ob/obs-cmd/package.nix
-index 4d0b125e3b98..01cb27a34680 100644
---- a/pkgs/by-name/ob/obs-cmd/package.nix
-+++ b/pkgs/by-name/ob/obs-cmd/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "obs-cmd";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "grigio";
-     repo = "obs-cmd";
-     rev = "v${version}";
--    hash = "sha256-lVcg7jSA8W2m98DgDEQJWetfNYvp/JYbRuo8jCsLLZs=";
-+    hash = "sha256-+unUjGPDUSVGXyf91+mnPrLAslTpDxsCCmSnT34s7S0=";
-   };
- 
--  cargoHash = "sha256-+uFLaN02iSQLdUAUh4qmUyfIrrMi1nnaNh3sR+N8KbU=";
-+  cargoHash = "sha256-zEd8LUNZOspcrA90qJur6V2Dt/+9XJWvwBBjjFAPAg8=";
- 
-   meta = with lib; {
-     description = "Minimal CLI to control OBS Studio via obs-websocket";
+Hmm...looks like it wont work without the `rev` tag, why did you switch to `tag` though? The rev version was done in `dooit` so I went with that :)

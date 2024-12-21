@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "bramd" <bramd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.2.1 -> 4.2.2
-Date: Sat, 21 Dec 2024 18:33:31 +0000
-Message-ID: <366871.c2558198058@nixpkgs.nixlore.dev>
-In-Reply-To: <366871@nixpkgs.nixlore.dev>
-References: <366871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: 6.6 -> 6.7
+Date: Sat, 21 Dec 2024 18:33:59 +0000
+Message-ID: <366967.c2558198201@nixpkgs.nixlore.dev>
+In-Reply-To: <366967@nixpkgs.nixlore.dev>
+References: <366967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366871#issuecomment-2558198058
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366967#issuecomment-2558198201
+X-GitHub-Login: bramd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
-
-Sorry for the noise. It's not the issue of Singularity, but with `nix eval`. SingularityCE runs the image without problems.
+@donovanglover I just saw that as well, will look into it.

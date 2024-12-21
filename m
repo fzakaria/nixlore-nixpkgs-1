@@ -1,33 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib2geom: Explicitly disable `doCheck` when cross-compiling
-Date: Sat, 21 Dec 2024 17:47:41 +0000
-Message-ID: <367171.patch.18a46ed9ec43@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib2geom: Move gtest back to check inputs
+Date: Sat, 21 Dec 2024 17:47:42 +0000
+Message-ID: <367171.patch.bbbf7fb942b7@nixpkgs.nixlore.dev>
 In-Reply-To: <367171@nixpkgs.nixlore.dev>
 References: <367171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367171/commits/18a46ed9ec43b8ca10c86f43217218fc001d3b3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367171/commits/bbbf7fb942b783a91a7efe62b4732dbb09a9773b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid `doCheck = true` since `makeDerivation` will force-disable it when cross-compiling
-(d834ba6654fc5fa79c6cc8b0d5cdaa5d8f85fd0e) in a way that is not reflected in `finalAttrs`.
+This reverts commit 1973e2a627a7614395a336f113cb2a23be7add44 and disables building tests instead.
 ---
- pkgs/by-name/li/lib2geom/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/lib2geom/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/li/lib2geom/package.nix b/pkgs/by-name/li/lib2geom/package.nix
-index 25275f714958..58d8863cb30b 100644
+index 58d8863cb30b..9a6c86be98a9 100644
 --- a/pkgs/by-name/li/lib2geom/package.nix
 +++ b/pkgs/by-name/li/lib2geom/package.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-D2GEOM_BUILD_SHARED=ON"
+@@ -41,11 +41,16 @@ stdenv.mkDerivation (finalAttrs: {
+     gsl
+     cairo
+     double-conversion
++  ];
++
++  nativeCheckInputs = [
+     gtest
    ];
  
--  doCheck = true;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   cmakeFlags = [
+     "-D2GEOM_BUILD_SHARED=ON"
++    # For cross compilation.
++    (lib.cmakeBool "2GEOM_TESTING" finalAttrs.doCheck)
+   ];
  
-   # TODO: Update cmake hook to make it simpler to selectively disable cmake tests: #113829
-   checkPhase =
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;

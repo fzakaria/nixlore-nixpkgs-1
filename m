@@ -1,42 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coroot-node-agent: 1.22.2 -> 1.23.1
-Date: Sat, 21 Dec 2024 00:51:53 +0000
-Message-ID: <366971.patch.64d922238379@nixpkgs.nixlore.dev>
-In-Reply-To: <366971@nixpkgs.nixlore.dev>
-References: <366971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch-lightning: 2.4.0 -> 2.5.0
+Date: Sat, 21 Dec 2024 00:59:49 +0000
+Message-ID: <366841.c2557927729@nixpkgs.nixlore.dev>
+In-Reply-To: <366841@nixpkgs.nixlore.dev>
+References: <366841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366971/commits/64d92223837995405512693b43c46fb5e3235806
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366841#issuecomment-2557927729
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coroot-node-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/coroot-node-agent/package.nix b/pkgs/by-name/co/coroot-node-agent/package.nix
-index 2cad39afda69..fd2b3631417a 100644
---- a/pkgs/by-name/co/coroot-node-agent/package.nix
-+++ b/pkgs/by-name/co/coroot-node-agent/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "coroot-node-agent";
--  version = "1.22.2";
-+  version = "1.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot-node-agent";
-     rev = "v${version}";
--    hash = "sha256-b9JI0q6CF4D+sdfuwTkouAwJF/ghJByzsQBehwXttoU=";
-+    hash = "sha256-kisYm0bM+IZJ9qRx1lDlcFtZIdjsNfu6Ao75q84ruDM=";
-   };
- 
--  vendorHash = "sha256-OZj3t8eFDbk2zZ+zGlgV8o9VC4/vYalIEm2dhD2JwK8=";
-+  vendorHash = "sha256-EXI4xpo4j/EzugW8zyu0Dvk2i6bYFBIF+SsL6GZ+J2Q=";
- 
-   buildInputs = [ systemdLibs ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366841`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  :white_check_mark: 14 packages built:
+
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  :white_check_mark: 14 packages built:
+
+- python311Packages.finetuning-scheduler
+- python311Packages.finetuning-scheduler.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

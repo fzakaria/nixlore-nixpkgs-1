@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.autopxd2: init at 2.5.0
-Date: Sat, 21 Dec 2024 06:55:59 +0000
-Message-ID: <366993.c2558026942@nixpkgs.nixlore.dev>
-In-Reply-To: <366993@nixpkgs.nixlore.dev>
-References: <366993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.signify: 0.6.0 -> 0.7.1
+Date: Sat, 21 Dec 2024 06:56:00 +0000
+Message-ID: <367000.c2558026945@nixpkgs.nixlore.dev>
+In-Reply-To: <367000@nixpkgs.nixlore.dev>
+References: <367000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366993#issuecomment-2558026942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367000#issuecomment-2558026945
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

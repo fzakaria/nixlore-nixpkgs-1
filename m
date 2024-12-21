@@ -1,44 +1,15 @@
-From: "MrGeniusProgrammer" <MrGeniusProgrammer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_mesa_24.2.6_=E2=86=92_24.3.2?=
-Date: Sat, 21 Dec 2024 09:27:08 +0000
-Message-ID: <367049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] dolibarr: 20.0.0 -> 20.0.2
+Date: Sat, 21 Dec 2024 09:27:57 +0000
+Message-ID: <367043.merged.1734773277@nixpkgs.nixlore.dev>
+In-Reply-To: <367043@nixpkgs.nixlore.dev>
+References: <367043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367049
-X-GitHub-Login: MrGeniusProgrammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367043
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
-
-https://www.mesa3d.org/
-
-- Package name: mesa
-- Latest released version: 24.3.2
-- Current version on the unstable channel: 24.2.6
-- Current version on the stable/release channel: 24.2.6
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@K900
-@primeos
-@vcunat
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367049
+Merged into release-24.11 as aac3ed7adbaef88ea40dd077ac8747c76e7ca58e.

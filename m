@@ -1,41 +1,42 @@
-From: "Alice Jacka" <jacka.alice@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aspell: Correct en-science dict license
+Subject: [PATCH 1/1] skypeforlinux: 8.133.0.202 -> 8.134.0.202
 Date: Sat, 21 Dec 2024 10:57:30 +0000
-Message-ID: <367070.patch.b124ec010690@nixpkgs.nixlore.dev>
-In-Reply-To: <367070@nixpkgs.nixlore.dev>
-References: <367070@nixpkgs.nixlore.dev>
+Message-ID: <367071.patch.38da424991d2@nixpkgs.nixlore.dev>
+In-Reply-To: <367071@nixpkgs.nixlore.dev>
+References: <367071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367070/commits/b124ec0106902ba3e74c4b420c1f6a1c16d4302e
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367071/commits/38da424991d2bb6a825d7d0ed0ad79463be21608
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aspell/dictionaries.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
-index 4874bb653eb8..46f6c72b4e58 100644
---- a/pkgs/development/libraries/aspell/dictionaries.nix
-+++ b/pkgs/development/libraries/aspell/dictionaries.nix
-@@ -1136,8 +1136,16 @@ rec {
+diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
+index 7c8d184924d7..f9553fdc6f98 100644
+--- a/pkgs/by-name/sk/skypeforlinux/package.nix
++++ b/pkgs/by-name/sk/skypeforlinux/package.nix
+@@ -42,8 +42,8 @@ let
  
-     meta = {
-       homepage = "https://web.archive.org/web/20210425104207/http://www.jpetrie.net/scientific-word-list-for-spell-checkersspelling-dictionaries/";
--      # no license is given so we have to assume it is unfree
--      license = lib.licenses.unfree;
-+      # The latest working snapshot has the words "© 2021 by John Petrie and freed by copyleft under a Creative Commons License"
-+      # with an image containing "SOME RIGHTS RESERVED | (CC) Creative Commons". There are no other mentions of licence anywhere I could find.
-+      # The copyright date 2021 is in the time of v4.0 of CC (2014-present), and the words "freed by copyleft" leads me to believe John means to
-+      # apply a Share Alike (SA) licence (CC's name for copyleft).
-+      # Finally, near the bottom of the page John writes:
-+      # "Please download these, copy them, share them, spread them, host them, correct them, add to them, and use them! The more such lists exist on
-+      #   the internet [...], the better off every scientific writer, editor, researcher, and student is."
-+      # Since scientific writing and editing are sometimes commercial, this indicates their intent to allow commercial use.
-+      # So. Creative Commons, version 4, Share Alike, and NOT non-commercial, leaves us with "CC-BY-SA-4.0", fullName "Creative Commons Attribution Share Alike 4.0"; };
-+      license = lib.licenses.cc-by-sa-40;
-     };
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+   # source of the latter disappears much faster.
+-  version = "8.133.0.202";
+-  revision = "375";
++  version = "8.134.0.202";
++  revision = "378";
  
-   };
+   rpath =
+     lib.makeLibraryPath [
+@@ -103,7 +103,7 @@ let
+       fetchurl {
+         name = "skypeforlinux-${version}-${revision}.snap";
+         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
+-        hash = "sha512-xTkVc/0IWMzVOogWXsphX1YIRWqm7GYgKMeGBxi1lP19eVXjOCghUGIQEd431QkTc2WMdmkWtuYD2toFMtkfWA==";
++        hash = "sha512-AJ2kPitiDcnpJwJtRO0Yc8ypFdrVEFACwCt2hJM163oKKsQEqdyhUdEBigT43HrFPW74T8kRcoTbRuPLOGw0FQ==";
+       }
+     else
+       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";

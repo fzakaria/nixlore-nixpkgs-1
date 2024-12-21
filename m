@@ -1,41 +1,157 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-unwrapped: pin Node 20
-Date: Sat, 21 Dec 2024 18:52:06 +0000
-Message-ID: <367182.patch.52b3c7292e7f@nixpkgs.nixlore.dev>
-In-Reply-To: <367182@nixpkgs.nixlore.dev>
-References: <367182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib2geom: Move gtest back to check inputs
+Date: Sat, 21 Dec 2024 18:55:29 +0000
+Message-ID: <367171.r2518844437@nixpkgs.nixlore.dev>
+In-Reply-To: <367171@nixpkgs.nixlore.dev>
+References: <367171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367182/commits/52b3c7292e7f7b54048157558f8022dee8532f5b
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367171#pullrequestreview-2518844437
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 515638274145..35166edf8de6 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -10,6 +10,7 @@
-   pango,
-   stdenv,
-   olm,
-+  nodejs_20,
- }:
- 
- buildNpmPackage rec {
-@@ -23,6 +24,10 @@ buildNpmPackage rec {
-     hash = "sha256-BoUQURCfEu5kocMm8T25cVl8hgZGxcxrMzQZOl2fAbY=";
-   };
- 
-+  # canvas, a transitive dependency of cinny, fails to build with Node 22
-+  # https://github.com/Automattic/node-canvas/issues/2448
-+  nodejs = nodejs_20;
-+
-   npmDepsHash = "sha256-fDoia6evCmXZgeIKL0coRo3yunX1dfud31ROgmop2Sc=";
- 
-   # Fix error: no member named 'aligned_alloc' in the global namespace
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367171`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- spring
+- springLobby
+
+  :white_check_mark: 121 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- breeze-hacked-cursor-theme
+- capitaine-cursors
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow
+- cinnamon-screensaver
+- clevis
+- clevis.man
+- coreboot-configurator
+- dblatexFull
+- diagrams-as-code
+- diagrams-as-code.dist
+- disorderfs
+- emojione
+- fim
+- find-billy
+- hackneyed
+- hikounomizu
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- iso-flags
+- iso-flags-png-320x240
+- k40-whisperer
+- kakounePlugins.rep
+- lib2geom
+- lib2geom.dev
+- luksmeta
+- lyra-cursors
+- mate.mate-panel-with-applets
+- mate.mate-utils
+- material-cursors
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- plata-theme
+- pop-gtk-theme
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.osc-diagram
+- python311Packages.osc-diagram.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.osc-diagram
+- python312Packages.osc-diagram.dist
+- tang
+- tang.man
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui
+
+`pkgsCross.aarch64-multiplatform.lib2geom` also builds fine
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

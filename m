@@ -1,56 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kraanzu" <kraanzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitleaks: migrate to versionCheckHook
-Date: Sat, 21 Dec 2024 10:28:57 +0000
-Message-ID: <367066.patch.080f38599bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <367066@nixpkgs.nixlore.dev>
-References: <367066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dooit-extras: init at 0.2.0
+Date: Sat, 21 Dec 2024 10:36:40 +0000
+Message-ID: <367067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367066/commits/080f38599bd7472151df6e1d811efde8a15f69a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067
+X-GitHub-Login: kraanzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitleaks/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
-index adfdf7a7eccc..063e64e2b333 100644
---- a/pkgs/by-name/gi/gitleaks/package.nix
-+++ b/pkgs/by-name/gi/gitleaks/package.nix
-@@ -5,8 +5,8 @@
-   fetchFromGitHub,
-   gitleaks,
-   installShellFiles,
--  testers,
-   nix-update-script,
-+  versionCheckHook,
- }:
- 
- buildGoModule rec {
-@@ -28,7 +28,10 @@ buildGoModule rec {
-     "-X=github.com/zricethezav/gitleaks/v${lib.versions.major version}/cmd.Version=${version}"
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    versionCheckHook
-+  ];
- 
-   # With v8 the config tests are blocking
-   doCheck = false;
-@@ -40,10 +43,7 @@ buildGoModule rec {
-       --zsh <($out/bin/${pname} completion zsh)
-   '';
- 
--  passthru.tests.version = testers.testVersion {
--    package = gitleaks;
--    command = "${pname} version";
--  };
-+  doInstallCheck = true;
- 
-   passthru.updateScript = nix-update-script { };
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367067
+base-commit: 3f5c1fc2affdb6c70b44ca624b4710843b7e3059

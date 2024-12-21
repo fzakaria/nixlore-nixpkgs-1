@@ -1,47 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AyushmaanAggarwal" <AyushmaanAggarwal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.12.12 -> 0.12.13
-Date: Sat, 21 Dec 2024 08:22:48 +0000
-Message-ID: <367039.c2558047590@nixpkgs.nixlore.dev>
-In-Reply-To: <367039@nixpkgs.nixlore.dev>
-References: <367039@nixpkgs.nixlore.dev>
+Subject: Calibre is no longer able to detect kindle without the udisk2 service
+Date: Sat, 21 Dec 2024 08:27:49 +0000
+Message-ID: <367041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367039#issuecomment-2558047590
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367041
+X-GitHub-Login: AyushmaanAggarwal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The calibre package isn't able to mount a kindle drive without the `service.udisk2.enable = true;`.
 
-Command: `nixpkgs-review pr 367039`
+## Steps To Reproduce
 
----
-### `x86_64-linux`
+Steps to reproduce the behavior:
 
-  :white_check_mark: 1 package built:
+1. Launch calibre (7.22 in unstable branch)
+2. Plug in kindle device
+3. Get error messages org.freedesktop.UDisk2 doens't have a .service file and is unable to mount a kindle device 
+4. Kindle doesn't show up in calibre
 
-- typstyle
+## Expected behavior
 
----
-### `aarch64-linux`
+Mount kindle device if a kindle is plugged in while calibre is running
 
-  :white_check_mark: 1 package built:
+## Solution
 
-- typstyle
+Add udisk2 service as a dependency/optional dependency of calibre
 
----
-### `x86_64-darwin`
+## Notify maintainers
 
-  :white_check_mark: 1 package built:
-
-- typstyle
+@pSub 
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- typstyle
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367041

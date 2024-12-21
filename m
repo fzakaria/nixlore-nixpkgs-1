@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.7.6 -> 0.8.0
-Date: Sat, 21 Dec 2024 22:12:37 +0000
-Message-ID: <366987.merged.1734819157@nixpkgs.nixlore.dev>
-In-Reply-To: <366987@nixpkgs.nixlore.dev>
-References: <366987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.simsimd: 6.2.1 -> 6.2.2
+Date: Sat, 21 Dec 2024 22:12:58 +0000
+Message-ID: <366921.c2558253924@nixpkgs.nixlore.dev>
+In-Reply-To: <366921@nixpkgs.nixlore.dev>
+References: <366921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366987
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366921#issuecomment-2558253924
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0364fe3fc6fec4a2104423c6a2f0f46e80b0421a.
+But it builds on ofborg?

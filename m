@@ -1,50 +1,57 @@
-From: "nikolaizombie1" <fabio.matos999@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waypaper: 2.3 -> 2.4
-Date: Sat, 21 Dec 2024 23:29:30 +0000
-Message-ID: <367237.patch.6a6e990e7d18@nixpkgs.nixlore.dev>
-In-Reply-To: <367237@nixpkgs.nixlore.dev>
-References: <367237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eval-type-backport: 0.1.3 -> 0.2.2
+Date: Sat, 21 Dec 2024 23:37:52 +0000
+Message-ID: <367228.c2558268772@nixpkgs.nixlore.dev>
+In-Reply-To: <367228@nixpkgs.nixlore.dev>
+References: <367228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367237/commits/6a6e990e7d184035f6fa6678426419f6c4fdae91
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367228#issuecomment-2558268772
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waypaper/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/waypaper/package.nix b/pkgs/by-name/wa/waypaper/package.nix
-index cae8f1f7c5b5..362312faa90d 100644
---- a/pkgs/by-name/wa/waypaper/package.nix
-+++ b/pkgs/by-name/wa/waypaper/package.nix
-@@ -9,14 +9,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "waypaper";
--  version = "2.3";
-+  version = "2.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anufrievroman";
-     repo = "waypaper";
--    rev = "refs/tags/${version}";
--    hash = "sha256-ty3KiKkIyv6aqTua3YUB2smYJv7dXGPP5k3lXoxDzI0=";
-+    tag = "${version}";
-+    hash = "sha256-bNh8WWSLgCV8PLFvDn/+AEcNOazxMEKEYv7n+L9ABTA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,6 +31,9 @@ python3.pkgs.buildPythonApplication rec {
-     python3.pkgs.platformdirs
-     python3.pkgs.importlib-metadata
-     python3.pkgs.pillow
-+    python3.pkgs.imageio
-+    python3.pkgs.imageio-ffmpeg
-+    python3.pkgs.screeninfo
-   ];
- 
-   propagatedBuildInputs = [ killall ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367228`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.eval-type-backport
+- python311Packages.eval-type-backport.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.eval-type-backport
+- python312Packages.eval-type-backport.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- unstructured-api
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.eval-type-backport
+- python311Packages.eval-type-backport.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.eval-type-backport
+- python312Packages.eval-type-backport.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- unstructured-api

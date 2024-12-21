@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplex-chat-desktop: 6.2.0 -> 6.2.1
-Date: Sat, 21 Dec 2024 22:06:58 +0000
-Message-ID: <367223.patch.e3fae94afbbb@nixpkgs.nixlore.dev>
-In-Reply-To: <367223@nixpkgs.nixlore.dev>
-References: <367223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: add updateScript
+Date: Sat, 21 Dec 2024 22:07:32 +0000
+Message-ID: <367186.rc1894694652@nixpkgs.nixlore.dev>
+In-Reply-To: <367186.rc1894677349@nixpkgs.nixlore.dev>
+References: <367186@nixpkgs.nixlore.dev> <367186.rc1894677349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367223/commits/e3fae94afbbb5147ae613f35a852023f576fba10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367186#discussion_r1894694652
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+> @@ -10,6 +10,7 @@
+>    llvmPackages,
+>    musl,
+>    xorg,
+> +  nix-update-script,
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 681ed7e7cb5e..c1767f1388fd 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -7,11 +7,11 @@
- 
- let
-   pname = "simplex-chat-desktop";
--  version = "6.2.0";
-+  version = "6.2.1";
- 
-   src = fetchurl {
-     url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--    hash = "sha256-2Ng77oggjdePDNeB0NdC8vkRY4duwzUdde22Hp6dXyM=";
-+    hash = "sha256-JEe4dmbb/T2A4+t1ycvgJofes2CkEphytFMnWJgpZ7s=";
-   };
- 
-   appimageContents = appimageTools.extract {
+In my experiences, it always updates automatically.

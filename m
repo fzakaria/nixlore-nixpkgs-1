@@ -1,21 +1,40 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "rupurt" <rupurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcodegen: init at 2.42.0
-Date: Sat, 21 Dec 2024 15:49:50 +0000
-Message-ID: <367102.c2558157041@nixpkgs.nixlore.dev>
-In-Reply-To: <367102@nixpkgs.nixlore.dev>
-References: <367102@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_aider-chat_0.66.0_=E2=86=92_0.69.1?=
+Date: Sat, 21 Dec 2024 15:50:55 +0000
+Message-ID: <367140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367102#issuecomment-2558157041
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367140
+X-GitHub-Login: rupurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running nixpkgs-review
+## Package Information
 
-https://github.com/nixosbrasil/nixpkgs-reviewd/actions/runs/12446508974
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ai/aider-chat/package.nix#L186
 
-/build 367102 +darwin -p xcodegen -p xcodegen.tests.version
+- Package name: aider-chat
+- Latest released version: 0.69.1
+- Current version on the unstable channel: 0.66.0
+- Current version on the stable/release channel: 0.62.0
 
-@lucasewd will post the result
+## Checklist
+
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367140

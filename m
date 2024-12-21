@@ -1,49 +1,32 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Tom Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextjs-ollama-llm-ui: add env var control over cache dir
-Date: Sat, 21 Dec 2024 01:31:24 +0000
-Message-ID: <366977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextjs-ollama-llm-ui: add env var control over cache dir
+Date: Sat, 21 Dec 2024 01:31:25 +0000
+Message-ID: <366977.patch.792c4b5677e8@nixpkgs.nixlore.dev>
+In-Reply-To: <366977@nixpkgs.nixlore.dev>
+References: <366977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366977/commits/792c4b5677e8ce0f3a2c15b778b5447c31012682
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provide alternative to: https://github.com/NixOS/nixpkgs/issues/344316
-
-## Things done
-
-Adds a new env var: NEXT_CACHE_DIR to allow usage on systems without /var/cache
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366977
-base-commit: 8480747d28e48dd3e9f5b0ec829456b3e70d3570
+diff --git a/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix b/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix
+index 866f9b5babfe..b54d9c6a157b 100644
+--- a/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix
++++ b/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix
+@@ -66,6 +66,9 @@ buildNpmPackage {
+ 
+     # https://github.com/vercel/next.js/discussions/58864
+     ln -s /var/cache/nextjs-ollama-llm-ui $out/share/homepage/.next/cache
++    # also provide a environment variable to override the cache directory
++    substituteInPlace $out/share/homepage/node_modules/next/dist/server/image-optimizer.js \
++        --replace '_path.join)(distDir,' '_path.join)(process.env["NEXT_CACHE_DIR"] || distDir,'
+ 
+     chmod +x $out/share/homepage/server.js
+ 

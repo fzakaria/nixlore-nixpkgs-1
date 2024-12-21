@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualboxKvm: 20240828 -> 20241220
-Date: Sat, 21 Dec 2024 14:47:29 +0000
-Message-ID: <366924.merged.1734792449@nixpkgs.nixlore.dev>
-In-Reply-To: <366924@nixpkgs.nixlore.dev>
-References: <366924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.2.11.5069 -> 6.3.0.5527
+Date: Sat, 21 Dec 2024 14:48:11 +0000
+Message-ID: <366947.merged.1734792491@nixpkgs.nixlore.dev>
+In-Reply-To: <366947@nixpkgs.nixlore.dev>
+References: <366947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366924
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366947
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13e8efc52b155a3be92175d1983e9ad772d992ad.
+Merged into master as 469684e2eb19fbe28791c92a091ec73a174e0a9a.

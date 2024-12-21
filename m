@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imxyy1soope1" <imxyy1soope1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaka-packager: 3.4.0 -> 3.4.1
-Date: Sat, 21 Dec 2024 12:30:02 +0000
-Message-ID: <367085.patch.ad0d463b7bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <367085@nixpkgs.nixlore.dev>
-References: <367085@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_easytier_2.0.3_=E2=86=92_2.1.0?=
+Date: Sat, 21 Dec 2024 12:30:26 +0000
+Message-ID: <367086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367085/commits/ad0d463b7bc44b8fe5b27cc33d4690c8157af7a0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367086
+X-GitHub-Login: imxyy1soope1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c8d6a24ed71a65646d59c73f267bf4d7cc125a2)
----
- pkgs/by-name/sh/shaka-packager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/sh/shaka-packager/package.nix b/pkgs/by-name/sh/shaka-packager/package.nix
-index efed3e8563c0..05e17556ed3f 100644
---- a/pkgs/by-name/sh/shaka-packager/package.nix
-+++ b/pkgs/by-name/sh/shaka-packager/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shaka-packager";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "shaka-project";
-     repo = "shaka-packager";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-4ZxBE1jpFR93OigAd7xOpUHXSZ5o9keNBJXuS2pNjpo=";
-+    hash = "sha256-xXKgL8sUP+meFXV9S/i7dao7BIkIx+e/ujjpew7xGL0=";
-   };
- 
-   patches = [
+- Package name: easytier
+- Latest released version: 2.1.0
+- Current version on the unstable channel: 2.0.3
+- Current version on the stable/release channel: 2.0.3
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@L-Trump
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367086

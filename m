@@ -1,21 +1,16 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloudquery: init at 6.11.2
-Date: Fri, 20 Dec 2024 11:26:11 +0000
-Message-ID: <357718.r2517285209@nixpkgs.nixlore.dev>
-In-Reply-To: <357718@nixpkgs.nixlore.dev>
-References: <357718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.8.0 -> 1.9.0
+Date: Sat, 21 Dec 2024 12:05:08 +0000
+Message-ID: <357588.c2558097251@nixpkgs.nixlore.dev>
+In-Reply-To: <357588@nixpkgs.nixlore.dev>
+References: <357588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357718#pullrequestreview-2517285209
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357588#issuecomment-2558097251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi @mrgiles, just a friendly ping after 2 weeks to fix the package not building :)
-
-I've left some other improvement that are not necessary, just nice to have.
-
-And again, please squash your commits.
+Successfully created backport PR for `release-24.11`:
+- #367080

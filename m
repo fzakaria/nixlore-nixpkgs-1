@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {itk_5_2, python312Packages.itk}: unbreak by disabling RTK cmake module
-Date: Sat, 21 Dec 2024 03:40:28 +0000
-Message-ID: <366994.c2557978493@nixpkgs.nixlore.dev>
-In-Reply-To: <366994@nixpkgs.nixlore.dev>
-References: <366994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanboard: 1.2.42 -> 1.2.43
+Date: Sat, 21 Dec 2024 03:41:42 +0000
+Message-ID: <366899.r2518565288@nixpkgs.nixlore.dev>
+In-Reply-To: <366899@nixpkgs.nixlore.dev>
+References: <366899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366994#issuecomment-2557978493
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366899#pullrequestreview-2518565288
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it makes sense to hide building rtk(and future modules) behind a function option that is off by default
+Approved.
 
-I think what's done here is fine. There's not much sense having Nix wrappers for a bunch of modules that aren't build by default since they'll likely bitrot.
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>

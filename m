@@ -1,17 +1,15 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] ente-auth: 4.0.2 -> 4.1.6
-Date: Sat, 21 Dec 2024 18:23:51 +0000
-Message-ID: <366513.r2518781580@nixpkgs.nixlore.dev>
-In-Reply-To: <366513@nixpkgs.nixlore.dev>
-References: <366513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbgate: 6.0.0 -> 6.1.0
+Date: Sat, 21 Dec 2024 18:29:57 +0000
+Message-ID: <366477.merged.1734805797@nixpkgs.nixlore.dev>
+In-Reply-To: <366477@nixpkgs.nixlore.dev>
+References: <366477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366513#pullrequestreview-2518781580
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366477
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: schnow265 <schnow265@users.noreply.github.com>
+Merged into master as fafb447e38792400760c7522ba09ceaa78c15d16.

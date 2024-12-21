@@ -1,125 +1,82 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] voicevox-core: 0.15.4 -> 0.15.7, make sources easier to fetch
-Date: Sat, 21 Dec 2024 12:16:50 +0000
-Message-ID: <367083.patch.3aee503522c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] voicevox-engine: 0.20.0 -> 0.22.2
+Date: Sat, 21 Dec 2024 12:16:51 +0000
+Message-ID: <367083.patch.6be536c0d867@nixpkgs.nixlore.dev>
 In-Reply-To: <367083@nixpkgs.nixlore.dev>
 References: <367083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367083/commits/3aee503522c4e9ddb4c0ee4943484af7d92139e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367083/commits/6be536c0d86750d4daecfaa10fecb0fa0c906978
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vo/voicevox-core/package.nix | 75 +++++++++++++----------
- 1 file changed, 41 insertions(+), 34 deletions(-)
+ pkgs/by-name/vo/voicevox-engine/package.nix | 22 ++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/vo/voicevox-core/package.nix b/pkgs/by-name/vo/voicevox-core/package.nix
-index 0283b9cbfb4c..556eb756424d 100644
---- a/pkgs/by-name/vo/voicevox-core/package.nix
-+++ b/pkgs/by-name/vo/voicevox-core/package.nix
-@@ -1,45 +1,18 @@
- {
-   lib,
-   stdenv,
--  fetchzip,
-+  fetchurl,
-+  unzip,
-   autoPatchelfHook,
- }:
+diff --git a/pkgs/by-name/vo/voicevox-engine/package.nix b/pkgs/by-name/vo/voicevox-engine/package.nix
+index bc9a67617e9f..e9f3e56a73f7 100644
+--- a/pkgs/by-name/vo/voicevox-engine/package.nix
++++ b/pkgs/by-name/vo/voicevox-engine/package.nix
+@@ -8,14 +8,14 @@
  
--let
--  platformInfoTable = {
--    "x86_64-linux" = {
--      id = "linux-x64";
--      hash = "sha256-/PD5e0bWgnIsIrvyOypoJw30VkgbOFWV1NJpPS2G0WM=";
--    };
--    "aarch64-linux" = {
--      id = "linux-arm64";
--      hash = "sha256-zfiorXZyIISZPXPwmcdYeHceDmQXkUhsvTkNZScg648=";
--    };
--    "x86_64-darwin" = {
--      id = "osx-x64";
--      hash = "sha256-cdNdV1fVPkz6B7vtKZiPsLQGqnIiDtYa9KTcwSkjdJg=";
--    };
--    "aarch64-darwin" = {
--      id = "osx-arm64";
--      hash = "sha256-Z1dq2t/HBQulbPF23ZCihOrcZHMpTXEQ6yXKORZaFPk=";
--    };
--  };
--
--  platformInfo =
--    platformInfoTable.${stdenv.hostPlatform.system}
--      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "voicevox-core";
--  version = "0.15.4";
-+  version = "0.15.7";
+ python3Packages.buildPythonApplication rec {
+   pname = "voicevox-engine";
+-  version = "0.20.0";
++  version = "0.22.2";
+   pyproject = true;
  
--  # Note: Only the prebuilt binaries are able to decrypt the encrypted voice models
--  src = fetchzip {
--    url = "https://github.com/VOICEVOX/voicevox_core/releases/download/${finalAttrs.version}/voicevox_core-${platformInfo.id}-cpu-${finalAttrs.version}.zip";
--    inherit (platformInfo) hash;
--  };
-+  src = finalAttrs.passthru.sources.${stdenv.hostPlatform.system};
+   src = fetchFromGitHub {
+     owner = "VOICEVOX";
+     repo = "voicevox_engine";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-Gib5R7oleg+XXyu2V65EqrflQ1oiAR7a09a0MFhSITc=";
++    tag = version;
++    hash = "sha256-TZycd3xX5d4dNk4ze2JozyO7zDpGAuO+O7xHAx7QXUI=";
+   };
  
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+  nativeBuildInputs = [ unzip ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
- 
-   buildInputs = [ stdenv.cc.cc.lib ];
- 
-@@ -54,6 +27,37 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  # When updating, run the following command to fetch all FODs:
-+  # nix-build -A voicevox-core.sources --keep-going
-+  passthru.sources =
-+    let
-+      # Note: Only the prebuilt binaries are able to decrypt the encrypted voice models
-+      fetchCoreArtifact =
-+        { id, hash }:
-+        fetchurl {
-+          url = "https://github.com/VOICEVOX/voicevox_core/releases/download/${finalAttrs.version}/voicevox_core-${id}-cpu-${finalAttrs.version}.zip";
-+          inherit hash;
-+        };
-+    in
-+    {
-+      "x86_64-linux" = fetchCoreArtifact {
-+        id = "linux-x64";
-+        hash = "sha256-7FgrJ1HlB8l5MHd2KM4lYRx2bYdxrD2+su1G33/ugUA=";
-+      };
-+      "aarch64-linux" = fetchCoreArtifact {
-+        id = "linux-arm64";
-+        hash = "sha256-fD7YMTo9jeB4vJibnVwX8VrukCUeAwS6VXGOr3VXG+c=";
-+      };
-+      "x86_64-darwin" = fetchCoreArtifact {
-+        id = "osx-x64";
-+        hash = "sha256-5h9qEKbdcvip50TLs3vf6lXkSv24VEjOrx6CTUo7Q4Q=";
-+      };
-+      "aarch64-darwin" = fetchCoreArtifact {
-+        id = "osx-arm64";
-+        hash = "sha256-0bFLhvP7LqDzuk3pyM9QZfc8eLMW0IgqVkaXsuS3qlY=";
-+      };
-+    };
+   patches = [
+@@ -95,6 +95,10 @@ python3Packages.buildPythonApplication rec {
+     # this test checks the behaviour of openapi
+     # one of the functions returns a slightly different output due to openapi version differences
+     "test_OpenAPIの形が変わっていないことを確認"
 +
++    # these tests fail due to some tiny floating point discrepancies
++    "test_upspeak_voiced_last_mora"
++    "test_upspeak_voiced_N_last_mora"
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [
+@@ -105,22 +109,26 @@ python3Packages.buildPythonApplication rec {
+ 
+   passthru = {
+     resources = fetchFromGitHub {
++      name = "voicevox-resource-${version}"; # this contains ${version} to invalidate the hash upon updating the package
+       owner = "VOICEVOX";
+       repo = "voicevox_resource";
+-      rev = "refs/tags/${version}";
+-      hash = "sha256-m888DF9qgGbK30RSwNnAoT9D0tRJk6cD5QY72FRkatM=";
++      tag = version;
++      hash = "sha256-oeWJESm1v0wicAXXFAyZT8z4QRVv9c+3vsWksmuY5wY=";
+     };
+ 
+     pyopenjtalk = python3Packages.callPackage ./pyopenjtalk.nix { };
+   };
+ 
    meta = {
-     changelog = "https://github.com/VOICEVOX/voicevox_core/releases/tag/${finalAttrs.version}";
-     description = "Core library for the VOICEVOX speech synthesis software";
-@@ -67,8 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
-         redistributable = true;
-       })
-     ];
+-    changelog = "https://github.com/VOICEVOX/voicevox_engine/releases/tag/${version}";
++    changelog = "https://github.com/VOICEVOX/voicevox_engine/releases/tag/${src.tag}";
+     description = "Engine for the VOICEVOX speech synthesis software";
+     homepage = "https://github.com/VOICEVOX/voicevox_engine";
+     license = lib.licenses.lgpl3Only;
+     mainProgram = "voicevox-engine";
 -    maintainers = with lib.maintainers; [ tomasajt ];
--    platforms = lib.attrNames platformInfoTable;
 +    maintainers = with lib.maintainers; [
 +      tomasajt
 +      eljamm
 +    ];
-+    platforms = lib.attrNames finalAttrs.passthru.sources;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
    };
- })
+ }

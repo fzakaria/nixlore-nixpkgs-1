@@ -1,47 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MrGeniusProgrammer" <MrGeniusProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivyterm: 0-unstable-2024-10-23 > 1.0.0
-Date: Sat, 21 Dec 2024 09:26:19 +0000
-Message-ID: <366885.c2558062540@nixpkgs.nixlore.dev>
-In-Reply-To: <366885@nixpkgs.nixlore.dev>
-References: <366885@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mesa_24.2.6_=E2=86=92_24.3.2?=
+Date: Sat, 21 Dec 2024 09:27:08 +0000
+Message-ID: <367049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366885#issuecomment-2558062540
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367049
+X-GitHub-Login: MrGeniusProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Package Information
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://www.mesa3d.org/
 
-Command: `nixpkgs-review pr 366885`
+- Package name: mesa
+- Latest released version: 24.3.2
+- Current version on the unstable channel: 24.2.6
+- Current version on the stable/release channel: 24.2.6
 
----
-### `x86_64-linux`
+## Checklist
 
-  :white_check_mark: 1 package built:
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- ivyterm
+## Notify maintainers
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ivyterm
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ivyterm
+@K900
+@primeos
+@vcunat
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- ivyterm
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367049

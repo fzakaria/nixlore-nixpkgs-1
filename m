@@ -1,45 +1,85 @@
-From: "kraanzu" <kraanzu@users.noreply.github.com>
+From: "kraanzu" <kraanzu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dooit-extras: init at 0.2.0
-Date: Sat, 21 Dec 2024 10:36:40 +0000
-Message-ID: <367067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dooit-extras: add package
+Date: Sat, 21 Dec 2024 10:36:41 +0000
+Message-ID: <367067.patch.302f9d9b6f07@nixpkgs.nixlore.dev>
+In-Reply-To: <367067@nixpkgs.nixlore.dev>
+References: <367067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067/commits/302f9d9b6f07da614c840fd1f22f156edc7825a1
 X-GitHub-Login: kraanzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Update pkgs/by-name/do/dooit-extras/package.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: Austin Horstman <khaneliman12@gmail.com>
 
+Update pkgs/by-name/do/dooit-extras/package.nix
+
+Co-authored-by: Austin Horstman <khaneliman12@gmail.com>
+
+Update pkgs/by-name/do/dooit-extras/package.nix
+
+Co-authored-by: Austin Horstman <khaneliman12@gmail.com>
+
+Update pkgs/by-name/do/dooit-extras/package.nix
+
+Co-authored-by: Austin Horstman <khaneliman12@gmail.com>
+
+Update pkgs/by-name/do/dooit-extras/package.nix
+
+Co-authored-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/by-name/do/dooit-extras/package.nix | 41 ++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/do/dooit-extras/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367067
-base-commit: 3f5c1fc2affdb6c70b44ca624b4710843b7e3059
+diff --git a/pkgs/by-name/do/dooit-extras/package.nix b/pkgs/by-name/do/dooit-extras/package.nix
+new file mode 100644
+index 000000000000..ec68b74ba121
+--- /dev/null
++++ b/pkgs/by-name/do/dooit-extras/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchFromGitHub,
++  python311,
++  dooit,
++  nix-update-script,
++}:
++let
++  python3 = python311;
++in
++python3.pkgs.buildPythonPackage rec {
++  pname = "dooit-extras";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dooit-org";
++    repo = "dooit-extras";
++    tag = "v${version}";
++    hash = "sha256-ZBzzH8k4oC3ovLF9+9rzzFZaDDoOvcbX5NCh1WBedK4=";
++  };
++
++  build-system = with python3.pkgs; [ poetry-core ];
++  buildInputs = [ dooit ];
++
++  # No tests available
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script {
++  };
++
++  meta = with lib; {
++    description = "Extra Utilities for Dooit";
++    homepage = "https://github.com/dooit-org/dooit-extras";
++    changelog = "https://github.com/dooit-org/dooit-extras/blob/${src.tag}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      kraanzu
++    ];
++  };
++}

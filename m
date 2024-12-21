@@ -1,15 +1,15 @@
-From: "joygnu" <joygnu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noriskclient-launcher: init at 0.5.16
-Date: Sat, 21 Dec 2024 10:49:02 +0000
-Message-ID: <350966.c2558081429@nixpkgs.nixlore.dev>
-In-Reply-To: <350966@nixpkgs.nixlore.dev>
-References: <350966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtmpdump: unstable-2021-02-19 -> 2.6
+Date: Sat, 21 Dec 2024 14:45:56 +0000
+Message-ID: <350867.merged.1734792356@nixpkgs.nixlore.dev>
+In-Reply-To: <350867@nixpkgs.nixlore.dev>
+References: <350867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350966#issuecomment-2558081429
-X-GitHub-Login: joygnu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350867
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Genga898 Maybe the Prismlauncher package could help you with Java and the GLFW error: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/pr/prismlauncher/package.nix#L124.
+Merged into staging as 1d0e661d15db6cb945046b14c8b8932d9d7e4d60.

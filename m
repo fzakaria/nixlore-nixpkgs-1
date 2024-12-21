@@ -1,47 +1,17 @@
-From: "istudyatuni" <istudyatuni@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_sublime4_4186_=E2=86=92_4189?=
-Date: Sat, 21 Dec 2024 06:51:27 +0000
-Message-ID: <367031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnote: init at 0.15.1
+Date: Sat, 21 Dec 2024 06:55:57 +0000
+Message-ID: <366799.c2558026930@nixpkgs.nixlore.dev>
+In-Reply-To: <366799@nixpkgs.nixlore.dev>
+References: <366799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367031
-X-GitHub-Login: istudyatuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366799#issuecomment-2558026930
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://www.sublimetext.com/download
-
-- Package name: sublime4
-- Latest released version: 4189
-- Current version on the unstable channel: 4180
-- Current version on the stable/release channel: 4180
-
-4186 is on master
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@jtojnar
-@wmertens
-@demin-dmitriy
-@zimbatm
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367031
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4986

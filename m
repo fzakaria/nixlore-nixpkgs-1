@@ -1,95 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytorch-lightning: 2.4.0 -> 2.5.0
-Date: Sat, 21 Dec 2024 00:59:49 +0000
-Message-ID: <366841.c2557927729@nixpkgs.nixlore.dev>
-In-Reply-To: <366841@nixpkgs.nixlore.dev>
-References: <366841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: no 'with lib'
+Date: Sat, 21 Dec 2024 01:02:34 +0000
+Message-ID: <366969.r2518540542@nixpkgs.nixlore.dev>
+In-Reply-To: <366969@nixpkgs.nixlore.dev>
+References: <366969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366841#issuecomment-2557927729
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366969#pullrequestreview-2518540542
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366841`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-
-  :white_check_mark: 14 packages built:
-
-- python311Packages.finetuning-scheduler
-- python311Packages.finetuning-scheduler.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-
-  :white_check_mark: 14 packages built:
-
-- python311Packages.finetuning-scheduler
-- python311Packages.finetuning-scheduler.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

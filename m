@@ -1,40 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: 2.46.4 -> 2.46.5
-Date: Sat, 21 Dec 2024 21:55:50 +0000
-Message-ID: <367220.patch.b58760224130@nixpkgs.nixlore.dev>
-In-Reply-To: <367220@nixpkgs.nixlore.dev>
-References: <367220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.133.0.202 -> 8.134.0.202
+Date: Sat, 21 Dec 2024 21:56:04 +0000
+Message-ID: <367071.c2558250465@nixpkgs.nixlore.dev>
+In-Reply-To: <367071@nixpkgs.nixlore.dev>
+References: <367071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367220/commits/b58760224130c863ebff3469d5cf5301c4829b2e
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367071#issuecomment-2558250465
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 9a48e668b548..03a4529b22ba 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -80,7 +80,7 @@
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.46.4";
-+  version = "2.46.5";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
-     if lib.versionAtLeast gtk3.version "4.0" then
-       "6.0"
-@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Dv9fCrCihy7IffYrwy4yicivYlcWrHHpSymNdOA3QXY=";
-+    hash = "sha256-utQCC7DPs+dA3zCCwtnL9nz0CVWWWIpWrs3eZwITeAU=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+@NixOS/nixpkgs-merge-bot merge

@@ -1,27 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "urocylus" <urocylus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlm: init at unstable
-Date: Sat, 21 Dec 2024 20:25:13 +0000
-Message-ID: <366952.rc1894683120@nixpkgs.nixlore.dev>
-In-Reply-To: <366952.patch.67146764bb1d@nixpkgs.nixlore.dev>
-References: <366952@nixpkgs.nixlore.dev> <366952.patch.67146764bb1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bms-to-osu: init at 2.5-unstable-2025-01-14
+Date: Sat, 21 Dec 2024 20:26:09 +0000
+Message-ID: <366957.r2519020261@nixpkgs.nixlore.dev>
+In-Reply-To: <366957@nixpkgs.nixlore.dev>
+References: <366957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366952#discussion_r1894683120
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366957#pullrequestreview-2519020261
+X-GitHub-Login: urocylus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tlm/package.nix b/pkgs/by-name/tl/tlm/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildGoModule,
-> +  ollamaVariant ? pkgs.ollama,
-> +}:
-> +
-> +buildGoModule {
-> +  name = "tlm";
+Approved.
 
-name -> pname
+LGTM
+
+Reviewed-by: urocylus <urocylus@users.noreply.github.com>

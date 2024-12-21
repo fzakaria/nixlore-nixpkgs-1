@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencomposite: 0-unstable-2024-11-11 -> 0-unstable-2024-12-20
-Date: Sat, 21 Dec 2024 15:41:47 +0000
-Message-ID: <367033.c2558155116@nixpkgs.nixlore.dev>
-In-Reply-To: <367033@nixpkgs.nixlore.dev>
-References: <367033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextjs-ollama-llm-ui: add env var control over cache dir
+Date: Sat, 21 Dec 2024 15:43:45 +0000
+Message-ID: <366977.r2518680426@nixpkgs.nixlore.dev>
+In-Reply-To: <366977@nixpkgs.nixlore.dev>
+References: <366977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367033#issuecomment-2558155116
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366977#pullrequestreview-2518680426
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #367136
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

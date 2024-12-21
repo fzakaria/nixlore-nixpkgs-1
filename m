@@ -1,48 +1,44 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.dnspython: revert duplicate NO_INTERNET=1
-Date: Sat, 21 Dec 2024 20:44:10 +0000
-Message-ID: <367208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python313Packages.dnspython: don't run tests that connect to internet"
+Date: Sat, 21 Dec 2024 20:44:11 +0000
+Message-ID: <367208.patch.e03546c4a1e5@nixpkgs.nixlore.dev>
+In-Reply-To: <367208@nixpkgs.nixlore.dev>
+References: <367208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367208/commits/e03546c4a1e51012b9922c540135ca0aae83fe09
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit is redundant in staging due to 2fe42ec2da6fc604dc3a47f6f7c921c9431f01ad
+This reverts commit 4bd2716b3a6eeb3e0cecd5ee6e742ee262dd179c.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+commit is now redundant as 2fe42ec2da6fc604dc3a47f6f7c921c9431f01ad also
+sets NO_INTERNET=1
 ---
+ pkgs/development/python-modules/dnspython/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-@K900
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367208
-base-commit: 8c85e2a06807883593648d2d323e36a1ee88d857
+diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+index b7b1f3a2ccc6..f817d78437d4 100644
+--- a/pkgs/development/python-modules/dnspython/default.nix
++++ b/pkgs/development/python-modules/dnspython/default.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
+   lib,
+   aioquic,
+   buildPythonPackage,
+@@ -56,11 +55,6 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ cacert ] ++ optional-dependencies.DNSSEC;
+ 
+-  # don't run live tests
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    NO_INTERNET = 1;
+-  };
+-
+   disabledTests = [
+     # dns.exception.SyntaxError: protocol not found
+     "test_misc_good_WKS_text"

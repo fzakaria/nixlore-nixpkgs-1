@@ -1,32 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbdev: init at 2024-12-13
-Date: Sat, 14 Dec 2024 06:03:18 +0000
-Message-ID: <334750.rc1884836520@nixpkgs.nixlore.dev>
-In-Reply-To: <334750.patch.cf54be2753cd@nixpkgs.nixlore.dev>
-References: <334750@nixpkgs.nixlore.dev> <334750.patch.cf54be2753cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 11.1.2 -> 11.1.3, build from source
+Date: Sat, 21 Dec 2024 23:50:00 +0000
+Message-ID: <334933.c2558270815@nixpkgs.nixlore.dev>
+In-Reply-To: <334933@nixpkgs.nixlore.dev>
+References: <334933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750#discussion_r1884836520
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334933#issuecomment-2558270815
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbdev/package.nix b/pkgs/by-name/db/dbdev/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  pkg-config,
-> +  rustPlatform,
-> +  stdenv,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "dbdev";
-> +  version = "2024-12-13";
-
-```suggestion
-  version = "0.1.6-unstable-2024-12-13";
-```
-Standard scheme for pre-release packaging.
-
-LGTM otherwise
+Added support for darwin platforms because I had some time.

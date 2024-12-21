@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] welle-io: enable FLAC support
-Date: Sat, 21 Dec 2024 11:59:35 +0000
-Message-ID: <366832.merged.1734782375@nixpkgs.nixlore.dev>
-In-Reply-To: <366832@nixpkgs.nixlore.dev>
-References: <366832@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: albert
+Date: Sat, 21 Dec 2024 11:59:57 +0000
+Message-ID: <366759.c2558095708@nixpkgs.nixlore.dev>
+In-Reply-To: <366759@nixpkgs.nixlore.dev>
+References: <366759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366832
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366759#issuecomment-2558095708
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bf5883bbbf49b8056a19883a6dc30aa70364fb4.
+As noted above, this is most likely a network issue with your NixOS networking setup. I would highly recommend asking for help in the [NixOS matrix room](https://matrix.to/#/#community:nixos.org) or posting an help request on the [NixOS Discourse](https://discourse.nixos.org/).

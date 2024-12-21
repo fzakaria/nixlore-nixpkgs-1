@@ -1,102 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Grayjay Desktop
-Date: Sat, 21 Dec 2024 22:48:10 +0000
-Message-ID: <366543.c2558260332@nixpkgs.nixlore.dev>
-In-Reply-To: <366543@nixpkgs.nixlore.dev>
-References: <366543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.tblgen: Fix 12/13/14 build
+Date: Sat, 21 Dec 2024 23:01:57 +0000
+Message-ID: <366355.rc1894700048@nixpkgs.nixlore.dev>
+In-Reply-To: <366355.rc1894696003@nixpkgs.nixlore.dev>
+References: <366355@nixpkgs.nixlore.dev> <366355.rc1894696003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366543#issuecomment-2558260332
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366355#discussion_r1894700048
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mraxilus
+> diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+> @@ -60,6 +61,17 @@ let
+>      src = src';
+>      sourceRoot = "${src.name}/llvm";
+>  
+> +    postPatch = ''
+> +      (
+> +        cd ../clang
+> +        chmod u+rwX -R .
+> +        for p in ${toString clangPatches}
 
-> In the meantime, does anyone have instructions on how to get something like this running without an existing package being made available? I assume their will be many updates to Grayjay as the Desktop version is quite nascent.
-
-I hacked together a Nix `buildFHSEnv` derivation that integrates Grayjay as much as possible. You can take the `(pkgs.buildFHSEnv)` part and place it directly in `home.packages` if you're using home-manager. This requires downloading the pre-compiled grayjay from [their website](https://updater.grayjay.app/Apps/Grayjay.Desktop/Grayjay.Desktop-linux-x64.zip) and unpacking its contents which should be located in `installDir` as an absolute path.
-
-I've tested this on NixOS 24.11-x86_64 with GNOME and it works with the caveat that exiting the application will require you to wait until it fully quits out in the background. It also has the side-effect of creating a `Grayjay` directory in the user's homedir, so I just set that as the `installDir` and moved the zip's contents to it.
-
-**EDIT**: You can also use `nix profile install -f grayjay.nix` which is what I'm doing currently. Or you can use grayjay as a proper package variable with `grayjay = pkgs.callPackage grayjay.nix {};`
-```nix
-{
-  pkgs ? import <nixpkgs> { },
-}:
-(pkgs.buildFHSEnv rec {
-  pname = "grayjay";
-  version = "2";
-  # Absolute path to where the contents of Grayjay.Desktop-linux-x64-v{x} is located
-  installDir = "/home/user/Grayjay";
-
-  # grayjay script wrapper that sets cwd to `installdir'
-  start-grayjay = pkgs.writeShellScriptBin "start-grayjay" ''cd ${installDir} && ./Grayjay'';
-
-  # grayjay desktop file.
-  grayjay-desktop-file = pkgs.makeDesktopItem {
-    name = "Grayjay";
-    type = "Application";
-    desktopName = "Grayjay";
-    genericName = "Desktop Client for Grayjay";
-    comment = "A desktop client for Grayjay to stream and download video content";
-    icon = "${installDir}/grayjay.png";
-    exec = pname;
-    path = installDir;
-    terminal = false;
-    categories = [ "Network" ];
-    keywords = [
-      "YouTube"
-      "Player"
-    ];
-    startupNotify = true;
-    startupWMClass = "Grayjay";
-    prefersNonDefaultGPU = false;
-  };
-
-  targetPkgs =
-    _: with pkgs; [
-      start-grayjay
-      grayjay-desktop-file
-      libz
-      icu
-      openssl # For updater
-
-      xorg.libX11
-      xorg.libXcomposite
-      xorg.libXdamage
-      xorg.libXext
-      xorg.libXfixes
-      xorg.libXrandr
-      xorg.libxcb
-
-      gtk3
-      glib
-      nss
-      nspr
-      dbus
-      atk
-      cups
-      libdrm
-      expat
-      libxkbcommon
-      pango
-      cairo
-      udev
-      alsa-lib
-      mesa
-      libGL
-      libsecret
-
-    ];
-  runScript = "start-grayjay";
-  extraInstallCommands = ''
-    mkdir -p $out/share/applications/
-    cp ${grayjay-desktop-file}/share/applications/Grayjay.desktop $out/share/applications/
-  '';
-})
-```
-Upstream should also be notified of needing to package a desktop file so we don't have to create our own downstream.
-
-But honestly? I think we should wait for stable Grayjay to be released before considering to package it in nixpkgs proper. It's integration with the desktop is basically non-existent. Grayjay desktop presents itself as alpha level software anyway so we should wait for issues upstream to be resolved first.
+Thanks for the review -- any suggestion of how to express this differently? I'm also highly aware of shell expansion, but my belief (correct me if I'm wrong please) is that these paths should not have spaces in them.  If they can have spaces then it's worth knowing, even if there isn't an obvious better thing to write in this context.

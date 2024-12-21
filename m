@@ -1,19 +1,26 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] glab: 1.48.0 -> 1.51.0
-Date: Sat, 21 Dec 2024 17:04:36 +0000
-Message-ID: <367129.r2518691022@nixpkgs.nixlore.dev>
-In-Reply-To: <367129@nixpkgs.nixlore.dev>
-References: <367129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20240901_a -> 20241201_a
+Date: Sat, 21 Dec 2024 17:05:03 +0000
+Message-ID: <367159.c2558175511@nixpkgs.nixlore.dev>
+In-Reply-To: <367159@nixpkgs.nixlore.dev>
+References: <367159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367129#pullrequestreview-2518691022
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367159#issuecomment-2558175511
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks for creating this backport @Scrumplex, much appreciated; LGTM 👍
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: afh <afh@users.noreply.github.com>
+Command: `nixpkgs-review pr 367159`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gildas

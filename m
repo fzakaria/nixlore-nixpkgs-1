@@ -1,64 +1,34 @@
-From: "wxt" <3264117476@qq.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rotonda: 0.1.0 -> 0.2.1
-Date: Sat, 21 Dec 2024 05:30:12 +0000
-Message-ID: <367010.patch.e88c19c65ac4@nixpkgs.nixlore.dev>
-In-Reply-To: <367010@nixpkgs.nixlore.dev>
-References: <367010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python312Packages.mlx: upgrade and fix build
+Date: Sat, 21 Dec 2024 05:48:04 +0000
+Message-ID: <367011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367010/commits/e88c19c65ac4c6112e8075dff55d5c5d05fea9a5
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367011
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rotonda/package.nix | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+I polished up the `mlx` package, both upgrading it and also fixing the build
 
-diff --git a/pkgs/by-name/ro/rotonda/package.nix b/pkgs/by-name/ro/rotonda/package.nix
-index 9c3bc5805c98..b5b6af2b74a6 100644
---- a/pkgs/by-name/ro/rotonda/package.nix
-+++ b/pkgs/by-name/ro/rotonda/package.nix
-@@ -2,27 +2,33 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rotonda";
--  version = "0.1.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "rotonda";
--    rev = "v${version}";
--    hash = "sha256-bhuVzoEgDrfj4z2rfD+2agkXKNLZXN/MA+AxmEaeuLk=";
-+    tag = "v${version}";
-+    hash = "sha256-V/vHWscrajdjOtnfNs3tvGKC1WDNnUQlzHCEDGnjAuc=";
-   };
- 
--  cargoHash = "sha256-0i1dFMPNUAMgTdZ+f9fg0DvvhkpCmlPOjYoyFvHT4v4=";
-+  doCheck = false;
-+  # Test can't be compiled
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
-+
-+  cargoHash = "sha256-/9ge2FcCc1t2MP32juMa7yHyeOqhk9e5b5LEgjKryYc=";
-+
-+  meta = {
-     description = "Rotonda - composable, programmable BGP Engine";
-     homepage = "https://github.com/NLnetLabs/rotonda";
--    changelog = "https://github.com/NLnetLabs/rotonda/blob/${src.rev}/Changelog.md";
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ _0x4A6F ];
-+    changelog = "https://github.com/NLnetLabs/rotonda/blob/refs/tags/${src.tag}/Changelog.md";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ _0x4A6F ];
-     mainProgram = "rotonda";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367011
+base-commit: 5e7d59c8647590de82bca2380c13c0e3b47ca187

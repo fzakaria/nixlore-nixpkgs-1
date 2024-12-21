@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peakperf: init at 1.17-unstable-2024-10-07
+Subject: Re: [PATCH 0/1] python312Packages.autopxd2: init at 2.5.0
 Date: Sat, 21 Dec 2024 06:55:59 +0000
-Message-ID: <366989.c2558026938@nixpkgs.nixlore.dev>
-In-Reply-To: <366989@nixpkgs.nixlore.dev>
-References: <366989@nixpkgs.nixlore.dev>
+Message-ID: <366993.c2558026942@nixpkgs.nixlore.dev>
+In-Reply-To: <366993@nixpkgs.nixlore.dev>
+References: <366993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366989#issuecomment-2558026938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366993#issuecomment-2558026942
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

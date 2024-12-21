@@ -1,28 +1,51 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dooit-extras: init at 0.2.0
-Date: Sat, 21 Dec 2024 15:00:25 +0000
-Message-ID: <367067.rc1894642774@nixpkgs.nixlore.dev>
-In-Reply-To: <367067.patch.302f9d9b6f07@nixpkgs.nixlore.dev>
-References: <367067@nixpkgs.nixlore.dev> <367067.patch.302f9d9b6f07@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 15:00:42 +0000
+Message-ID: <367067.c2558144873@nixpkgs.nixlore.dev>
+In-Reply-To: <367067@nixpkgs.nixlore.dev>
+References: <367067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067#discussion_r1894642774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067#issuecomment-2558144873
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dooit-extras/package.nix b/pkgs/by-name/do/dooit-extras/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  build-system = with python3.pkgs; [ poetry-core ];
-> +  buildInputs = [ dooit ];
-> +
-> +  # No tests available
-> +  doCheck = false;
-> +
-> +  passthru.updateScript = nix-update-script {
-> +    attrPath = "dooit-extras";
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367067`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dooit-extras
+- dooit-extras.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dooit-extras
+- dooit-extras.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dooit-extras
+- dooit-extras.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dooit-extras
+- dooit-extras.dist

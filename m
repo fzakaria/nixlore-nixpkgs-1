@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "rossturk" <rossturk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: 1.0.0 -> 1.0.1
-Date: Sat, 21 Dec 2024 16:16:11 +0000
-Message-ID: <366980.c2558163692@nixpkgs.nixlore.dev>
-In-Reply-To: <366980@nixpkgs.nixlore.dev>
-References: <366980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextjs-ollama-llm-ui: add env var control over cache dir
+Date: Sat, 21 Dec 2024 16:22:47 +0000
+Message-ID: <366977.r2518685242@nixpkgs.nixlore.dev>
+In-Reply-To: <366977@nixpkgs.nixlore.dev>
+References: <366977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366980#issuecomment-2558163692
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366977#pullrequestreview-2518685242
+X-GitHub-Login: rossturk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: rossturk <rossturk@users.noreply.github.com>

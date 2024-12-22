@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: add versionCheckHook and updateScript
-Date: Sun, 22 Dec 2024 18:50:34 +0000
-Message-ID: <367396.c2558556002@nixpkgs.nixlore.dev>
-In-Reply-To: <367396@nixpkgs.nixlore.dev>
-References: <367396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodegen: init at 2.42.0
+Date: Sun, 22 Dec 2024 18:57:44 +0000
+Message-ID: <367199.c2558558197@nixpkgs.nixlore.dev>
+In-Reply-To: <367199@nixpkgs.nixlore.dev>
+References: <367199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367396#issuecomment-2558556002
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367199#issuecomment-2558558197
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage this doesn't build
-
-`versionCheckHook: /nix/store/xy8wfcfdzw9l6lqms373sblrdgk5al6n-neovim-unwrapped-0.10.3/bin/neovim-unwrapped was not found, or is not an executable`
-
-EDIT: #367435
+That failed eval is actually a git error, not sure what's going on there

@@ -1,13 +1,13 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] libnvidia-container: 1.16.2 -> 1.17.2; cleanup
-Date: Sun, 22 Dec 2024 18:09:35 +0000
-Message-ID: <366855.rc1895013397@nixpkgs.nixlore.dev>
+Date: Sun, 22 Dec 2024 18:10:54 +0000
+Message-ID: <366855.rc1895013843@nixpkgs.nixlore.dev>
 In-Reply-To: <366855.rc1895004845@nixpkgs.nixlore.dev>
 References: <366855@nixpkgs.nixlore.dev> <366855.rc1895004845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366855#discussion_r1895013397
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366855#discussion_r1895013843
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "nvidia-modprobe";
 > +  version = "550.54.14";
 
-I just left it as-is for now. Generally, you'd want to package the latest minor/patch for every major version, as the major versions indicate device compatibility. However, that's kind of difficult to do in nixpkgs without special packaging infrastructure like for the drivers.
+Agreed, hence the merge. The diffs between major versions do not look correlated, so, I'm just glad to have access to this tool.
+
+It seems extremely likely to me that the most recent version will work for all packaged NVIDIA drivers save the legacy ones.

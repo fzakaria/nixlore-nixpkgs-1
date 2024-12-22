@@ -1,47 +1,137 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fetch{gitlab,gitiles}: add tag argument
-Date: Sun, 22 Dec 2024 08:06:10 +0000
-Message-ID: <367322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchgitlab: nixfmt
+Date: Sun, 22 Dec 2024 08:06:11 +0000
+Message-ID: <367322.patch.ef0cdab24830@nixpkgs.nixlore.dev>
+In-Reply-To: <367322@nixpkgs.nixlore.dev>
+References: <367322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367322/commits/ef0cdab2483080236da1090515df9823ac6a7d74
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC https://github.com/NixOS/nixpkgs/pull/355973
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchgitlab/default.nix | 105 +++++++++++++++------
+ 1 file changed, 78 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367322
-base-commit: ab6998e83282a01827f660e5e25ea526ac559a50
+diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+index 749883f2365e..62a8c88d3fe6 100644
+--- a/pkgs/build-support/fetchgitlab/default.nix
++++ b/pkgs/build-support/fetchgitlab/default.nix
+@@ -1,36 +1,87 @@
+-{ lib, fetchgit, fetchzip }:
++{
++  lib,
++  fetchgit,
++  fetchzip,
++}:
+ 
+ lib.makeOverridable (
+-# gitlab example
+-{ owner, repo, rev, protocol ? "https", domain ? "gitlab.com", name ? "source", group ? null
+-, fetchSubmodules ? false, leaveDotGit ? false
+-, deepClone ? false, forceFetchGit ? false
+-, sparseCheckout ? []
+-, ... # For hash agility
+-} @ args:
++  # gitlab example
++  {
++    owner,
++    repo,
++    rev,
++    protocol ? "https",
++    domain ? "gitlab.com",
++    name ? "source",
++    group ? null,
++    fetchSubmodules ? false,
++    leaveDotGit ? false,
++    deepClone ? false,
++    forceFetchGit ? false,
++    sparseCheckout ? [ ],
++    ... # For hash agility
++  }@args:
+ 
+-let
+-  slug = lib.concatStringsSep "/" ((lib.optional (group != null) group) ++ [ owner repo ]);
+-  escapedSlug = lib.replaceStrings [ "." "/" ] [ "%2E" "%2F" ] slug;
+-  escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] rev;
+-  passthruAttrs = removeAttrs args [ "protocol" "domain" "owner" "group" "repo" "rev" "fetchSubmodules" "forceFetchGit" "leaveDotGit" "deepClone" ];
++  let
++    slug = lib.concatStringsSep "/" (
++      (lib.optional (group != null) group)
++      ++ [
++        owner
++        repo
++      ]
++    );
++    escapedSlug = lib.replaceStrings [ "." "/" ] [ "%2E" "%2F" ] slug;
++    escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] rev;
++    passthruAttrs = removeAttrs args [
++      "protocol"
++      "domain"
++      "owner"
++      "group"
++      "repo"
++      "rev"
++      "fetchSubmodules"
++      "forceFetchGit"
++      "leaveDotGit"
++      "deepClone"
++    ];
+ 
+-  useFetchGit = fetchSubmodules || leaveDotGit || deepClone || forceFetchGit || (sparseCheckout != []);
+-  fetcher = if useFetchGit then fetchgit else fetchzip;
++    useFetchGit =
++      fetchSubmodules || leaveDotGit || deepClone || forceFetchGit || (sparseCheckout != [ ]);
++    fetcher = if useFetchGit then fetchgit else fetchzip;
+ 
+-  gitRepoUrl = "${protocol}://${domain}/${slug}.git";
++    gitRepoUrl = "${protocol}://${domain}/${slug}.git";
+ 
+-  fetcherArgs = (if useFetchGit then {
+-    inherit rev deepClone fetchSubmodules sparseCheckout leaveDotGit;
+-    url = gitRepoUrl;
+-  } else {
+-    url = "${protocol}://${domain}/api/v4/projects/${escapedSlug}/repository/archive.tar.gz?sha=${escapedRev}";
++    fetcherArgs =
++      (
++        if useFetchGit then
++          {
++            inherit
++              rev
++              deepClone
++              fetchSubmodules
++              sparseCheckout
++              leaveDotGit
++              ;
++            url = gitRepoUrl;
++          }
++        else
++          {
++            url = "${protocol}://${domain}/api/v4/projects/${escapedSlug}/repository/archive.tar.gz?sha=${escapedRev}";
+ 
+-    passthru = {
+-      inherit gitRepoUrl;
+-    };
+-  }) // passthruAttrs // { inherit name; };
+-in
++            passthru = {
++              inherit gitRepoUrl;
++            };
++          }
++      )
++      // passthruAttrs
++      // {
++        inherit name;
++      };
++  in
+ 
+-fetcher fetcherArgs // { meta.homepage = "${protocol}://${domain}/${slug}/"; inherit rev owner repo; }
++  fetcher fetcherArgs
++  // {
++    meta.homepage = "${protocol}://${domain}/${slug}/";
++    inherit rev owner repo;
++  }
+ )

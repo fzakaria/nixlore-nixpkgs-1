@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clerk: fix reference to wrapped binary in wrapper
-Date: Sun, 22 Dec 2024 14:19:34 +0000
-Message-ID: <367117.r2519639750@nixpkgs.nixlore.dev>
-In-Reply-To: <367117@nixpkgs.nixlore.dev>
-References: <367117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] watchman: family's executable scripts
+Date: Sun, 22 Dec 2024 14:20:03 +0000
+Message-ID: <367358.closed.1734877203@nixpkgs.nixlore.dev>
+In-Reply-To: <367358@nixpkgs.nixlore.dev>
+References: <367358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367117#pullrequestreview-2519639750
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367358
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Closed without merging.

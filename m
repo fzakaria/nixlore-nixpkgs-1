@@ -1,51 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] maintainers: Remove adisbladis as maintainer from some packages
-Date: Sun, 22 Dec 2024 23:00:48 +0000
-Message-ID: <367484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] paperlike-go: remove adisbladis as maintainer
+Date: Sun, 22 Dec 2024 23:00:49 +0000
+Message-ID: <367484.patch.4a35f2b7eb8a@nixpkgs.nixlore.dev>
+In-Reply-To: <367484@nixpkgs.nixlore.dev>
+References: <367484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367484/commits/4a35f2b7eb8a8ad8ca54fd1358d8805b620af9b2
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I'm removing myself as maintainer from packages that's not:
-- In the Emacs subsystem
-- I'm the upstream maintainer
-
-I've been feeling increasingly frustrated with nixpkgs & have decided to maintain packages I care about out-of-tree myself going forward.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/paperlike-go/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367484
-base-commit: 31942f20f4625ec1c7371a338527e75d3ab0c926
+diff --git a/pkgs/by-name/pa/paperlike-go/package.nix b/pkgs/by-name/pa/paperlike-go/package.nix
+index 025858992328..0818476a55f7 100644
+--- a/pkgs/by-name/pa/paperlike-go/package.nix
++++ b/pkgs/by-name/pa/paperlike-go/package.nix
+@@ -23,7 +23,7 @@ buildGoModule {
+     description = "Linux Go library and CLI utility to control a Dasung Paperlike display via I2C DDC";
+     homepage = "https://github.com/leoluk/paperlike-go";
+     license = lib.licenses.asl20;
+-    maintainers = [ lib.maintainers.adisbladis ];
++    maintainers = [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "paperlike-cli";
+   };

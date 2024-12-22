@@ -1,35 +1,146 @@
 From: "myypo" <nikirsmcgl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add myypo
-Date: Sun, 22 Dec 2024 21:25:21 +0000
-Message-ID: <367466.patch.29f2c03f1610@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] restate: init at 1.1.6
+Date: Sun, 22 Dec 2024 21:25:22 +0000
+Message-ID: <367466.patch.f837172930e0@nixpkgs.nixlore.dev>
 In-Reply-To: <367466@nixpkgs.nixlore.dev>
 References: <367466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367466/commits/29f2c03f1610d0f35ce8901db3ef6798d7982118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367466/commits/f837172930e0132e9cf8266bb63ba4e3ebaab8bb
 X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/re/restate/package.nix | 121 ++++++++++++++++++++++++++++
+ 1 file changed, 121 insertions(+)
+ create mode 100644 pkgs/by-name/re/restate/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b1246893c90b..6c292846f902 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15563,6 +15563,12 @@
-     githubId = 9636071;
-     name = "Myrl Hex";
-   };
-+  myypo = {
-+    email = "nikirsmcgl@gmail.com";
-+    github = "myypo";
-+    githubId = 110892040;
-+    name = "Mykyta Polchanov";
+diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
+new file mode 100644
+index 000000000000..efb80b0cf913
+--- /dev/null
++++ b/pkgs/by-name/re/restate/package.nix
+@@ -0,0 +1,121 @@
++{
++  lib,
++  stdenv,
++  testers,
++  versionCheckHook,
++  nix-update-script,
++  rustPlatform,
++  fetchFromGitHub,
++  protobuf,
++  restate,
++  pkg-config,
++  openssl,
++  perl,
++  cmake,
++  cacert,
++  rdkafka,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "restate";
++  version = "1.1.6";
++
++  src = fetchFromGitHub {
++    owner = "restatedev";
++    repo = "restate";
++    tag = "v${version}";
++    hash = "sha256-uDNPIL9Ox5rwWVzqWe74elHPGy6lSvWR1S7HsY6ATjc=";
 +  };
-   mzacho = {
-     email = "nixpkgs@martinzacho.net";
-     github = "mzacho";
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-z7VAKU4bi6pX2z4jCKWDfQt8FFLN7ugnW2LOy6IHz/w=";
++
++  env = {
++    PROTOC = lib.getExe protobuf;
++    PROTOC_INCLUDE = "${protobuf}/include";
++
++    VERGEN_GIT_COMMIT_DATE = "2024-12-23";
++    VERGEN_GIT_SHA = "v${version}";
++
++    # rustflags as defined in the upstream's .cargo/config.toml
++    RUSTFLAGS =
++      let
++        target = stdenv.hostPlatform.config;
++        targetFlags = rec {
++          build = [
++            "-C force-unwind-tables"
++            "-C debug-assertions"
++            "--cfg uuid_unstable"
++            "--cfg tokio_unstable"
++          ];
++
++          "aarch64-unknown-linux-gnu" = build ++ [
++            # Enable frame pointers to support Parca (https://github.com/parca-dev/parca-agent/pull/1805)
++            "-C force-frame-pointers=yes"
++          ];
++
++          "x86_64-unknown-linux-musl" = build ++ [
++            "-C link-self-contained=yes"
++          ];
++
++          "aarch64-unknown-linux-musl" = build ++ [
++            # Enable frame pointers to support Parca (https://github.com/parca-dev/parca-agent/pull/1805)
++            "-C force-frame-pointers=yes"
++            "-C link-self-contained=yes"
++          ];
++        };
++      in
++      lib.concatStringsSep " " (lib.attrsets.attrByPath [ target ] targetFlags.build targetFlags);
++
++    # Have to be set to dynamically link librdkafka
++    CARGO_FEATURE_DYNAMIC_LINKING = 1;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    openssl
++    perl
++    rustPlatform.bindgenHook
++    cmake
++  ];
++  buildInputs = [ rdkafka ];
++  nativeCheckInputs = [
++    cacert
++  ];
++
++  useNextest = true;
++  # Feature resolution seems to be failing due to this https://github.com/rust-lang/cargo/issues/7754
++  auditable = false;
++
++  __darwinAllowLocalNetworking = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    tests.restateCliVersion = testers.testVersion {
++      package = restate;
++      command = "restate --version";
++    };
++    tests.restateServerVersion = testers.testVersion {
++      package = restate;
++      command = "restate-server --version";
++    };
++    tests.restateCtlVersion = testers.testVersion {
++      package = restate;
++      command = "restatectl --version";
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Restate is a platform for developing distributed fault-tolerant applications.";
++    homepage = "https://restate.dev";
++    changelog = "https://github.com/restatedev/restate/releases/tag/v${version}";
++    mainProgram = "restate";
++    license = lib.licenses.bsl11;
++    maintainers = with lib.maintainers; [ myypo ];
++  };
++}

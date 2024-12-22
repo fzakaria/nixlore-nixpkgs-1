@@ -1,133 +1,54 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd: use new Darwin SDK pattern
-Date: Sun, 22 Dec 2024 01:01:26 +0000
-Message-ID: <367254.patch.53038c609fd3@nixpkgs.nixlore.dev>
-In-Reply-To: <367254@nixpkgs.nixlore.dev>
-References: <367254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] python313Packages.pyzmq: disable flaky tests
+Date: Sun, 22 Dec 2024 01:04:05 +0000
+Message-ID: <367255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367254/commits/53038c609fd344e585bb69bf2675477f1f9bc90c
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367255
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sd/package.nix  | 40 ++++++++++++++++++++++++++++++
- pkgs/tools/text/sd/default.nix  | 44 ---------------------------------
- pkgs/top-level/all-packages.nix |  4 ---
- 3 files changed, 40 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/sd/sd/package.nix
- delete mode 100644 pkgs/tools/text/sd/default.nix
+3 tests are marked as flaky and fail periodically on hydra, disable them. Alternatively, adding pytest-rerunfailures package will enable the tests to be rerun (they are marked as `rerun=3`) but just disable them all together.
 
-diff --git a/pkgs/by-name/sd/sd/package.nix b/pkgs/by-name/sd/sd/package.nix
-new file mode 100644
-index 000000000000..5734960eb074
---- /dev/null
-+++ b/pkgs/by-name/sd/sd/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  installShellFiles,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sd";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "chmln";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-hC4VKEgrAVuqOX7b24XhtrxrnJW5kmlX4E6QbY9H8OA=";
-+  };
-+
-+  cargoHash = "sha256-IhCuWCaSU7c7Tot4uvxE7oabY69wDLstuBN35OzkQcU=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installManPage gen/sd.1
-+
-+    installShellCompletion gen/completions/sd.{bash,fish}
-+    installShellCompletion --zsh gen/completions/_sd
-+  '';
-+
-+  meta = {
-+    description = "Intuitive find & replace CLI (sed alternative)";
-+    mainProgram = "sd";
-+    homepage = "https://github.com/chmln/sd";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      amar1729
-+      Br1ght0ne
-+    ];
-+  };
-+}
-diff --git a/pkgs/tools/text/sd/default.nix b/pkgs/tools/text/sd/default.nix
-deleted file mode 100644
-index 4469739ce162..000000000000
---- a/pkgs/tools/text/sd/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  rustPlatform,
--  installShellFiles,
--  Security,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "sd";
--  version = "1.0.0";
--
--  src = fetchFromGitHub {
--    owner = "chmln";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-hC4VKEgrAVuqOX7b24XhtrxrnJW5kmlX4E6QbY9H8OA=";
--  };
--
--  cargoHash = "sha256-IhCuWCaSU7c7Tot4uvxE7oabY69wDLstuBN35OzkQcU=";
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
--
--  postInstall = ''
--    installManPage gen/sd.1
--
--    installShellCompletion gen/completions/sd.{bash,fish}
--    installShellCompletion --zsh gen/completions/_sd
--  '';
--
--  meta = with lib; {
--    description = "Intuitive find & replace CLI (sed alternative)";
--    mainProgram = "sd";
--    homepage = "https://github.com/chmln/sd";
--    license = licenses.mit;
--    maintainers = with maintainers; [
--      amar1729
--      Br1ght0ne
--    ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0de88d9b682..da36bff117a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5124,10 +5124,6 @@ with pkgs;
- 
-   scfbuild = python3.pkgs.callPackage ../tools/misc/scfbuild { };
- 
--  sd = callPackage ../tools/text/sd {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
--
-   securefs = darwin.apple_sdk_11_0.callPackage ../tools/filesystems/securefs { };
- 
-   segger-jlink-headless = callPackage ../by-name/se/segger-jlink/package.nix { headless = true; };
+before:
+collected 364 items / 81 deselected / 1 skipped / 283 selected
+after:
+collected 364 items / 84 deselected / 1 skipped / 280 selected
+
+https://github.com/pytest-dev/pytest-rerunfailures
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367255
+base-commit: 5e4cd3d97a82472de5c8a1ba572b6777f824da65

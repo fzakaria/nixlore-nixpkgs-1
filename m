@@ -1,47 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241218 -> 1.0.2.20241221
-Date: Sun, 22 Dec 2024 09:15:50 +0000
-Message-ID: <367316.c2558388217@nixpkgs.nixlore.dev>
-In-Reply-To: <367316@nixpkgs.nixlore.dev>
-References: <367316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.18.17 -> 1.18.19
+Date: Sun, 22 Dec 2024 09:17:05 +0000
+Message-ID: <367273.r2519581977@nixpkgs.nixlore.dev>
+In-Reply-To: <367273@nixpkgs.nixlore.dev>
+References: <367273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367316#issuecomment-2558388217
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367273#pullrequestreview-2519581977
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 367316`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.checkdmarc
-- python311Packages.checkdmarc.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

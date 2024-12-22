@@ -1,12 +1,12 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] carburetor: init at 5.0.0
-Date: Sun, 22 Dec 2024 15:49:30 +0000
-Message-ID: <309642.rc1894976306@nixpkgs.nixlore.dev>
+Date: Sun, 22 Dec 2024 15:53:17 +0000
+Message-ID: <309642.rc1894977217@nixpkgs.nixlore.dev>
 In-Reply-To: <309642.rc1894972815@nixpkgs.nixlore.dev>
 References: <309642@nixpkgs.nixlore.dev> <309642.rc1894972815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1894976306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1894977217
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Oh wait no, there was another patch for tractor (you've deleted it?), it fixed that issue.
-
-This patch fixes `no locale found` error
+https://github.com/flathub/io.frama.tractor.carburetor/issues/24

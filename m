@@ -1,17 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libportal: 0.8.1 -> 0.9.0
-Date: Sun, 22 Dec 2024 13:10:57 +0000
-Message-ID: <367292.c2558452074@nixpkgs.nixlore.dev>
-In-Reply-To: <367292@nixpkgs.nixlore.dev>
-References: <367292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Remove knedlsepp
+Date: Sun, 22 Dec 2024 13:11:07 +0000
+Message-ID: <367368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367292#issuecomment-2558452074
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367368
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flatpak/libportal/releases/tag/0.9.0 looks okay.
+I haven't been doing much maintenance in the last couple of years really, so this is long overdue. I still run NixOS on all my computers and greatly appreciate the time that the *real* maintainers put into it. Thank you! ❤️
+I'm hoping to be able to contribute again at some point down the line.
 
-Why include unrelatted xdg-desktop-portal, though?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367368
+base-commit: 0648922aafec5eeb99e610b07fa1781a4ef49d1b

@@ -1,36 +1,34 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/31] perlPackages.MailDKIM: add missing CryptX dependency (#366744)
-Date: Sun, 22 Dec 2024 15:15:55 +0000
-Message-ID: <367391.patch.c07b1fc1ba9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/31] php82: 8.2.26 -> 8.2.27
+Date: Sun, 22 Dec 2024 15:15:56 +0000
+Message-ID: <367391.patch.24deb3679f74@nixpkgs.nixlore.dev>
 In-Reply-To: <367391@nixpkgs.nixlore.dev>
 References: <367391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367391/commits/c07b1fc1ba9a4be8faff2eb39d3eaac3dcb21824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367391/commits/24deb3679f74062aeb64f130ed63c1e9b3ba6111
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've been getting `Can't locate Crypt/PK/Ed25519.pm in @INC` when
-trying to `use Mail::DKIM::PrivateKey`. This is especially critical as
-this crashed our sympa instance.
-
-(cherry picked from commit 8f85b83ec497f83ad2d5aeb0acedd7bf34062e44)
+(cherry picked from commit 213d47367cf094c9afc6ef22659990d24b87b708)
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/php/8.2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3807ca8cf693..187f9b0d229a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -15012,7 +15012,7 @@ with self; {
-       url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DKIM-1.20230911.tar.gz";
-       hash = "sha256-kecxcoK3JM+9LJtuZjDvFDKISLb8UgPv1w3sL7hyaMo=";
-     };
--    propagatedBuildInputs = [ CryptOpenSSLRSA MailAuthenticationResults MailTools NetDNS ];
-+    propagatedBuildInputs = [ CryptOpenSSLRSA CryptX MailAuthenticationResults MailTools NetDNS ];
-     doCheck = false; # tries to access the domain name system
-     buildInputs = [ NetDNSResolverMock TestRequiresInternet YAMLLibYAML ];
-     meta = {
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index 6f80ac7be89d..fda72fbfcd02 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
+@@ -4,8 +4,8 @@ let
+   base = callPackage ./generic.nix (
+     _args
+     // {
+-      version = "8.2.26";
+-      hash = "sha256-vlfDR9RRyQW8tDNoMqhk2ZKN0OIJibhycF/qC6ZHbGs=";
++      version = "8.2.27";
++      hash = "sha256-blfbr3aafz3rTw9IuMU15nHMChgCLtf2/yO1DpQdS2A=";
+     }
+   );
+ in

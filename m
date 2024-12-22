@@ -1,12 +1,12 @@
 From: "rodfersou" <rodfersou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] whisper-cpp: add ROCm and Vulkan support, rename from openai-whisper-cpp
-Date: Sun, 22 Dec 2024 08:04:46 +0000
-Message-ID: <365033.rc1894832207@nixpkgs.nixlore.dev>
-In-Reply-To: <365033.patch.89de5a96e49a@nixpkgs.nixlore.dev>
-References: <365033@nixpkgs.nixlore.dev> <365033.patch.89de5a96e49a@nixpkgs.nixlore.dev>
+Date: Sun, 22 Dec 2024 08:05:07 +0000
+Message-ID: <365033.rc1894832304@nixpkgs.nixlore.dev>
+In-Reply-To: <365033.rc1894832207@nixpkgs.nixlore.dev>
+References: <365033@nixpkgs.nixlore.dev> <365033.rc1894832207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365033#discussion_r1894832207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365033#discussion_r1894832304
 X-GitHub-Login: rodfersou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      (cmakeFeature "CMAKE_C_FLAGS" "-D__ARM_FEATURE_DOTPROD=1")
 > +      (cmakeBool "LLAMA_METAL_EMBED_LIBRARY" true)
 
-```suggestion
-      (cmakeBool "WHISPER_METAL_EMBED_LIBRARY" true)
-```
+@aviallon this should fix for OSX

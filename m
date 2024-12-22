@@ -1,38 +1,41 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vikunja: 0.24.5 -> 0.24.6
+Subject: [PATCH 1/1] exegol: 4.3.8 -> 4.3.9
 Date: Sun, 22 Dec 2024 21:30:27 +0000
-Message-ID: <367467.patch.4b6fc85c858c@nixpkgs.nixlore.dev>
-In-Reply-To: <367467@nixpkgs.nixlore.dev>
-References: <367467@nixpkgs.nixlore.dev>
+Message-ID: <367468.patch.72da18ac1a42@nixpkgs.nixlore.dev>
+In-Reply-To: <367468@nixpkgs.nixlore.dev>
+References: <367468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367467/commits/4b6fc85c858c5a5864c4054a7930001dd00f47a0
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367468/commits/72da18ac1a4276efbe9a782c2f3139048ebbe874
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://vikunja.io/changelog/vikunja-v0.24.6-was-released
+(cherry picked from commit 4c38c23dd89b442a16da17478fec7cc3e8bf7f34)
 ---
- pkgs/by-name/vi/vikunja/package.nix | 4 ++--
+ pkgs/by-name/ex/exegol/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index 421a8d52d333..7948d5aa5e35 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
+index f2ff02334168..5a1b997d84ea 100644
+--- a/pkgs/by-name/ex/exegol/package.nix
++++ b/pkgs/by-name/ex/exegol/package.nix
+@@ -6,7 +6,7 @@
  }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "exegol";
+-  version = "4.3.8";
++  version = "4.3.9";
+   format = "setuptools";
  
- let
--  version = "0.24.5";
-+  version = "0.24.6";
-   src = fetchFromGitHub {
-     owner = "go-vikunja";
-     repo = "vikunja";
-     rev = "v${version}";
--    hash = "sha256-P5H+NfjE8wTmPD1VOI72hPi2DlDb4pCyq0nphK1VGK0=";
-+    hash = "sha256-yUUZ6gPI2Bte36HzfUE6z8B/I1NlwWDSJA2pwkuzd34=";
+   # Project has no unit tests
+@@ -26,7 +26,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-x2kIQOwbokJ0/uOafWZp0X67FmuEjF0WvI4D4jCLWnk=";
++    hash = "sha256-CoPQMEk8eagYU/TfaPAM6ItfSCZbrvzUww8H9ND8VUk=";
    };
  
-   frontend = stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {

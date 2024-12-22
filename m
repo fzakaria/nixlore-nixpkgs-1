@@ -1,149 +1,92 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] Continue to unship knotes
-Date: Sun, 22 Dec 2024 16:28:13 +0000
-Message-ID: <367400.patch.a76ab407bf2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] print-manager removed in 24.02
+Date: Sun, 22 Dec 2024 16:28:14 +0000
+Message-ID: <367400.patch.67b9819d4e3b@nixpkgs.nixlore.dev>
 In-Reply-To: <367400@nixpkgs.nixlore.dev>
 References: <367400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367400/commits/a76ab407bf2d600709db2dedfd460900d7b719f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367400/commits/67b9819d4e3b1724d92cf97bc54d4c34a836751f
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://community.kde.org/KDE_Gear/24.02_Release_notes
 ---
- pkgs/applications/kde/knotes.nix  | 85 -------------------------------
- pkgs/applications/kde/kontact.nix |  2 -
- pkgs/kde/generated/projects.json  |  6 ---
- 3 files changed, 93 deletions(-)
- delete mode 100644 pkgs/applications/kde/knotes.nix
+ pkgs/applications/kde/default.nix       |  1 -
+ pkgs/applications/kde/print-manager.nix | 53 -------------------------
+ 2 files changed, 54 deletions(-)
+ delete mode 100644 pkgs/applications/kde/print-manager.nix
 
-diff --git a/pkgs/applications/kde/knotes.nix b/pkgs/applications/kde/knotes.nix
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index ec7a638ead54..49660b67e6f0 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -233,7 +233,6 @@ let
+       pim-data-exporter = callPackage ./pim-data-exporter.nix {};
+       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
+       pimcommon = callPackage ./pimcommon.nix {};
+-      print-manager = callPackage ./print-manager.nix {};
+       rocs = callPackage ./rocs.nix {};
+       skanlite = callPackage ./skanlite.nix {};
+       skanpage = callPackage ./skanpage.nix {};
+diff --git a/pkgs/applications/kde/print-manager.nix b/pkgs/applications/kde/print-manager.nix
 deleted file mode 100644
-index cf8bf1658bb7..000000000000
---- a/pkgs/applications/kde/knotes.nix
+index 5b213cc914ee..000000000000
+--- a/pkgs/applications/kde/print-manager.nix
 +++ /dev/null
-@@ -1,85 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
--  lib,
 -  mkDerivation,
+-  lib,
 -  extra-cmake-modules,
--  kdoctools,
--  kcompletion,
+-  cups,
+-  ki18n,
 -  kconfig,
 -  kconfigwidgets,
--  kcoreaddons,
--  kcrash,
 -  kdbusaddons,
--  kdnssd,
--  kglobalaccel,
 -  kiconthemes,
--  kitemmodels,
--  kitemviews,
 -  kcmutils,
--  knewstuff,
+-  kio,
 -  knotifications,
--  knotifyconfig,
--  kparts,
--  ktextwidgets,
 -  kwidgetsaddons,
 -  kwindowsystem,
--  grantlee,
--  grantleetheme,
--  qtx11extras,
--  akonadi,
--  akonadi-notes,
--  akonadi-search,
--  kcalutils,
--  kontactinterface,
--  libkdepim,
--  kmime,
--  pimcommon,
--  kpimtextedit,
--  kcalendarcore,
+-  kitemviews,
+-  plasma-framework,
+-  qtdeclarative,
 -}:
 -
 -mkDerivation {
--  pname = "knotes";
--  nativeBuildInputs = [
--    extra-cmake-modules
--    kdoctools
--  ];
+-  pname = "print-manager";
+-  meta = {
+-    license = [ lib.licenses.gpl2 ];
+-    maintainers = [ lib.maintainers.ttuegel ];
+-  };
+-  nativeBuildInputs = [ extra-cmake-modules ];
 -  buildInputs = [
--    kcompletion
+-    cups
+-    ki18n
+-  ];
+-  propagatedBuildInputs = [
 -    kconfig
 -    kconfigwidgets
--    kcoreaddons
--    kcrash
 -    kdbusaddons
--    kdnssd
--    kglobalaccel
 -    kiconthemes
--    kitemmodels
--    kitemviews
 -    kcmutils
--    knewstuff
 -    knotifications
--    knotifyconfig
--    kparts
--    ktextwidgets
 -    kwidgetsaddons
+-    kitemviews
+-    kio
 -    kwindowsystem
--    grantlee
--    grantleetheme
--    qtx11extras
--    akonadi
--    akonadi-notes
--    kcalutils
--    kontactinterface
--    libkdepim
--    kmime
--    pimcommon
--    kpimtextedit
--    akonadi-search
--    kcalendarcore
+-    plasma-framework
+-    qtdeclarative
 -  ];
--  meta = with lib; {
--    homepage = "https://apps.kde.org/knotes/";
--    description = "Popup notes";
--    license = licenses.gpl2Plus;
--  };
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-  # Fix build with cups deprecations etc.
+-  # See: https://github.com/NixOS/nixpkgs/issues/73334
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations -Wno-error=format-security";
 -}
-diff --git a/pkgs/applications/kde/kontact.nix b/pkgs/applications/kde/kontact.nix
-index 7923157c96f4..0625b7b5ea0b 100644
---- a/pkgs/applications/kde/kontact.nix
-+++ b/pkgs/applications/kde/kontact.nix
-@@ -20,7 +20,6 @@
-   akregator,
-   kaddressbook,
-   kmail,
--  knotes,
-   korganizer,
-   zanshin,
- }:
-@@ -59,7 +58,6 @@ mkDerivation {
-     akregator
-     kaddressbook
-     kmail
--    knotes
-     korganizer
-     zanshin
-   ];
-diff --git a/pkgs/kde/generated/projects.json b/pkgs/kde/generated/projects.json
-index 6bbdc87b3ef2..240b97f6b81e 100644
---- a/pkgs/kde/generated/projects.json
-+++ b/pkgs/kde/generated/projects.json
-@@ -3077,12 +3077,6 @@
-     "project_path": "playground/office/knipptasch",
-     "repo_path": "office/knipptasch"
-   },
--  "knotes": {
--    "description": "Note-taking application",
--    "name": "knotes",
--    "project_path": "kde/pim/knotes",
--    "repo_path": "pim/knotes"
--  },
-   "knotifications": {
-     "description": "KNotifications",
-     "name": "knotifications",

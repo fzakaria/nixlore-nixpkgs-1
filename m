@@ -1,21 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.easee: init at 0.9.67
-Date: Sun, 22 Dec 2024 16:07:41 +0000
-Message-ID: <367381.rc1894981387@nixpkgs.nixlore.dev>
-In-Reply-To: <367381.patch.6ce4aaa6e831@nixpkgs.nixlore.dev>
-References: <367381@nixpkgs.nixlore.dev> <367381.patch.6ce4aaa6e831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] angie: 1.7.0 -> 1.8.0
+Date: Sun, 22 Dec 2024 16:10:42 +0000
+Message-ID: <367398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367381#discussion_r1894981387
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/easee/package.nix b/pkgs/servers/home-assistant/custom-components/easee/package.nix
-> @@ -0,0 +1,33 @@
-> +{
+Bot-based backport to `release-24.11`, triggered by a label in #366780.
 
-Shouldn't this be added to some kind of package list
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-AFAIK the only exception is `pkgs/by-name`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367398
+base-commit: b784f0f275ff982ac55d4d2cbd181b710c4fd0a5

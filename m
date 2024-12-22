@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.json-repair: 0.30.3 -> 0.32.0
-Date: Sun, 22 Dec 2024 02:47:04 +0000
-Message-ID: <367274.patch.71b40b68cbee@nixpkgs.nixlore.dev>
-In-Reply-To: <367274@nixpkgs.nixlore.dev>
-References: <367274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drm_info: fix cross compilation, set strictDeps
+Date: Sun, 22 Dec 2024 02:57:00 +0000
+Message-ID: <367147.r2519538467@nixpkgs.nixlore.dev>
+In-Reply-To: <367147@nixpkgs.nixlore.dev>
+References: <367147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367274/commits/71b40b68cbee8833f9fd3b7abbf43b5d0c843508
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367147#pullrequestreview-2519538467
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/json-repair/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/json-repair/default.nix b/pkgs/development/python-modules/json-repair/default.nix
-index 4a4316d5fe72..a99720cce80d 100644
---- a/pkgs/development/python-modules/json-repair/default.nix
-+++ b/pkgs/development/python-modules/json-repair/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "json-repair";
--  version = "0.30.3";
-+  version = "0.32.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mangiucugna";
-     repo = "json_repair";
-     tag = "v${version}";
--    hash = "sha256-8EHrI+Z9SempjiBwCeLlskA7FPOhYbi0WHevi7ewlrY=";
-+    hash = "sha256-js2XTplrRZyyVHztA3yGicdjfBFNoUTvjzT/U2NESWQ=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

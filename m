@@ -1,51 +1,61 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.daikin_onecta: init at 4.2.2
-Date: Sun, 22 Dec 2024 11:18:35 +0000
-Message-ID: <367349.patch.edb4af37d9ea@nixpkgs.nixlore.dev>
-In-Reply-To: <367349@nixpkgs.nixlore.dev>
-References: <367349@nixpkgs.nixlore.dev>
+Subject: perlPackages.ImageExifTool: missing Brotli support
+Date: Sun, 22 Dec 2024 11:18:44 +0000
+Message-ID: <367350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367349/commits/edb4af37d9ea56a28bdf9912d179d0fee475f96b
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367350
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../daikin_onecta/package.nix                 | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+## Describe the bug
 
-diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-new file mode 100644
-index 000000000000..c914a1f02079
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "jwillemsen";
-+  domain = "daikin_onecta";
-+  version = "4.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "jwillemsen";
-+    repo = "daikin_onecta";
-+    tag = "v${version}";
-+    hash = "sha256-kjFBy+Nq9aQSsmvzWT2Wy/BwMpyd8GdgSXIrp44cMnA=";
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/jwillemsen/daikin_onecta/tag/v${version}";
-+    description = "Home Assistant Integration for devices supported by the Daikin Onecta App";
-+    homepage = "https://github.com/jwillemsen/daikin_onecta";
-+    maintainers = with lib.maintainers; [ dandellion ];
-+    license = lib.licenses.gpl3Only;
-+  };
-+}
+exiftool is missing `IO::Uncompress::Brotli`. This means it can't read Brotli-compressed metadata, as is the case in e.g. JPEG XL.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. run `exiftool` on a JPEG XL file with XMP metadata
+```
+$ exiftool test.jxl 
+[...]
+Warning                         : Install IO::Uncompress::Brotli to decode Brotli-compressed metadata
+[...]
+```
+## Expected behavior
+exiftool should be able to read Brotli-compressed metadata.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.4, NixOS, 25.05 (Warbler), 25.05beta721821.3566ab724667`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+## Notify maintainers
+@kiloreux
+@anthonyroussel
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367350

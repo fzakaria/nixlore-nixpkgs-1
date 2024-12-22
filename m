@@ -1,63 +1,37 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/tests/nextcloud: fix redis cache non empty tests
-Date: Sun, 22 Dec 2024 19:14:21 +0000
-Message-ID: <367433.patch.549d8a6d44b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/nextcloud: document systemd credentials as a backwards incompatible change in the 25.05 release notes
+Date: Sun, 22 Dec 2024 19:14:22 +0000
+Message-ID: <367433.patch.8583a0de6f3d@nixpkgs.nixlore.dev>
 In-Reply-To: <367433@nixpkgs.nixlore.dev>
 References: <367433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433/commits/549d8a6d44b9a4462428c932286a9c16b7975f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433/commits/8583a0de6f3d57e4fc2d64b59de1ccdb7ee3301e
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch changes the implementation of the subtests to
-check for redis' cache being non empty to only run redis-cli
-and jq in a shell and assert the returned length in python.
+This patch adds a release note entry to the 25.05 release
+about the use of systemd credentials to read in secrets.
 
-This fixes jq "len" simply not compiling and makes sure
-regressions get noticed.
+It's part of the backward incompatibilities section as
+changes to the behavior of `nextcloud-occ` might break
+existing scripts.
 ---
- nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix | 4 +++-
- nixos/tests/nextcloud/with-postgresql-and-redis.nix          | 5 ++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-index 0ca4eab2c6e9..40d231c21cac 100644
---- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-+++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-@@ -102,7 +102,9 @@ runTest (
-     test-helpers.extraTests = ''
-       with subtest("non-empty redis cache"):
-           # redis cache should not be empty
--          nextcloud.fail('test 0 -lt "$(redis-cli --pass secret --json KEYS "*" | jq "len")"')
-+          assert nextcloud.succeed('redis-cli --pass secret --json KEYS "*" | jq length').strip() != "0", """
-+            redis-cli for keys * returned 0 entries
-+          """
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index cb005a1e9b96..01ebcaa15533 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -216,6 +216,8 @@
  
-       with subtest("notify-push"):
-           client.execute("${lib.getExe pkgs.nextcloud-notify_push.passthru.test_client} http://nextcloud ${config.adminuser} ${config.adminpass} >&2 &")
-diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-index 99708f9a8db4..520aedf5688f 100644
---- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-+++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-@@ -29,6 +29,7 @@ runTest (
-           ...
-         }:
-         {
-+          environment.systemPackages = [ pkgs.jq ];
-           services.nextcloud = {
-             caching = {
-               apcu = false;
-@@ -73,7 +74,9 @@ runTest (
+ - `hardware.pulseaudio` has been renamed to `services.pulseaudio`.  The deprecated option names will continue to work, but causes a warning.
  
-       with subtest("Redis is used for caching"):
-           # redis cache should not be empty
--          nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
-+          assert nextcloud.succeed('redis-cli --json KEYS "*" | jq length').strip() != "0", """
-+            redis-cli for keys * returned 0 entries
-+          """
++- `services.nextcloud` now uses systemd's credential mechanism to read in secret files. The `nextcloud-occ` wrapper script implements this using `systemd-run`, as such it now also requires root privileges or `$CREDENTIALS_DIRECTORY` set where running it as user `nextcloud` was enough previously.
++
+ - `minetest` has been renamed to `luanti` to match the upstream name change but aliases have been added. The new name hasn't resulted in many changes as of yet but older references to minetest should be sunset. See the [new name announcement](https://blog.minetest.net/2024/10/13/Introducing-Our-New-Name/) for more details.
  
-       with subtest("No code is returned when requesting PHP files (regression test)"):
-           nextcloud.fail("curl -f http://nextcloud/nix-apps/notes/lib/AppInfo/Application.php")
+ - `racket_7_9` has been removed, as it is insecure. It is recommended to use Racket 8 instead.

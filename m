@@ -1,45 +1,54 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuifimanager: 5.0.0 -> 5.0.5
-Date: Sun, 22 Dec 2024 20:48:31 +0000
-Message-ID: <367449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuifimanager: 5.0.0 -> 5.0.5
+Date: Sun, 22 Dec 2024 20:48:32 +0000
+Message-ID: <367449.patch.8ebe7c94579e@nixpkgs.nixlore.dev>
+In-Reply-To: <367449@nixpkgs.nixlore.dev>
+References: <367449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367449/commits/8ebe7c94579e9d60a96aae75c260fd14a784c0a9
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tu/tuifimanager/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367449
-base-commit: 49fffe9d1f53d080b6074c3c149adcdbffa8b962
+diff --git a/pkgs/by-name/tu/tuifimanager/package.nix b/pkgs/by-name/tu/tuifimanager/package.nix
+index d38c9772fa99..52f2f1efdfd1 100644
+--- a/pkgs/by-name/tu/tuifimanager/package.nix
++++ b/pkgs/by-name/tu/tuifimanager/package.nix
+@@ -21,21 +21,24 @@ lib.throwIf (enableDragAndDrop && !hasDndSupport)
+   python3.pkgs.buildPythonApplication
+   rec {
+     pname = "tuifimanager";
+-    version = "5.0.0";
+-    format = "pyproject";
++    version = "5.0.5";
++
++    pyproject = true;
+ 
+     src = fetchFromGitHub {
+       owner = "GiorgosXou";
+       repo = "TUIFIManager";
+       rev = "v.${version}";
+-      hash = "sha256-2yYD1YFGoN0uj3HzcYxEs3zbwfUIDLLzvfTcZILx5h4=";
++      hash = "sha256-KwyRGNT3o/Ww+szBI+MmMMw5ZaSPT+G3xJIw5g9iBKo=";
+     };
+ 
++    build-system = with python3.pkgs; [
++      setuptools
++      setuptools-scm
++    ];
++
+     nativeBuildInputs =
+-      [
+-        python3.pkgs.setuptools
+-        python3.pkgs.setuptools-scm
+-      ]
++      [ ]
+       ++ (lib.optionals enableDragAndDrop [
+         qt6.wrapQtAppsHook
+         makeWrapper

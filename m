@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hebg: init 0.2.4
-Date: Sat, 21 Dec 2024 14:44:10 +0000
-Message-ID: <335566.merged.1734792250@nixpkgs.nixlore.dev>
-In-Reply-To: <335566@nixpkgs.nixlore.dev>
-References: <335566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvc5: add patches for CVE-2024-37794 & CVE-2024-37795
+Date: Sun, 22 Dec 2024 12:27:22 +0000
+Message-ID: <335628.c2558439214@nixpkgs.nixlore.dev>
+In-Reply-To: <335628@nixpkgs.nixlore.dev>
+References: <335628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335566
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335628#issuecomment-2558439214
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4041419f5166c5751cf7d30fd6e8727df028cd6e.
+I assume there is not going to happen anything anymore in the last week of 24.05 support here, so closing. Please re-open if you plan otherwise.

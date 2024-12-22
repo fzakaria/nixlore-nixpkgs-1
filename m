@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_coqPackages.compcert:_?= =?utf-8?q?3.14_=E2=86=92_3.15?=
-Date: Sun, 22 Dec 2024 12:18:53 +0000
-Message-ID: <366887.merged.1734869933@nixpkgs.nixlore.dev>
-In-Reply-To: <366887@nixpkgs.nixlore.dev>
-References: <366887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
+Date: Sun, 22 Dec 2024 12:20:31 +0000
+Message-ID: <367042.rc1894911608@nixpkgs.nixlore.dev>
+In-Reply-To: <367042.patch.5c64b8de060a@nixpkgs.nixlore.dev>
+References: <367042@nixpkgs.nixlore.dev> <367042.patch.5c64b8de060a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894911608
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 30c5abf7a922b841fb564677c5ffeaf4ae03660b.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9699,6 +9699,12 @@
+>      githubId = 36667224;
+>      name = "Yingchi Long";
+>    };
+> +  IncredibleLaser = {
+> +    github = "IncredibleLaser";
+> +    githubID = 45564436;
+
+needs to be githubId

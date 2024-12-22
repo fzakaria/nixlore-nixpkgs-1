@@ -1,59 +1,45 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 0-unstable-2024-12-07 -> 0-unstable-2024-12-15
-Date: Sun, 22 Dec 2024 09:11:46 +0000
-Message-ID: <367058.c2558387134@nixpkgs.nixlore.dev>
-In-Reply-To: <367058@nixpkgs.nixlore.dev>
-References: <367058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/fcitx5: handle multi-line string and escape in quickPhrase
+Date: Sun, 22 Dec 2024 09:12:00 +0000
+Message-ID: <367332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367058#issuecomment-2558387134
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367332
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't start for me because python312Packages.grpcio is only at 1.67.0 but exo requires 1.68.0 per https://github.com/exo-explore/exo/blob/main/setup.py#L11
-```
-Traceback (most recent call last):
-  File "/nix/store/myjgr9q43c2sgb9hy4n8ahfqg5lv0v50-exo-0-unstable-2024-12-15/bin/.exo-wrapped", line 6, in <module>
-    from exo.main import run
-  File "/nix/store/myjgr9q43c2sgb9hy4n8ahfqg5lv0v50-exo-0-unstable-2024-12-15/lib/python3.12/site-packages/exo/main.py", line 21, in <module>
-    from exo.networking.grpc.grpc_server import GRPCServer
-  File "/nix/store/myjgr9q43c2sgb9hy4n8ahfqg5lv0v50-exo-0-unstable-2024-12-15/lib/python3.12/site-packages/exo/networking/grpc/grpc_server.py", line 7, in <module>
-    from . import node_service_pb2_grpc
-  File "/nix/store/myjgr9q43c2sgb9hy4n8ahfqg5lv0v50-exo-0-unstable-2024-12-15/lib/python3.12/site-packages/exo/networking/grpc/node_service_pb2_grpc.py", line 19, in <module>
-    raise RuntimeError(
-RuntimeError: The grpc package installed is at version 1.67.0, but the generated code in node_service_pb2_grpc.py depends on grpcio>=1.68.0. Please upgrade your grpc module to grpcio>=1.68.0 or downgrade your generated code using grpcio-tools<=1.67.0.
-```
-EDIT: I was able to get exo to run with the following modification to https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ex/exo/package.nix
-```diff
-diff -u package.nix package-exo.nix 
---- package.nix 2024-12-22 04:32:48.715088934 -0500
-+++ package-exo.nix     2024-12-22 04:33:23.871374706 -0500
-@@ -5,6 +5,25 @@
-   python3Packages,
-   unstableGitUpdater,
- }:
-+let
-+  grpcio = python3Packages.grpcio.overridePythonAttrs (old: rec {
-+    version = "1.68.0";
-+    src = python3Packages.fetchPypi {
-+      pname = "grpcio";
-+      inherit version;
-+      sha256 = "sha256-fnSD05tKT925kGZx6eohqq1PAxzfw0n+x2vfoeQEVDo=";
-+    };
-+  });
-+  grpcio-tools = python3Packages.grpcio.overridePythonAttrs (old: rec {
-+    version = "1.68.0";
-+    buildInputs = [ grpcio ];
-+    src = python3Packages.fetchPypi {
-+      pname = "grpcio_tools";
-+      inherit version;
-+      sha256 = "sha256-c3gE7CIl3UzCfmM7TKDpY7B5UWG/Z4KF+rZYbpF/2Gc="; 
-+    };
-+  });
-+in
- python3Packages.buildPythonApplication {
-   pname = "exo";
-   version = "0-unstable-2024-12-15";
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367332
+base-commit: ae8c150a06453bc4304150936072e868a1b1cc2f

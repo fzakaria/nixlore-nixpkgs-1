@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pkgs/top-level/config.nix: nixfmt, declare options
-Date: Sat, 21 Dec 2024 21:58:09 +0000
-Message-ID: <330753.c2558250869@nixpkgs.nixlore.dev>
-In-Reply-To: <330753@nixpkgs.nixlore.dev>
-References: <330753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgs/top-level/release.nix: enable pkgsLLVM
+Date: Sun, 22 Dec 2024 06:59:43 +0000
+Message-ID: <330567.rc1894813510@nixpkgs.nixlore.dev>
+In-Reply-To: <330567.rc1861306881@nixpkgs.nixlore.dev>
+References: <330567@nixpkgs.nixlore.dev> <330567.rc1861306881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753#issuecomment-2558250869
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330567#discussion_r1894813510
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -68,6 +68,9 @@ jobs:
+>      strategy:
+>        matrix:
+>          system: ${{ fromJSON(needs.attrs.outputs.systems) }}
+> +        subpackages:
+> +          - null
+> +          - pkgsLLVM
 
-https://discourse.nixos.org/t/community-team-updates/56458/11
+I've dropped this change

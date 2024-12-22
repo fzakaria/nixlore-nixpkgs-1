@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneanime: 1.3.6 -> 1.3.7
-Date: Sun, 22 Dec 2024 18:04:31 +0000
-Message-ID: <365952.c2558540619@nixpkgs.nixlore.dev>
-In-Reply-To: <365952@nixpkgs.nixlore.dev>
-References: <365952@nixpkgs.nixlore.dev>
+Subject: Re: godot_4-mono : dotnet-sdk_6 is EOL (marked insecure)
+Date: Sun, 22 Dec 2024 18:27:10 +0000
+Message-ID: <365975.c2558548285@nixpkgs.nixlore.dev>
+In-Reply-To: <365975@nixpkgs.nixlore.dev>
+References: <365975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365952#issuecomment-2558540619
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365975#issuecomment-2558548285
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> It certainly would be an option, however, it'd be overwritten on the next fetch-deps run.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4991
+It won't be if you remove `dotnet-sdk_6.packages` from the build inputs.  In that case `fetch-deps` will add them.
+
+In the past we've discussed breaking down `dotnet-sdk.packages` into either individual packages, or logically based on what's used for certain operations (targeting, publishing, AOT, etc).  This is a good example of something where pulling in all the packages is overkill.

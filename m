@@ -1,24 +1,41 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
-Date: Sun, 22 Dec 2024 12:20:31 +0000
-Message-ID: <367042.rc1894911608@nixpkgs.nixlore.dev>
-In-Reply-To: <367042.patch.5c64b8de060a@nixpkgs.nixlore.dev>
-References: <367042@nixpkgs.nixlore.dev> <367042.patch.5c64b8de060a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.11] element-desktop: 1.11.87 -> 1.11.89, element-{web,desktop}: move to pkgs/by-name, format
+Date: Sun, 22 Dec 2024 12:23:33 +0000
+Message-ID: <367004.c2558438122@nixpkgs.nixlore.dev>
+In-Reply-To: <367004@nixpkgs.nixlore.dev>
+References: <367004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894911608
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367004#issuecomment-2558438122
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9699,6 +9699,12 @@
->      githubId = 36667224;
->      name = "Yingchi Long";
->    };
-> +  IncredibleLaser = {
-> +    github = "IncredibleLaser";
-> +    githubID = 45564436;
+## `nixpkgs-review` result
 
-needs to be githubId
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367004`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- element-web (element-web-unwrapped)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- element-web (element-web-unwrapped)

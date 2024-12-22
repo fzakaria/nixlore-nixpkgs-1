@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Tombert" <Tombert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ord: 0.21.3 -> 0.22.0
-Date: Sun, 22 Dec 2024 06:07:33 +0000
-Message-ID: <366429.c2558344659@nixpkgs.nixlore.dev>
-In-Reply-To: <366429@nixpkgs.nixlore.dev>
-References: <366429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bigpemu: init at 1.17
+Date: Sun, 22 Dec 2024 06:07:51 +0000
+Message-ID: <366367.rc1894798928@nixpkgs.nixlore.dev>
+In-Reply-To: <366367.rc1894796826@nixpkgs.nixlore.dev>
+References: <366367@nixpkgs.nixlore.dev> <366367.rc1894796826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366429#issuecomment-2558344659
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366367#discussion_r1894798928
+X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1440,6 +1440,9 @@ with pkgs;
+>  
+>    winetricks = callPackage ../applications/emulators/wine/winetricks.nix { };
+>  
+> +  bigpemu = callPackage ../by-name/bi/bigpemu/package.nix {
+> +    buildFHSUserEnv = buildFHSEnv;
+> +  };
+
+Artifact of before I realized I needed to do the by-name. Updated.

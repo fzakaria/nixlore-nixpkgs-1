@@ -1,22 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.llvm: Relax replace-fail in tests
-Date: Sat, 21 Dec 2024 23:13:21 +0000
-Message-ID: <366358.rc1894701040@nixpkgs.nixlore.dev>
-In-Reply-To: <366358.rc1894696263@nixpkgs.nixlore.dev>
-References: <366358@nixpkgs.nixlore.dev> <366358.rc1894696263@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Grayjay Desktop
+Date: Sun, 22 Dec 2024 02:14:36 +0000
+Message-ID: <366543.c2558302404@nixpkgs.nixlore.dev>
+In-Reply-To: <366543@nixpkgs.nixlore.dev>
+References: <366543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366358#discussion_r1894701040
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366543#issuecomment-2558302404
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -307,8 +307,8 @@ stdenv.mkDerivation (finalAttrs: {
->        ; do
->        echo "PATCH: $f"
->        substituteInPlace $f \
-> -        --replace-fail 'Starting llvm::' 'Starting {{.*}}' \
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah, it's certainly not worth expending a lot of effort here, for sure. I'm in process of ascertaining and will update.
+https://discourse.nixos.org/t/need-help-packaing-futos-grayjay-desktop-app/57726/3

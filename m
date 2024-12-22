@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "emacs30: add a patch to fix upstream bug 67916"
-Date: Sun, 22 Dec 2024 05:49:19 +0000
-Message-ID: <367297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "emacs30: add a patch to fix upstream bug 67916"
+Date: Sun, 22 Dec 2024 05:49:20 +0000
+Message-ID: <367297.patch.0199c3a3d41e@nixpkgs.nixlore.dev>
+In-Reply-To: <367297@nixpkgs.nixlore.dev>
+References: <367297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367297/commits/0199c3a3d41ec72879420f9a6ffc55ddb4f820ff
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 This reverts commit 5514e1e7d77c1a8b4b16e5cc7572ec2b6a411157.
 
-This resolves conflicts between staging-next and master after #367148 is merged into master.  In addition, this patch does not need to go through a staging cycle.  We can reapply it directly to master and it will probably reach users sooner.
-
-#367296 reapplies this patch to master.
-
-ref: #361947
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This resolves conflicts between staging-next and master after #367148
+is merged into master.  In addition, this patch does not need to go
+through a staging cycle.  We can reapply it directly to master and it
+will probably reach users sooner.
 ---
+ ...ibit-lexical-cookie-warning-67916-30.patch | 30 -------------------
+ pkgs/applications/editors/emacs/sources.nix   |  3 --
+ 2 files changed, 33 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367297
-base-commit: 2ab355a7e4692fbf5596723402b0fb4e56e6670d
+diff --git a/pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch b/pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch
+deleted file mode 100644
+index c81a0d0b94b8..000000000000
+--- a/pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-From: Lin Jian <me@linj.tech>
+-Bug: https://debbugs.gnu.org/cgi/bugreport.cgi?bug=67916
+-
+-Inhibit lexical cookie warning for *-pkg.el files (bug#67916)
+-
+-Users may use byte-compile-error-on-warn to turn compilation warnings
+-into errors to make sure their Emacs lisp packages are warning-free.
+-Emacs bug 67916 makes that difficult because the Emacs-generated file
+-*-pkg.el emits a compilation warning about missing lexical cookie.
+-
+-There is an upstream patch to fix this.  That patch makes Emacs also
+-generate the needed lexical cookie when generating *-pkg.el files.
+-However, that patch has stalled.
+-
+-This patch takes an easier but less accurate approach by inhibiting
+-lexical cookie warning for *-pkg.el files.  Given that not all
+-*-pkg.el files are generated by Emacs, to reduce impact, this patch
+-also checks no-byte-compile.
+-
+---- a/lisp/emacs-lisp/bytecomp.el
+-+++ b/lisp/emacs-lisp/bytecomp.el
+-@@ -2266,6 +2266,8 @@ See also `emacs-lisp-byte-compile-and-load'."
+-               filename buffer-file-name))
+-       ;; Don't inherit lexical-binding from caller (bug#12938).
+-       (unless (or (local-variable-p 'lexical-binding)
+-+                  (and (string-suffix-p "-pkg.el" filename)
+-+                       (with-current-buffer input-buffer no-byte-compile))
+-                   bytecomp--inhibit-lexical-cookie-warning)
+-         (let ((byte-compile-current-buffer (current-buffer)))
+-           (displaying-byte-compile-warnings
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index d914c6c64d45..f197a0d1d09c 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -150,9 +150,6 @@ in
+     variant = "mainline";
+     rev = "30.0.92";
+     hash = "sha256-V2TXLemSCIPTpg6RDChv4va7pHfVcqSMw/EWqvlRQ1o=";
+-    patches = fetchpatch: [
+-      ./inhibit-lexical-cookie-warning-67916-30.patch
+-    ];
+   });
+ 
+   emacs28-macport = import ./make-emacs.nix (mkArgs {

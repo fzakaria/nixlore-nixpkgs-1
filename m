@@ -1,92 +1,82 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] print-manager removed in 24.02
-Date: Sun, 22 Dec 2024 16:28:14 +0000
-Message-ID: <367400.patch.67b9819d4e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] Try upgrading all packages to qt6
+Date: Sun, 22 Dec 2024 16:28:15 +0000
+Message-ID: <367400.patch.5a90e910f3d0@nixpkgs.nixlore.dev>
 In-Reply-To: <367400@nixpkgs.nixlore.dev>
 References: <367400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367400/commits/67b9819d4e3b1724d92cf97bc54d4c34a836751f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367400/commits/5a90e910f3d03ed6126ad79f2086fdfe677262d1
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.kde.org/KDE_Gear/24.02_Release_notes
 ---
- pkgs/applications/kde/default.nix       |  1 -
- pkgs/applications/kde/print-manager.nix | 53 -------------------------
- 2 files changed, 54 deletions(-)
- delete mode 100644 pkgs/applications/kde/print-manager.nix
+ pkgs/top-level/qt5-packages.nix | 15 ++-------------
+ pkgs/top-level/qt6-packages.nix | 15 +++++++++++++++
+ 2 files changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index ec7a638ead54..49660b67e6f0 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -233,7 +233,6 @@ let
-       pim-data-exporter = callPackage ./pim-data-exporter.nix {};
-       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
-       pimcommon = callPackage ./pimcommon.nix {};
--      print-manager = callPackage ./print-manager.nix {};
-       rocs = callPackage ./rocs.nix {};
-       skanlite = callPackage ./skanlite.nix {};
-       skanpage = callPackage ./skanpage.nix {};
-diff --git a/pkgs/applications/kde/print-manager.nix b/pkgs/applications/kde/print-manager.nix
-deleted file mode 100644
-index 5b213cc914ee..000000000000
---- a/pkgs/applications/kde/print-manager.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{
--  mkDerivation,
--  lib,
--  extra-cmake-modules,
--  cups,
--  ki18n,
--  kconfig,
--  kconfigwidgets,
--  kdbusaddons,
--  kiconthemes,
--  kcmutils,
--  kio,
--  knotifications,
--  kwidgetsaddons,
--  kwindowsystem,
--  kitemviews,
--  plasma-framework,
--  qtdeclarative,
--}:
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 028b1196fc96..737c1d97f368 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -44,14 +44,6 @@ makeScopeWithSplicing' {
+     };
+   in (lib.makeOverridable mkPlasma5 attrs);
+ 
+-  kdeGear = let
+-    mkGear = import ../applications/kde;
+-    attrs = {
+-      inherit libsForQt5;
+-      inherit (pkgs) lib fetchurl;
+-    };
+-  in (lib.makeOverridable mkGear attrs);
 -
--mkDerivation {
--  pname = "print-manager";
--  meta = {
--    license = [ lib.licenses.gpl2 ];
--    maintainers = [ lib.maintainers.ttuegel ];
--  };
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [
--    cups
--    ki18n
--  ];
--  propagatedBuildInputs = [
--    kconfig
--    kconfigwidgets
--    kdbusaddons
--    kiconthemes
--    kcmutils
--    knotifications
--    kwidgetsaddons
--    kitemviews
--    kio
--    kwindowsystem
--    plasma-framework
--    qtdeclarative
--  ];
--  outputs = [
--    "out"
--    "dev"
--  ];
--  # Fix build with cups deprecations etc.
--  # See: https://github.com/NixOS/nixpkgs/issues/73334
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations -Wno-error=format-security";
--}
+   plasmaMobileGear = let
+     mkPlamoGear = import ../applications/plasma-mobile;
+     attrs = {
+@@ -70,12 +62,9 @@ makeScopeWithSplicing' {
+ 
+   noExtraAttrs = set: lib.attrsets.removeAttrs set [ "extend" "override" "overrideScope" "overrideDerivation" ];
+ 
+-in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGear // mauiPackages // qt5 // {
+-
+-  inherit kdeFrameworks plasmaMobileGear plasma5 kdeGear mauiPackages qt5;
++in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // mauiPackages // qt5 // {
+ 
+-  # Alias for backwards compatibility. Added 2021-05-07.
+-  kdeApplications = kdeGear;
++  inherit kdeFrameworks plasmaMobileGear plasma5 mauiPackages qt5;
+ 
+   ### LIBRARIES
+ 
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index 84b5ea164ffb..3b10775c7a00 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -23,9 +23,24 @@ in
+ 
+ makeScopeWithSplicing' {
+   otherSplices = generateSplicesForMkScope "qt6Packages";
++
+   f = (self: let
++    libsForQt6 = self;
+     inherit (self) callPackage;
+     noExtraAttrs = set: lib.attrsets.removeAttrs set [ "extend" "override" "overrideScope" "overrideDerivation" ];
++
++    kdeGear = let
++      mkGear = import ../applications/kde;
++      attrs = {
++        inherit libsForQt6;
++        inherit (pkgs) lib fetchurl;
++      };
++    in (lib.makeOverridable mkGear attrs);
++
++    # Alias for backwards compatibility. Added 2021-05-07.
++    kdeApplications = kdeGear;
++
++
+   in (noExtraAttrs qt6) // {
+   inherit stdenv;
+ 

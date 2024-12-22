@@ -1,40 +1,25 @@
-From: "yoyoyonono" <yoyoyonono@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Karaoke Mugen
-Date: Sun, 22 Dec 2024 13:12:11 +0000
-Message-ID: <367369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libportal: 0.8.1 -> 0.9.0
+Date: Sun, 22 Dec 2024 13:13:23 +0000
+Message-ID: <367292.rc1894928296@nixpkgs.nixlore.dev>
+In-Reply-To: <367292.patch.3b4fa9a158f2@nixpkgs.nixlore.dev>
+References: <367292@nixpkgs.nixlore.dev> <367292.patch.3b4fa9a158f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367369
-X-GitHub-Login: yoyoyonono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367292#discussion_r1894928296
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> diff --git a/pkgs/by-name/li/libportal/package.nix b/pkgs/by-name/li/libportal/package.nix
+> @@ -74,9 +74,9 @@ stdenv.mkDerivation rec {
+>      (lib.mesonEnable "backend-gtk4" (variant == "gtk4"))
+>      (lib.mesonEnable "backend-qt5" (variant == "qt5"))
+>      (lib.mesonEnable "backend-qt6" (variant == "qt6"))
+> -    (lib.mesonBool "vapi" (variant != "qt5"))
+> -    (lib.mesonBool "introspection" (variant != "qt5"))
+> -    (lib.mesonBool "docs" (variant != "qt5")) # requires introspection=true
+> +    (lib.mesonBool "vapi" (variant != "qt5" && variant != "qt6"))
 
- Karaoke session manager and player
-
-Karaoke Mugen makes hosting karaoke events easy, with a video player (mpv) and web interfaces to manage playlists, but also for your guests/public to request songs to sing!
-
-It's also perfect for streamers wanting to allow their viewers to interact with them during a karaoke session.
-
-## Metadata
-
-* homepage URL: https://mugen.karaokes.moe/en/
-* source URL: https://gitlab.com/karaokemugen/code/karaokemugen-app
-* license: MIT
-* platforms: linux, darwin
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367369
+Perhaps this should be a separate commit with an explanation in the commit message?

@@ -1,69 +1,37 @@
 From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/31] percona-server_8_4: 8.4.2-2 -> 8.4.3-3
-Date: Sun, 22 Dec 2024 15:15:48 +0000
-Message-ID: <367391.patch.ff74f8542c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/31] percona-xtrabackup_8_4: 8.4.0-1 -> 8.4.0-2
+Date: Sun, 22 Dec 2024 15:15:49 +0000
+Message-ID: <367391.patch.5d7be7f8289a@nixpkgs.nixlore.dev>
 In-Reply-To: <367391@nixpkgs.nixlore.dev>
 References: <367391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367391/commits/ff74f8542c561e727042ecbff556622db0a13592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367391/commits/5d7be7f8289a0db845979128dabc8aca5ee38679
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 release notes:
-https://docs.percona.com/percona-server/8.4/release-notes/8.4.3-3.html
+https://docs.percona.com/percona-xtrabackup/8.4/release-notes/8.4.0-2.html
 
-Fixed CVEs, taken from 2d69ebbc4ec95f0b5b2cd4fca76cb20ff7e15996:
-
-Fixes:
-* https://github.com/advisories/GHSA-m6rg-98pc-7rxm
-* https://github.com/advisories/GHSA-97c4-2w4v-c7r8
-* https://github.com/advisories/GHSA-m7rw-p49v-xvr4
-* https://github.com/advisories/GHSA-cgw6-mmr2-9474
-* https://github.com/advisories/GHSA-m2x9-pvwq-m49p
-* https://github.com/advisories/GHSA-w76f-wfx3-5qjq
-* https://github.com/advisories/GHSA-vqmm-339w-hc7c
-* https://github.com/advisories/GHSA-2rhg-4865-8qfj
-* https://github.com/advisories/GHSA-vggh-55p7-p625
-* https://github.com/advisories/GHSA-j5r3-hxmp-cxpr
-* https://github.com/advisories/GHSA-c72q-9j4p-2mp4
-* https://github.com/advisories/GHSA-cj7p-fg4w-qrvh
-* https://github.com/advisories/GHSA-fv75-hjwp-hmcm
-* https://github.com/advisories/GHSA-xhf9-m56c-xh6w
-* https://github.com/advisories/GHSA-c494-hg27-rg85
-* https://github.com/advisories/GHSA-r97q-xhcv-9xx9
-* https://github.com/advisories/GHSA-h3ph-4h6g-xqfq
-* https://github.com/advisories/GHSA-mffh-p59m-fv66
-* https://github.com/advisories/GHSA-vchj-ggm5-9rcm
-* https://github.com/advisories/GHSA-jv2x-g26c-46cq
-* https://github.com/advisories/GHSA-xcwx-vhj6-p7m7
-* https://github.com/advisories/GHSA-6vrv-p2wx-g2fg
-* https://github.com/advisories/GHSA-6pjm-6xcx-c94q
-* https://github.com/advisories/GHSA-36gq-2499-pq9x
-* https://github.com/advisories/GHSA-6477-mq9q-6867
-
-(cherry picked from commit 78075270c40294bfbb64977efd2d034ab7270b23)
+(cherry picked from commit f1d219d74d0b8616a4a807bab7d937a9ac390cc0)
 ---
- pkgs/servers/sql/percona-server/8_4.nix | 4 ++--
+ pkgs/tools/backup/percona-xtrabackup/8_4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/percona-server/8_4.nix b/pkgs/servers/sql/percona-server/8_4.nix
-index 77ded9a0bad0..790cd857faa9 100644
---- a/pkgs/servers/sql/percona-server/8_4.nix
-+++ b/pkgs/servers/sql/percona-server/8_4.nix
-@@ -51,11 +51,11 @@ assert !(withJemalloc && withTcmalloc);
+diff --git a/pkgs/tools/backup/percona-xtrabackup/8_4.nix b/pkgs/tools/backup/percona-xtrabackup/8_4.nix
+index 47efd663a1d4..82f2ab5ea95d 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/8_4.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/8_4.nix
+@@ -3,8 +3,8 @@
+ callPackage ./generic.nix (
+   args
+   // {
+-    version = "8.4.0-1";
+-    hash = "sha256-2tWRRYH0P0HZsWTxeuvDeVWvDwqjjdv6J7YiZwoTKtM=";
++    version = "8.4.0-2";
++    hash = "sha256-ClW/B175z/sxF/MT9iHW1Wtr0ere63tIgUpcMp1IfTs=";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "percona-server";
--  version = "8.4.2-2";
-+  version = "8.4.3-3";
- 
-   src = fetchurl {
-     url = "https://downloads.percona.com/downloads/Percona-Server-${lib.versions.majorMinor finalAttrs.version}/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
--    hash = "sha256-KdaF2+vZfWf6fW8HWi+c97SHW+WqmlcpdPzUUgX94EY=";
-+    hash = "sha256-37W0b8zYKErToJBU+aYtCmQjorcDtvuG0YbOwJzuZgo=";
-   };
- 
-   nativeBuildInputs = [
+     # includes https://github.com/Percona-Lab/libkmip.git
+     fetchSubmodules = true;

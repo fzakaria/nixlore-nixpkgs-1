@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Git: re-enable test t1700
-Date: Sat, 21 Dec 2024 11:37:59 +0000
-Message-ID: <314258.merged.1734781079@nixpkgs.nixlore.dev>
-In-Reply-To: <314258@nixpkgs.nixlore.dev>
-References: <314258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Backport 312811 to release 24.05
+Date: Sun, 22 Dec 2024 12:26:15 +0000
+Message-ID: <314402.closed.1734870375@nixpkgs.nixlore.dev>
+In-Reply-To: <314402@nixpkgs.nixlore.dev>
+References: <314402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314258
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314402
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6a44323c7baf64b68afb21b0353484afd152f948.
+Closed without merging.

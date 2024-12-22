@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-12-20
-Date: Sun, 22 Dec 2024 20:35:15 +0000
-Message-ID: <367161.r2519695242@nixpkgs.nixlore.dev>
-In-Reply-To: <367161@nixpkgs.nixlore.dev>
-References: <367161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sabnzbd: 4.4.0 -> 4.4.1
+Date: Sun, 22 Dec 2024 20:40:10 +0000
+Message-ID: <367440.merged.1734900010@nixpkgs.nixlore.dev>
+In-Reply-To: <367440@nixpkgs.nixlore.dev>
+References: <367440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367161#pullrequestreview-2519695242
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367440
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No issues with main
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as 19f2b56e62d03dc48a0a194c3acf5a05875eaa44.

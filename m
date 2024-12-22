@@ -1,30 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.daikin_onecta: init at 4.2.2
-Date: Sun, 22 Dec 2024 16:34:48 +0000
-Message-ID: <367349.rc1894988635@nixpkgs.nixlore.dev>
-In-Reply-To: <367349.patch.edb4af37d9ea@nixpkgs.nixlore.dev>
-References: <367349@nixpkgs.nixlore.dev> <367349.patch.edb4af37d9ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.easee: init at 0.9.67
+Date: Sun, 22 Dec 2024 16:35:51 +0000
+Message-ID: <367381.rc1894988936@nixpkgs.nixlore.dev>
+In-Reply-To: <367381.rc1894955976@nixpkgs.nixlore.dev>
+References: <367381@nixpkgs.nixlore.dev> <367381.rc1894955976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367349#discussion_r1894988635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367381#discussion_r1894988936
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/python-modules/pyeasee/default.nix b/pkgs/development/python-modules/pyeasee/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jwillemsen";
-> +    repo = "daikin_onecta";
-> +    tag = "v${version}";
-> +    hash = "sha256-kjFBy+Nq9aQSsmvzWT2Wy/BwMpyd8GdgSXIrp44cMnA=";
-> +  };
+> +  ];
 > +
-> +  dontBuild = true;
+> +  meta = {
+> +    description = "Easee EV charger API python library";
+> +    homepage = "https://github.com/nordicopen/pyeasee";
+> +    changelog = "https://github.com/nordicopen/pyeasee/releases/tag/v${version}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ dandellion ];
 
-The builder defaults to `true`.
-
-```suggestion
-```
+This is so narrowly scoped, I think this is a bad recommendation.

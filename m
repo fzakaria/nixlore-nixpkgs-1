@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PetarKirov" <PetarKirov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.26.3 -> 2.26.4
-Date: Sun, 22 Dec 2024 21:41:00 +0000
-Message-ID: <361595.merged.1734903660@nixpkgs.nixlore.dev>
-In-Reply-To: <361595@nixpkgs.nixlore.dev>
-References: <361595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpupower: add which to nativeBuildInputs
+Date: Sun, 22 Dec 2024 22:14:40 +0000
+Message-ID: <362044.c2558622343@nixpkgs.nixlore.dev>
+In-Reply-To: <362044@nixpkgs.nixlore.dev>
+References: <362044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361595
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362044#issuecomment-2558622343
+X-GitHub-Login: PetarKirov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3871b19f2c95de7351de2356339db75b351d75fc.
+@steveej @philiptaron thanks for the fix guys! Can this patch be backported to 24.11?

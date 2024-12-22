@@ -1,47 +1,139 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/paperless: move paperless-manage to proper systemPackage
-Date: Sun, 22 Dec 2024 23:58:04 +0000
-Message-ID: <367496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/paperless: move paperless-manage to proper systemPackage
+Date: Sun, 22 Dec 2024 23:58:05 +0000
+Message-ID: <367496.patch.36a3c6c11df8@nixpkgs.nixlore.dev>
+In-Reply-To: <367496@nixpkgs.nixlore.dev>
+References: <367496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367496/commits/36a3c6c11df8273fde7653f58ef094365507fefa
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #343961
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  3 ++
+ nixos/modules/services/misc/paperless.nix     | 39 ++++++++++++-------
+ nixos/tests/paperless.nix                     |  2 +-
+ 3 files changed, 30 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367496
-base-commit: 9ea79e7a7b39244175413a1a8fea65f58a542205
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 351cba01c58a..82f3d6fa59d4 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -223,6 +223,9 @@
+ - The `services.locate` module does no longer support findutil's `locate` due to its inferior performance compared to `mlocate` and `plocate`. The new default is `plocate`.
+   As the `service.locate.localuser` option only applied when using findutil's `locate`, it has also been removed.
+ 
++- `services.paperless` now installs `paperless-manage` as a normal system package instead of creating a symlink in `/var/lib/paperless`.
++  `paperless-manage` now also changes to the appropriate user when being executed.
++
+ - `kmonad` is now hardened by default using common `systemd` settings.
+   If KMonad is used to execute shell commands, hardening may make some of them fail.  In that case, you can disable hardening using {option}`services.kmonad.keyboards.<name>.enableHardening` option.
+ 
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index b45f762f461d..7e5267d45428 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -32,11 +32,22 @@ let
+     else toString s
+   ) cfg.settings);
+ 
+-  manage = pkgs.writeShellScript "manage" ''
++  manage = pkgs.writeShellScriptBin "paperless-manage" ''
+     set -o allexport # Export the following env vars
+     ${lib.toShellVars env}
+     ${lib.optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
+-    exec ${cfg.package}/bin/paperless-ngx "$@"
++
++    cd '${cfg.dataDir}'
++    sudo=exec
++    if [[ "$USER" != ${cfg.user} ]]; then
++      ${
++        if config.security.sudo.enable then
++          "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -E'"
++        else
++          ">&2 echo 'Aborting, paperless-manage must be run as user `${cfg.user}`!'; exit 2"
++      }
++    fi
++    $sudo ${lib.getExe cfg.package} "$@"
+   '';
+ 
+   defaultServiceConfig = {
+@@ -94,14 +105,13 @@ in
+       type = lib.types.bool;
+       default = false;
+       description = ''
+-        Enable Paperless.
++        Whether to enable Paperless-ngx.
+ 
+-        When started, the Paperless database is automatically created if it doesn't
+-        exist and updated if the Paperless package has changed.
++        When started, the Paperless database is automatically created if it doesn't exist
++        and updated if the Paperless package has changed.
+         Both tasks are achieved by running a Django migration.
+ 
+-        A script to manage the Paperless instance (by wrapping Django's manage.py) is linked to
+-        `''${dataDir}/paperless-manage`.
++        A script to manage the Paperless-ngx instance (by wrapping Django's manage.py) is available as `paperless-manage`.
+       '';
+     };
+ 
+@@ -139,8 +149,7 @@ in
+         A file containing the superuser password.
+ 
+         A superuser is required to access the web interface.
+-        If unset, you can create a superuser manually by running
+-        `''${dataDir}/paperless-manage createsuperuser`.
++        If unset, you can create a superuser manually by running `paperless-manage createsuperuser`.
+ 
+         The default superuser name is `admin`. To change it, set
+         option {option}`settings.PAPERLESS_ADMIN_USER`.
+@@ -288,6 +297,8 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable (lib.mkMerge [ {
++    environment.systemPackages = [ manage ];
++
+     services.redis.servers.paperless.enable = lib.mkIf enableRedis true;
+ 
+     services.postgresql = lib.mkIf cfg.database.createLocally {
+@@ -336,7 +347,9 @@ in
+       environment = env;
+ 
+       preStart = ''
+-        ln -sf ${manage} ${cfg.dataDir}/paperless-manage
++        # remove old papaerless-manage symlink
++        # TODO: drop with NixOS 25.11
++        [[ -L '${cfg.dataDir}/paperless-manage' ]] && rm '${cfg.dataDir}/paperless-manage'
+ 
+         # Auto-migrate on first run or if the package has changed
+         versionFile="${cfg.dataDir}/src-version"
+@@ -504,10 +517,10 @@ in
+         OnSuccess = services;
+       };
+       enableStrictShellChecks = true;
++      path = [ manage ];
+       script = ''
+-        ./paperless-manage document_exporter ${cfg.exporter.directory} ${lib.cli.toGNUCommandLineShell {} cfg.exporter.settings}
++        paperless-manage document_exporter ${cfg.exporter.directory} ${lib.cli.toGNUCommandLineShell {} cfg.exporter.settings}
+       '';
+     };
+-  })
+-  ]);
++  })]);
+ }
+diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+index fcb93938f0f7..7e8c54a19cb0 100644
+--- a/nixos/tests/paperless.nix
++++ b/nixos/tests/paperless.nix
+@@ -99,7 +99,7 @@ import ./make-test-python.nix ({ lib, ... }: {
+           # Double check that our attrset option override works as expected
+           cmdline = node.succeed("grep 'paperless-manage' $(systemctl cat paperless-exporter | grep ExecStart | cut -f 2 -d=)")
+           print(f"Exporter command line {cmdline!r}")
+-          assert cmdline.strip() == "./paperless-manage document_exporter /var/lib/paperless/export --compare-checksums --delete --no-progress-bar --no-thumbnail", "Unexpected exporter command line"
++          assert cmdline.strip() == "paperless-manage document_exporter /var/lib/paperless/export --compare-checksums --delete --no-progress-bar --no-thumbnail", "Unexpected exporter command line"
+ 
+     test_paperless(simple)
+     simple.send_monitor_command("quit")

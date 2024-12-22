@@ -1,17 +1,26 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.46.1 -> 0.46.2; hyprland-qtutils: init at 0.1.1
+Subject: Re: [PATCH 0/1] duplicati: 2.0.8.1 -> 2.1.0.2
 Date: Sun, 22 Dec 2024 10:44:24 +0000
-Message-ID: <367113.r2519597935@nixpkgs.nixlore.dev>
-In-Reply-To: <367113@nixpkgs.nixlore.dev>
-References: <367113@nixpkgs.nixlore.dev>
+Message-ID: <367283.c2558411781@nixpkgs.nixlore.dev>
+In-Reply-To: <367283@nixpkgs.nixlore.dev>
+References: <367283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367113#pullrequestreview-2519597935
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283#issuecomment-2558411781
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duplicati

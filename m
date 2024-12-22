@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.{jax,jaxlib}: 0.4.28 -> 0.4.38; use jaxlib-bin by default
-Date: Sun, 22 Dec 2024 17:36:42 +0000
-Message-ID: <363130.c2558531551@nixpkgs.nixlore.dev>
-In-Reply-To: <363130@nixpkgs.nixlore.dev>
-References: <363130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] simulide_1_1_0: 1.1.0-SR0 -> 1.1.0-SR1, set as default; simulide_1_2_0: init at 1.2.0-RC1
+Date: Sun, 22 Dec 2024 17:37:12 +0000
+Message-ID: <363538.rc1895004958@nixpkgs.nixlore.dev>
+In-Reply-To: <363538.patch.efd26167c92e@nixpkgs.nixlore.dev>
+References: <363538@nixpkgs.nixlore.dev> <363538.patch.efd26167c92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#issuecomment-2558531551
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363538#discussion_r1895004958
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're about to merge staging-next today or tomorrow I believe.
+> diff --git a/pkgs/by-name/si/simulide/package.nix b/pkgs/by-name/si/simulide/package.nix
+> @@ -28,11 +29,21 @@ let
+>        };
+>      };
+>      "1.1.0" = rec {
+> -      release = "SR0";
+> -      rev = "1917";
+> +      release = "SR1";
+> +      rev = "2005";
+
+I would advise to use the new `tag`  argument.

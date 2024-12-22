@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: fix versionCheckHook by specifing executable
-Date: Sun, 22 Dec 2024 19:38:36 +0000
-Message-ID: <367435.r2519688123@nixpkgs.nixlore.dev>
-In-Reply-To: <367435@nixpkgs.nixlore.dev>
-References: <367435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-wallpaperengine: disable aarch64-linux build on hydra
+Date: Sun, 22 Dec 2024 19:42:12 +0000
+Message-ID: <367149.c2558573375@nixpkgs.nixlore.dev>
+In-Reply-To: <367149@nixpkgs.nixlore.dev>
+References: <367149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367435#pullrequestreview-2519688123
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367149#issuecomment-2558573375
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4991

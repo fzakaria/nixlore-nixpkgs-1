@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] capnproto: 1.0.2 -> 1.1.0
-Date: Sun, 22 Dec 2024 01:17:29 +0000
-Message-ID: <367257.patch.e0fde78449bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ekam: pin capnproto src
+Date: Sun, 22 Dec 2024 01:17:30 +0000
+Message-ID: <367257.patch.acc055e09f49@nixpkgs.nixlore.dev>
 In-Reply-To: <367257@nixpkgs.nixlore.dev>
 References: <367257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367257/commits/e0fde78449bdb37120c620614bcad83c98516c3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367257/commits/acc055e09f4901d2694d863d1390a4d3f7b10f7a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/capnproto/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ek/ekam/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
-index c32231997e7d..ee39c2207230 100644
---- a/pkgs/by-name/ca/capnproto/package.nix
-+++ b/pkgs/by-name/ca/capnproto/package.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/ek/ekam/package.nix b/pkgs/by-name/ek/ekam/package.nix
+index cb3f44a210ad..1de11de315c7 100644
+--- a/pkgs/by-name/ek/ekam/package.nix
++++ b/pkgs/by-name/ek/ekam/package.nix
+@@ -2,9 +2,16 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  capnproto,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "capnproto";
--  version = "1.0.2";
-+  version = "1.1.0";
- 
-   # release tarballs are missing some ekam rules
-   src = fetchFromGitHub {
-     owner = "capnproto";
-     repo = "capnproto";
-     rev = "v${version}";
--    sha256 = "sha256-LVdkqVBTeh8JZ1McdVNtRcnFVwEJRNjt0JV2l7RkuO8=";
-+    hash = "sha256-gxkko7LFyJNlxpTS+CWOd/p9x/778/kNIXfpDGiKM2A=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
++let
++  capnproto.src = fetchFromGitHub {
++    owner = "capnproto";
++    repo = "capnproto";
++    tag = "v1.0.2";
++    hash = "sha256-LVdkqVBTeh8JZ1McdVNtRcnFVwEJRNjt0JV2l7RkuO8=";
++  };
++in
+ stdenv.mkDerivation {
+   pname = "ekam";
+   version = "unstable-2021-09-18";

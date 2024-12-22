@@ -1,34 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/31] linux_6_1: 6.1.120 -> 6.1.121
-Date: Sun, 22 Dec 2024 15:15:40 +0000
-Message-ID: <367391.patch.11ef51fbb2bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/31] linux_5_15: 5.15.174 -> 5.15.175
+Date: Sun, 22 Dec 2024 15:15:41 +0000
+Message-ID: <367391.patch.e543dcdd8d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <367391@nixpkgs.nixlore.dev>
 References: <367391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367391/commits/11ef51fbb2bc6be60a793af0e9765ecae8dfb579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367391/commits/e543dcdd8d9b26a1e1103112d846151f00d7d03b
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d84ed11e90186b5c5c363559a4460493dc8a979)
+(cherry picked from commit c41d83bd8f954f2e84aef4bc385c1a09ecdd208f)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 9af12c73ab78..1caf4a6ffcb6 100644
+index 1caf4a6ffcb6..cd4d38a7dab7 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -4,8 +4,8 @@
-         "hash": "sha256:0ypnbp5k2xkfwk4xp5sfsgb3v29cjx278wwaa2csqpnki91hyhgp"
-     },
-     "6.1": {
--        "version": "6.1.120",
--        "hash": "sha256:06gp5fdq0bc39hd8mf9mrdrygdybdr3nzsb58lcapf5vmjw9gjb1"
-+        "version": "6.1.121",
-+        "hash": "sha256:0hrv9l2m4yqhh6cwr8xj9jvx8y3sfwmd394g0f2iawrgc3d1dg6x"
+@@ -8,8 +8,8 @@
+         "hash": "sha256:0hrv9l2m4yqhh6cwr8xj9jvx8y3sfwmd394g0f2iawrgc3d1dg6x"
      },
      "5.15": {
-         "version": "5.15.174",
+-        "version": "5.15.174",
+-        "hash": "sha256:02kn9nvaa36s070k235lk9x6n40l2zlwj4v6i2y6nnx0cjw3rrn3"
++        "version": "5.15.175",
++        "hash": "sha256:1l59x1f1b29mayhzxxkh9vlba41h51mmfh1vram31bks1v4bpn4g"
+     },
+     "5.10": {
+         "version": "5.10.231",

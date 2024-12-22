@@ -1,27 +1,16 @@
-From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] color-scheme-generator: init at 0.9.2.1
-Date: Sun, 22 Dec 2024 15:32:19 +0000
-Message-ID: <367239.rc1894970991@nixpkgs.nixlore.dev>
-In-Reply-To: <367239.rc1894943252@nixpkgs.nixlore.dev>
-References: <367239@nixpkgs.nixlore.dev> <367239.rc1894943252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 3.5.9 -> 3.6.6
+Date: Sun, 22 Dec 2024 15:32:29 +0000
+Message-ID: <367347.c2558494219@nixpkgs.nixlore.dev>
+In-Reply-To: <367347@nixpkgs.nixlore.dev>
+References: <367347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367239#discussion_r1894970991
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367347#issuecomment-2558494219
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/color-scheme-generator/package.nix b/pkgs/by-name/co/color-scheme-generator/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    longDescription = ''
-> +      color_scheme_generator is a command line utility used to analyze images and generate color themes from them given a path to an image.
-> +      This command line utility behaves like a standard UNIX utility where the path to the image can be either piped in or sent a command line argument.
-> +      The intended purpose of this application is to automatically create color themes for Waybar, but it can be used for the bar in AwesomeWM or other applications to theme based on the on an image. This utility has a cache for the image analysis. This means that once an image has been analyzed once, the result will be saved in the cache and when an image is analyzed again, the results will be returned instantly
-> +    '';
-> +    homepage = "https://github.com/nikolaizombie1/color_scheme_generator";
-> +    license = with lib.licenses; [ gpl3 ];
-> +    maintainers = with lib.maintainers; [ nikolaizombie1 ];
-
-Done
+Looks good so far, ofborg will take very long time to finish, but your change looks good. If you tested it locally and it all still works (which is the case usually for simple patch updates) you can ping the maintainer to check it too.
+Due to the fact that morgen hasn't been moved to the new structure (pkgs/by-name) yet, he (at least as a simple package maintainer) won't be able to merge it though (He may have merge rights for the whole repo, I didn't check). With the new structure package maintainers can merge their packages themself using a bot.

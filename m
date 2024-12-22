@@ -1,15 +1,15 @@
-From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] color-scheme-generator: init at 0.9.2.1
-Date: Sat, 21 Dec 2024 23:17:54 +0000
-Message-ID: <362977.closed.1734823074@nixpkgs.nixlore.dev>
-In-Reply-To: <362977@nixpkgs.nixlore.dev>
-References: <362977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.opentelemetry-instrumentation-grpc: fix build
+Date: Sun, 22 Dec 2024 01:51:42 +0000
+Message-ID: <362781.c2558296248@nixpkgs.nixlore.dev>
+In-Reply-To: <362781@nixpkgs.nixlore.dev>
+References: <362781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362781#issuecomment-2558296248
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@thiagokokada openllm fails because of /nix/store/jacshaa8z4n5qwzjiwc4zq7hxmzqk9b0-python3.12-cattrs-23.1.2.drv. It is not related to me.

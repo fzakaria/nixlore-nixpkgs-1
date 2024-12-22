@@ -1,22 +1,33 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Backport 364213 to release 24.05
-Date: Sun, 22 Dec 2024 15:16:44 +0000
-Message-ID: <367391.c2558489441@nixpkgs.nixlore.dev>
-In-Reply-To: <367391@nixpkgs.nixlore.dev>
-References: <367391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcp385c-cupswrapper: init at 1.1.2
+Date: Sun, 22 Dec 2024 15:16:50 +0000
+Message-ID: <367380.rc1894966425@nixpkgs.nixlore.dev>
+In-Reply-To: <367380.rc1894955134@nixpkgs.nixlore.dev>
+References: <367380@nixpkgs.nixlore.dev> <367380.rc1894955134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367391#issuecomment-2558489441
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367380#discussion_r1894966425
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to nixos-24.05, but 30 commits from the release-24.05 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the release-24.05 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.05
-- If the changes should go to the nixos-24.05 branch, rebase your PR onto the merge base with the nixos-24.05 branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/nixos-24.05 HEAD) $(git merge-base upstream/release-24.05 HEAD)
-  git rebase --onto 72d11d40b9878a67c38f003c240c2d2e1811e72a 30761079c4e7bd969ade4a75bad3720e3fbaeb26
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/dc/dcp385c-brprintconf/package.nix b/pkgs/by-name/dc/dcp385c-brprintconf/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +      --replace-fail "/usr/$reldir/br%src" "/var/cache/cups/br%src"
+> +  '';
+> +
+> +  installFlags = [ "PREFIX=$(out)" ];
+> +
+> +  meta = {
+> +    homepage = "https://git.sr.ht/~marcin-serwin/brprintconf";
+> +    description = "Decompiled source of brprintconf_dcp385c";
+
+> The drivers distributed under the EULA typically do not have their source code available and it states that the license should not "be construed as Brother's implied agreement or undertakings to disclose and/or distribute the source code of the Software."
+
+That's true, but is sort of orthogonal to license.  I can license a binary under the MIT license without providing source code, and while that makes my software non-free, it doesn't make the MIT license a non-free license.
+
+> Moreover there is no mention whether the user may sell the software, which is usually present in similar licenses, though perhaps "distribute" covers this.
+
+Hmm yeah, I'm not sure.  Would be good to get another opinion.

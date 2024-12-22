@@ -1,29 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.aiogram:_3.15.0_=E2=86=92_3.1?= =?utf-8?q?6.0?=
-Date: Sun, 22 Dec 2024 22:15:54 +0000
-Message-ID: <367472.c2558622720@nixpkgs.nixlore.dev>
-In-Reply-To: <367472@nixpkgs.nixlore.dev>
-References: <367472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyuga: init at 1.0.0
+Date: Sun, 22 Dec 2024 22:16:34 +0000
+Message-ID: <367448.rc1895075682@nixpkgs.nixlore.dev>
+In-Reply-To: <367448.patch.83f3850eec61@nixpkgs.nixlore.dev>
+References: <367448@nixpkgs.nixlore.dev> <367448.patch.83f3850eec61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367472#issuecomment-2558622720
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367448#discussion_r1895075682
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/hy/hyuga/package.nix b/pkgs/by-name/hy/hyuga/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  build-system = [ python3Packages.poetry-core ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sakuraiyuta";
+> +    repo = "hyuga";
+> +    rev = "refs/tags/${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367472`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.aiogram
-- python311Packages.aiogram.dist
-- python312Packages.aiogram
-- python312Packages.aiogram.dist
+`tag = ...`

@@ -1,19 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "raphamorim" <raphamorim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomobile: 2022-05-18 -> 0-unstable-2024-12-13
-Date: Sat, 21 Dec 2024 17:13:30 +0000
-Message-ID: <359914.c2558177432@nixpkgs.nixlore.dev>
-In-Reply-To: <359914@nixpkgs.nixlore.dev>
-References: <359914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.1.17 -> 0.2.3
+Date: Sun, 22 Dec 2024 01:44:14 +0000
+Message-ID: <359621.c2558294897@nixpkgs.nixlore.dev>
+In-Reply-To: <359621@nixpkgs.nixlore.dev>
+References: <359621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359914#issuecomment-2558177432
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359621#issuecomment-2558294897
+X-GitHub-Login: raphamorim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359914`
+Ok, took a while sorry about that. Fixed this issue here -> https://github.com/raphamorim/rio/pull/853

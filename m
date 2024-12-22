@@ -1,30 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typespec: init at 0.64.0
-Date: Sun, 22 Dec 2024 19:03:06 +0000
-Message-ID: <359016.rc1895027053@nixpkgs.nixlore.dev>
-In-Reply-To: <359016.patch.0e80b9af0ff2@nixpkgs.nixlore.dev>
-References: <359016@nixpkgs.nixlore.dev> <359016.patch.0e80b9af0ff2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 0.7.2 -> 0.7.3
+Date: Sun, 22 Dec 2024 20:59:07 +0000
+Message-ID: <358785.c2558597412@nixpkgs.nixlore.dev>
+In-Reply-To: <358785@nixpkgs.nixlore.dev>
+References: <358785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359016#discussion_r1895027053
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358785#issuecomment-2558597412
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typespec/package.nix b/pkgs/by-name/ty/typespec/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +      TypeSpec is a highly extensible language with primitives that can describe
-> +      API shapes common among REST, OpenAPI, gRPC, and other protocols.
-> +
-> +      TypeSpec is excellent for generating many different API description
-> +      formats, client and service code, documentation, and many other assets.
-> +      All this while keeping your TypeSpec definition as a single source of truth.
-> +    '';
-> +    homepage = "https://typespec.io/";
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    homepage = "https://typespec.io/";
-    changelog = "https://github.com/microsoft/typespec/releases/tag/typespec@${finalAttrs.version}";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-358785-to-release-24.05 origin/release-24.05
+cd .worktree/backport-358785-to-release-24.05
+git switch --create backport-358785-to-release-24.05
+git cherry-pick -x 576701eebceed7402943fa82e02bbce136d2d61a 705ae9b92e70c3abd0668c58ecee298127db188c
 ```

@@ -1,17 +1,33 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_mixer: Fix mod support
-Date: Sun, 22 Dec 2024 16:31:52 +0000
-Message-ID: <365401.r2519663561@nixpkgs.nixlore.dev>
-In-Reply-To: <365401@nixpkgs.nixlore.dev>
-References: <365401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] standardnotes: 3.181.23 -> 3.195.13
+Date: Sun, 22 Dec 2024 17:41:12 +0000
+Message-ID: <365265.c2558533044@nixpkgs.nixlore.dev>
+In-Reply-To: <365265@nixpkgs.nixlore.dev>
+References: <365265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365401#pullrequestreview-2519663561
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365265#issuecomment-2558533044
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365265`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- standardnotes
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- standardnotes

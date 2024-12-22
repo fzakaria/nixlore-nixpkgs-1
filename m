@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Manual backport: `release-24.11`] mullvad{-vpn}: 2024.{6,7} -> 2024.8
-Date: Sun, 22 Dec 2024 13:39:28 +0000
-Message-ID: <367073.merged.1734874768@nixpkgs.nixlore.dev>
-In-Reply-To: <367073@nixpkgs.nixlore.dev>
-References: <367073@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_knxd:_0.14.66_=E2=86=92_0.14.71?=
+Date: Sun, 22 Dec 2024 13:39:58 +0000
+Message-ID: <367334.c2558460518@nixpkgs.nixlore.dev>
+In-Reply-To: <367334@nixpkgs.nixlore.dev>
+References: <367334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367073
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367334#issuecomment-2558460518
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5d034a9dcfe14f7da376b28ea18d8d3e12d1827c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367334`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- knxd

@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] gitlab: 17.6.1 -> 17.6.2
-Date: Sun, 22 Dec 2024 15:20:17 +0000
-Message-ID: <367393.merged.1734880817@nixpkgs.nixlore.dev>
-In-Reply-To: <367393@nixpkgs.nixlore.dev>
-References: <367393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.daikin_onecta: init at 4.2.2
+Date: Sun, 22 Dec 2024 15:20:37 +0000
+Message-ID: <367349.rc1894967609@nixpkgs.nixlore.dev>
+In-Reply-To: <367349.rc1894958690@nixpkgs.nixlore.dev>
+References: <367349@nixpkgs.nixlore.dev> <367349.rc1894958690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367393
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367349#discussion_r1894967609
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b060937be2ad04e0b12147f5a6ed2f276b060df8.
+> diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  owner = "jwillemsen";
+> +  domain = "daikin_onecta";
+> +  version = "4.2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jwillemsen";
+> +    repo = "daikin_onecta";
+> +    rev = "v${version}";
+
+Whoa new tech :+1:

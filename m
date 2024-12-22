@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.typeguard: cleanup & 4.3.0 -> 4.4.1
-Date: Sun, 22 Dec 2024 15:13:09 +0000
-Message-ID: <364453.reopened.1734880389@nixpkgs.nixlore.dev>
-In-Reply-To: <364453@nixpkgs.nixlore.dev>
-References: <364453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heisenbridge: 1.14.6 -> 1.15.0
+Date: Sun, 22 Dec 2024 17:24:08 +0000
+Message-ID: <364184.merged.1734888248@nixpkgs.nixlore.dev>
+In-Reply-To: <364184@nixpkgs.nixlore.dev>
+References: <364184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364453
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364184
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 4601dbe244b23f7c45638b555ac32e158daab4fd.

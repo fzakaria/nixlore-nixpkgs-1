@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "johanno" <johanno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Sat, 21 Dec 2024 21:58:07 +0000
-Message-ID: <355973.c2558250860@nixpkgs.nixlore.dev>
-In-Reply-To: <355973@nixpkgs.nixlore.dev>
-References: <355973@nixpkgs.nixlore.dev>
+Subject: Re: clamav not able to scan
+Date: Sun, 22 Dec 2024 19:06:28 +0000
+Message-ID: <355999.c2558561277@nixpkgs.nixlore.dev>
+In-Reply-To: <355999@nixpkgs.nixlore.dev>
+References: <355999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#issuecomment-2558250860
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355999#issuecomment-2558561277
+X-GitHub-Login: johanno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I created a wiki entry since I first looked there for that information if there is a enable needed.
 
-https://discourse.nixos.org/t/community-team-updates/56458/11
+https://wiki.nixos.org/wiki/Clamav
+
+Best case this info would be directly in search.nixos.org when you get the package.

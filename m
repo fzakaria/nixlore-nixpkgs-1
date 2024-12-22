@@ -1,30 +1,27 @@
-From: "13621" <13621@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soarca: init at 1.1.0-beta-1-unstable-2024-12-19
-Date: Sun, 22 Dec 2024 23:39:01 +0000
-Message-ID: <367485.c2558649953@nixpkgs.nixlore.dev>
-In-Reply-To: <367485@nixpkgs.nixlore.dev>
-References: <367485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: 0.46.1 -> 0.46.2; hyprland-qtutils: init at 0.1.1
+Date: Sun, 22 Dec 2024 23:42:58 +0000
+Message-ID: <367113.rc1895098935@nixpkgs.nixlore.dev>
+In-Reply-To: <367113.patch.b74a56e2acce@nixpkgs.nixlore.dev>
+References: <367113@nixpkgs.nixlore.dev> <367113.patch.b74a56e2acce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367485#issuecomment-2558649953
-X-GitHub-Login: 13621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367113#discussion_r1895098935
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/hy/hyprland-qtutils/package.nix b/pkgs/by-name/hy/hyprland-qtutils/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  fetchFromGitHub,
+> +  aquamarine,
+> +  hyprlang,
+> +  hyprcursor,
+> +  hyprgraphics,
+> +}:
+> +let
+> +  version = "0.1.1";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367485`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 1 package built:
-
-- soarca
+This doesn't need to be in a let. Can be left inside the `mkDerivation`.

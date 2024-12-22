@@ -1,15 +1,19 @@
-From: "BlaiZephyr" <BlaiZephyr@users.noreply.github.com>
+From: "urocylus" <urocylus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 18.7 -> 18.8.2
-Date: Sun, 22 Dec 2024 14:43:19 +0000
-Message-ID: <367045.c2558479232@nixpkgs.nixlore.dev>
-In-Reply-To: <367045@nixpkgs.nixlore.dev>
-References: <367045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/spacenavd: add wantedBy for automatic startup
+Date: Sun, 22 Dec 2024 14:47:35 +0000
+Message-ID: <366768.r2519645205@nixpkgs.nixlore.dev>
+In-Reply-To: <366768@nixpkgs.nixlore.dev>
+References: <366768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367045#issuecomment-2558479232
-X-GitHub-Login: BlaiZephyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366768#pullrequestreview-2519645205
+X-GitHub-Login: urocylus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unlucky, i dont have the capabilities to debug both aarch64-darwin and x86_64-darwin - not sure what to do now ^^
+Approved.
+
+LGTM
+
+Reviewed-by: urocylus <urocylus@users.noreply.github.com>

@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bup: 0.33.5 -> 0.33.6
-Date: Sun, 22 Dec 2024 13:49:03 +0000
-Message-ID: <367377.patch.00c896faf2d3@nixpkgs.nixlore.dev>
-In-Reply-To: <367377@nixpkgs.nixlore.dev>
-References: <367377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] uv: 0.4.30 -> 0.5.8
+Date: Sun, 22 Dec 2024 13:52:32 +0000
+Message-ID: <367280.rc1894940359@nixpkgs.nixlore.dev>
+In-Reply-To: <367280.patch.00ce0dacc1ab@nixpkgs.nixlore.dev>
+References: <367280@nixpkgs.nixlore.dev> <367280.patch.00ce0dacc1ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367377/commits/00c896faf2d3805d2435a8240b195fe12589018d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367280#discussion_r1894940359
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+> @@ -47,29 +38,32 @@ python3Packages.buildPythonApplication rec {
+>      "uv"
+>    ];
+>  
+> -  postInstall = ''
+> +  # Tests require python3
+> +  doCheck = false;
 
-diff --git a/pkgs/by-name/bu/bup/package.nix b/pkgs/by-name/bu/bup/package.nix
-index 43d57e39ee81..24f595330460 100644
---- a/pkgs/by-name/bu/bup/package.nix
-+++ b/pkgs/by-name/bu/bup/package.nix
-@@ -15,7 +15,7 @@
- assert par2Support -> par2cmdline != null;
- 
- let
--  version = "0.33.5";
-+  version = "0.33.6";
- 
-   pythonDeps =
-     with python3.pkgs;
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-     repo = "bup";
-     owner = "bup";
-     rev = version;
--    hash = "sha256-5CaH7aZTmGgQwXpyORG2/Ne/8uPlGXl7mkzokLhWExU=";
-+    hash = "sha256-78lKB4iKlcHKR+suHDKJlDpZ2Gj8mfXmGK8tK/gFYMw=";
-   };
- 
-   buildInputs = [
+checkInputs?

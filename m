@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ChristianBingman" <ChristianBingman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_littlegptracker_0-unstable-2020-11-26_?= =?utf-8?q?=E2=86=92_1.4.2?=
-Date: Sat, 21 Dec 2024 14:19:30 +0000
-Message-ID: <348275.closed.1734790770@nixpkgs.nixlore.dev>
-In-Reply-To: <348275@nixpkgs.nixlore.dev>
-References: <348275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] usbipd: add usbipd service with autobind
+Date: Sun, 22 Dec 2024 16:13:05 +0000
+Message-ID: <348301.rc1894982823@nixpkgs.nixlore.dev>
+In-Reply-To: <348301.rc1865695751@nixpkgs.nixlore.dev>
+References: <348301@nixpkgs.nixlore.dev> <348301.rc1865695751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348275
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348301#discussion_r1894982823
+X-GitHub-Login: ChristianBingman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/hardware/usbipd.nix b/nixos/modules/services/hardware/usbipd.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +        }) cfg.devices
+> +      ))
+> +      // {
+> +        usbipd = {
+> +          wantedBy = [ "multi-user.target" ];
+> +          script = ''
+> +            ${pkgs.kmod}/bin/modprobe usbip-host usbip-core
+> +            exec ${cfg.kernelPackage}/bin/usbipd -D
+
+Thank you for all the recommendations! All have been fixed.

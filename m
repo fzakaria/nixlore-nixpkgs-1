@@ -1,56 +1,53 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Sun, 22 Dec 2024 19:14:15 +0000
-Message-ID: <367433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/tests/nextcloud: test for notify_push in with-declarative-redis-and-secrets
+Date: Sun, 22 Dec 2024 19:14:16 +0000
+Message-ID: <367433.patch.9ffa0a5945cc@nixpkgs.nixlore.dev>
+In-Reply-To: <367433@nixpkgs.nixlore.dev>
+References: <367433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433/commits/9ffa0a5945cc7f3fc668ab4d353c3459166bcdef
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request adds support for using systemd's `LoadCredential=` feature to read various secret files used by nextcloud service units.
+This patch adds a subtest and corresponding configuration to
+with-declarative-redis-and-secrets to test for nextcloud notify_push
+to be working, just as in with-postgresql-and-redis.
 
-Previously credentials had to be readable by the nextcloud user, this is now no longer required.
-
-The `nextcloud-occ` wrapper script has been adjusted to use `systemd-run` for loading credentials when being called from outside a service.
-
-See the individual commits for more details.
-
-Depends on #365442
-Continuation of #152141
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As notify_push needs to connect to the database, including it
+in this test checks that it can read the dbpassFile properly.
 ---
+ .../nextcloud/with-declarative-redis-and-secrets.nix  | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367433
-base-commit: de6d4da6dfb6e16bc181a603674e3f5b5cda0bdf
+diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+index 74343a22b7ae..7ab58b037bd3 100644
+--- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
++++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+@@ -34,6 +34,13 @@ runTest (
+               redis = true;
+               memcached = false;
+             };
++            notify_push = {
++              enable = true;
++              bendDomainToLocalhost = true;
++              logLevel = "debug";
++            };
++            extraAppsEnable = true;
++            extraApps.notify_push = config.services.nextcloud.package.packages.apps.notify_push;
+             # This test also validates that we can use an "external" database
+             database.createLocally = false;
+             config = {
+@@ -96,6 +103,10 @@ runTest (
+       with subtest("non-empty redis cache"):
+           # redis cache should not be empty
+           nextcloud.fail('test 0 -lt "$(redis-cli --pass secret --json KEYS "*" | jq "len")"')
++
++      with subtest("notify-push"):
++          client.execute("${pkgs.lib.getExe pkgs.nextcloud-notify_push.passthru.test_client} http://nextcloud ${config.adminuser} ${config.adminpass} >&2 &")
++          nextcloud.wait_until_succeeds("journalctl -u nextcloud-notify_push | grep -q \"Sending ping to ${config.adminuser}\"")
+     '';
+   }
+ )

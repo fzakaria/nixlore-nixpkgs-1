@@ -1,12 +1,12 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.cbor2: remove with lib
-Date: Sun, 22 Dec 2024 21:04:14 +0000
-Message-ID: <367457.patch.2a22cb4c0302@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.cbor2: 5.6.4 -> 5.6.5
+Date: Sun, 22 Dec 2024 21:04:15 +0000
+Message-ID: <367457.patch.a91c09557a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <367457@nixpkgs.nixlore.dev>
 References: <367457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367457/commits/2a22cb4c03029b64b38008e0043e741f76d10aa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367457/commits/a91c09557a3d1abba691c7adf9c2dac908d2455d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cbor2/default.nix b/pkgs/development/python-modules/cbor2/default.nix
-index a376fd413d47..205c91fddaae 100644
+index 205c91fddaae..07308bc2f45a 100644
 --- a/pkgs/development/python-modules/cbor2/default.nix
 +++ b/pkgs/development/python-modules/cbor2/default.nix
-@@ -39,12 +39,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+@@ -16,14 +16,14 @@
  
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/agronholm/cbor2/releases/tag/${version}";
-     description = "Python CBOR (de)serializer with extensive tag support";
-     mainProgram = "cbor2";
-     homepage = "https://github.com/agronholm/cbor2";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
+ buildPythonPackage rec {
+   pname = "cbor2";
+-  version = "5.6.4";
++  version = "5.6.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-HFM8UN3oa+8caVBgIFSg/6PDduiw4gx7j1sQh5P2mD4=";
++    hash = "sha256-toKCBnfuHbukX32hGJjScg+S4Gvjas7CkIZ9Xr89fgk=";
    };
- }
+ 
+   build-system = [

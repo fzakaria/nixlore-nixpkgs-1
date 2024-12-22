@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luigi: 3.5.2 -> 3.6.0
-Date: Sun, 22 Dec 2024 17:11:54 +0000
-Message-ID: <363474.merged.1734887514@nixpkgs.nixlore.dev>
-In-Reply-To: <363474@nixpkgs.nixlore.dev>
-References: <363474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.{jax,jaxlib}: 0.4.28 -> 0.4.38; use jaxlib-bin by default
+Date: Sun, 22 Dec 2024 17:36:42 +0000
+Message-ID: <363130.c2558531551@nixpkgs.nixlore.dev>
+In-Reply-To: <363130@nixpkgs.nixlore.dev>
+References: <363130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363474
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#issuecomment-2558531551
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d5e48d570e31b6df243bc9cc7a585f77ee8febe.
+We're about to merge staging-next today or tomorrow I believe.

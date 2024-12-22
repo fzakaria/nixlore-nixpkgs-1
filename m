@@ -1,37 +1,40 @@
-From: "jegp" <jens@jepedersen.dk>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morgen: 3.5.9 -> 3.6.6
-Date: Sun, 22 Dec 2024 11:07:58 +0000
-Message-ID: <367347.patch.32186569c9a2@nixpkgs.nixlore.dev>
-In-Reply-To: <367347@nixpkgs.nixlore.dev>
-References: <367347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: use system zlib; fix darwin
+Date: Sun, 22 Dec 2024 11:08:00 +0000
+Message-ID: <367342.c2558417871@nixpkgs.nixlore.dev>
+In-Reply-To: <367342@nixpkgs.nixlore.dev>
+References: <367342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367347/commits/32186569c9a2022e2351b6c55c4ed0919db5494b
-X-GitHub-Login: Jegp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367342#issuecomment-2558417871
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/morgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
-index 738c03321013..df939e531e47 100644
---- a/pkgs/applications/office/morgen/default.nix
-+++ b/pkgs/applications/office/morgen/default.nix
-@@ -3,12 +3,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "morgen";
--  version = "3.5.9";
-+  version = "3.6.6";
- 
-   src = fetchurl {
-     name = "morgen-${version}.deb";
-     url = "https://dl.todesktop.com/210203cqcj00tw1/versions/${version}/linux/deb";
--    hash = "sha256-ZKlj/QuQnrqQepsJY6KCROC2fXK/4Py5tmI/FVnRi9w=";
-+    hash = "sha256-QisOXMj6uUMluPruUjtOEK93l+aZe7qsJUAZ589RzvU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367342`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- apkleaks
+- apkleaks.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- garble
+- iaito
+- jadx
+- python311Packages.r2pipe
+- python311Packages.r2pipe.dist
+- python312Packages.r2pipe
+- python312Packages.r2pipe.dist
+- quark-engine
+- quark-engine.dist
+- radare2

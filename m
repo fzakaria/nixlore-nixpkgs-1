@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imapdedup: init at 1.1
-Date: Sat, 21 Dec 2024 14:47:46 +0000
-Message-ID: <355169.merged.1734792466@nixpkgs.nixlore.dev>
-In-Reply-To: <355169@nixpkgs.nixlore.dev>
-References: <355169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
+Date: Sun, 22 Dec 2024 23:34:59 +0000
+Message-ID: <355231.c2558648387@nixpkgs.nixlore.dev>
+In-Reply-To: <355231@nixpkgs.nixlore.dev>
+References: <355231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355169
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#issuecomment-2558648387
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5faa4fb5178c8e8c0db0168a6144b2076d602c7.
+> @06kellyjac are you still planning to finish this? let us know if you want us to take the PR to the finish line instead
+
+No response, So I think you should prob supersede this atp?

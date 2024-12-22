@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] carburetor: init at 5.0.0
-Date: Sun, 22 Dec 2024 17:41:59 +0000
-Message-ID: <309642.rc1895006150@nixpkgs.nixlore.dev>
+Date: Sun, 22 Dec 2024 17:46:32 +0000
+Message-ID: <309642.rc1895007189@nixpkgs.nixlore.dev>
 In-Reply-To: <309642.rc1895001662@nixpkgs.nixlore.dev>
 References: <309642@nixpkgs.nixlore.dev> <309642.rc1895001662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1895006150
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1895007189
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace "$out/share/glib-2.0/schemas/tractor.gschema.xml" --replace-fail '/usr/bin/snowflake-client' '${snowflake}/bin/client'
 > +    substituteInPlace "$out/share/glib-2.0/schemas/tractor.gschema.xml" --replace-fail '/usr/bin/conjure-client' 'none'
 
-Though cannot test it because
+> Oh, I found conjure
+> 
+> ```
+> $ nix-locate conjure-client
+> /nix/store/f3k3jx8nfnkqjdb022rgq2cy0yx1yzpi-tor-browser-14.0.3/share/tor-browser/TorBrowser/Tor/PluggableTransports/conjure-client
+> ```
 
-```
-Dec 22 18:38:59.000 [notice] Managed proxy "/nix/store/f3k3jx8nfnkqjdb022rgq2cy0yx1yzpi-tor-browser-14.0.3/
-share/tor-browser/TorBrowser/Tor/PluggableTransports/conjure-client": retrying conjure registration, station is
-under high load.
-```
+I didn't know about nix-locate! cool!
+
+Should we make this a dependency of the tor browser? 
+I think it might be better to package the transport plugins separately. 🤔

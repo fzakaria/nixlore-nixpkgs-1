@@ -1,38 +1,39 @@
 From: "Charlie B" <charlie@charliebatten.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] prusa-slicer: Update version and hash
-Date: Sun, 22 Dec 2024 13:44:36 +0000
-Message-ID: <367376.patch.65f18db41f18@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] prusa-slicer: Set opencascade version
+Date: Sun, 22 Dec 2024 13:44:37 +0000
+Message-ID: <367376.patch.2e23ccf4e993@nixpkgs.nixlore.dev>
 In-Reply-To: <367376@nixpkgs.nixlore.dev>
 References: <367376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367376/commits/65f18db41f18a081c04d30e55a274edd6a17ca25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367376/commits/2e23ccf4e993fb3c8b7ba1e5f40f214766da811e
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/prusa-slicer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/prusa-slicer/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index eb58f2f0c2f6..bf1734a363f8 100644
+index bf1734a363f8..8fd37dc934a1 100644
 --- a/pkgs/applications/misc/prusa-slicer/default.nix
 +++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -80,13 +80,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prusa-slicer";
--  version = "2.8.0";
-+  version = "2.8.1";
-   inherit patches;
- 
-   src = fetchFromGitHub {
-     owner = "prusa3d";
-     repo = "PrusaSlicer";
--    hash = "sha256-A/uxNIEXCchLw3t5erWdhqFAeh6nudcMfASi+RoJkFg=";
-+    hash = "sha256-nMLZvvZLIOChCLn8A9sOph1lqWsHb00eTG8z98/l0C8=";
-     rev = "version_${finalAttrs.version}";
-   };
- 
+@@ -39,7 +39,15 @@
+ , wxGTK-override ? null
+ }:
+ let
+-  opencascade-occt = opencascade-occt_7_6;
++  opencascade-occt = opencascade-occt_7_6.overrideAttrs (old: {
++    version = "7.6.1";
++    src = fetchFromGitHub {
++      owner = "Open-Cascade-SAS";
++      repo = "OCCT";
++      rev = "V7_6_1";
++      sha256 = "sha256-C02P3D363UwF0NM6R4D4c6yE5ZZxCcu5CpUaoTOxh7E=";
++    };
++  });
+   wxGTK-prusa = wxGTK32.overrideAttrs (old: rec {
+     pname = "wxwidgets-prusa3d-patched";
+     version = "3.2.0";

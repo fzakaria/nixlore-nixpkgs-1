@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tartube-yt-dlp: 2.5.059 -> 2.5.062
-Date: Sun, 22 Dec 2024 13:58:21 +0000
-Message-ID: <364518.merged.1734875901@nixpkgs.nixlore.dev>
-In-Reply-To: <364518@nixpkgs.nixlore.dev>
-References: <364518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 17.6.1 -> 17.6.2
+Date: Sun, 22 Dec 2024 14:34:05 +0000
+Message-ID: <364213.c2558476555@nixpkgs.nixlore.dev>
+In-Reply-To: <364213@nixpkgs.nixlore.dev>
+References: <364213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364518
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364213#issuecomment-2558476555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39132664da29a8620672a2b69afe7444659f1351.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-364213-to-release-24.05 origin/release-24.05
+cd .worktree/backport-364213-to-release-24.05
+git switch --create backport-364213-to-release-24.05
+git cherry-pick -x 887e7d91ba8e9514f0e68ef95573ca8083df133f
+```

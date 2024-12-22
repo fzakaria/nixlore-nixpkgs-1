@@ -1,17 +1,17 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300050.0 -> 1.300051.0
-Date: Sun, 22 Dec 2024 18:12:20 +0000
-Message-ID: <367272.r2519677614@nixpkgs.nixlore.dev>
-In-Reply-To: <367272@nixpkgs.nixlore.dev>
-References: <367272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conjure-tor: init at 0-unstable-2024-11-11
+Date: Sun, 22 Dec 2024 18:13:30 +0000
+Message-ID: <367417.c2558543686@nixpkgs.nixlore.dev>
+In-Reply-To: <367417@nixpkgs.nixlore.dev>
+References: <367417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367272#pullrequestreview-2519677614
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367417#issuecomment-2558543686
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How about [`updateScript`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates)? (it is applied automatically to all python packages, but not go)
 
-Reviewed-by: philipmw <philipmw@users.noreply.github.com>
+What should I set it to? Is `passthru.updateScript = nix-update-script { };` enough?

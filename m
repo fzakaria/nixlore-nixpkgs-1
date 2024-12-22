@@ -1,38 +1,72 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] golden-cheetah: 3.7-DEV2408 -> 3.7-DEV2412
-Date: Sun, 22 Dec 2024 15:01:42 +0000
-Message-ID: <367387.patch.b467a1108793@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] golden-cheetah: add R
+Date: Sun, 22 Dec 2024 15:01:43 +0000
+Message-ID: <367387.patch.45dc2b179b14@nixpkgs.nixlore.dev>
 In-Reply-To: <367387@nixpkgs.nixlore.dev>
 References: <367387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367387/commits/b467a1108793d36bd56e048c0e38fd8ff2cab807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367387/commits/45dc2b179b144ddb408022d5efa272df7ad025d6
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/golden-cheetah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../misc/golden-cheetah/default.nix           | 31 ++++++++++---------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
-index e6fde4b0a7a9..aced11cef618 100644
+index aced11cef618..32e484cc67a6 100644
 --- a/pkgs/applications/misc/golden-cheetah/default.nix
 +++ b/pkgs/applications/misc/golden-cheetah/default.nix
-@@ -35,13 +35,13 @@ let
- in
- mkDerivation rec {
-   pname = "golden-cheetah";
--  version = "3.7-DEV2408";
-+  version = "3.7-DEV2412";
+@@ -1,25 +1,27 @@
+ {
+   lib,
++
++  R,
++  bison,
++  blas,
+   fetchFromGitHub,
+-  nix-update-script,
++  flex,
++  gsl,
++  libusb-compat-0_1,
++  makeDesktopItem,
+   mkDerivation,
++  nix-update-script,
++  qmake,
+   qtbase,
+-  qtsvg,
+-  qtserialport,
+-  qtwebengine,
++  qtcharts,
++  qtconnectivity,
+   qtmultimedia,
++  qtserialport,
++  qtsvg,
+   qttools,
+-  qtconnectivity,
+-  qtcharts,
+-  libusb-compat-0_1,
+-  gsl,
+-  blas,
+-  bison,
+-  flex,
+-  zlib,
+-  qmake,
+-  makeDesktopItem,
++  qtwebengine,
+   wrapQtAppsHook,
++  zlib,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "GoldenCheetah";
-     repo = "GoldenCheetah";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6JAdnYaKULJsc/zdcTMbCkbOCbiVtnJivEazDKL721c=";
-+    hash = "sha256-0T0AK3j8R58CXkzt/ee/pTR2AxzD1ZFtO3glz/P9Z8E=";
+ let
+@@ -45,6 +47,7 @@ mkDerivation rec {
    };
  
    buildInputs = [
++    R
+     qtbase
+     qtsvg
+     qtserialport

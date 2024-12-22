@@ -1,17 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet/update.sh: fix error when output path contains spaces
-Date: Sun, 22 Dec 2024 23:51:55 +0000
-Message-ID: <367425.r2519726284@nixpkgs.nixlore.dev>
-In-Reply-To: <367425@nixpkgs.nixlore.dev>
-References: <367425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytorch: just disable -Werror; fix darwin x64 build
+Date: Sun, 22 Dec 2024 23:52:47 +0000
+Message-ID: <367312.c2558663716@nixpkgs.nixlore.dev>
+In-Reply-To: <367312@nixpkgs.nixlore.dev>
+References: <367312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367425#pullrequestreview-2519726284
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367312#issuecomment-2558663716
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+@ofborg build python312Packages.pytorch

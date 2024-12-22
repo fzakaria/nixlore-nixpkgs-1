@@ -1,47 +1,70 @@
-From: "debugloop" <debugloop@users.noreply.github.com>
+From: =?utf-8?q?Daniel_N=C3=A4gele?= <git@danieln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.quicker-nvim: init at 2024-11-14
-Date: Sun, 22 Dec 2024 18:33:48 +0000
-Message-ID: <367424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.quicker-nvim: init at 2024-11-14
+Date: Sun, 22 Dec 2024 18:33:49 +0000
+Message-ID: <367424.patch.4b2af9befee0@nixpkgs.nixlore.dev>
+In-Reply-To: <367424@nixpkgs.nixlore.dev>
+References: <367424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367424/commits/4b2af9befee0e6c7ab1215769305eab4e9218f85
 X-GitHub-Login: debugloop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding this nvim plugin I've been using for a while now. Added according to the docs with the automated script, additionally included the requireCheck.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367424
-base-commit: d22fd4b9686a9c4ef0da740fee5a8a551569f18c
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c7c6fb0ab8e3..3b094ab446f0 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10677,6 +10677,18 @@ final: prev:
+     meta.homepage = "https://github.com/unblevable/quick-scope/";
+   };
+ 
++  quicker-nvim = buildVimPlugin {
++    pname = "quicker.nvim";
++    version = "2024-11-14";
++    src = fetchFromGitHub {
++      owner = "stevearc";
++      repo = "quicker.nvim";
++      rev = "049d66534d3de5920663ee1b8dd0096d70f55a67";
++      sha256 = "052bsqgjk3gh80vqpisv972d3snlf4hgmxag3hkhca5mp7zcpp2x";
++    };
++    meta.homepage = "https://github.com/stevearc/quicker.nvim/";
++  };
++
+   quickfix-reflector-vim = buildVimPlugin {
+     pname = "quickfix-reflector.vim";
+     version = "2022-02-02";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index c33700632a13..93224be64bf0 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2453,6 +2453,10 @@ in
+     ];
+   };
+ 
++  quicker-nvim = super.quicker-nvim.overrideAttrs {
++    nvimRequireCheck = "quicker";
++  };
++
+   rainbow-delimiters-nvim = super.rainbow-delimiters-nvim.overrideAttrs {
+     nvimSkipModule = [
+       # rainbow-delimiters.types.lua
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 418ae160aa24..3ae5acddbde0 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -886,6 +886,7 @@ https://github.com/AlphaTechnolog/pywal.nvim/,,
+ https://github.com/codethread/qmk.nvim/,HEAD,
+ https://github.com/quarto-dev/quarto-nvim/,,
+ https://github.com/unblevable/quick-scope/,,
++https://github.com/stevearc/quicker.nvim/,HEAD,
+ https://github.com/stefandtw/quickfix-reflector.vim/,,
+ https://github.com/dannyob/quickfixstatus/,,
+ https://github.com/jbyuki/quickmath.nvim/,HEAD,

@@ -1,146 +1,17 @@
-From: "myypo" <nikirsmcgl@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] restate: init at 1.1.6
-Date: Sun, 22 Dec 2024 21:25:22 +0000
-Message-ID: <367466.patch.f837172930e0@nixpkgs.nixlore.dev>
-In-Reply-To: <367466@nixpkgs.nixlore.dev>
-References: <367466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_knxd:_0.14.66_=E2=86=92_0.14.71?=
+Date: Sun, 22 Dec 2024 21:25:44 +0000
+Message-ID: <367334.r2519701534@nixpkgs.nixlore.dev>
+In-Reply-To: <367334@nixpkgs.nixlore.dev>
+References: <367334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367466/commits/f837172930e0132e9cf8266bb63ba4e3ebaab8bb
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367334#pullrequestreview-2519701534
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/restate/package.nix | 121 ++++++++++++++++++++++++++++
- 1 file changed, 121 insertions(+)
- create mode 100644 pkgs/by-name/re/restate/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
-new file mode 100644
-index 000000000000..efb80b0cf913
---- /dev/null
-+++ b/pkgs/by-name/re/restate/package.nix
-@@ -0,0 +1,121 @@
-+{
-+  lib,
-+  stdenv,
-+  testers,
-+  versionCheckHook,
-+  nix-update-script,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  protobuf,
-+  restate,
-+  pkg-config,
-+  openssl,
-+  perl,
-+  cmake,
-+  cacert,
-+  rdkafka,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "restate";
-+  version = "1.1.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "restatedev";
-+    repo = "restate";
-+    tag = "v${version}";
-+    hash = "sha256-uDNPIL9Ox5rwWVzqWe74elHPGy6lSvWR1S7HsY6ATjc=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-z7VAKU4bi6pX2z4jCKWDfQt8FFLN7ugnW2LOy6IHz/w=";
-+
-+  env = {
-+    PROTOC = lib.getExe protobuf;
-+    PROTOC_INCLUDE = "${protobuf}/include";
-+
-+    VERGEN_GIT_COMMIT_DATE = "2024-12-23";
-+    VERGEN_GIT_SHA = "v${version}";
-+
-+    # rustflags as defined in the upstream's .cargo/config.toml
-+    RUSTFLAGS =
-+      let
-+        target = stdenv.hostPlatform.config;
-+        targetFlags = rec {
-+          build = [
-+            "-C force-unwind-tables"
-+            "-C debug-assertions"
-+            "--cfg uuid_unstable"
-+            "--cfg tokio_unstable"
-+          ];
-+
-+          "aarch64-unknown-linux-gnu" = build ++ [
-+            # Enable frame pointers to support Parca (https://github.com/parca-dev/parca-agent/pull/1805)
-+            "-C force-frame-pointers=yes"
-+          ];
-+
-+          "x86_64-unknown-linux-musl" = build ++ [
-+            "-C link-self-contained=yes"
-+          ];
-+
-+          "aarch64-unknown-linux-musl" = build ++ [
-+            # Enable frame pointers to support Parca (https://github.com/parca-dev/parca-agent/pull/1805)
-+            "-C force-frame-pointers=yes"
-+            "-C link-self-contained=yes"
-+          ];
-+        };
-+      in
-+      lib.concatStringsSep " " (lib.attrsets.attrByPath [ target ] targetFlags.build targetFlags);
-+
-+    # Have to be set to dynamically link librdkafka
-+    CARGO_FEATURE_DYNAMIC_LINKING = 1;
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    openssl
-+    perl
-+    rustPlatform.bindgenHook
-+    cmake
-+  ];
-+  buildInputs = [ rdkafka ];
-+  nativeCheckInputs = [
-+    cacert
-+  ];
-+
-+  useNextest = true;
-+  # Feature resolution seems to be failing due to this https://github.com/rust-lang/cargo/issues/7754
-+  auditable = false;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    tests.restateCliVersion = testers.testVersion {
-+      package = restate;
-+      command = "restate --version";
-+    };
-+    tests.restateServerVersion = testers.testVersion {
-+      package = restate;
-+      command = "restate-server --version";
-+    };
-+    tests.restateCtlVersion = testers.testVersion {
-+      package = restate;
-+      command = "restatectl --version";
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Restate is a platform for developing distributed fault-tolerant applications.";
-+    homepage = "https://restate.dev";
-+    changelog = "https://github.com/restatedev/restate/releases/tag/v${version}";
-+    mainProgram = "restate";
-+    license = lib.licenses.bsl11;
-+    maintainers = with lib.maintainers; [ myypo ];
-+  };
-+}
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

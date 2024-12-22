@@ -1,27 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
-Date: Sun, 22 Dec 2024 20:29:42 +0000
-Message-ID: <367042.rc1895048614@nixpkgs.nixlore.dev>
-In-Reply-To: <367042.patch.7567d65ca9df@nixpkgs.nixlore.dev>
-References: <367042@nixpkgs.nixlore.dev> <367042.patch.7567d65ca9df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cli-tips: fix update script
+Date: Sun, 22 Dec 2024 20:33:30 +0000
+Message-ID: <366603.c2558589757@nixpkgs.nixlore.dev>
+In-Reply-To: <366603@nixpkgs.nixlore.dev>
+References: <366603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1895048614
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366603#issuecomment-2558589757
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A TUI and CLI to manage your Servarrs";
-> +    homepage = "https://github.com/Dark-Alex-17/managarr";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ lib.maintainers.IncredibleLaser ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Add `mainProgram = "managarr"`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4993

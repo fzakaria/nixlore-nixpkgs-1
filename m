@@ -1,45 +1,89 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duplicati: 2.0.8.1 -> 2.1.0.2
-Date: Sun, 22 Dec 2024 04:11:32 +0000
-Message-ID: <367283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duplicati: 2.0.8.1 -> 2.1.0.2
+Date: Sun, 22 Dec 2024 04:11:33 +0000
+Message-ID: <367283.patch.3f74154fa125@nixpkgs.nixlore.dev>
+In-Reply-To: <367283@nixpkgs.nixlore.dev>
+References: <367283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283/commits/3f74154fa125e6edc5a45f843771e04feafe4d84
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/du/duplicati/package.nix | 34 ++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367283
-base-commit: 585f76290ed66a3fdc5aae0933b73f9fd3dca7e3
+diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
+index 83b32d450dd6..aaef3d602b0d 100644
+--- a/pkgs/by-name/du/duplicati/package.nix
++++ b/pkgs/by-name/du/duplicati/package.nix
+@@ -7,14 +7,16 @@
+   makeWrapper,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "duplicati";
+-  version = "2.0.8.1";
++  version = "2.1.0.2";
+   channel = "beta";
+-  build_date = "2024-05-07";
++  build_date = "2024-11-29";
+ 
+   src = fetchzip {
+-    url = "https://github.com/duplicati/duplicati/releases/download/v${version}-${version}_${channel}_${build_date}/duplicati-${version}_${channel}_${build_date}.zip";
++    url =
++      with finalAttrs;
++      "https://github.com/duplicati/duplicati/releases/download/v${version}-${version}_${channel}_${build_date}/duplicati-${version}_${channel}_${build_date}.zip";
+     hash = "sha256-LmW6yGutxP33ghFqyOLKrGDNCQdr8DDFn/IHigsLpzA=";
+     stripRoot = false;
+   };
+@@ -22,17 +24,17 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+-    mkdir -p $out/{bin,share/${pname}-${version}}
+-    cp -r * $out/share/${pname}-${version}
+-    makeWrapper "${mono}/bin/mono" $out/bin/duplicati-cli \
+-      --add-flags "$out/share/${pname}-${version}/Duplicati.CommandLine.exe" \
++    mkdir -p $out/{bin,share/duplicati-${finalAttrs.version}}
++    cp -r * $out/share/duplicati-${finalAttrs.version}
++    makeWrapper "${lib.getExe mono}" $out/bin/duplicati-cli \
++      --add-flags "$out/share/duplicati-${finalAttrs.version}/Duplicati.CommandLine.exe" \
+       --prefix LD_LIBRARY_PATH : ${
+         lib.makeLibraryPath [
+           sqlite
+         ]
+       }
+-    makeWrapper "${mono}/bin/mono" $out/bin/duplicati-server \
+-      --add-flags "$out/share/${pname}-${version}/Duplicati.Server.exe" \
++    makeWrapper "${lib.getExe mono}" $out/bin/duplicati-server \
++      --add-flags "$out/share/duplicati-${finalAttrs.version}/Duplicati.Server.exe" \
+       --prefix LD_LIBRARY_PATH : ${
+         lib.makeLibraryPath [
+           sqlite
+@@ -40,15 +42,15 @@ stdenv.mkDerivation rec {
+       }
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers";
+     homepage = "https://www.duplicati.com/";
+-    license = licenses.lgpl21;
+-    maintainers = with maintainers; [
++    license = lib.licenses.lgpl21;
++    maintainers = with lib.maintainers; [
+       nyanloutre
+       bot-wxt1221
+     ];
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    platforms = platforms.all;
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    platforms = lib.platforms.all;
+   };
+-}
++})

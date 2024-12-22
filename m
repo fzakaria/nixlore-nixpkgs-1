@@ -1,29 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pmdarima: fix build
-Date: Sun, 22 Dec 2024 07:04:26 +0000
-Message-ID: <365337.c2558355361@nixpkgs.nixlore.dev>
-In-Reply-To: <365337@nixpkgs.nixlore.dev>
-References: <365337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.tlpdb.nix: change hasRunfiles to default true and omit hashes if not required
+Date: Sun, 22 Dec 2024 08:04:02 +0000
+Message-ID: <365219.c2558369074@nixpkgs.nixlore.dev>
+In-Reply-To: <365219@nixpkgs.nixlore.dev>
+References: <365219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365337#issuecomment-2558355361
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365219#issuecomment-2558369074
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365337`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pmdarima
-- python312Packages.pmdarima.dist
-- python312Packages.tbats
-- python312Packages.tbats.dist
+@GrahamcOfBorg build tests.texlive

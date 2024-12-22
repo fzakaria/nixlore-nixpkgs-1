@@ -1,32 +1,27 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.qemu-user segfaults on startup on arm64
-Date: Sun, 22 Dec 2024 17:50:52 +0000
-Message-ID: <366902.c2558536242@nixpkgs.nixlore.dev>
-In-Reply-To: <366902@nixpkgs.nixlore.dev>
-References: <366902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libnvidia-container: 1.16.2 -> 1.17.2; cleanup
+Date: Sun, 22 Dec 2024 18:09:35 +0000
+Message-ID: <366855.rc1895013397@nixpkgs.nixlore.dev>
+In-Reply-To: <366855.rc1895004845@nixpkgs.nixlore.dev>
+References: <366855@nixpkgs.nixlore.dev> <366855.rc1895004845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366902#issuecomment-2558536242
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366855#discussion_r1895013397
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can also be reproduced when running cross `qemu-x86_64` under native qemu `qemu-aarch64` on `x86_64-linux` host:
+> diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  gnum4,
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "nvidia-modprobe";
+> +  version = "550.54.14";
 
-```bash
-nix build github:nixos/nixpkgs/d3c42f187194c26d9f0309a8ecc469d6c878ce33#pkgsCross.aarch64-multiplatform.pkgsStatic.qemu-user
-qemu_x86=$(realpath result/bin/qemu-x86_64)
-nix build github:nixos/nixpkgs/d3c42f187194c26d9f0309a8ecc469d6c878ce33#qemu-user
-result/bin/qemu-aarch64 $qemu_x86
-# [1]    1887873 segmentation fault (core dumped)  result/bin/qemu-aarch64 $qemu_x86
-```
-
-This might make it easier to debug without an aarch64 host.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.66, NixOS, 25.05 (Warbler), 25.05.20241217.d3c42f1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.3`
- - nixpkgs: `/nix/store/6zgbbqlr7nnfxpzkyj7fsl4fpg89jbw0-source`
+I just left it as-is for now. Generally, you'd want to package the latest minor/patch for every major version, as the major versions indicate device compatibility. However, that's kind of difficult to do in nixpkgs without special packaging infrastructure like for the drivers.

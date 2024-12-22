@@ -1,12 +1,12 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] curl: add hyper support
-Date: Sun, 22 Dec 2024 00:00:55 +0000
-Message-ID: <357552.c2558272421@nixpkgs.nixlore.dev>
-In-Reply-To: <357552@nixpkgs.nixlore.dev>
-References: <357552@nixpkgs.nixlore.dev>
+Subject: Re: curl: move to hyper backend
+Date: Sun, 22 Dec 2024 00:01:17 +0000
+Message-ID: <357409.c2558272499@nixpkgs.nixlore.dev>
+In-Reply-To: <357409@nixpkgs.nixlore.dev>
+References: <357409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357552#issuecomment-2558272421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357409#issuecomment-2558272499
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

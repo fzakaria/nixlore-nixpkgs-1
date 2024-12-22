@@ -1,13 +1,13 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] carburetor: init at 5.0.0
-Date: Sun, 22 Dec 2024 17:46:32 +0000
-Message-ID: <309642.rc1895007189@nixpkgs.nixlore.dev>
+Date: Sun, 22 Dec 2024 17:49:57 +0000
+Message-ID: <309642.rc1895008175@nixpkgs.nixlore.dev>
 In-Reply-To: <309642.rc1895001662@nixpkgs.nixlore.dev>
 References: <309642@nixpkgs.nixlore.dev> <309642.rc1895001662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1895007189
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1895008175
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace "$out/share/glib-2.0/schemas/tractor.gschema.xml" --replace-fail '/usr/bin/snowflake-client' '${snowflake}/bin/client'
 > +    substituteInPlace "$out/share/glib-2.0/schemas/tractor.gschema.xml" --replace-fail '/usr/bin/conjure-client' 'none'
 
-> Oh, I found conjure
-> 
-> ```
-> $ nix-locate conjure-client
-> /nix/store/f3k3jx8nfnkqjdb022rgq2cy0yx1yzpi-tor-browser-14.0.3/share/tor-browser/TorBrowser/Tor/PluggableTransports/conjure-client
-> ```
+> I think it might be better to package the transport plugins separately
 
-I didn't know about nix-locate! cool!
-
-Should we make this a dependency of the tor browser? 
-I think it might be better to package the transport plugins separately. 🤔
+Would be great to package conjure separately, but adding `withConjure ? false` is good enough for now

@@ -1,22 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glib: move to by-name
-Date: Sun, 22 Dec 2024 17:22:36 +0000
-Message-ID: <367270.rc1895001329@nixpkgs.nixlore.dev>
-In-Reply-To: <367270.rc1894941168@nixpkgs.nixlore.dev>
-References: <367270@nixpkgs.nixlore.dev> <367270.rc1894941168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] color-scheme-generator: init at 0.9.2.1
+Date: Sun, 22 Dec 2024 17:22:55 +0000
+Message-ID: <367239.c2558527007@nixpkgs.nixlore.dev>
+In-Reply-To: <367239@nixpkgs.nixlore.dev>
+References: <367239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367270#discussion_r1895001329
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367239#issuecomment-2558527007
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9298,7 +9298,7 @@ with pkgs;
->  
->    grantlee = libsForQt5.callPackage ../development/libraries/grantlee { };
->  
-> -  glib = callPackage ../development/libraries/glib (let
+IMO now: if CI happy == me happy
 
-There already is one.
+Tests can be a follow up

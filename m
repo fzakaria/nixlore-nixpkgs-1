@@ -1,65 +1,54 @@
 From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] arpack: minor cleanups
-Date: Sun, 22 Dec 2024 21:16:52 +0000
-Message-ID: <367463.patch.91dfc1f6109d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] arpack: Enable eigenvalue-problems solver based on ICB and eigen
+Date: Sun, 22 Dec 2024 21:16:53 +0000
+Message-ID: <367463.patch.4e36292d14ea@nixpkgs.nixlore.dev>
 In-Reply-To: <367463@nixpkgs.nixlore.dev>
 References: <367463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367463/commits/91dfc1f6109dd3ea25b31a2661857e93e4314961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367463/commits/4e36292d14eaa301eac4a05370f8c5f1c4a1df51
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use ninja, cmakeBool and remove unneeded install_name_tool usage in
-postFixup as the library name is already properly set by the build
+The arpack package included the eigen library and added it to the build
+inputs but neglected to enable its use by setting `EIGEN=ON` in the
+build flags.  Enable support for eigenvalue-problems solver based on ICB
+and eigen and disable parallel checking as the tests fail when run in
+parallel.
 
-(cherry picked from commit 00baa26ab41dfa7b6eb304467e94fcc2d9d5e592)
+(cherry picked from commit 89e9ea24c773e80a19962fe489c017c4df959b2d)
 ---
- pkgs/by-name/ar/arpack/package.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/by-name/ar/arpack/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ar/arpack/package.nix b/pkgs/by-name/ar/arpack/package.nix
-index f4c45e7de2f8..28c4c77c5dd3 100644
+index 28c4c77c5dd3..3023e9a3e9b5 100644
 --- a/pkgs/by-name/ar/arpack/package.nix
 +++ b/pkgs/by-name/ar/arpack/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake
-+{ lib, stdenv, fetchFromGitHub, cmake, ninja
- , gfortran, blas, lapack, eigen
- , useMpi ? false
- , mpi
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-HCvapLba8oLqx9I5+KDAU0s/dTmdWOEilS75i4gyfC0=";
-   };
+@@ -30,10 +30,14 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ cmake gfortran ];
-+  nativeBuildInputs = [ cmake gfortran ninja ];
-   buildInputs = assert (blas.isILP64 == lapack.isILP64); [
-     blas
-     lapack
-@@ -33,10 +33,10 @@ stdenv.mkDerivation rec {
+   nativeCheckInputs = lib.optional useMpi openssh;
+ 
++  # a couple tests fail when run in parallel
    doCheck = true;
++  enableParallelChecking = false;
  
    cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
--    "-DINTERFACE64=${if blas.isILP64 then "1" else "0"}"
--    "-DMPI=${if useMpi then "ON" else "OFF"}"
--    "-DICB=ON"
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
-+    (lib.cmakeBool "ICB" true)
-+    (lib.cmakeBool "INTERFACE64" blas.isILP64)
-+    (lib.cmakeBool "MPI" useMpi)
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # prevent cmake from using Accelerate, which causes single precision tests
-     # to segfault
-@@ -48,10 +48,6 @@ stdenv.mkDerivation rec {
-     export OMP_NUM_THREADS=2
-   '';
+     (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
++    (lib.cmakeBool "EIGEN" true)
++    (lib.cmakeBool "EXAMPLES" true)
+     (lib.cmakeBool "ICB" true)
+     (lib.cmakeBool "INTERFACE64" blas.isILP64)
+     (lib.cmakeBool "MPI" useMpi)
+@@ -43,11 +47,6 @@ stdenv.mkDerivation rec {
+     "-DBLA_VENDOR=Generic"
+   ];
  
--  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    install_name_tool -change libblas.dylib ${blas}/lib/libblas.dylib $out/lib/libarpack.dylib
+-  preCheck = ''
+-    # Prevent tests from using all cores
+-    export OMP_NUM_THREADS=2
 -  '';
 -
    passthru = {

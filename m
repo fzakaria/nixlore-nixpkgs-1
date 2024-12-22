@@ -1,30 +1,35 @@
-From: "darwincereska" <157426553+darwincereska@users.noreply.github.com>
+From: "Darwin" <accfordarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] Update package.nix
-Date: Sun, 22 Dec 2024 00:44:44 +0000
-Message-ID: <367252.patch.5b54495f9f2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Added to maintainers list
+Date: Sun, 22 Dec 2024 00:44:45 +0000
+Message-ID: <367252.patch.762af03fe12f@nixpkgs.nixlore.dev>
 In-Reply-To: <367252@nixpkgs.nixlore.dev>
 References: <367252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367252/commits/5b54495f9f2be524ce584fc75122e21f2663351d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367252/commits/762af03fe12feba77d99b2b2af1178352cd0b639
 X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ah/ahoy/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ah/ahoy/package.nix b/pkgs/by-name/ah/ahoy/package.nix
-index d38412d634bc..375dd0af2f6d 100644
---- a/pkgs/by-name/ah/ahoy/package.nix
-+++ b/pkgs/by-name/ah/ahoy/package.nix
-@@ -13,7 +13,6 @@ buildGoModule rec {
-     hash = "sha256-xwjfY9HudxVz3xEEyRPtWysbojtan56ABBL3KgG0J/8=";
-   };
-   vendorHash = null;
--  outputs = [ "out" ];
-   ldflags = [
-     "-s -w -X main.version=${version} -X main.GitCommit= -X main.GitBranch= -X main.BuildTime="
-   ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2f9d4e57eb1e..01767aa70da5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -65,6 +65,12 @@
+    file located in the root of the Nixpkgs repo.
+ */
+ {
++  darwincereska = {
++    name = "Darwin Cereska";
++    email = "darwin@durrstudios.dev";
++    github = "darwincereska";
++    githubId = 157426553;
++  }
+   _0b11stan = {
+     name = "Tristan Auvinet Pinaudeau";
+     email = "tristan@tic.sh";

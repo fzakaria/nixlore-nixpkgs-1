@@ -1,23 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] n8n: package improvements
-Date: Sun, 22 Dec 2024 18:30:56 +0000
-Message-ID: <364947.rc1895018974@nixpkgs.nixlore.dev>
-In-Reply-To: <364947.rc1895011210@nixpkgs.nixlore.dev>
-References: <364947@nixpkgs.nixlore.dev> <364947.rc1895011210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 2.3.3 -> 2.3.7
+Date: Sun, 22 Dec 2024 20:28:16 +0000
+Message-ID: <364954.c2558587706@nixpkgs.nixlore.dev>
+In-Reply-To: <364954@nixpkgs.nixlore.dev>
+References: <364954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364947#discussion_r1895018974
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364954#issuecomment-2558587706
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-> @@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
->      python3 # required to build sqlite3 bindings
->      node-gyp # required to build sqlite3 bindings
->      makeWrapper
-> -  ] ++ lib.optional stdenv.hostPlatform.isDarwin [ xcbuild ];
-> +  ] ++ lib.optional stdenv.isDarwin [ xcbuild ];
-
-Thanks for letting me know, for some reason I thought it was the opposite.
+Can't request review from maintainer @aaronjheng as they're not part of the NixOS org

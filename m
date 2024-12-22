@@ -1,30 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains.idea-community
-Date: Sun, 22 Dec 2024 23:32:35 +0000
-Message-ID: <367486.c2558647495@nixpkgs.nixlore.dev>
-In-Reply-To: <367486@nixpkgs.nixlore.dev>
-References: <367486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/teams: vim -> neovim
+Date: Sun, 22 Dec 2024 23:34:44 +0000
+Message-ID: <367471.r2519718068@nixpkgs.nixlore.dev>
+In-Reply-To: <367471@nixpkgs.nixlore.dev>
+References: <367471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367486#issuecomment-2558647495
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367471#pullrequestreview-2519718068
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm definitely not the maintainer of this, pinging @edwtjo @gytis-ivaskevicius @steinybot @AnatolyPopov @tymscar instead :)
-```
-❯ nix repl -f '<nixpkgs>'
-Nix 2.24.9
-Type :? for help.
-Loading installable ''...
-Added 22946 variables.
-nix-repl> map (m: m.github) jetbrains.idea-community.meta.maintainers
-[
-  "edwtjo"
-  "gytis-ivaskevicius"
-  "steinybot"
-  "AnatolyPopov"
-  "tymscar"
-]
-```
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

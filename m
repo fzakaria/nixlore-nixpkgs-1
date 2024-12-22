@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodemon: 3.1.7 -> 3.1.9
-Date: Sun, 22 Dec 2024 14:12:35 +0000
-Message-ID: <367185.merged.1734876755@nixpkgs.nixlore.dev>
-In-Reply-To: <367185@nixpkgs.nixlore.dev>
-References: <367185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark-server: 2.1.6 -> 2.1.9
+Date: Sun, 22 Dec 2024 14:13:57 +0000
+Message-ID: <367373.c2558470401@nixpkgs.nixlore.dev>
+In-Reply-To: <367373@nixpkgs.nixlore.dev>
+References: <367373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367185
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367373#issuecomment-2558470401
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c8875371825c2ba8ce8daadcc0489ed552ff9d.
+@NixOS/nixpkgs-merge-bot merge

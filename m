@@ -1,15 +1,15 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siyuan: 3.1.13 -> 3.1.16; improve updateScript
-Date: Sun, 22 Dec 2024 07:20:07 +0000
-Message-ID: <362889.c2558358687@nixpkgs.nixlore.dev>
-In-Reply-To: <362889@nixpkgs.nixlore.dev>
-References: <362889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libcxx: use hasSharedLibraries instead of isStatic
+Date: Sun, 22 Dec 2024 14:59:28 +0000
+Message-ID: <362848.merged.1734879568@nixpkgs.nixlore.dev>
+In-Reply-To: <362848@nixpkgs.nixlore.dev>
+References: <362848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362889#issuecomment-2558358687
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362848
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 3.1.16. @TomaSajt
+Merged into master as 304d149f245a278206a6e0867aa7496028cd4754.

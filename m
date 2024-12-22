@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rancher2: 5.1.0 -> 6.0.0
-Date: Sun, 22 Dec 2024 17:31:27 +0000
-Message-ID: <364555.merged.1734888687@nixpkgs.nixlore.dev>
-In-Reply-To: <364555@nixpkgs.nixlore.dev>
-References: <364555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.typeguard: cleanup & 4.3.0 -> 4.4.1
+Date: Sun, 22 Dec 2024 20:33:28 +0000
+Message-ID: <364453.c2558589742@nixpkgs.nixlore.dev>
+In-Reply-To: <364453@nixpkgs.nixlore.dev>
+References: <364453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364555
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364453#issuecomment-2558589742
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac2874f6ee52850ee3ed7c0a62c3a11335369405.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4993

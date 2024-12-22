@@ -1,47 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conjure-tor: init at 0-unstable-2024-11-11
-Date: Sun, 22 Dec 2024 18:48:36 +0000
-Message-ID: <367417.c2558555400@nixpkgs.nixlore.dev>
-In-Reply-To: <367417@nixpkgs.nixlore.dev>
-References: <367417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadolint-sarif: 0.6.6 -> 0.7.0
+Date: Sun, 22 Dec 2024 18:48:40 +0000
+Message-ID: <367190.merged.1734893320@nixpkgs.nixlore.dev>
+In-Reply-To: <367190@nixpkgs.nixlore.dev>
+References: <367190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367417#issuecomment-2558555400
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367190
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367417`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
+Merged into master as 2fb667885e542db0ba506cbf64102d268adea743.

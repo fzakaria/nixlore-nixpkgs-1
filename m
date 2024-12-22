@@ -1,17 +1,17 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Sat, 21 Dec 2024 23:13:49 +0000
-Message-ID: <360151.c2558264596@nixpkgs.nixlore.dev>
-In-Reply-To: <360151@nixpkgs.nixlore.dev>
-References: <360151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harmony-music: init at 1.10.31
+Date: Sun, 22 Dec 2024 21:29:14 +0000
+Message-ID: <360298.r2519701932@nixpkgs.nixlore.dev>
+In-Reply-To: <360298@nixpkgs.nixlore.dev>
+References: <360298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#issuecomment-2558264596
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360298#pullrequestreview-2519701932
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All looks good. Note that the ci jobs only check the architecture of the emulator. I can test them with a real project on Monday if you’d like to wait for that 
+Approved.
 
-Sounds good. Thank you!
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

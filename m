@@ -1,45 +1,118 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/fcitx5: handle multi-line string and escape in quickPhrase
-Date: Sun, 22 Dec 2024 09:12:00 +0000
-Message-ID: <367332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/fcitx5: format
+Date: Sun, 22 Dec 2024 09:12:01 +0000
+Message-ID: <367332.patch.fedf16bc04d5@nixpkgs.nixlore.dev>
+In-Reply-To: <367332@nixpkgs.nixlore.dev>
+References: <367332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367332/commits/fedf16bc04d5e429e331d8adeff42c2115b441f8
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/i18n/input-method/fcitx5.nix | 74 +++++++++++++---------
+ 1 file changed, 43 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367332
-base-commit: ae8c150a06453bc4304150936072e868a1b1cc2f
+diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
+index cba0da6d815f..8156f424b2cb 100644
+--- a/nixos/modules/i18n/input-method/fcitx5.nix
++++ b/nixos/modules/i18n/input-method/fcitx5.nix
+@@ -1,11 +1,17 @@
+-{ config, pkgs, lib, ... }:
++{
++  config,
++  pkgs,
++  lib,
++  ...
++}:
+ let
+   imcfg = config.i18n.inputMethod;
+   cfg = imcfg.fcitx5;
+   fcitx5Package =
+-    if cfg.plasma6Support
+-    then pkgs.qt6Packages.fcitx5-with-addons.override { inherit (cfg) addons; }
+-    else pkgs.libsForQt5.fcitx5-with-addons.override { inherit (cfg) addons; };
++    if cfg.plasma6Support then
++      pkgs.qt6Packages.fcitx5-with-addons.override { inherit (cfg) addons; }
++    else
++      pkgs.libsForQt5.fcitx5-with-addons.override { inherit (cfg) addons; };
+   settingsFormat = pkgs.formats.ini { };
+ in
+ {
+@@ -108,40 +114,46 @@ in
+   config = lib.mkIf (imcfg.enable && imcfg.type == "fcitx5") {
+     i18n.inputMethod.package = fcitx5Package;
+ 
+-    i18n.inputMethod.fcitx5.addons = lib.optionals (cfg.quickPhrase != { }) [
+-      (pkgs.writeTextDir "share/fcitx5/data/QuickPhrase.mb"
+-        (lib.concatStringsSep "\n"
+-          (lib.mapAttrsToList (name: value: "${name} ${value}") cfg.quickPhrase)))
+-    ] ++ lib.optionals (cfg.quickPhraseFiles != { }) [
+-      (pkgs.linkFarm "quickPhraseFiles" (lib.mapAttrs'
+-        (name: value: lib.nameValuePair ("share/fcitx5/data/quickphrase.d/${name}.mb") value)
+-        cfg.quickPhraseFiles))
+-    ];
++    i18n.inputMethod.fcitx5.addons =
++      lib.optionals (cfg.quickPhrase != { }) [
++        (pkgs.writeTextDir "share/fcitx5/data/QuickPhrase.mb" (
++          lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "${name} ${value}") cfg.quickPhrase)
++        ))
++      ]
++      ++ lib.optionals (cfg.quickPhraseFiles != { }) [
++        (pkgs.linkFarm "quickPhraseFiles" (
++          lib.mapAttrs' (
++            name: value: lib.nameValuePair ("share/fcitx5/data/quickphrase.d/${name}.mb") value
++          ) cfg.quickPhraseFiles
++        ))
++      ];
+     environment.etc =
+       let
+-        optionalFile = p: f: v: lib.optionalAttrs (v != { }) {
+-          "xdg/fcitx5/${p}".text = f v;
+-        };
++        optionalFile =
++          p: f: v:
++          lib.optionalAttrs (v != { }) {
++            "xdg/fcitx5/${p}".text = f v;
++          };
+       in
+       lib.attrsets.mergeAttrsList [
+         (optionalFile "config" (lib.generators.toINI { }) cfg.settings.globalOptions)
+         (optionalFile "profile" (lib.generators.toINI { }) cfg.settings.inputMethod)
+-        (lib.concatMapAttrs
+-          (name: value: optionalFile
+-            "conf/${name}.conf"
+-            (lib.generators.toINIWithGlobalSection { })
+-            value)
+-          cfg.settings.addons)
++        (lib.concatMapAttrs (
++          name: value: optionalFile "conf/${name}.conf" (lib.generators.toINIWithGlobalSection { }) value
++        ) cfg.settings.addons)
+       ];
+ 
+-    environment.variables = {
+-      XMODIFIERS = "@im=fcitx";
+-      QT_PLUGIN_PATH = [ "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}" ];
+-    } // lib.optionalAttrs (!cfg.waylandFrontend) {
+-      GTK_IM_MODULE = "fcitx";
+-      QT_IM_MODULE = "fcitx";
+-    } // lib.optionalAttrs cfg.ignoreUserConfig {
+-      SKIP_FCITX_USER_PATH = "1";
+-    };
++    environment.variables =
++      {
++        XMODIFIERS = "@im=fcitx";
++        QT_PLUGIN_PATH = [ "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}" ];
++      }
++      // lib.optionalAttrs (!cfg.waylandFrontend) {
++        GTK_IM_MODULE = "fcitx";
++        QT_IM_MODULE = "fcitx";
++      }
++      // lib.optionalAttrs cfg.ignoreUserConfig {
++        SKIP_FCITX_USER_PATH = "1";
++      };
+   };
+ }

@@ -1,26 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "MartinLoeper" <MartinLoeper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nym: 2024.13-magura-patched -> 2024.14-crunch-patched
-Date: Sun, 22 Dec 2024 11:23:54 +0000
-Message-ID: <367287.c2558421845@nixpkgs.nixlore.dev>
-In-Reply-To: <367287@nixpkgs.nixlore.dev>
-References: <367287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lens-desktop: 2024.3.191333 -> 2024.11.261604
+Date: Sun, 22 Dec 2024 11:25:11 +0000
+Message-ID: <367244.c2558422209@nixpkgs.nixlore.dev>
+In-Reply-To: <367244@nixpkgs.nixlore.dev>
+References: <367244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367287#issuecomment-2558421845
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367244#issuecomment-2558422209
+X-GitHub-Login: MartinLoeper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Since the alternative fork/package was [removed](https://github.com/NixOS/nixpkgs/pull/339553), I would vouch for keeping this package up-to-date.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367287`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nym
+@dbirks @RossComputerGuy @starkca90 Are there any blockers you could think of not to bump the version?

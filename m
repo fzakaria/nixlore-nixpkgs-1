@@ -1,99 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jupytext: 1.16.4 -> 1.16.6
-Date: Sun, 22 Dec 2024 14:36:38 +0000
-Message-ID: <367325.c2558477311@nixpkgs.nixlore.dev>
-In-Reply-To: <367325@nixpkgs.nixlore.dev>
-References: <367325@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_knxd:_0.14.66_=E2=86=92_0.14.71?=
+Date: Sun, 22 Dec 2024 14:37:37 +0000
+Message-ID: <367334.rc1894954109@nixpkgs.nixlore.dev>
+In-Reply-To: <367334.patch.42fef4a90a29@nixpkgs.nixlore.dev>
+References: <367334@nixpkgs.nixlore.dev> <367334.patch.42fef4a90a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367325#issuecomment-2558477311
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367334#discussion_r1894954109
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/kn/knxd/package.nix b/pkgs/by-name/kn/knxd/package.nix
+> @@ -60,11 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  meta = {
+>      description = "Advanced router/gateway for KNX";
+>      homepage = "https://github.com/knxd/knxd";
+> -    license = licenses.gpl2Plus;
+> -    maintainers = with maintainers; [ sikmir ];
+> -    platforms = platforms.unix;
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ sikmir ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367325`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- nbqa
-- nbqa.dist
-- python311Packages.jupyter-book
-- python311Packages.jupyter-book.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python312Packages.jupyter-book
-- python312Packages.jupyter-book.dist
-- python312Packages.jupytext
-- python312Packages.jupytext.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- nbqa
-- nbqa.dist
-- python311Packages.jupyter-book
-- python311Packages.jupyter-book.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python312Packages.jupyter-book
-- python312Packages.jupyter-book.dist
-- python312Packages.jupytext
-- python312Packages.jupytext.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- nbqa
-- nbqa.dist
-- python311Packages.jupyter-book
-- python311Packages.jupyter-book.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python312Packages.jupyter-book
-- python312Packages.jupyter-book.dist
-- python312Packages.jupytext
-- python312Packages.jupytext.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- nbqa
-- nbqa.dist
-- python311Packages.jupyter-book
-- python311Packages.jupyter-book.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python312Packages.jupyter-book
-- python312Packages.jupyter-book.dist
-- python312Packages.jupytext
-- python312Packages.jupytext.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
+Please do this directy, without the `with`.

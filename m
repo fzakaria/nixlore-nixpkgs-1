@@ -1,15 +1,15 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clerk: fix reference to wrapped binary in wrapper
-Date: Sun, 22 Dec 2024 21:27:08 +0000
-Message-ID: <367117.c2558606497@nixpkgs.nixlore.dev>
-In-Reply-To: <367117@nixpkgs.nixlore.dev>
-References: <367117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exegol: 4.3.8 -> 4.3.9
+Date: Sun, 22 Dec 2024 21:29:51 +0000
+Message-ID: <367213.merged.1734902991@nixpkgs.nixlore.dev>
+In-Reply-To: <367213@nixpkgs.nixlore.dev>
+References: <367213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367117#issuecomment-2558606497
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367213
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also not using clerk, I wanted to try it out and found this bug.
+Merged into master as 23a016caf0f32392c963cd37386dc1afff5cff2a.

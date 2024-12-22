@@ -1,15 +1,20 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: fix gobjectptr compile error
-Date: Sun, 22 Dec 2024 21:12:51 +0000
-Message-ID: <367443.c2558601847@nixpkgs.nixlore.dev>
-In-Reply-To: <367443@nixpkgs.nixlore.dev>
-References: <367443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-24.11] arpack: add ISO C binding and top arpack-mpi attribute
+Date: Sun, 22 Dec 2024 21:16:48 +0000
+Message-ID: <367463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367443#issuecomment-2558601847
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build inkscape
+Bot-based backport to `release-24.11`, triggered by a label in #357259.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367463
+base-commit: 8fe5de716b7d8b6ebcb3bb0d8db2c37b899afb10

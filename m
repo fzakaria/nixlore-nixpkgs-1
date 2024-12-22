@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Remove PyroLagus as maintainer from packages and list.
-Date: Sun, 22 Dec 2024 15:05:08 +0000
-Message-ID: <367061.merged.1734879908@nixpkgs.nixlore.dev>
-In-Reply-To: <367061@nixpkgs.nixlore.dev>
-References: <367061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcp385c-cupswrapper: init at 1.1.2
+Date: Sun, 22 Dec 2024 15:06:03 +0000
+Message-ID: <367380.rc1894962954@nixpkgs.nixlore.dev>
+In-Reply-To: <367380.rc1894955134@nixpkgs.nixlore.dev>
+References: <367380@nixpkgs.nixlore.dev> <367380.rc1894955134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367061
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367380#discussion_r1894962954
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b6025146a0ee9202f3d2f01e02f04fe2a6c1fef.
+> diff --git a/pkgs/by-name/dc/dcp385c-brprintconf/package.nix b/pkgs/by-name/dc/dcp385c-brprintconf/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +      --replace-fail "/usr/$reldir/br%src" "/var/cache/cups/br%src"
+> +  '';
+> +
+> +  installFlags = [ "PREFIX=$(out)" ];
+> +
+> +  meta = {
+> +    homepage = "https://git.sr.ht/~marcin-serwin/brprintconf";
+> +    description = "Decompiled source of brprintconf_dcp385c";
+
+The drivers distributed under the EULA typically do not have their source code available and it states that the license should not "be construed as Brother's implied agreement or undertakings to disclose and/or distribute the source code of the Software."
+
+Moreover there is no mention whether the user may sell the software, which is usually present in similar licenses, though perhaps "distribute" covers this.

@@ -1,15 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-12-20
-Date: Sun, 22 Dec 2024 21:21:54 +0000
-Message-ID: <367161.c2558604778@nixpkgs.nixlore.dev>
-In-Reply-To: <367161@nixpkgs.nixlore.dev>
-References: <367161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ustreamer: init; ustreamer: 6.12 -> 6.18
+Date: Sun, 22 Dec 2024 21:24:36 +0000
+Message-ID: <367415.r2519701405@nixpkgs.nixlore.dev>
+In-Reply-To: <367415@nixpkgs.nixlore.dev>
+References: <367415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367161#issuecomment-2558604778
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367415#pullrequestreview-2519701405
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm as you have reviewed some prs in the past i assume that you are actively using xanmod. If you like to get pinged for testing of updates you could add yourself as maintainer. Just if you like to. :slightly_smiling_face:
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

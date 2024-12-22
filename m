@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lennart-rth" <lennart-rth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-nuke: 0.37.2 -> 0.38.0
-Date: Sun, 22 Dec 2024 18:41:39 +0000
-Message-ID: <366036.merged.1734892899@nixpkgs.nixlore.dev>
-In-Reply-To: <366036@nixpkgs.nixlore.dev>
-References: <366036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foxglove-studio: init at 2.18.1
+Date: Sun, 22 Dec 2024 19:12:33 +0000
+Message-ID: <366007.c2558563340@nixpkgs.nixlore.dev>
+In-Reply-To: <366007@nixpkgs.nixlore.dev>
+References: <366007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366036
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007#issuecomment-2558563340
+X-GitHub-Login: lennart-rth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 170cda3562d7f8828f81f250e1d6c83c92fb0878.
+Ok thanks for all the tips :)

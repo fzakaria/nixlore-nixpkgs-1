@@ -1,15 +1,43 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] ente-auth: 4.0.2 -> 4.1.6
-Date: Sun, 22 Dec 2024 13:02:14 +0000
-Message-ID: <366513.merged.1734872534@nixpkgs.nixlore.dev>
-In-Reply-To: <366513@nixpkgs.nixlore.dev>
-References: <366513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [24.11] immich: 1.122.2 -> 1.123.0
+Date: Sun, 22 Dec 2024 13:04:39 +0000
+Message-ID: <366341.c2558449965@nixpkgs.nixlore.dev>
+In-Reply-To: <366341@nixpkgs.nixlore.dev>
+References: <366341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366341#issuecomment-2558449965
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 373faf4bc6f214aca616e782d9eac2b63ddbc2d2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366341`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- immich-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- immich-cli

@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.jinja2: 3.1.4 -> 3.1.5
-Date: Sun, 22 Dec 2024 17:11:34 +0000
-Message-ID: <367410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.jinja2: 3.1.4 -> 3.1.5
+Date: Sun, 22 Dec 2024 17:11:35 +0000
+Message-ID: <367410.patch.143eb2efc7b6@nixpkgs.nixlore.dev>
+In-Reply-To: <367410@nixpkgs.nixlore.dev>
+References: <367410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367410/commits/143eb2efc7b644bc8db4280da0d6582a6f1cd58f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,60 @@ https://github.com/pallets/jinja/security/advisories/GHSA-q2x7-8rv6-6q7h
 https://github.com/pallets/jinja/security/advisories/GHSA-gmj6-6f8f-6699
 
 Fixes: CVE-2024-56326, CVE-2024-56201
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jinja2/default.nix         | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367410
-base-commit: 601af72b5179a9a60c89af5cae73a575ec13855b
+diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+index 995f436a8242..d9c5c674eb9e 100644
+--- a/pkgs/development/python-modules/jinja2/default.nix
++++ b/pkgs/development/python-modules/jinja2/default.nix
+@@ -21,19 +21,29 @@
+ 
+ buildPythonPackage rec {
+   pname = "jinja2";
+-  version = "3.1.4";
++  version = "3.1.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Sjruesu+cwOu3o6WSNE7i/iKQpKCqmEiqZPwrIAMs2k=";
++    hash = "sha256-j+//jcMDTie7gNZ8Zx64qbxCTA70wIJu2/8wTM7/Q7s=";
+   };
+ 
+-  nativeBuildInputs = [ flit-core ];
++  postPatch = ''
++    # Do not test with trio, it increases jinja2's dependency closure by a lot
++    # and everyone consuming these dependencies cannot rely on sphinxHook,
++    # because sphinx itself depends on jinja2.
++    substituteInPlace tests/test_async{,_filters}.py \
++      --replace-fail "import trio" "" \
++      --replace-fail ", trio.run" "" \
++      --replace-fail ", \"trio\"" ""
++  '';
+ 
+-  propagatedBuildInputs = [ markupsafe ];
++  build-system = [ flit-core ];
++
++  dependencies = [ markupsafe ];
+ 
+   optional-dependencies = {
+     i18n = [ babel ];
+@@ -45,14 +55,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.i18n;
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.13") [
+-    # https://github.com/pallets/jinja/issues/1900
+-    "test_custom_async_iteratable_filter"
+-    "test_first"
+-    "test_loop_errors"
+-    "test_package_zip_list"
+-  ];
+-
+   passthru.doc = stdenv.mkDerivation {
+     # Forge look and feel of multi-output derivation as best as we can.
+     #

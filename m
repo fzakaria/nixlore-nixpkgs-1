@@ -1,57 +1,47 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprcursor: 0.1.10 -> 0.1.11
-Date: Sun, 22 Dec 2024 09:41:10 +0000
-Message-ID: <367335.patch.9aa4c851f49b@nixpkgs.nixlore.dev>
-In-Reply-To: <367335@nixpkgs.nixlore.dev>
-References: <367335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.radish-bdd: 0.17.1 -> 0.18.1
+Date: Sun, 22 Dec 2024 09:43:05 +0000
+Message-ID: <367336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367335/commits/9aa4c851f49bbac98e777509e17b16a8283578f2
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367336
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprcursor/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/hy/hyprcursor/package.nix b/pkgs/by-name/hy/hyprcursor/package.nix
-index 69c4a3c41cb8..3c13f0a3a2dc 100644
---- a/pkgs/by-name/hy/hyprcursor/package.nix
-+++ b/pkgs/by-name/hy/hyprcursor/package.nix
-@@ -11,17 +11,16 @@
-   xcur2png,
-   tomlplusplus,
-   nix-update-script,
--  fetchpatch,
- }:
- gcc14Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprcursor";
--  version = "0.1.10";
-+  version = "0.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprcursor";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-NqihN/x8T4+wumSP1orwCCdEmD2xWgLR5QzfY+kAtuU=";
-+    hash = "sha256-LOTmvTIxmaWtXF8OP6b6oENSdG/quWxhsO3dJQACBUw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,14 +43,6 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
-     "lib"
-   ];
- 
--  patches = [
--    # NOTE: remove after next release
--    (fetchpatch {
--      name = "001-add-fstream-include";
--      url = "https://github.com/hyprwm/hyprcursor/commit/c18572a92eb39e4921b4f4c2bca8521b6f701b58.patch";
--      hash = "sha256-iHRRd/18xEAgvJgmZeSzMp53s+zdIpuaP/sayRfcft4=";
--    })
--  ];
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Update to latest release
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367336
+base-commit: b1e0f3ed8998affbdac2f01f8b26cec023954dac

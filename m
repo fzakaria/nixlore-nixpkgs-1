@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] opencomposite: 0-unstable-2024-11-11 -> 0-unstable-2024-12-20
-Date: Sun, 22 Dec 2024 08:28:12 +0000
-Message-ID: <367136.merged.1734856092@nixpkgs.nixlore.dev>
-In-Reply-To: <367136@nixpkgs.nixlore.dev>
-References: <367136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: 1.9.0 -> 1.9.1
+Date: Sun, 22 Dec 2024 08:28:19 +0000
+Message-ID: <367180.c2558375877@nixpkgs.nixlore.dev>
+In-Reply-To: <367180@nixpkgs.nixlore.dev>
+References: <367180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367136
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367180#issuecomment-2558375877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8f76d47e72387fcac0c844e0cd8d13f8240e4249.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-367180-to-release-24.05 origin/release-24.05
+cd .worktree/backport-367180-to-release-24.05
+git switch --create backport-367180-to-release-24.05
+git cherry-pick -x 00855294f2a12fb8a8ee97193643cf01c8d2c32d
+```

@@ -1,12 +1,12 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicati: 2.0.8.1 -> 2.1.0.2
-Date: Sun, 22 Dec 2024 10:44:24 +0000
-Message-ID: <367283.c2558411781@nixpkgs.nixlore.dev>
-In-Reply-To: <367283@nixpkgs.nixlore.dev>
-References: <367283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jenkins-job-builder: 6.4.1 -> 6.4.2
+Date: Sun, 22 Dec 2024 10:45:31 +0000
+Message-ID: <367285.c2558412076@nixpkgs.nixlore.dev>
+In-Reply-To: <367285@nixpkgs.nixlore.dev>
+References: <367285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283#issuecomment-2558411781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367285#issuecomment-2558412076
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 367283`
+Command: `nixpkgs-review pr 367285`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- duplicati
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist

@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mint-themes: 2.2.1 -> 2.2.2
-Date: Sun, 22 Dec 2024 12:15:59 +0000
-Message-ID: <367356.patch.21ce26e28a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mint-l-icons: 1.7.3 -> 1.7.4
+Date: Sun, 22 Dec 2024 12:16:00 +0000
+Message-ID: <367356.patch.ead1d6b73e39@nixpkgs.nixlore.dev>
 In-Reply-To: <367356@nixpkgs.nixlore.dev>
 References: <367356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367356/commits/21ce26e28a48b67a550e6f96f931cc811c2fe06f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367356/commits/ead1d6b73e398e615783a78b7b3a2ce4581210f3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-themes/compare/2.2.1...2.2.2
+https://github.com/linuxmint/mint-l-icons/compare/f1900facf915715623ef0ca2874ae4dd04039e81...b442277c822c92f7bb68282cb82c7d1a98e3fd37
 ---
- pkgs/by-name/mi/mint-themes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/mint-l-icons/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mint-themes/package.nix b/pkgs/by-name/mi/mint-themes/package.nix
-index 2145c964e468..88049d075176 100644
---- a/pkgs/by-name/mi/mint-themes/package.nix
-+++ b/pkgs/by-name/mi/mint-themes/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
+index 3a53d89ade14..63692168c262 100644
+--- a/pkgs/by-name/mi/mint-l-icons/package.nix
++++ b/pkgs/by-name/mi/mint-l-icons/package.nix
+@@ -10,14 +10,14 @@
  
  stdenvNoCC.mkDerivation rec {
-   pname = "mint-themes";
--  version = "2.2.1";
-+  version = "2.2.2";
+   pname = "mint-l-icons";
+-  version = "1.7.3";
++  version = "1.7.4";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
-     rev = version;
--    hash = "sha256-vKIAIaMW1iY85/IeoYeXT1Po+3o+Q6D6RcoA0kpjJoI=";
-+    hash = "sha256-97H2gVSZh0azl2ui4iWsNqgKzkBXRo6Daza2XtRdqII=";
+     # They don't really do tags, this is just a named commit.
+-    rev = "f1900facf915715623ef0ca2874ae4dd04039e81";
+-    hash = "sha256-UpVuhzZdw0Ri6X20N/yGFMmwEymMvLr78DwYaHD+CNY=";
++    rev = "b442277c822c92f7bb68282cb82c7d1a98e3fd37";
++    hash = "sha256-vPDEribE/CZwoAK1C9fjbWQEO/NWMWCKCUO/Xw/SxZ0=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [

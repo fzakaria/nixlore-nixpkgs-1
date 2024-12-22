@@ -1,27 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] carburetor: init at 5.0.0
-Date: Sun, 22 Dec 2024 15:54:31 +0000
-Message-ID: <309642.rc1894977564@nixpkgs.nixlore.dev>
-In-Reply-To: <309642.rc1894972815@nixpkgs.nixlore.dev>
-References: <309642@nixpkgs.nixlore.dev> <309642.rc1894972815@nixpkgs.nixlore.dev>
+Date: Sun, 22 Dec 2024 16:04:59 +0000
+Message-ID: <309642.c2558503694@nixpkgs.nixlore.dev>
+In-Reply-To: <309642@nixpkgs.nixlore.dev>
+References: <309642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#discussion_r1894977564
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642#issuecomment-2558503694
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/carburetor/package.nix b/pkgs/by-name/ca/carburetor/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  patches = [
-> +    (fetchpatch2 {
-> +      url = "https://framagit.org/tractor/carburetor/-/commit/620b70288942497abc20ad26c043b593f66e9e3b.diff";
-> +      hash = "sha256-oFKLjvu+fwgyU4FIUb2K8jwXOP34P3pEazOhofwveJw=";
-> +    })
-> +  ];
-> +
-
-Oh. sorry, I missed the tractor patch.
+Don't know what changed, but onion links started working in firefox

@@ -1,49 +1,88 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_dict:_1.13.1_=E2=86=92_1.13.3?=
-Date: Sun, 22 Dec 2024 15:16:25 +0000
-Message-ID: <367392@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_dict:_1.13.1_=E2=86=92_1.13.3?=
+Date: Sun, 22 Dec 2024 15:16:26 +0000
+Message-ID: <367392.patch.aba1241f7fba@nixpkgs.nixlore.dev>
+In-Reply-To: <367392@nixpkgs.nixlore.dev>
+References: <367392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367392/commits/aba1241f7fba0d455b231b19266a4fdd0af58747
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceforge.net/projects/dict/files/dictd/dictd-1.13.2/
-https://sourceforge.net/projects/dict/files/dictd/dictd-1.13.3/
-
-Resolve #368885
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/dict/buildfix.diff |  4 ++--
+ pkgs/servers/dict/default.nix   | 24 ++++++++++--------------
+ 2 files changed, 12 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367392
-base-commit: 4b6025146a0ee9202f3d2f01e02f04fe2a6c1fef
+diff --git a/pkgs/servers/dict/buildfix.diff b/pkgs/servers/dict/buildfix.diff
+index e30fcb2b0380..a838a76f3c67 100644
+--- a/pkgs/servers/dict/buildfix.diff
++++ b/pkgs/servers/dict/buildfix.diff
+@@ -1,5 +1,5 @@
+---- Makefile.in~	2011-03-06 18:52:54.000000000 +0100
+-+++ Makefile.in	2014-01-29 19:04:51.384844897 +0100
++--- a/Makefile.in~	2011-03-06 18:52:54.000000000 +0100
+++++ a/Makefile.in	2014-01-29 19:04:51.384844897 +0100
+ @@ -123,7 +123,7 @@
+  
+  %: %.o
+diff --git a/pkgs/servers/dict/default.nix b/pkgs/servers/dict/default.nix
+index 547c12534e94..d3c74dfab9be 100644
+--- a/pkgs/servers/dict/default.nix
++++ b/pkgs/servers/dict/default.nix
+@@ -12,13 +12,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dictd";
+-  version = "1.13.1";
++  version = "1.13.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/dict/dictd-${version}.tar.gz";
+-    sha256 = "sha256-5PGmfRaJTYSUVp19yUQsFcw4wBHyuWMcfxzGInZlKhs=";
++    hash = "sha256-GSEp37OPpyP0ipWGx5xRmPxJBP7BdXF2kXMU3Qc/EXE=";
+   };
+ 
++  patches = [
++    ./buildfix.diff
++  ];
++
+   buildInputs = [
+     libmaa
+     zlib
+@@ -34,28 +38,20 @@ stdenv.mkDerivation rec {
+   # In earlier versions, parallel building was not supported but it's OK with 1.13
+   enableParallelBuilding = true;
+ 
+-  patchPhase = "patch -p0 < ${./buildfix.diff}";
+-
+   configureFlags = [
+     "--datadir=/run/current-system/sw/share/dictd"
+     "--sysconfdir=/etc"
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    lib.optionals stdenv.cc.isClang [
+-      "-Wno-error=implicit-function-declaration"
+-    ]
+-  );
+-
+   postInstall = ''
+     install -Dm444 -t $out/share/doc/${pname} NEWS README
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Dict protocol server and client";
+     homepage = "http://www.dict.org";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ sikmir ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ sikmir ];
++    platforms = lib.platforms.unix;
+   };
+ }

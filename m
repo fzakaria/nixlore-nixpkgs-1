@@ -1,15 +1,43 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.62.0 -> 0.63.2
-Date: Sun, 22 Dec 2024 17:06:56 +0000
-Message-ID: <362337.merged.1734887216@nixpkgs.nixlore.dev>
-In-Reply-To: <362337@nixpkgs.nixlore.dev>
-References: <362337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-menu: 0.4.3 -> 0.4.5
+Date: Sun, 22 Dec 2024 17:08:30 +0000
+Message-ID: <362553.c2558522207@nixpkgs.nixlore.dev>
+In-Reply-To: <362553@nixpkgs.nixlore.dev>
+References: <362553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362553#issuecomment-2558522207
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71baaa67dd1de3cd9ffba20f7f881a2fc8c8df07.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362553`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bitwarden-menu
+- bitwarden-menu.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- bitwarden-menu
+- bitwarden-menu.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- bitwarden-menu
+- bitwarden-menu.dist

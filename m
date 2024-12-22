@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.49 -> 0.3.53
-Date: Sun, 22 Dec 2024 18:58:56 +0000
-Message-ID: <367427.patch.0cafa79e4b23@nixpkgs.nixlore.dev>
-In-Reply-To: <367427@nixpkgs.nixlore.dev>
-References: <367427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: add versionCheckHook and updateScript
+Date: Sun, 22 Dec 2024 18:59:15 +0000
+Message-ID: <367396.rc1895026150@nixpkgs.nixlore.dev>
+In-Reply-To: <367396.patch.29350f383e1e@nixpkgs.nixlore.dev>
+References: <367396@nixpkgs.nixlore.dev> <367396.patch.29350f383e1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367427/commits/0cafa79e4b23158fa8bd820aeaf56fc75caa5cb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367396#discussion_r1895026150
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+> @@ -246,6 +248,16 @@ stdenv.mkDerivation (
+> [...]
+> +    nativeInstallCheckInputs = [
+> +      versionCheckHook
+> +    ];
+> +    versionCheckProgramArg = [ "--version" ];
+> +    doInstallCheck = true;
+> +
+> +    passthru = {
+> +      updateScript = nix-update-script { };
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index b93614682a69..d8ce4a9f323b 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.49";
-+  version = "0.3.53";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-sf/SUXxAVSZpjcjZDZ+86HKts8MSIMrjiBId4JVfNGY=";
-+    hash = "sha256-B6Qku84vUy2KtAWQ3mpbOd1G14xAw0FFuB02fDvFE84=";
-   };
- 
--  vendorHash = "sha256-EVaKDaZay+g7HtBukM+49IYiNheqIMHWHkDL/OFWmQg=";
-+  vendorHash = "sha256-B7COrPKxTBDdFehBcNKt47I1ZslBHjWc+ibPiCpIocU=";
- 
-   subPackages = [ "." ];
- 
+How did r-ryanth create #367262 if it wasn't set?

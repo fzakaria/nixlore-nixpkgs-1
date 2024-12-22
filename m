@@ -1,26 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicati: 2.0.8.1 -> 2.1.0.2
-Date: Sun, 22 Dec 2024 10:56:43 +0000
-Message-ID: <367283.c2558414770@nixpkgs.nixlore.dev>
-In-Reply-To: <367283@nixpkgs.nixlore.dev>
-References: <367283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc9121: init at 9.12.1
+Date: Sun, 22 Dec 2024 11:03:18 +0000
+Message-ID: <367194.r2519601182@nixpkgs.nixlore.dev>
+In-Reply-To: <367194@nixpkgs.nixlore.dev>
+References: <367194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283#issuecomment-2558414770
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367194#pullrequestreview-2519601182
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367283`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- duplicati
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>

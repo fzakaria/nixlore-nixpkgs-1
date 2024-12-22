@@ -1,66 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protoc-gen-go-grpc: adopt
-Date: Sun, 22 Dec 2024 11:48:36 +0000
-Message-ID: <365488.c2558428166@nixpkgs.nixlore.dev>
-In-Reply-To: <365488@nixpkgs.nixlore.dev>
-References: <365488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixVersions.nix_2_24: 2.24.10 -> 2.24.11
+Date: Sun, 22 Dec 2024 11:53:23 +0000
+Message-ID: <365335.c2558429476@nixpkgs.nixlore.dev>
+In-Reply-To: <365335@nixpkgs.nixlore.dev>
+References: <365335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365488#issuecomment-2558428166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365335#issuecomment-2558429476
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> build failure for `nixStatic`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is currently failing on release-24.11, too, so not a regression.
 
-Command: `nixpkgs-review pr 365488`
+I can't build on aarch64-darwin, it complains about a missing builder for aarch64-linux (?). Odd.
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- opensnitch
-
-  :white_check_mark: 4 packages built:
-
-- cunicu
-- local-ai
-- protoc-gen-go-grpc
-- secretscanner
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- protoc-gen-go-grpc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- protoc-gen-go-grpc
-
----
-
-opensnitch is a regression and fails like this:
-```
-       > Building subPackage .
-       > # github.com/evilsocket/opensnitch/daemon/ui/protocol
-       > ui/protocol/ui_grpc.pb.go:19:16: undefined: grpc.SupportPackageIsVersion9
-       > ui/protocol/ui_grpc.pb.go:36:63: type instantiation requires go1.18 or later (-lang was set to go1.17; check go.mod)
-       > ui/protocol/ui_grpc.pb.go:36:68: undefined: grpc.BidiStreamingClient
-       > ui/protocol/ui_grpc.pb.go:78:81: type instantiation requires go1.18 or later (-lang was set to go1.17; check go.mod)
-       > ui/protocol/ui_grpc.pb.go:89:31: type instantiation requires go1.18 or later (-lang was set to go1.17; check go.mod)
-       > ui/protocol/ui_grpc.pb.go:89:36: undefined: grpc.BidiStreamingClient
-       > ui/protocol/ui_grpc.pb.go:108:16: type instantiation requires go1.18 or later (-lang was set to go1.17; check go.mod)
-       > ui/protocol/ui_grpc.pb.go:108:21: undefined: grpc.BidiStreamingServer
-       > ui/protocol/ui_grpc.pb.go:215:31: type instantiation requires go1.18 or later (-lang was set to go1.17; check go.mod)
-       > ui/protocol/ui_grpc.pb.go:215:36: undefined: grpc.BidiStreamingServer
-       > ui/protocol/ui_grpc.pb.go:78:81: too many errors
-```
+Does this need more testing or shall we merge it?

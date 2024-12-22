@@ -1,17 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntpd: fix permissions error when creating drift file
-Date: Sun, 22 Dec 2024 17:38:46 +0000
-Message-ID: <367064.r2519673268@nixpkgs.nixlore.dev>
-In-Reply-To: <367064@nixpkgs.nixlore.dev>
-References: <367064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: Fix reported version
+Date: Sun, 22 Dec 2024 17:49:09 +0000
+Message-ID: <367395.c2558535695@nixpkgs.nixlore.dev>
+In-Reply-To: <367395@nixpkgs.nixlore.dev>
+References: <367395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367064#pullrequestreview-2519673268
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367395#issuecomment-2558535695
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @xokdvium done
+> 
+> @lucasew I'd advocate for less bot spam in my inbox, but at least one of us gets their wish in form of a `installCheckPhase`.
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+I did the bot yesterday. I still don't know exactly what kind of approach would be better. Suggestions welcome.

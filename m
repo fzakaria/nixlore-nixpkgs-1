@@ -1,20 +1,15 @@
-From: "liyderek" <liyderek@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: EVDI
-Date: Sun, 22 Dec 2024 04:45:55 +0000
-Message-ID: <365907.c2558329962@nixpkgs.nixlore.dev>
-In-Reply-To: <365907@nixpkgs.nixlore.dev>
-References: <365907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mim_solvers: fix build
+Date: Sun, 22 Dec 2024 06:23:13 +0000
+Message-ID: <365910.c2558347702@nixpkgs.nixlore.dev>
+In-Reply-To: <365910@nixpkgs.nixlore.dev>
+References: <365910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365907#issuecomment-2558329962
-X-GitHub-Login: liyderek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365910#issuecomment-2558347702
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this, evdi fails to build on my asahi linux m1 macbook pro with driver version 600. Here's the line that's causing the issue.
-```cpp
-/build/source/module/evdi_modeset.c:507:10: error: 'const struct drm_mode_config_funcs' has no member named 'output_poll_changed'
-  507 |         .output_poll_changed = NULL,
-      |          ^~~~~~~~~~~~~~~~~~~
-```
+@ofborg build python312Packages.mim-solvers python311Packages.mim-solvers

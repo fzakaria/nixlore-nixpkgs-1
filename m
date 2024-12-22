@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-24.11] arpack: add ISO C binding and top arpack-mpi attribute
-Date: Sun, 22 Dec 2024 21:16:48 +0000
-Message-ID: <367463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] arpack: add ISO C bindings
+Date: Sun, 22 Dec 2024 21:16:49 +0000
+Message-ID: <367463.patch.3245e19ca1dc@nixpkgs.nixlore.dev>
+In-Reply-To: <367463@nixpkgs.nixlore.dev>
+References: <367463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367463/commits/3245e19ca1dca46d3e9604e1680c94765a69ade9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357259.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 07cdea2ae5005c6396eafd9d87e1cdec6c0c2a4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/367463
-base-commit: 8fe5de716b7d8b6ebcb3bb0d8db2c37b899afb10
+ pkgs/by-name/ar/arpack/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ar/arpack/package.nix b/pkgs/by-name/ar/arpack/package.nix
+index 06503bbc7ddd..d8da13ac5680 100644
+--- a/pkgs/by-name/ar/arpack/package.nix
++++ b/pkgs/by-name/ar/arpack/package.nix
+@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
+     "-DBUILD_SHARED_LIBS=ON"
+     "-DINTERFACE64=${if blas.isILP64 then "1" else "0"}"
+     "-DMPI=${if useMpi then "ON" else "OFF"}"
++    "-DICB=ON"
+   ];
+ 
+   preCheck = ''

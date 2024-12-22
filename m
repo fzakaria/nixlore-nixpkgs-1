@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja: 0.24.5 -> 0.24.6
-Date: Sun, 22 Dec 2024 21:31:49 +0000
-Message-ID: <367467.r2519702220@nixpkgs.nixlore.dev>
-In-Reply-To: <367467@nixpkgs.nixlore.dev>
-References: <367467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] quast: 5.0.2 -> 5.3.0
+Date: Sun, 22 Dec 2024 21:33:39 +0000
+Message-ID: <367469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367467#pullrequestreview-2519702220
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #367008.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367469
+base-commit: 8fe5de716b7d8b6ebcb3bb0d8db2c37b899afb10

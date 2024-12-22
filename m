@@ -1,22 +1,34 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pkgs/top-level/release.nix: enable pkgsLLVM
-Date: Sun, 22 Dec 2024 16:37:43 +0000
-Message-ID: <330567.rc1894989405@nixpkgs.nixlore.dev>
-In-Reply-To: <330567.rc1894981314@nixpkgs.nixlore.dev>
-References: <330567@nixpkgs.nixlore.dev> <330567.rc1894981314@nixpkgs.nixlore.dev>
+Date: Sun, 22 Dec 2024 16:49:14 +0000
+Message-ID: <330567.rc1894992560@nixpkgs.nixlore.dev>
+In-Reply-To: <330567.patch.f30794e0d528@nixpkgs.nixlore.dev>
+References: <330567@nixpkgs.nixlore.dev> <330567.patch.f30794e0d528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330567#discussion_r1894989405
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330567#discussion_r1894992560
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-> @@ -72,6 +72,7 @@ let
->        chunkSize,
->        checkMeta ? true,
->        includeBroken ? true,
-> +      includeSubpackages ? evalSystem != "aarch64-darwin" && evalSystem != "x86_64-darwin",
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -192,7 +196,7 @@ let
+>                                nixpkgsFun { inherit crossSystem; })
+>                                lib.systems.examples;
+>  
+> -    pkgsLLVM = nixpkgsFun {
+> +    pkgsLLVM = if stdenv.hostPlatform.isDarwin then self else nixpkgsFunSub {
 
-No, it complains about missing attributes and fails to eval Darwin.
+I think it would be great, if we ultimately had an interface like this:
+
+```suggestion
+pkgsLLVM = nixpkgsFun {
+  config = { eval = true; hydra = false; };
+  ...
+}
+```
+
+Thus we could define those properties in exactly one location - right where we define the package set.
+
+And then everything else should just work off of that.

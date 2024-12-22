@@ -1,34 +1,83 @@
 From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] super-slicer: handle missing postPatch
-Date: Sun, 22 Dec 2024 13:44:44 +0000
-Message-ID: <367376.patch.763f17cccd37@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] super-slicer: fix build broken by prusa-slicer update
+Date: Sun, 22 Dec 2024 13:44:45 +0000
+Message-ID: <367376.patch.1bd956fed274@nixpkgs.nixlore.dev>
 In-Reply-To: <367376@nixpkgs.nixlore.dev>
 References: <367376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367376/commits/763f17cccd37f0f5a3fb4a1dce73bf0201b47c0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367376/commits/1bd956fed27498ed808a365074eec752a69f5066
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When overriding the postPatch attribute from prusa-slicer, handle the
-scenario where prusa-slicer doesn't have a postPatch attribute, as well
-as the scenario where it does.
----
- pkgs/applications/misc/prusa-slicer/super-slicer.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+super-slicer is built by overriding prusa-slicer, and the updated
+libraries as part of the update of prusa-slicer to v2.9.0 broke
+super-slicer's pinned libraries.
 
+Ideally we'd split off super-slicer as a separate package rather than
+continuing to make changes in prusa-slicer then undo them in
+super-slicer, but that seems to be a much more substantial job, so stick
+with the simple approach for now.
+---
+ pkgs/applications/misc/prusa-slicer/default.nix      | 4 +++-
+ pkgs/applications/misc/prusa-slicer/super-slicer.nix | 8 ++++++--
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index 61e924b5cc92..ce1b3521d046 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -39,6 +39,7 @@
+ , webkitgtk_4_0
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+ , wxGTK-override ? null
++, opencascade-override ? null
+ }:
+ let
+   wxGTK-prusa = wxGTK32.overrideAttrs (old: rec {
+@@ -67,6 +68,7 @@ let
+   });
+   openvdb_tbb_2021_8 = openvdb.override { tbb = tbb_2021_11; };
+   wxGTK-override' = if wxGTK-override == null then wxGTK-prusa else wxGTK-override;
++  opencascade-override' = if opencascade-override == null then opencascade-occt_7_6_1 else opencascade-override;
+ 
+   patches = [
+   ];
+@@ -127,7 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mpfr
+     nanosvg-fltk
+     nlopt
+-    opencascade-occt_7_6_1
++    opencascade-override'
+     openvdb_tbb_2021_8
+     pcre
+     qhull
 diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-index 268e571b87d4..2d8e6ec35325 100644
+index 2d8e6ec35325..27bafc26db90 100644
 --- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
 +++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-@@ -59,7 +59,7 @@ let
-       # - wxScintilla is not used on macOS
-       # - Partially applied upstream changes cause a bug when trying to link against a nonexistent libexpat
-       postPatch =
--        super.postPatch
-+        (super.postPatch or "")
-         + ''
-           substituteInPlace src/CMakeLists.txt \
-             --replace "scintilla" "" \
+@@ -6,6 +6,7 @@
+   wxGTK31,
+   prusa-slicer,
+   libspnav,
++  opencascade-occt_7_6,
+ }:
+ let
+   appname = "SuperSlicer";
+@@ -125,9 +126,12 @@ let
+       fetchSubmodules = true;
+     };
+   });
+-  prusa-slicer-wxGTK-override = prusa-slicer.override { wxGTK-override = wxGTK31-prusa; };
++  prusa-slicer-deps-override = prusa-slicer.override {
++    wxGTK-override = wxGTK31-prusa;
++    opencascade-override = opencascade-occt_7_6;
++  };
+   allVersions = builtins.mapAttrs (
+-    _name: version: (prusa-slicer-wxGTK-override.overrideAttrs (override version))
++    _name: version: (prusa-slicer-deps-override.overrideAttrs (override version))
+   ) versions;
+ in
+ allVersions.stable

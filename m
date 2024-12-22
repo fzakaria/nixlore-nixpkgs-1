@@ -1,49 +1,108 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.bambi: 0.14.0 -> 0.15.0
-Date: Sun, 22 Dec 2024 00:06:30 +0000
-Message-ID: <367242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.bambi: 0.14.0 -> 0.15.0
+Date: Sun, 22 Dec 2024 00:06:31 +0000
+Message-ID: <367242.patch.fa595fa76d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <367242@nixpkgs.nixlore.dev>
+References: <367242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367242/commits/fa595fa76d6e890e8f6e7cd8785363b96971b447
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/bambinos/bambi/compare/refs/tags/0.14.0...0.15.0
 
 Changelog: https://github.com/bambinos/bambi/releases/tag/0.15.0
-
-cc @bcdarwin
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/bambi/default.nix          | 42 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367242
-base-commit: 0c23a22ce8d0814888a785b89d5b6172755caac2
+diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
+index 20f267b6d8da..a71d435f862b 100644
+--- a/pkgs/development/python-modules/bambi/default.nix
++++ b/pkgs/development/python-modules/bambi/default.nix
+@@ -1,35 +1,42 @@
+ {
+   lib,
+   stdenv,
+-  arviz,
+-  blackjax,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
++  arviz,
+   formulae,
+   graphviz,
+-  numpyro,
+   pandas,
+   pymc,
++
++  # tests
++  blackjax,
++  numpyro,
+   pytestCheckHook,
+-  pythonOlder,
+-  setuptools-scm,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "bambi";
+-  version = "0.14.0";
++  version = "0.15.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
+     owner = "bambinos";
+     repo = "bambi";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-kxrNNbZfC96/XHb1I7aUHYZdFJvGR80ZI8ell/0FQXc=";
++    tag = version;
++    hash = "sha256-G8RKTccsJRcLgTQPTOXAgK6ViVEwIQydUwdAexEJ2bc=";
+   };
+ 
+-  build-system = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     arviz
+@@ -39,12 +46,15 @@ buildPythonPackage rec {
+     pymc
+   ];
+ 
+-  # bayeux-ml is not available in nixpkgs
+-  # optional-dependencies = {
+-  #   jax = [ bayeux-ml ];
+-  # };
++  optional-dependencies = {
++    jax = [
++      # not (yet) available in nixpkgs (https://github.com/NixOS/nixpkgs/pull/345438)
++      # bayeux-ml
++    ];
++  };
+ 
+   nativeCheckInputs = [
++    # bayeux-ml
+     blackjax
+     numpyro
+     pytestCheckHook
+@@ -111,7 +121,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "High-level Bayesian model-building interface";
+     homepage = "https://bambinos.github.io/bambi";
+-    changelog = "https://github.com/bambinos/bambi/releases/tag/${version}";
++    changelog = "https://github.com/bambinos/bambi/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+   };

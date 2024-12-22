@@ -1,27 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jenkins-job-builder: 6.4.1 -> 6.4.2
-Date: Sun, 22 Dec 2024 10:45:31 +0000
-Message-ID: <367285.c2558412076@nixpkgs.nixlore.dev>
-In-Reply-To: <367285@nixpkgs.nixlore.dev>
-References: <367285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bmputil: init at 0.1.3
+Date: Sun, 22 Dec 2024 10:47:22 +0000
+Message-ID: <367176.rc1894883876@nixpkgs.nixlore.dev>
+In-Reply-To: <367176.rc1894700301@nixpkgs.nixlore.dev>
+References: <367176@nixpkgs.nixlore.dev> <367176.rc1894700301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367285#issuecomment-2558412076
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#discussion_r1894883876
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367285`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.jenkins-job-builder
-- python311Packages.jenkins-job-builder.dist
+Looks good now!

@@ -1,20 +1,23 @@
-From: "ca5ua1" <ca5ua1@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam no longer starts - complains about issue with steamwebhelper
-Date: Sun, 22 Dec 2024 01:05:11 +0000
-Message-ID: <362525.c2558287819@nixpkgs.nixlore.dev>
-In-Reply-To: <362525@nixpkgs.nixlore.dev>
-References: <362525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davinci-resolve: migrate to by-name & 19.1 -> 19.1.1
+Date: Sun, 22 Dec 2024 01:46:39 +0000
+Message-ID: <362268.rc1894722843@nixpkgs.nixlore.dev>
+In-Reply-To: <362268.rc1884163852@nixpkgs.nixlore.dev>
+References: <362268@nixpkgs.nixlore.dev> <362268.rc1884163852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362525#issuecomment-2558287819
-X-GitHub-Login: ca5ua1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362268#discussion_r1894722843
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I may have sameish issue. Something related to `steamwebhelper` but steamwebhelper error like you have just don't appear (that's probably hardened memory allocator which I use) (+ before this issue, steam would randomly stop open it's main window which uses `steamwebhelper` and I have no idea why ). 
+> diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
+> @@ -278,7 +278,7 @@ buildFHSEnv {
+>        ];
+>        text = ''
+>          set -o errexit
+> -        drv=pkgs/by-name/da/davinci-resolve/package.nix
+> +        drv=pkgs/applications/video/davinci-resolve/default.nix
 
-Anyway I have a workaround for now:
-```
-steam-run steam # :)
-```
+Yes, looks like I made a mistake during my rebase

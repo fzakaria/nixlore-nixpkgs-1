@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codesnap: 0.8.2 -> 0.8.3
-Date: Sun, 22 Dec 2024 22:30:28 +0000
-Message-ID: <367480.patch.1cabfe821dd7@nixpkgs.nixlore.dev>
-In-Reply-To: <367480@nixpkgs.nixlore.dev>
-References: <367480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-12-20
+Date: Sun, 22 Dec 2024 22:40:23 +0000
+Message-ID: <367161.c2558630822@nixpkgs.nixlore.dev>
+In-Reply-To: <367161@nixpkgs.nixlore.dev>
+References: <367161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367480/commits/1cabfe821dd724096927b653038db0a82eca0aa2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367161#issuecomment-2558630822
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codesnap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/co/codesnap/package.nix b/pkgs/by-name/co/codesnap/package.nix
-index fcdcdc48c6c9..a9552b9d3326 100644
---- a/pkgs/by-name/co/codesnap/package.nix
-+++ b/pkgs/by-name/co/codesnap/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "codesnap";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "mistricky";
-     repo = "CodeSnap";
-     tag = "v${version}";
--    hash = "sha256-/eWqJ7CyHwYCOSoQHZ6047hWbVsp30JMXfeUeNci8xM=";
-+    hash = "sha256-i6aKtNXoGMT2FuzsPGGb/V1e4X5WW72DeiSNBrnJCbA=";
-   };
- 
--  cargoHash = "sha256-trthuKmI7V6HQHb+uu1RjZy4+qIP1anyqPdHwzEUuLs=";
-+  cargoHash = "sha256-ckOvjgyhZytL5BL/nQGus3kG5S5UkshnA5sbo5wmWhk=";
- 
-   cargoBuildFlags = [
-     "-p"
+Thanks @Shawn8901. I've been using Xanmod for many months, now, and I really like it. I'd also like to be a maintainer, so I'll open a PR for this some time later.

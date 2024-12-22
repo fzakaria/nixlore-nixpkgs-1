@@ -1,45 +1,61 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Vladimir Timofeenko" <id@vtimofeenko.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport 24.11]: nickel: 1.8.0 -> 1.9.1
-Date: Sun, 22 Dec 2024 08:37:15 +0000
-Message-ID: <367328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nickel: 1.8.1 -> 1.9.0
+Date: Sun, 22 Dec 2024 08:37:16 +0000
+Message-ID: <367328.patch.e68e9d8306c7@nixpkgs.nixlore.dev>
+In-Reply-To: <367328@nixpkgs.nixlore.dev>
+References: <367328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367328/commits/e68e9d8306c7ec8439db06b16c6727abce045912
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 5c182f857e5f877234f632414dd643f0846676a7)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/by-name/ni/nickel/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367328
-base-commit: 8f76d47e72387fcac0c844e0cd8d13f8240e4249
+diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
+index 16a966265621..3f5e12fdb914 100644
+--- a/pkgs/by-name/ni/nickel/package.nix
++++ b/pkgs/by-name/ni/nickel/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nickel";
+-  version = "1.8.1";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tweag";
+     repo = "nickel";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-hlcF04m3SI66d1C9U1onog2QoEMfqtHb7V++47ZmeW4=";
++    hash = "sha256-chIpZqs1tyXk4YQBlF4K/Ofrn1CrijbYant9+SSppGU=";
+   };
+ 
+-  cargoHash = "sha256-VFjZb7lsqOSt5Rc94dhS4Br/5i/HXPHZMqC1c0/LzHU=";
++  cargoHash = "sha256-MaMzwvvWP+vmdBVCefXI6dehuTyPcPW2b6KdarxjBjA=";
+ 
+   cargoBuildFlags = [
+     "-p nickel-lang-cli"
+@@ -33,6 +33,16 @@ rustPlatform.buildRustPackage rec {
+     "nls"
+   ];
+ 
++  # This fixes the way comrak is defined as a dependency, without the sed the build fails:
++  #
++  # cargo metadata failure: error: Package `nickel-lang-core v0.10.0
++  # (/build/source/core)` does not have feature `comrak`. It has an optional
++  # dependency with that name, but that dependency uses the "dep:" syntax in
++  # the features table, so it does not have an implicit feature with that name.
++  preBuild = ''
++    sed -i 's/dep:comrak/comrak/' core/Cargo.toml
++  '';
++
+   postInstall = ''
+     mkdir -p $nls/bin
+     mv $out/bin/nls $nls/bin/nls

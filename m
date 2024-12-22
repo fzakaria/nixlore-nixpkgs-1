@@ -1,15 +1,15 @@
-From: "pizzapim" <pizzapim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
-Date: Sun, 22 Dec 2024 17:33:11 +0000
-Message-ID: <360844.c2558530446@nixpkgs.nixlore.dev>
-In-Reply-To: <360844@nixpkgs.nixlore.dev>
-References: <360844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-live-app: init at 1.7.5
+Date: Sun, 22 Dec 2024 21:40:37 +0000
+Message-ID: <360620.merged.1734903637@nixpkgs.nixlore.dev>
+In-Reply-To: <360620@nixpkgs.nixlore.dev>
+References: <360620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#issuecomment-2558530446
-X-GitHub-Login: pizzapim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360620
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks all good to me now
+Merged into master as cd9d1ea0101dbb8a499675d1cd20aee0f9bc1828.

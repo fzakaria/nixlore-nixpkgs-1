@@ -1,85 +1,62 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fetchgitlab: add tag argument
-Date: Sun, 22 Dec 2024 08:06:12 +0000
-Message-ID: <367322.patch.4616db6469a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fetchgitiles: add tag argument
+Date: Sun, 22 Dec 2024 08:06:13 +0000
+Message-ID: <367322.patch.e64344cb7e53@nixpkgs.nixlore.dev>
 In-Reply-To: <367322@nixpkgs.nixlore.dev>
 References: <367322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367322/commits/4616db6469a88b99875e7804b8a21448e6ba61ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367322/commits/e64344cb7e53990eeb94728c37fb126cd05423b5
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgitlab/default.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ pkgs/build-support/fetchgitiles/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
-index 62a8c88d3fe6..aef76270d5ec 100644
---- a/pkgs/build-support/fetchgitlab/default.nix
-+++ b/pkgs/build-support/fetchgitlab/default.nix
-@@ -9,7 +9,8 @@ lib.makeOverridable (
+diff --git a/pkgs/build-support/fetchgitiles/default.nix b/pkgs/build-support/fetchgitiles/default.nix
+index 7dc26dfdf2f9..409f2f4e2bd6 100644
+--- a/pkgs/build-support/fetchgitiles/default.nix
++++ b/pkgs/build-support/fetchgitiles/default.nix
+@@ -3,24 +3,36 @@
+ lib.makeOverridable (
    {
-     owner,
-     repo,
+     url,
 -    rev,
 +    rev ? null,
 +    tag ? null,
-     protocol ? "https",
-     domain ? "gitlab.com",
      name ? "source",
-@@ -22,6 +23,12 @@ lib.makeOverridable (
-     ... # For hash agility
+     ...
    }@args:
  
 +  assert (
 +    lib.assertMsg (lib.xor (tag == null) (
 +      rev == null
-+    )) "fetchFromGitLab requires one of either `rev` or `tag` to be provided (not both)."
++    )) "fetchFromGitiles requires one of either `rev` or `tag` to be provided (not both)."
 +  );
 +
-   let
-     slug = lib.concatStringsSep "/" (
-       (lib.optional (group != null) group)
-@@ -31,7 +38,9 @@ lib.makeOverridable (
-       ]
-     );
-     escapedSlug = lib.replaceStrings [ "." "/" ] [ "%2E" "%2F" ] slug;
--    escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] rev;
-+    escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] (
-+      if tag != null then "refs/tags/" + tag else rev
-+    );
-     passthruAttrs = removeAttrs args [
-       "protocol"
-       "domain"
-@@ -39,6 +48,7 @@ lib.makeOverridable (
-       "group"
-       "repo"
-       "rev"
++  let
++    realrev = (if tag != null then "refs/tags/" + tag else rev);
++  in
++
+   fetchzip (
+     {
+       inherit name;
+-      url = "${url}/+archive/${rev}.tar.gz";
++      url = "${url}/+archive/${realrev}.tar.gz";
+       stripRoot = false;
+       meta.homepage = url;
+     }
+     // removeAttrs args [
+       "url"
 +      "tag"
-       "fetchSubmodules"
-       "forceFetchGit"
-       "leaveDotGit"
-@@ -58,6 +68,7 @@ lib.makeOverridable (
-             inherit
-               rev
-               deepClone
-+              tag
-               fetchSubmodules
-               sparseCheckout
-               leaveDotGit
-@@ -82,6 +93,11 @@ lib.makeOverridable (
-   fetcher fetcherArgs
+       "rev"
+     ]
+   )
    // {
-     meta.homepage = "${protocol}://${domain}/${slug}/";
--    inherit rev owner repo;
-+    inherit
-+      tag
-+      rev
-+      owner
-+      repo
-+      ;
+-    inherit rev;
++    inherit rev tag;
    }
  )

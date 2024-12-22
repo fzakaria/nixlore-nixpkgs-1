@@ -1,17 +1,15 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tracy: 0.10 -> 0.11.1 + other changes
-Date: Fri, 20 Dec 2024 18:23:29 +0000
-Message-ID: <328253.c2557510955@nixpkgs.nixlore.dev>
-In-Reply-To: <328253@nixpkgs.nixlore.dev>
-References: <328253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix broken references to doc/build-helpers
+Date: Sun, 22 Dec 2024 00:49:42 +0000
+Message-ID: <328133.c2558284684@nixpkgs.nixlore.dev>
+In-Reply-To: <328133@nixpkgs.nixlore.dev>
+References: <328133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328253#issuecomment-2557510955
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328133#issuecomment-2558284684
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM and works nicely on Wayland (Plasma).
-In case this is useful: To test I've rebased your changes and resolved conflicts. (Looks like packages were formatted tree-wide recently)
-Feel free to use/take these rebased commits :slightly_smiling_face:  https://github.com/NixOS/nixpkgs/compare/master...Mrmaxmeier:nixpkgs:tracy-wayland-0.11.1
+fixed by c2e1be3be00a40de14f58c5501b838c29a70e14e

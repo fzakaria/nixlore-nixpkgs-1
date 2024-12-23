@@ -1,17 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wootility: 4.6.21 -> 4.7.2; wooting-udev-rules: update to latest recommended rules
-Date: Mon, 23 Dec 2024 20:37:04 +0000
-Message-ID: <357836.r2521122456@nixpkgs.nixlore.dev>
-In-Reply-To: <357836@nixpkgs.nixlore.dev>
-References: <357836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: Build as a standalone without Python
+Date: Mon, 23 Dec 2024 23:17:25 +0000
+Message-ID: <358029.c2560419457@nixpkgs.nixlore.dev>
+In-Reply-To: <358029@nixpkgs.nixlore.dev>
+References: <358029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357836#pullrequestreview-2521122456
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358029#issuecomment-2560419457
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Most darwin failures are not related and tackled in #367756.

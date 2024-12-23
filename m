@@ -1,17 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] openboard: 1.7.1 -> 1.7.3
-Date: Mon, 23 Dec 2024 15:42:19 +0000
-Message-ID: <367458.r2520813786@nixpkgs.nixlore.dev>
-In-Reply-To: <367458@nixpkgs.nixlore.dev>
-References: <367458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.3.49 -> 0.3.53
+Date: Mon, 23 Dec 2024 15:45:29 +0000
+Message-ID: <367427.c2559930456@nixpkgs.nixlore.dev>
+In-Reply-To: <367427@nixpkgs.nixlore.dev>
+References: <367427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367458#pullrequestreview-2520813786
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367427#issuecomment-2559930456
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #367672

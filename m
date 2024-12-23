@@ -1,73 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] bespokesynth: Fix compatibility with pipewire's JACK emulation
-Date: Mon, 23 Dec 2024 23:04:34 +0000
-Message-ID: <367767.patch.450fcb57101e@nixpkgs.nixlore.dev>
-In-Reply-To: <367767@nixpkgs.nixlore.dev>
-References: <367767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.blink-cmp: 0.8.1 -> 0.8.2
+Date: Mon, 23 Dec 2024 23:05:47 +0000
+Message-ID: <367768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367767/commits/450fcb57101e6f80da321f45836bf70a00d8c9bf
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367768
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../2001-bespokesynth-fix-pipewire-jack.patch | 30 +++++++++++++++++++
- pkgs/by-name/be/bespokesynth/package.nix      |  6 ++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/be/bespokesynth/2001-bespokesynth-fix-pipewire-jack.patch
+Changelog: https://github.com/Saghen/blink.cmp/releases/tag/v0.8.2
 
-diff --git a/pkgs/by-name/be/bespokesynth/2001-bespokesynth-fix-pipewire-jack.patch b/pkgs/by-name/be/bespokesynth/2001-bespokesynth-fix-pipewire-jack.patch
-new file mode 100644
-index 000000000000..c14848843bdc
---- /dev/null
-+++ b/pkgs/by-name/be/bespokesynth/2001-bespokesynth-fix-pipewire-jack.patch
-@@ -0,0 +1,30 @@
-+diff --git a/libs/JUCE/modules/juce_audio_devices/native/juce_JackAudio_linux.cpp b/libs/JUCE/modules/juce_audio_devices/native/juce_JackAudio_linux.cpp
-+index 4cce7016f..25554a7cd 100644
-+--- a/libs/JUCE/modules/juce_audio_devices/native/juce_JackAudio_linux.cpp
-++++ b/libs/JUCE/modules/juce_audio_devices/native/juce_JackAudio_linux.cpp
-+@@ -291,7 +291,6 @@ public:
-+         juce::jack_on_info_shutdown (client, infoShutdownCallback, this);
-+         juce::jack_set_xrun_callback (client, xrunCallback, this);
-+         juce::jack_activate (client);
-+-        deviceIsOpen = true;
-+ 
-+         if (! inputChannels.isZero())
-+         {
-+@@ -336,6 +335,7 @@ public:
-+         }
-+ 
-+         updateActivePorts();
-++        deviceIsOpen = true;
-+ 
-+         return lastError;
-+     }
-+@@ -525,7 +525,8 @@ private:
-+     static void portConnectCallback (jack_port_id_t, jack_port_id_t, int, void* arg)
-+     {
-+         if (JackAudioIODevice* device = static_cast<JackAudioIODevice*> (arg))
-+-            device->mainThreadDispatcher.updateActivePorts();
-++            if (device->isOpen())
-++                device->mainThreadDispatcher.updateActivePorts();
-+     }
-+ 
-+     static void threadInitCallback (void* /* callbackArgument */)
-diff --git a/pkgs/by-name/be/bespokesynth/package.nix b/pkgs/by-name/be/bespokesynth/package.nix
-index f2bf3a98d339..29ff82de7e2f 100644
---- a/pkgs/by-name/be/bespokesynth/package.nix
-+++ b/pkgs/by-name/be/bespokesynth/package.nix
-@@ -66,6 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # Fix compatibility with pipewire's JACK emulation
-+    # https://github.com/BespokeSynth/BespokeSynth/issues/1405#issuecomment-1721437868
-+    ./2001-bespokesynth-fix-pipewire-jack.patch
-+  ];
-+
-   # Linux builds are sandboxed properly, this always returns "localhost" there.
-   # Darwin builds doesn't have the same amount of sandboxing by default, and the builder's hostname is returned.
-   # In case this ever gets embedded into VersionInfoBld.cpp, hardcode it to the Linux value
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367768
+base-commit: cde85e73739930e3fd10216416ca1bcc57138a7a

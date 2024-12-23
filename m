@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosModules.MooseFS: Format
-Date: Mon, 23 Dec 2024 13:14:48 +0000
-Message-ID: <367327.c2559691961@nixpkgs.nixlore.dev>
-In-Reply-To: <367327@nixpkgs.nixlore.dev>
-References: <367327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openusd: fix distutils dependency
+Date: Mon, 23 Dec 2024 13:20:41 +0000
+Message-ID: <367357.r2520588373@nixpkgs.nixlore.dev>
+In-Reply-To: <367357@nixpkgs.nixlore.dev>
+References: <367357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367327#issuecomment-2559691961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367357#pullrequestreview-2520588373
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-367327-to-release-24.11 origin/release-24.11
-cd .worktree/backport-367327-to-release-24.11
-git switch --create backport-367327-to-release-24.11
-git cherry-pick -x 10f638291737725eeafa36cb1f31704f42c73fc4
-```
+Can't ofborg see that I already approved? Now I've got this huge button screaming in my face to do it again smh
+
+Reviewed-by: ShaddyDC <ShaddyDC@users.noreply.github.com>

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] package-project-cmake: 1.12.0 -> 1.13.0
-Date: Mon, 23 Dec 2024 02:41:31 +0000
-Message-ID: <367532.patch.2c0b84284157@nixpkgs.nixlore.dev>
-In-Reply-To: <367532@nixpkgs.nixlore.dev>
-References: <367532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicati: 2.0.8.1 -> 2.1.0.2
+Date: Mon, 23 Dec 2024 02:43:47 +0000
+Message-ID: <367283.rc1895177921@nixpkgs.nixlore.dev>
+In-Reply-To: <367283.patch.3f74154fa125@nixpkgs.nixlore.dev>
+References: <367283@nixpkgs.nixlore.dev> <367283.patch.3f74154fa125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367532/commits/2c0b84284157dd15073500dd73316b7299502030
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283#discussion_r1895177921
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/package-project-cmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
+> @@ -7,48 +7,48 @@
+> [...]
+> +  version = "2.1.0.2";
+>    channel = "beta";
+> -  build_date = "2024-05-07";
+> +  build_date = "2024-11-29";
+>  
+>    src = fetchzip {
+> -    url = "https://github.com/duplicati/duplicati/releases/download/v${version}-${version}_${channel}_${build_date}/duplicati-${version}_${channel}_${build_date}.zip";
+> +    url = "https://github.com/duplicati/duplicati/releases/download/v${finalAttrs.version}-${finalAttrs.version}_${finalAttrs.channel}_${finalAttrs.build_date}/duplicati-${finalAttrs.version}_${finalAttrs.channel}_${finalAttrs.build_date}.zip";
 
-diff --git a/pkgs/by-name/pa/package-project-cmake/package.nix b/pkgs/by-name/pa/package-project-cmake/package.nix
-index 10e40923e418..fa97e0e7f48d 100644
---- a/pkgs/by-name/pa/package-project-cmake/package.nix
-+++ b/pkgs/by-name/pa/package-project-cmake/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "package-project-cmake";
--  version = "1.12.0";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "TheLartians";
-     repo = "PackageProject.cmake";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TMf9nA0V1qTXpzEJ0A6b3mIVN0MIogn5WlZeVY+Q2bg=";
-+    hash = "sha256-RbqywBm+C1Bo1KeFL2MdsE2PMKWbc3x2iWswKGXtO9o=";
-   };
- 
-   dontConfigure = true;
+Why not use a local with finalAttrs here to reduce repetition?

@@ -1,15 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] epsonscan2: 6.7.63.0 -> 6.7.70.0
-Date: Mon, 23 Dec 2024 14:26:15 +0000
-Message-ID: <365687.c2559804307@nixpkgs.nixlore.dev>
-In-Reply-To: <365687@nixpkgs.nixlore.dev>
-References: <365687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.system76: 1.0.16 -> 1.0.17
+Date: Mon, 23 Dec 2024 14:38:56 +0000
+Message-ID: <365787.c2559824460@nixpkgs.nixlore.dev>
+In-Reply-To: <365787@nixpkgs.nixlore.dev>
+References: <365787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365687#issuecomment-2559804307
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365787#issuecomment-2559824460
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as staging-next was merged. That becomes an unbreak PR for master (already targets master).
+@khumba soon:
+
+https://github.com/pop-os/system76-dkms/pull/72/files

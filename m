@@ -1,46 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "13621" <13621@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexRaw: 1.41.3.9292-bc7397402 -> 1.41.3.9314-a0bfb8370
-Date: Mon, 23 Dec 2024 14:05:24 +0000
-Message-ID: <367653.patch.06a29b34180e@nixpkgs.nixlore.dev>
-In-Reply-To: <367653@nixpkgs.nixlore.dev>
-References: <367653@nixpkgs.nixlore.dev>
+Subject: Re: No way to overwrite / remove engines from searX/NG?
+Date: Mon, 23 Dec 2024 14:13:15 +0000
+Message-ID: <367641.c2559783610@nixpkgs.nixlore.dev>
+In-Reply-To: <367641@nixpkgs.nixlore.dev>
+References: <367641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367653/commits/06a29b34180e15254eb9a3b783148de770f9b8e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367641#issuecomment-2559783610
+X-GitHub-Login: 13621
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi, can you share your configuration? I can successfully disable engines by setting `inactive = true`, like so:
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 2c9de7d77c3b..16f3fe523359 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -14,7 +14,7 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.41.3.9292-bc7397402";
-+  version = "1.41.3.9314-a0bfb8370";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-@@ -22,12 +22,12 @@ stdenv.mkDerivation rec {
-     if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
-         url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
--        sha256 = "0xbkd8iplvzgm0jqgz6ncxwx0bhdkm0208z22cpjh1ynjqx5lvkq";
-+        sha256 = "0dx39rx2n5z29c8bsdza3fpz6dxz9w2f0ay4x9j6x4aqflrcql1i";
+```nix
+services.searx = {
+  enable = true;
+  settings = {
+    use_default_settings = true;
+    engines = [
+       {
+           name = "google";
+           inactive = true;
        }
-     else
-       fetchurl {
-         url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
--        sha256 = "1a18xfc69yk99hw3q3nv4ibmgq6whk3ywwfq5r91v8fsb7l9cf58";
-+        sha256 = "0cpwpig0wmb8p6d3l1izp06dyv5ry2qd7vjq7d6dn080099pmvcj";
-       };
- 
-   outputs = [
+    ];
+  };
+};
+```

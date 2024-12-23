@@ -1,15 +1,47 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 9.7.4 -> 9.8.4
-Date: Mon, 23 Dec 2024 16:50:05 +0000
-Message-ID: <364813.merged.1734972605@nixpkgs.nixlore.dev>
-In-Reply-To: <364813@nixpkgs.nixlore.dev>
-References: <364813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop: 7.35.0 -> 7.36.0; signal-desktop(darwin): 7.35.0 -> 7.36.0; signal-desktop(aarch64-linux): 7.34.0 -> 7.36.0
+Date: Mon, 23 Dec 2024 16:53:32 +0000
+Message-ID: <364691.c2560023216@nixpkgs.nixlore.dev>
+In-Reply-To: <364691@nixpkgs.nixlore.dev>
+References: <364691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364813
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364691#issuecomment-2560023216
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43453984cc2e8036a751184c42eee1d7633c8930.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364691`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop

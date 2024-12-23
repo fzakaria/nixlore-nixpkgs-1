@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer, singularity: deprecate workarounds for vendorHash overriding
-Date: Sun, 22 Dec 2024 13:23:53 +0000
-Message-ID: <352756.rc1894931427@nixpkgs.nixlore.dev>
-In-Reply-To: <352756.rc1894694631@nixpkgs.nixlore.dev>
-References: <352756@nixpkgs.nixlore.dev> <352756.rc1894694631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: ensure fixupPhase is run, e.g. ensuring library codesigning on darwin
+Date: Mon, 23 Dec 2024 09:50:28 +0000
+Message-ID: <352788.merged.1734947428@nixpkgs.nixlore.dev>
+In-Reply-To: <352788@nixpkgs.nixlore.dev>
+References: <352788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352756#discussion_r1894931427
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352788
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-> @@ -95,14 +96,28 @@ in
-> [...]
->    sourceFilesWithDefaultPaths ? { },
-> -  # Workaround #86349
-> -  # should be removed when the issue is resolved
-> -  vendorHash ? _defaultGoVendorArgs.vendorHash,
-> -  deleteVendor ? _defaultGoVendorArgs.deleteVendor,
-> -  proxyVendor ? _defaultGoVendorArgs.proxyVendor,
-> +  # Placeholders for the obsolete workaround of #86349
-> +  # TODO(@ShamrockLee): Remove after the Nixpkgs 25.05 branch-off.
-
-Oh, wrong year 👌🏻
+Merged into master as 39f0c2cff1297f957d69c025d3667bb08b9d31cb.

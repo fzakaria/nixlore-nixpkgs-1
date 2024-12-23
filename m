@@ -1,22 +1,27 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: paperless-ngx
-Date: Mon, 23 Dec 2024 00:47:56 +0000
-Message-ID: <361006.c2558696076@nixpkgs.nixlore.dev>
-In-Reply-To: <361006@nixpkgs.nixlore.dev>
-References: <361006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
+Date: Mon, 23 Dec 2024 02:29:38 +0000
+Message-ID: <360662.rc1895170344@nixpkgs.nixlore.dev>
+In-Reply-To: <360662.patch.e8ed7dfea670@nixpkgs.nixlore.dev>
+References: <360662@nixpkgs.nixlore.dev> <360662.patch.e8ed7dfea670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2558696076
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1895170344
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe putting `test_consume_file` in the `disabledTests`?
+> diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +      --set EGL_PLATFORM x11 \
+> +      --unset WAYLAND_DISPLAY \
+> +      --set QT_QPA_PLATFORM xcb \
+> +      --set QT_AUTO_SCREEN_SCALE_FACTOR 1 \
+> +      --set QT_STYLE_OVERRIDE fusion \
+> +      --set IBUS_USE_PORTAL 1 \
+> +      --set XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb \
+> +      --prefix LD_LIBRARY_PATH : $out/lib:$out/plugins:$out/resources:$out/translations:${xorg.libXext}/lib:${xorg.libXdamage}/lib:${opencv4WithoutCuda}/lib:${xorg.libXrandr}/lib \
 
-https://github.com/NixOS/nixpkgs/blob/d70bd19e0a38ad4790d3913bf08fcbfc9eeca507/pkgs/by-name/pa/paperless-ngx/package.nix#L304
-
-There are already a bunch of tests in there.
-
-On  the other hand, I found this discussion on their page https://github.com/paperless-ngx/paperless-ngx/discussions/8517 
-not the same error, but it seems celery is opening a lot of threads and files.
+Aren't the plugins/translations under lib?

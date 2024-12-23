@@ -1,17 +1,15 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "vancluever" <vancluever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-generate-config: observe device label if present
-Date: Sun, 22 Dec 2024 12:47:14 +0000
-Message-ID: <339995.r2519621675@nixpkgs.nixlore.dev>
-In-Reply-To: <339995@nixpkgs.nixlore.dev>
-References: <339995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspipe: 2.11 -> 2.14
+Date: Mon, 23 Dec 2024 17:39:09 +0000
+Message-ID: <339954.c2560081983@nixpkgs.nixlore.dev>
+In-Reply-To: <339954@nixpkgs.nixlore.dev>
+References: <339954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339995#pullrequestreview-2519621675
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339954#issuecomment-2560081983
+X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: non-bin <non-bin@users.noreply.github.com>
+@SuperSandro2000 saw your commits here. Does this mean we'll see this merged soon? 😉

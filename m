@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_30: 1.30.7+k3s1 -> 1.30.8+k3s1
-Date: Mon, 23 Dec 2024 14:59:07 +0000
-Message-ID: <367174.c2559857449@nixpkgs.nixlore.dev>
-In-Reply-To: <367174@nixpkgs.nixlore.dev>
-References: <367174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_29: 1.29.11+k3s1 -> 1.29.12+k3s1
+Date: Mon, 23 Dec 2024 14:59:56 +0000
+Message-ID: <367386.merged.1734965996@nixpkgs.nixlore.dev>
+In-Reply-To: <367386@nixpkgs.nixlore.dev>
+References: <367386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367174#issuecomment-2559857449
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367386
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #367660
+Merged into master as e3c0800bf9d1a925566c6f7984dee00ae720395f.

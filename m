@@ -1,75 +1,27 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.xpadneo: 0.9.6 -> 0.9.7
-Date: Mon, 23 Dec 2024 15:19:56 +0000
-Message-ID: <367667.patch.e09f075b080b@nixpkgs.nixlore.dev>
-In-Reply-To: <367667@nixpkgs.nixlore.dev>
-References: <367667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
+Date: Mon, 23 Dec 2024 15:20:21 +0000
+Message-ID: <367650.rc1895862461@nixpkgs.nixlore.dev>
+In-Reply-To: <367650.patch.9ffa81f5e990@nixpkgs.nixlore.dev>
+References: <367650@nixpkgs.nixlore.dev> <367650.patch.9ffa81f5e990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367667/commits/e09f075b080bbf96d3d411a19ca7ef5896afe953
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1895862461
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/xpadneo/default.nix    |  8 +++-----
- .../xpadneo/xpadneo-0.9.6-kernel-6.12.patch   | 20 -------------------
- 2 files changed, 3 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/xpadneo/xpadneo-0.9.6-kernel-6.12.patch
+> diff --git a/pkgs/by-name/no/notion-app/info.json b/pkgs/by-name/no/notion-app/info.json
+> @@ -0,0 +1,14 @@
+> [...]
+> +    "sha512": "FLptPNEtS9fTevSeGC00hDtpgSks+8JtEKRTtWlYPtI0vpA1KqixBdv2OaNSK1W7Krlsl25RpTOl8cJdQxcv4Q==",
+> +    "releaseDate": "2024-12-11T23:55:52.967Z"
+> +  },
+> +  "aarch64-darwin": {
+> +    "version": "4.2.0",
+> +    "url": "https://desktop-release.notion-static.com/Notion-arm64-4.2.0.zip",
+> +    "sha512": "cxfO3Bm7ZzAQMi0Pdwd3nvQlRPjn4w7j0ojYUCcn660YsBtoVkpNhiuqg9pbWzY0Umh+/8Zig9CGXKjjP94Iww==",
+> +    "releaseDate": "2024-12-11T23:56:06.150Z"
 
-diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
-index f0e5f443c972..39ce3e1c71a3 100644
---- a/pkgs/os-specific/linux/xpadneo/default.nix
-+++ b/pkgs/os-specific/linux/xpadneo/default.nix
-@@ -10,21 +10,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xpadneo";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "atar-axis";
-     repo = "xpadneo";
--    rev = "refs/tags/v${finalAttrs.version}";
--    sha256 = "sha256-pX9zpAGnhDLKUAKOQ5iqtK8cKEkjCqDa5v3MwYViWX4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-evmjQrQPHe8F+6w12bnUv6P4QKGkm63cmP1HEv6equw=";
-   };
- 
-   setSourceRoot = ''
-     export sourceRoot=$(pwd)/${finalAttrs.src.name}/hid-xpadneo/src
-   '';
- 
--  patches = [ ./xpadneo-0.9.6-kernel-6.12.patch ];
--
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-   buildInputs = [ bluez ];
- 
-diff --git a/pkgs/os-specific/linux/xpadneo/xpadneo-0.9.6-kernel-6.12.patch b/pkgs/os-specific/linux/xpadneo/xpadneo-0.9.6-kernel-6.12.patch
-deleted file mode 100644
-index 3e0c8c605db9..000000000000
---- a/pkgs/os-specific/linux/xpadneo/xpadneo-0.9.6-kernel-6.12.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
----- a/hid-xpadneo.c
--+++ b/hid-xpadneo.c
--@@ -713,5 +713,9 @@
-- }
-- 
--+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
-- static u8 *xpadneo_report_fixup(struct hid_device *hdev, u8 *rdesc, unsigned int *rsize)
--+#else
--+static const u8 *xpadneo_report_fixup(struct hid_device *hdev, u8 *rdesc, unsigned int *rsize)
--+#endif
-- {
-- 	struct xpadneo_devdata *xdata = hid_get_drvdata(hdev);
----- a/xpadneo.h
--+++ b/xpadneo.h
--@@ -13,4 +13,5 @@
-- 
-- #include <linux/hid.h>
--+#include <linux/version.h>
-- 
-- #include "hid-ids.h"
+Is this necessary?

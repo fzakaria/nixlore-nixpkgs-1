@@ -1,53 +1,51 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cheese: Propagate gstreamer
-Date: Mon, 23 Dec 2024 17:26:40 +0000
-Message-ID: <367708.patch.f2463f9cb02c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] budgie-control-center: Fix GCC 14 build
+Date: Mon, 23 Dec 2024 17:26:41 +0000
+Message-ID: <367708.patch.e0949be93021@nixpkgs.nixlore.dev>
 In-Reply-To: <367708@nixpkgs.nixlore.dev>
 References: <367708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367708/commits/f2463f9cb02c2652b2df815ce8ec6d7fc12bdcca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367708/commits/e0949be93021d06c1950ab5eb3b32654a88134e5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For lib/pkgconfig/cheese.pc (e.g. try building budgie-control-center).
+Also explicitly add gstreamer as a direct dependency.
 ---
- pkgs/by-name/ch/cheese/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/bu/budgie-control-center/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ch/cheese/package.nix b/pkgs/by-name/ch/cheese/package.nix
-index 90cb870dd96a..e1113fbebe08 100644
---- a/pkgs/by-name/ch/cheese/package.nix
-+++ b/pkgs/by-name/ch/cheese/package.nix
-@@ -67,22 +67,25 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     adwaita-icon-theme
-     clutter-gst
--    clutter-gtk
-     dbus
--    gdk-pixbuf
--    glib
+diff --git a/pkgs/by-name/bu/budgie-control-center/package.nix b/pkgs/by-name/bu/budgie-control-center/package.nix
+index ca114fb1f6ff..622d46eafa83 100644
+--- a/pkgs/by-name/bu/budgie-control-center/package.nix
++++ b/pkgs/by-name/bu/budgie-control-center/package.nix
+@@ -21,6 +21,7 @@
+   glib-networking,
+   glibc,
+   gnome,
++  gst_all_1,
+   gnome-bluetooth_1_0,
+   gnome-color-manager,
+   gnome-desktop,
+@@ -117,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     glib-networking
      gnome-desktop
-     gnome-video-effects
-     gst_all_1.gst-plugins-bad
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
--    gst_all_1.gstreamer
-     gtk3
-     libcanberra-gtk3
-     librsvg
-     pipewire # PipeWire provides a gstreamer plugin for using PipeWire for video
-   ];
- 
-+  propagatedBuildInputs = [
-+    clutter-gtk
-+    gdk-pixbuf
-+    glib
 +    gst_all_1.gstreamer
-+  ];
+     adwaita-icon-theme
+     cheese
+     gnome-bluetooth_1_0
+@@ -183,6 +185,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   separateDebugInfo = true;
+ 
++  # Fix GCC 14 build.
++  # cc-display-panel.c:962:41: error: passing argument 1 of 'gtk_widget_set_sensitive'
++  # from incompatible pointer type [-Wincompatible-pointer-types]
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
 +
-   preFixup = ''
-     gappsWrapperArgs+=(
-       # Effects
+   passthru = {
+     tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+     updateScript = nix-update-script { };

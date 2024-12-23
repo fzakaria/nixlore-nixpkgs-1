@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.picos: fix build
-Date: Mon, 23 Dec 2024 03:06:44 +0000
-Message-ID: <365343.rc1895189971@nixpkgs.nixlore.dev>
-In-Reply-To: <365343.patch.1186e7e8ddbc@nixpkgs.nixlore.dev>
-References: <365343@nixpkgs.nixlore.dev> <365343.patch.1186e7e8ddbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] py7zr: init at 0.22.0
+Date: Mon, 23 Dec 2024 03:31:15 +0000
+Message-ID: <365111.rc1895201519@nixpkgs.nixlore.dev>
+In-Reply-To: <365111.patch.d7bb9fc630c3@nixpkgs.nixlore.dev>
+References: <365111@nixpkgs.nixlore.dev> <365111.patch.d7bb9fc630c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365343#discussion_r1895189971
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111#discussion_r1895201519
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/picos/default.nix b/pkgs/development/python-modules/picos/default.nix
-> @@ -1,41 +1,52 @@
+> diff --git a/pkgs/development/python-modules/inflate64/default.nix b/pkgs/development/python-modules/inflate64/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> -    owner = "picos-api";
-> -    repo = "picos";
-> -    rev = "v${version}";
-> -    sha256 = "1k65iq791k5r08gh2kc6iz0xw1wyzqik19j6iam8ip732r7jm607";
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-Zmtzhfeu0FURK7pCDJ7AsZc6ElZfrt73rVH3g8OkkCs=";
->    };
+> +    hash = "sha256-MniCe4A88Aah3yUfPhM3TH0m23eeWjMynMEXibgEvC0=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +    setuptools-scm
+> +  ];
+> +
 
-Why the switch?
+Tests? (applies to most packages here — do note that most PyPI source releases don't include tests and so it might be better to find the original repository instead, but at the very least we should have pythonImportsCheck)

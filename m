@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: fix require failures
-Date: Mon, 23 Dec 2024 15:35:06 +0000
-Message-ID: <367666.merged.1734968106@nixpkgs.nixlore.dev>
-In-Reply-To: <367666@nixpkgs.nixlore.dev>
-References: <367666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] flyctl: 0.3.49 -> 0.3.53
+Date: Mon, 23 Dec 2024 15:45:29 +0000
+Message-ID: <367672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367666
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367672
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b11d6f03f4d4dd3b0607f8d09b111db159111b9.
+Bot-based backport to `release-24.11`, triggered by a label in #367427.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367672
+base-commit: 63e085d7fb326c044f752dcc9fb46877264442d1

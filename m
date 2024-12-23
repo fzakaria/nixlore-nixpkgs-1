@@ -1,162 +1,43 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] glpi-agent: init at 1.11
-Date: Mon, 23 Dec 2024 22:54:10 +0000
-Message-ID: <367765.patch.1f409a4a81bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] dotnet: Avoid double escaping of path
+Date: Mon, 23 Dec 2024 22:54:11 +0000
+Message-ID: <367765.patch.58949c9acfce@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/1f409a4a81bcb0ee4549f37e04925774b6fa7a24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/58949c9acfce199e3f07fa49acb75fe7206bd202
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0cf1b130260d7908f2757f434b9e1fb92cfe36c4)
----
- pkgs/by-name/gl/glpi-agent/package.nix | 136 +++++++++++++++++++++++++
- 1 file changed, 136 insertions(+)
- create mode 100644 pkgs/by-name/gl/glpi-agent/package.nix
+Paths with spaces were escaped within the quotes, resulting in situations
+like this one:
 
-diff --git a/pkgs/by-name/gl/glpi-agent/package.nix b/pkgs/by-name/gl/glpi-agent/package.nix
-new file mode 100644
-index 000000000000..a06ab0aef4e6
---- /dev/null
-+++ b/pkgs/by-name/gl/glpi-agent/package.nix
-@@ -0,0 +1,136 @@
-+{
-+  lib,
-+  perlPackages,
-+  nix,
-+  dmidecode,
-+  pciutils,
-+  usbutils,
-+  iproute2,
-+  nettools,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+perlPackages.buildPerlPackage rec {
-+  pname = "glpi-agent";
-+  version = "1.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "glpi-project";
-+    repo = "glpi-agent";
-+    tag = version;
-+    hash = "sha256-WdQ+/ZnMCRqLZK64oJNoR9dtMPq+CghsA8NUwt3EpjA=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs bin
-+
-+    substituteInPlace lib/GLPI/Agent/Tools/Linux.pm \
-+      --replace-fail "/sbin/ip" $"{iproute2}/sbin/ip"
-+    substituteInPlace lib/GLPI/Agent/Task/Inventory/Linux/Networks.pm \
-+      --replace-fail "/sbin/ip" "${iproute2}/sbin/ip"
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = (
-+    with perlPackages;
-+    [
-+      CGI
-+      DataStructureUtil
-+      FileCopyRecursive
-+      HTTPProxy
-+      HTTPServerSimple
-+      HTTPServerSimpleAuthen
-+      IOCapture
-+      IOSocketSSL
-+      IPCRun
-+      JSON
-+      LWPProtocolHttps
-+      ModuleInstall
-+      NetSNMP
-+      TestCompile
-+      TestDeep
-+      TestException
-+      TestMockModule
-+      TestMockObject
-+      TestNoWarnings
-+      CpanelJSONXS
-+      XMLLibXML
-+      NetPing
-+      ParallelForkManager
-+      DigestSHA1
-+      CryptDES
-+      FileCopyRecursive
-+      URIEscapeXS
-+      DateTime
-+      DataUUID
-+      URI
-+      HTTPDaemon
-+      YAML
-+      IOCompress
-+    ]
-+  );
-+
-+  propagatedBuildInputs = with perlPackages; [
-+    FileWhich
-+    LWP
-+    NetIP
-+    TextTemplate
-+    UNIVERSALrequire
-+    XMLTreePP
-+    CompressRawZlib
-+    HTTPDaemon
-+    ProcDaemon
-+    ProcPIDFile
-+  ];
-+
-+  # Test fails due to "Argument list too long"
-+  doCheck = false;
-+
-+  installPhase = ''
-+    mkdir -p $out
-+
-+    cp -r bin $out
-+    cp -r lib $out
-+    cp -r share $out
-+
-+    for cur in $out/bin/*; do
-+      if [ -x "$cur" ]; then
-+        sed -e "s|./lib|$out/lib|" -i "$cur"
-+        wrapProgram "$cur" --prefix PATH : ${
-+          lib.makeBinPath [
-+            nix
-+            dmidecode
-+            pciutils
-+            usbutils
-+            nettools
-+            iproute2
-+          ]
-+        }
-+      fi
-+    done
-+  '';
-+
-+  outputs = [ "out" ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "GLPI unified Agent for UNIX, Linux, Windows and MacOSX";
-+    homepage = "https://glpi-project.org/";
-+    changelog = "https://github.com/glpi-project/glpi-agent/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ liberodark ];
-+    mainProgram = "glpi-agent";
-+  };
-+}
+```
+$ nix-shell maintainers/scripts/update.nix --argstr package nexusmods-app
+[omitted]
+realpath: "'/home/username/my projects/nixpkgs/pkgs/by-name/ne/nexusmods-app/deps.nix'": No such file or directory
+```
+
+Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
+(cherry picked from commit 49dc2357b83899b7ed753946d7ec100d3ebf8051)
+---
+ pkgs/build-support/dotnet/add-nuget-deps/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+index 38ed44cdc772..9ea46394e4b1 100644
+--- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
++++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+@@ -114,7 +114,8 @@ attrs
+ 
+           # this needs to be before TMPDIR is changed, so the output isn't deleted
+           # if it uses mktemp
+-          depsFile=$(realpath "''${1:-${lib.escapeShellArg defaultDepsFile}}")
++          ${lib.toShellVars { inherit defaultDepsFile; }}
++          depsFile=$(realpath "''${1:-$defaultDepsFile}")
+ 
+           export TMPDIR
+           TMPDIR=$(mktemp -d -t fetch-deps-${lib.escapeShellArg finalPackage.name}.XXXXXX)

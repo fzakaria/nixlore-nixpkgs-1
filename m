@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nebula: add CAP_NET_BIND_SERVICE when lighthouse node serves DNS
-Date: Sat, 21 Dec 2024 23:53:11 +0000
-Message-ID: <353665.c2558271262@nixpkgs.nixlore.dev>
-In-Reply-To: <353665@nixpkgs.nixlore.dev>
-References: <353665@nixpkgs.nixlore.dev>
+Subject: Re: Applications (gnome related possibly) don't work after update
+Date: Mon, 23 Dec 2024 03:12:01 +0000
+Message-ID: <353990.c2558821206@nixpkgs.nixlore.dev>
+In-Reply-To: <353990@nixpkgs.nixlore.dev>
+References: <353990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353665#issuecomment-2558271262
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353990#issuecomment-2558821206
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for taking this btw! Let me know if you need any help getting it across the finish line.
+https://github.com/NixOS/nixpkgs/issues/358827

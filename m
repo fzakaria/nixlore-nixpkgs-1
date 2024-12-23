@@ -1,10 +1,12 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <yajo.sk8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rquickshare: fix opening
-Date: Mon, 23 Dec 2024 10:34:08 +0000
-Message-ID: <367605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rquickshare: fix opening
+Date: Mon, 23 Dec 2024 10:34:09 +0000
+Message-ID: <367605.patch.854f0111d37e@nixpkgs.nixlore.dev>
+In-Reply-To: <367605@nixpkgs.nixlore.dev>
+References: <367605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367605/commits/854f0111d37e93dd870035c5512d3d2fbaee6e5e
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,34 @@ Content-Transfer-Encoding: 8bit
 This fixes https://github.com/NixOS/nixpkgs/issues/350315 by applying upstream instructions and downloading the legacy package instead.
 
 The app should open now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rq/rquickshare/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367605
-base-commit: f67483944284a80cf2fad03aa8e5e03e725e370b
+diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+index ae38de23828a..2e40ec4a4494 100644
+--- a/pkgs/by-name/rq/rquickshare/package.nix
++++ b/pkgs/by-name/rq/rquickshare/package.nix
+@@ -7,17 +7,17 @@ let
+   pname = "rquickshare";
+   version = "0.11.2";
+   src = fetchurl {
+-    url = "https://github.com/Martichou/rquickshare/releases/download/v${version}/r-quick-share-main_v${version}_glibc-2.39_amd64.AppImage";
+-    hash = "sha256-7w1zybCPRg4RK5bKHoHLDUDXVDQL23ox/6wh8H9vTPg=";
++    url = "https://github.com/Martichou/rquickshare/releases/download/v${version}/r-quick-share-legacy_v${version}_glibc-2.31_amd64.AppImage";
++    hash = "sha256-VXYiYrTSedH8xFjuxbdplzVdfnO6s3ftY2I121Unlfw=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
+ appimageTools.wrapType2 {
+   inherit pname version src;
+   extraInstallCommands = ''
+-    install -Dm444 ${appimageContents}/rquickshare.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/rquickshare.desktop \
+-      --replace-fail 'Exec=rquickshare' 'Exec=rquickshare %u'
++    install -Dm444 ${appimageContents}/r-quick-share.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/r-quick-share.desktop \
++      --replace-fail 'Exec=r-quick-share' 'Exec=r-quick-share %u'
+     cp -r ${appimageContents}/usr/share/icons $out/share
+   '';
+ 

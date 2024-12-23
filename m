@@ -1,34 +1,33 @@
 From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gpu-screen-recorder: fix systemd ExecStart
-Date: Mon, 23 Dec 2024 04:16:58 +0000
-Message-ID: <367548.patch.0c641e308fc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/gpu-screen-recorder: add the package to systemPackages and systemd.packages
+Date: Mon, 23 Dec 2024 04:16:59 +0000
+Message-ID: <367548.patch.1613c19b0853@nixpkgs.nixlore.dev>
 In-Reply-To: <367548@nixpkgs.nixlore.dev>
 References: <367548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367548/commits/0c641e308fc91dcaa099d5a524999ab32d765031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367548/commits/1613c19b0853882adeaba062d543555ff761a380
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/gpu-screen-recorder/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/programs/gpu-screen-recorder.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/video/gpu-screen-recorder/default.nix b/pkgs/applications/video/gpu-screen-recorder/default.nix
-index 93603de2d829..3162b773194f 100644
---- a/pkgs/applications/video/gpu-screen-recorder/default.nix
-+++ b/pkgs/applications/video/gpu-screen-recorder/default.nix
-@@ -68,6 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonBool "nvidia_suspend_fix" false)
-   ];
+diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+index 5a9401943dfe..07566f383091 100644
+--- a/nixos/modules/programs/gpu-screen-recorder.nix
++++ b/nixos/modules/programs/gpu-screen-recorder.nix
+@@ -28,6 +28,10 @@ in
+   };
  
-+  postPatch = ''
-+    substituteInPlace extra/gpu-screen-recorder.service \
-+      --replace-fail "ExecStart=gpu-screen-recorder" "ExecStart=$out/bin/gpu-screen-recorder"
-+  '';
+   config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ package ];
 +
-   postInstall = ''
-     mkdir $out/bin/.wrapped
-     mv $out/bin/gpu-screen-recorder $out/bin/.wrapped/
++    systemd.packages = [ package ];
++
+     security.wrappers."gsr-kms-server" = {
+       owner = "root";
+       group = "root";

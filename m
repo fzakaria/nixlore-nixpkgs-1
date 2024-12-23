@@ -1,45 +1,413 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
-Date: Mon, 23 Dec 2024 04:30:26 +0000
-Message-ID: <367552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gpu-screen-recorder{,-gtk}: move to pkgs/by-name
+Date: Mon, 23 Dec 2024 04:30:27 +0000
+Message-ID: <367552.patch.e39a2999310d@nixpkgs.nixlore.dev>
+In-Reply-To: <367552@nixpkgs.nixlore.dev>
+References: <367552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552/commits/e39a2999310d7d3fdbf56d17121d503bcd4cdb10
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/gpu-screen-recorder/default.nix     | 93 -------------------
+ .../gpu-screen-recorder-gtk.nix               | 80 ----------------
+ .../gp/gpu-screen-recorder-gtk/package.nix    | 80 ++++++++++++++++
+ .../gp/gpu-screen-recorder/package.nix        | 93 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 --
+ 5 files changed, 173 insertions(+), 179 deletions(-)
+ delete mode 100644 pkgs/applications/video/gpu-screen-recorder/default.nix
+ delete mode 100644 pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
+ create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
+ create mode 100644 pkgs/by-name/gp/gpu-screen-recorder/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367552
-base-commit: ca62c09828d055525db2a56abc0f5368f5e4b167
+diff --git a/pkgs/applications/video/gpu-screen-recorder/default.nix b/pkgs/applications/video/gpu-screen-recorder/default.nix
+deleted file mode 100644
+index a508f27f8c48..000000000000
+--- a/pkgs/applications/video/gpu-screen-recorder/default.nix
++++ /dev/null
+@@ -1,93 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchurl,
+-  makeWrapper,
+-  meson,
+-  ninja,
+-  addDriverRunpath,
+-  pkg-config,
+-  libXcomposite,
+-  libpulseaudio,
+-  dbus,
+-  ffmpeg,
+-  wayland,
+-  vulkan-headers,
+-  pipewire,
+-  libdrm,
+-  libva,
+-  libglvnd,
+-  libXdamage,
+-  libXi,
+-  libXrandr,
+-  libXfixes,
+-  wrapperDir ? "/run/wrappers/bin",
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gpu-screen-recorder";
+-  version = "5.2.0";
+-
+-  src = fetchurl {
+-    url = "https://dec05eba.com/snapshot/gpu-screen-recorder.git.${finalAttrs.version}.tar.gz";
+-    hash = "sha256-7aUW0WhoTpkJhj9WjjI2lnq+vOCG53vl/4DckHmLPBo=";
+-  };
+-
+-  sourceRoot = ".";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    makeWrapper
+-    meson
+-    ninja
+-  ];
+-
+-  buildInputs = [
+-    libXcomposite
+-    libpulseaudio
+-    dbus
+-    ffmpeg
+-    pipewire
+-    wayland
+-    vulkan-headers
+-    libdrm
+-    libva
+-    libXdamage
+-    libXi
+-    libXrandr
+-    libXfixes
+-  ];
+-
+-  mesonFlags = [
+-    # Install the upstream systemd unit
+-    (lib.mesonBool "systemd" true)
+-    # Enable Wayland support
+-    (lib.mesonBool "portal" true)
+-    # Handle by the module
+-    (lib.mesonBool "capabilities" false)
+-    (lib.mesonBool "nvidia_suspend_fix" false)
+-  ];
+-
+-  postInstall = ''
+-    mkdir $out/bin/.wrapped
+-    mv $out/bin/gpu-screen-recorder $out/bin/.wrapped/
+-    makeWrapper "$out/bin/.wrapped/gpu-screen-recorder" "$out/bin/gpu-screen-recorder" \
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath [
+-          libglvnd
+-          addDriverRunpath.driverLink
+-        ]
+-      }" \
+-      --prefix PATH : "${wrapperDir}" \
+-      --suffix PATH : "$out/bin"
+-  '';
+-
+-  meta = {
+-    description = "Screen recorder that has minimal impact on system performance by recording a window using the GPU only";
+-    homepage = "https://git.dec05eba.com/gpu-screen-recorder/about/";
+-    license = lib.licenses.gpl3Only;
+-    mainProgram = "gpu-screen-recorder";
+-    maintainers = [ lib.maintainers.babbaj ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-})
+diff --git a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
+deleted file mode 100644
+index fe4b4a391135..000000000000
+--- a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchurl,
+-  pkg-config,
+-  addDriverRunpath,
+-  desktop-file-utils,
+-  makeWrapper,
+-  meson,
+-  ninja,
+-  gtk3,
+-  libayatana-appindicator,
+-  libpulseaudio,
+-  libdrm,
+-  gpu-screen-recorder,
+-  libglvnd,
+-  libX11,
+-  libXrandr,
+-  wayland,
+-  wrapGAppsHook3,
+-  wrapperDir ? "/run/wrappers/bin",
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gpu-screen-recorder-gtk";
+-  version = "5.1.6";
+-
+-  src = fetchurl {
+-    url = "https://dec05eba.com/snapshot/gpu-screen-recorder-gtk.git.${finalAttrs.version}.tar.gz";
+-    hash = "sha256-op5cDILQglVAW/oajc0rdrMC02JZZ8bdER1B1qWPkSk=";
+-  };
+-
+-  sourceRoot = ".";
+-
+-  nativeBuildInputs = [
+-    desktop-file-utils
+-    pkg-config
+-    makeWrapper
+-    meson
+-    ninja
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    gtk3
+-    libayatana-appindicator
+-    libpulseaudio
+-    libdrm
+-    libX11
+-    libXrandr
+-    wayland
+-  ];
+-
+-  preFixup =
+-    let
+-      gpu-screen-recorder-wrapped = gpu-screen-recorder.override {
+-        inherit wrapperDir;
+-      };
+-    in
+-    ''
+-      gappsWrapperArgs+=(--prefix PATH : ${wrapperDir})
+-      gappsWrapperArgs+=(--suffix PATH : ${lib.makeBinPath [ gpu-screen-recorder-wrapped ]})
+-      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${
+-        lib.makeLibraryPath [
+-          libglvnd
+-          addDriverRunpath.driverLink
+-        ]
+-      })
+-    '';
+-
+-  meta = {
+-    changelog = "https://git.dec05eba.com/gpu-screen-recorder-gtk/tree/com.dec05eba.gpu_screen_recorder.appdata.xml#n82";
+-    description = "GTK frontend for gpu-screen-recorder.";
+-    homepage = "https://git.dec05eba.com/gpu-screen-recorder-gtk/about/";
+-    license = lib.licenses.gpl3Only;
+-    mainProgram = "gpu-screen-recorder-gtk";
+-    maintainers = with lib.maintainers; [ babbaj ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-})
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
+new file mode 100644
+index 000000000000..fe4b4a391135
+--- /dev/null
++++ b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
+@@ -0,0 +1,80 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  pkg-config,
++  addDriverRunpath,
++  desktop-file-utils,
++  makeWrapper,
++  meson,
++  ninja,
++  gtk3,
++  libayatana-appindicator,
++  libpulseaudio,
++  libdrm,
++  gpu-screen-recorder,
++  libglvnd,
++  libX11,
++  libXrandr,
++  wayland,
++  wrapGAppsHook3,
++  wrapperDir ? "/run/wrappers/bin",
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gpu-screen-recorder-gtk";
++  version = "5.1.6";
++
++  src = fetchurl {
++    url = "https://dec05eba.com/snapshot/gpu-screen-recorder-gtk.git.${finalAttrs.version}.tar.gz";
++    hash = "sha256-op5cDILQglVAW/oajc0rdrMC02JZZ8bdER1B1qWPkSk=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    pkg-config
++    makeWrapper
++    meson
++    ninja
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++    libayatana-appindicator
++    libpulseaudio
++    libdrm
++    libX11
++    libXrandr
++    wayland
++  ];
++
++  preFixup =
++    let
++      gpu-screen-recorder-wrapped = gpu-screen-recorder.override {
++        inherit wrapperDir;
++      };
++    in
++    ''
++      gappsWrapperArgs+=(--prefix PATH : ${wrapperDir})
++      gappsWrapperArgs+=(--suffix PATH : ${lib.makeBinPath [ gpu-screen-recorder-wrapped ]})
++      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          libglvnd
++          addDriverRunpath.driverLink
++        ]
++      })
++    '';
++
++  meta = {
++    changelog = "https://git.dec05eba.com/gpu-screen-recorder-gtk/tree/com.dec05eba.gpu_screen_recorder.appdata.xml#n82";
++    description = "GTK frontend for gpu-screen-recorder.";
++    homepage = "https://git.dec05eba.com/gpu-screen-recorder-gtk/about/";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "gpu-screen-recorder-gtk";
++    maintainers = with lib.maintainers; [ babbaj ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
+new file mode 100644
+index 000000000000..a508f27f8c48
+--- /dev/null
++++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
+@@ -0,0 +1,93 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  makeWrapper,
++  meson,
++  ninja,
++  addDriverRunpath,
++  pkg-config,
++  libXcomposite,
++  libpulseaudio,
++  dbus,
++  ffmpeg,
++  wayland,
++  vulkan-headers,
++  pipewire,
++  libdrm,
++  libva,
++  libglvnd,
++  libXdamage,
++  libXi,
++  libXrandr,
++  libXfixes,
++  wrapperDir ? "/run/wrappers/bin",
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gpu-screen-recorder";
++  version = "5.2.0";
++
++  src = fetchurl {
++    url = "https://dec05eba.com/snapshot/gpu-screen-recorder.git.${finalAttrs.version}.tar.gz";
++    hash = "sha256-7aUW0WhoTpkJhj9WjjI2lnq+vOCG53vl/4DckHmLPBo=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++    meson
++    ninja
++  ];
++
++  buildInputs = [
++    libXcomposite
++    libpulseaudio
++    dbus
++    ffmpeg
++    pipewire
++    wayland
++    vulkan-headers
++    libdrm
++    libva
++    libXdamage
++    libXi
++    libXrandr
++    libXfixes
++  ];
++
++  mesonFlags = [
++    # Install the upstream systemd unit
++    (lib.mesonBool "systemd" true)
++    # Enable Wayland support
++    (lib.mesonBool "portal" true)
++    # Handle by the module
++    (lib.mesonBool "capabilities" false)
++    (lib.mesonBool "nvidia_suspend_fix" false)
++  ];
++
++  postInstall = ''
++    mkdir $out/bin/.wrapped
++    mv $out/bin/gpu-screen-recorder $out/bin/.wrapped/
++    makeWrapper "$out/bin/.wrapped/gpu-screen-recorder" "$out/bin/gpu-screen-recorder" \
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath [
++          libglvnd
++          addDriverRunpath.driverLink
++        ]
++      }" \
++      --prefix PATH : "${wrapperDir}" \
++      --suffix PATH : "$out/bin"
++  '';
++
++  meta = {
++    description = "Screen recorder that has minimal impact on system performance by recording a window using the GPU only";
++    homepage = "https://git.dec05eba.com/gpu-screen-recorder/about/";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "gpu-screen-recorder";
++    maintainers = [ lib.maintainers.babbaj ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8bf80e166da9..7a09f18c79b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12721,12 +12721,6 @@ with pkgs;
+     withDoc = true;
+   };
+ 
+-  gpu-screen-recorder = callPackage ../applications/video/gpu-screen-recorder { };
+-
+-  gpu-screen-recorder-gtk =
+-    callPackage ../applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
+-      { };
+-
+   gpxsee-qt5 = libsForQt5.callPackage ../applications/misc/gpxsee { };
+ 
+   gpxsee-qt6 = qt6Packages.callPackage ../applications/misc/gpxsee { };

@@ -1,60 +1,33 @@
-From: "Ron Sherfey" <aysherintel@icloud.com>
+From: "SherfeyInv" <SherfeyInv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Create python-package-conda.yes
-Date: Mon, 23 Dec 2024 04:58:49 +0000
-Message-ID: <367559.patch.f39196355529@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fix: pkgs/servers/jellyseerr/package.json to reduce vulnerabilities
+Date: Mon, 23 Dec 2024 04:58:50 +0000
+Message-ID: <367559.patch.51420b6ea80e@nixpkgs.nixlore.dev>
 In-Reply-To: <367559@nixpkgs.nixlore.dev>
 References: <367559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367559/commits/f39196355529bf9af0700d11f5ac2131fb922701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367559/commits/51420b6ea80e3e23439489475bb5461bdca3dfa4
 X-GitHub-Login: SherfeyInv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ron Sherfey <aysherintel@icloud.com>
+The following vulnerabilities are fixed with an upgrade:
+- https://snyk.io/vuln/SNYK-JS-NEXT-8520073
 ---
- .github/workflows/python-package-conda.yml | 34 ++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 .github/workflows/python-package-conda.yml
+ pkgs/servers/jellyseerr/package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/python-package-conda.yml b/.github/workflows/python-package-conda.yml
-new file mode 100644
-index 000000000000..f3586044ab80
---- /dev/null
-+++ b/.github/workflows/python-package-conda.yml
-@@ -0,0 +1,34 @@
-+name: Python Package using Conda
-+
-+on: [push]
-+
-+jobs:
-+  build-linux:
-+    runs-on: ubuntu-latest
-+    strategy:
-+      max-parallel: 5
-+
-+    steps:
-+    - uses: actions/checkout@v4
-+    - name: Set up Python 3.10
-+      uses: actions/setup-python@v3
-+      with:
-+        python-version: '3.10'
-+    - name: Add conda to system path
-+      run: |
-+        # $CONDA is an environment variable pointing to the root of the miniconda directory
-+        echo $CONDA/bin >> $GITHUB_PATH
-+    - name: Install dependencies
-+      run: |
-+        conda env update --file environment.yml --name base
-+    - name: Lint with flake8
-+      run: |
-+        conda install flake8
-+        # stop the build if there are Python syntax errors or undefined names
-+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-+        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-+    - name: Test with pytest
-+      run: |
-+        conda install pytest
-+        pytest
+diff --git a/pkgs/servers/jellyseerr/package.json b/pkgs/servers/jellyseerr/package.json
+index 6e97347f75b7..874f3a7bcefe 100644
+--- a/pkgs/servers/jellyseerr/package.json
++++ b/pkgs/servers/jellyseerr/package.json
+@@ -63,7 +63,7 @@
+     "gravatar-url": "3.1.0",
+     "intl": "1.2.5",
+     "lodash": "4.17.21",
+-    "next": "12.3.4",
++    "next": "14.2.15",
+     "node-cache": "5.1.2",
+     "node-gyp": "9.3.1",
+     "node-schedule": "2.1.1",

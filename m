@@ -1,56 +1,92 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] bespokesynth: Modernise, 1.2.1 -> 1.3.0
-Date: Mon, 23 Dec 2024 23:04:26 +0000
-Message-ID: <367767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] bespokesynth: Modernise
+Date: Mon, 23 Dec 2024 23:04:27 +0000
+Message-ID: <367767.patch.898f7b498b3d@nixpkgs.nixlore.dev>
+In-Reply-To: <367767@nixpkgs.nixlore.dev>
+References: <367767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367767/commits/898f7b498b3dbc2eca495c5d6580f9c525b06630
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #367731
+- rec -> finalAttrs
+- lib.cmakeFeature instead of manual CMake flag writing
+- meta-wide "with lib" begone
 
-https://github.com/BespokeSynth/BespokeSynth/releases/tag/v1.3.0
-
-- Modernise the derivation abit
-- Add a `passthru.updateScript` for automatic / easier updates
-- 1.2.1 -> 1.3.0
-- Set flags to use less vendored dependencies
-- Remove some build-time system inspection
-- Migrate to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Evals to the same output.
 ---
+ .../audio/bespokesynth/default.nix            | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367767
-base-commit: 9ea9538b3fa8570562574f23367ceaab9575833d
+diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+index 8eb63539040c..e999bf14299f 100644
+--- a/pkgs/applications/audio/bespokesynth/default.nix
++++ b/pkgs/applications/audio/bespokesynth/default.nix
+@@ -58,21 +58,23 @@ let
+   };
+ 
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bespokesynth";
+   version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "BespokeSynth";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "bespokesynth";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-vDvNm9sW9BfWloB0CA+JHTp/bfDWAP/T0hDXjoMZ3X4=";
+     fetchSubmodules = true;
+   };
+ 
+   cmakeBuildType = "Release";
+ 
+-  cmakeFlags = lib.optionals enableVST2 [ "-DBESPOKE_VST2_SDK_LOCATION=${vst-sdk}/VST2_SDK" ];
++  cmakeFlags = lib.optionals enableVST2 [
++    (lib.cmakeFeature "BESPOKE_VST2_SDK_LOCATION" "${vst-sdk}/VST2_SDK")
++  ];
+ 
+   nativeBuildInputs = [
+     python3
+@@ -128,7 +130,7 @@ stdenv.mkDerivation rec {
+     if stdenv.hostPlatform.isDarwin then
+       ''
+         mkdir -p $out/{Applications,bin}
+-        mv Source/BespokeSynth_artefacts/${cmakeBuildType}/BespokeSynth.app $out/Applications/
++        mv Source/BespokeSynth_artefacts/${finalAttrs.cmakeBuildType}/BespokeSynth.app $out/Applications/
+         # Symlinking confuses the resource finding about the actual location of the binary
+         # Resources are looked up relative to the executed file's location
+         makeWrapper $out/{Applications/BespokeSynth.app/Contents/MacOS,bin}/BespokeSynth
+@@ -160,22 +162,22 @@ stdenv.mkDerivation rec {
+   }";
+   dontPatchELF = true; # needed or nix will try to optimize the binary by removing "useless" rpath
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Software modular synth with controllers support, scripting and VST";
+     homepage = "https://www.bespokesynth.com/";
+     license =
+-      with licenses;
++      with lib.licenses;
+       [
+         gpl3Plus
+       ]
+       ++ lib.optional enableVST2 unfree;
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       astro
+       tobiasBora
+       OPNA2608
+       PowerUser64
+     ];
+     mainProgram = "BespokeSynth";
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+-}
++})

@@ -1,17 +1,16 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legba: 0.9.0 -> 0.10.0
-Date: Mon, 23 Dec 2024 08:42:13 +0000
-Message-ID: <366390.r2520171773@nixpkgs.nixlore.dev>
-In-Reply-To: <366390@nixpkgs.nixlore.dev>
-References: <366390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 9.1.2 -> 9.2.0
+Date: Mon, 23 Dec 2024 08:42:25 +0000
+Message-ID: <366483.c2559215601@nixpkgs.nixlore.dev>
+In-Reply-To: <366483@nixpkgs.nixlore.dev>
+References: <366483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366390#pullrequestreview-2520171773
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366483#issuecomment-2559215601
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+This apparently broke the build on *-darwin and consequently is blocking the `nixpkgs-unstable` channel.  Example on Hydra:
+https://hydra.nixos.org/build/282509711

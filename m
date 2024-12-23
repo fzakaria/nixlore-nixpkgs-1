@@ -1,46 +1,29 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.radish-bdd: 0.17.1 -> 0.18.1
-Date: Mon, 23 Dec 2024 09:13:12 +0000
-Message-ID: <367336.c2559266724@nixpkgs.nixlore.dev>
-In-Reply-To: <367336@nixpkgs.nixlore.dev>
-References: <367336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: mirror upstream admin user creation more closely
+Date: Mon, 23 Dec 2024 09:14:29 +0000
+Message-ID: <367545.rc1895507917@nixpkgs.nixlore.dev>
+In-Reply-To: <367545.patch.7afa349ea8b0@nixpkgs.nixlore.dev>
+References: <367545@nixpkgs.nixlore.dev> <367545.patch.7afa349ea8b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367336#issuecomment-2559266724
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367545#discussion_r1895507917
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -327,17 +327,20 @@ in
+> [...]
+> -          echo "$superuserState" > "$superuserStateFile"
+> +
+> +        if ${if cfg.passwordFile != null then "true" else "false"} || [[ -n $PAPERLESS_ADMIN_PASSWORD ]]; then
+> +          export PAPERLESS_ADMIN_USER="''${PAPERLESS_ADMIN_USER:-admin}"
+> +          if [[ -e $CREDENTIALS_DIRECTORY/PAPERLESS_ADMIN_PASSWORD ]]; then
+> +            PAPERLESS_ADMIN_PASSWORD=$(cat "$CREDENTIALS_DIRECTORY/PAPERLESS_ADMIN_PASSWORD")
+> +            export PAPERLESS_ADMIN_PASSWORD
+> +          fi
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I assume this check exists to not override the password env var unconditionally?
 
-Command: `nixpkgs-review pr 367336`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- cassandra (cassandra_4)
-- cassandra_3_0
-- cassandra_3_11
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.cassandra-driver
-- python311Packages.cassandra-driver.dist
-- python311Packages.gremlinpython
-- python311Packages.gremlinpython.dist
-- python311Packages.radish-bdd
-- python311Packages.radish-bdd.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.cassandra-driver
-- python312Packages.cassandra-driver.dist
-- python312Packages.gremlinpython
-- python312Packages.gremlinpython.dist
-- python312Packages.radish-bdd
-- python312Packages.radish-bdd.dist
-- terraform-compliance
-- terraform-compliance.dist
+It'd be great to explain a little (ideally in the commit message) how exactly your patch fixes the issue.

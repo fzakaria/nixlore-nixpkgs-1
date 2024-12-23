@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.autopxd2: init at 2.5.0
-Date: Mon, 23 Dec 2024 03:03:11 +0000
-Message-ID: <366993.merged.1734922991@nixpkgs.nixlore.dev>
-In-Reply-To: <366993@nixpkgs.nixlore.dev>
-References: <366993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpufetch: init at 0.25
+Date: Mon, 23 Dec 2024 03:03:51 +0000
+Message-ID: <366983.rc1895188670@nixpkgs.nixlore.dev>
+In-Reply-To: <366983.patch.24543ec1cd46@nixpkgs.nixlore.dev>
+References: <366983@nixpkgs.nixlore.dev> <366983.patch.24543ec1cd46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366983#discussion_r1895188670
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc40bee187d1dd0d2d57b26656e881bdfab994d4.
+> diff --git a/pkgs/by-name/gp/gpufetch/package.nix b/pkgs/by-name/gp/gpufetch/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      cudaPackages.cuda_cudart
+> +      cudaPackages.cuda_nvml_dev
+> +    ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    installManPage ${finalAttrs.src}/gpufetch.1
+
+```suggestion
+    installManPage ./gpufetch.1
+```

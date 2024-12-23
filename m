@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.11] gst_all_1.*: 1.24.7 -> 1.24.10
-Date: Mon, 23 Dec 2024 10:26:45 +0000
-Message-ID: <365230.merged.1734949605@nixpkgs.nixlore.dev>
-In-Reply-To: <365230@nixpkgs.nixlore.dev>
-References: <365230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] py7zr: init at 0.22.0
+Date: Mon, 23 Dec 2024 10:58:29 +0000
+Message-ID: <365111.rc1895611557@nixpkgs.nixlore.dev>
+In-Reply-To: <365111.patch.d7bb9fc630c3@nixpkgs.nixlore.dev>
+References: <365111@nixpkgs.nixlore.dev> <365111.patch.d7bb9fc630c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365230
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111#discussion_r1895611557
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as a1c803b67d14894df7a3825096e35bfed1357dd1.
+> diff --git a/pkgs/development/python-modules/inflate64/default.nix b/pkgs/development/python-modules/inflate64/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  version = "1.0.1";
+> +
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitea {
+> +    domain = "codeberg.org";
+> +    owner = "miurahr";
+> +    repo = pname;
+
+`repo = pname;` is an antipattern as these two fields are arbitrary and not necessarily related
+```suggestion
+    repo = "inflate64";
+```

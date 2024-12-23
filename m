@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wozeparrot" <wozeparrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: fix gobjectptr compile error
-Date: Mon, 23 Dec 2024 08:34:57 +0000
-Message-ID: <367443.merged.1734942897@nixpkgs.nixlore.dev>
-In-Reply-To: <367443@nixpkgs.nixlore.dev>
-References: <367443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update RoCM substitutions for tinygrad
+Date: Mon, 23 Dec 2024 08:43:03 +0000
+Message-ID: <367501.c2559216549@nixpkgs.nixlore.dev>
+In-Reply-To: <367501@nixpkgs.nixlore.dev>
+References: <367501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367443
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367501#issuecomment-2559216549
+X-GitHub-Login: wozeparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 94e324b3937f6203b2271a61d8786646a3fb7ff8.
+There might be a patch needed for the `/opt/rocm` here: https://github.com/tinygrad/tinygrad/blob/a556adf0280c66e9baceb43cf280e3bfad30056e/tinygrad/runtime/support/compiler_hip.py#L43
+
+At least I have this patched in [tinygrad-nix](https://github.com/wozeparrot/tinygrad-nix/blob/main/tinygrad.nix#L71).
+
+But otherwise, LGTM.

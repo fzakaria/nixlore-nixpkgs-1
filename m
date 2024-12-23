@@ -1,19 +1,19 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "instantepiphany" <instantepiphany@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
-Date: Tue, 17 Dec 2024 20:50:55 +0000
-Message-ID: <321121.c2549601319@nixpkgs.nixlore.dev>
-In-Reply-To: <321121@nixpkgs.nixlore.dev>
-References: <321121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: use the API tarball endpoint for `private`
+Date: Mon, 23 Dec 2024 02:43:26 +0000
+Message-ID: <321484.c2558795392@nixpkgs.nixlore.dev>
+In-Reply-To: <321484@nixpkgs.nixlore.dev>
+References: <321484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2549601319
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321484#issuecomment-2558795392
+X-GitHub-Login: instantepiphany
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've given the OK for distros to start setting BeaconDB as a default if they are interested. I would be happy to open a PR here in nixpkgs if the NixOS community is keen on using BeaconDB by default?
-> 
-> Also, forgot to update here with regards to [my previous comment](https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2415374332) - Mozilla has unfortunately said they're not interested in temporarily hosting their data read-only.
+@me-and Whats next for this PR? I've hit this issue also, would love to see your fix in `master`.
 
-Might as well open a PR :3 and have the discussion there
+Looks like GH thinks there is a merge conflict, but also it says the changes can be cleanly merged 🤔 
+
+When I click "Resolve conflicts" I get a 404

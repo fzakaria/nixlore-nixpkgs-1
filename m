@@ -1,15 +1,17 @@
-From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_aider-chat_0.66.0_=E2=86=92_0.69.1?=
-Date: Mon, 23 Dec 2024 21:46:28 +0000
-Message-ID: <367140.c2560332824@nixpkgs.nixlore.dev>
-In-Reply-To: <367140@nixpkgs.nixlore.dev>
-References: <367140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soarca: init at 1.1.0-beta-1-unstable-2024-12-19
+Date: Mon, 23 Dec 2024 21:49:16 +0000
+Message-ID: <367485.c2560335140@nixpkgs.nixlore.dev>
+In-Reply-To: <367485@nixpkgs.nixlore.dev>
+References: <367485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367140#issuecomment-2560332824
-X-GitHub-Login: mrdavidlaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367485#issuecomment-2560335140
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like something related to aarch64-darwin is blocking this version update - https://github.com/NixOS/nixpkgs/runs/34548069769
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-december/1711/25

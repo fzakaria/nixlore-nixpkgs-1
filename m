@@ -1,23 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot_4-mono : dotnet-sdk_6 is EOL (marked insecure)
-Date: Mon, 23 Dec 2024 01:24:14 +0000
-Message-ID: <365975.c2558725078@nixpkgs.nixlore.dev>
-In-Reply-To: <365975@nixpkgs.nixlore.dev>
-References: <365975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navicat-premium: 17.1.6 -> 17.1.7
+Date: Mon, 23 Dec 2024 02:35:11 +0000
+Message-ID: <365747.rc1895173169@nixpkgs.nixlore.dev>
+In-Reply-To: <365747.patch.05ea5502b5b7@nixpkgs.nixlore.dev>
+References: <365747@nixpkgs.nixlore.dev> <365747.patch.05ea5502b5b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365975#issuecomment-2558725078
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365747#discussion_r1895173169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/na/navicat-premium/package.nix b/pkgs/by-name/na/navicat-premium/package.nix
+> @@ -2,14 +2,25 @@
+> [...]
+> +        hash = "sha256-5dzZh06Ld8t4tgE3tWGPAaBuKcT9iSxi8KpSdO4Un64=";
+> +      };
+> +      aarch64-linux = fetchurl {
+> +        url = "https://web.archive.org/web/20241217005701/https://dn.navicat.com/download/navicat17-premium-en-aarch64.AppImage";
+> +        hash = "sha256-4NvjdNTo/WUlZIRAzA2D39NupqMjlCvjHSWk06spqRc=";
+> +      };
+> +    }
+> +    .${stdenv.hostPlatform.system};
 
-> It won't be if you remove `dotnet-sdk_6.packages` from the build inputs.  In that case `fetch-deps` will add them.
-
-Oh, I thought in that case it'd just simply refuse to compile since it doesn't have the targeting packs for 6.0 installed.
-If there's an explicit `PackageReference` to it then it might work, but if it's just a TFM then it might fail I think, can't get on my PC right now so I'm not sure.
-
-> In the past we've discussed breaking down `dotnet-sdk.packages` into either individual packages, or logically based on what's used for certain operations (targeting, publishing, AOT, etc).  This is a good example of something where pulling in all the packages is overkill.
-
-Maybe we could start out by separating them in "packs" and then packages can choose which packs they want to use? Like ref pack for reference assemblies, aot pack for aot and R2R, runtime pack for the runtime libraries (System.IO, System.Text.Json, etc.) and so on, and then have a function on the SDK/runtime package where you can select them or on `buildDotnetModule`?
+This is missing an ``or`` otherwise we get a syntax error on other platforms.

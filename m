@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Mon, 23 Dec 2024 18:25:59 +0000
-Message-ID: <367695.c2560133583@nixpkgs.nixlore.dev>
-In-Reply-To: <367695@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: fix pname
+Date: Mon, 23 Dec 2024 18:26:51 +0000
+Message-ID: <367715.r2521003027@nixpkgs.nixlore.dev>
+In-Reply-To: <367715@nixpkgs.nixlore.dev>
+References: <367715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2560133583
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367715#pullrequestreview-2521003027
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shawn8901 Should be fixed now, was broken when I first opened the PR.
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

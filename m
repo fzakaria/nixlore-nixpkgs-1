@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nbmake: 1.5.4 -> 1.5.5
-Date: Mon, 23 Dec 2024 20:25:38 +0000
-Message-ID: <367720.c2560258542@nixpkgs.nixlore.dev>
-In-Reply-To: <367720@nixpkgs.nixlore.dev>
-References: <367720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun: 2.3.0 -> 1.97.14
+Date: Mon, 23 Dec 2024 20:27:15 +0000
+Message-ID: <367680.closed.1734985635@nixpkgs.nixlore.dev>
+In-Reply-To: <367680@nixpkgs.nixlore.dev>
+References: <367680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367720#issuecomment-2560258542
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367680
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't this be based on staging because of the amount of rebuilds?
+Closed without merging.

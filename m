@@ -1,27 +1,36 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] fvm: init at 3.2.1
-Date: Mon, 23 Dec 2024 19:56:15 +0000
-Message-ID: <367700.rc1896081057@nixpkgs.nixlore.dev>
-In-Reply-To: <367700@nixpkgs.nixlore.dev>
-References: <367700@nixpkgs.nixlore.dev>
+Subject: Package request: PlasmaVantage KDE Applet
+Date: Mon, 23 Dec 2024 19:57:16 +0000
+Message-ID: <367735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367700#discussion_r1896081057
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367735
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fv/fvm/package.nix b/pkgs/by-name/fv/fvm/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  dontUseCmakeConfigure = true;
-> +  postInstall = ''
-> +    export HOME=$TMPDIR
-> +    installShellCompletion --cmd fvm \
-> +      --bash <($out/bin/fvm --generate-shell-completion bash) \
-> +      --fish <($out/bin/fvm --generate-shell-completion fish) \
-> +      --zsh <($out/bin/fvm --generate-shell-completion zsh)
-> +  '';
+## Project description
 
-`passthru.updateScript = gitUpdater { };` to add automatic updates
+This applet allows controlling the Lenovo Vantage features of Lenovo laptops
+
+## Metadata
+
+* homepage URL: https://gitlab.com/Scias/plasmavantage
+* source URL: https://gitlab.com/Scias/plasmavantage
+* license: MPLv2
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367735

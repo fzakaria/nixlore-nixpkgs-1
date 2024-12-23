@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.17 -> 0.16.19
-Date: Mon, 23 Dec 2024 19:36:45 +0000
-Message-ID: <367568.c2560209700@nixpkgs.nixlore.dev>
-In-Reply-To: <367568@nixpkgs.nixlore.dev>
-References: <367568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: use Elixir 1.17
+Date: Mon, 23 Dec 2024 19:47:34 +0000
+Message-ID: <367681.merged.1734983254@nixpkgs.nixlore.dev>
+In-Reply-To: <367681@nixpkgs.nixlore.dev>
+References: <367681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367568#issuecomment-2560209700
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367681
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 4168283a5b23ead5fe0e823195a42e66f1f25392.

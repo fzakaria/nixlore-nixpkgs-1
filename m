@@ -1,30 +1,17 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.LazyVim: skip ui module
-Date: Mon, 23 Dec 2024 15:17:38 +0000
-Message-ID: <367666.patch.e728c7aca5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <367666@nixpkgs.nixlore.dev>
-References: <367666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushell 0.100.0 -> 0.101.0
+Date: Mon, 23 Dec 2024 15:18:18 +0000
+Message-ID: <367658.c2559889018@nixpkgs.nixlore.dev>
+In-Reply-To: <367658@nixpkgs.nixlore.dev>
+References: <367658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367666/commits/e728c7aca5eb1629c2d8a4499126df15fef1c492
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367658#issuecomment-2559889018
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
+> While you're at it, maybe take a look at the description text of the highlight plugin, I think that's the description for another plugin.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index d0503462bdd6..a2024e3be6c7 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1303,6 +1303,7 @@ in
-       "lazyvim.plugins.extras.lang.svelte"
-       "lazyvim.plugins.extras.lang.typescript"
-       "lazyvim.plugins.init"
-+      "lazyvim.plugins.ui"
-       "lazyvim.plugins.xtras"
-     ];
-   };
+I didn't write that description, but I'll look at it, thanks.

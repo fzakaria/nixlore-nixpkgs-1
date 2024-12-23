@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpdocumentor: 3.5.3 -> 3.6.0
-Date: Mon, 23 Dec 2024 20:27:30 +0000
-Message-ID: <367691.merged.1734985650@nixpkgs.nixlore.dev>
-In-Reply-To: <367691@nixpkgs.nixlore.dev>
-References: <367691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/less: add lessopen=null default changelog entry to 25.05
+Date: Mon, 23 Dec 2024 20:31:00 +0000
+Message-ID: <367737.rc1896101636@nixpkgs.nixlore.dev>
+In-Reply-To: <367737.rc1896093016@nixpkgs.nixlore.dev>
+References: <367737@nixpkgs.nixlore.dev> <367737.rc1896093016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367691
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367737#discussion_r1896101636
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38bbe73f0d0a9af38bd21a915398689560ef0a9f.
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -119,6 +119,8 @@
+>  
+>  - `linuxPackages.nvidiaPackages.dc_520` has been removed since it is marked broken and there are better newer alternatives.
+>  
+> +- `programs.less.lessopen` set default preprocessor to null.
+
+Thanks @FliegendeWurst, Ive incorporated that into the commit

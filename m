@@ -1,27 +1,27 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ietf-cli: init at v1.27
-Date: Mon, 23 Dec 2024 20:52:00 +0000
-Message-ID: <367404.rc1896114233@nixpkgs.nixlore.dev>
-In-Reply-To: <367404.rc1894994812@nixpkgs.nixlore.dev>
-References: <367404@nixpkgs.nixlore.dev> <367404.rc1894994812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetch{gitlab,gitiles}: add tag argument
+Date: Mon, 23 Dec 2024 21:01:38 +0000
+Message-ID: <367322.rc1896119819@nixpkgs.nixlore.dev>
+In-Reply-To: <367322.patch.e64344cb7e53@nixpkgs.nixlore.dev>
+References: <367322@nixpkgs.nixlore.dev> <367322.patch.e64344cb7e53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367404#discussion_r1896114233
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367322#discussion_r1896119819
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ie/ietf-cli/package.nix b/pkgs/by-name/ie/ietf-cli/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/build-support/fetchgitiles/default.nix b/pkgs/build-support/fetchgitiles/default.nix
+> @@ -3,24 +3,30 @@
 > [...]
-> +  name = "ietf-cli";
-> +  version = "1.27";
-> +  format = "other";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "paulehoffman";
-> +    repo = "ietf-cli";
-> +    rev = version;
+> +    rev ? null,
+> +    tag ? null,
+>      name ? "source",
+>      ...
+>    }@args:
+>  
+> +  let
+> +    realrev = (if tag != null then "refs/tags/" + tag else rev);
 
-Ah, sorry, I didn't actually check upstream, I assumed
+Please do the same assert as `fetchFromGitLab`.

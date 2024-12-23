@@ -1,31 +1,40 @@
-From: "gileri" <e+pgp9225@linuxw.info>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] tt-rss: Add gileri as maintainer
-Date: Mon, 23 Dec 2024 22:53:57 +0000
-Message-ID: <367765.patch.a6062bc4dc91@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] snac2: 2.65 -> 2.66
+Date: Mon, 23 Dec 2024 22:53:58 +0000
+Message-ID: <367765.patch.09f3e6deb267@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/a6062bc4dc91ec65094ed2d9998b4c7ffcf99190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/09f3e6deb26710aa4f11638878d8af9bde56b515
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7baea176a1a51aff0b3635850784fa4f7263e814)
+(cherry picked from commit b79ca2d164ee607c094a92b517e020440f3a17ca)
 ---
- pkgs/servers/tt-rss/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/snac2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tt-rss/default.nix b/pkgs/servers/tt-rss/default.nix
-index 2534e483dae3..b1b0c1d68527 100644
---- a/pkgs/servers/tt-rss/default.nix
-+++ b/pkgs/servers/tt-rss/default.nix
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     homepage = "https://tt-rss.org";
-     maintainers = with maintainers; [
-+      gileri
-       globin
-       zohl
-     ];
+diff --git a/pkgs/servers/snac2/default.nix b/pkgs/servers/snac2/default.nix
+index 6b205a98a858..76d86206cfe7 100644
+--- a/pkgs/servers/snac2/default.nix
++++ b/pkgs/servers/snac2/default.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "snac2";
+-  version = "2.65";
++  version = "2.66";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "grunfink";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-jzkimE4JPrlsHP0jPawhloXMDNaWG1Sgfp5NiZxm1xo=";
++    hash = "sha256-JArXXuWS60tXShYD4bKwHRPlbLRALZTnwn3iYBhhD2s=";
+   };
+ 
+   buildInputs = [

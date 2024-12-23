@@ -1,33 +1,27 @@
-From: "mevatron" <mevatron@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.bk7231tools: init at 2.0.2
-Date: Mon, 23 Dec 2024 19:21:30 +0000
-Message-ID: <363371.c2560194182@nixpkgs.nixlore.dev>
-In-Reply-To: <363371@nixpkgs.nixlore.dev>
-References: <363371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
+Date: Mon, 23 Dec 2024 20:46:51 +0000
+Message-ID: <363449.rc1896111359@nixpkgs.nixlore.dev>
+In-Reply-To: <363449.rc1894971247@nixpkgs.nixlore.dev>
+References: <363449@nixpkgs.nixlore.dev> <363449.rc1894971247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363371#issuecomment-2560194182
-X-GitHub-Login: mevatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1896111359
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -1065,160 +1065,173 @@ let
+> [...]
+> -                fetchpatch {
+> -                  url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
+> -                  hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
+> -                }
+> -              );
+> -      };
+> -    }
+> +        libc = if stdenv.targetPlatform.libc == "llvm" then libraries.libc-full else libraries.libc-overlay;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363371`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.bk7231tools
-- python311Packages.bk7231tools.dist
-- python311Packages.py-datastruct
-- python311Packages.py-datastruct.dist
-- python312Packages.bk7231tools
-- python312Packages.bk7231tools.dist
-- python312Packages.py-datastruct
-- python312Packages.py-datastruct.dist
+Then how about we hold off on this attribute until that's ready to go?  It's not really useful as it is.

@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] mautrix-signal: 0.7.2 -> 0.7.3
-Date: Mon, 23 Dec 2024 09:51:52 +0000
-Message-ID: <367454.r2520276094@nixpkgs.nixlore.dev>
-In-Reply-To: <367454@nixpkgs.nixlore.dev>
-References: <367454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limo: 1.0.9 -> 1.0.10
+Date: Mon, 23 Dec 2024 09:55:02 +0000
+Message-ID: <367101.merged.1734947702@nixpkgs.nixlore.dev>
+In-Reply-To: <367101@nixpkgs.nixlore.dev>
+References: <367101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367454#pullrequestreview-2520276094
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367101
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Merged into master as 3dfebe2d261500fe72da4c85d331e7463422c7b2.

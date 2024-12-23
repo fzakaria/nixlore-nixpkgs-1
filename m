@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: build the grpc gem with gcc13
-Date: Mon, 23 Dec 2024 18:18:04 +0000
-Message-ID: <367707.c2560125215@nixpkgs.nixlore.dev>
-In-Reply-To: <367707@nixpkgs.nixlore.dev>
-References: <367707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/librenms: enable optimizations and view-cache
+Date: Mon, 23 Dec 2024 18:18:36 +0000
+Message-ID: <367679.merged.1734977916@nixpkgs.nixlore.dev>
+In-Reply-To: <367679@nixpkgs.nixlore.dev>
+References: <367679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367707#issuecomment-2560125215
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367679
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixosTests.gitlab` still won't pass, I'm afraid.
+Merged into master as db087bfef3eac2e748a0c58ac2aa717119a8f4ad.

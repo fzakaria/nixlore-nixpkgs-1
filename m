@@ -1,47 +1,27 @@
-From: "James Taranto" <taranto.james@gmail.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bigquery-emulator: don't reference pname in fetchFromGitHub
-Date: Mon, 23 Dec 2024 11:52:32 +0000
-Message-ID: <367622.patch.c20c01c319a2@nixpkgs.nixlore.dev>
-In-Reply-To: <367622@nixpkgs.nixlore.dev>
-References: <367622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.taichi: init at 1.7.2
+Date: Mon, 23 Dec 2024 11:55:17 +0000
+Message-ID: <367617.c2559557387@nixpkgs.nixlore.dev>
+In-Reply-To: <367617@nixpkgs.nixlore.dev>
+References: <367617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367622/commits/c20c01c319a26217823919dd1ea8cebe67eac668
-X-GitHub-Login: tarantoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367617#issuecomment-2559557387
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bigquery-emulator/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bigquery-emulator/package.nix b/pkgs/by-name/bi/bigquery-emulator/package.nix
-index 0425cd5af5dd..ef5089102a13 100644
---- a/pkgs/by-name/bi/bigquery-emulator/package.nix
-+++ b/pkgs/by-name/bi/bigquery-emulator/package.nix
-@@ -14,20 +14,23 @@ buildGoModule.override
-   }
-   {
-     name = pname;
-+
-     src = fetchFromGitHub {
-       owner = "goccy";
--      repo = pname;
-+      repo = "bigquery-emulator";
-       rev = "refs/tags/v${version}";
-       hash = "sha256-iAVbxbm1G7FIWTB5g6Ff8h2dZjZssONA2MOCGuvK180=";
-     };
- 
-     vendorHash = "sha256-TQlsivudutyPFW+3HHX7rYuoB5wafmDTAO1TElO/8pc=";
-+
-     postPatch = ''
-       # main module does not contain package
-       rm -r internal/cmd/generator
-     '';
- 
-     ldflags = [ "-s -w -X main.version=${version} -X main.revision=v${version}" ];
-+
-     doCheck = false;
- 
-     meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367617`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.taichi
+- python312Packages.taichi.dist

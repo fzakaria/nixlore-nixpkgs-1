@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] bup: 0.33.5 -> 0.33.6
-Date: Mon, 23 Dec 2024 09:03:20 +0000
-Message-ID: <367399.merged.1734944600@nixpkgs.nixlore.dev>
-In-Reply-To: <367399@nixpkgs.nixlore.dev>
-References: <367399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetagger: 24.12.1 -> 24.12.2
+Date: Mon, 23 Dec 2024 09:06:53 +0000
+Message-ID: <367487.r2520208495@nixpkgs.nixlore.dev>
+In-Reply-To: <367487@nixpkgs.nixlore.dev>
+References: <367487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367399
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367487#pullrequestreview-2520208495
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a43e1fb14627c4a408a9ae1f12667c5d87bcf4b9.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,58 +1,97 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "gileri" <e+pgp9225@linuxw.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] ente-auth: disable updates
-Date: Mon, 23 Dec 2024 22:53:52 +0000
-Message-ID: <367765.patch.5953add467c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] tt-rss: Add simple test
+Date: Mon, 23 Dec 2024 22:53:53 +0000
+Message-ID: <367765.patch.e94acb0e5e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/5953add467c171a590dcdab69323522eb0c3dd39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/e94acb0e5e9c4eadfcd7be23d9c99c9fa5bc50b8
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit cc2afaa16f4b57809ad6c2519223175f116942ab)
 ---
- .../en/ente-auth/0001-disable-updates.patch       | 15 +++++++++++++++
- pkgs/by-name/en/ente-auth/package.nix             |  5 +++++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/en/ente-auth/0001-disable-updates.patch
+ nixos/tests/all-tests.nix       |  1 +
+ nixos/tests/web-apps/tt-rss.nix | 22 ++++++++++++++++++++++
+ pkgs/servers/tt-rss/default.nix | 16 ++++++++++++++--
+ 3 files changed, 37 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/web-apps/tt-rss.nix
 
-diff --git a/pkgs/by-name/en/ente-auth/0001-disable-updates.patch b/pkgs/by-name/en/ente-auth/0001-disable-updates.patch
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a144acc38666..5560980df10d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1062,6 +1062,7 @@ in {
+   trilium-server = handleTestOn ["x86_64-linux"] ./trilium-server.nix {};
+   tsm-client-gui = handleTest ./tsm-client-gui.nix {};
+   ttyd = handleTest ./web-servers/ttyd.nix {};
++  tt-rss = handleTest ./web-apps/tt-rss.nix {};
+   txredisapi = handleTest ./txredisapi.nix {};
+   tuptime = handleTest ./tuptime.nix {};
+   turbovnc-headless-server = handleTest ./turbovnc-headless-server.nix {};
+diff --git a/nixos/tests/web-apps/tt-rss.nix b/nixos/tests/web-apps/tt-rss.nix
 new file mode 100644
-index 000000000000..512106f8d853
+index 000000000000..7bd4413d7286
 --- /dev/null
-+++ b/pkgs/by-name/en/ente-auth/0001-disable-updates.patch
-@@ -0,0 +1,15 @@
-+diff --git a/auth/lib/services/update_service.dart b/auth/lib/services/update_service.dart
-+index 716d553f1b..3946d87a7d 100644
-+--- a/lib/services/update_service.dart
-++++ b/lib/services/update_service.dart
-+@@ -134,9 +134,7 @@ class UpdateService {
-+   }
-+ 
-+   bool isIndependent() {
-+-    return flavor == "independent" ||
-+-        _packageInfo.packageName.endsWith("independent") ||
-+-        PlatformUtil.isDesktop();
-++    return false;
-+   }
-+ }
-+ 
-\ No newline at end of file
-diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
-index 6180b3c1e85a..56d2a697a304 100644
---- a/pkgs/by-name/en/ente-auth/package.nix
-+++ b/pkgs/by-name/en/ente-auth/package.nix
-@@ -32,6 +32,11 @@ flutter324.buildFlutterApplication rec {
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
- 
-+  patches = [
-+    # Disable update notifications and auto-update functionality
-+    ./0001-disable-updates.patch
-+  ];
++++ b/nixos/tests/web-apps/tt-rss.nix
+@@ -0,0 +1,22 @@
++import ../make-test-python.nix (
++  { ... }:
++  {
++    name = "tt-rss-nixos";
 +
-   postPatch = ''
-     rmdir assets/simple-icons
-     ln -s ${simple-icons} assets/simple-icons
++    nodes.machine =
++      { pkgs, ... }:
++      {
++        services.tt-rss = {
++          enable = true;
++          virtualHost = "localhost";
++          selfUrlPath = "http://localhost/";
++          singleUserMode = true;
++        };
++      };
++
++    testScript = ''
++      machine.wait_for_unit("tt-rss.service")
++      machine.succeed("curl -sSfL http://localhost/ | grep 'Tiny Tiny RSS'")
++    '';
++  }
++)
+diff --git a/pkgs/servers/tt-rss/default.nix b/pkgs/servers/tt-rss/default.nix
+index 842fbb7015b4..1eb46a3a4b99 100644
+--- a/pkgs/servers/tt-rss/default.nix
++++ b/pkgs/servers/tt-rss/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchgit }:
++{
++  lib,
++  stdenv,
++  fetchgit,
++  nixosTests,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tt-rss";
+@@ -23,11 +28,18 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    inherit (nixosTests) tt-rss;
++  };
++
+   meta = with lib; {
+     description = "Web-based news feed (RSS/Atom) aggregator";
+     license = licenses.gpl2Plus;
+     homepage = "https://tt-rss.org";
+-    maintainers = with maintainers; [ globin zohl ];
++    maintainers = with maintainers; [
++      globin
++      zohl
++    ];
+     platforms = platforms.all;
+   };
+ }

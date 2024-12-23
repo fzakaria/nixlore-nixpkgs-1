@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chime: init at 0.7-unstable-2023-03-06
-Date: Mon, 23 Dec 2024 02:38:41 +0000
-Message-ID: <367491.c2558790743@nixpkgs.nixlore.dev>
-In-Reply-To: <367491@nixpkgs.nixlore.dev>
-References: <367491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker_24: drop
+Date: Mon, 23 Dec 2024 02:39:35 +0000
+Message-ID: <367088.r2519802914@nixpkgs.nixlore.dev>
+In-Reply-To: <367088@nixpkgs.nixlore.dev>
+References: <367088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367491#issuecomment-2558790743
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367088#pullrequestreview-2519802914
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rename the PR and commit to `python3Packages.chime: init at unstable-2023-03-06` as explained in CONTRIBUTING.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

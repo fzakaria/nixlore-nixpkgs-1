@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.basedmypy: init at 2.8.1
-Date: Mon, 23 Dec 2024 02:59:23 +0000
-Message-ID: <364818.rc1895186319@nixpkgs.nixlore.dev>
-In-Reply-To: <364818.patch.11bed26c582b@nixpkgs.nixlore.dev>
-References: <364818@nixpkgs.nixlore.dev> <364818.patch.11bed26c582b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: add support for the new file events library
+Date: Mon, 23 Dec 2024 08:20:06 +0000
+Message-ID: <364871.c2559136687@nixpkgs.nixlore.dev>
+In-Reply-To: <364871@nixpkgs.nixlore.dev>
+References: <364871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364818#discussion_r1895186319
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364871#issuecomment-2559136687
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/basedmypy/default.nix b/pkgs/development/python-modules/basedmypy/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +    tomli
-> +  ] ++ lib.flatten (lib.attrValues optional-dependencies);
-> +
-> +  disabledTests =
-> +    [ ]
-> +    ++ lib.optionals (pythonAtLeast "3.12") [
-> +      # requires distutils
-> +      "test_c_unit_test"
-
-Why not add distutils to fix this?
+Gradle 8.12 is out now so this is required to use `pkgs.gradleGen` out of tree as well, is there anything blocking the merging of the PR?

@@ -1,15 +1,33 @@
-From: "Bakan0" <Bakan0@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_[Backport_release-24.11]_chromium,chromedriver:?= =?utf-8?q?_131.0.6778.139_->_131=E2=80=A6?=
-Date: Mon, 23 Dec 2024 22:54:02 +0000
-Message-ID: <367765.patch.5342228a63d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] linux_6_12: 6.12.5 -> 6.12.6
+Date: Mon, 23 Dec 2024 22:54:03 +0000
+Message-ID: <367765.patch.12fc1cc61183@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/5342228a63d10d1621361cc3160762a9c06096fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/12fc1cc6118333518b0a8262b5e359f6cea971b5
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5342228a63d10d1621361cc3160762a9c06096fe is a merge and has no patch of its own.]
+(cherry picked from commit 992b3ae6bfddd29401c51037c75ffaec0c910d11)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 39c0790a9ee4..4a9ee748c524 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -28,7 +28,7 @@
+         "hash": "sha256:1z2913y38clnlmhvwj49h7p4pic24s4d8np7nmd4lk7m2xz8w532"
+     },
+     "6.12": {
+-        "version": "6.12.5",
+-        "hash": "sha256:1k9bc0lpgg29bh7zqz3pm91hhjnfyl5aw6r6hph3ha743k77y81r"
++        "version": "6.12.6",
++        "hash": "sha256:17lwn89903ffyi2b29j59c1gsczsc1kj3x70hnxziqg4blhsnl6l"
+     }
+ }

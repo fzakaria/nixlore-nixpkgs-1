@@ -1,17 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker_24: drop
-Date: Mon, 23 Dec 2024 02:39:35 +0000
-Message-ID: <367088.r2519802914@nixpkgs.nixlore.dev>
-In-Reply-To: <367088@nixpkgs.nixlore.dev>
-References: <367088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chime: init at 0.7-unstable-2023-03-06
+Date: Mon, 23 Dec 2024 02:39:49 +0000
+Message-ID: <367491.rc1895175307@nixpkgs.nixlore.dev>
+In-Reply-To: <367491.patch.a60d20ee7591@nixpkgs.nixlore.dev>
+References: <367491@nixpkgs.nixlore.dev> <367491.patch.a60d20ee7591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367088#pullrequestreview-2519802914
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367491#discussion_r1895175307
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/chime/default.nix b/pkgs/development/python-modules/chime/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "083654b8886463acaff64f72224081a10260373b";
+> +    hash = "sha256-t+ri/1JuczUFP7txRU8+5MaETMcsjLnuXbacJMzGf98=";
+> +  };
+> +
+> +  build-system = [ poetry-core ];
+> +
+> +  propagatedBuildInputs = lib.optionals stdenv.isLinux [ alsa-utils ];
+> +
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+`passthru.updateScript = unstableGitUpdater {};`

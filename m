@@ -1,15 +1,17 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "rifaidev" <rifaidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.46.1 -> 0.46.2; hyprland-qtutils: init at 0.1.1
-Date: Mon, 23 Dec 2024 22:03:04 +0000
-Message-ID: <367113.c2560361967@nixpkgs.nixlore.dev>
-In-Reply-To: <367113@nixpkgs.nixlore.dev>
-References: <367113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.38 -> 1.1.42
+Date: Mon, 23 Dec 2024 22:03:51 +0000
+Message-ID: <367078.r2521196674@nixpkgs.nixlore.dev>
+In-Reply-To: <367078@nixpkgs.nixlore.dev>
+References: <367078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367113#issuecomment-2560361967
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367078#pullrequestreview-2521196674
+X-GitHub-Login: rifaidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+Approved.
+
+Reviewed-by: rifaidev <rifaidev@users.noreply.github.com>

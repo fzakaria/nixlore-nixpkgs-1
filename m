@@ -1,15 +1,41 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2024-11-21 -> 0-unstable-2024-12-23
+Subject: [PATCH 063/100] fastddsgen: 4.0.2 -> 4.0.3
 Date: Mon, 23 Dec 2024 22:53:40 +0000
-Message-ID: <367747.r2521231379@nixpkgs.nixlore.dev>
-In-Reply-To: <367747@nixpkgs.nixlore.dev>
-References: <367747@nixpkgs.nixlore.dev>
+Message-ID: <367765.patch.bc8b499ff025@nixpkgs.nixlore.dev>
+In-Reply-To: <367765@nixpkgs.nixlore.dev>
+References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367747#pullrequestreview-2521231379
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/bc8b499ff025f3542f61dccf1893bf9bd390f335
+X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds but crashes for me shortly after opening on x86_64-linux
+(cherry picked from commit bfc026848f8eaafa855b1ad9748a4bb643e4b8da)
+---
+ pkgs/by-name/fa/fastddsgen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fa/fastddsgen/package.nix b/pkgs/by-name/fa/fastddsgen/package.nix
+index 28bc6633f602..8f7e23079ae4 100644
+--- a/pkgs/by-name/fa/fastddsgen/package.nix
++++ b/pkgs/by-name/fa/fastddsgen/package.nix
+@@ -9,7 +9,7 @@
+ 
+ let
+   pname = "fastddsgen";
+-  version = "4.0.2";
++  version = "4.0.3";
+ 
+   gradle = gradle_7;
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+     repo = "Fast-DDS-Gen";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-dwShzcS0sCiVZghpjvPYvYu89NNkGWUWPsAzwdzfAqo=";
++    hash = "sha256-jim6Yqo0Gw8oj7AFzI7BEkvS2WZiT1KawbclIFyPpac=";
+   };
+ 
+   nativeBuildInputs = [

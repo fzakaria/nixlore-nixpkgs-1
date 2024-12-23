@@ -1,41 +1,41 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gltron: fix cross build
-Date: Mon, 23 Dec 2024 18:01:48 +0000
-Message-ID: <367717.patch.8048791309cf@nixpkgs.nixlore.dev>
-In-Reply-To: <367717@nixpkgs.nixlore.dev>
-References: <367717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
+Date: Mon, 23 Dec 2024 18:07:02 +0000
+Message-ID: <367650.rc1896005673@nixpkgs.nixlore.dev>
+In-Reply-To: <367650.rc1895857491@nixpkgs.nixlore.dev>
+References: <367650@nixpkgs.nixlore.dev> <367650.rc1895857491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367717/commits/8048791309cf4670bedab8e70136d1f276c76b63
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1896005673
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/gltron/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/no/notion-app/package.nix b/pkgs/by-name/no/notion-app/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +let
+> +  info =
+> +    (builtins.fromJSON (builtins.readFile ./info.json))."${stdenvNoCC.targetPlatform.system}"
+> +      or (throw "notion-app: unsupported system ${stdenvNoCC.targetPlatform.system}");
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "notion-app";
+> +
 
-diff --git a/pkgs/by-name/gl/gltron/package.nix b/pkgs/by-name/gl/gltron/package.nix
-index 7ea01f14b729..1ceebc33f76a 100644
---- a/pkgs/by-name/gl/gltron/package.nix
-+++ b/pkgs/by-name/gl/gltron/package.nix
-@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
-   # The build fails, unless we disable the default -Wall -Werror
-   configureFlags = [ "--disable-warn" ];
- 
-+  makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
-+
-+  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
-+
-   buildInputs = [
-     SDL
-     libGLU
-@@ -50,6 +54,7 @@ stdenv.mkDerivation rec {
-     SDL_sound
-   ];
- 
-+  strictDeps = true;
-   enableParallelBuilding = true;
- 
-   meta = {
+Yes, at least in this case. There is a lot of examples on how stuff is ordered in package definitions in the repo tho.
+
+Rule of thumb is to follow the ordering of how stuff happens. It's normal at first to be a bit lost on these stuff but as you are dealing with more PRs you get more familiar to how stuff is handled.
+
+Basically the following
+- name and pname
+- fetch
+- unpack
+- patch
+- configure
+- build
+- install
+- fixup
+- passthru
+- meta

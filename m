@@ -1,38 +1,48 @@
 From: "Sergei Zimmerman" <145775305+xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] cpptrace: 0.6.2 -> 0.7.4
-Date: Mon, 23 Dec 2024 11:22:59 +0000
-Message-ID: <367612.patch.7baec6a6a672@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cpptrace: use nix-update-script
+Date: Mon, 23 Dec 2024 11:23:00 +0000
+Message-ID: <367612.patch.2b7a992cfdc1@nixpkgs.nixlore.dev>
 In-Reply-To: <367612@nixpkgs.nixlore.dev>
 References: <367612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367612/commits/7baec6a6a67227c85280afa1c5708d9b1d810a92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367612/commits/2b7a992cfdc1c0f17175a563f94202f4e428a70a
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cp/cpptrace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cp/cpptrace/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/cp/cpptrace/package.nix b/pkgs/by-name/cp/cpptrace/package.nix
-index f7c7685421a8..fe198a56077c 100644
+index fe198a56077c..b94164b72fed 100644
 --- a/pkgs/by-name/cp/cpptrace/package.nix
 +++ b/pkgs/by-name/cp/cpptrace/package.nix
-@@ -13,13 +13,13 @@
+@@ -8,6 +8,7 @@
+   gtest,
+   callPackage,
+   zstd,
++  nix-update-script,
+   static ? stdenv.hostPlatform.isStatic,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpptrace";
--  version = "0.6.2";
-+  version = "0.7.4";
+@@ -43,10 +44,13 @@ stdenv.mkDerivation (finalAttrs: {
+   # Unit tests are flaky and hard to get right.
+   doCheck = false;
  
-   src = fetchFromGitHub {
-     owner = "jeremy-rifkin";
-     repo = "cpptrace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zjPxPtq+OQ104sJoeBD3jpMV9gV57FSHEJS4W6SF8GM=";
-+    hash = "sha256-JBgus66duh+a8Cr1NubNsMHE7CP13uML8DTgXW9jwIc=";
+-  passthru.tests = {
+-    findpackage-integration = callPackage ./findpackage-integration.nix {
+-      src = "${finalAttrs.src}/test/findpackage-integration";
+-      checkOutput = finalAttrs.finalPackage.doCheck;
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      findpackage-integration = callPackage ./findpackage-integration.nix {
++        src = "${finalAttrs.src}/test/findpackage-integration";
++        checkOutput = finalAttrs.finalPackage.doCheck;
++      };
+     };
    };
  
-   nativeBuildInputs = [

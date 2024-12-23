@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1286 -> 3.0.1287
-Date: Mon, 23 Dec 2024 21:28:03 +0000
-Message-ID: <367740.c2560315916@nixpkgs.nixlore.dev>
-In-Reply-To: <367740@nixpkgs.nixlore.dev>
-References: <367740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uiua: 0.13.0 -> 0.14.1
+Date: Mon, 23 Dec 2024 21:33:54 +0000
+Message-ID: <367742.c2560321491@nixpkgs.nixlore.dev>
+In-Reply-To: <367742@nixpkgs.nixlore.dev>
+References: <367742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367740#issuecomment-2560315916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367742#issuecomment-2560321491
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 367740`
+Command: `nixpkgs-review pr 367742`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+- uiua (uiua-unstable)
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode

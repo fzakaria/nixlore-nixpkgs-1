@@ -1,43 +1,47 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qucsator-rf: enable on darwin
-Date: Mon, 23 Dec 2024 03:39:51 +0000
-Message-ID: <367543.patch.256577c3605c@nixpkgs.nixlore.dev>
-In-Reply-To: <367543@nixpkgs.nixlore.dev>
-References: <367543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet-sdk-setup-hook: add nuget.org as a package source when there is no <clear/>
+Date: Mon, 23 Dec 2024 03:44:00 +0000
+Message-ID: <367544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367543/commits/256577c3605c4e7e46af3c8f62b333b0038298ce
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367544
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qucsator-rf/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Fixes #363497
 
-diff --git a/pkgs/by-name/qu/qucsator-rf/package.nix b/pkgs/by-name/qu/qucsator-rf/package.nix
-index 3667d84b280f..f3ef6f64d18a 100644
---- a/pkgs/by-name/qu/qucsator-rf/package.nix
-+++ b/pkgs/by-name/qu/qucsator-rf/package.nix
-@@ -22,6 +22,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-IvB4CTvK6x4wwUXMoXIqBku1Hh9em6ITTpwFllYsTEg=";
-   };
- 
-+  # Upstream forces NO_DEFAULT_PATH on APPLE
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail '"/usr/local/opt/bison/bin/"' '"${bison}/bin"'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     flex
-@@ -43,6 +49,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Plus;
-     mainProgram = "qucsator_rf";
-     maintainers = with lib.maintainers; [ thomaslepoix ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367544
+base-commit: f9f91492042402e41a4894d0e356da6c0b62c524

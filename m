@@ -1,15 +1,15 @@
-From: "vfosnar" <vfosnar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to overwrite / remove engines from searX/NG?
-Date: Mon, 23 Dec 2024 15:25:54 +0000
-Message-ID: <367641.closed.1734967554@nixpkgs.nixlore.dev>
-In-Reply-To: <367641@nixpkgs.nixlore.dev>
-References: <367641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: fix require failures
+Date: Mon, 23 Dec 2024 15:26:23 +0000
+Message-ID: <367666.c2559900493@nixpkgs.nixlore.dev>
+In-Reply-To: <367666@nixpkgs.nixlore.dev>
+References: <367666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367641
-X-GitHub-Login: vfosnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367666#issuecomment-2559900493
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The blink-cmp commit is misnamed (`blnk`, missing the 'i'). Otherwise, LGTM.

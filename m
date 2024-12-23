@@ -1,47 +1,45 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Remove Some Static IDs
-Date: Mon, 23 Dec 2024 05:52:03 +0000
-Message-ID: <367563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "nixis/uinput: use a fixed GID for the uinput group"
+Date: Mon, 23 Dec 2024 05:52:04 +0000
+Message-ID: <367563.patch.55e8064b0b19@nixpkgs.nixlore.dev>
+In-Reply-To: <367563@nixpkgs.nixlore.dev>
+References: <367563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367563/commits/55e8064b0b19834ac49cf7c20d2dcb42748b09c7
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple of changes to `ids.nix`, against RFC 52, have slipped through the cracks.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 70119aa60f9e6b4fc129b34de481f1a79d47750b.
 ---
+ nixos/modules/hardware/uinput.nix | 2 +-
+ nixos/modules/misc/ids.nix        | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367563
-base-commit: 7dd2a130125087149391057d00c8927fa73da18e
+diff --git a/nixos/modules/hardware/uinput.nix b/nixos/modules/hardware/uinput.nix
+index 1845d9cfe565..0adc00e05f96 100644
+--- a/nixos/modules/hardware/uinput.nix
++++ b/nixos/modules/hardware/uinput.nix
+@@ -11,7 +11,7 @@ in
+   config = lib.mkIf cfg.enable {
+     boot.kernelModules = [ "uinput" ];
+ 
+-    users.groups.uinput.gid = config.ids.gids.uinput;
++    users.groups.uinput = { };
+ 
+     services.udev.extraRules = ''
+       SUBSYSTEM=="misc", KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinput"
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index d1347766420a..ca7fc9ebf8ad 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -683,7 +683,6 @@ in
+       rstudio-server = 324;
+       localtimed = 325;
+       automatic-timezoned = 326;
+-      uinput = 327;
+       whisparr = 328;
+ 
+       # When adding a gid, make sure it doesn't match an existing

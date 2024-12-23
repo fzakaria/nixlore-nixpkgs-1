@@ -1,17 +1,17 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1286 -> 3.0.1287
-Date: Mon, 23 Dec 2024 23:28:53 +0000
-Message-ID: <367740.r2521252144@nixpkgs.nixlore.dev>
-In-Reply-To: <367740@nixpkgs.nixlore.dev>
-References: <367740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] immersed: 10.5.0 -> 10.6.0
+Date: Mon, 23 Dec 2024 23:30:29 +0000
+Message-ID: <367765.c2560428261@nixpkgs.nixlore.dev>
+In-Reply-To: <367765@nixpkgs.nixlore.dev>
+References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367740#pullrequestreview-2521252144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765#issuecomment-2560428261
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I sure hope I did that correctly.
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+It seems alright. I didn't test the package. Let's see what CI has to say.

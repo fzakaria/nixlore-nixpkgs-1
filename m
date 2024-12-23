@@ -1,17 +1,15 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: torchvision version is not passing pythonRuntimeDepsCheck
-Date: Mon, 23 Dec 2024 06:49:13 +0000
-Message-ID: <367344.c2559020789@nixpkgs.nixlore.dev>
-In-Reply-To: <367344@nixpkgs.nixlore.dev>
-References: <367344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codesnap: 0.8.2 -> 0.8.3
+Date: Mon, 23 Dec 2024 07:02:07 +0000
+Message-ID: <367480.merged.1734937327@nixpkgs.nixlore.dev>
+In-Reply-To: <367480@nixpkgs.nixlore.dev>
+References: <367480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367344#issuecomment-2559020789
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367480
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am pinging python maintainers because i think this is related but if im wrong i am sorry 
-
-@natsukium @hexa
+Merged into master as 58ff6e0dc6d434afff83ae568f29446d27302513.

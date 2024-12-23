@@ -1,17 +1,19 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_18: init at 1.18.0
-Date: Mon, 23 Dec 2024 16:28:51 +0000
-Message-ID: <366645.c2559989869@nixpkgs.nixlore.dev>
-In-Reply-To: <366645@nixpkgs.nixlore.dev>
-References: <366645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_19.libclc: fix cross compilation
+Date: Mon, 23 Dec 2024 16:40:11 +0000
+Message-ID: <366701.c2560006028@nixpkgs.nixlore.dev>
+In-Reply-To: <366701@nixpkgs.nixlore.dev>
+References: <366701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366645#issuecomment-2559989869
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366701#issuecomment-2560006028
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I doubt that the correct way is breaking rabbitmq and gleam
+The warnings are unrelated
 
-I've opened #367681 to make `rabbitmq-server` use Elixir 1.17.
+> /bin/sh: prepare_builtins: not found
+
+Ought to be fixed by this. Wrong commit?

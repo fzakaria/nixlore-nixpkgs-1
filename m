@@ -1,18 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] immersed: 10.5.0 -> 10.6.0
-Date: Mon, 23 Dec 2024 23:12:40 +0000
-Message-ID: <367765.rc1896193206@nixpkgs.nixlore.dev>
-In-Reply-To: <367765@nixpkgs.nixlore.dev>
-References: <367765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyhanko: fix on darwin
+Date: Mon, 23 Dec 2024 23:13:07 +0000
+Message-ID: <367756.r2521243693@nixpkgs.nixlore.dev>
+In-Reply-To: <367756@nixpkgs.nixlore.dev>
+References: <367756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765#discussion_r1896193206
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367756#pullrequestreview-2521243693
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immersed/package.nix b/pkgs/by-name/im/immersed/package.nix
-> @@ -11,12 +11,12 @@ let
+Approved.
 
-You forgot to update the version itself
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

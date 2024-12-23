@@ -1,17 +1,27 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.46.1 -> 0.46.2; hyprland-qtutils: init at 0.1.1
-Date: Mon, 23 Dec 2024 00:39:26 +0000
-Message-ID: <367113.c2558690445@nixpkgs.nixlore.dev>
-In-Reply-To: <367113@nixpkgs.nixlore.dev>
-References: <367113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuifimanager: 5.0.0 -> 5.0.5
+Date: Mon, 23 Dec 2024 00:42:01 +0000
+Message-ID: <367449.rc1895117529@nixpkgs.nixlore.dev>
+In-Reply-To: <367449.rc1895065752@nixpkgs.nixlore.dev>
+References: <367449@nixpkgs.nixlore.dev> <367449.rc1895065752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367113#issuecomment-2558690445
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367449#discussion_r1895117529
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't seen `runtimeInputs` mentioned anywhere except [`writeShellApplication`](https://nixos.org/manual/nixpkgs/stable/#trivial-builder-writeShellApplication). A quick `rg` through Nixpkgs reveals its only usages are in that context.
+> diff --git a/pkgs/by-name/tu/tuifimanager/package.nix b/pkgs/by-name/tu/tuifimanager/package.nix
+> @@ -21,21 +21,24 @@ lib.throwIf (enableDragAndDrop && !hasDndSupport)
+> [...]
+> +
+>      nativeBuildInputs =
+> -      [
+> -        python3.pkgs.setuptools
+> -        python3.pkgs.setuptools-scm
+> -      ]
+> +      [ ]
+>        ++ (lib.optionals enableDragAndDrop [
 
-I'm happy to be proven wrong, but I don't see special handling of it in stdenv.
+i see, all good then

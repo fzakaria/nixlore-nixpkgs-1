@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] authentik: 2024.6.4 -> 2024.12.1
-Date: Sun, 22 Dec 2024 21:27:41 +0000
-Message-ID: <363930.rc1895063136@nixpkgs.nixlore.dev>
-In-Reply-To: <363930.patch.813e4811fdcc@nixpkgs.nixlore.dev>
-References: <363930@nixpkgs.nixlore.dev> <363930.patch.813e4811fdcc@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2024 08:45:37 +0000
+Message-ID: <363930.rc1895477653@nixpkgs.nixlore.dev>
+In-Reply-To: <363930.rc1895063136@nixpkgs.nixlore.dev>
+References: <363930@nixpkgs.nixlore.dev> <363930.rc1895063136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363930#discussion_r1895063136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363930#discussion_r1895477653
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  CGO_ENABLED = 0;
 
-```suggestion
-  env.CGO_ENABLED = 0;
-```
+Done

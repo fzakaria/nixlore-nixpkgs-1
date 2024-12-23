@@ -1,15 +1,27 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Slow dynamic linker resolution of shared libraries
-Date: Mon, 23 Dec 2024 17:33:46 +0000
-Message-ID: <367683.c2560075634@nixpkgs.nixlore.dev>
-In-Reply-To: <367683@nixpkgs.nixlore.dev>
-References: <367683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] objfw: move passthru test to its own file
+Date: Mon, 23 Dec 2024 17:35:31 +0000
+Message-ID: <367625.rc1895982912@nixpkgs.nixlore.dev>
+In-Reply-To: <367625.rc1895940957@nixpkgs.nixlore.dev>
+References: <367625@nixpkgs.nixlore.dev> <367625.rc1895940957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367683#issuecomment-2560075634
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367625#discussion_r1895982912
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @layus and @Mic92 for comments.
+> diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
+> @@ -33,44 +33,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+> [...]
+> -
+> -      installPhase = ''
+> -        runHook preInstall
+> -        touch $out
+> -        runHook postInstall
+> -      '';
+> -    };
+> +    build-hello-world = (import ./test-build-and-run.nix) clangStdenv objfw writeTextDir;
+
+Thanks, I had a feeling there must be syntax along those lines, but couldn't find an example!

@@ -1,17 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.46.1 -> 0.46.2; hyprland-qtutils: init at 0.1.1
-Date: Mon, 23 Dec 2024 16:53:11 +0000
-Message-ID: <367113.c2560022844@nixpkgs.nixlore.dev>
-In-Reply-To: <367113@nixpkgs.nixlore.dev>
-References: <367113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update RoCM substitutions for tinygrad
+Date: Mon, 23 Dec 2024 16:56:31 +0000
+Message-ID: <367501.c2560026774@nixpkgs.nixlore.dev>
+In-Reply-To: <367501@nixpkgs.nixlore.dev>
+References: <367501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367113#issuecomment-2560022844
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367501#issuecomment-2560026774
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you seem to have disabled maintainer access to your fork,
+> At least I have this patched in [tinygrad-nix](https://github.com/wozeparrot/tinygrad-nix/blob/main/tinygrad.nix#L71).
 
-Pushing to a contributor branch is only allowed from a user with write access afaik (nixpkgs-commiters)
+Thanks @wozeparrot, I added patches for compiler_hip.py too...   was able to get through testing (ran over SSH maybe that's why).
+
+cd into the nix/store/tinygrad directory and ran some checks
+```
+# find any /opt/rocm references; still a couple but they're commments
+rg "/opt/rocm" * 
+# check that all replaced instances actually match an existing file
+for f in $(grep -roE "/nix/store/[^'\" ]*" * 2>/dev/null | cut -d: -f2); do [ ! -e ${f} ] && echo $f is not found; done
+```

@@ -1,47 +1,120 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "Duncan Steele" <steeleduncan@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] objfw: move passthru test to its own file
-Date: Mon, 23 Dec 2024 12:09:15 +0000
-Message-ID: <367625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] objfw: move passthru test to its own file
+Date: Mon, 23 Dec 2024 12:09:16 +0000
+Message-ID: <367625.patch.e8c67697a225@nixpkgs.nixlore.dev>
+In-Reply-To: <367625@nixpkgs.nixlore.dev>
+References: <367625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367625/commits/e8c67697a225d7074aa710f9f0ab2f7194d4a6fc
 X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following up on a suggestion by @khaneliman in https://github.com/NixOS/nixpkgs/pull/366484#discussion_r1895244048, this splits the test into its own file
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ob/objfw/package.nix            | 39 +----------------
+ pkgs/by-name/ob/objfw/test-build-and-run.nix | 44 ++++++++++++++++++++
+ 2 files changed, 45 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/ob/objfw/test-build-and-run.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367625
-base-commit: 3f9b0b0cf4a3679e96861108f0d48e7741ddda45
+diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
+index 6dd746184f35..f315d4c0a9f8 100644
+--- a/pkgs/by-name/ob/objfw/package.nix
++++ b/pkgs/by-name/ob/objfw/package.nix
+@@ -33,44 +33,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+ 
+   passthru.tests = {
+-    build-hello-world = clangStdenv.mkDerivation {
+-      name = "ObjFW test";
+-      buildInputs = [ objfw ];
+-
+-      src = writeTextDir "helloworld.m" ''
+-        #import <ObjFW/ObjFW.h>
+-        int main() {
+-          OFLog(@"Hello world from objc");
+-          return 0;
+-        }
+-      '';
+-
+-      buildPhase = ''
+-        runHook preBuild
+-        clang -o testbinary \
+-              -x objective-c -Xclang \
+-              -fobjc-runtime=objfw \
+-              -funwind-tables \
+-              -fconstant-string-class=OFConstantString \
+-              -Xclang -fno-constant-cfstrings \
+-              helloworld.m \
+-              -lobjfw -lobjfwrt
+-        runHook postBuild
+-      '';
+-
+-      checkPhase = ''
+-        runHook preCheck
+-        ./testbinary
+-        runHook postCheck
+-      '';
+-      doCheck = true;
+-
+-      installPhase = ''
+-        runHook preInstall
+-        touch $out
+-        runHook postInstall
+-      '';
+-    };
++    build-hello-world = (import ./test-build-and-run.nix) { inherit clangStdenv objfw writeTextDir; };
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/ob/objfw/test-build-and-run.nix b/pkgs/by-name/ob/objfw/test-build-and-run.nix
+new file mode 100644
+index 000000000000..f2b74ca1196e
+--- /dev/null
++++ b/pkgs/by-name/ob/objfw/test-build-and-run.nix
+@@ -0,0 +1,44 @@
++{
++  clangStdenv,
++  objfw,
++  writeTextDir,
++}:
++
++clangStdenv.mkDerivation {
++  name = "ObjFW test";
++  buildInputs = [ objfw ];
++
++  src = writeTextDir "helloworld.m" ''
++    #import <ObjFW/ObjFW.h>
++    int main() {
++        OFLog(@"Hello world from objc");
++        return 0;
++    }
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    clang -o testbinary \
++            -x objective-c -Xclang \
++            -fobjc-runtime=objfw \
++            -funwind-tables \
++            -fconstant-string-class=OFConstantString \
++            -Xclang -fno-constant-cfstrings \
++            helloworld.m \
++            -lobjfw -lobjfwrt
++    runHook postBuild
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    ./testbinary
++    runHook postCheck
++  '';
++  doCheck = true;
++
++  installPhase = ''
++    runHook preInstall
++    touch $out
++    runHook postInstall
++  '';
++}

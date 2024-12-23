@@ -1,27 +1,27 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Mon, 23 Dec 2024 22:58:59 +0000
-Message-ID: <348390.rc1896187347@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2024 23:01:36 +0000
+Message-ID: <348390.rc1896188507@nixpkgs.nixlore.dev>
 In-Reply-To: <348390.patch.807bc798a713@nixpkgs.nixlore.dev>
 References: <348390@nixpkgs.nixlore.dev> <348390.patch.807bc798a713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896187347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896188507
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dn/dnspy/package.nix b/pkgs/by-name/dn/dnspy/package.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/by-name/dn/dnspy/wrapper.nix b/pkgs/by-name/dn/dnspy/wrapper.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +if (!stdenvNoCC.hostPlatform.isWindows) then
-> +  callPackage ./wrapper.nix {
-> +    inherit (if is32Bit then pkgsCross.mingw32 else pkgsCross.mingwW64) dnspy;
-> +    inherit is32Bit;
-> +  }
-> +else
-> +  let
-> +    self = buildDotnetModule {
+> +      mkdir -p "$WINEPREFIX"
+> +      ${lib.getExe' wine "wineboot"} -u
+> +    fi
+> +
+> +    exec "$WINE" "''${ENTRYPOINT:-${lib.getExe dnspy}}" "$@"
+> +  '';
+> +
+> +  self = stdenvNoCC.mkDerivation {
 
-Use function based `buildDotnetModule` instead of `self`.
+Use function based `mkDerivation` instead of `self`.

@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spring-boot-cli: 3.4.0 -> 3.4.1
-Date: Mon, 23 Dec 2024 21:47:26 +0000
-Message-ID: <367755.patch.09332bf97c98@nixpkgs.nixlore.dev>
-In-Reply-To: <367755@nixpkgs.nixlore.dev>
-References: <367755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] signal-desktop: 7.35.0 -> 7.36.0; signal-desktop(darwin): 7.35.0 -> 7.36.0; signal-desktop(aarch64-linux): 7.34.0 -> 7.36.0
+Date: Mon, 23 Dec 2024 21:47:43 +0000
+Message-ID: <367698.merged.1734990463@nixpkgs.nixlore.dev>
+In-Reply-To: <367698@nixpkgs.nixlore.dev>
+References: <367698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367755/commits/09332bf97c98e1da7f9e1313b8739257934df701
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367698
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spring-boot-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sp/spring-boot-cli/package.nix b/pkgs/by-name/sp/spring-boot-cli/package.nix
-index dd6708bdee9c..b741dab8889a 100644
---- a/pkgs/by-name/sp/spring-boot-cli/package.nix
-+++ b/pkgs/by-name/sp/spring-boot-cli/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spring-boot-cli";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   src = fetchzip {
-     url = "mirror://maven/org/springframework/boot/spring-boot-cli/${finalAttrs.version}/spring-boot-cli-${finalAttrs.version}-bin.zip";
--    hash = "sha256-jmqmWlp40DE/CWzPEMfApb3OTDDb0upcePCHj1+yTs4=";
-+    hash = "sha256-XJGopVQclKVfVXNlHj9LXu8Kt3hcfsajH5p63k6nQ94=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-24.11 as 4d70109b25b8518496dc7d5281d1b7ff9df0c93c.

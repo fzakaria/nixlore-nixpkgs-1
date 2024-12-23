@@ -1,32 +1,17 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nushellPlugins.highlight: fix description
-Date: Mon, 23 Dec 2024 14:36:57 +0000
-Message-ID: <367658.patch.fd4b759fd5af@nixpkgs.nixlore.dev>
-In-Reply-To: <367658@nixpkgs.nixlore.dev>
-References: <367658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
+Date: Mon, 23 Dec 2024 14:44:24 +0000
+Message-ID: <367650.c2559832697@nixpkgs.nixlore.dev>
+In-Reply-To: <367650@nixpkgs.nixlore.dev>
+References: <367650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367658/commits/fd4b759fd5af5e8cef0b73a966df509ee8018450
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#issuecomment-2559832697
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/shells/nushell/plugins/highlight.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Please rename the commit and PR to `notion-app: init at 4.2.0`
 
-diff --git a/pkgs/shells/nushell/plugins/highlight.nix b/pkgs/shells/nushell/plugins/highlight.nix
-index 14a6b9678f0c..efb7bb99087d 100644
---- a/pkgs/shells/nushell/plugins/highlight.nix
-+++ b/pkgs/shells/nushell/plugins/highlight.nix
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
--    description = "A nushell plugin that will inspect a file and return information based on it's magic number.";
-+    description = "A nushell plugin for syntax highlighting.";
-     mainProgram = "nu_plugin_highlight";
-     homepage = "https://github.com/cptpiepmatz/nu-plugin-highlight";
-     license = licenses.mit;
+Also, AFAIK, notion is an electon app, for Linux you can extract the bundle ASAR file then wrap it with electron. That's how it's done in AUR, for example.

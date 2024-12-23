@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lock: 1.3.4 -> 1.3.6
-Date: Mon, 23 Dec 2024 01:37:44 +0000
-Message-ID: <367416.r2519765892@nixpkgs.nixlore.dev>
-In-Reply-To: <367416@nixpkgs.nixlore.dev>
-References: <367416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clerk: fix reference to wrapped binary in wrapper
+Date: Mon, 23 Dec 2024 01:38:31 +0000
+Message-ID: <367117.merged.1734917911@nixpkgs.nixlore.dev>
+In-Reply-To: <367117@nixpkgs.nixlore.dev>
+References: <367117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367416#pullrequestreview-2519765892
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367117
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Merged into master as 6815a66cfedbcd81b82ec24555d583fdd6f2ea9c.

@@ -1,55 +1,42 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] bespokesynth: Modernise (with rebuilds)
-Date: Mon, 23 Dec 2024 23:04:28 +0000
-Message-ID: <367767.patch.3a117af47d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] bespokesynth: Add passthru.updateScript
+Date: Mon, 23 Dec 2024 23:04:29 +0000
+Message-ID: <367767.patch.0a3fd92de049@nixpkgs.nixlore.dev>
 In-Reply-To: <367767@nixpkgs.nixlore.dev>
 References: <367767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367767/commits/3a117af47d70c443f7c0bedda470d3f6106b21a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367767/commits/0a3fd92de049e5073d89cfaa8781f398179d633b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Enable strictDeps, adjust for resulting changes
+So updates can be sent automatically by r-ryantm, assuming that no other adjustments are needed to build it.
 ---
- pkgs/applications/audio/bespokesynth/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/bespokesynth/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
-index e999bf14299f..ffa8f3ca7317 100644
+index ffa8f3ca7317..51d444bc8ff7 100644
 --- a/pkgs/applications/audio/bespokesynth/default.nix
 +++ b/pkgs/applications/audio/bespokesynth/default.nix
-@@ -76,8 +76,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "BESPOKE_VST2_SDK_LOCATION" "${vst-sdk}/VST2_SDK")
-   ];
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchzip,
++  gitUpdater,
+   cmake,
+   pkg-config,
+   ninja,
+@@ -168,6 +169,10 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
--    python3
-+    python3 # interpreter
-     makeWrapper
-     cmake
-     pkg-config
-@@ -85,7 +87,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [
-+    [
-+      python3 # library
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-       # List obtained from https://github.com/BespokeSynth/BespokeSynth/blob/main/azure-pipelines.yml
-       libX11
-       libXrandr
-@@ -160,6 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
-       libXScrnSaver
-     ])
-   }";
-+
    dontPatchELF = true; # needed or nix will try to optimize the binary by removing "useless" rpath
  
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
    meta = {
+     description = "Software modular synth with controllers support, scripting and VST";
+     homepage = "https://www.bespokesynth.com/";

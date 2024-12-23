@@ -1,18 +1,16 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.11] arpack: add ISO C binding and top arpack-mpi attribute
-Date: Mon, 23 Dec 2024 10:03:29 +0000
-Message-ID: <367463.c2559348524@nixpkgs.nixlore.dev>
-In-Reply-To: <367463@nixpkgs.nixlore.dev>
-References: <367463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: 0.46.1 -> 0.46.2; hyprland-qtutils: init at 0.1.1
+Date: Mon, 23 Dec 2024 10:04:30 +0000
+Message-ID: <367113.c2559350172@nixpkgs.nixlore.dev>
+In-Reply-To: <367113@nixpkgs.nixlore.dev>
+References: <367113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367463#issuecomment-2559348524
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367113#issuecomment-2559350172
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't backport this yet -- it breaks darwin.
-https://hydra.nixos.org/build/282505341
 
-it seems to add single precision api which Accelerate doesn't like so darwin needs to link with openblas.
+I know maybe something broke from the source side.

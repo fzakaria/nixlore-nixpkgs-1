@@ -1,88 +1,49 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "yesbox" <yesbox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] arpack: add option to use macOS Accelerate
-Date: Mon, 23 Dec 2024 10:12:55 +0000
-Message-ID: <367594.patch.2f215b76aeda@nixpkgs.nixlore.dev>
-In-Reply-To: <367594@nixpkgs.nixlore.dev>
-References: <367594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resilio-sync: 2.8.1 -> 3.0.2
+Date: Mon, 23 Dec 2024 10:13:23 +0000
+Message-ID: <367595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367594/commits/2f215b76aeda958c64130fe4f2805e8e754d988f
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367595
+X-GitHub-Login: yesbox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy darwin flags `-ff2c -fno-second-underscore` from workflow to use
-Accelerate without segfaulting / failing tests and enable the Accelerate
-framework when `useAccel` is true.
-https://github.com/opencollab/arpack-ng/blob/804fa3149a0f773064198a8e883bd021832157ca/.github/workflows/jobs.yml#L184-L192
----
- pkgs/by-name/ar/arpack/package.nix | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+https://help.resilio.com/hc/en-us/articles/31386579044755-Resilio-Sync-3-0-change-log
 
-diff --git a/pkgs/by-name/ar/arpack/package.nix b/pkgs/by-name/ar/arpack/package.nix
-index 3023e9a3e9b5..4e059b3ea95c 100644
---- a/pkgs/by-name/ar/arpack/package.nix
-+++ b/pkgs/by-name/ar/arpack/package.nix
-@@ -4,11 +4,13 @@
- , mpi
- , openssh
- , igraph
-+, useAccel ? false #use Accelerate framework on darwin
- }:
- 
- # MPI version can only be built with LP64 interface.
- # See https://github.com/opencollab/arpack-ng#readme
- assert useMpi -> !blas.isILP64;
-+assert useAccel -> stdenv.hostPlatform.isDarwin;
- 
- stdenv.mkDerivation rec {
-   pname = "arpack";
-@@ -22,11 +24,11 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake gfortran ninja ];
--  buildInputs = assert (blas.isILP64 == lapack.isILP64); [
--    blas
--    lapack
-+  buildInputs = [
-     eigen
--  ] ++ lib.optional useMpi mpi;
-+  ] ++ lib.optionals (!useAccel) (assert (blas.isILP64 == lapack.isILP64); [
-+    blas lapack
-+  ]) ++ lib.optional useMpi mpi;
- 
-   nativeCheckInputs = lib.optional useMpi openssh;
- 
-@@ -34,21 +36,26 @@ stdenv.mkDerivation rec {
-   doCheck = true;
-   enableParallelChecking = false;
- 
-+  env = lib.optionalAttrs useAccel {
-+    # Without these flags some tests will fail / segfault when using Accelerate
-+    # framework. They were pulled from the CI Workflow
-+    # https://github.com/opencollab/arpack-ng/blob/804fa3149a0f773064198a8e883bd021832157ca/.github/workflows/jobs.yml#L184-L192
-+    FFLAGS = "-ff2c -fno-second-underscore";
-+  };
-+
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
-     (lib.cmakeBool "EIGEN" true)
-     (lib.cmakeBool "EXAMPLES" true)
-     (lib.cmakeBool "ICB" true)
--    (lib.cmakeBool "INTERFACE64" blas.isILP64)
-+    (lib.cmakeBool "INTERFACE64" (!useAccel && blas.isILP64))
-     (lib.cmakeBool "MPI" useMpi)
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # prevent cmake from using Accelerate, which causes single precision tests
--    # to segfault
--    "-DBLA_VENDOR=Generic"
-+    "-DBLA_VENDOR=${if useAccel then "Apple" else "Generic"}"
-   ];
- 
-   passthru = {
--    inherit (blas) isILP64;
-+    isILP64 = !useAccel && blas.isILP64;
-     tests = {
-       inherit igraph;
-     };
+No more support for 32-bit architectures. Tested manually by using the service. Used nixfmt.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367595
+base-commit: d91510fa191473465fd66e61f1cd4a1f838ee649

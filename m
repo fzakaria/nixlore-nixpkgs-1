@@ -1,38 +1,34 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixosTests.budgie: Fix build
-Date: Mon, 23 Dec 2024 17:26:36 +0000
-Message-ID: <367708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] budgie-screensaver: Fix GCC 14 build
+Date: Mon, 23 Dec 2024 17:26:37 +0000
+Message-ID: <367708.patch.c81571ad8aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <367708@nixpkgs.nixlore.dev>
+References: <367708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367708/commits/c81571ad8aaf504da19bc2dcf14cb9870ba2c9ca
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://hydra.nixos.org/build/282164464/nixlog/3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/367708
-base-commit: 2b37ecedbb948e7607307c56e35aea5155eb65a7
+ pkgs/by-name/bu/budgie-screensaver/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bu/budgie-screensaver/package.nix b/pkgs/by-name/bu/budgie-screensaver/package.nix
+index 339b800800f4..4a87fdaeca49 100644
+--- a/pkgs/by-name/bu/budgie-screensaver/package.nix
++++ b/pkgs/by-name/bu/budgie-screensaver/package.nix
+@@ -56,7 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
+     xorg.libXxf86vm
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-D_POSIX_C_SOURCE";
++  # Fix GCC 14 build.
++  # https://hydra.nixos.org/build/282164464/nixlog/3
++  env.NIX_CFLAGS_COMPILE = "-D_POSIX_C_SOURCE -Wno-implicit-function-declaration";
+ 
+   passthru = {
+     tests.version = testers.testVersion {

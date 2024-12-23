@@ -1,55 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pytest-freezer: 0.4.8 -> 0.4.9
-Date: Mon, 23 Dec 2024 08:14:02 +0000
-Message-ID: <367579.patch.63736fd9dcbc@nixpkgs.nixlore.dev>
-In-Reply-To: <367579@nixpkgs.nixlore.dev>
-References: <367579@nixpkgs.nixlore.dev>
+Subject: Re: nix-update does not work with tags
+Date: Mon, 23 Dec 2024 08:14:21 +0000
+Message-ID: <367562.c2559128189@nixpkgs.nixlore.dev>
+In-Reply-To: <367562@nixpkgs.nixlore.dev>
+References: <367562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367579/commits/63736fd9dcbc1770c1732c8a470cbc22b67021b1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367562#issuecomment-2559128189
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: pytest-dev/pytest-freezer@refs/tags/0.4.8...0.4.9
+Someone just needs to PR a fix. Holding off a treewide until that's done sounds like a sane idea to me. As mentioned previously, there isn't any great urgency to migrating to tags and waiting for stuff like this is something we should absolutely do.
 
-Changelog: https://github.com/pytest-dev/pytest-freezer/releases/tag/0.4.9
----
- .../python-modules/pytest-freezer/default.nix        | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytest-freezer/default.nix b/pkgs/development/python-modules/pytest-freezer/default.nix
-index b49e0371f08b..9f5e8f724dcf 100644
---- a/pkgs/development/python-modules/pytest-freezer/default.nix
-+++ b/pkgs/development/python-modules/pytest-freezer/default.nix
-@@ -11,23 +11,23 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-freezer";
--  version = "0.4.8";
--  format = "pyproject";
-+  version = "0.4.9";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "pytest-dev";
--    repo = pname;
-+    repo = "pytest-freezer";
-     tag = version;
--    hash = "sha256-Eak6LNoyu2wvZbPaBBUO0UkyB9vni8YbsADGK0as7Cg=";
-+    hash = "sha256-WJGwkON/RAiUiGzNkeqjzch4CEr6mPXij5dqz1ncRXs=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [ freezegun ];
-+  dependencies = [ freezegun ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+I should perhaps communicated that clearer but the purpose of the initial PR was to establish the concept as an alternative to boilerplate that we should prefer, not to immediately roll it out as a breaking change.

@@ -1,17 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] k3s_1_29: 1.29.11+k3s1 -> 1.29.12+k3s1
-Date: Mon, 23 Dec 2024 18:35:41 +0000
-Message-ID: <367661.r2521011476@nixpkgs.nixlore.dev>
-In-Reply-To: <367661@nixpkgs.nixlore.dev>
-References: <367661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: fix cross
+Date: Mon, 23 Dec 2024 18:36:34 +0000
+Message-ID: <367690.r2521012311@nixpkgs.nixlore.dev>
+In-Reply-To: <367690@nixpkgs.nixlore.dev>
+References: <367690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367661#pullrequestreview-2521011476
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367690#pullrequestreview-2521012311
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+See also a1e219e56245e, d65fe65616f28, a7d2d7d5e8df9, af0fc32127e22, fc465864227e4, etc.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

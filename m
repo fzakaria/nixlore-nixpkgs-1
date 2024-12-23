@@ -1,47 +1,74 @@
-From: "ozkutuk" <ozkutuk@users.noreply.github.com>
+From: =?utf-8?q?Berk_=C3=96zk=C3=BCt=C3=BCk?= <berk@ozkutuk.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.unbound-generics: Unmark broken
-Date: Mon, 23 Dec 2024 00:34:27 +0000
-Message-ID: <367503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.unbound-generics: Unmark broken
+Date: Mon, 23 Dec 2024 00:34:28 +0000
+Message-ID: <367503.patch.850999cd0fd0@nixpkgs.nixlore.dev>
+In-Reply-To: <367503@nixpkgs.nixlore.dev>
+References: <367503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367503/commits/850999cd0fd031d68c8e57554c94dcbf83597ee9
 X-GitHub-Login: ozkutuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why this was marked broken in the first place but seems to be working alright now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ .../configuration-hackage2nix/transitive-broken.yaml          | 2 --
+ pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
+ 3 files changed, 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367503
-base-commit: b3692b3250716532c7bc91860f396f1e00982942
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 8f9403e0f603..8b19e52a35fa 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -6334,7 +6334,6 @@ broken-packages:
+   - unamb-custom # failure in job https://hydra.nixos.org/build/233197458 at 2023-09-02
+   - unbeliever # failure in job https://hydra.nixos.org/build/233221256 at 2023-09-02
+   - unbounded-delays-units # failure in job https://hydra.nixos.org/build/233200989 at 2023-09-02
+-  - unbound-generics # failure in job https://hydra.nixos.org/build/252713870 at 2024-03-16
+   - unboxed-containers # failure in job https://hydra.nixos.org/build/233200384 at 2023-09-02
+   - unboxed # failure in job https://hydra.nixos.org/build/233219555 at 2023-09-02
+   - unboxed-references # failure in job https://hydra.nixos.org/build/233192713 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 7d3699af9eb5..592bbe6c9d84 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -4019,8 +4019,6 @@ dont-distribute-packages:
+  - ukrainian-phonetics-basic
+  - unagi-bloomfilter
+  - unbound
+- - unbound-generics-unify
+- - unbound-kind-generics
+  - unfoldable-restricted
+  - uni-events
+  - uni-graphs
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 4b2aad012e7e..da61593edf67 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -321038,8 +321038,6 @@ self: {
+        benchmarkHaskellDepends = [ base criterion deepseq ];
+        description = "Support for programming with names and binders using GHC Generics";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "unbound-generics-unify" = callPackage
+@@ -321054,7 +321052,6 @@ self: {
+        ];
+        description = "Unification based on unbound-generics";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "unbound-kind-generics" = callPackage
+@@ -321070,7 +321067,6 @@ self: {
+        ];
+        description = "Support for programming with names and binders using kind-generics";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "unbounded-delays" = callPackage

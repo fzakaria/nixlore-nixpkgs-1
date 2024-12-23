@@ -1,27 +1,20 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-3ds: init at 0.1.3
-Date: Mon, 23 Dec 2024 10:04:42 +0000
-Message-ID: <367583.rc1895561009@nixpkgs.nixlore.dev>
-In-Reply-To: <367583.rc1895557141@nixpkgs.nixlore.dev>
-References: <367583@nixpkgs.nixlore.dev> <367583.rc1895557141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] scx.full: 1.0.7 -> 1.0.8
+Date: Mon, 23 Dec 2024 10:07:04 +0000
+Message-ID: <367591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367583#discussion_r1895561009
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-3ds/package.nix b/pkgs/by-name/ca/cargo-3ds/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "cargo-3ds";
-> +  version = "0.1.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rust3ds";
-> +    repo = pname;
+Bot-based backport to `release-24.11`, triggered by a label in #365884.
 
-Oh, I did not know. Thank you!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367591
+base-commit: a43e1fb14627c4a408a9ae1f12667c5d87bcf4b9

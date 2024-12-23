@@ -1,38 +1,48 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xplayer: Fix GCC 14 build
-Date: Mon, 23 Dec 2024 15:21:35 +0000
-Message-ID: <367668.patch.b685ea0654cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/cinnamon: Replace xplayer with celluloid
+Date: Mon, 23 Dec 2024 15:21:36 +0000
+Message-ID: <367668.patch.05f5f947b4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <367668@nixpkgs.nixlore.dev>
 References: <367668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367668/commits/b685ea0654cbd8114e5ef166b476fd0c21edc3ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367668/commits/05f5f947b4feebfb6ea9ccb29e65bda8ef2aec2d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bacon-video-widget.c:1926:46: error: assignment to 'GstElement *' {aka 'struct _GstElement *'}
-from incompatible pointer type 'GstObject *' {aka 'struct _GstObject *'} []
+https://github.com/linuxmint/xplayer/issues/169#issuecomment-1072069928
 ---
- pkgs/by-name/xp/xplayer/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/doc/manual/release-notes/rl-2505.section.md        | 1 +
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xp/xplayer/package.nix b/pkgs/by-name/xp/xplayer/package.nix
-index 42088cf6fd76..d17b1f05b197 100644
---- a/pkgs/by-name/xp/xplayer/package.nix
-+++ b/pkgs/by-name/xp/xplayer/package.nix
-@@ -86,6 +86,13 @@ stdenv.mkDerivation rec {
-     patchPythonScript $out/lib/xplayer/plugins/dbus/dbusservice.py
-   '';
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 9a0eb89d55db..db753bbdf4ae 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -241,6 +241,7 @@
  
-+  env = lib.optionalAttrs stdenv.cc.isGNU {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=incompatible-pointer-types"
-+      "-Wno-error=return-mismatch"
-+    ];
-+  };
-+
-   meta = with lib; {
-     description = "Generic media player from Linux Mint";
-     license = with licenses; [
+ - Cinnamon has been updated to 6.4, please check the [upstream announcement](https://www.linuxmint.com/rel_xia_whatsnew.php) for more details.
+   - Following [changes in Mint 22](https://github.com/linuxmint/mintupgrade/commit/f239cde908288b8c250f938e7311c7ffbc16bd59) we are no longer overriding Qt application styles. You can still restore the previous default with `qt.style = "gtk2"` and `qt.platformTheme = "gtk2"`.
++  - Following [changes in Mint 20](https://github.com/linuxmint/mintupgrade-legacy/commit/ce15d946ed9a8cb8444abd25088edd824bfb18f6) we are replacing xplayer with celluloid since xplayer is no longer maintained.
+ 
+ - Xfce has been updated to 4.20, please check the [upstream feature tour](https://www.xfce.org/about/tour420) for more details.
+   - Wayland session is still [experimental](https://wiki.xfce.org/releng/wayland_roadmap) and requires opt-in using `enableWaylandSession` option.
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 2abcd5033cd5..c64c2293a439 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -241,10 +241,10 @@ in
+         xviewer
+         xreader
+         xed-editor
+-        xplayer
+         pix
+ 
+         # external apps shipped with linux-mint
++        celluloid
+         gnome-calculator
+         gnome-calendar
+         gnome-screenshot

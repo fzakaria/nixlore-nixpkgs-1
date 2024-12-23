@@ -1,51 +1,53 @@
 From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] gpu-screen-recorder{,-gtk}: add myself as maintainer
-Date: Mon, 23 Dec 2024 04:30:30 +0000
-Message-ID: <367552.patch.9bfb3e72b7be@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] gpu-screen-recorder: 5.2.0 -> 5.5.3
+Date: Mon, 23 Dec 2024 04:30:31 +0000
+Message-ID: <367552.patch.6fe3a6135eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <367552@nixpkgs.nixlore.dev>
 References: <367552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552/commits/9bfb3e72b7be38cc255e775cc22296b5f4b404b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552/commits/6fe3a6135eb94799ca106aa38ba4c922d72709e7
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix | 5 ++++-
- pkgs/by-name/gp/gpu-screen-recorder/package.nix     | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/gp/gpu-screen-recorder/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
-index d593aac17444..11ced0c9a965 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-gtk/package.nix
-@@ -76,7 +76,10 @@ stdenv.mkDerivation rec {
-     homepage = "https://git.dec05eba.com/gpu-screen-recorder-gtk/about/";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "gpu-screen-recorder-gtk";
--    maintainers = with lib.maintainers; [ babbaj ];
-+    maintainers = with lib.maintainers; [
-+      babbaj
-+      js6pak
-+    ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
 diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-index d6c2b043d11b..37faf6346b54 100644
+index 37faf6346b54..538d9d32a7c8 100644
 --- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
 +++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-@@ -89,7 +89,10 @@ stdenv.mkDerivation rec {
-     homepage = "https://git.dec05eba.com/gpu-screen-recorder/about/";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "gpu-screen-recorder";
--    maintainers = [ lib.maintainers.babbaj ];
-+    maintainers = with lib.maintainers; [
-+      babbaj
-+      js6pak
-+    ];
-     platforms = [ "x86_64-linux" ];
+@@ -12,6 +12,7 @@
+   dbus,
+   ffmpeg,
+   wayland,
++  wayland-scanner,
+   vulkan-headers,
+   pipewire,
+   libdrm,
+@@ -27,12 +28,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gpu-screen-recorder";
+-  version = "5.2.0";
++  version = "5.5.3";
+ 
+   src = fetchgit {
+     url = "https://repo.dec05eba.com/${pname}";
+     tag = version;
+-    hash = "sha256-8/EtO0nuretHWo7atgWXrmAPcvnYtdE06BkwlhbrNsI=";
++    hash = "sha256-XXSHTS/WWqGblbBLuzHSYCY5FVTDSHBHfBWubmoNSy0=";
    };
- }
+ 
+   nativeBuildInputs = [
+@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
+     ffmpeg
+     pipewire
+     wayland
++    wayland-scanner
+     vulkan-headers
+     libdrm
+     libva

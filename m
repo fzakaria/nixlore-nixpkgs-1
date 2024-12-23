@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bakan0" <Bakan0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gnome-online-accounts-gtk: 3.50.4 -> 3.50.5
-Date: Mon, 23 Dec 2024 22:53:06 +0000
-Message-ID: <367765.patch.d6c4865096eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] gnome-secrets: 9.6 -> 10.3
+Date: Mon, 23 Dec 2024 22:53:07 +0000
+Message-ID: <367765.patch.aa628dff5e56@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/d6c4865096eb150e22549c1d4890f83a01e53ed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/aa628dff5e563ec8a396fbfb5de439b68c62b8c2
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 596eb73570b148e04e7228b76d3e9458b3978e29)
+(cherry picked from commit 60ea1e34e590b2e43696147f685e7c9864493c79)
 ---
- pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-secrets/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
-index 9dd4eb10cf2e..7dc2539d4b26 100644
---- a/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
-+++ b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/gn/gnome-secrets/package.nix b/pkgs/by-name/gn/gnome-secrets/package.nix
+index fe11ececd611..26bee490ac4a 100644
+--- a/pkgs/by-name/gn/gnome-secrets/package.nix
++++ b/pkgs/by-name/gn/gnome-secrets/package.nix
+@@ -18,7 +18,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-online-accounts-gtk";
--  version = "3.50.4";
-+  version = "3.50.5";
+ python3Packages.buildPythonApplication rec {
+   pname = "gnome-secrets";
+-  version = "9.6";
++  version = "10.3";
+   format = "other";
  
-   src = fetchFromGitHub {
-     owner = "xapp-project";
-     repo = "gnome-online-accounts-gtk";
-     rev = finalAttrs.version;
--    hash = "sha256-kgDeAH6Dj4+23dW649JR0XwvDqTiz5Tknsc4IfpQFWM=";
-+    hash = "sha256-E4gZsPLOCK15xG5MiwN5sNQs/3KEkzC57I5moqcGy20=";
+   src = fetchFromGitLab {
+@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "World";
+     repo = "secrets";
+     rev = version;
+-    hash = "sha256-iF2AQYAwwIr/sCZUz1pdqEa74DH4y4Nts6aJj3mS2f4=";
++    hash = "sha256-UcTLngBVp5L8Y1LmBxoxPuH5Zag2YfHA2Y+ByPBkh8A=";
    };
  
    nativeBuildInputs = [
+@@ -55,7 +55,7 @@ python3Packages.buildPythonApplication rec {
+     pyotp
+     validators
+     yubico
+-    zxcvbn
++    zxcvbn-rs-py
+   ];
+ 
+   # Prevent double wrapping, let the Python wrapper use the args in preFixup.

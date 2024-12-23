@@ -1,70 +1,17 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump actions/upload-artifact from 4.4.3 to 4.5.0
-Date: Mon, 23 Dec 2024 11:05:03 +0000
-Message-ID: <367610.patch.abd256e12b2e@nixpkgs.nixlore.dev>
-In-Reply-To: <367610@nixpkgs.nixlore.dev>
-References: <367610@nixpkgs.nixlore.dev>
+Subject: Re: Module request: zenoh
+Date: Mon, 23 Dec 2024 11:06:23 +0000
+Message-ID: <367602.c2559463172@nixpkgs.nixlore.dev>
+In-Reply-To: <367602@nixpkgs.nixlore.dev>
+References: <367602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367610/commits/abd256e12b2ed5ea4ae515806dd0fceda0dee8d5
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367602#issuecomment-2559463172
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 4.4.3 to 4.5.0.
-- [Release notes](https://github.com/actions/upload-artifact/releases)
-- [Commits](https://github.com/actions/upload-artifact/compare/b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882...6f51ac03b9356f520e9adb1b1b7802705f340c2b)
+I have started experimenting with a module out-of-tree here: https://github.com/markuskowa/nix-system/blob/master/modules/zenoh.nix
 
----
-updated-dependencies:
-- dependency-name: actions/upload-artifact
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/eval.yml | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 34f4d07d47cf..06cff2b878d3 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -53,7 +53,7 @@ jobs:
-           echo "systems=$(<result/systems.json)" >> "$GITHUB_OUTPUT"
- 
-       - name: Upload the list of all attributes
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: paths
-           path: result/*
-@@ -111,7 +111,7 @@ jobs:
-           # If it uses too much memory, slightly decrease chunkSize
- 
-       - name: Upload the output paths and eval stats
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: intermediate-${{ matrix.system }}
-           path: result/*
-@@ -145,7 +145,7 @@ jobs:
-             -o prResult
- 
-       - name: Upload the combined results
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: result
-           path: prResult/*
-@@ -203,7 +203,7 @@ jobs:
- 
-       - name: Upload the combined results
-         if: steps.baseRunId.outputs.baseRunId
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: comparison
-           path: comparison/*
+It is not ready for upstream yet.

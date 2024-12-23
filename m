@@ -1,36 +1,15 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lips
-Date: Mon, 23 Dec 2024 04:31:08 +0000
-Message-ID: <367553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] emacs30: add a patch to fix upstream bug 67916
+Date: Mon, 23 Dec 2024 04:31:34 +0000
+Message-ID: <367551.merged.1734928294@nixpkgs.nixlore.dev>
+In-Reply-To: <367551@nixpkgs.nixlore.dev>
+References: <367551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367553
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367551
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Scheme based powerful lisp interpreter in JavaScript
-
-## Metadata
-
-* homepage URL: https://github.com/jcubic/lips
-* source URL: https://github.com/jcubic/lips
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367553
+Merged into release-24.11 as d6f29de9ac95a5e900dfbf1137f6d6814fbe356d.

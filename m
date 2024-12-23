@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arma3-unix-launcher: replace curlpp.src with srcOnly curlpp to resolve build failure / remove unused dependencies
-Date: Mon, 23 Dec 2024 05:20:21 +0000
-Message-ID: <354414.c2558929162@nixpkgs.nixlore.dev>
-In-Reply-To: <354414@nixpkgs.nixlore.dev>
-References: <354414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apftool-rs: init at 0-unstable-2024-01-05
+Date: Mon, 23 Dec 2024 09:02:16 +0000
+Message-ID: <354398.merged.1734944536@nixpkgs.nixlore.dev>
+In-Reply-To: <354398@nixpkgs.nixlore.dev>
+References: <354398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354414#issuecomment-2558929162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354398
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #367561
+Merged into master as cc029f10ddb93006134d138915145baf309d91d9.

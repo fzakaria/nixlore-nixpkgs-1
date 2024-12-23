@@ -1,56 +1,57 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/whisparr: Remove static IDs
-Date: Mon, 23 Dec 2024 05:52:05 +0000
-Message-ID: <367563.patch.218901bd4c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/ids: Link to RFC #52 and explain that static IDs are not allowed.
+Date: Mon, 23 Dec 2024 05:52:06 +0000
+Message-ID: <367563.patch.4971ed01cbc1@nixpkgs.nixlore.dev>
 In-Reply-To: <367563@nixpkgs.nixlore.dev>
 References: <367563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367563/commits/218901bd4c68d6a164959b10ebc1a8276f4261c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367563/commits/4971ed01cbc149465443c5107ba3331d8fda39cc
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix               | 2 --
- nixos/modules/services/misc/whisparr.nix | 4 ++--
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ ci/OWNERS                  |  1 +
+ nixos/modules/misc/ids.nix | 15 +++++++++------
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 35edeaf6cf77..4681abaad6f6 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -102,6 +102,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+ /nixos/default.nix                                    @infinisil
+ /nixos/lib/from-env.nix                               @infinisil
+ /nixos/lib/eval-config.nix                            @infinisil
++/nixos/modules/misc/ids.nix                           @R-VdP
+ /nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h @raitobezarius
+ /nixos/modules/system/activation/bootspec.cue         @grahamc @cole-h @raitobezarius
+ 
 diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index ca7fc9ebf8ad..a2c0438801ad 100644
+index a2c0438801ad..fcdffc520967 100644
 --- a/nixos/modules/misc/ids.nix
 +++ b/nixos/modules/misc/ids.nix
-@@ -355,7 +355,6 @@ in
-       rstudio-server = 324;
-       localtimed = 325;
-       automatic-timezoned = 326;
--      whisparr = 328;
+@@ -2,12 +2,15 @@
+ # central list to prevent id collisions.
  
-       # When adding a uid, make sure it doesn't match an existing gid.
-       #
-@@ -683,7 +682,6 @@ in
-       rstudio-server = 324;
-       localtimed = 325;
-       automatic-timezoned = 326;
--      whisparr = 328;
+ # IMPORTANT!
+-# We only add static uids and gids for services where it is not feasible
+-# to change uids/gids on service start, for example a service with a lot of
+-# files. Please also check if the service is applicable for systemd's
+-# DynamicUser option and does not need a uid/gid allocation at all.
+-# Systemd can also change ownership of service directories using the
+-# RuntimeDirectory/StateDirectory options.
++#
++# https://github.com/NixOS/rfcs/blob/master/rfcs/0052-dynamic-ids.md
++#
++# Use of static ids is deprecated within NixOS. Dynamic allocation is
++# required, barring special circumstacnes. Please check if the service
++# is applicable for systemd's DynamicUser option and does not need a
++# uid/gid allocation at all.  Systemd can also change ownership of
++# service directories using the RuntimeDirectory/StateDirectory
++# options.
  
-       # When adding a gid, make sure it doesn't match an existing
-       # uid. Users and groups with the same name should have equal
-diff --git a/nixos/modules/services/misc/whisparr.nix b/nixos/modules/services/misc/whisparr.nix
-index 8594a682ec9f..bf15ee70fde4 100644
---- a/nixos/modules/services/misc/whisparr.nix
-+++ b/nixos/modules/services/misc/whisparr.nix
-@@ -64,10 +64,10 @@ in
-       whisparr = {
-         group = cfg.group;
-         home = cfg.dataDir;
--        uid = config.ids.uids.whisparr;
-+        isSystemUser = true;
-       };
-     };
+ { lib, ... }:
  
--    users.groups = lib.mkIf (cfg.group == "whisparr") { whisparr.gid = config.ids.gids.whisparr; };
-+    users.groups.whisparr = lib.mkIf (cfg.group == "whisparr") { };
-   };
- }

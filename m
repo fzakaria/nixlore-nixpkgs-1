@@ -1,43 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] clutter-gst: Add missing gstreamer-*
-Date: Mon, 23 Dec 2024 15:21:34 +0000
-Message-ID: <367668.patch.2f70db3e9429@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] xplayer: Fix GCC 14 build
+Date: Mon, 23 Dec 2024 15:21:35 +0000
+Message-ID: <367668.patch.b685ea0654cb@nixpkgs.nixlore.dev>
 In-Reply-To: <367668@nixpkgs.nixlore.dev>
 References: <367668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367668/commits/2f70db3e9429746fb2351c6183e6f04b146c04b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367668/commits/b685ea0654cbd8114e5ef166b476fd0c21edc3ec
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are explicitly required to build this.
-https://gitlab.gnome.org/Archive/clutter-gst/-/blob/master/configure.ac
-
-https://hydra.nixos.org/build/282445316/nixlog/1
+bacon-video-widget.c:1926:46: error: assignment to 'GstElement *' {aka 'struct _GstElement *'}
+from incompatible pointer type 'GstObject *' {aka 'struct _GstObject *'} []
 ---
- pkgs/development/libraries/clutter-gst/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/xp/xplayer/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/clutter-gst/default.nix b/pkgs/development/libraries/clutter-gst/default.nix
-index 11cdf0b4f7fd..3f67e0ab6fb6 100644
---- a/pkgs/development/libraries/clutter-gst/default.nix
-+++ b/pkgs/development/libraries/clutter-gst/default.nix
-@@ -11,6 +11,7 @@
-   gnome,
-   gdk-pixbuf,
-   gobject-introspection,
-+  gst_all_1,
- }:
+diff --git a/pkgs/by-name/xp/xplayer/package.nix b/pkgs/by-name/xp/xplayer/package.nix
+index 42088cf6fd76..d17b1f05b197 100644
+--- a/pkgs/by-name/xp/xplayer/package.nix
++++ b/pkgs/by-name/xp/xplayer/package.nix
+@@ -86,6 +86,13 @@ stdenv.mkDerivation rec {
+     patchPythonScript $out/lib/xplayer/plugins/dbus/dbusservice.py
+   '';
  
- stdenv.mkDerivation rec {
-@@ -49,6 +50,8 @@ stdenv.mkDerivation rec {
-     glib
-     cogl
-     gdk-pixbuf
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-   ];
- 
-   postBuild = "rm -rf $out/share/gtk-doc";
++  env = lib.optionalAttrs stdenv.cc.isGNU {
++    NIX_CFLAGS_COMPILE = toString [
++      "-Wno-error=incompatible-pointer-types"
++      "-Wno-error=return-mismatch"
++    ];
++  };
++
+   meta = with lib; {
+     description = "Generic media player from Linux Mint";
+     license = with licenses; [

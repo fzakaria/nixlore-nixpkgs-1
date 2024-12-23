@@ -1,27 +1,31 @@
-From: "gileri" <e+pgp9225@linuxw.info>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] tt-rss: Disable auto-update on each upstream commit
-Date: Mon, 23 Dec 2024 19:58:04 +0000
-Message-ID: <367736.patch.d3ac26dcd183@nixpkgs.nixlore.dev>
-In-Reply-To: <367736@nixpkgs.nixlore.dev>
-References: <367736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] fvm: init at 3.2.1
+Date: Mon, 23 Dec 2024 20:01:41 +0000
+Message-ID: <367700.rc1896084509@nixpkgs.nixlore.dev>
+In-Reply-To: <367700@nixpkgs.nixlore.dev>
+References: <367700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367736/commits/d3ac26dcd183fe42cc3e8b2baa935dc52f0923ec
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367700#discussion_r1896084509
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/tt-rss/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/fv/fvm/package.nix b/pkgs/by-name/fv/fvm/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  version = "3.2.1";
+> +  src = fetchFromGitHub {
+> +    owner = "leoafarias";
+> +    repo = pname;
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-i7sJRBrS5qyW8uGlx+zg+wDxsxgmolTMcikHyOzv3Bs=";
+> +  };
+> +  autoPubspecLock = "${src}/pubspec.lock";
 
-diff --git a/pkgs/by-name/tt/tt-rss/package.nix b/pkgs/by-name/tt/tt-rss/package.nix
-index 619e5e97dbca..f6f7fc2cf831 100644
---- a/pkgs/by-name/tt/tt-rss/package.nix
-+++ b/pkgs/by-name/tt/tt-rss/package.nix
-@@ -1,3 +1,4 @@
-+# nixpkgs-update: no auto update
- {
-   lib,
-   stdenv,
+This, AFAIK, is not allowed. That's called import from derivation and is basically when the eval step depends on a build step and this is not allowed in nixpkgs.
+
+CI is also complaining that the file is not there.
+
+IDK how it is the state now but in packages I mantained previously I had to save the lockfile converted to json along with the package.nix.

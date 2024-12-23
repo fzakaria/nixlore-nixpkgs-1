@@ -1,15 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpl: 2.10.1 -> 2023.4.0
-Date: Sun, 13 Oct 2024 16:59:05 +0000
-Message-ID: <281079.closed.1728838745@nixpkgs.nixlore.dev>
-In-Reply-To: <281079@nixpkgs.nixlore.dev>
-References: <281079@nixpkgs.nixlore.dev>
+Subject: Re: Allow in logind to specify a delay for hibernating when using "sleep-then-hibernating"
+Date: Mon, 23 Dec 2024 23:18:42 +0000
+Message-ID: <281081.c2560420257@nixpkgs.nixlore.dev>
+In-Reply-To: <281081@nixpkgs.nixlore.dev>
+References: <281081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281079
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281081#issuecomment-2560420257
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You could just use the `systemd.sleep.extraConfig` to append your `HibernateDelaySec` line to `sleep.conf`.
+
+```nix
+{
+  systemd.sleep.extraConfig = "HibernateDelaySec=1h";
+}
+```

@@ -1,47 +1,49 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: remove out of sync buildPlatformStdenv
-Date: Mon, 23 Dec 2024 22:36:02 +0000
-Message-ID: <367764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: remove out of sync buildPlatformStdenv
+Date: Mon, 23 Dec 2024 22:36:03 +0000
+Message-ID: <367764.patch.3d292de60927@nixpkgs.nixlore.dev>
+In-Reply-To: <367764@nixpkgs.nixlore.dev>
+References: <367764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367764/commits/3d292de60927237e598a89857233ce7ea533c67b
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 not needed after b1c19ac8f98d0f4dafecd6c2ad7faa764d7bac41
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/qemu/default.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367764
-base-commit: b467e92d8abf158603997bee82f0fef51f043fad
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 791c0308c227..025a295d5e9a 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -56,16 +56,6 @@ assert lib.assertMsg (xenSupport -> hostCpuTargets == [ "i386-softmmu" ]) "Xen s
+ 
+ let
+   hexagonSupport = hostCpuTargets == null || lib.elem "hexagon" hostCpuTargets;
+-
+-  buildPlatformStdenv =
+-    if stdenv.buildPlatform.isDarwin then
+-      overrideSDK buildPackages.stdenv {
+-        # Keep these values in sync with `all-packages.nix`.
+-        darwinSdkVersion = "12.3";
+-        darwinMinVersion = "12.0";
+-      }
+-    else
+-      buildPackages.stdenv;
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -82,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+FnwvGXh9TPQQLvoySvP7O5a8skhpmh8ZS+0TQib2JQ=";
+   };
+ 
+-  depsBuildBuild = [ buildPlatformStdenv.cc ]
++  depsBuildBuild = [ buildPackages.stdenv.cc ]
+     ++ lib.optionals hexagonSupport [ pkg-config ];
+ 
+   nativeBuildInputs = [

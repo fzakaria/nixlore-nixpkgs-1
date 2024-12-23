@@ -1,47 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keyguard: 1.7.1 -> 1.7.2
-Date: Mon, 23 Dec 2024 21:42:21 +0000
-Message-ID: <367752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keyguard: add update script
+Date: Mon, 23 Dec 2024 21:42:22 +0000
+Message-ID: <367752.patch.678fae38c730@nixpkgs.nixlore.dev>
+In-Reply-To: <367752@nixpkgs.nixlore.dev>
+References: <367752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367752/commits/678fae38c73075b5309e4ab79e2f27e9c932e134
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AChep/keyguard-app/releases/tag/r20241223
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ke/keyguard/package.nix |  2 ++
+ pkgs/by-name/ke/keyguard/update.sh   | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100755 pkgs/by-name/ke/keyguard/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367752
-base-commit: b5d21ab69d341ff8d06498d3b39b38160533293f
+diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
+index 477dc9e3fff1..827a05718a1a 100644
+--- a/pkgs/by-name/ke/keyguard/package.nix
++++ b/pkgs/by-name/ke/keyguard/package.nix
+@@ -60,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
+     useBwrap = false;
+   };
+ 
++  passthru.updateScript = ./update.sh;
++
+   doCheck = false;
+ 
+   gradleFlags = [ "-Dorg.gradle.java.home=${jdk17}" ];
+diff --git a/pkgs/by-name/ke/keyguard/update.sh b/pkgs/by-name/ke/keyguard/update.sh
+new file mode 100755
+index 000000000000..57df067cd413
+--- /dev/null
++++ b/pkgs/by-name/ke/keyguard/update.sh
+@@ -0,0 +1,28 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p bash nixVersions.latest curl coreutils jq common-updater-scripts
++
++set -eou pipefail
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++
++latest=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/AChep/keyguard-app/releases/latest)
++latestTag=$(echo "$latest" | jq -r ".tag_name")
++latestName=$(echo "$latest" | jq -r ".name")
++latestVersion=$(echo "$latestName" | awk -F'v|-' '{print $2}')
++
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; keyguard.version" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++
++hash=$(nix hash convert --hash-algo sha256 --to sri $(nix-prefetch-url --unpack "https://github.com/AChep/keyguard-app/archive/refs/tags/${latestTag}.tar.gz"))
++update-source-version keyguard $latestVersion $hash
++
++sed -i "s/tag = \"r[0-9]\+\";/tag = \"$latestTag\";/g" "$ROOT/package.nix"
++
++$(nix-build -A keyguard.mitmCache.updateScript)

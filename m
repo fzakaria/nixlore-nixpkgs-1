@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.45.0 -> 0.46.0
-Date: Mon, 23 Dec 2024 05:28:56 +0000
-Message-ID: <367412.merged.1734931736@nixpkgs.nixlore.dev>
-In-Reply-To: <367412@nixpkgs.nixlore.dev>
-References: <367412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jikken: 0.8.1 -> 0.8.1-develop
+Date: Mon, 23 Dec 2024 05:33:51 +0000
+Message-ID: <367103.closed.1734932031@nixpkgs.nixlore.dev>
+In-Reply-To: <367103@nixpkgs.nixlore.dev>
+References: <367103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367412
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367103
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5112d24232c1973e3ed99993cc8ea919044f324c.
+Closed without merging.

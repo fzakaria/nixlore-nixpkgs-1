@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpupower: add which to nativeBuildInputs
-Date: Mon, 23 Dec 2024 00:26:14 +0000
-Message-ID: <362044.c2558681236@nixpkgs.nixlore.dev>
-In-Reply-To: <362044@nixpkgs.nixlore.dev>
-References: <362044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix60: 6.0.26 -> 6.0.36, zabbix64: 6.4.15 -> 6.4.20
+Date: Mon, 23 Dec 2024 10:19:56 +0000
+Message-ID: <361882.merged.1734949196@nixpkgs.nixlore.dev>
+In-Reply-To: <361882@nixpkgs.nixlore.dev>
+References: <361882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362044#issuecomment-2558681236
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361882
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-362044-to-release-24.11 origin/release-24.11
-cd .worktree/backport-362044-to-release-24.11
-git switch --create backport-362044-to-release-24.11
-git cherry-pick -x bd3ea645591cd61e8140067b459e974f756b528a
-```
+Merged into master as f67483944284a80cf2fad03aa8e5e03e725e370b.

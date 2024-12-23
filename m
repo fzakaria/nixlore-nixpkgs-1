@@ -1,15 +1,17 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich-public-proxy: init at 1.5.4, nixos/immich-public-proxy: init module
-Date: Mon, 23 Dec 2024 19:43:48 +0000
-Message-ID: <362907.c2560216509@nixpkgs.nixlore.dev>
-In-Reply-To: <362907@nixpkgs.nixlore.dev>
-References: <362907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
+Date: Mon, 23 Dec 2024 20:51:51 +0000
+Message-ID: <362825.c2560283429@nixpkgs.nixlore.dev>
+In-Reply-To: <362825@nixpkgs.nixlore.dev>
+References: <362825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362907#issuecomment-2560216509
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2560283429
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, `immich` build seems to have been broken by https://github.com/NixOS/nixpkgs/pull/361878 (fc9c33366b98). The module test passed on the updated version _before_ I rebased, at least.
+You know what, screw OCR. I'll see if I can just wait till the agent starts and then input the password blindly.
+
+If it can take keyboard inputs it still counts, right?

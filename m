@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crossplane-cli: 1.18.1 -> 1.18.2
-Date: Mon, 23 Dec 2024 11:44:06 +0000
-Message-ID: <367618.patch.7b48c57238c8@nixpkgs.nixlore.dev>
-In-Reply-To: <367618@nixpkgs.nixlore.dev>
-References: <367618@nixpkgs.nixlore.dev>
+Subject: Package request: NextGraph
+Date: Mon, 23 Dec 2024 11:47:25 +0000
+Message-ID: <367619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367618/commits/7b48c57238c88cb672923f6b1668ba2545f06529
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367619
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crossplane-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/cr/crossplane-cli/package.nix b/pkgs/by-name/cr/crossplane-cli/package.nix
-index c7e610b588e2..eaa311409278 100644
---- a/pkgs/by-name/cr/crossplane-cli/package.nix
-+++ b/pkgs/by-name/cr/crossplane-cli/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "crossplane-cli";
--  version = "1.18.1";
-+  version = "1.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "crossplane";
-     repo = "crossplane";
-     rev = "v${version}";
--    hash = "sha256-IIgn7dNX/edcCmd4rQ+l1vaB4TcqNJSIx6WEBq4oNJY=";
-+    hash = "sha256-G4Kve77BoQ/RphvggLHIVV+hhkjmTS3q1nQWnDhAjHA=";
-   };
- 
--  vendorHash = "sha256-Am41aAV1AlKOIrC11byqshMDGjzzg7mGI4kARwLINl8=";
-+  vendorHash = "sha256-yUaCmiY+qPUfUi2/+c9deSa2atPRWtZ03jHHQ2HmjTM=";
- 
-   ldflags = [
-     "-s"
+Decentralized and local-first web 3.0 ecosystem, NextGraph brings about the convergence between P2P and Semantic Web technologies, towards a decentralized, secure and privacy-preserving cloud, based on CRDTs.
+
+## Metadata
+
+* homepage URL: https://nextgraph.org
+* source URL: https://git.nextgraph.org/NextGraph/nextgraph-rs
+* license: mit, apache
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367619

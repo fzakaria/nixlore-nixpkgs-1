@@ -1,40 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] simple-live-app: mesa -> libgbm
-Date: Mon, 23 Dec 2024 15:54:14 +0000
-Message-ID: <367674.patch.a3f2328caec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xorg/generate-expr-from-tarballs: map libgbm properly
+Date: Mon, 23 Dec 2024 15:54:15 +0000
+Message-ID: <367674.patch.f822aa993448@nixpkgs.nixlore.dev>
 In-Reply-To: <367674@nixpkgs.nixlore.dev>
 References: <367674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367674/commits/a3f2328caec3ecde945deb3981dc473d958a8da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367674/commits/f822aa993448d42e55188b67797ccf20044e8b41
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Is this even used? I hope not...
 ---
- pkgs/by-name/si/simple-live-app/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/si/simple-live-app/package.nix b/pkgs/by-name/si/simple-live-app/package.nix
-index 8d8a0c33dc61..9186f1f6a5d6 100644
---- a/pkgs/by-name/si/simple-live-app/package.nix
-+++ b/pkgs/by-name/si/simple-live-app/package.nix
-@@ -26,7 +26,7 @@
-   libpulseaudio,
-   libcaca,
-   libdrm,
--  mesa,
-+  libgbm,
-   libXScrnSaver,
-   nv-codec-headers-11,
-   libXpresent,
-@@ -96,7 +96,7 @@ flutter324.buildFlutterApplication rec {
-     libpulseaudio
-     libcaca
-     libdrm
--    mesa
-+    libgbm
-     libXScrnSaver
-     libXpresent
-     nv-codec-headers-11
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index d0f88c4dfdbc..9fa149ffe1e3 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -34,7 +34,7 @@ $pcMap{"uuid"} = "libuuid";
+ $pcMap{"libudev"} = "udev";
+ $pcMap{"gl"} = "libGL";
+ $pcMap{"GL"} = "libGL";
+-$pcMap{"gbm"} = "mesa";
++$pcMap{"gbm"} = "libgbm";
+ $pcMap{"hwdata"} = "hwdata";
+ $pcMap{"\$PIXMAN"} = "pixman";
+ $pcMap{"\$RENDERPROTO"} = "xorgproto";

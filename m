@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.8.1 -> 0.8.2
-Date: Mon, 23 Dec 2024 23:51:30 +0000
-Message-ID: <367768.c2560441912@nixpkgs.nixlore.dev>
-In-Reply-To: <367768@nixpkgs.nixlore.dev>
-References: <367768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-12-15
+Date: Mon, 23 Dec 2024 23:53:06 +0000
+Message-ID: <367585.r2521264949@nixpkgs.nixlore.dev>
+In-Reply-To: <367585@nixpkgs.nixlore.dev>
+References: <367585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367768#issuecomment-2560441912
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367585#pullrequestreview-2521264949
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I forgot to add a new dependency, that it is needed for the fuzzy lib, updating the commit rn
+Approved.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

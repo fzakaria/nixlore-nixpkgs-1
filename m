@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.weheat: 2024.11.26 -> 2024.12.22
-Date: Mon, 23 Dec 2024 08:25:19 +0000
-Message-ID: <367581.patch.d774f431439f@nixpkgs.nixlore.dev>
-In-Reply-To: <367581@nixpkgs.nixlore.dev>
-References: <367581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] prometheus-smartctl-exporter: 0.12.0 -> 0.13.0
+Date: Mon, 23 Dec 2024 08:44:30 +0000
+Message-ID: <367582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367581/commits/d774f431439f8996c00b7028b7528d6c0091eef5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wefabricate/wh-python/compare/refs/tags/2024.11.26...2024.12.22
----
- pkgs/development/python-modules/weheat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #366807.
 
-diff --git a/pkgs/development/python-modules/weheat/default.nix b/pkgs/development/python-modules/weheat/default.nix
-index 688479cba566..d83deaf3ba08 100644
---- a/pkgs/development/python-modules/weheat/default.nix
-+++ b/pkgs/development/python-modules/weheat/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "weheat";
--  version = "2024.11.26";
-+  version = "2024.12.22";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "wefabricate";
-     repo = "wh-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-KM1LcO+hmhG+9yyrL2QpeO+SKumR+SKyc+66NJMJijk=";
-+    hash = "sha256-hd0mqdcj+rvrYCvxhK3ewuiDekWUgTD7JypjL/EMqv8=";
-   };
- 
-   pythonRelaxDeps = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367582
+base-commit: 6e0eafbd8cbaaa4ae88a826d4d0470c28b2916a4

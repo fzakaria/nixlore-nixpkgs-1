@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: fix cross
-Date: Mon, 23 Dec 2024 18:36:34 +0000
-Message-ID: <367690.r2521012311@nixpkgs.nixlore.dev>
-In-Reply-To: <367690@nixpkgs.nixlore.dev>
-References: <367690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
+Date: Mon, 23 Dec 2024 18:37:25 +0000
+Message-ID: <367695.c2560146257@nixpkgs.nixlore.dev>
+In-Reply-To: <367695@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367690#pullrequestreview-2521012311
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2560146257
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It looks like upstream are moving away from a separate hipcc and using clang (now `amdclang++` or `amdclang`) for the entire build with `-x hip --offload-arch ...` as extra args for HIP files.
 
-See also a1e219e56245e, d65fe65616f28, a7d2d7d5e8df9, af0fc32127e22, fc465864227e4, etc.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Maintaining a separate HIP only compiler might require maintaining significant cmakefile patches to get it to be used, but if you can work out a way to do this that isn't maintenance hell that's great.

@@ -1,71 +1,162 @@
-From: "networkException" <git@nwex.de>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] ungoogled-chromium: 131.0.6778.139-1 -> 131.0.6778.204-1
-Date: Mon, 23 Dec 2024 22:54:09 +0000
-Message-ID: <367765.patch.2098ce8b7654@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] glpi-agent: init at 1.11
+Date: Mon, 23 Dec 2024 22:54:10 +0000
+Message-ID: <367765.patch.1f409a4a81bc@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/2098ce8b76546326514945a692825775910a8c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/1f409a4a81bcb0ee4549f37e04925774b6fa7a24
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/12/stable-channel-update-for-desktop_18.html
-
-This update includes 5 security fixes.
-
-CVEs:
-CVE-2024-12692 CVE-2024-12693 CVE-2024-12694 CVE-2024-12695
-
-(cherry picked from commit 6b60271a1d7f214e5bd61b2696f0d1edd25cb754)
+(cherry picked from commit 0cf1b130260d7908f2757f434b9e1fb92cfe36c4)
 ---
- .../networking/browsers/chromium/info.json         | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/gl/glpi-agent/package.nix | 136 +++++++++++++++++++++++++
+ 1 file changed, 136 insertions(+)
+ create mode 100644 pkgs/by-name/gl/glpi-agent/package.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index bca8407c04c2..bdee1a9a8f33 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -766,7 +766,7 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "131.0.6778.139",
-+    "version": "131.0.6778.204",
-     "deps": {
-       "depot_tools": {
-         "rev": "20b9bdcace7ed561d6a75728c85373503473cb6b",
-@@ -777,16 +777,16 @@
-         "hash": "sha256-a8yCdBsl0nBMPS+pCLwrkAvQNP/THx/z/GySyOgx4Jk="
-       },
-       "ungoogled-patches": {
--        "rev": "131.0.6778.139-1",
--        "hash": "sha256-6ehqckNitebDNEiY9qgbk8XMLADhpayxodpSFjlUDTA="
-+        "rev": "131.0.6778.204-1",
-+        "hash": "sha256-08XBobDtEuVG/tli7SXJ3Ca/aFM4kybuk043sVswPj8="
-       },
-       "npmHash": "sha256-b1l8SwjAfoColoa3zhTMPEF/rRuxzT3ATHE77rWU5EA="
-     },
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "c35bbcbd7c2775a12a3f320e05ac0022939b1a8a",
--        "hash": "sha256-oJ4y9W51RMiUk40Uz8b3LJH0kMD5GMDG2V//Tng4/4A=",
-+        "rev": "52183f9e99a61056f9b78535f53d256f1516f2a0",
-+        "hash": "sha256-D7+Ji8Y1vw1Sgt9njbZDGbgbzT8eAvx/95M8SsHyiN4=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -1526,8 +1526,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "b97fcc24b3523da5e389d2a6d76857f134be09c5",
--        "hash": "sha256-5Es9Zot/DH+UKq3+aCgeQC+Llgj7/lmPXUYvar/hX7I="
-+        "rev": "7f72bbed40ca85a6b68ca2f15feca342c9c256d0",
-+        "hash": "sha256-QJcC6T2IOCXhObwND0jPQTUl84lotcYRCIQe4GTtczc="
-       }
-     }
-   }
+diff --git a/pkgs/by-name/gl/glpi-agent/package.nix b/pkgs/by-name/gl/glpi-agent/package.nix
+new file mode 100644
+index 000000000000..a06ab0aef4e6
+--- /dev/null
++++ b/pkgs/by-name/gl/glpi-agent/package.nix
+@@ -0,0 +1,136 @@
++{
++  lib,
++  perlPackages,
++  nix,
++  dmidecode,
++  pciutils,
++  usbutils,
++  iproute2,
++  nettools,
++  fetchFromGitHub,
++  makeWrapper,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++perlPackages.buildPerlPackage rec {
++  pname = "glpi-agent";
++  version = "1.11";
++
++  src = fetchFromGitHub {
++    owner = "glpi-project";
++    repo = "glpi-agent";
++    tag = version;
++    hash = "sha256-WdQ+/ZnMCRqLZK64oJNoR9dtMPq+CghsA8NUwt3EpjA=";
++  };
++
++  postPatch = ''
++    patchShebangs bin
++
++    substituteInPlace lib/GLPI/Agent/Tools/Linux.pm \
++      --replace-fail "/sbin/ip" $"{iproute2}/sbin/ip"
++    substituteInPlace lib/GLPI/Agent/Task/Inventory/Linux/Networks.pm \
++      --replace-fail "/sbin/ip" "${iproute2}/sbin/ip"
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = (
++    with perlPackages;
++    [
++      CGI
++      DataStructureUtil
++      FileCopyRecursive
++      HTTPProxy
++      HTTPServerSimple
++      HTTPServerSimpleAuthen
++      IOCapture
++      IOSocketSSL
++      IPCRun
++      JSON
++      LWPProtocolHttps
++      ModuleInstall
++      NetSNMP
++      TestCompile
++      TestDeep
++      TestException
++      TestMockModule
++      TestMockObject
++      TestNoWarnings
++      CpanelJSONXS
++      XMLLibXML
++      NetPing
++      ParallelForkManager
++      DigestSHA1
++      CryptDES
++      FileCopyRecursive
++      URIEscapeXS
++      DateTime
++      DataUUID
++      URI
++      HTTPDaemon
++      YAML
++      IOCompress
++    ]
++  );
++
++  propagatedBuildInputs = with perlPackages; [
++    FileWhich
++    LWP
++    NetIP
++    TextTemplate
++    UNIVERSALrequire
++    XMLTreePP
++    CompressRawZlib
++    HTTPDaemon
++    ProcDaemon
++    ProcPIDFile
++  ];
++
++  # Test fails due to "Argument list too long"
++  doCheck = false;
++
++  installPhase = ''
++    mkdir -p $out
++
++    cp -r bin $out
++    cp -r lib $out
++    cp -r share $out
++
++    for cur in $out/bin/*; do
++      if [ -x "$cur" ]; then
++        sed -e "s|./lib|$out/lib|" -i "$cur"
++        wrapProgram "$cur" --prefix PATH : ${
++          lib.makeBinPath [
++            nix
++            dmidecode
++            pciutils
++            usbutils
++            nettools
++            iproute2
++          ]
++        }
++      fi
++    done
++  '';
++
++  outputs = [ "out" ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "GLPI unified Agent for UNIX, Linux, Windows and MacOSX";
++    homepage = "https://glpi-project.org/";
++    changelog = "https://github.com/glpi-project/glpi-agent/releases/tag/${src.tag}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ liberodark ];
++    mainProgram = "glpi-agent";
++  };
++}

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yalexs-ble: 2.5.5 -> 2.5.6
-Date: Mon, 23 Dec 2024 07:13:59 +0000
-Message-ID: <367408.merged.1734938039@nixpkgs.nixlore.dev>
-In-Reply-To: <367408@nixpkgs.nixlore.dev>
-References: <367408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] chez: pin to clang-17 on x64 darwin
+Date: Mon, 23 Dec 2024 07:31:31 +0000
+Message-ID: <367294.merged.1734939091@nixpkgs.nixlore.dev>
+In-Reply-To: <367294@nixpkgs.nixlore.dev>
+References: <367294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367408
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367294
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c64c1c9da3c5df13643eed4769bfe941170e79a8.
+Merged into staging-next as e98cbf45b5e2af634a111a5a64ab25429fcbbfa8.

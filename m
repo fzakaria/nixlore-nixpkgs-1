@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update NixOS Module evremap
-Date: Sun, 22 Dec 2024 21:04:59 +0000
-Message-ID: <362661.merged.1734901499@nixpkgs.nixlore.dev>
-In-Reply-To: <362661@nixpkgs.nixlore.dev>
-References: <362661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
+Date: Mon, 23 Dec 2024 01:04:28 +0000
+Message-ID: <362825.c2558707578@nixpkgs.nixlore.dev>
+In-Reply-To: <362825@nixpkgs.nixlore.dev>
+References: <362825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362661
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2558707578
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29b57eacc2bd0830d26ec2406d9975964d6a4472.
+> Yeah, OCR is painful
+
+? That's not really a reason it should take 13mins. That's not going to work here. Hydra will likely timeout on this test. It needs to be fixed.

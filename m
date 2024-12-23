@@ -1,43 +1,15 @@
-From: "Emery Hemingway" <emery@slow.janky.email>
+From: "Bakan0" <Bakan0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] yggdrasil: 0.5.11 -> 0.5.12
-Date: Mon, 23 Dec 2024 22:54:00 +0000
-Message-ID: <367765.patch.4b7915ee843f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_084/100]_[Backport_release-24.11]_chromium:_fix_read_out?= =?utf-8?q?_of_range_on_aarch64_1=E2=80=A6?=
+Date: Mon, 23 Dec 2024 22:54:01 +0000
+Message-ID: <367765.patch.13cd6bfe7d44@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/4b7915ee843fa3727f016ef081dabcd0445bd6d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/13cd6bfe7d44ca1f7dfb2dcc5111327d9b6a220e
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50eaaa1caa387f951478b5f219b0a3a83ea2ce3d)
----
- pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index 6c817e349834..c7e2b7c5ee8b 100644
---- a/pkgs/by-name/yg/yggdrasil/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "yggdrasil";
--  version = "0.5.11";
-+  version = "0.5.12";
- 
-   src = fetchFromGitHub {
-     owner = "yggdrasil-network";
-     repo = "yggdrasil-go";
-     rev = "v${version}";
--    hash = "sha256-029bG3zHEJKjP8fvq+TxiAR/JiGqXzrK5gnxvyve9FA=";
-+    hash = "sha256-NlNQnYmK//p35pj2MInD6RVsajM/bGDhOuzOZZYoWRw=";
-   };
- 
--  vendorHash = "sha256-D65Sbc9W5qYO/GmSIvFRwPpGJlX7bzsp8yN6yb3prWY=";
-+  vendorHash = "sha256-xZpUWIR3xTjhhNSwPoHx7GLUgcZJrWfF0FMExlluBmg=";
- 
-   subPackages = [
-     "cmd/genkeys"
+[nixlore: commit 13cd6bfe7d44ca1f7dfb2dcc5111327d9b6a220e is a merge and has no patch of its own.]

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.24.11.85 -> 2.24.20.79
-Date: Sun, 22 Dec 2024 08:20:32 +0000
-Message-ID: <351310.closed.1734855632@nixpkgs.nixlore.dev>
-In-Reply-To: <351310@nixpkgs.nixlore.dev>
-References: <351310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python312Packages.orjson_3.10.6_=E2=86=92_3?= =?utf-8?q?.10.10?=
+Date: Mon, 23 Dec 2024 17:15:58 +0000
+Message-ID: <351204.closed.1734974158@nixpkgs.nixlore.dev>
+In-Reply-To: <351204@nixpkgs.nixlore.dev>
+References: <351204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351310
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351204
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

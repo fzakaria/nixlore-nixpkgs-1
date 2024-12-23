@@ -1,19 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colo: init at 0.4.1
-Date: Mon, 23 Dec 2024 16:12:59 +0000
-Message-ID: <367664.rc1895915535@nixpkgs.nixlore.dev>
-In-Reply-To: <367664.rc1895872444@nixpkgs.nixlore.dev>
-References: <367664@nixpkgs.nixlore.dev> <367664.rc1895872444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mesa -> libgbm, hopefully the last time
+Date: Mon, 23 Dec 2024 16:13:36 +0000
+Message-ID: <367674.merged.1734970416@nixpkgs.nixlore.dev>
+In-Reply-To: <367674@nixpkgs.nixlore.dev>
+References: <367674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367664#discussion_r1895915535
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367674
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colo/package.nix b/pkgs/by-name/co/colo/package.nix
-> @@ -0,0 +1,27 @@
-> +{
-
-Oops, silly mistake.
+Merged into master as 0aa9c6706d8f39df524ebe471f38c1eb476c006f.

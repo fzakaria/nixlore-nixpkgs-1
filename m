@@ -1,65 +1,27 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [efitools] EFI binaries do not boot
-Date: Mon, 23 Dec 2024 21:34:11 +0000
-Message-ID: <367746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] maintainers: drop colemickens (plex/denon pythonPackages)
+Date: Mon, 23 Dec 2024 21:37:30 +0000
+Message-ID: <367727.rc1896139698@nixpkgs.nixlore.dev>
+In-Reply-To: <367727.patch.452e396ce226@nixpkgs.nixlore.dev>
+References: <367727@nixpkgs.nixlore.dev> <367727.patch.452e396ce226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367746
-X-GitHub-Login: sarunint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367727#discussion_r1896139698
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+> diff --git a/pkgs/development/python-modules/getmac/default.nix b/pkgs/development/python-modules/getmac/default.nix
+> @@ -50,6 +50,6 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/GhostofGoes/getmac";
+>      changelog = "https://github.com/GhostofGoes/getmac/blob/${version}/CHANGELOG.md";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ colemickens ];
+> +    maintainers = with maintainers; [];
 
-The EFI binaries (`KeyTool.efi` etc) don't boot correctly when used.
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Format a USB drive to FAT32 with ESP flag
-2. Copy `KeyTool.efi` from Nix store to `/EFI/BOOT/BOOTx64.efi`
-3. (Optional) Sign the efi file if needed for secure boot
-4. Boot a computer using the USB drive
-
-## Expected behavior
-
-`KeyTool` should launch
-
-## Screenshots
-
-`KeyTool` doesn't launch. It's a black screen with no errors.
-
-## Additional context
-
-I tried download the same file from other distribution, it works.
-
-## Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.4, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+```suggestion
+    maintainers = with maintainers; [ ];
 ```
 
-## Notify maintainers
-
-@grahamc 
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367746
+to fix nixfmt

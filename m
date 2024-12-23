@@ -1,27 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clash-verge: enable serviceModule by default
-Date: Mon, 23 Dec 2024 13:34:33 +0000
-Message-ID: <363005.rc1895760370@nixpkgs.nixlore.dev>
-In-Reply-To: <363005.rc1895191469@nixpkgs.nixlore.dev>
-References: <363005@nixpkgs.nixlore.dev> <363005.rc1895191469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
+Date: Mon, 23 Dec 2024 14:54:08 +0000
+Message-ID: <362825.c2559848814@nixpkgs.nixlore.dev>
+In-Reply-To: <362825@nixpkgs.nixlore.dev>
+References: <362825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363005#discussion_r1895760370
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2559848814
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
-> @@ -37,13 +42,19 @@
-> [...]
->  
-> -      security.wrappers.clash-verge = lib.mkIf cfg.tunMode {
-> -        owner = "root";
-> -        group = "root";
-> -        capabilities = "cap_net_bind_service,cap_net_admin=+ep";
-> -        source = "${lib.getExe cfg.package}";
-> +      systemd.services.clash-verge = {
-> +        enable = true;
+ok so figured out, it used to take 12.
 
-Why noy?
+The original maintainer had run into problems when bumping so there's that. I'll attempt to see what I can do

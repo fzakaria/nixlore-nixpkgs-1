@@ -1,15 +1,16 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redmine: 5.1.4 -> 5.1.5
-Date: Mon, 23 Dec 2024 00:40:24 +0000
-Message-ID: <365684.c2558691055@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2024 00:40:29 +0000
+Message-ID: <365684.c2558691108@nixpkgs.nixlore.dev>
 In-Reply-To: <365684@nixpkgs.nixlore.dev>
 References: <365684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365684#issuecomment-2558691055
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365684#issuecomment-2558691108
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@felixsinger merge not permitted (#305350): 
+pr author is not in restricted authors list, in the list are: r-ryantm

@@ -1,27 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soarca: init at 1.1.0-beta-1-unstable-2024-12-19
-Date: Mon, 23 Dec 2024 20:44:40 +0000
-Message-ID: <367485.rc1896109970@nixpkgs.nixlore.dev>
-In-Reply-To: <367485.rc1896002190@nixpkgs.nixlore.dev>
-References: <367485@nixpkgs.nixlore.dev> <367485.rc1896002190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf_data_converter: update fixed derivation hash.
+Date: Mon, 23 Dec 2024 20:48:36 +0000
+Message-ID: <367215.r2521131168@nixpkgs.nixlore.dev>
+In-Reply-To: <367215@nixpkgs.nixlore.dev>
+References: <367215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367485#discussion_r1896109970
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367215#pullrequestreview-2521131168
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/soarca/package.nix b/pkgs/by-name/so/soarca/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  go-swag,
-> +  nixosTests,
-> +  nix-update-script,
-> +}:
-> +
-> +buildGoModule {
-> +  pname = "soarca";
-> +  version = "1.1.0-beta-1-unstable-2024-12-19";
+Approved.
 
-Got it
+Reviewed-by: lromor <lromor@users.noreply.github.com>

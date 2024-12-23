@@ -1,15 +1,37 @@
-From: "Bakan0" <Bakan0@users.noreply.github.com>
+From: "lilly" <li@lly.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] [Backport release-24.11] wasmer: 5.0.1 -> 5.0.4 (#366539)
-Date: Mon, 23 Dec 2024 22:54:13 +0000
-Message-ID: <367765.patch.b7e5dc2da005@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] maintainers: add lilioid
+Date: Mon, 23 Dec 2024 22:54:14 +0000
+Message-ID: <367765.patch.ab91773122dd@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/b7e5dc2da005f134e0bc11f1d8741d7410acb91d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/ab91773122ddc8a83e9ba6e35f06be45e65e2ed3
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b7e5dc2da005f134e0bc11f1d8741d7410acb91d is a merge and has no patch of its own.]
+(cherry picked from commit 194aa78bd74ef2c37ac004a469a414a0cb299046)
+---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 959c4570f13b..4a98f2bcd4fa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12558,6 +12558,13 @@
+     githubId = 101508537;
+     name = "Yuchen He";
+   };
++  lilioid = {
++    name = "Lilly";
++    email = "li@lly.sh";
++    matrix = "@17sell:mafiasi.de";
++    github = "lilioid";
++    githubId = 12398140;
++  };
+   LilleAila = {
+     name = "Olai";
+     email = "olai@olai.dev";

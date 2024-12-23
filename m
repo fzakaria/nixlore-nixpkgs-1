@@ -1,33 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] manaplus: fix build, disable internalsdlgfx, move to by-name
-Date: Mon, 23 Dec 2024 21:20:58 +0000
-Message-ID: <366351.rc1896130323@nixpkgs.nixlore.dev>
-In-Reply-To: <366351.patch.e888c89b283c@nixpkgs.nixlore.dev>
-References: <366351@nixpkgs.nixlore.dev> <366351.patch.e888c89b283c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11] bottles: 51.13 -> 51.15
+Date: Mon, 23 Dec 2024 22:10:38 +0000
+Message-ID: <366437.r2521200941@nixpkgs.nixlore.dev>
+In-Reply-To: <366437@nixpkgs.nixlore.dev>
+References: <366437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366351#discussion_r1896130323
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366437#pullrequestreview-2521200941
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/manaplus/package.nix b/pkgs/by-name/ma/manaplus/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    maintainers = [ ];
-> +    description = "Free OpenSource 2D MMORPG client";
-> +    homepage = "https://manaplus.org/";
-> +    license = lib.licenses.gpl2Plus;
-> +    broken = stdenv.hostPlatform.isDarwin;
+`bottles 51.17` is out and already in `unstable`, could you backport it instead?
 
-```suggestion
-    badPlatforms = [
-      # <Insert reason for breakage>
-      lib.systems.inspect.patterns.isDarwin
-    ];
-```
-Using `badPlatforms` creates a better error message.
+Also, please follow [CONTRIBUTING.MD](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) to properly title your PR and commit message(s).
+
+In the case of this PR, the title should be `[24.11] bottles: 51.13 -> 51.15` and the commit message should be the same, but without `[24.11]`.

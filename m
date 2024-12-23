@@ -1,17 +1,29 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
-Date: Sun, 22 Dec 2024 23:34:59 +0000
-Message-ID: <355231.c2558648387@nixpkgs.nixlore.dev>
-In-Reply-To: <355231@nixpkgs.nixlore.dev>
-References: <355231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py-spy: 0.3.14-unstable-2024-02-27 -> 0.4.0
+Date: Mon, 23 Dec 2024 02:12:06 +0000
+Message-ID: <355161.rc1895161170@nixpkgs.nixlore.dev>
+In-Reply-To: <355161.patch.8bb5bde895ae@nixpkgs.nixlore.dev>
+References: <355161@nixpkgs.nixlore.dev> <355161.patch.8bb5bde895ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#issuecomment-2558648387
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355161#discussion_r1895161170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @06kellyjac are you still planning to finish this? let us know if you want us to take the PR to the finish line instead
+> diff --git a/pkgs/development/tools/py-spy/default.nix b/pkgs/development/tools/py-spy/default.nix
+> @@ -9,21 +9,18 @@
+> [...]
+> +  version = "0.4.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "benfred";
+>      repo = "py-spy";
+> -    rev = "8dd54929106916a3c961cc57c1172793ce126180";
+> -    hash = "sha256-rrngOqlXIJXbh3A7OBEcgoakZyyuvlHHXhWo3/1BRpY=";
+> +    rev = "v${version}";
 
-No response, So I think you should prob supersede this atp?
+```suggestion
+    tag = "v${version}";
+```

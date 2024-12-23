@@ -1,17 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "sarahstreza" <sarahstreza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: 4.8.1 -> 5.0.0
-Date: Mon, 23 Dec 2024 22:52:59 +0000
-Message-ID: <367238.r2521231095@nixpkgs.nixlore.dev>
-In-Reply-To: <367238@nixpkgs.nixlore.dev>
-References: <367238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tangara-cli: init at 0.4.3
+Date: Mon, 23 Dec 2024 22:57:11 +0000
+Message-ID: <367227.c2560404673@nixpkgs.nixlore.dev>
+In-Reply-To: <367227@nixpkgs.nixlore.dev>
+References: <367227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367238#pullrequestreview-2521231095
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367227#issuecomment-2560404673
+X-GitHub-Login: sarahstreza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Shame it needs all the deps to build.
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Yeah, I'm not sure if that's a byproduct of how the project is constructed or if the command I'm using is building more than just the executable.

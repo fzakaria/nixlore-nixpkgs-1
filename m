@@ -1,15 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape-with-extensions: actually use all extensions by default
-Date: Mon, 23 Dec 2024 03:45:32 +0000
-Message-ID: <366537.closed.1734925532@nixpkgs.nixlore.dev>
-In-Reply-To: <366537@nixpkgs.nixlore.dev>
-References: <366537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Date: Mon, 23 Dec 2024 04:09:46 +0000
+Message-ID: <366067.c2558869955@nixpkgs.nixlore.dev>
+In-Reply-To: <366067@nixpkgs.nixlore.dev>
+References: <366067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#issuecomment-2558869955
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366067`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- dafny
+- formula
+- ilspycmd
+- inklecate
+- knossosnet
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist

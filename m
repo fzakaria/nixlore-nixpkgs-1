@@ -1,43 +1,15 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "Bakan0" <Bakan0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] dotnet: Avoid double escaping of path
-Date: Mon, 23 Dec 2024 22:54:11 +0000
-Message-ID: <367765.patch.58949c9acfce@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] [Backport release-24.11] dotnet: Avoid double escaping of path (#366820)
+Date: Mon, 23 Dec 2024 22:54:12 +0000
+Message-ID: <367765.patch.a6fda6158c46@nixpkgs.nixlore.dev>
 In-Reply-To: <367765@nixpkgs.nixlore.dev>
 References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/58949c9acfce199e3f07fa49acb75fe7206bd202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765/commits/a6fda6158c4695126586834ca80698474b04a7c6
 X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Paths with spaces were escaped within the quotes, resulting in situations
-like this one:
-
-```
-$ nix-shell maintainers/scripts/update.nix --argstr package nexusmods-app
-[omitted]
-realpath: "'/home/username/my projects/nixpkgs/pkgs/by-name/ne/nexusmods-app/deps.nix'": No such file or directory
-```
-
-Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
-(cherry picked from commit 49dc2357b83899b7ed753946d7ec100d3ebf8051)
----
- pkgs/build-support/dotnet/add-nuget-deps/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-index 38ed44cdc772..9ea46394e4b1 100644
---- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-@@ -114,7 +114,8 @@ attrs
- 
-           # this needs to be before TMPDIR is changed, so the output isn't deleted
-           # if it uses mktemp
--          depsFile=$(realpath "''${1:-${lib.escapeShellArg defaultDepsFile}}")
-+          ${lib.toShellVars { inherit defaultDepsFile; }}
-+          depsFile=$(realpath "''${1:-$defaultDepsFile}")
- 
-           export TMPDIR
-           TMPDIR=$(mktemp -d -t fetch-deps-${lib.escapeShellArg finalPackage.name}.XXXXXX)
+[nixlore: commit a6fda6158c4695126586834ca80698474b04a7c6 is a merge and has no patch of its own.]

@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Mon, 23 Dec 2024 02:32:14 +0000
-Message-ID: <360662.rc1895171607@nixpkgs.nixlore.dev>
-In-Reply-To: <360662.patch.e8ed7dfea670@nixpkgs.nixlore.dev>
-References: <360662@nixpkgs.nixlore.dev> <360662.patch.e8ed7dfea670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ts_query_ls: 1.0.1 -> 1.4.1
+Date: Mon, 23 Dec 2024 08:49:34 +0000
+Message-ID: <361022.merged.1734943774@nixpkgs.nixlore.dev>
+In-Reply-To: <361022@nixpkgs.nixlore.dev>
+References: <361022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1895171607
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361022
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +
-> +    buildPhase = ''
-> +      runHook preBuild
-> +
-> +      read -ra openssl_args < <(pkg-config --libs openssl)
-> +      read -ra libpulse_args < <(pkg-config --cflags --libs libpulse)
-> +      # Comment out `-D WRAP_FORCE_SINK_HARDWARE` to disable the patch that forces wemeet detects sink as hardware sink
-> +      gcc $CFLAGS -Wall -Wextra -fPIC -shared \
-
-```suggestion
-      $CC $CFLAGS -Wall -Wextra -fPIC -shared \
-```
+Merged into master as 9c6d3583ba27d1806d076f10a1e3aa642a1ee8c9.

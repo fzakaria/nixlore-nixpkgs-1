@@ -1,15 +1,20 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalping-cli: 1.4.3 -> 1.4.4
-Date: Mon, 23 Dec 2024 02:55:58 +0000
-Message-ID: <367445.c2558806346@nixpkgs.nixlore.dev>
-In-Reply-To: <367445@nixpkgs.nixlore.dev>
-References: <367445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.signify: 0.6.0 -> 0.7.1
+Date: Mon, 23 Dec 2024 03:02:21 +0000
+Message-ID: <367535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367445#issuecomment-2558806346
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build globalping-cli
+Bot-based backport to `release-24.11`, triggered by a label in #367000.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367535
+base-commit: 9b054a236c04a33af8e0db40e29b4defbb2331f3

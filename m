@@ -1,69 +1,110 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libmamba: 1.5.8 -> 2.0.4
-Date: Mon, 23 Dec 2024 03:18:08 +0000
-Message-ID: <367540.patch.a9d1474aceef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.libmambapy: fix build
+Date: Mon, 23 Dec 2024 03:18:09 +0000
+Message-ID: <367540.patch.0d6c57eef615@nixpkgs.nixlore.dev>
 In-Reply-To: <367540@nixpkgs.nixlore.dev>
 References: <367540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367540/commits/a9d1474aceef445454be96a42ad92a4da254c523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367540/commits/0d6c57eef615d982a6a170b7cabcb0c0df618811
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1543c4cb9934e3bff0e6a0279424334b8e876c6)
+(cherry picked from commit 5cc0adf8ef8b2fcf9a1804a3194eabe0d7b12cf9)
 ---
- pkgs/by-name/li/libmamba/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/libmamba/package.nix          |  3 +-
+ .../python-modules/libmambapy/default.nix     | 31 +++++++++++--------
+ 2 files changed, 20 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/by-name/li/libmamba/package.nix b/pkgs/by-name/li/libmamba/package.nix
-index 435d15c34a5d..3b235a23135e 100644
+index 3b235a23135e..ce83193ca3ec 100644
 --- a/pkgs/by-name/li/libmamba/package.nix
 +++ b/pkgs/by-name/li/libmamba/package.nix
-@@ -14,22 +14,26 @@
-   curl,
-   libarchive,
-   zstd,
-+  nix-update-script,
-   bzip2,
+@@ -19,9 +19,10 @@
    python3Packages,
  }:
--stdenv.mkDerivation rec {
-+
-+stdenv.mkDerivation (finalAttrs:{
+ 
+-stdenv.mkDerivation (finalAttrs:{
++stdenv.mkDerivation (finalAttrs: {
    pname = "libmamba";
--  version = "1.5.8";
-+  version = "2.0.4";
+   version = "2.0.4";
++
    src = fetchFromGitHub {
      owner = "mamba-org";
      repo = "mamba";
--    rev = "libmamba-${version}";
--    hash = "sha256-sxZDlMFoMLq2EAzwBVO++xvU1C30JoIoZXEX/sqkXS0=";
-+    rev = "libmamba-${finalAttrs.version}";
-+    hash = "sha256-UzuWQOFvp6KFDwcjjiwl0ek7pLuPvOijksUxp+hk/NU=";
-   };
+diff --git a/pkgs/development/python-modules/libmambapy/default.nix b/pkgs/development/python-modules/libmambapy/default.nix
+index 40133e8d7079..aa7329649ce5 100644
+--- a/pkgs/development/python-modules/libmambapy/default.nix
++++ b/pkgs/development/python-modules/libmambapy/default.nix
+@@ -8,6 +8,7 @@
+   libmamba,
+   pybind11,
+   setuptools,
++  scikit-build,
+   fmt,
+   spdlog,
+   tl-expected,
+@@ -20,36 +21,41 @@
+   bzip2,
+   wheel,
+ }:
 +
+ buildPythonPackage rec {
+   pname = "libmambapy";
+-  version = "2024.09.25";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "mamba-org";
+-    repo = "mamba";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-65XyIlIiUxLGoj11p9fNjauknlVyHPmaTK3LxY+XRV4=";
+-  };
++  inherit (libmamba) version src;
+ 
    nativeBuildInputs = [
      cmake
-     python3Packages.python
-   ];
-+
-   buildInputs = [
-     fmt
-     spdlog
-@@ -50,6 +54,8 @@ stdenv.mkDerivation rec {
-     (lib.cmakeBool "BUILD_SHARED" true)
+     ninja
    ];
  
-+  passthru.updateScript = nix-update-script { };
++  env = {
++    NIX_CFLAGS_COMPILE = toString [
++      "-Wno-error=deprecated-declarations"
++    ];
++  };
 +
-   meta = {
-     description = "Library for the fast Cross-Platform Package Manager";
-     homepage = "https://github.com/mamba-org/mamba";
-@@ -57,4 +63,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.all;
-     maintainers = [ lib.maintainers.ericthemagician ];
-   };
--}
-+})
+   buildInputs = [
+     (libmamba.override { python3Packages = pythonPackages; })
+-    pybind11
+-    fmt
++    curl
++    zstd
++    bzip2
+     spdlog
++    fmt
+     tl-expected
+     nlohmann_json
+     yaml-cpp
+     reproc
+     libsolv
+-    curl
+-    zstd
+-    bzip2
++  ];
++
++  dependencies = [
++    scikit-build
++    pybind11
+   ];
+ 
+   build-system = [
+@@ -77,7 +83,6 @@ buildPythonPackage rec {
+     pypaBuildPhase
+   '';
+ 
+-
+   pythonImportsCheck = [
+     "libmambapy"
+     "libmambapy.bindings"

@@ -1,45 +1,15 @@
-From: "SherfeyInv" <SherfeyInv@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bug report
-Date: Mon, 23 Dec 2024 05:00:29 +0000
-Message-ID: <367560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] switchaudio-osx: init at 1.2.2
+Date: Mon, 23 Dec 2024 05:06:23 +0000
+Message-ID: <367557.merged.1734930383@nixpkgs.nixlore.dev>
+In-Reply-To: <367557@nixpkgs.nixlore.dev>
+References: <367557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367560
-X-GitHub-Login: SherfeyInv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367557
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. ...
-2. ...
-3. ...
-
-## Expected behavior
-
-## Screenshots
-
-## Additional context
-
-## Metadata
-
-## Notify maintainers
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367560
+Merged into release-24.11 as 37041165f7651d5c4b069d2da261d64c10f9b9de.

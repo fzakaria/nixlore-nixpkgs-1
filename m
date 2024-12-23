@@ -1,13 +1,13 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ox: 0.7.2 -> 0.7.6 and refactor
-Date: Mon, 23 Dec 2024 17:31:28 +0000
-Message-ID: <367688.c2560072663@nixpkgs.nixlore.dev>
-In-Reply-To: <367688@nixpkgs.nixlore.dev>
-References: <367688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushell 0.100.0 -> 0.101.0
+Date: Mon, 23 Dec 2024 17:32:11 +0000
+Message-ID: <367658.c2560073644@nixpkgs.nixlore.dev>
+In-Reply-To: <367658@nixpkgs.nixlore.dev>
+References: <367658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367688#issuecomment-2560072663
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367658#issuecomment-2560073644
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,25 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 367688`
+Command: `nixpkgs-review pr 367658`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 7 packages built:
 
-- ox
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ox
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ox
+- nushell
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.highlight
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.units

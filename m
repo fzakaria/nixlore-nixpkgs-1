@@ -1,17 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_18: init at 1.18.0
-Date: Mon, 23 Dec 2024 09:53:49 +0000
-Message-ID: <366645.c2559332727@nixpkgs.nixlore.dev>
-In-Reply-To: <366645@nixpkgs.nixlore.dev>
-References: <366645@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_limo_1.0.9_=E2=86=92_1.0.10?=
+Date: Mon, 23 Dec 2024 09:55:03 +0000
+Message-ID: <367005.closed.1734947703@nixpkgs.nixlore.dev>
+In-Reply-To: <367005@nixpkgs.nixlore.dev>
+References: <367005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366645#issuecomment-2559332727
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367005
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be great if we could change the default version to 1.18 later and first land 1.18 without requiring any breakage. 
-
-As far as I understand this is blocked by several packages that would break because of 1.18…
+Closed.

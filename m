@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hadoop: fix hbase, hbase: 2.5.9 -> 2.5.10, 2.6.0 -> 2.6.1
-Date: Mon, 23 Dec 2024 03:18:21 +0000
-Message-ID: <366732.merged.1734923901@nixpkgs.nixlore.dev>
-In-Reply-To: <366732@nixpkgs.nixlore.dev>
-References: <366732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] inkscape-extensions.inkstitch: fix editor opening
+Date: Mon, 23 Dec 2024 03:31:59 +0000
+Message-ID: <366606.rc1895201870@nixpkgs.nixlore.dev>
+In-Reply-To: <366606.patch.cd87669d6f04@nixpkgs.nixlore.dev>
+References: <366606@nixpkgs.nixlore.dev> <366606.patch.cd87669d6f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366606#discussion_r1895201870
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ed289d38e055535bc4e60b79f243eb72fecd18.
+> diff --git a/pkgs/applications/graphics/inkscape/extensions/inkstitch/default.nix b/pkgs/applications/graphics/inkscape/extensions/inkstitch/default.nix
+> @@ -47,6 +30,26 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> +  pname = "inkstitch";
+> +  inherit version;
+> +  pyproject = false; # Uses a Makefile (yikes)
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "inkstitch";
+> +    repo = "inkstitch";
+> +    rev = "refs/tags/v${version}";
+
+```suggestion
+    tags = "v${version}";
+```

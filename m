@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nginx-sso: allow using file-based secrets
-Date: Sun, 22 Dec 2024 21:50:05 +0000
-Message-ID: <325838.merged.1734904205@nixpkgs.nixlore.dev>
-In-Reply-To: <325838@nixpkgs.nixlore.dev>
-References: <325838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.beanquery: init at 0.1.0
+Date: Mon, 23 Dec 2024 10:06:55 +0000
+Message-ID: <325917.merged.1734948415@nixpkgs.nixlore.dev>
+In-Reply-To: <325917@nixpkgs.nixlore.dev>
+References: <325917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325838
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325917
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc2691194778d1d4f06456cb5c22adcae8452097.
+Merged into master as 6f43be1abad0ed1df417957d0884592684f0b758.

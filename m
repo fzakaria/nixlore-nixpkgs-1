@@ -1,32 +1,36 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "MrGeniusProgrammer" <MrGeniusProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-3ds: init at 0.1.3
-Date: Mon, 23 Dec 2024 10:00:26 +0000
-Message-ID: <367583.rc1895557141@nixpkgs.nixlore.dev>
-In-Reply-To: <367583.patch.f99b8d30f3e0@nixpkgs.nixlore.dev>
-References: <367583@nixpkgs.nixlore.dev> <367583.patch.f99b8d30f3e0@nixpkgs.nixlore.dev>
+Subject: Package request: managerio
+Date: Mon, 23 Dec 2024 10:00:48 +0000
+Message-ID: <367590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367583#discussion_r1895557141
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367590
+X-GitHub-Login: MrGeniusProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-3ds/package.nix b/pkgs/by-name/ca/cargo-3ds/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "cargo-3ds";
-> +  version = "0.1.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rust3ds";
-> +    repo = pname;
+## Project description
 
-```suggestion
-    repo = "cargo-3ds";
-```
-Do not superfluously reuse `pname`
+A free and fully featured accounting software for small businesses and individuals.
 
-This is considered a bad practice, as discussed in https://github.com/NixOS/nixpkgs/issues/277994.
+## Metadata
+
+* homepage URL: https://www.manager.io/
+* source URL: https://github.com/Manager-io/Manager/releases/
+* license: (they have not given)
+* platforms: linux, macos, windows
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367590

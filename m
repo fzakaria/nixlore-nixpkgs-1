@@ -1,48 +1,53 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] magpie: libgbm -> mesa
-Date: Mon, 23 Dec 2024 17:26:39 +0000
-Message-ID: <367708.patch.e774cd81765d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cheese: Propagate gstreamer
+Date: Mon, 23 Dec 2024 17:26:40 +0000
+Message-ID: <367708.patch.f2463f9cb02c@nixpkgs.nixlore.dev>
 In-Reply-To: <367708@nixpkgs.nixlore.dev>
 References: <367708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367708/commits/e774cd81765da01ddfd9b6cd439cfd2f87c358eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367708/commits/f2463f9cb02c2652b2df815ce8ec6d7fc12bdcca
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: 656cab83ce77eb5a391bd80ea3bd8cc735079ae1
-ref: 8b65c67d9b97c5d69107f490c0ca113cefe1ce40
+For lib/pkgconfig/cheese.pc (e.g. try building budgie-control-center).
 ---
- pkgs/by-name/ma/magpie/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/cheese/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/magpie/package.nix b/pkgs/by-name/ma/magpie/package.nix
-index b5893def7984..65ff728acba0 100644
---- a/pkgs/by-name/ma/magpie/package.nix
-+++ b/pkgs/by-name/ma/magpie/package.nix
-@@ -32,7 +32,7 @@
-   pipewire,
-   libgudev,
-   libwacom,
--  libgbm,
-+  mesa,
-   meson,
-   nix-update-script,
-   validatePkgConfig,
-@@ -86,13 +86,13 @@ stdenv.mkDerivation (finalAttrs: {
-     libXtst
-     libcap_ng
-     graphene
-+    mesa # actually uses eglmesaext
+diff --git a/pkgs/by-name/ch/cheese/package.nix b/pkgs/by-name/ch/cheese/package.nix
+index 90cb870dd96a..e1113fbebe08 100644
+--- a/pkgs/by-name/ch/cheese/package.nix
++++ b/pkgs/by-name/ch/cheese/package.nix
+@@ -67,22 +67,25 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     adwaita-icon-theme
+     clutter-gst
+-    clutter-gtk
+     dbus
+-    gdk-pixbuf
+-    glib
+     gnome-desktop
+     gnome-video-effects
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-    gst_all_1.gstreamer
+     gtk3
+     libcanberra-gtk3
+     librsvg
+     pipewire # PipeWire provides a gstreamer plugin for using PipeWire for video
    ];
  
-   nativeBuildInputs = [
-     desktop-file-utils
-     gettext
-     libxcvt
--    libgbm
-     meson
-     ninja
-     xvfb-run
++  propagatedBuildInputs = [
++    clutter-gtk
++    gdk-pixbuf
++    glib
++    gst_all_1.gstreamer
++  ];
++
+   preFixup = ''
+     gappsWrapperArgs+=(
+       # Effects

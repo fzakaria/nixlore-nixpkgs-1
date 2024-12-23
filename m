@@ -1,56 +1,50 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yarnConfigHook fails on Darwin, works on Linux if HOME is not writable
-Date: Mon, 23 Dec 2024 09:26:56 +0000
-Message-ID: <367586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ente-auth: 4.1.6 -> 4.2.1
+Date: Mon, 23 Dec 2024 09:45:03 +0000
+Message-ID: <367587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367586
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367587
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Changelogs:
 
-Error is:
-```
-Executing yarnConfigHook
-yarn config v1.22.22
-warning Skipping preferred cache folder "/tmp/home/Library/Caches/Yarn" because it is not writable.
-warning Selected the next writable cache folder in the list, will be "/private/tmp/nix-build-yao-pkg-6.1.1.drv-0/.yarn-cache-352".
-error Error: EACCES: permission denied, open '/tmp/home/.yarnrc'
-info Visit https://yarnpkg.com/en/docs/cli/config for documentation about this command.
-```
-## Steps To Reproduce
+- https://github.com/ente-io/ente/releases/tag/auth-v4.2.0
+- https://github.com/ente-io/ente/releases/tag/auth-v4.2.1
 
-1. Try to build e.g. #362297
+## Things done
 
-I have seen this in lots of packages.
-
-## Expected behavior
-
-Should just work.
-
-## Screenshots
-
-## Additional context
-
-## Metadata
-
-## Notify maintainers
-
-none listed
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/367586
+GitHub: https://github.com/NixOS/nixpkgs/pull/367587
+base-commit: 7796d95836e26e0bca22b61a172f415d3cf9b788

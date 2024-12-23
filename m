@@ -1,45 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_bespokesynth_1.2.1_=E2=86=92_1.3.0?=
-Date: Mon, 23 Dec 2024 19:19:05 +0000
-Message-ID: <367731@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Slow dynamic linker resolution of shared libraries
+Date: Mon, 23 Dec 2024 19:20:39 +0000
+Message-ID: <367683.c2560193375@nixpkgs.nixlore.dev>
+In-Reply-To: <367683@nixpkgs.nixlore.dev>
+References: <367683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367731
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367683#issuecomment-2560193375
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
-
-- Package name: bespokesynth
-- Latest released version: 1.3.0
-- Current version on the unstable channel: 1.2.1
-- Current version on the stable/release channel: 1.2.1
-
-## Checklist
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@astro  
-@tobiasBora  
-@OPNA2608  
-@PowerUser64
-
-https://github.com/BespokeSynth/BespokeSynth/releases/tag/v1.3.0
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367731
+The idea to use absolute paths in soname is not new. I think the last time I saw that it being tried, it caused some crashes. In theory it should work but it would require a more intelligent linker wrapper. The wrapper would require to lookup the sonames within the provided linker paths. It would make patchelf for stdenv unnecessary. Also check out this issue: https://github.com/NixOS/nixpkgs/issues/362353

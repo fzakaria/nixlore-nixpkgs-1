@@ -1,15 +1,16 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: revert workaround to broken fetchsvn
-Date: Mon, 23 Dec 2024 14:29:25 +0000
-Message-ID: <359196.c2559809724@nixpkgs.nixlore.dev>
-In-Reply-To: <359196@nixpkgs.nixlore.dev>
-References: <359196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-containers: add networkNamespace option
+Date: Mon, 23 Dec 2024 14:56:48 +0000
+Message-ID: <359352.c2559853417@nixpkgs.nixlore.dev>
+In-Reply-To: <359352@nixpkgs.nixlore.dev>
+References: <359352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359196#issuecomment-2559809724
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359352#issuecomment-2559853417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does there need to be something “wrong” with the unofficial mirror for us to default to using the project’s main repository?
+Successfully created backport PR for `release-24.11`:
+- #367659

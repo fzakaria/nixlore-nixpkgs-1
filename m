@@ -1,24 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/less: add lessopen=null default changelog entry to 25.05
-Date: Mon, 23 Dec 2024 20:15:55 +0000
-Message-ID: <367737.rc1896093016@nixpkgs.nixlore.dev>
-In-Reply-To: <367737.patch.9254f4d02353@nixpkgs.nixlore.dev>
-References: <367737@nixpkgs.nixlore.dev> <367737.patch.9254f4d02353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nbmake: 1.5.4 -> 1.5.5
+Date: Mon, 23 Dec 2024 20:25:38 +0000
+Message-ID: <367720.c2560258542@nixpkgs.nixlore.dev>
+In-Reply-To: <367720@nixpkgs.nixlore.dev>
+References: <367720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367737#discussion_r1896093016
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367720#issuecomment-2560258542
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -119,6 +119,8 @@
->  
->  - `linuxPackages.nvidiaPackages.dc_520` has been removed since it is marked broken and there are better newer alternatives.
->  
-> +- `programs.less.lessopen` set default preprocessor to null.
-
-```suggestion
-- `programs.less.lessopen` is now null by default. To restore the previous behaviour, set it to `''${lib.getBin pkgs.lesspipe "lesspipe.sh"} %s''`.
-```
+Shouldn't this be based on staging because of the amount of rebuilds?

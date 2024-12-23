@@ -1,30 +1,44 @@
 From: "gileri" <e+pgp9225@linuxw.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] tt-rss-plugin-ff-instagram: Mark as broken
-Date: Mon, 23 Dec 2024 19:58:02 +0000
-Message-ID: <367736.patch.28e64a092be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] tt-rss: Add feediron to tests
+Date: Mon, 23 Dec 2024 19:58:03 +0000
+Message-ID: <367736.patch.57fb17649b22@nixpkgs.nixlore.dev>
 In-Reply-To: <367736@nixpkgs.nixlore.dev>
 References: <367736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367736/commits/28e64a092be2e4e97951f8ecbf8953f0acc04538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367736/commits/57fb17649b22bf6e39d15dcc9d8a8e809fe1f3cc
 X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/web-apps/tt-rss.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix b/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix
-index 8cbfb42618bf..0593d8c80f1f 100644
---- a/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix
-+++ b/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix
-@@ -23,6 +23,7 @@ stdenv.mkDerivation {
-   '';
+diff --git a/nixos/tests/web-apps/tt-rss.nix b/nixos/tests/web-apps/tt-rss.nix
+index af9753bd138e..1dc2daf535d7 100644
+--- a/nixos/tests/web-apps/tt-rss.nix
++++ b/nixos/tests/web-apps/tt-rss.nix
+@@ -12,6 +12,12 @@ import ../make-test-python.nix (
+           selfUrlPath = "http://localhost/";
+           pluginPackages = with pkgs; [
+             tt-rss-plugin-auth-ldap
++            tt-rss-plugin-feediron
++          ];
++          plugins = [
++            "auth_internal"
++            "feediron"
++            "note"
+           ];
+           singleUserMode = true;
+           themePackages = with pkgs; [ tt-rss-theme-feedly ];
+@@ -33,7 +39,7 @@ import ../make-test-python.nix (
+       assert "feedly" in preference_page
  
-   meta = with lib; {
-+    broken = true; # Plugin code does not conform to plugin API changes. See https://github.com/wltb/ff_instagram/issues/13
-     description = "Plugin for Tiny Tiny RSS that allows to fetch posts from Instagram user sites";
-     longDescription = ''
-       Plugin for Tiny Tiny RSS that allows to fetch posts from Instagram user sites.
+       plugins = json.loads(machine.succeed(f"curl -sSfL --cookie cjar --cookie-jar cjar 'http://localhost/backend.php' -X POST --data-raw 'op=Pref_Prefs&method=getPluginsList&csrf_token={csrf_token}'"))["plugins"]
+-      expected_plugins = ["auth_ldap"];
++      expected_plugins = ["auth_internal", "auth_ldap", "feediron", "note"];
+       found_plugins = [p["name"] for p in plugins if p["name"] in expected_plugins]
+       assert len(found_plugins) == len(expected_plugins), f"Expected plugins {expected_plugins}, found {found_plugins}"
+     '';

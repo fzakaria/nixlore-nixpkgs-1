@@ -1,38 +1,307 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] pkgsRocm: add package set with cuda config off, rocm config on
-Date: Mon, 23 Dec 2024 16:55:23 +0000
-Message-ID: <367695.patch.72a714071e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] rocmPackages: 6.0.2 -> 6.3.1
+Date: Mon, 23 Dec 2024 16:55:24 +0000
+Message-ID: <367695.patch.4d2c7ad003e9@nixpkgs.nixlore.dev>
 In-Reply-To: <367695@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695/commits/72a714071e9dd698c978507617a4b23538b9df03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695/commits/4d2c7ad003e918b7f2b2803955bc4af1ba48b165
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/stage.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Includes patch suggested by @shuni64 which fixes half precision ABI
+issues
+Includes hipblaslt compression patch
+Includes configurable hipblaslt support in rocblas
+rocmPackages_6.hipblaslt: respect NIX_BUILD_CORES in tensilelite
+rocmPackages_6.hipblas: propagate hipblas-common
+rocmPackages_6.clr: avoid confusion with hipClangPath
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 5f9d86b1e125..281f79a51576 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -338,6 +338,15 @@ let
-       };
-     });
- 
-+    # Full package set with rocm on cuda off
-+    # Mostly useful for asserting pkgs.pkgsRocm.torchWithRocm == pkgs.torchWithRocm and similar
-+    pkgsRocm = nixpkgsFun ({
-+      config = super.config // {
-+        cudaSupport = false;
-+        rocmSupport = true;
-+      };
-+    });
-+
-     pkgsExtraHardening = nixpkgsFun {
-       overlays = [
-         (self': super': {
+Co-authored-by: Gavin Zhao <git@gzgz.dev>
+---
+ .../manual/release-notes/rl-2505.section.md   |    4 +
+ .../rocm-modules/6/amdsmi/amd_hsmp.h          |  417 +++++++
+ .../rocm-modules/6/amdsmi/default.nix         |   79 ++
+ .../rocm-modules/6/aotriton/default.nix       |  226 ++++
+ .../6/aotriton/triton-remove-distutils.patch  |   68 ++
+ .../rocm-modules/6/clang-ocl/default.nix      |   45 -
+ .../6/clr/cmake-find-x11-libgl.patch          |   40 +
+ .../rocm-modules/6/clr/default.nix            |  221 ++--
+ .../6/clr/fix-null-stream-sync-perf.patch     |  101 ++
+ .../6/composable_kernel/ck4inductor.nix       |   43 +
+ .../6/composable_kernel/default.nix           |  123 +-
+ .../disable-amdgpu-inline.patch               |   16 +
+ .../6/composable_kernel/unpack.nix            |   15 +-
+ pkgs/development/rocm-modules/6/default.nix   | 1023 ++++++++---------
+ .../rocm-modules/6/half/default.nix           |   22 +-
+ .../rocm-modules/6/hip-common/default.nix     |   20 +-
+ .../rocm-modules/6/hipblas-common/default.nix |   29 +
+ .../rocm-modules/6/hipblas/default.nix        |   40 +-
+ .../rocm-modules/6/hipblaslt/default.nix      |  235 ++++
+ .../6/hipblaslt/ext-op-first.diff             |   22 +
+ ...ra-definition-of-hipBinUtilPtr_-in-d.patch |   39 +
+ .../rocm-modules/6/hipcc/default.nix          |   37 +-
+ .../rocm-modules/6/hipcub/default.nix         |  124 +-
+ .../rocm-modules/6/hipfft/default.nix         |   11 +-
+ .../rocm-modules/6/hipfort/default.nix        |   24 +-
+ .../rocm-modules/6/hipify/default.nix         |   47 +-
+ .../rocm-modules/6/hiprand/default.nix        |   13 +-
+ .../rocm-modules/6/hipsolver/default.nix      |   17 +-
+ .../rocm-modules/6/hipsparse/default.nix      |   23 +-
+ .../6/hsa-amd-aqlprofile-bin/default.nix      |   19 +-
+ pkgs/development/rocm-modules/6/llvm/base.nix |  216 ----
+ .../clang-at-least-16-LLVMgold-path.patch     |   14 +
+ .../clang-bodge-ignore-systemwide-incls.diff  |   23 +
+ .../rocm-modules/6/llvm/clang-log-jobs.diff   |   40 +
+ .../rocm-modules/6/llvm/default.nix           |  617 ++++++++--
+ .../6/llvm/stage-1/clang-unwrapped.nix        |   48 -
+ .../rocm-modules/6/llvm/stage-1/lld.nix       |   15 -
+ .../rocm-modules/6/llvm/stage-1/llvm.nix      |   11 -
+ .../rocm-modules/6/llvm/stage-1/runtimes.nix  |   32 -
+ .../stage-2/1000-libcxx-failing-tests.list    |  176 ---
+ .../6/llvm/stage-2/bintools-unwrapped.nix     |   29 -
+ .../6/llvm/stage-2/compiler-rt.nix            |   64 --
+ .../rocm-modules/6/llvm/stage-2/libc.nix      |   27 -
+ .../rocm-modules/6/llvm/stage-2/libcxx.nix    |   43 -
+ .../rocm-modules/6/llvm/stage-2/libcxxabi.nix |   38 -
+ .../rocm-modules/6/llvm/stage-2/libunwind.nix |   27 -
+ .../rocm-modules/6/llvm/stage-2/rstdenv.nix   |   37 -
+ .../stage-3/1000-openmp-failing-tests.list    |  122 --
+ .../llvm/stage-3/1001-mlir-failing-tests.list |   11 -
+ .../6/llvm/stage-3/clang-tools-extra.nix      |   43 -
+ .../rocm-modules/6/llvm/stage-3/clang.nix     |   77 --
+ .../rocm-modules/6/llvm/stage-3/flang.nix     |   32 -
+ .../rocm-modules/6/llvm/stage-3/libclc.nix    |   38 -
+ .../rocm-modules/6/llvm/stage-3/lldb.nix      |   40 -
+ .../rocm-modules/6/llvm/stage-3/mlir.nix      |   61 -
+ .../rocm-modules/6/llvm/stage-3/openmp.nix    |   55 -
+ .../rocm-modules/6/llvm/stage-3/polly.nix     |   19 -
+ .../rocm-modules/6/llvm/stage-3/pstl.nix      |   16 -
+ .../rocm-modules/6/migraphx/default.nix       |   10 +-
+ .../rocm-modules/6/miopen/default.nix         |  138 ++-
+ .../rocm-modules/6/miopen/fix-isnan.patch     |   31 +
+ .../6/miopen/skip-preexisting-dbs.patch       |   22 +
+ .../rocm-modules/6/mivisionx/default.nix      |   37 +-
+ .../rocm-modules/6/mscclpp/default.nix        |   42 +
+ .../rocm-modules/6/rccl/default.nix           |   80 +-
+ .../6/rccl/enable-mscclpp-on-all-gfx9.diff    |   13 +
+ .../6/rccl/fix-mainline-support-and-ub.diff   |  178 +++
+ .../6/rccl/rccl-test-missing-iomanip.diff     |   10 +
+ .../rocm-modules/6/rdc/default.nix            |   12 +-
+ .../rocm-modules/6/rocalution/default.nix     |   19 +-
+ .../rocm-modules/6/rocblas/default.nix        |  122 +-
+ .../rocm-modules/6/rocdbgapi/default.nix      |  125 +-
+ .../rocm-modules/6/rocfft/default.nix         |   18 +-
+ .../rocm-modules/6/rocgdb/default.nix         |    9 +-
+ .../rocm-modules/6/rocm-cmake/default.nix     |   23 +-
+ .../rocm-modules/6/rocm-comgr/default.nix     |   54 +-
+ .../rocm-modules/6/rocm-core/default.nix      |   32 +-
+ .../6/rocm-device-libs/cmake.patch            |    4 +-
+ .../6/rocm-device-libs/default.nix            |   46 +-
+ .../rocm-modules/6/rocm-docs-core/default.nix |   45 +-
+ .../rocm-modules/6/rocm-path/default.nix      |   27 +
+ .../rocm-modules/6/rocm-runtime/default.nix   |   66 +-
+ .../remove-hsa-aqlprofile-dep.patch           |   27 +
+ .../rocm-modules/6/rocm-smi/default.nix       |   23 +-
+ .../rocm-modules/6/rocm-tests/default.nix     |   32 +
+ .../rocm-modules/6/rocm-thunk/default.nix     |   54 -
+ .../rocm-modules/6/rocminfo/default.nix       |   15 +-
+ .../rocm-modules/6/rocmlir/default.nix        |   49 +-
+ .../6/rocmlir/initparamdata-sort-const.patch  |   13 +
+ .../rocm-modules/6/rocprim/default.nix        |  127 +-
+ .../6/rocprofiler-register/default.nix        |   79 ++
+ .../rocm-modules/6/rocprofiler/default.nix    |   55 +-
+ .../6/rocprofiler/optional-aql-in-cmake.patch |  147 +++
+ .../6/rocr-debug-agent/default.nix            |   11 +-
+ .../rocm-modules/6/rocrand/default.nix        |  124 +-
+ .../rocm-modules/6/rocsolver/default.nix      |   41 +-
+ .../rocm-modules/6/rocsparse/default.nix      |   16 +-
+ .../rocm-modules/6/rocthrust/default.nix      |   15 +-
+ .../rocm-modules/6/roctracer/default.nix      |   11 +-
+ .../rocm-modules/6/rocwmma/default.nix        |   17 +-
+ .../rocm-modules/6/rpp/default.nix            |   18 +-
+ .../rocm-modules/6/tensile/default.nix        |   99 +-
+ ...ensile-create-library-dont-copy-twice.diff |   20 +
+ .../tensile-solutionstructs-perf-fix.diff     |   48 +
+ .../6/tensile/tensilelite-compression.diff    |  345 ++++++
+ ...lelite-create-library-dont-copy-twice.diff |   37 +
+ ...lelite-gen_assembly-venv-err-handling.diff |   36 +
+ .../rocm-modules/6/triton/default.nix         |   56 +
+ pkgs/development/rocm-modules/6/update.nix    |   40 +-
+ 109 files changed, 4889 insertions(+), 2943 deletions(-)
+ create mode 100644 pkgs/development/rocm-modules/6/amdsmi/amd_hsmp.h
+ create mode 100644 pkgs/development/rocm-modules/6/amdsmi/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/aotriton/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/aotriton/triton-remove-distutils.patch
+ delete mode 100644 pkgs/development/rocm-modules/6/clang-ocl/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/clr/cmake-find-x11-libgl.patch
+ create mode 100644 pkgs/development/rocm-modules/6/clr/fix-null-stream-sync-perf.patch
+ create mode 100644 pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
+ create mode 100644 pkgs/development/rocm-modules/6/composable_kernel/disable-amdgpu-inline.patch
+ create mode 100644 pkgs/development/rocm-modules/6/hipblas-common/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/hipblaslt/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/hipblaslt/ext-op-first.diff
+ create mode 100644 pkgs/development/rocm-modules/6/hipcc/0001-hipcc-Remove-extra-definition-of-hipBinUtilPtr_-in-d.patch
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/base.nix
+ create mode 100644 pkgs/development/rocm-modules/6/llvm/clang-at-least-16-LLVMgold-path.patch
+ create mode 100644 pkgs/development/rocm-modules/6/llvm/clang-bodge-ignore-systemwide-incls.diff
+ create mode 100644 pkgs/development/rocm-modules/6/llvm/clang-log-jobs.diff
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-1/clang-unwrapped.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-1/lld.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-1/llvm.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-1/runtimes.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/1000-libcxx-failing-tests.list
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/bintools-unwrapped.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/compiler-rt.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/libcxx.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/libcxxabi.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/libunwind.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-2/rstdenv.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/1000-openmp-failing-tests.list
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/1001-mlir-failing-tests.list
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/clang-tools-extra.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/flang.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/libclc.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/lldb.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/mlir.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/openmp.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/polly.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/llvm/stage-3/pstl.nix
+ create mode 100644 pkgs/development/rocm-modules/6/miopen/fix-isnan.patch
+ create mode 100644 pkgs/development/rocm-modules/6/miopen/skip-preexisting-dbs.patch
+ create mode 100644 pkgs/development/rocm-modules/6/mscclpp/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/rccl/enable-mscclpp-on-all-gfx9.diff
+ create mode 100644 pkgs/development/rocm-modules/6/rccl/fix-mainline-support-and-ub.diff
+ create mode 100644 pkgs/development/rocm-modules/6/rccl/rccl-test-missing-iomanip.diff
+ create mode 100644 pkgs/development/rocm-modules/6/rocm-path/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/rocm-runtime/remove-hsa-aqlprofile-dep.patch
+ create mode 100644 pkgs/development/rocm-modules/6/rocm-tests/default.nix
+ delete mode 100644 pkgs/development/rocm-modules/6/rocm-thunk/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/rocmlir/initparamdata-sort-const.patch
+ create mode 100644 pkgs/development/rocm-modules/6/rocprofiler-register/default.nix
+ create mode 100644 pkgs/development/rocm-modules/6/rocprofiler/optional-aql-in-cmake.patch
+ create mode 100644 pkgs/development/rocm-modules/6/tensile/tensile-create-library-dont-copy-twice.diff
+ create mode 100644 pkgs/development/rocm-modules/6/tensile/tensile-solutionstructs-perf-fix.diff
+ create mode 100644 pkgs/development/rocm-modules/6/tensile/tensilelite-compression.diff
+ create mode 100644 pkgs/development/rocm-modules/6/tensile/tensilelite-create-library-dont-copy-twice.diff
+ create mode 100644 pkgs/development/rocm-modules/6/tensile/tensilelite-gen_assembly-venv-err-handling.diff
+ create mode 100644 pkgs/development/rocm-modules/6/triton/default.nix
+
+[nixlore: this patch is 365333 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+diff --git a/pkgs/development/rocm-modules/6/amdsmi/amd_hsmp.h b/pkgs/development/rocm-modules/6/amdsmi/amd_hsmp.h
+diff --git a/pkgs/development/rocm-modules/6/amdsmi/default.nix b/pkgs/development/rocm-modules/6/amdsmi/default.nix
+diff --git a/pkgs/development/rocm-modules/6/aotriton/default.nix b/pkgs/development/rocm-modules/6/aotriton/default.nix
+diff --git a/pkgs/development/rocm-modules/6/aotriton/triton-remove-distutils.patch b/pkgs/development/rocm-modules/6/aotriton/triton-remove-distutils.patch
+diff --git a/pkgs/development/rocm-modules/6/clang-ocl/default.nix b/pkgs/development/rocm-modules/6/clang-ocl/default.nix
+diff --git a/pkgs/development/rocm-modules/6/clr/cmake-find-x11-libgl.patch b/pkgs/development/rocm-modules/6/clr/cmake-find-x11-libgl.patch
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+diff --git a/pkgs/development/rocm-modules/6/clr/fix-null-stream-sync-perf.patch b/pkgs/development/rocm-modules/6/clr/fix-null-stream-sync-perf.patch
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/default.nix b/pkgs/development/rocm-modules/6/composable_kernel/default.nix
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/disable-amdgpu-inline.patch b/pkgs/development/rocm-modules/6/composable_kernel/disable-amdgpu-inline.patch
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/unpack.nix b/pkgs/development/rocm-modules/6/composable_kernel/unpack.nix
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+diff --git a/pkgs/development/rocm-modules/6/half/default.nix b/pkgs/development/rocm-modules/6/half/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hip-common/default.nix b/pkgs/development/rocm-modules/6/hip-common/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipblas-common/default.nix b/pkgs/development/rocm-modules/6/hipblas-common/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipblas/default.nix b/pkgs/development/rocm-modules/6/hipblas/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipblaslt/default.nix b/pkgs/development/rocm-modules/6/hipblaslt/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipblaslt/ext-op-first.diff b/pkgs/development/rocm-modules/6/hipblaslt/ext-op-first.diff
+diff --git a/pkgs/development/rocm-modules/6/hipcc/0001-hipcc-Remove-extra-definition-of-hipBinUtilPtr_-in-d.patch b/pkgs/development/rocm-modules/6/hipcc/0001-hipcc-Remove-extra-definition-of-hipBinUtilPtr_-in-d.patch
+diff --git a/pkgs/development/rocm-modules/6/hipcc/default.nix b/pkgs/development/rocm-modules/6/hipcc/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipcub/default.nix b/pkgs/development/rocm-modules/6/hipcub/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipfft/default.nix b/pkgs/development/rocm-modules/6/hipfft/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipfort/default.nix b/pkgs/development/rocm-modules/6/hipfort/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipify/default.nix b/pkgs/development/rocm-modules/6/hipify/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hiprand/default.nix b/pkgs/development/rocm-modules/6/hiprand/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipsolver/default.nix b/pkgs/development/rocm-modules/6/hipsolver/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hipsparse/default.nix b/pkgs/development/rocm-modules/6/hipsparse/default.nix
+diff --git a/pkgs/development/rocm-modules/6/hsa-amd-aqlprofile-bin/default.nix b/pkgs/development/rocm-modules/6/hsa-amd-aqlprofile-bin/default.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/base.nix b/pkgs/development/rocm-modules/6/llvm/base.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/clang-at-least-16-LLVMgold-path.patch b/pkgs/development/rocm-modules/6/llvm/clang-at-least-16-LLVMgold-path.patch
+diff --git a/pkgs/development/rocm-modules/6/llvm/clang-bodge-ignore-systemwide-incls.diff b/pkgs/development/rocm-modules/6/llvm/clang-bodge-ignore-systemwide-incls.diff
+diff --git a/pkgs/development/rocm-modules/6/llvm/clang-log-jobs.diff b/pkgs/development/rocm-modules/6/llvm/clang-log-jobs.diff
+diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-1/clang-unwrapped.nix b/pkgs/development/rocm-modules/6/llvm/stage-1/clang-unwrapped.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-1/lld.nix b/pkgs/development/rocm-modules/6/llvm/stage-1/lld.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-1/llvm.nix b/pkgs/development/rocm-modules/6/llvm/stage-1/llvm.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-1/runtimes.nix b/pkgs/development/rocm-modules/6/llvm/stage-1/runtimes.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/1000-libcxx-failing-tests.list b/pkgs/development/rocm-modules/6/llvm/stage-2/1000-libcxx-failing-tests.list
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/bintools-unwrapped.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/bintools-unwrapped.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/compiler-rt.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/compiler-rt.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/libcxx.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/libcxx.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/libcxxabi.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/libcxxabi.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/libunwind.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/libunwind.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/rstdenv.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/rstdenv.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/1000-openmp-failing-tests.list b/pkgs/development/rocm-modules/6/llvm/stage-3/1000-openmp-failing-tests.list
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/1001-mlir-failing-tests.list b/pkgs/development/rocm-modules/6/llvm/stage-3/1001-mlir-failing-tests.list
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/clang-tools-extra.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/clang-tools-extra.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/flang.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/flang.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/libclc.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/libclc.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/lldb.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/lldb.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/mlir.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/mlir.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/openmp.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/openmp.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/polly.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/polly.nix
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/pstl.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/pstl.nix
+diff --git a/pkgs/development/rocm-modules/6/migraphx/default.nix b/pkgs/development/rocm-modules/6/migraphx/default.nix
+diff --git a/pkgs/development/rocm-modules/6/miopen/default.nix b/pkgs/development/rocm-modules/6/miopen/default.nix
+diff --git a/pkgs/development/rocm-modules/6/miopen/fix-isnan.patch b/pkgs/development/rocm-modules/6/miopen/fix-isnan.patch
+diff --git a/pkgs/development/rocm-modules/6/miopen/skip-preexisting-dbs.patch b/pkgs/development/rocm-modules/6/miopen/skip-preexisting-dbs.patch
+diff --git a/pkgs/development/rocm-modules/6/mivisionx/default.nix b/pkgs/development/rocm-modules/6/mivisionx/default.nix
+diff --git a/pkgs/development/rocm-modules/6/mscclpp/default.nix b/pkgs/development/rocm-modules/6/mscclpp/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rccl/default.nix b/pkgs/development/rocm-modules/6/rccl/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rccl/enable-mscclpp-on-all-gfx9.diff b/pkgs/development/rocm-modules/6/rccl/enable-mscclpp-on-all-gfx9.diff
+diff --git a/pkgs/development/rocm-modules/6/rccl/fix-mainline-support-and-ub.diff b/pkgs/development/rocm-modules/6/rccl/fix-mainline-support-and-ub.diff
+diff --git a/pkgs/development/rocm-modules/6/rccl/rccl-test-missing-iomanip.diff b/pkgs/development/rocm-modules/6/rccl/rccl-test-missing-iomanip.diff
+diff --git a/pkgs/development/rocm-modules/6/rdc/default.nix b/pkgs/development/rocm-modules/6/rdc/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocalution/default.nix b/pkgs/development/rocm-modules/6/rocalution/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocblas/default.nix b/pkgs/development/rocm-modules/6/rocblas/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocdbgapi/default.nix b/pkgs/development/rocm-modules/6/rocdbgapi/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocfft/default.nix b/pkgs/development/rocm-modules/6/rocfft/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocgdb/default.nix b/pkgs/development/rocm-modules/6/rocgdb/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-cmake/default.nix b/pkgs/development/rocm-modules/6/rocm-cmake/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-comgr/default.nix b/pkgs/development/rocm-modules/6/rocm-comgr/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-core/default.nix b/pkgs/development/rocm-modules/6/rocm-core/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-device-libs/cmake.patch b/pkgs/development/rocm-modules/6/rocm-device-libs/cmake.patch
+diff --git a/pkgs/development/rocm-modules/6/rocm-device-libs/default.nix b/pkgs/development/rocm-modules/6/rocm-device-libs/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-docs-core/default.nix b/pkgs/development/rocm-modules/6/rocm-docs-core/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-path/default.nix b/pkgs/development/rocm-modules/6/rocm-path/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-runtime/default.nix b/pkgs/development/rocm-modules/6/rocm-runtime/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-runtime/remove-hsa-aqlprofile-dep.patch b/pkgs/development/rocm-modules/6/rocm-runtime/remove-hsa-aqlprofile-dep.patch
+diff --git a/pkgs/development/rocm-modules/6/rocm-smi/default.nix b/pkgs/development/rocm-modules/6/rocm-smi/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-tests/default.nix b/pkgs/development/rocm-modules/6/rocm-tests/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocm-thunk/default.nix b/pkgs/development/rocm-modules/6/rocm-thunk/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocminfo/default.nix b/pkgs/development/rocm-modules/6/rocminfo/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocmlir/default.nix b/pkgs/development/rocm-modules/6/rocmlir/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocmlir/initparamdata-sort-const.patch b/pkgs/development/rocm-modules/6/rocmlir/initparamdata-sort-const.patch
+diff --git a/pkgs/development/rocm-modules/6/rocprim/default.nix b/pkgs/development/rocm-modules/6/rocprim/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocprofiler-register/default.nix b/pkgs/development/rocm-modules/6/rocprofiler-register/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocprofiler/default.nix b/pkgs/development/rocm-modules/6/rocprofiler/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocprofiler/optional-aql-in-cmake.patch b/pkgs/development/rocm-modules/6/rocprofiler/optional-aql-in-cmake.patch
+diff --git a/pkgs/development/rocm-modules/6/rocr-debug-agent/default.nix b/pkgs/development/rocm-modules/6/rocr-debug-agent/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocrand/default.nix b/pkgs/development/rocm-modules/6/rocrand/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocsolver/default.nix b/pkgs/development/rocm-modules/6/rocsolver/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocsparse/default.nix b/pkgs/development/rocm-modules/6/rocsparse/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocthrust/default.nix b/pkgs/development/rocm-modules/6/rocthrust/default.nix
+diff --git a/pkgs/development/rocm-modules/6/roctracer/default.nix b/pkgs/development/rocm-modules/6/roctracer/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rocwmma/default.nix b/pkgs/development/rocm-modules/6/rocwmma/default.nix
+diff --git a/pkgs/development/rocm-modules/6/rpp/default.nix b/pkgs/development/rocm-modules/6/rpp/default.nix
+diff --git a/pkgs/development/rocm-modules/6/tensile/default.nix b/pkgs/development/rocm-modules/6/tensile/default.nix
+diff --git a/pkgs/development/rocm-modules/6/tensile/tensile-create-library-dont-copy-twice.diff b/pkgs/development/rocm-modules/6/tensile/tensile-create-library-dont-copy-twice.diff
+diff --git a/pkgs/development/rocm-modules/6/tensile/tensile-solutionstructs-perf-fix.diff b/pkgs/development/rocm-modules/6/tensile/tensile-solutionstructs-perf-fix.diff
+diff --git a/pkgs/development/rocm-modules/6/tensile/tensilelite-compression.diff b/pkgs/development/rocm-modules/6/tensile/tensilelite-compression.diff
+diff --git a/pkgs/development/rocm-modules/6/tensile/tensilelite-create-library-dont-copy-twice.diff b/pkgs/development/rocm-modules/6/tensile/tensilelite-create-library-dont-copy-twice.diff
+diff --git a/pkgs/development/rocm-modules/6/tensile/tensilelite-gen_assembly-venv-err-handling.diff b/pkgs/development/rocm-modules/6/tensile/tensilelite-gen_assembly-venv-err-handling.diff
+diff --git a/pkgs/development/rocm-modules/6/triton/default.nix b/pkgs/development/rocm-modules/6/triton/default.nix
+diff --git a/pkgs/development/rocm-modules/6/update.nix b/pkgs/development/rocm-modules/6/update.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/4d2c7ad003e918b7f2b2803955bc4af1ba48b165.patch

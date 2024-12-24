@@ -1,15 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
-Date: Tue, 24 Dec 2024 00:10:32 +0000
-Message-ID: <362825.c2560455901@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 01:08:30 +0000
+Message-ID: <362825.r2521316982@nixpkgs.nixlore.dev>
 In-Reply-To: <362825@nixpkgs.nixlore.dev>
 References: <362825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2560455901
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#pullrequestreview-2521316982
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-initrd-luks-unl0kr
+Approved.
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

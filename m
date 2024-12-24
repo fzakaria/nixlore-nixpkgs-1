@@ -1,36 +1,27 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.nvim-nonicons: fix nativeCheckInputs
-Date: Tue, 24 Dec 2024 03:46:27 +0000
-Message-ID: <367787.patch.a97ddc355a01@nixpkgs.nixlore.dev>
-In-Reply-To: <367787@nixpkgs.nixlore.dev>
-References: <367787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
+Date: Tue, 24 Dec 2024 03:47:16 +0000
+Message-ID: <367650.rc1896345324@nixpkgs.nixlore.dev>
+In-Reply-To: <367650.patch.9ffa81f5e990@nixpkgs.nixlore.dev>
+References: <367650@nixpkgs.nixlore.dev> <367650.patch.9ffa81f5e990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367787/commits/a97ddc355a01e20ad0073d7a21c00781ac2a422c
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1896345324
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/no/notion-app/update/update.mjs b/pkgs/by-name/no/notion-app/update/update.mjs
+> @@ -0,0 +1,87 @@
+> [...]
+> + */
+> +async function getInfo(liveCheckFile) {
+> +  const url = /** @type {const} */ (`${BASE_URL}${liveCheckFile}`);
+> +  const response = await fetch(url);
+> +  /** @type {LiveCheckInfo} */
+> +  const { version, path, sha512 } = JSON.parse(
+> +    child_process
+> +      .execSync(`yq eval --output-format=json`, {
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 3845bf8db8a1..f1987a4d746b 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2118,10 +2118,10 @@ in
-     ];
-   };
- 
--  nvim-nonicons = super.nvim-nonicons.overrideAttrs {
-+  nvim-nonicons = super.nvim-nonicons.overrideAttrs (oa: {
-     # Requires web-devicons but mini.icons can mock them up
--    nativeCheckInputs = [ self.nvim-web-devicons ];
--  };
-+    nativeCheckInputs = oa.nativeCheckInputs ++ [ self.nvim-web-devicons ];
-+  });
- 
-   nvim-nu = super.nvim-nu.overrideAttrs {
-     dependencies = with self; [
+@lucasew Is there any simple way to use npm package to parse yaml? Calling yq  executebale looks weird.

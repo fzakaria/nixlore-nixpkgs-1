@@ -1,49 +1,63 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: use nixpkgs zlib, fix darwin
-Date: Tue, 24 Dec 2024 18:44:38 +0000
-Message-ID: <367981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: use nixpkgs zlib, fix darwin
+Date: Tue, 24 Dec 2024 18:44:39 +0000
+Message-ID: <367981.patch.8b63910a02b2@nixpkgs.nixlore.dev>
+In-Reply-To: <367981@nixpkgs.nixlore.dev>
+References: <367981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367981/commits/8b63910a02b2c8009a537d8fa0cb992380ae2d61
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin is failing with the bundled zlib. We should be using the nixpkgs zlib anyway, so add to buildInputs for all.
+Darwin is failing with the bundled zlib. We should be using the nixpkgs
+zlib anyway, so add to buildInputs for all.
 
 Removed legacy Darwin sdk pattern.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../interpreters/erlang/generic-builder.nix        | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367981
-base-commit: dbedecd30e7eb3f965fd64df3d8b9084f4658260
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 499d3b7f879f..e062ec58c81c 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -1,5 +1,4 @@
+ {
+-  pkgs,
+   lib,
+   stdenv,
+   fetchFromGitHub,
+@@ -32,6 +31,7 @@
+   coreutils,
+   git,
+   wrapGAppsHook3,
++  zlib,
+ }:
+ {
+   baseName ? "erlang",
+@@ -144,20 +144,12 @@ stdenv.mkDerivation (
+       [
+         ncurses
+         opensslPackage
++        zlib
+       ]
+       ++ optionals wxSupport wxPackages2
+       ++ optionals odbcSupport odbcPackages
+       ++ optionals javacSupport javacPackages
+-      ++ optional systemdSupport systemd
+-      ++ optionals stdenv.hostPlatform.isDarwin (
+-        with pkgs.darwin.apple_sdk.frameworks;
+-        [
+-          AGL
+-          Carbon
+-          Cocoa
+-          WebKit
+-        ]
+-      );
++      ++ optional systemdSupport systemd;
+ 
+     debugInfo = enableDebugInfo;
+ 

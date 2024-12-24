@@ -1,17 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.re:_1.11?= =?utf-8?q?.0_=E2=86=92_1.12.0?=
-Date: Tue, 24 Dec 2024 14:51:45 +0000
-Message-ID: <367920.r2522034911@nixpkgs.nixlore.dev>
-In-Reply-To: <367920@nixpkgs.nixlore.dev>
-References: <367920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipmi: fix build with GCC14
+Date: Tue, 24 Dec 2024 14:52:22 +0000
+Message-ID: <367923.r2522035380@nixpkgs.nixlore.dev>
+In-Reply-To: <367923@nixpkgs.nixlore.dev>
+References: <367923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367920#pullrequestreview-2522034911
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367923#pullrequestreview-2522035380
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

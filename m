@@ -1,43 +1,36 @@
-From: "mksafavi" <mksafavi@gmail.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tun2proxy: 0.6.0 -> 0.6.6
-Date: Tue, 24 Dec 2024 23:32:38 +0000
-Message-ID: <368023.patch.ca9791ac7a18@nixpkgs.nixlore.dev>
-In-Reply-To: <368023@nixpkgs.nixlore.dev>
-References: <368023@nixpkgs.nixlore.dev>
+Subject: Package request: umap
+Date: Tue, 24 Dec 2024 23:32:59 +0000
+Message-ID: <368024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368023/commits/ca9791ac7a185c40f1c2f1caaa00b1a850887183
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368024
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tun2proxy/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
-index 984cafc2d9fa..005930a353ce 100644
---- a/pkgs/by-name/tu/tun2proxy/package.nix
-+++ b/pkgs/by-name/tu/tun2proxy/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tun2proxy";
--  version = "0.6.0";
-+  version = "0.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "tun2proxy";
-     repo = "tun2proxy";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-LY7vVD85GVFqARYOBDeb4fS6rL2PwPXYXIAJtwm2goo=";
-+    tag = "v${version}";
-+    hash = "sha256-ylzzeIpM03uWpfoseo+ELVGwoqgc99+KXPQJQj9TcEo=";
-   };
- 
--  cargoHash = "sha256-o/zQjWR9qNs0XVL/dcRiMHgj+8Xvl6vVl/Yw5iLhroI=";
-+  cargoHash = "sha256-HkjoJltqlxU3R3ANIoFTX8B2gUpa94cMbNnUZoLnXSU=";
- 
-   cargoPatches = [
-     ./Cargo.lock.patch
+[uMap](https://umap-project.org/) is an open source project lets you create maps with OpenStreetMap layers in a minute and embed them in your site.
+
+## Metadata
+
+* homepage URL: https://umap-project.org/
+* source URL: https://github.com/umap-project/umap
+* license: AGPLv3
+* platforms: unix, linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368024

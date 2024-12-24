@@ -1,27 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bindiff: 8-unstable-2024-11-11, binexport: 12-unstable-2024-11-01
-Date: Tue, 24 Dec 2024 10:12:47 +0000
-Message-ID: <355232.rc1896622471@nixpkgs.nixlore.dev>
-In-Reply-To: <355232.patch.cacb84d79c90@nixpkgs.nixlore.dev>
-References: <355232@nixpkgs.nixlore.dev> <355232.patch.cacb84d79c90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
+Date: Tue, 24 Dec 2024 13:13:02 +0000
+Message-ID: <355366.c2561117537@nixpkgs.nixlore.dev>
+In-Reply-To: <355366@nixpkgs.nixlore.dev>
+References: <355366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232#discussion_r1896622471
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2561117537
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/binexport/package.nix b/pkgs/by-name/bi/binexport/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +      ```nix
-> +        binexport.override { enableIDA = true; }
-> +      ```
-> +      Note that this would render the entire package unfree and non-redistributable
-> +      due to the closed-source, proprietary nature of IDA and its SDK.
-> +    '';
-> +    homepage = "https://github.com/google/binexport";
-> +    license = with lib.licenses; [ asl20 ];
+## `nixpkgs-review` result
 
-Same here about the license.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355366`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitbutler
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gitbutler
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gitbutler

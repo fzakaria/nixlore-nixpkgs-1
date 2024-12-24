@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] postgresql_13: 13.17 -> 13.18
-Date: Tue, 24 Dec 2024 06:53:05 +0000
-Message-ID: <367831.patch.ff3ffad6a83a@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] postgresql_14: 14.14 -> 14.15
+Date: Tue, 24 Dec 2024 06:53:06 +0000
+Message-ID: <367831.patch.cc42ae0328e7@nixpkgs.nixlore.dev>
 In-Reply-To: <367831@nixpkgs.nixlore.dev>
 References: <367831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367831/commits/ff3ffad6a83a3217f27f506f63bc021300c9a04c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367831/commits/cc42ae0328e7ec37f95721ab85033e1c45c57f70
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,21 @@ Content-Transfer-Encoding: 8bit
 Release notes:
 https://www.postgresql.org/about/news/postgresql-172-166-1510-1415-1318-and-1222-released-2965/
 
-(cherry picked from commit 41dcc3c9746d282181c08b7531ff486b5fbe13f2)
+(cherry picked from commit 3aa011583b3e362b63f468da2f54953fa289f8c7)
 ---
- pkgs/servers/sql/postgresql/13.nix | 4 ++--
+ pkgs/servers/sql/postgresql/14.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/13.nix b/pkgs/servers/sql/postgresql/13.nix
-index 46dadcab6540..0219da508d09 100644
---- a/pkgs/servers/sql/postgresql/13.nix
-+++ b/pkgs/servers/sql/postgresql/13.nix
+diff --git a/pkgs/servers/sql/postgresql/14.nix b/pkgs/servers/sql/postgresql/14.nix
+index f2b5449d99c5..500de9808683 100644
+--- a/pkgs/servers/sql/postgresql/14.nix
++++ b/pkgs/servers/sql/postgresql/14.nix
 @@ -1,6 +1,6 @@
  import ./generic.nix {
--  version = "13.17";
--  hash = "sha256-AisKbnvDdKd37s4zcIiV17YMrgfUkrKGspaknXOV14s=";
-+  version = "13.18";
-+  hash = "sha256-zuqSq+4qjBlAjSeLaN5qeLa9PbtPotZT+nynRdZmqrE=";
+-  version = "14.14";
+-  hash = "sha256-hHJ/vM29Hv4B2N5kvBszCV23c60kV8787cLYJY68CdY=";
++  version = "14.15";
++  hash = "sha256-AuiR4xS06e4ky9eAKNq3xz+cG6PjCDW8vvcf4iBAH8U=";
    muslPatches = {
      disable-test-collate-icu-utf8 = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql13/disable-test-collate.icu.utf8.patch?id=69faa146ec9fff3b981511068f17f9e629d4688b";
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";

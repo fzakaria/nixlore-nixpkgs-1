@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siyuan: 3.1.13 -> 3.1.16; improve updateScript
-Date: Mon, 23 Dec 2024 22:24:27 +0000
-Message-ID: <362889.merged.1734992667@nixpkgs.nixlore.dev>
-In-Reply-To: <362889@nixpkgs.nixlore.dev>
-References: <362889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
+Date: Tue, 24 Dec 2024 00:10:32 +0000
+Message-ID: <362825.c2560455901@nixpkgs.nixlore.dev>
+In-Reply-To: <362825@nixpkgs.nixlore.dev>
+References: <362825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362889
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2560455901
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b467e92d8abf158603997bee82f0fef51f043fad.
+@ofborg test systemd-initrd-luks-unl0kr

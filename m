@@ -1,63 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang: use nixpkgs zlib, fix darwin
-Date: Tue, 24 Dec 2024 18:44:39 +0000
-Message-ID: <367981.patch.8b63910a02b2@nixpkgs.nixlore.dev>
-In-Reply-To: <367981@nixpkgs.nixlore.dev>
-References: <367981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_18: init at 1.18.1
+Date: Tue, 24 Dec 2024 18:45:05 +0000
+Message-ID: <367931.c2561345350@nixpkgs.nixlore.dev>
+In-Reply-To: <367931@nixpkgs.nixlore.dev>
+References: <367931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367981/commits/8b63910a02b2c8009a537d8fa0cb992380ae2d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367931#issuecomment-2561345350
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin is failing with the bundled zlib. We should be using the nixpkgs
-zlib anyway, so add to buildInputs for all.
-
-Removed legacy Darwin sdk pattern.
----
- .../interpreters/erlang/generic-builder.nix        | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-index 499d3b7f879f..e062ec58c81c 100644
---- a/pkgs/development/interpreters/erlang/generic-builder.nix
-+++ b/pkgs/development/interpreters/erlang/generic-builder.nix
-@@ -1,5 +1,4 @@
- {
--  pkgs,
-   lib,
-   stdenv,
-   fetchFromGitHub,
-@@ -32,6 +31,7 @@
-   coreutils,
-   git,
-   wrapGAppsHook3,
-+  zlib,
- }:
- {
-   baseName ? "erlang",
-@@ -144,20 +144,12 @@ stdenv.mkDerivation (
-       [
-         ncurses
-         opensslPackage
-+        zlib
-       ]
-       ++ optionals wxSupport wxPackages2
-       ++ optionals odbcSupport odbcPackages
-       ++ optionals javacSupport javacPackages
--      ++ optional systemdSupport systemd
--      ++ optionals stdenv.hostPlatform.isDarwin (
--        with pkgs.darwin.apple_sdk.frameworks;
--        [
--          AGL
--          Carbon
--          Cocoa
--          WebKit
--        ]
--      );
-+      ++ optional systemdSupport systemd;
- 
-     debugInfo = enableDebugInfo;
- 
+Darwin fix here #367981

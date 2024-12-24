@@ -1,27 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgsrip: init at 0.1.11
-Date: Sun, 22 Dec 2024 21:07:44 +0000
-Message-ID: <316209.rc1895057998@nixpkgs.nixlore.dev>
-In-Reply-To: <316209.rc1895054016@nixpkgs.nixlore.dev>
-References: <316209@nixpkgs.nixlore.dev> <316209.rc1895054016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supercell-wx: init at 0.4.8
+Date: Tue, 24 Dec 2024 07:46:33 +0000
+Message-ID: <316266.rc1896503672@nixpkgs.nixlore.dev>
+In-Reply-To: <316266.patch.e05745ad5fec@nixpkgs.nixlore.dev>
+References: <316266@nixpkgs.nixlore.dev> <316266.patch.e05745ad5fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316209#discussion_r1895057998
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#discussion_r1896503672
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pg/pgsrip/package.nix b/pkgs/by-name/pg/pgsrip/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/su/supercell-wx/package.nix b/pkgs/by-name/su/supercell-wx/package.nix
+> @@ -0,0 +1,154 @@
 > [...]
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "pgsrip";
-> +  version = "0.1.11";
-> +  pyproject = true;
-> +
-> +  disabled = python3Packages.pythonOlder "3.9";
+> +  cmake,
+> +  ninja,
+> +  zlib,
+> +  openssl,
+> +  curl,
+> +  glew,
+> +  geos,
+> +  boost185,
 
-Maybe not by default, but I don't think that it hurts to include this information in any case.
+```suggestion
+  boost,
+```
+boost 1.85 was removed some time ago. New default version is 1.86 so it should work. Also replace below.

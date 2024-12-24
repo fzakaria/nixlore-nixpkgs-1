@@ -1,33 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pfetch: 0.6.0 -> 1.7.0
-Date: Tue, 24 Dec 2024 07:32:13 +0000
-Message-ID: <367570.rc1896492791@nixpkgs.nixlore.dev>
-In-Reply-To: <367570.patch.5aab9a0db467@nixpkgs.nixlore.dev>
-References: <367570@nixpkgs.nixlore.dev> <367570.patch.5aab9a0db467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-12-15
+Date: Tue, 24 Dec 2024 07:32:16 +0000
+Message-ID: <367585.merged.1735025536@nixpkgs.nixlore.dev>
+In-Reply-To: <367585@nixpkgs.nixlore.dev>
+References: <367585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367570#discussion_r1896492791
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367585
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pf/pfetch/package.nix b/pkgs/by-name/pf/pfetch/package.nix
-> @@ -21,12 +21,16 @@ stdenvNoCC.mkDerivation rec {
->      install -Dm755 -t $out/bin pfetch
->    '';
-
-```suggestion
-  '';
-  
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = [ "--version" ];
-  doInstallCheck = true;
-  
-  passthru = {
-    updateScript = gitUpdater { };
-  };
-
-```
+Merged into release-24.05 as eaceabec75da392530cdab2d76e80b1565e7f9d0.

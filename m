@@ -1,22 +1,27 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: add aarch64-linux support
-Date: Mon, 23 Dec 2024 23:04:40 +0000
-Message-ID: <358710.c2560411179@nixpkgs.nixlore.dev>
-In-Reply-To: <358710@nixpkgs.nixlore.dev>
-References: <358710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
+Date: Tue, 24 Dec 2024 17:03:50 +0000
+Message-ID: <358586.rc1896878426@nixpkgs.nixlore.dev>
+In-Reply-To: <358586.rc1893275916@nixpkgs.nixlore.dev>
+References: <358586@nixpkgs.nixlore.dev> <358586.rc1893275916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358710#issuecomment-2560411179
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#discussion_r1896878426
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's an issue which i had incorrectly identified as #341683 however it's architecture specific:
+> diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+> @@ -61,12 +66,83 @@ buildGoModule {
+> [...]
+> +      }: caddy.overrideAttrs (finalAttrs: prevAttrs:
+> +      let
+> +        pluginsSorted = builtins.sort builtins.lessThan plugins;
+> +        pluginsList = lib.concatMapStrings (plugin: "${plugin}-") pluginsSorted;
+> +        pluginsHash = builtins.hashString "md5" pluginsList;
+> +        pluginsWithoutVersion = builtins.filter (p: !lib.hasInfix "@" p) pluginsSorted;
+> +      in
+> +      assert lib.assertMsg (builtins.length pluginsWithoutVersion == 0)
 
-```
-$ file /nix/store/rad6s9b1kg8skjwq6ijsvylwwpchx5v0-logseq-0.10.9/share/logseq/resources/app/node_modules/better-sqlite3/build/Release/better_sqlite3.node
-/nix/store/rad6s9b1kg8skjwq6ijsvylwwpchx5v0-logseq-0.10.9/share/logseq/resources/app/node_modules/better-sqlite3/build/Release/better_sqlite3.node: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=96aac8825d73a727bda48dd4eab44fb5ab631fc7, not stripped
-```
-
-not sure how this x86_64 binary gets in the aarch64-linux zip file, or certainly into the output directory here. will dig ASAP.
+Done, except for `builtins.hashString` as there does not seem there is an equivalent.

@@ -1,15 +1,15 @@
-From: "jloh" <jloh@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.139.3 -> 0.140.0
-Date: Tue, 24 Dec 2024 10:52:55 +0000
-Message-ID: <366419.c2560983735@nixpkgs.nixlore.dev>
-In-Reply-To: <366419@nixpkgs.nixlore.dev>
-References: <366419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.plugins: extend update script for source builds
+Date: Tue, 24 Dec 2024 11:09:41 +0000
+Message-ID: <366290.r2521839090@nixpkgs.nixlore.dev>
+In-Reply-To: <366290@nixpkgs.nixlore.dev>
+References: <366290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366419#issuecomment-2560983735
-X-GitHub-Login: jloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366290#pullrequestreview-2521839090
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schneefux @Br1ght0ne @Frostman what can I do to help get this merged?
+It still needed to ensure `version` and `buildNumber` in sync, I think we can also grab build number for a version number in `https://www.jetbrains.com/updates/updates.xml`.

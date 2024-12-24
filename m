@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst: 1.201.0 -> 1.202.0
-Date: Tue, 24 Dec 2024 18:17:21 +0000
-Message-ID: <367978.patch.92a6c08bc533@nixpkgs.nixlore.dev>
-In-Reply-To: <367978@nixpkgs.nixlore.dev>
-References: <367978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_18: init at 1.18.1
+Date: Tue, 24 Dec 2024 18:18:25 +0000
+Message-ID: <367931.c2561333459@nixpkgs.nixlore.dev>
+In-Reply-To: <367931@nixpkgs.nixlore.dev>
+References: <367931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367978/commits/92a6c08bc533eb917abdcdff032e2d4db2ba3795
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367931#issuecomment-2561333459
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e903c86fcbb2..c81fbc226cbb 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1192,13 +1192,13 @@
-     "vendorHash": "sha256-c3R/7k7y7XS2Qli00nSj7gh/3Mj88PY4WybBTq/+pPs="
-   },
-   "spotinst": {
--    "hash": "sha256-W9NtScPWQYe4Qxia8srVSES2aXYOzLncLfOe07+DpiY=",
-+    "hash": "sha256-vy0IOtH1S7Krud9JfID8oYYKpSrxolU4eStnppPjvpM=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.201.0",
-+    "rev": "v1.202.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-uZdbLJMMR1msSDpzAJxbQDyUOY6hvPya1AEW1wqUJdc="
-+    "vendorHash": "sha256-ehPfPVaIkeKXNfuqNYjL2WwEHV/kMVoOQDOIfYRfY2A="
-   },
-   "ssh": {
-     "hash": "sha256-1UN5QJyjCuxs2vQYlSuz2jsu/HgGTxOoWWRcv4qcwow=",
+I'm not able to reproduce the darwin failure. on aarch64-darwin I get
+```
+❯ nom-build -A elixir_1_18 -A beam.packages.erlang_26.elixir_1_18 -A beam.packages.erlang_27.elixir_1_18
+Finished at 13:17:56 after 3s
+/nix/store/k64c54b02pmll2n6hr508xh38a9nw7yl-elixir-1.18.1
+/nix/store/nwdhibhq0w7wsl07fdylx5csm4r1a4mw-elixir-1.18.1
+/nix/store/2lmc83w9jpdsnhyh6i6qg2w7grmrg1hx-elixir-1.18.1
+```

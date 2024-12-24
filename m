@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: 3.14.3 -> 3.15.2
-Date: Tue, 24 Dec 2024 13:10:42 +0000
-Message-ID: <367907.patch.145273c44d69@nixpkgs.nixlore.dev>
-In-Reply-To: <367907@nixpkgs.nixlore.dev>
-References: <367907@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_greetd.regreet_0.1.1_=E2=86=92_0.1.2?=
+Date: Tue, 24 Dec 2024 13:10:53 +0000
+Message-ID: <367908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367907/commits/145273c44d69139e564483d79ee795c004b75588
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367908
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index d2ed2c084015..a82ba8befb0c 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -27,7 +27,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nextcloud-client";
--  version = "3.14.3";
-+  version = "3.15.2";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     owner = "nextcloud-releases";
-     repo = "desktop";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nYoBs5EnWiqYRsqc5CPxCIs0NAxSprI9PV0lO/c8khw=";
-+    hash = "sha256-JA6ke9tBS4IiuDWJ8Efa76+5os+RT0L/zv00ncgH+IU=";
-   };
- 
-   patches = [
+- Package name: greetd.regreet
+- Latest released version: 0.1.2
+- Current version on the unstable channel: 0.1.1
+- Current version on the stable/release channel: 0.1.1
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@fufexan
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367908

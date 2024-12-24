@@ -1,47 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trunk: 0.21.4 -> 0.21.5
-Date: Tue, 24 Dec 2024 07:12:22 +0000
-Message-ID: <367835.patch.c1eba5edbbc7@nixpkgs.nixlore.dev>
-In-Reply-To: <367835@nixpkgs.nixlore.dev>
-References: <367835@nixpkgs.nixlore.dev>
+Subject: Unable to launch mozc_tool
+Date: Tue, 24 Dec 2024 07:18:43 +0000
+Message-ID: <367836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367835/commits/c1eba5edbbc7d4044b04b6090efa85b76d58453e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367836
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trunk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/tr/trunk/package.nix b/pkgs/by-name/tr/trunk/package.nix
-index 47a2e63112e1..abda881970ae 100644
---- a/pkgs/by-name/tr/trunk/package.nix
-+++ b/pkgs/by-name/tr/trunk/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "trunk";
--  version = "0.21.4";
-+  version = "0.21.5";
- 
-   src = fetchFromGitHub {
-     owner = "trunk-rs";
-     repo = "trunk";
-     rev = "v${version}";
--    hash = "sha256-tU0Xob0dS1+rrfRVitwOe0K1AG05LHlGPHhFL0yOjxM=";
-+    hash = "sha256-AHW686xPGCMLISrOLLfDR5g+2XpMJ+zfmWGn3fMfKbA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-   # requires network
-   checkFlags = [ "--skip=tools::tests::download_and_install_binaries" ];
- 
--  cargoHash = "sha256-iuxACtr91qWzojKWaieAd6kk/q9j5JSD1Fa50oCKogA=";
-+  cargoHash = "sha256-m09ZV0Z4bNyAfO6XNiDKyqMeqv2/tx4vpQnWlesCW2A=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/trunk-rs/trunk";
+Steps to reproduce the behavior:
+1. Set these option
+```nix
+# configuration.nix
+i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.addons = with pkgs; [ fcitx5-mozc ];
+  };
+```
+or
+```nix
+# home.nix
+i18n.inputMethod = {
+    enabled = "fcitx5";
+    fcitx5.addons = with pkgs; [ fcitx5-mozc ];
+  };
+```
+2. Launch mozc tools (e.g. Run `/nix/store/s7dhc9nc6cw3bx88pvbar4d7kr2vjys8-mozc-2.30.5544.102/lib/mozc/mozc_tool --mode=config_dialog`)
+3. Got error
+```shell
+F1224 16:10:36.749930    4226 debug_util.cc:55] This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: vkkhrdisplay, vnc, minimal, xcb, offscreen, eglfs, minimalegl, linuxfb.
+
+*** Check failure stack trace: ***
+    @           0x5ca7f8  absl::lts_20240116::log_internal::LogMessage::SendToLog()
+    @           0x5cae89  absl::lts_20240116::log_internal::LogMessageFatal::~LogMessageFatal()
+    @           0x43d6be  mozc::gui::DebugUtil::MessageHandler()
+    @     0x624e22714bfb  qt_message_print()
+fish: Job 1, '/nix/store/s7dhc9nc6cw3bx88pvba…' terminated by signal SIGABRT (Abort)
+```
+
+## Expected behavior
+
+Successfully launch configuration tool 
+
+## Metadata
+```shell
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.11-hardened1, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+```
+
+## Notify maintainers
+@gebner
+@ericsagnes
+@pineapplehunter
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367836

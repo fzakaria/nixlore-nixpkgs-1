@@ -1,17 +1,36 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: awscli2
-Date: Tue, 24 Dec 2024 11:32:51 +0000
-Message-ID: <367876.c2561021164@nixpkgs.nixlore.dev>
-In-Reply-To: <367876@nixpkgs.nixlore.dev>
-References: <367876@nixpkgs.nixlore.dev>
+Subject: Package request: BlackBeard
+Date: Tue, 24 Dec 2024 11:36:08 +0000
+Message-ID: <367885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367876#issuecomment-2561021164
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367885
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken by https://github.com/NixOS/nixpkgs/pull/354627
+## Project description
 
-cc @mweinelt
+Go written api and cli that scrapes content from video providers.
+
+## Metadata
+
+* homepage URL: [matheusfillipe/blackbeard](https://github.com/matheusfillipe/blackbeard)
+* source URL: [matheusfillipe/blackbeard](https://github.com/matheusfillipe/blackbeard)
+* license: mit
+* platforms: unix
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367885

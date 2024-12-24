@@ -1,100 +1,50 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tclPackages.cffi: init at 2.0.3
-Date: Tue, 24 Dec 2024 11:27:32 +0000
-Message-ID: <367883.patch.12766e45af39@nixpkgs.nixlore.dev>
-In-Reply-To: <367883@nixpkgs.nixlore.dev>
-References: <367883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] agebox: 0.7.1 -> 0.7.2
+Date: Tue, 24 Dec 2024 11:27:43 +0000
+Message-ID: <367884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367883/commits/12766e45af39112458933c5e04b028711b0782cc
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367884
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cf/cffi/efscorrupted-euclean.patch        | 22 +++++++++
- .../tcl-modules/by-name/cf/cffi/package.nix   | 45 +++++++++++++++++++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/tcl-modules/by-name/cf/cffi/efscorrupted-euclean.patch
- create mode 100644 pkgs/development/tcl-modules/by-name/cf/cffi/package.nix
+Changes:
+https://github.com/slok/agebox/releases/tag/v0.7.2
 
-diff --git a/pkgs/development/tcl-modules/by-name/cf/cffi/efscorrupted-euclean.patch b/pkgs/development/tcl-modules/by-name/cf/cffi/efscorrupted-euclean.patch
-new file mode 100644
-index 000000000000..17ccf70c866b
---- /dev/null
-+++ b/pkgs/development/tcl-modules/by-name/cf/cffi/efscorrupted-euclean.patch
-@@ -0,0 +1,22 @@
-+--- a/tclh/include/errnoname.c
-++++ b/tclh/include/errnoname.c
-+@@ -394,7 +394,9 @@ char const * errnoname(int errno_)
-+         [EFRAGS] = "EFRAGS",
-+     #endif
-+     #ifdef EFSCORRUPTED
-++        #if !defined(EUCLEAN) || EFSCORRUPTED != EUCLEAN
-+         [EFSCORRUPTED] = "EFSCORRUPTED",
-++        #endif
-+     #endif
-+     #ifdef EFTYPE
-+         [EFTYPE] = "EFTYPE",
-+@@ -1813,7 +1815,9 @@ char const * errnoname(int errno_)
-+         case EFRAGS: return "EFRAGS";
-+     #endif
-+     #ifdef EFSCORRUPTED
-++        #if !defined(EUCLEAN) || EFSCORRUPTED != EUCLEAN
-+         case EFSCORRUPTED: return "EFSCORRUPTED";
-++        #endif
-+     #endif
-+     #ifdef EFTYPE
-+         case EFTYPE: return "EFTYPE";
-diff --git a/pkgs/development/tcl-modules/by-name/cf/cffi/package.nix b/pkgs/development/tcl-modules/by-name/cf/cffi/package.nix
-new file mode 100644
-index 000000000000..4d9b51e57592
---- /dev/null
-+++ b/pkgs/development/tcl-modules/by-name/cf/cffi/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  mkTclDerivation,
-+  fetchzip,
-+  libffi,
-+  libuuid,
-+}:
-+
-+mkTclDerivation (finalAttrs: {
-+  pname = "cffi";
-+  version = "2.0.3";
-+
-+  src = fetchzip {
-+    url = "mirror://sourceforge/magicsplat/cffi/cffi${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-IcoDZu2P+yafntDNeDZS3NSwFuRgZgIBZCLhCdIY+6g=";
-+  };
-+
-+  strictDeps = true;
-+
-+  patches = [
-+    # https://github.com/apnadkarni/tclh/pull/2
-+    ./efscorrupted-euclean.patch
-+  ];
-+
-+  buildInputs = [
-+    libffi
-+    libuuid
-+  ];
-+
-+  configureFlags = [
-+    "--disable-staticffi"
-+  ];
-+
-+  tclRequiresCheck = [
-+    "cffi"
-+  ];
-+
-+  meta = {
-+    description = "Foreign function interface (FFI) extension for Tcl";
-+    downloadPage = "https://sourceforge.net/projects/magicsplat/files/cffi";
-+    homepage = "https://cffi.magicsplat.com/";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ fgaz ];
-+  };
-+})
+Includes age fix for CVE-2024-56327
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367884
+base-commit: ab6998e83282a01827f660e5e25ea526ac559a50

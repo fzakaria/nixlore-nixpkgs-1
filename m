@@ -1,56 +1,45 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "stellessia" <stellessia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hatch: 1.13.0 -> 1.14.0
-Date: Tue, 24 Dec 2024 12:39:43 +0000
-Message-ID: <367901.patch.3df8137531ef@nixpkgs.nixlore.dev>
-In-Reply-To: <367901@nixpkgs.nixlore.dev>
-References: <367901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] materialgram: 5.7.0.1 -> 5.9.0.1
+Date: Tue, 24 Dec 2024 12:41:02 +0000
+Message-ID: <367902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367901/commits/3df8137531efaa4d5b95cd95f359754d35c678ab
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367902
+X-GitHub-Login: stellessia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pypa/hatch/compare/refs/tags/hatch-v1.13.0...hatch-v1.14.0
+## Things done
 
-Changelog: https://github.com/pypa/hatch/blob/hatch-v1.14.0/docs/history/hatch.md
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ha/hatch/package.nix                     | 6 +++---
- pkgs/development/python-modules/hatchling/default.nix | 1 -
- 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
-index b4e5b6c42c5b..91efa9f93ed6 100644
---- a/pkgs/by-name/ha/hatch/package.nix
-+++ b/pkgs/by-name/ha/hatch/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "hatch";
--  version = "1.13.0";
-+  version = "1.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "hatch";
--    rev = "refs/tags/hatch-v${version}";
--    hash = "sha256-jD8mr0PXlGK9YkBPZhNTimuxmq6dJG7cfQP/UEmHTZY=";
-+    tag = "hatch-v${version}";
-+    hash = "sha256-JwFPNoFoNqAXkLCGhliLN98VAS+VCwRzo+JqWLIrxsw=";
-   };
- 
-   patches = [ (replaceVars ./paths.patch { uv = lib.getExe python3Packages.uv; }) ];
-diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
-index b66689bc07d7..00b147ab0e19 100644
---- a/pkgs/development/python-modules/hatchling/default.nix
-+++ b/pkgs/development/python-modules/hatchling/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchFromGitHub,
-   pythonOlder,
- 
-   # runtime
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367902
+base-commit: 29a9d03f8c65b1430f4266fd1968310363e42fce

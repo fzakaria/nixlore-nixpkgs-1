@@ -1,79 +1,94 @@
-From: "wxt" <3264117476@qq.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blackbeard: init at 0-unstable-2024-01-02
-Date: Tue, 24 Dec 2024 13:13:28 +0000
-Message-ID: <367910.patch.82f89e0474d2@nixpkgs.nixlore.dev>
-In-Reply-To: <367910@nixpkgs.nixlore.dev>
-References: <367910@nixpkgs.nixlore.dev>
+Subject: Build failure: pamtester
+Date: Tue, 24 Dec 2024 13:17:57 +0000
+Message-ID: <367911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367910/commits/82f89e0474d2fc9bdfea2fc2d05e39fed197f909
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367911
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blackbeard/package.nix | 54 ++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/bl/blackbeard/package.nix
+## Describe the bug
 
-diff --git a/pkgs/by-name/bl/blackbeard/package.nix b/pkgs/by-name/bl/blackbeard/package.nix
-new file mode 100644
-index 000000000000..eee4245ef897
---- /dev/null
-+++ b/pkgs/by-name/bl/blackbeard/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  buildGoModule,
-+  lib,
-+  fetchFromGitHub,
-+  curl-impersonate-chrome,
-+  pkg-config,
-+  curl,
-+}:
-+
-+buildGoModule rec {
-+  pname = "blackbeard";
-+  version = "0-unstable-2024-01-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "matheusfillipe";
-+    repo = "BlackBeard";
-+    rev = "788be485df436bf009e716c9918c395bda8d86f4";
-+    hash = "sha256-2i7r3asDBEBSUVOR+n3C+DH2HLeE2sbVJp95jfE/UpQ=";
-+  };
-+
-+  vendorHash = "sha256-4cUoI8OcBCUT3uqvmIduCj0My8LCVUoDvvAS21DR2Mo=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  preBuild = ''
-+    export TEMP=$(mktemp -d)
-+    pushd $TEMP
-+    # curl-impersonate-chrome being a fork of curl emulating real browsers, and having to patch curl's existing pkgconfig file since curl-impersonate-chrome doesn't come with one
-+    cp ${curl.dev}/lib/pkgconfig/libcurl.pc .
-+    substituteInPlace libcurl.pc \
-+      --replace-fail "${curl.out}" "${curl-impersonate-chrome}" \
-+      --replace-fail "-lcurl" "-lcurl-impersonate-chrome"
-+    popd
-+    export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:$TEMP
-+  '';
-+
-+  doCheck = false;
-+  # All tests need network
-+
-+  buildInputs = [
-+    curl-impersonate-chrome
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/matheusfillipe/blackbeard/";
-+    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    description = "API and CLI written in Go that scrapes content from video providers";
-+    mainProgram = "blackbeard";
-+  };
-+}
+While trying to rebuild `xsecurelock` on [current master (8ed7c61)](https://github.com/NixOS/nixpkgs/commit/8ed7c6127ed61492bfff8225e0ca7b3aa67b5b18), I stumbled upon this:
+```console
+error: builder for '/nix/store/8q3klkach25sykiqxyah25zkfray0ipj-pamtester-0.1.2.drv' failed with exit code 2;
+       last 25 log lines:
+       > configure: creating ./config.status
+       > config.status: creating Makefile
+       > config.status: creating src/Makefile
+       > config.status: creating doc/Makefile
+       > config.status: creating doc/pamtester.1
+       > config.status: creating config.h
+       > config.status: executing default-1 commands
+       > Running phase: buildPhase
+       > build flags: SHELL=/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash
+       > make  all-recursive
+       > make[1]: Entering directory '/build/pamtester-0.1.2'
+       > Making all in src
+       > make[2]: Entering directory '/build/pamtester-0.1.2/src'
+       > gcc -DHAVE_CONFIG_H -I. -I. -I..     -Wall -c app.c
+       > gcc -DHAVE_CONFIG_H -I. -I. -I..     -Wall -c expr_parser.c
+       > expr_parser.c: In function 'pamtester_expr_parser_hdlr':
+       > expr_parser.c:87:31: error: implicit declaration of function 'strtol'; did you mean 'strtok'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+       >    87 |                         val = strtol(token_val, &next_ptr, 10);
+       >       |                               ^~~~~~
+       >       |                               strtok
+       > make[2]: *** [Makefile:167: expr_parser.o] Error 1
+       > make[2]: Leaving directory '/build/pamtester-0.1.2/src'
+       > make[1]: *** [Makefile:168: all-recursive] Error 1
+       > make[1]: Leaving directory '/build/pamtester-0.1.2'
+       > make: *** [Makefile:312: all-recursive-am] Error 2
+       For full logs, run 'nix log /nix/store/8q3klkach25sykiqxyah25zkfray0ipj-pamtester-0.1.2.drv'.
+error: 1 dependencies of derivation '/nix/store/pzhhg2vhyip76fjv6d8gml3xf6r00mzm-xsecurelock-1.9.0.drv' failed to build
+```
+Is this due to a recent modification of the C toolchain?
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Use the master branch ([8ed7c61](https://github.com/NixOS/nixpkgs/commit/8ed7c6127ed61492bfff8225e0ca7b3aa67b5b18)) of `nixpkgs`
+2. execute `nix-shell -p pamtester`
+
+## Expected behavior
+
+`pamtester` package build should succeed.
+
+## Screenshots
+
+N/A
+
+## Additional context
+
+N/A
+
+## Metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.67, NixOS, 25.05 (Warbler), 25.05.20241224.8ed7c61`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
+
+## Notify maintainers
+
+@abbradar
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367911

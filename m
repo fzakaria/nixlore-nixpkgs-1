@@ -1,32 +1,21 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fontforge: replace erictapen with philiptaron as maintainer
-Date: Tue, 24 Dec 2024 05:12:09 +0000
-Message-ID: <367807.patch.ec8e4b2704a5@nixpkgs.nixlore.dev>
-In-Reply-To: <367807@nixpkgs.nixlore.dev>
-References: <367807@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Slow dynamic linker resolution of shared libraries
+Date: Tue, 24 Dec 2024 05:14:01 +0000
+Message-ID: <367683.c2560662878@nixpkgs.nixlore.dev>
+In-Reply-To: <367683@nixpkgs.nixlore.dev>
+References: <367683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367807/commits/ec8e4b2704a5cb490c788985768e01925f23d484
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367683#issuecomment-2560662878
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/NixOS/nixpkgs/pull/367807#issuecomment-2561905883
----
- pkgs/by-name/fo/fontforge/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The idea to use absolute paths in soname is not new. I think the last time I saw that it being tried, it caused some crashes. In theory it should work but it would require a more intelligent linker wrapper. The wrapper would require to lookup the sonames within the provided linker paths. It would make patchelf for stdenv unnecessary. Also check out this issue: #362353
 
-diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
-index 5ecdcee0250f..e52b1ec8c9c1 100644
---- a/pkgs/by-name/fo/fontforge/package.nix
-+++ b/pkgs/by-name/fo/fontforge/package.nix
-@@ -127,7 +127,7 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.all;
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
--      erictapen
-+      philiptaron
-       ulysseszhan
-     ];
-   };
+The crashes that I saw were related to libc.so.6 IIRC. This was the bug and it got fixed: https://sourceware.org/bugzilla/show_bug.cgi?id=22787 . We don't use hwcaps directories, instead we link optimized symbols into libc directly, so we don't need additional rpaths.
+
+An alternative would be a per-app `ld.so.cache`, it should be "easy" to implement. We could modify the dynamic linker to look for LD_SO_CACHE in an ELF symbol, including DSO's recursively. Adding this to DSO's is required as scripting languages such as Python import DSO's using dlopen. So, each ELF would have this symbol or note and we'd read `ld.so.cache`'s cache path from it or we could just embed it in the symbol/note to avoid unnecessary stats/opens.
+
+Or if we want to take from Guix(https://guix.gnu.org/en/blog/2021/taming-the-stat-storm-with-a-loader-cache/) we can look-up ld.so.cache in `$out/etc/ld.so.cache`. They use `${ORIGIN}/../etc/ld.so.cache`. That would be a bad idea as executables can be in arbitrary locations compared to the root of the package. The root of the package can be easily found by looking-up the next directory after `/nix/store` in the exec's path this would cause some issues for those who use different store paths.

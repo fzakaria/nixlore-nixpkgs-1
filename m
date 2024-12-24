@@ -1,63 +1,75 @@
-From: "ykttt" <ykttt@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: virtualbox-7.1.4
-Date: Tue, 24 Dec 2024 08:09:05 +0000
-Message-ID: <367844@nixpkgs.nixlore.dev>
+Subject: Re: Module request: haiku-icon-theme
+Date: Tue, 24 Dec 2024 08:10:51 +0000
+Message-ID: <367777.c2560812979@nixpkgs.nixlore.dev>
+In-Reply-To: <367777@nixpkgs.nixlore.dev>
+References: <367777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367844
-X-GitHub-Login: ykttt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367777#issuecomment-2560812979
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+I'm currently using another [one](https://github.com/tallero/haiku-icon-theme) (the one also used by the AUR). I've packaged on my own repository like this:
+```nix
+{
+  lib,
+  stdenvNoCC,
+  fetchFromGitHub,
+  gtk3,
+  adwaita-icon-theme,
+  breeze-icons,
+  hicolor-icon-theme,
+}:
+let
+  pname = "haiku-icon-theme";
+  version = "0-unstable-2024-12-24";
+in
+stdenvNoCC.mkDerivation {
+  inherit pname version;
 
-Steps to reproduce the behavior:
+  src = fetchFromGitHub {
+    owner = "tallero";
+    repo = "haiku-icon-theme";
+    rev = "7577be42c717faace2c5a4db5cc92850d76df42b";
+    hash = "sha256-3CRz0zRwDtZF1MgPG1+xyiimxG4RLZshW92hjk+TjRA=";
+  };
 
-1. build *virtualbox-7.1.4* with kvm enabled
+  nativeBuildInputs = [
+    gtk3
+  ];
 
-## Build log
+  propagatedBuildInputs = [
+    adwaita-icon-theme
+    breeze-icons
+    hicolor-icon-theme
+  ];
 
-Build Log
+  dontDropIconThemeCache = true;
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out/share/icons
+    cp -a Haiku $out/share/icons/
+
+    for theme in $out/share/icons/*; do
+      gtk-update-icon-cache -f $theme
+    done
+
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "Haiku icon theme";
+    homepage = "https://github.com/tallero/haiku-icon-theme";
+    license = lib.licenses.mit;
+    platforms = lib.platforms.linux;
+    maintainers = [ lib.maintainers.luftmensch-luftmensch ];
+  };
+}
 ```
-error: builder for '/nix/store/rd90mhzc74q5qz7j6vni22i5mk1ri4v7-virtualbox-7.1.4-kvm-dev-20240828.patch.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://github.com/cyberus-technology/virtualbox-kvm/releases/download/dev-20240828/kvm-backend-7.1.4-dev-20240828.patch
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download virtualbox-7.1.4-kvm-dev-20240828.patch from any mirror
-       For full logs, run 'nix log /nix/store/rd90mhzc74q5qz7j6vni22i5mk1ri4v7-virtualbox-7.1.4-kvm-dev-20240828.patch.drv'.
-```
-## Additional context
 
-The download link for the kvm-backend patch in the build script is incorrect. It looks like `finalAttrs.kvmPatchVersion` was not updated to match the latest release.
-
-The correct `finalAttrs.kvmPatchVersion` for version `7.1.4` should be `20241220`, as seen in [this link ](https://github.com/cyberus-technology/virtualbox-kvm/releases/download/dev-20241220/kvm-backend-7.1.4-dev-20241220.patch)
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.2-zen1, NixOS, 25.05 (Warbler), 25.05.20241211.5d67ea6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/store/rhn4fkh7hqjlqs9j6naaq623qpl62yz0-source`
-
-## Notify maintainers
-
-@SuperSandro2000
-
----
-Note for maintainers: Please tag this issue in your PR.
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367844
+I could make a PR later if you want

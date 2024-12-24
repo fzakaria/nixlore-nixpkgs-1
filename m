@@ -1,34 +1,29 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarnConfigHook: fix darwin permissions
-Date: Tue, 24 Dec 2024 17:50:42 +0000
-Message-ID: <367974.patch.2e86b37d72d4@nixpkgs.nixlore.dev>
-In-Reply-To: <367974@nixpkgs.nixlore.dev>
-References: <367974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsjtz: init at 2.7.0-rc7-1.43
+Date: Tue, 24 Dec 2024 17:51:23 +0000
+Message-ID: <367971.c2561320739@nixpkgs.nixlore.dev>
+In-Reply-To: <367971@nixpkgs.nixlore.dev>
+References: <367971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367974/commits/2e86b37d72d43e1fcee1de76f3978a889f2690cc
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367971#issuecomment-2561320739
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Hi,
 
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh
-index 7d8c70d27008..c7479ebd3920 100644
---- a/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh
-+++ b/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh
-@@ -1,9 +1,8 @@
--yarnConfigHook(){
-+yarnConfigHook() {
-     echo "Executing yarnConfigHook"
- 
-     # Use a constant HOME directory
--    mkdir -p /tmp/home
--    export HOME=/tmp/home
-+    export HOME=$(mktemp -d)
-     if [[ -n "$yarnOfflineCache" ]]; then
-         offlineCache="$yarnOfflineCache"
-     fi
+Also i think you can change your meta to : 
+```
+meta = {
+    description = "WSJT-X fork, primarily focused on automation and enhanced functionality";
+    homepage = "https://sourceforge.net/projects/wsjt-z/";
+    license = lib.licenses.gpl3;
+    platforms = platforms.linux;
+    maintainers = with lib.maintainers; [ scd31 ];
+    mainProgram = "wsjtz";
+  };
+```
+
+Best Regards

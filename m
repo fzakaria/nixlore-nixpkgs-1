@@ -1,55 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pylyzer: 0.0.74 -> 0.0.75
-Date: Tue, 24 Dec 2024 22:04:12 +0000
-Message-ID: <368013.patch.3f559b72fe3c@nixpkgs.nixlore.dev>
-In-Reply-To: <368013@nixpkgs.nixlore.dev>
-References: <368013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ofono: Fix patch to work under GCC 14
+Date: Tue, 24 Dec 2024 22:07:02 +0000
+Message-ID: <368014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368013/commits/3f559b72fe3c25811e22dfbcd5a584ed0de29929
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368014
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtshiba/pylyzer/compare/None...v0.0.75
+Merry Christmas! `ofono` was FTBFS on Hydra trunk since yesterday: https://hydra.nixos.org/build/282904835
 
-Changelog: https://github.com/mtshiba/pylyzer/releases/tag/v0.0.75
+This, along with what #367871 is fixing, is needed to un-break Lomiri DE builds again.
+
+This package is in need of a bump too, but let's un-break the entirety of Lomiri first.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/py/pylyzer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/py/pylyzer/package.nix b/pkgs/by-name/py/pylyzer/package.nix
-index 43420e572d59..6e7e8c7e761d 100644
---- a/pkgs/by-name/py/pylyzer/package.nix
-+++ b/pkgs/by-name/py/pylyzer/package.nix
-@@ -14,17 +14,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pylyzer";
--  version = "0.0.74";
-+  version = "0.0.75";
- 
-   src = fetchFromGitHub {
-     owner = "mtshiba";
-     repo = "pylyzer";
-     tag = "v${version}";
--    hash = "sha256-NVCFwISPRTNgs4hn9ezp2Xb4r7xytziIByVSKyqt/lo=";
-+    hash = "sha256-N0a13nuHL6UuaSTowiEGu0VszW9QTqAmgsUOJXDhj8Q=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-mNFRP6mT4mKKKg05nJcdd8qy6YFxWVADHIU9uGrEcng=";
-+  cargoHash = "sha256-LJaAcMajDLrpAKmYATN2xWKmoXaZzOyACzVe4vi4+vU=";
- 
-   nativeBuildInputs = [
-     git
-@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Fast static code analyzer & language server for Python";
-     homepage = "https://github.com/mtshiba/pylyzer";
--    changelog = "https://github.com/mtshiba/pylyzer/releases/tag/${src.tag}";
-+    changelog = "https://github.com/mtshiba/pylyzer/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ natsukium ];
-     mainProgram = "pylyzer";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368014
+base-commit: 42e78fc54b5f0b976d5cdc2cd4fe5dda437cac42

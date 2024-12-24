@@ -1,15 +1,27 @@
-From: "dustyhorizon" <dustyhorizon@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.opentelemetry-instrumentation
-Date: Tue, 24 Dec 2024 15:26:31 +0000
-Message-ID: <366851.closed.1735053991@nixpkgs.nixlore.dev>
-In-Reply-To: <366851@nixpkgs.nixlore.dev>
-References: <366851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waymore: init at 4.7
+Date: Tue, 24 Dec 2024 15:29:58 +0000
+Message-ID: <366822.rc1896829198@nixpkgs.nixlore.dev>
+In-Reply-To: <366822.rc1896700684@nixpkgs.nixlore.dev>
+References: <366822@nixpkgs.nixlore.dev> <366822.rc1896700684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366851
-X-GitHub-Login: dustyhorizon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366822#discussion_r1896829198
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/wa/waymore/package.nix b/pkgs/by-name/wa/waymore/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  doInstallCheck = true;
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +
+> +  versionCheckProgramArg = [ "--version" ];
+
+I haven't found any tests, the version check also fails since the command outputs `Waymore - v4.7` and it expects `4.7` back

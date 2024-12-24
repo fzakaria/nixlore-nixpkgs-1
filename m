@@ -1,19 +1,34 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6: don't treat absolute paths without known suffix as library
-Date: Tue, 24 Dec 2024 07:48:59 +0000
-Message-ID: <367206.c2560790900@nixpkgs.nixlore.dev>
-In-Reply-To: <367206@nixpkgs.nixlore.dev>
-References: <367206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
+Date: Tue, 24 Dec 2024 08:25:27 +0000
+Message-ID: <367229.rc1896533616@nixpkgs.nixlore.dev>
+In-Reply-To: <367229.patch.dd33ae51e1fc@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev> <367229.patch.dd33ae51e1fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367206#issuecomment-2560790900
-X-GitHub-Login: pitkling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1896533616
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also, is upstream aware of this at all?
-> 
-> Not yet, […]
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -271,14 +295,37 @@ let
+> [...]
+> +        # For the getconf command
+> +        darwin.system_cmds
+> +      ];
+> +
+> +    checkTarget = "test";
+> +    preCheck = ''
+> +      export TERMINFO="${ncurses}/share/terminfo"
+> +    '';
 
-Just FYI @K900: I just posted [a comment](https://bugreports.qt.io/browse/QTBUG-126773?focusedId=851206&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-851206) in the original [upstream issue](https://bugreports.qt.io/browse/QTBUG-126773) that was targeted by the mentioned upstream commit to ask whether prepending the `-l` also to absolute paths was intended. I'll update this thread when I hear back from them.
+```suggestion
+    preCheck = ''
+      export TERMINFO="${ncurses}/share/terminfo"
+      runHook checkPhase
+    '';
+```
+
+This provides a best practice in nix by running the checkPhase

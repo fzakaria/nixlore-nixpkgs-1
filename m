@@ -1,29 +1,19 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Tue, 24 Dec 2024 08:57:17 +0000
-Message-ID: <367229.rc1896560347@nixpkgs.nixlore.dev>
-In-Reply-To: <367229.rc1896535375@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev> <367229.rc1896535375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v8: drop
+Date: Tue, 24 Dec 2024 08:57:36 +0000
+Message-ID: <367104.r2521691563@nixpkgs.nixlore.dev>
+In-Reply-To: <367104@nixpkgs.nixlore.dev>
+References: <367104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1896560347
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367104#pullrequestreview-2521691563
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -141,9 +148,9 @@ let
-> [...]
->  
-> -  fish = stdenv.mkDerivation rec {
-> +  fish = stdenv.mkDerivation (finalAttrs: {
->      pname = "fish";
-> -    version = "3.7.1";
-> +    version = "4.0b1";
->  
->      src = fetchurl {
+Approved.
 
-Did you read the comment just below, telling you why FFGH isn't used but instead the release tarball is fetched manually?
+Thanks, this was on my todo list!
 
-Though as this is a major release, we should verify if this difference still exists between source code from the repo and released source code.
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

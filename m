@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sendme: 0.20.0 -> 0.21.0
-Date: Tue, 24 Dec 2024 16:52:37 +0000
-Message-ID: <367963.patch.c4ca3376f4d6@nixpkgs.nixlore.dev>
-In-Reply-To: <367963@nixpkgs.nixlore.dev>
-References: <367963@nixpkgs.nixlore.dev>
+Subject: Package request: anymex
+Date: Tue, 24 Dec 2024 16:55:12 +0000
+Message-ID: <367964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367963/commits/c4ca3376f4d6b855444459cde218e79edbafa063
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367964
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sendme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/se/sendme/package.nix b/pkgs/by-name/se/sendme/package.nix
-index 13760d2ff62d..a86f9527e44d 100644
---- a/pkgs/by-name/se/sendme/package.nix
-+++ b/pkgs/by-name/se/sendme/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sendme";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "n0-computer";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-wnQ2NO+s6HumdxpO/qS/UeVdHgk9MvE6jpiSiBO0EIg=";
-+    hash = "sha256-t6861ct4zGqm4MuQGVIyGUlRY+ZhojKpbCYbip6Uoec=";
-   };
- 
--  cargoHash = "sha256-5H/AQBPNSE5J+NQsSFn0z9dfG0ssxungpFJR220scgY=";
-+  cargoHash = "sha256-nYdJbuBwW66uZs3gK05cRlQni0vT3BNlohaysYmddhQ=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
-     with darwin.apple_sdk.frameworks;
+An Open Source app for watching anime, reading mangas and novels
+
+## Metadata
+
+* homepage URL: https://github.com/RyanYuuki/AnymeX
+* source URL: https://github.com/RyanYuuki/AnymeX
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367964

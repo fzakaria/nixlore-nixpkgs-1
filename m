@@ -1,40 +1,47 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proton-pass minimize and close argument no longer working
-Date: Tue, 24 Dec 2024 23:49:00 +0000
-Message-ID: <368026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.exercism-cli-fish-wrapper: init at 0-unstable-2024-11-29
+Date: Tue, 24 Dec 2024 23:53:50 +0000
+Message-ID: <368027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368026
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368027
+X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Adds [`exercism-cli-fish-wrapper`](https://github.com/glennj/exercism-cli-fish-wrapper), a fish plugin that adds new functionality to the `exercism` cli client.
 
-When using home-manager for xdg autostart to have proton-pass launch at startup, I had --minimize set as an argument previously, and it would start the application minimized on OS boot, which is ideal. In one of the recent updates, this no longer works. When proton-pass launches on startup, it launches in the foreground, and I can't find any other way to force it to minimize.
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Setup XDG autostart via home-manager for proton pass
-2. Set the exec line with --minimize or even --close argument.
-3. Reboot
-
-## Expected behavior
-
-I expect to be able to use an argument in the exec line for xdg autostart entry that can force the app to minimize on startup.
-
-## Additional context
-
-The argument used to work, but no longer works in recent updates.
-
-## Notify maintainers
-
-@luftmensch-luftmensch 
-@massix 
-@SebTM
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/368026
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368027
+base-commit: 0468be623871d3747fac9a3d5f42c7363caa0964

@@ -1,19 +1,15 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-xwin: 0.17.4 -> 0.18.2
-Date: Tue, 24 Dec 2024 08:42:00 +0000
-Message-ID: <367806.r2521674282@nixpkgs.nixlore.dev>
-In-Reply-To: <367806@nixpkgs.nixlore.dev>
-References: <367806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] prometheus-smartctl-exporter: 0.12.0 -> 0.13.0
+Date: Tue, 24 Dec 2024 08:45:05 +0000
+Message-ID: <367582.merged.1735029905@nixpkgs.nixlore.dev>
+In-Reply-To: <367582@nixpkgs.nixlore.dev>
+References: <367582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367806#pullrequestreview-2521674282
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367582
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: shivaraj-bh <shivaraj-bh@users.noreply.github.com>
+Merged into release-24.11 as 5a973a7172d323cb4f56d9cd601e890eddd4c634.

@@ -1,15 +1,19 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 24.11]: nickel: 1.8.0 -> 1.9.1
-Date: Tue, 24 Dec 2024 10:19:52 +0000
-Message-ID: <367328.c2560950423@nixpkgs.nixlore.dev>
-In-Reply-To: <367328@nixpkgs.nixlore.dev>
-References: <367328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings.escapeGlob: init
+Date: Tue, 24 Dec 2024 10:22:41 +0000
+Message-ID: <367502.c2560953315@nixpkgs.nixlore.dev>
+In-Reply-To: <367502@nixpkgs.nixlore.dev>
+References: <367502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367328#issuecomment-2560950423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367502#issuecomment-2560953315
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The point is, that on a release branch, you should be able to update regularly to get all the security updates and keep your system safe - without breaking any of your workflows when doing so. The effort required to keep your system on the latest release branch should be minimal.
+> I realized during the documentation update that there's no library function like `lib.escapeRegex` that can "escape" a literal path containing wildcard characters and make it glob literally, hence this PR.
+
+Is this of theoretical relevance only so far, or have you found any real use-cases for it already?
+
+The escaping can always be done manually as well, right? So I'd say we should only introduce a helper function for it once we actually have need for it.

@@ -1,47 +1,62 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnetCorePackages.dotnet_{8,9}.vmr: switch CDN URL
-Date: Tue, 24 Dec 2024 06:28:05 +0000
-Message-ID: <367825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnetCorePackages.dotnet_{8,9}.vmr: switch CDN URL
+Date: Tue, 24 Dec 2024 06:28:06 +0000
+Message-ID: <367825.patch.3ffc71f08dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <367825@nixpkgs.nixlore.dev>
+References: <367825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367825/commits/3ffc71f08dd5c469d465936404c43f8bb4e2ed35
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 As it was announced in dotnet/announcements#336, the CDN for .NET assets is changing, so change those ahead of time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/dotnet/8/release-info.json | 2 +-
+ pkgs/development/compilers/dotnet/9/release-info.json | 2 +-
+ pkgs/development/compilers/dotnet/update.nix          | 3 ++-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367825
-base-commit: 37e24536ec7a4e1afeb74a632fd2ae47a05ce3a9
+diff --git a/pkgs/development/compilers/dotnet/8/release-info.json b/pkgs/development/compilers/dotnet/8/release-info.json
+index 23c2cf157a1e..abdf02637281 100644
+--- a/pkgs/development/compilers/dotnet/8/release-info.json
++++ b/pkgs/development/compilers/dotnet/8/release-info.json
+@@ -1,5 +1,5 @@
+ {
+   "tarballHash": "sha256-18s4O7+iD4bghWFas9y3aeXJr3Mw2Qg0zjSImFe9kuU=",
+-  "artifactsUrl": "https://dotnetcli.azureedge.net/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.8.0.110-servicing.24474.1.centos.9-x64.tar.gz",
++  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.8.0.110-servicing.24474.1.centos.9-x64.tar.gz",
+   "artifactsHash": "sha256-I2Kwk7j8Moc5SoDtaBFY7+vCO9IgaSFejVFeUdwEhrA="
+ }
+diff --git a/pkgs/development/compilers/dotnet/9/release-info.json b/pkgs/development/compilers/dotnet/9/release-info.json
+index 16f6e69ac23b..875d7d5284a5 100644
+--- a/pkgs/development/compilers/dotnet/9/release-info.json
++++ b/pkgs/development/compilers/dotnet/9/release-info.json
+@@ -1,5 +1,5 @@
+ {
+   "tarballHash": "sha256-LhnsYVr+I+MY0Vu3y86rsAs8j7jNyo06SguY6uZkEcc=",
+-  "artifactsUrl": "https://dotnetcli.azureedge.net/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.9.0.100-rc.2.24474.1.centos.9-x64.tar.gz",
++  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.9.0.100-rc.2.24474.1.centos.9-x64.tar.gz",
+   "artifactsHash": "sha256-Cxjdi7vISz2wMT22o4ZOEd9RdmKHI8PO/JgH1YJWsVo="
+ }
+diff --git a/pkgs/development/compilers/dotnet/update.nix b/pkgs/development/compilers/dotnet/update.nix
+index 2a91d1fcfddc..38b08b85879e 100644
+--- a/pkgs/development/compilers/dotnet/update.nix
++++ b/pkgs/development/compilers/dotnet/update.nix
+@@ -123,12 +123,13 @@ writeScript "update-dotnet-vmr.sh" ''
+           | .[] | .PrivateSourceBuiltArtifactsVersion' eng/Versions.props)
+ 
+       if [[ "$artifactsVersion" != "" ]]; then
+-          artifactsUrl=https://dotnetcli.azureedge.net/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.$artifactsVersion.centos.9-x64.tar.gz
++          artifactsUrl=https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.$artifactsVersion.centos.9-x64.tar.gz
+       else
+           artifactsUrl=$(xq -r '.Project.PropertyGroup |
+               map(select(.PrivateSourceBuiltArtifactsUrl))
+               | .[] | .PrivateSourceBuiltArtifactsUrl' eng/Versions.props)
+       fi
++      artifactsUrl="''${artifactsUrl/dotnetcli.azureedge.net/builds.dotnet.microsoft.com}"
+ 
+       artifactsHash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$artifactsUrl")")
+ 

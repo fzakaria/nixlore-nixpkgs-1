@@ -1,47 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.15.0 -> 0.16.0; mark as broken on `aarch64-darwin`
-Date: Tue, 24 Dec 2024 15:31:57 +0000
-Message-ID: <367940.c2561235613@nixpkgs.nixlore.dev>
-In-Reply-To: <367940@nixpkgs.nixlore.dev>
-References: <367940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] envision: add tests and missing dependencies
+Date: Tue, 24 Dec 2024 15:33:45 +0000
+Message-ID: <367711.rc1896831371@nixpkgs.nixlore.dev>
+In-Reply-To: <367711.rc1896678827@nixpkgs.nixlore.dev>
+References: <367711@nixpkgs.nixlore.dev> <367711.rc1896678827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367940#issuecomment-2561235613
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367711#discussion_r1896831371
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/en/envision-unwrapped/package.nix b/pkgs/by-name/en/envision-unwrapped/package.nix
+> @@ -40,11 +47,19 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-J1zctfFOyu+uLpctTiAe5OWBM7nXanzQocTGs1ToUMA=";
+>    };
+>  
+> +  patches = [
+> +    ./support-headless-cli.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generally, this shouldn't be done, because:
 
-Command: `nixpkgs-review pr 367940`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- csharp-ls
+* Fetching it from the MR is problematic because if I update the MR in almost any way the hash will change; and
+* Fetching it from the commit changes is problematic because if I force-push to the branch the commits will eventually be garbage collected

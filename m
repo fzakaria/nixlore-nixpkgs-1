@@ -1,49 +1,45 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpressPackages.plugins.wp-fail2ban: init at 5.3.2
-Date: Tue, 24 Dec 2024 07:49:44 +0000
-Message-ID: <367841.patch.e98ac0fde62d@nixpkgs.nixlore.dev>
-In-Reply-To: <367841@nixpkgs.nixlore.dev>
-References: <367841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gomanagedocker: 1.4 -> 1.5
+Date: Tue, 24 Dec 2024 07:50:47 +0000
+Message-ID: <367842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367841/commits/e98ac0fde62d21293731f7c3481c8681418c4538
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367842
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e619721c9bd245b1817b073eab5c8a3250983ac0)
----
- pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
- .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
- 2 files changed, 7 insertions(+)
+## Things done
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-index 0f376bcf2b90..cd50e5f2c9a3 100644
---- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-@@ -191,6 +191,12 @@
-     "sha256": "12r17xxwrnci5v18x71y44289z5dvvrj8xr3sfl1ipvlrvzggbfh",
-     "version": "3.0"
-   },
-+  "wp-fail2ban": {
-+    "path": "wp-fail2ban/tags/5.3.2",
-+    "rev": "3131194",
-+    "sha256": "1svp2a3xr6ajfhabz2n4rqcf9bzfr9dilc2n27ral9akc86lj1ii",
-+    "version": "5.3.2"
-+  },
-   "wp-fastest-cache": {
-     "path": "wp-fastest-cache/tags/1.3.2",
-     "rev": "3181365",
-diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-index f5db899e8bb2..8a83301bfdf9 100644
---- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-@@ -31,6 +31,7 @@
- , "wordpress-seo": "gpl3Only"
- , "worker": "gpl3Plus"
- , "wp-change-email-sender": "gpl2Plus"
-+, "wp-fail2ban": "gpl3Plus"
- , "wp-fastest-cache": "gpl2Plus"
- , "wp-gdpr-compliance": "gpl2Plus"
- , "wp-import-export-lite": "gpl3Plus"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367842
+base-commit: a712dc6708b682d30659ad5b6f28bf581a7e56c0

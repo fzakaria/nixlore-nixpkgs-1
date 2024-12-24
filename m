@@ -1,21 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: build the grpc gem with gcc13
-Date: Tue, 24 Dec 2024 02:55:51 +0000
-Message-ID: <367707.c2560570895@nixpkgs.nixlore.dev>
-In-Reply-To: <367707@nixpkgs.nixlore.dev>
-References: <367707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: re-add empty set fallback
+Date: Tue, 24 Dec 2024 03:00:00 +0000
+Message-ID: <367782.c2560573300@nixpkgs.nixlore.dev>
+In-Reply-To: <367782@nixpkgs.nixlore.dev>
+References: <367782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367707#issuecomment-2560570895
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367782#issuecomment-2560573300
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This is a bit hacky; feel free to improve. Broken by switching the default stdenv to gcc14.
-> 
-> ok -- got it to build with gcc-14. fix ruby-modules not to clobber `NIX_CFLAGS_COMPILE` and add a patch to fix the build.
-> 
-> `nixosTests.gitlab` still timing out tho.
+## `nixpkgs-review` result
 
-- PR with gcc-14 fixes: https://github.com/NixOS/nixpkgs/pull/367783
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367782`

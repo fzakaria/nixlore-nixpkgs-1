@@ -1,15 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Sun, 22 Dec 2024 17:10:58 +0000
-Message-ID: <303849.c2558523073@nixpkgs.nixlore.dev>
-In-Reply-To: <303849@nixpkgs.nixlore.dev>
-References: <303849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcegit: init at 2025.1
+Date: Tue, 24 Dec 2024 11:17:51 +0000
+Message-ID: <303865.c2561007977@nixpkgs.nixlore.dev>
+In-Reply-To: <303865@nixpkgs.nixlore.dev>
+References: <303865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2558523073
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#issuecomment-2561007977
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clarifying!
+FYI: I bumped the version in [my fork](https://github.com/pitkling/nixpkgs/tree/sourcegit-init) of this PR to 8.44 and disabled automatic update detection (which is a new option in 8.44). Also, I added the creation of a proper Darwin application bundle.
+
+@TomaSajt: Feel free to integrate those changes if you want to (the changes are fairly minimal). If not that's also fine, then I'll create a corresponding PR once this PR is accepted.

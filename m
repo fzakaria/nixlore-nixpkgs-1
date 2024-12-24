@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-12-20
-Date: Tue, 24 Dec 2024 07:34:01 +0000
-Message-ID: <367161.c2560776757@nixpkgs.nixlore.dev>
-In-Reply-To: <367161@nixpkgs.nixlore.dev>
-References: <367161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: don't treat absolute paths without known suffix as library
+Date: Tue, 24 Dec 2024 07:48:59 +0000
+Message-ID: <367206.c2560790900@nixpkgs.nixlore.dev>
+In-Reply-To: <367206@nixpkgs.nixlore.dev>
+References: <367206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367161#issuecomment-2560776757
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367206#issuecomment-2560790900
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> > Also, is upstream aware of this at all?
+> 
+> Not yet, […]
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-367161-to-release-24.11 origin/release-24.11
-cd .worktree/backport-367161-to-release-24.11
-git switch --create backport-367161-to-release-24.11
-git cherry-pick -x eac567d371ca82ecf849c23766bb89b9cc9a64ec e94db5feff365f6f24302a72c053febe5e5e430c
-```
+Just FYI @K900: I just posted [a comment](https://bugreports.qt.io/browse/QTBUG-126773?focusedId=851206&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-851206) in the original [upstream issue](https://bugreports.qt.io/browse/QTBUG-126773) that was targeted by the mentioned upstream commit to ask whether prepending the `-l` also to absolute paths was intended. I'll update this thread when I hear back from them.

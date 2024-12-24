@@ -1,19 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Tue, 24 Dec 2024 12:39:38 +0000
-Message-ID: <367229.c2561085562@nixpkgs.nixlore.dev>
-In-Reply-To: <367229@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk_4_1: incorrect rendering
+Date: Tue, 24 Dec 2024 12:41:58 +0000
+Message-ID: <367378.c2561087855@nixpkgs.nixlore.dev>
+In-Reply-To: <367378@nixpkgs.nixlore.dev>
+References: <367378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2561085562
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367378#issuecomment-2561087855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Ok sounds good, I will report this to them just to let them know that I didn't know if this IFD or not.
-
-
-No need, I didn't do anything.
+https://discourse.nixos.org/t/tauri-dev-build-not-rendering-correct/57136/3

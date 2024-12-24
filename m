@@ -1,46 +1,15 @@
-From: "westpain" <homicide@disroot.org>
+From: "stellessia" <stellessia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] materialgram: 5.7.0.1 -> 5.9.0.1
-Date: Tue, 24 Dec 2024 12:41:03 +0000
-Message-ID: <367902.patch.d32b9fc72bda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialgram: 5.7.0.1 -> 5.9.0.1
+Date: Tue, 24 Dec 2024 12:41:21 +0000
+Message-ID: <367902.closed.1735044081@nixpkgs.nixlore.dev>
 In-Reply-To: <367902@nixpkgs.nixlore.dev>
 References: <367902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367902/commits/d32b9fc72bdabf5c81b6ecee2d19406771f8a392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367902
 X-GitHub-Login: stellessia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/materialgram/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-index 651a60bb4b00..08a9c7e3d1fb 100644
---- a/pkgs/by-name/ma/materialgram/package.nix
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -11,13 +11,13 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "materialgram-unwrapped";
--      version = "5.7.0.1";
-+      version = "5.9.0.1";
- 
-       src = fetchFromGitHub {
-         owner = "kukuruzka165";
-         repo = "materialgram";
-         rev = "refs/tags/v${finalAttrs.version}";
--        hash = "sha256-YdLUwXMATla64KSYnXLXwLl0KktNoB/IuHIIY44R1VY=";
-+        hash = "sha256-QmXwO8Dn+ATWGwN5smxOB2kxmJZETSMbqwFoR0t3luc=";
-         fetchSubmodules = true;
-       };
- 
-@@ -32,6 +32,7 @@ telegram-desktop.override {
-         maintainers = with lib.maintainers; [
-           oluceps
-           aleksana
-+          westpain
-         ];
-         mainProgram = "materialgram";
-       };
+Closed without merging.

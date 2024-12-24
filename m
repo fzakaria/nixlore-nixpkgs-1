@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings.escapeGlob: init
-Date: Tue, 24 Dec 2024 10:22:41 +0000
-Message-ID: <367502.c2560953315@nixpkgs.nixlore.dev>
-In-Reply-To: <367502@nixpkgs.nixlore.dev>
-References: <367502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
+Date: Tue, 24 Dec 2024 10:25:53 +0000
+Message-ID: <367229.c2560956544@nixpkgs.nixlore.dev>
+In-Reply-To: <367229@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367502#issuecomment-2560953315
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2560956544
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I realized during the documentation update that there's no library function like `lib.escapeRegex` that can "escape" a literal path containing wildcard characters and make it glob literally, hence this PR.
+@Eveeifyeve I'm sorry but your review comments make no sense. You either need to get more familiar with nix and nixpkgs before you start reviewing PRs, or you are simply a troll.
 
-Is this of theoretical relevance only so far, or have you found any real use-cases for it already?
-
-The escaping can always be done manually as well, right? So I'd say we should only introduce a helper function for it once we actually have need for it.
+I am kindly asking you to refrain from further review comments on this PR. If you do continue despite this, I will report you to the moderation team.

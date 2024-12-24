@@ -1,42 +1,27 @@
-From: "seth" <getchoo@tuta.io>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang-tidy-sarif: 0.6.6 -> 0.7.0
-Date: Tue, 24 Dec 2024 05:58:56 +0000
-Message-ID: <367815.patch.f3da7ae5b8a5@nixpkgs.nixlore.dev>
-In-Reply-To: <367815@nixpkgs.nixlore.dev>
-References: <367815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerstation: init at 0.4.2
+Date: Tue, 24 Dec 2024 06:00:31 +0000
+Message-ID: <367781.rc1896428493@nixpkgs.nixlore.dev>
+In-Reply-To: <367781.patch.daaab4b15344@nixpkgs.nixlore.dev>
+References: <367781@nixpkgs.nixlore.dev> <367781.patch.daaab4b15344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367815/commits/f3da7ae5b8a5c4dbca404d0a8732faeee04b8722
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367781#discussion_r1896428493
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/psastras/sarif-rs/releases/tag/clippy-sarif-v0.7.0
-Diff: https://github.com/psastras/sarif-rs/compare/clippy-sarif-v0.6.6...clippy-sarif-v0.7.0
----
- pkgs/by-name/cl/clang-tidy-sarif/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/hardware/powerstation.nix b/nixos/modules/services/hardware/powerstation.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +let
+> +  cfg = config.services.powerstation;
+> +in
+> +{
+> +  options.services.powerstation = {
+> +    enable = lib.mkEnableOption "PowerStation";
+> +    package = lib.mkPackageOption pkgs "powerstation" { };
+> +  };
 
-diff --git a/pkgs/by-name/cl/clang-tidy-sarif/package.nix b/pkgs/by-name/cl/clang-tidy-sarif/package.nix
-index 01a2c1bcfd5e..9043a44350e4 100644
---- a/pkgs/by-name/cl/clang-tidy-sarif/package.nix
-+++ b/pkgs/by-name/cl/clang-tidy-sarif/package.nix
-@@ -7,14 +7,14 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "clang-tidy-sarif";
--  version = "0.6.6";
-+  version = "0.7.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-rZnGueaqK7h8tWwwWacvFBvJwE1li2wN9iB4DJRHJ8U=";
-+    hash = "sha256-DFen1QYQxArNfc0CXNtP0nZEvbCxqTH5KS3q3FcfDPs=";
-   };
- 
--  cargoHash = "sha256-mELx6UGHV+qtL1G3+xvYUaUzZbfMy0dKgai6IqdbT+A=";
-+  cargoHash = "sha256-yMiniPQJz2OKiwhM7OD9111PcjiQ1w3DgSM9hiMCXNs=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Is there a UI for this already or is the user expected to set dbus stuff manually/scripted?

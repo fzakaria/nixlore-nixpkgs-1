@@ -1,28 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-24.05 iteration 7 - 2024-12-24
-Date: Tue, 24 Dec 2024 06:52:10 +0000
-Message-ID: <367831@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python312Packages.werkzeug: 3.0.4 -> 3.0.6
+Date: Tue, 24 Dec 2024 06:52:11 +0000
+Message-ID: <367831.patch.50b920e62d13@nixpkgs.nixlore.dev>
+In-Reply-To: <367831@nixpkgs.nixlore.dev>
+References: <367831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367831/commits/50b920e62d134f9405def9204a7e3442ee89e495
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be the last staging iteration for 24.05.  We only promised to maintain 24.05 until the end of 2024.
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-24.05/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-24.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-24.05 PR: https://github.com/NixOS/nixpkgs/pull/352800
-- - - 
-##### Significant breakages
-(will be edited based on progress)
-
+Changelog: https://werkzeug.palletsprojects.com/en/3.0.x/changes/#version-3-0-5
+https://werkzeug.palletsprojects.com/en/stable/changes/#version-3-0-6
+(cherry picked from commit 0b96d8b9a46a67429bdd757b99431f0378691632)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/367831
-base-commit: d19eb06286da7d91276afccb4ffb2bd85da6f65d
+ pkgs/development/python-modules/werkzeug/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index dbd79284dd6f..5fcf13a5e2d1 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -29,14 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "werkzeug";
+-  version = "3.0.4";
++  version = "3.0.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-NPI3FQayUN9NT4S/57CSHkdiUldiu9k2YUkJ/iXNcwY=";
++    hash = "sha256-qN1Z1N4oynBHGjTLp5vtX37y4Danazqwg1R0JG60H40=";
+   };
+ 
+   build-system = [ flit-core ];

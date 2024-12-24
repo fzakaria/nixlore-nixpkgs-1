@@ -1,31 +1,43 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lrzsz: fix build on gcc14
-Date: Tue, 24 Dec 2024 19:55:46 +0000
-Message-ID: <367989.patch.dfa982d67c83@nixpkgs.nixlore.dev>
-In-Reply-To: <367989@nixpkgs.nixlore.dev>
-References: <367989@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_navidrome_0.53.3_=E2=86=92_0.54.2?=
+Date: Tue, 24 Dec 2024 19:59:41 +0000
+Message-ID: <367990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367989/commits/dfa982d67c8365ca5f9e7efc09443452f7d72b03
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367990
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lr/lrzsz/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Package Information
 
-diff --git a/pkgs/by-name/lr/lrzsz/package.nix b/pkgs/by-name/lr/lrzsz/package.nix
-index 375c485b9e75..4b0d5c79cd76 100644
---- a/pkgs/by-name/lr/lrzsz/package.nix
-+++ b/pkgs/by-name/lr/lrzsz/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--program-transform-name=s/^l//" ];
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration -Wno-error=implicit-int";
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=incompatible-pointer-types";
- 
-   meta = with lib; {
-     homepage = "https://ohse.de/uwe/software/lrzsz.html";
+- Package name: navidrome
+- Latest released version: 0.54.2
+- Current version on the unstable channel: 0.53.3
+- Current version on the stable/release channel: 0.53.3
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@aciceri  
+@squalus
+
+https://github.com/navidrome/navidrome/releases/tag/v0.54.2
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367990

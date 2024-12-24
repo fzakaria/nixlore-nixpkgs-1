@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.velbus-aio: 2024.12.3 -> 2025.1.0
-Date: Tue, 24 Dec 2024 18:02:41 +0000
-Message-ID: <364898.c2561326029@nixpkgs.nixlore.dev>
-In-Reply-To: <364898@nixpkgs.nixlore.dev>
-References: <364898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] services.mysqlBackup: add option to change compression algorithm
+Date: Tue, 24 Dec 2024 22:33:39 +0000
+Message-ID: <364630.c2561476340@nixpkgs.nixlore.dev>
+In-Reply-To: <364630@nixpkgs.nixlore.dev>
+References: <364630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364898#issuecomment-2561326029
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364630#issuecomment-2561476340
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test is still failing.
+ok since it looks like the diff is to complicated I'll split it ... ito 3 commits and refactor it a bit

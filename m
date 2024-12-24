@@ -1,34 +1,15 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencorsairlink: fix build with GCC 14
-Date: Tue, 24 Dec 2024 10:57:46 +0000
-Message-ID: <367878.patch.9854b44c20fb@nixpkgs.nixlore.dev>
-In-Reply-To: <367878@nixpkgs.nixlore.dev>
-References: <367878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/periodic-merge: merge merge-base into haskell-updates
+Date: Tue, 24 Dec 2024 11:02:13 +0000
+Message-ID: <367709.c2560992982@nixpkgs.nixlore.dev>
+In-Reply-To: <367709@nixpkgs.nixlore.dev>
+References: <367709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367878/commits/9854b44c20fb4513cea66f44aaa8d2018b4b6d01
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367709#issuecomment-2560992982
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/by-name/op/opencorsairlink/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/op/opencorsairlink/package.nix b/pkgs/by-name/op/opencorsairlink/package.nix
-index 7df0acba7b86..d4add4a0e6f4 100644
---- a/pkgs/by-name/op/opencorsairlink/package.nix
-+++ b/pkgs/by-name/op/opencorsairlink/package.nix
-@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1nizicl0mc9pslc6065mnrs0fnn8sh7ca8iiw7w9ix57zrhabpld";
-   };
- 
-+  # Fix GCC 14 build.
-+  # from incompatible pointer type [-Wincompatible-pointer-types]
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+
-   patches = [
-     # Pull upstream fix for -fno-common toolchain
-     (fetchpatch {
+@vcunat It *should* be fine, I agree. I had some problems with the current PR, but maybe that was mostly cases of the base reference not updating when staging was pushed when haskell-updates was already ahead which should never happen with this.

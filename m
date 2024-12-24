@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwuzla: 0.6.1 -> 0.7.0
-Date: Tue, 24 Dec 2024 20:57:02 +0000
-Message-ID: <367999.patch.20fbe9ecfdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <367999@nixpkgs.nixlore.dev>
-References: <367999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: Only install useful binaries in package
+Date: Tue, 24 Dec 2024 21:04:52 +0000
+Message-ID: <367657.merged.1735074292@nixpkgs.nixlore.dev>
+In-Reply-To: <367657@nixpkgs.nixlore.dev>
+References: <367657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367999/commits/20fbe9ecfdbdef1648bc3e9ba0b80aea0ea0b882
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367657
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwuzla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bi/bitwuzla/package.nix b/pkgs/by-name/bi/bitwuzla/package.nix
-index 2f797610eae6..4c3a3b718727 100644
---- a/pkgs/by-name/bi/bitwuzla/package.nix
-+++ b/pkgs/by-name/bi/bitwuzla/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bitwuzla";
--  version = "0.6.1";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwuzla";
-     repo = "bitwuzla";
-     rev = finalAttrs.version;
--    hash = "sha256-auW+YeUCpl7SzVAMTyHxrWh6ShwElq6wTEP7Qf2M7jk=";
-+    hash = "sha256-S8CtK8WEehUdOoqOmu5KnoqHFpCGrYWjZKv1st4M7bo=";
-   };
- 
-   strictDeps = true;
+Merged into master as 2250bc26d86f781da0af099153324c42de4313db.

@@ -1,47 +1,190 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ubports-click: Bump, modernise, fix GCC 14 compat
-Date: Tue, 24 Dec 2024 10:30:07 +0000
-Message-ID: <367871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ubports-click: unstable-2023-02-22 -> 0.5.2
+Date: Tue, 24 Dec 2024 10:30:08 +0000
+Message-ID: <367871.patch.1077e452bcd6@nixpkgs.nixlore.dev>
+In-Reply-To: <367871@nixpkgs.nixlore.dev>
+References: <367871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367871/commits/1077e452bcd6a2bc09f5e64cef9259c2577b0db5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC bump to 14 made the build fail on Hydra. Fixing this by updating & pulling in a patch, and taking the chance to modernise this abit.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/click/dbus-test-runner.patch        | 23 ------
+ pkgs/development/tools/click/default.nix      | 82 +++++++++++++++++--
+ 2 files changed, 73 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/tools/click/dbus-test-runner.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367871
-base-commit: 631ac7fa28a6c7cc0e0d9aa75fa02828727a3ee4
+diff --git a/pkgs/development/tools/click/dbus-test-runner.patch b/pkgs/development/tools/click/dbus-test-runner.patch
+deleted file mode 100644
+index c705cf99aa7c..000000000000
+--- a/pkgs/development/tools/click/dbus-test-runner.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-diff --git a/click_package/Makefile.am b/click_package/Makefile.am
+-index 4981d74..9df9e79 100644
+---- a/click_package/Makefile.am
+-+++ b/click_package/Makefile.am
+-@@ -1,5 +1,3 @@
+--SUBDIRS = tests
+--
+- noinst_SCRIPTS = paths.py
+- CLEANFILES = $(noinst_SCRIPTS)
+- 
+-diff --git a/configure.ac b/configure.ac
+-index 8f4dc9e..adbd366 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -52,8 +52,6 @@ PKG_CHECK_MODULES([SERVICE], [
+- AC_SUBST([SERVICE_CFLAGS])
+- AC_SUBST([SERVICE_LIBS])
+- 
+--AC_CHECK_PROG(DBUS_TEST_RUNNER_CHECK,dbus-test-runner,yes)
+--AS_IF([test "${DBUS_TEST_RUNNER_CHECK}" != "yes"], [AC_MSG_ERROR([dbus-test-runner not found])])
+- AC_CHECK_PROG(GDBUS_CHECK,gdbus,yes)
+- AS_IF([test "${GDBUS_CHECK}" != "yes"], [AC_MSG_ERROR([gdbus (glib) not found])])
+- 
+diff --git a/pkgs/development/tools/click/default.nix b/pkgs/development/tools/click/default.nix
+index 97950147254c..a2f66c4d8fca 100644
+--- a/pkgs/development/tools/click/default.nix
++++ b/pkgs/development/tools/click/default.nix
+@@ -1,9 +1,16 @@
+ {
+   lib,
+   fetchFromGitLab,
++  fetchpatch,
++  stdenv,
+   buildPythonApplication,
+   autoreconfHook,
++  dbus,
++  dbus-test-runner,
++  dpkg,
++  glib,
+   python-debian,
++  python-apt,
+   perl,
+   vala,
+   pkg-config,
+@@ -13,26 +20,34 @@
+   gobject-introspection,
+   getopt,
+   setuptools,
++  six,
+   pygobject3,
++  unittestCheckHook,
+   wrapGAppsHook3,
+ }:
+ 
+-buildPythonApplication {
++buildPythonApplication rec {
+   pname = "click";
+-  version = "unstable-2023-02-22";
++  version = "0.5.2";
+   format = "other";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/click";
+-    rev = "aaf2735e8e6cbeaf2e429c70136733513a81718a";
+-    hash = "sha256-pNu995/w3tbz15QQVdVYBnWnAoZmqWj1DN/5PZZ0iZw=";
++    rev = version;
++    hash = "sha256-AV3n6tghvpV/6Ew6Lokf8QAGBIMbHFAnp6G4pefVn+8=";
+   };
+ 
+   postPatch = ''
+     # These should be proper Requires, using the header needs their headers
+     substituteInPlace lib/click/click-*.pc.in \
+-      --replace 'Requires.private' 'Requires'
++      --replace-fail 'Requires.private' 'Requires'
++
++    # Don't completely override PKG_CONFIG_PATH
++    substituteInPlace click_package/tests/Makefile.am \
++      --replace-fail 'PKG_CONFIG_PATH=$(top_builddir)/lib/click' 'PKG_CONFIG_PATH=$(top_builddir)/lib/click:$(PKG_CONFIG_PATH)'
++
++    patchShebangs bin/click
+   '';
+ 
+   configureFlags = [
+@@ -51,8 +66,15 @@ buildPythonApplication {
+     export PYTHON_INSTALL_FLAGS="--prefix=$out"
+   '';
+ 
++  strictDeps = true;
++
++  pkgsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
++    dbus-test-runner # Always checking for this
+     perl
+     pkg-config
+     gobject-introspection
+@@ -61,17 +83,59 @@ buildPythonApplication {
+     wrapGAppsHook3
+   ];
+ 
+-  # Tests were omitted for time constraint reasons
+-  doCheck = false;
++  nativeCheckInputs = [
++    dbus
++    dpkg
++    unittestCheckHook
++  ];
++
++  checkInputs = [
++    python-apt
++    six
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  preCheck = ''
++    export HOME=$TMP
++
++    # tests recompile some files for loaded predefines, doesn't use any optimisation level for it
++    # makes test output harder to read, so make the warning go away
++    export NIX_CFLAGS_COMPILE+=" -U_FORTIFY_SOURCE"
++
++    for path in $disabledTestPaths; do
++      rm -v $path
++    done
++  '';
++
++  disabledTestPaths = [
++    # From apt: Unable to determine a suitable packaging system type
++    "click_package/tests/integration/test_signatures.py"
++    "click_package/tests/test_build.py"
++    "click_package/tests/test_install.py"
++    "click_package/tests/test_scripts.py"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+   patches = [
+-    # dbus-test-runner not packaged yet, otherwise build-time dependency even when not running tests
+-    ./dbus-test-runner.patch
++    # Remove when version > 0.5.2
++    (fetchpatch {
++      name = "0001-click-fix-Wimplicit-function-declaration.patch";
++      url = "https://gitlab.com/ubports/development/core/click/-/commit/8f654978a12e6f9a0b6ff64296ec5565e3ff5cd0.patch";
++      hash = "sha256-kio+DdtuagUNYEosyQY3q3H+dJM3cLQRW9wUKUcpUTY=";
++    })
++
++    # Remove when version > 0.5.2
++    (fetchpatch {
++      name = "0002-click-Add-uid_t-and-gid_t-to-the-ctypes-_typemap.patch";
++      url = "https://gitlab.com/ubports/development/core/click/-/commit/cbcd23b08b02fa122434e1edd69c2b3dcb6a8793.patch";
++      hash = "sha256-QaWRhxO61wAzULVqPLdJrLuBCr3+NhKmQlEPuYq843I=";
++    })
+   ];
+ 
+   buildInputs = [
++    glib
+     libgee
+     json-glib
+     properties-cpp

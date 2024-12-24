@@ -1,21 +1,15 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "jkoking" <jkoking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chime: init at 0.7-unstable-2023-03-06
-Date: Tue, 24 Dec 2024 01:44:02 +0000
-Message-ID: <367491.c2560521481@nixpkgs.nixlore.dev>
-In-Reply-To: <367491@nixpkgs.nixlore.dev>
-References: <367491@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs Version of prismlauncher can't see libraries located in The mods directory
+Date: Tue, 24 Dec 2024 01:44:58 +0000
+Message-ID: <367452.c2560521988@nixpkgs.nixlore.dev>
+In-Reply-To: <367452@nixpkgs.nixlore.dev>
+References: <367452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367491#issuecomment-2560521481
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367452#issuecomment-2560521988
+X-GitHub-Login: jkoking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW what a cool piece of software you got here.
-> 
-> Just tested it locally on my x86_64-linux machine and works very well.
-> 
-> I'm wondering if I could bring the sounds of Windows XP there 🤔.
-
-Yeah, it is cool!
+Thank you for your assistance. I completely misunderstood how nix-dl works. For anyone who needs to figure out what darevations provide, which libraries [nix-index](https://github.com/nix-community/nix-index) is incredibly useful.  `nix-locate --top-level -w  file_name`

@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.21.6 -> 1.21.8
-Date: Tue, 24 Dec 2024 09:51:11 +0000
-Message-ID: <367865.patch.7cf7b909de9f@nixpkgs.nixlore.dev>
-In-Reply-To: <367865@nixpkgs.nixlore.dev>
-References: <367865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/k3s: use same k3s package in multi-node test
+Date: Tue, 24 Dec 2024 09:55:44 +0000
+Message-ID: <367862.c2560924434@nixpkgs.nixlore.dev>
+In-Reply-To: <367862@nixpkgs.nixlore.dev>
+References: <367862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367865/commits/7cf7b909de9f430c5ae46a37442e974637e69fe6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367862#issuecomment-2560924434
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This should be backported because it fixes a violation of the kubernetes version skew policy in the multi node test. The violation causes the test to be very flaky (it fails almost every time) with recent k3s/kubelet versions. See https://github.com/NixOS/nixpkgs/pull/352182, https://github.com/NixOS/nixpkgs/issues/354211 and https://github.com/NixOS/nixpkgs/pull/355964 for further information.
 
-diff --git a/pkgs/servers/mail/mailpit/source.nix b/pkgs/servers/mail/mailpit/source.nix
-index 1f9d34ecc146..b8c1f71cf67a 100644
---- a/pkgs/servers/mail/mailpit/source.nix
-+++ b/pkgs/servers/mail/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.21.6";
--  hash = "sha256-jQiHEycXTuP8+T0ArCyyNtBOiB6wH842+eLlXrO5ZEw=";
--  npmDepsHash = "sha256-FxPkqhgVRvf/UpDjaj/CrVGjSuDZ31lazThHTHGY/tM=";
--  vendorHash = "sha256-teiOrfPCbPzWL5XGgmO9ZWEem7LPkxBwayrovMH15jk=";
-+  version = "1.21.8";
-+  hash = "sha256-zTVjjd/XmxfVJpQdaFsIl6vDlzU1Hf7szHpnZJBwV3Y=";
-+  npmDepsHash = "sha256-uUzlWReyvCYYTFoPRd6DDUHEPbty99OLmfH4CEVmzU4=";
-+  vendorHash = "sha256-Rxavu9cu5tU4+SQmjh1O8NuLHJFnrcjN75bDYw3FY5Y=";
- }
+Currently, the multi node test fails for k3s backports due to this, see https://github.com/NixOS/nixpkgs/pull/367661 and https://github.com/NixOS/nixpkgs/pull/367660
+
+@NixOS/k3s

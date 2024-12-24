@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bosh-cli: 7.8.2 -> 7.8.5
-Date: Tue, 24 Dec 2024 05:17:58 +0000
-Message-ID: <367808.patch.ed0277da033d@nixpkgs.nixlore.dev>
-In-Reply-To: <367808@nixpkgs.nixlore.dev>
-References: <367808@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Slow dynamic linker resolution of shared libraries
+Date: Tue, 24 Dec 2024 05:24:54 +0000
+Message-ID: <367683.c2560670686@nixpkgs.nixlore.dev>
+In-Reply-To: <367683@nixpkgs.nixlore.dev>
+References: <367683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367808/commits/ed0277da033d319596b4a3431532741b0def4c02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367683#issuecomment-2560670686
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bosh-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thanks for pinging me ! Have you read <#24844> already ? Le 23 décembre 2024 18:34:09 GMT+01:00, "Mihai-Drosi Câju" ***@***.***> a écrit :
+> […](#)
+> Pinging @layus and @Mic92 for comments. -- Reply to this email directly or view it on GitHub: [#367683 (comment)](https://github.com/NixOS/nixpkgs/issues/367683#issuecomment-2560075634) You are receiving this because you were mentioned. Message ID: ***@***.***>
 
-diff --git a/pkgs/by-name/bo/bosh-cli/package.nix b/pkgs/by-name/bo/bosh-cli/package.nix
-index 15e88ef060f1..5e6d47469772 100644
---- a/pkgs/by-name/bo/bosh-cli/package.nix
-+++ b/pkgs/by-name/bo/bosh-cli/package.nix
-@@ -9,13 +9,13 @@
- buildGoModule rec {
-   pname = "bosh-cli";
- 
--  version = "7.8.2";
-+  version = "7.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ABoqJr2HDhox1ylTvAf5sQkYYzEWAnmXWavw0jXrRgo=";
-+    sha256 = "sha256-8uxl8h7EAhLo4BMLPbtQdxK5kNe9fv1PbViBELJZXKY=";
-   };
-   vendorHash = null;
- 
+I've just went through it. Sorry that I didn't check if this bug existed already. I got annoyed that Serpent OS used ldconfig and we didn't. I did not check if their implementation did anything innovative. But... knowing them, I guess it was a horrible hack.

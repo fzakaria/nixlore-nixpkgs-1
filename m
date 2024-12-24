@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fzf-lua: migrate to buildNeovimPlugin
+Subject: [PATCH 0/1] [Backport release-24.11] microsoft-edge: 131.0.2903.86 -> 131.0.2903.112
 Date: Tue, 24 Dec 2024 01:13:19 +0000
-Message-ID: <367778.r2521319559@nixpkgs.nixlore.dev>
-In-Reply-To: <367778@nixpkgs.nixlore.dev>
-References: <367778@nixpkgs.nixlore.dev>
+Message-ID: <367779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367778#pullrequestreview-2521319559
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #367565.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367779
+base-commit: 6c90912761c43e22b6fb000025ab96dd31c971ff

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvc5: add patches for CVE-2024-37794 & CVE-2024-37795
-Date: Sun, 22 Dec 2024 12:27:22 +0000
-Message-ID: <335628.closed.1734870442@nixpkgs.nixlore.dev>
-In-Reply-To: <335628@nixpkgs.nixlore.dev>
-References: <335628@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gitbutler_0.12.16_=E2=86=92_0.12.20?=
+Date: Tue, 24 Dec 2024 13:16:27 +0000
+Message-ID: <335875.closed.1735046187@nixpkgs.nixlore.dev>
+In-Reply-To: <335875@nixpkgs.nixlore.dev>
+References: <335875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335628
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335875
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

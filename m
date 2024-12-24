@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gns3-{gui,server}: 2.2.50 -> 2.2.51
-Date: Tue, 24 Dec 2024 07:18:49 +0000
-Message-ID: <356889.merged.1735024729@nixpkgs.nixlore.dev>
-In-Reply-To: <356889@nixpkgs.nixlore.dev>
-References: <356889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gnuradio3_8: remove
+Date: Tue, 24 Dec 2024 08:28:29 +0000
+Message-ID: <356976.rc1896536384@nixpkgs.nixlore.dev>
+In-Reply-To: <356976.patch.9fb5c8cec93a@nixpkgs.nixlore.dev>
+References: <356976@nixpkgs.nixlore.dev> <356976.patch.9fb5c8cec93a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356889
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356976#discussion_r1896536384
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a4ff5b3abc3ac5938546385785af05cdc7fd9dc.
+> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+> @@ -21,7 +20,7 @@
+>  , libjack2
+>  , libiio
+>  , libad9361
+> -, CoreAudio
+> +, apple-sdk
+
+```suggestion
+```

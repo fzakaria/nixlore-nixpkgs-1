@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-anywhere: 1.5.0 -> 1.6.0
-Date: Tue, 24 Dec 2024 13:44:00 +0000
-Message-ID: <367919.patch.446b013ec787@nixpkgs.nixlore.dev>
-In-Reply-To: <367919@nixpkgs.nixlore.dev>
-References: <367919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: use stdenv.hostPlatform.emulator to generate the shell completion unconditionally
+Date: Tue, 24 Dec 2024 13:44:29 +0000
+Message-ID: <367851.r2521977203@nixpkgs.nixlore.dev>
+In-Reply-To: <367851@nixpkgs.nixlore.dev>
+References: <367851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367919/commits/446b013ec787228fe8d8ae04c76788812b54ec13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367851#pullrequestreview-2521977203
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-anywhere/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nixos-anywhere/package.nix b/pkgs/by-name/ni/nixos-anywhere/package.nix
-index 051992de6746..a9d60383bad4 100644
---- a/pkgs/by-name/ni/nixos-anywhere/package.nix
-+++ b/pkgs/by-name/ni/nixos-anywhere/package.nix
-@@ -31,12 +31,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nixos-anywhere";
--  version = "1.5.0";
-+  version = "1.6.0";
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nixos-anywhere";
-     rev = finalAttrs.version;
--    hash = "sha256-LrCxIU6laEf4JD1QtOBNr+PASY6CbNPpUrjLIUizt+Y=";
-+    hash = "sha256-aoTJqEImmpgsol+TyDASuyHW6tuL7NIS8gusUJ/kxyk=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   installPhase = ''
+Reviewed-by: drupol <drupol@users.noreply.github.com>

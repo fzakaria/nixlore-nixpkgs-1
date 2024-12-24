@@ -1,27 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Tue, 24 Dec 2024 14:10:23 +0000
-Message-ID: <367229.rc1896779385@nixpkgs.nixlore.dev>
-In-Reply-To: <367229.rc1896535375@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev> <367229.rc1896535375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdlfmt: 0.0.6 -> 0.0.8
+Date: Tue, 24 Dec 2024 14:11:45 +0000
+Message-ID: <367521.merged.1735049505@nixpkgs.nixlore.dev>
+In-Reply-To: <367521@nixpkgs.nixlore.dev>
+References: <367521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1896779385
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367521
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -141,9 +148,9 @@ let
-> [...]
->  
-> -  fish = stdenv.mkDerivation rec {
-> +  fish = stdenv.mkDerivation (finalAttrs: {
->      pname = "fish";
-> -    version = "3.7.1";
-> +    version = "4.0b1";
->  
->      src = fetchurl {
-
-Yeah, I'll have a look at that
+Merged into master as aa87441e73b2c084943f294a72221fe276048620.

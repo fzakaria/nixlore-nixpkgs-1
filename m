@@ -1,59 +1,16 @@
-From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
+From: "stellessia" <stellessia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] authentik.outposts.proxy: init at 2024.12.1
-Date: Tue, 24 Dec 2024 12:47:36 +0000
-Message-ID: <367905.patch.4afc56690a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <367905@nixpkgs.nixlore.dev>
-References: <367905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] materialgram: 5.7.0.1 -> 5.9.0.1
+Date: Tue, 24 Dec 2024 12:48:54 +0000
+Message-ID: <367903.c2561094715@nixpkgs.nixlore.dev>
+In-Reply-To: <367903@nixpkgs.nixlore.dev>
+References: <367903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367905/commits/4afc56690a4a6b898b75be57d4d51a7bdc662562
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367903#issuecomment-2561094715
+X-GitHub-Login: stellessia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 813e4811fdcce384123956a505bb310dbe2854ee)
----
- pkgs/by-name/au/authentik/outposts.nix |  1 +
- pkgs/by-name/au/authentik/proxy.nix    | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/au/authentik/proxy.nix
-
-diff --git a/pkgs/by-name/au/authentik/outposts.nix b/pkgs/by-name/au/authentik/outposts.nix
-index f1d5181609ad..b251368a2869 100644
---- a/pkgs/by-name/au/authentik/outposts.nix
-+++ b/pkgs/by-name/au/authentik/outposts.nix
-@@ -1,5 +1,6 @@
- { callPackage }:
- {
-   ldap = callPackage ./ldap.nix { };
-+  proxy = callPackage ./proxy.nix { };
-   radius = callPackage ./radius.nix { };
- }
-diff --git a/pkgs/by-name/au/authentik/proxy.nix b/pkgs/by-name/au/authentik/proxy.nix
-new file mode 100644
-index 000000000000..a11adf539aa0
---- /dev/null
-+++ b/pkgs/by-name/au/authentik/proxy.nix
-@@ -0,0 +1,21 @@
-+{
-+  buildGoModule,
-+  authentik,
-+}:
-+
-+buildGoModule {
-+  pname = "authentik-proxy-outpost";
-+  inherit (authentik) version src;
-+
-+  vendorHash = "sha256-FyRTPs2xfostV2x03IjrxEYBSrsZwnuPn+oHyQq1Kq0=";
-+
-+  env.CGO_ENABLED = 0;
-+
-+  subPackages = [ "cmd/proxy" ];
-+
-+  meta = authentik.meta // {
-+    description = "Authentik proxy outpost which is used for HTTP reverse proxy authentication";
-+    homepage = "https://goauthentik.io/docs/providers/proxy/";
-+    mainProgram = "proxy";
-+  };
-+}
+This time I'm not taking any selfie and just showing that it actually works. Also, I was compiling it with nix-build instead of nix-review because I forgot about it :trollface:. By the way, I added myself as a maintainer because oluceps and Aleksana often can't update materialgram right in time due to various reasons
+![Screenshot_20241224_134233](https://github.com/user-attachments/assets/ba219edb-c4df-4ff8-a0e1-5db92ac4bfbf)

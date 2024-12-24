@@ -1,31 +1,110 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lua-language-server-3.13.4
-Date: Tue, 24 Dec 2024 17:26:47 +0000
-Message-ID: <367960.c2561306539@nixpkgs.nixlore.dev>
-In-Reply-To: <367960@nixpkgs.nixlore.dev>
-References: <367960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.langchain: fix build - disable some test paths
+Date: Tue, 24 Dec 2024 17:27:16 +0000
+Message-ID: <367958.c2561306769@nixpkgs.nixlore.dev>
+In-Reply-To: <367958@nixpkgs.nixlore.dev>
+References: <367958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367960#issuecomment-2561306539
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367958#issuecomment-2561306769
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-index 3f9af92410de..a3f71e4653c4 100644
---- a/pkgs/by-name/lu/lua-language-server/package.nix
-+++ b/pkgs/by-name/lu/lua-language-server/package.nix
-@@ -47,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
-       substituteInPlace 3rd/bee.lua/test/test.lua \
-         --replace-fail 'require "test_filewatch"' ""
- 
-+      # hack for compiling the old vendored fmt libraries with clang
-+      # error: std::copy is not in namespace std;
-+      sed -i 1i'#include <memory>' $(find 3rd -name color.h)
-+
-       # flaky tests on linux
-       # https://github.com/LuaLS/lua-language-server/issues/2926
-       substituteInPlace test/tclient/init.lua \
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367958`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  :x: 6 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+
+  :white_check_mark: 4 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.langchain
+- python312Packages.langchain.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+
+  :white_check_mark: 4 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.langchain
+- python312Packages.langchain.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+
+  :white_check_mark: 4 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.langchain
+- python312Packages.langchain.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  :x: 10 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain.dist

@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libgit2
-Date: Tue, 24 Dec 2024 14:40:46 +0000
-Message-ID: <367930.c2561195051@nixpkgs.nixlore.dev>
-In-Reply-To: <367930@nixpkgs.nixlore.dev>
-References: <367930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipmi: fix build with GCC14
+Date: Tue, 24 Dec 2024 14:43:18 +0000
+Message-ID: <367923.rc1896800739@nixpkgs.nixlore.dev>
+In-Reply-To: <367923.rc1896787656@nixpkgs.nixlore.dev>
+References: <367923@nixpkgs.nixlore.dev> <367923.rc1896787656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367930#issuecomment-2561195051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367923#discussion_r1896800739
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably due to the clang update. Please send patches, I don't have a darwin.
+> diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
+> @@ -30,6 +30,9 @@ stdenv.mkDerivation rec {
+>      "ac_cv_file__dev_random=true"
+>    ];
+>  
+> +  # Fix GCC 14 build.
+
+thanks!

@@ -1,15 +1,26 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuba: 0.9.0 -> 0.9.1
-Date: Tue, 24 Dec 2024 06:19:37 +0000
-Message-ID: <367818.c2560712825@nixpkgs.nixlore.dev>
-In-Reply-To: <367818@nixpkgs.nixlore.dev>
-References: <367818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2024.11.309 -> 2024.12.554
+Date: Tue, 24 Dec 2024 06:20:24 +0000
+Message-ID: <367817.c2560713450@nixpkgs.nixlore.dev>
+In-Reply-To: <367817@nixpkgs.nixlore.dev>
+References: <367817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367818#issuecomment-2560712825
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367817#issuecomment-2560713450
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tuba tuba.passthru.tests
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367817`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp

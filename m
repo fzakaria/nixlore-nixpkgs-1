@@ -1,12 +1,12 @@
 From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Tue, 24 Dec 2024 01:28:42 +0000
-Message-ID: <348390.rc1896265606@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 01:37:44 +0000
+Message-ID: <348390.rc1896270665@nixpkgs.nixlore.dev>
 In-Reply-To: <348390.rc1896198340@nixpkgs.nixlore.dev>
 References: <348390@nixpkgs.nixlore.dev> <348390.rc1896198340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896265606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896270665
 X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,5 @@ Content-Transfer-Encoding: 8bit
 >      aspnetcore_version=$(jq -r '."aspnetcore-runtime".version' <<< "$release_content")
 > +    windowsdesktop_version=$(jq -r '."windowsdesktop".version' <<< "$release_content")
 
-I don't think a .NET release can be changed after it was published? So as long as we are checking the release verson, we should be fine.
-But looks like actually we aren't. The update script compares `$major_minor_patch` (which comes from `release-version`/`latest-release`) to `runtime_${major_minor_underscore}.version`, and technically the release version can differ from the runtime version.
+Never mind, they do straight up update existing releases and even change the date on them: https://github.com/dotnet/core/commit/a1400df8e678789e5295fb213366c6e1bec2a6f4#diff-72ae7001824195831a84fc7729d796c6681825b1ddaf75bea115095deb098f4a
+So I guess we should version check all components, including aspnetcore, runtime and all sdk bands.

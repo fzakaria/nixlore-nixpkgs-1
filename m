@@ -1,322 +1,48 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ubports-click: Get rid of externally-supplied self
-Date: Tue, 24 Dec 2024 10:30:12 +0000
-Message-ID: <367871.patch.5f3da539cccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] ubports-click: nixfmt
+Date: Tue, 24 Dec 2024 10:30:13 +0000
+Message-ID: <367871.patch.dba1cb7d78c8@nixpkgs.nixlore.dev>
 In-Reply-To: <367871@nixpkgs.nixlore.dev>
 References: <367871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367871/commits/5f3da539cccb91cb0966767fb8b16a424015011c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367871/commits/dba1cb7d78c8c6cca892b070166502bc9e5888a0
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ub/ubports-click/package.nix | 283 +++++++++++-----------
- 1 file changed, 144 insertions(+), 139 deletions(-)
+ pkgs/by-name/ub/ubports-click/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ub/ubports-click/package.nix b/pkgs/by-name/ub/ubports-click/package.nix
-index f00b1a302597..7cf007b91f9e 100644
+index 7cf007b91f9e..c6597596e206 100644
 --- a/pkgs/by-name/ub/ubports-click/package.nix
 +++ b/pkgs/by-name/ub/ubports-click/package.nix
-@@ -5,7 +5,6 @@
-   lib,
-   stdenv,
-   testers,
--  ubports-click,
-   autoreconfHook,
-   dbus,
-   dbus-test-runner,
-@@ -23,147 +22,153 @@
-   wrapGAppsHook3,
- }:
- 
--python3Packages.buildPythonApplication rec {
--  pname = "click";
--  version = "0.5.2";
--  format = "other";
-+let
-+  self = python3Packages.buildPythonApplication rec {
-+    pname = "click";
-+    version = "0.5.2";
-+    format = "other";
-+
-+    src = fetchFromGitLab {
-+      owner = "ubports";
-+      repo = "development/core/click";
-+      rev = version;
-+      hash = "sha256-AV3n6tghvpV/6Ew6Lokf8QAGBIMbHFAnp6G4pefVn+8=";
-+    };
- 
--  src = fetchFromGitLab {
--    owner = "ubports";
--    repo = "development/core/click";
--    rev = version;
--    hash = "sha256-AV3n6tghvpV/6Ew6Lokf8QAGBIMbHFAnp6G4pefVn+8=";
--  };
-+    patches = [
-+      # Remove when version > 0.5.2
-+      (fetchpatch {
-+        name = "0001-click-fix-Wimplicit-function-declaration.patch";
-+        url = "https://gitlab.com/ubports/development/core/click/-/commit/8f654978a12e6f9a0b6ff64296ec5565e3ff5cd0.patch";
-+        hash = "sha256-kio+DdtuagUNYEosyQY3q3H+dJM3cLQRW9wUKUcpUTY=";
-+      })
-+
-+      # Remove when version > 0.5.2
-+      (fetchpatch {
-+        name = "0002-click-Add-uid_t-and-gid_t-to-the-ctypes-_typemap.patch";
-+        url = "https://gitlab.com/ubports/development/core/click/-/commit/cbcd23b08b02fa122434e1edd69c2b3dcb6a8793.patch";
-+        hash = "sha256-QaWRhxO61wAzULVqPLdJrLuBCr3+NhKmQlEPuYq843I=";
-+      })
-+    ];
- 
--  patches = [
--    # Remove when version > 0.5.2
--    (fetchpatch {
--      name = "0001-click-fix-Wimplicit-function-declaration.patch";
--      url = "https://gitlab.com/ubports/development/core/click/-/commit/8f654978a12e6f9a0b6ff64296ec5565e3ff5cd0.patch";
--      hash = "sha256-kio+DdtuagUNYEosyQY3q3H+dJM3cLQRW9wUKUcpUTY=";
--    })
--
--    # Remove when version > 0.5.2
--    (fetchpatch {
--      name = "0002-click-Add-uid_t-and-gid_t-to-the-ctypes-_typemap.patch";
--      url = "https://gitlab.com/ubports/development/core/click/-/commit/cbcd23b08b02fa122434e1edd69c2b3dcb6a8793.patch";
--      hash = "sha256-QaWRhxO61wAzULVqPLdJrLuBCr3+NhKmQlEPuYq843I=";
--    })
--  ];
--
--  postPatch = ''
--    # These should be proper Requires, using the header needs their headers
--    substituteInPlace lib/click/click-*.pc.in \
--      --replace-fail 'Requires.private' 'Requires'
--
--    # Don't completely override PKG_CONFIG_PATH
--    substituteInPlace click_package/tests/Makefile.am \
--      --replace-fail 'PKG_CONFIG_PATH=$(top_builddir)/lib/click' 'PKG_CONFIG_PATH=$(top_builddir)/lib/click:$(PKG_CONFIG_PATH)'
--
--    patchShebangs bin/click
--  '';
--
--  strictDeps = true;
--
--  pkgsBuildBuild = [
--    pkg-config
--  ];
--
--  nativeBuildInputs = [
--    autoreconfHook
--    dbus-test-runner # Always checking for this
--    getopt
--    gobject-introspection
--    perl
--    pkg-config
--    vala
--    wrapGAppsHook3
--  ];
--
--  buildInputs = [
--    glib
--    json-glib
--    libgee
--    properties-cpp
--  ];
--
--  propagatedBuildInputs = with python3Packages; [
--    python-debian
--    pygobject3
--    setuptools
--  ];
--
--  nativeCheckInputs = [
--    dbus
--    dpkg
--    python3Packages.unittestCheckHook
--  ];
--
--  checkInputs = with python3Packages; [
--    python-apt
--    six
--  ];
--
--  preConfigure = ''
--    export click_cv_perl_vendorlib=$out/${perl.libPrefix}
--    export PYTHON_INSTALL_FLAGS="--prefix=$out"
--  '';
--
--  configureFlags = [
--    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
--    "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
--  ];
--
--  enableParallelBuilding = true;
--
--  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
--
--  disabledTestPaths = [
--    # From apt: Unable to determine a suitable packaging system type
--    "click_package/tests/integration/test_signatures.py"
--    "click_package/tests/test_build.py"
--    "click_package/tests/test_install.py"
--    "click_package/tests/test_scripts.py"
--  ];
--
--  preCheck = ''
--    export HOME=$TMP
--
--    # tests recompile some files for loaded predefines, doesn't use any optimisation level for it
--    # makes test output harder to read, so make the warning go away
--    export NIX_CFLAGS_COMPILE+=" -U_FORTIFY_SOURCE"
--
--    # Haven'tbeen able to get them excluded via disabledTest{s,Paths}, just deleting them
--    for path in $disabledTestPaths; do
--      rm -v $path
--    done
--  '';
--
--  preFixup = ''
--    makeWrapperArgs+=(
--      --prefix LD_LIBRARY_PATH : "$out/lib"
--    )
--  '';
--
--  passthru = {
--    tests.pkg-config = testers.hasPkgConfigModules {
--      package = ubports-click;
--    };
--    updateScript = gitUpdater { };
--  };
-+    postPatch = ''
-+      # These should be proper Requires, using the header needs their headers
-+      substituteInPlace lib/click/click-*.pc.in \
-+        --replace-fail 'Requires.private' 'Requires'
-+
-+      # Don't completely override PKG_CONFIG_PATH
-+      substituteInPlace click_package/tests/Makefile.am \
-+        --replace-fail 'PKG_CONFIG_PATH=$(top_builddir)/lib/click' 'PKG_CONFIG_PATH=$(top_builddir)/lib/click:$(PKG_CONFIG_PATH)'
-+
-+      patchShebangs bin/click
-+    '';
-+
-+    strictDeps = true;
-+
-+    pkgsBuildBuild = [
-+      pkg-config
-+    ];
-+
-+    nativeBuildInputs = [
-+      autoreconfHook
-+      dbus-test-runner # Always checking for this
-+      getopt
-+      gobject-introspection
-+      perl
-+      pkg-config
-+      vala
-+      wrapGAppsHook3
-+    ];
-+
-+    buildInputs = [
-+      glib
-+      json-glib
-+      libgee
-+      properties-cpp
-+    ];
-+
-+    propagatedBuildInputs = with python3Packages; [
-+      python-debian
-+      pygobject3
-+      setuptools
-+    ];
-+
-+    nativeCheckInputs = [
-+      dbus
-+      dpkg
-+      python3Packages.unittestCheckHook
-+    ];
- 
--  meta = {
--    description = "Tool to build click packages, mainly used for Ubuntu Touch";
--    homepage = "https://gitlab.com/ubports/development/core/click";
--    changelog = "https://gitlab.com/ubports/development/core/click/-/blob/${version}/ChangeLog";
--    license = lib.licenses.gpl3Only;
--    mainProgram = "click";
--    maintainers = with lib.maintainers; [
--      ilyakooo0
--    ] ++ lib.teams.lomiri.members;
--    platforms = lib.platforms.linux;
--    pkgConfigModules = [
--      "click-0.4"
-+    checkInputs = with python3Packages; [
-+      python-apt
-+      six
-     ];
-+
-+    preConfigure = ''
-+      export click_cv_perl_vendorlib=$out/${perl.libPrefix}
-+      export PYTHON_INSTALL_FLAGS="--prefix=$out"
-+    '';
-+
-+    configureFlags = [
-+      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-+      "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
-+    ];
-+
-+    enableParallelBuilding = true;
-+
-+    doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+    disabledTestPaths = [
-+      # From apt: Unable to determine a suitable packaging system type
-+      "click_package/tests/integration/test_signatures.py"
-+      "click_package/tests/test_build.py"
-+      "click_package/tests/test_install.py"
-+      "click_package/tests/test_scripts.py"
-+    ];
-+
-+    preCheck = ''
-+      export HOME=$TMP
-+
-+      # tests recompile some files for loaded predefines, doesn't use any optimisation level for it
-+      # makes test output harder to read, so make the warning go away
-+      export NIX_CFLAGS_COMPILE+=" -U_FORTIFY_SOURCE"
-+
-+      # Haven'tbeen able to get them excluded via disabledTest{s,Paths}, just deleting them
-+      for path in $disabledTestPaths; do
-+        rm -v $path
-+      done
-+    '';
-+
-+    preFixup = ''
-+      makeWrapperArgs+=(
-+        --prefix LD_LIBRARY_PATH : "$out/lib"
-+      )
-+    '';
-+
-+    passthru = {
-+      updateScript = gitUpdater { };
-+    };
-+
-+    meta = {
-+      description = "Tool to build click packages, mainly used for Ubuntu Touch";
-+      homepage = "https://gitlab.com/ubports/development/core/click";
-+      changelog = "https://gitlab.com/ubports/development/core/click/-/blob/${version}/ChangeLog";
-+      license = lib.licenses.gpl3Only;
-+      mainProgram = "click";
-+      maintainers = with lib.maintainers; [
-+        ilyakooo0
-+      ] ++ lib.teams.lomiri.members;
-+      platforms = lib.platforms.linux;
-+      pkgConfigModules = [
-+        "click-0.4"
-+      ];
-+    };
-+  };
-+in
-+self // {
-+  passthru = self.passthru // {
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = self;
-+    };
+@@ -155,9 +155,12 @@ let
+       changelog = "https://gitlab.com/ubports/development/core/click/-/blob/${version}/ChangeLog";
+       license = lib.licenses.gpl3Only;
+       mainProgram = "click";
+-      maintainers = with lib.maintainers; [
+-        ilyakooo0
+-      ] ++ lib.teams.lomiri.members;
++      maintainers =
++        with lib.maintainers;
++        [
++          ilyakooo0
++        ]
++        ++ lib.teams.lomiri.members;
+       platforms = lib.platforms.linux;
+       pkgConfigModules = [
+         "click-0.4"
+@@ -165,7 +168,8 @@ let
+     };
    };
- }
+ in
+-self // {
++self
++// {
+   passthru = self.passthru // {
+     tests.pkg-config = testers.hasPkgConfigModules {
+       package = self;

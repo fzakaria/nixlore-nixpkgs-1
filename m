@@ -1,20 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-24.11] authentik: 2024.6.4 -> 2024.12.1
-Date: Tue, 24 Dec 2024 12:47:31 +0000
-Message-ID: <367905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.scim2-filter-parser: 0.5.0 -> 0.7.0
+Date: Tue, 24 Dec 2024 12:47:32 +0000
+Message-ID: <367905.patch.f11c6ffd5a66@nixpkgs.nixlore.dev>
+In-Reply-To: <367905@nixpkgs.nixlore.dev>
+References: <367905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367905/commits/f11c6ffd5a66f6639dbbee7918494ff0cdf6b383
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363930.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c831bc2a8bd3114adfe9a4f6d3a3641cdfd369e7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/367905
-base-commit: 037a4b4e30409cc12f6a9a72c40a42db1193a385
+ .../python-modules/scim2-filter-parser/default.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scim2-filter-parser/default.nix b/pkgs/development/python-modules/scim2-filter-parser/default.nix
+index 2ddf98697185..0929e65510b2 100644
+--- a/pkgs/development/python-modules/scim2-filter-parser/default.nix
++++ b/pkgs/development/python-modules/scim2-filter-parser/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "scim2-filter-parser";
+-  version = "0.5.0";
+-  format = "pyproject";
++  version = "0.7.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "15five";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-QEPTYpWlRPWO6Evyt4zoqUST4ousF67GmiOpD7WUqcI=";
++    hash = "sha256-KmtOtI/5HT0lVwvXQFTlEwMeptoa4cA5hTSgSULxhIc=";
+   };
+ 
+   patches = [
+@@ -31,14 +31,14 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace "poetry.masonry.api" "poetry.core.masonry.api"
+   '';
+ 
+-  propagatedBuildInputs = [ sly ];
++  dependencies = [ sly ];
+ 
+   optional-dependencies = {
+     django-query = [ django ];

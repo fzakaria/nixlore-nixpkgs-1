@@ -1,58 +1,80 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.scim2-filter-parser: 0.5.0 -> 0.7.0
-Date: Tue, 24 Dec 2024 12:47:32 +0000
-Message-ID: <367905.patch.f11c6ffd5a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.drf-orjson-renderer: init at 1.7.3
+Date: Tue, 24 Dec 2024 12:47:33 +0000
+Message-ID: <367905.patch.6d3d248bed07@nixpkgs.nixlore.dev>
 In-Reply-To: <367905@nixpkgs.nixlore.dev>
 References: <367905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367905/commits/f11c6ffd5a66f6639dbbee7918494ff0cdf6b383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367905/commits/6d3d248bed0736de68ff00ef9b2e5aeb703a52d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c831bc2a8bd3114adfe9a4f6d3a3641cdfd369e7)
+(cherry picked from commit 6c5c370f5ea49a31b4bbb1d67a4a3e4a92c428cd)
 ---
- .../python-modules/scim2-filter-parser/default.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../drf-orjson-renderer/default.nix           | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/drf-orjson-renderer/default.nix
 
-diff --git a/pkgs/development/python-modules/scim2-filter-parser/default.nix b/pkgs/development/python-modules/scim2-filter-parser/default.nix
-index 2ddf98697185..0929e65510b2 100644
---- a/pkgs/development/python-modules/scim2-filter-parser/default.nix
-+++ b/pkgs/development/python-modules/scim2-filter-parser/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "scim2-filter-parser";
--  version = "0.5.0";
--  format = "pyproject";
-+  version = "0.7.0";
+diff --git a/pkgs/development/python-modules/drf-orjson-renderer/default.nix b/pkgs/development/python-modules/drf-orjson-renderer/default.nix
+new file mode 100644
+index 000000000000..a234c66c9929
+--- /dev/null
++++ b/pkgs/development/python-modules/drf-orjson-renderer/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  django,
++  djangorestframework,
++  orjson,
++}:
++
++buildPythonPackage {
++  pname = "drf-orjson-renderer";
++  version = "1.7.3";
 +  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "brianjbuck";
++    repo = "drf_orjson_renderer";
++    rev = "8885ef748f0152927106ee068375429774a519df";
++    hash = "sha256-opC7KcuTg7kdl8xy8H8ZszJb5nn8vJCpRUUIizdnYqU=";
++  };
++
++  build-system = [ setuptools ];
++
++  doCheck = false; # Tests are broken upstream (https://github.com/brianjbuck/drf_orjson_renderer/pull/26)
++  dependencies = [
++    django
++    djangorestframework
++    orjson
++  ];
++
++  pythonImportsCheck = [ "drf_orjson_renderer" ];
++
++  meta = {
++    description = "JSON renderer and parser for Django Rest Framework using the orjson library";
++    homepage = "https://github.com/brianjbuck/drf_orjson_renderer";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jvanbruegge ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b0ff0a43ef0..28371083db5c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3831,6 +3831,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "15five";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-QEPTYpWlRPWO6Evyt4zoqUST4ousF67GmiOpD7WUqcI=";
-+    hash = "sha256-KmtOtI/5HT0lVwvXQFTlEwMeptoa4cA5hTSgSULxhIc=";
-   };
+   drf-nested-routers = callPackage ../development/python-modules/drf-nested-routers { };
  
-   patches = [
-@@ -31,14 +31,14 @@ buildPythonPackage rec {
-     })
-   ];
++  drf-orjson-renderer = callPackage ../development/python-modules/drf-orjson-renderer { };
++
+   drf-spectacular = callPackage ../development/python-modules/drf-spectacular { };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace "poetry.masonry.api" "poetry.core.masonry.api"
-   '';
- 
--  propagatedBuildInputs = [ sly ];
-+  dependencies = [ sly ];
- 
-   optional-dependencies = {
-     django-query = [ django ];
+   drf-spectacular-sidecar = callPackage ../development/python-modules/drf-spectacular-sidecar { };

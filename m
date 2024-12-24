@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
-Date: Tue, 24 Dec 2024 13:16:59 +0000
-Message-ID: <355366.c2561121253@nixpkgs.nixlore.dev>
-In-Reply-To: <355366@nixpkgs.nixlore.dev>
-References: <355366@nixpkgs.nixlore.dev>
+Subject: Re: apple_sdk's setup hook breaks /usr/bin/git in devshells
+Date: Tue, 24 Dec 2024 13:45:27 +0000
+Message-ID: <355486.c2561146956@nixpkgs.nixlore.dev>
+In-Reply-To: <355486@nixpkgs.nixlore.dev>
+References: <355486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2561121253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2561146956
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+I've run those commands and the error `git not found` is gone 💪🏻 . But now the shell fails to open `vim` when `git commit --amend` uses it. Or if I try to open `ipython` from `make` also it isn't able to. Has anyone faced the same issue? I ask here because it might be related.
+I get an warning like:
+> Vim: Warning: Output is not to a terminal
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-355366-to-release-24.11 origin/release-24.11
-cd .worktree/backport-355366-to-release-24.11
-git switch --create backport-355366-to-release-24.11
-git cherry-pick -x 645b40cef526c13be7cb80545a11a97245206db9 f7dbf97ea5f63a2eec07e762246d79efa00fe1ec
-```
+has anyone faced something similar? thanks 🙏🏻

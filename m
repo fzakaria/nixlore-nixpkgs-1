@@ -1,51 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ofono: Fix patch to work under GCC 14
-Date: Tue, 24 Dec 2024 22:07:02 +0000
-Message-ID: <368014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ofono: Fix patch to work under GCC 14
+Date: Tue, 24 Dec 2024 22:07:03 +0000
+Message-ID: <368014.patch.4468ece95ce6@nixpkgs.nixlore.dev>
+In-Reply-To: <368014@nixpkgs.nixlore.dev>
+References: <368014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368014/commits/4468ece95ce6e30c377cc663aaab008437390e0b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merry Christmas! `ofono` was FTBFS on Hydra trunk since yesterday: https://hydra.nixos.org/build/282904835
-
-This, along with what #367871 is fixing, is needed to un-break Lomiri DE builds again.
-
-This package is in need of a bump too, but let's un-break the entirety of Lomiri first.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ofono/0001-Search-connectors-in-OFONO_PLUGIN_PATH.patch   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368014
-base-commit: 42e78fc54b5f0b976d5cdc2cd4fe5dda437cac42
+diff --git a/pkgs/by-name/of/ofono/0001-Search-connectors-in-OFONO_PLUGIN_PATH.patch b/pkgs/by-name/of/ofono/0001-Search-connectors-in-OFONO_PLUGIN_PATH.patch
+index c1174e1093a8..8756816c3fc7 100644
+--- a/pkgs/by-name/of/ofono/0001-Search-connectors-in-OFONO_PLUGIN_PATH.patch
++++ b/pkgs/by-name/of/ofono/0001-Search-connectors-in-OFONO_PLUGIN_PATH.patch
+@@ -26,7 +26,7 @@ index 924a45ec..f05055c3 100644
+ -	gchar **excludes = NULL;
+ -	GSList *list;
+ -	GDir *dir;
+-+static handle_dir(const gchar *plugin_path, const gchar **patterns, const gchar **excludes) {
+++static void handle_dir(gchar *plugin_path, gchar **patterns, gchar **excludes) {
+  	const gchar *file;
+  	gchar *filename;
+ -	unsigned int i;
+@@ -105,7 +105,7 @@ index 924a45ec..f05055c3 100644
+ +		plugin_path_list = g_strsplit (plugin_path, G_SEARCHPATH_SEPARATOR_S, 0);
+ +
+ +		for (i = 0; plugin_path_list[i]; i++) {
+-+			handle_dir(plugin_path_list, patterns, excludes);
+++			handle_dir(plugin_path_list[i], patterns, excludes);
+ +		}
+ +
+ +		g_strfreev(plugin_path_list);

@@ -1,15 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.beanquery: init at 0.1.0
-Date: Mon, 23 Dec 2024 10:06:55 +0000
-Message-ID: <325917.merged.1734948415@nixpkgs.nixlore.dev>
-In-Reply-To: <325917@nixpkgs.nixlore.dev>
-References: <325917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ex_doc: 0.34.1 -> 0.36.1
+Date: Tue, 24 Dec 2024 15:30:22 +0000
+Message-ID: <326025.c2561234365@nixpkgs.nixlore.dev>
+In-Reply-To: <326025@nixpkgs.nixlore.dev>
+References: <326025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325917
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326025#issuecomment-2561234365
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f43be1abad0ed1df417957d0884592684f0b758.
+OTP 27.2 is still using 34.1, https://github.com/erlang/otp/blob/OTP-27.2/make/ex_doc_vsn
+
+> I am unsure if I can blacklist this package from the update tooling?
+
+We can probably stop the bot from updating by removing this line.
+https://github.com/NixOS/nixpkgs/blob/d70bd19e0a38ad4790d3913bf08fcbfc9eeca507/pkgs/development/beam-modules/ex_doc/default.nix#L54

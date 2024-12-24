@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: 3.3.1 -> 3.3.2
-Date: Tue, 24 Dec 2024 09:16:38 +0000
-Message-ID: <367856.patch.7d9925471fa1@nixpkgs.nixlore.dev>
-In-Reply-To: <367856@nixpkgs.nixlore.dev>
-References: <367856@nixpkgs.nixlore.dev>
+Subject: Build failure: monero-cli
+Date: Tue, 24 Dec 2024 09:17:59 +0000
+Message-ID: <367857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367856/commits/7d9925471fa1574c75ca5311d98504ca31f6120a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367857
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/loki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index f5b9cfdceeda..9824daa195b4 100644
---- a/pkgs/servers/monitoring/loki/default.nix
-+++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -10,14 +10,14 @@
- }:
- 
- buildGoModule rec {
--  version = "3.3.1";
-+  version = "3.3.2";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${version}";
--    hash = "sha256-oibZFCuwHtg/A7AJfNqGKyRFhPLdOkX8uULx2rc7Fs8=";
-+    hash = "sha256-Xz8157x6cjKbQWyJUYPcOixYMfWr5QzVfxAXEFQxY9w=";
-   };
- 
-   vendorHash = null;
+Steps to reproduce the behavior:
+
+1. build `monero-cli` on current master (7dcb1a29b6da3524f4ae5499f5c348dde40a711a)
+
+## Build log
+
+Build Log
+```
+[...]
+monero-cli> /build/source/src/rpc/core_rpc_server.cpp:3270:0:   required from here
+monero-cli>  3270 |       const std::string span_connection_id = epee::string_tools::pod_to_hex(span.connection_id);
+monero-cli> /build/source/contrib/epee/include/span.h:165:34: error: static assertion failed: source type may have padding
+monero-cli>   165 |     static_assert(!has_padding<T>(), "source type may have padding");
+monero-cli>       |                    ~~~~~~~~~~~~~~^~
+monero-cli> /build/source/contrib/epee/include/span.h:165:34: note: '! epee::has_padding<boost::uuids::uuid>()' evaluates to false
+monero-cli> make[2]: *** [src/rpc/CMakeFiles/obj_rpc.dir/build.make:104: src/rpc/CMakeFiles/obj_rpc.dir/core_rpc_server.cpp.o] Error 1
+monero-cli> make[1]: *** [CMakeFiles/Makefile2:2114: src/rpc/CMakeFiles/obj_rpc.dir/all] Error 2
+monero-cli> make: *** [Makefile:146: all] Error 2
+```
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.64, NixOS, 25.05 (Warbler), 25.05.20241212.2f91aa2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(wogan): `""`
+ - channels(root): `"nixos, nixpkgs"`
+ - nixpkgs: `/nix/store/gffj8gl72kb46j9k5g1yg1qc5jrzb7b4-source`
+
+## Notify maintainers
+
+@philipmw @rnhmjoj
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367857

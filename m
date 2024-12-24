@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.38 -> 1.1.42
-Date: Tue, 24 Dec 2024 01:42:39 +0000
-Message-ID: <367078.merged.1735004559@nixpkgs.nixlore.dev>
-In-Reply-To: <367078@nixpkgs.nixlore.dev>
-References: <367078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.virtual-glob: init at 0.2.0
+Date: Tue, 24 Dec 2024 01:42:52 +0000
+Message-ID: <367475.c2560520826@nixpkgs.nixlore.dev>
+In-Reply-To: <367475@nixpkgs.nixlore.dev>
+References: <367475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367078
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367475#issuecomment-2560520826
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de37713e440b3eae10eadfbeac354e4b545092f.
+> 👋 left a few comments of (imo) non-blocking changes, but the commit message might need to be changed to "virtual-glob: init at 0.2.0" too!
+
+Yeah, not sure why I did that. I think I was following someone else that did it wrong haha.

@@ -1,97 +1,50 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2024.1219.2 -> 2024.1224.1
-Date: Tue, 24 Dec 2024 16:35:57 +0000
-Message-ID: <367956.patch.c63f77dd4469@nixpkgs.nixlore.dev>
-In-Reply-To: <367956@nixpkgs.nixlore.dev>
-References: <367956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wesnoth: pin to boost183 to restore the build
+Date: Tue, 24 Dec 2024 16:36:11 +0000
+Message-ID: <367957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367956/commits/c63f77dd44691f38e32b9b6c514e590d6ea7176b
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367957
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer/deps.json   | 24 ++++++++++++------------
- pkgs/by-name/os/osu-lazer/package.nix |  4 ++--
- 2 files changed, 14 insertions(+), 14 deletions(-)
+Without the change `wesnoth` fails on `master` as
+https://hydra.nixos.org/build/282695639/nixlog/1:
 
-diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
-index 0e7be190c28d..20e4fd1fbccf 100644
---- a/pkgs/by-name/os/osu-lazer/deps.json
-+++ b/pkgs/by-name/os/osu-lazer/deps.json
-@@ -581,23 +581,23 @@
-   },
-   {
-     "pname": "OpenTabletDriver",
--    "version": "0.6.4",
--    "hash": "sha256-tTk8ezYrMs/Kj+snMvWq9Ae7WLU4pq5NpFHEZV8WjJM="
-+    "version": "0.6.5",
-+    "hash": "sha256-tn24wONDXJOL3lhSOGI1ZS1sVsdKGr798r35DgmU+pA="
-   },
-   {
-     "pname": "OpenTabletDriver.Configurations",
--    "version": "0.6.4",
--    "hash": "sha256-9QqvSck5Ofn3clWQzwGoTHX6k5d1nUxjD56UeIBx+1A="
-+    "version": "0.6.5",
-+    "hash": "sha256-+6y3GkGaIYqEgzAV/Q04vxvB5UyrsT7NQR5mIWOIhCI="
-   },
-   {
-     "pname": "OpenTabletDriver.Native",
--    "version": "0.6.4",
--    "hash": "sha256-4vNnamnIVNpVBOPXyyJcbj0pe/aixGLmvXzq3vkUXMs="
-+    "version": "0.6.5",
-+    "hash": "sha256-QLWzpV1YeMozcR38guHv5rT8cNnuwm92NGAvdXua1U4="
-   },
-   {
-     "pname": "OpenTabletDriver.Plugin",
--    "version": "0.6.4",
--    "hash": "sha256-9jORi42+oYFdNEin9lYWMBGrktyTBMAl5sfr1jxAbVE="
-+    "version": "0.6.5",
-+    "hash": "sha256-czzfFsCBu9989ML7FvDUZrBtaf3K4bBhmuaU9Y1h3vk="
-   },
-   {
-     "pname": "PolySharp",
-@@ -636,8 +636,8 @@
-   },
-   {
-     "pname": "ppy.osu.Framework",
--    "version": "2024.1206.0",
--    "hash": "sha256-2XouXC/uahqY1ldHvNWyobxGYXEQJky65g8EL7fL5Zw="
-+    "version": "2024.1224.0",
-+    "hash": "sha256-Ci0tblihnKxv8c0vgYvTDTfu2Fl6huEsl/2/SDdh5CQ="
-   },
-   {
-     "pname": "ppy.osu.Framework.NativeLibs",
-@@ -651,8 +651,8 @@
-   },
-   {
-     "pname": "ppy.osu.Game.Resources",
--    "version": "2024.1219.1",
--    "hash": "sha256-KyZeNkTissfZAusvWYUdZ3+YujrcTfkZDyzt99i4fkg="
-+    "version": "2024.1224.0",
-+    "hash": "sha256-EtruxGvWQQzWGtpQAb58j6Hdsv2GKNf/eSwPV3qti/Q="
-   },
-   {
-     "pname": "ppy.osuTK.NS20",
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 417b890b8b9a..f375bd2a3ddd 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -21,13 +21,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2024.1219.2";
-+  version = "2024.1224.1";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = version;
--    hash = "sha256-uRaMVd3FH6094MxplLNG0JJnO+7s805TI0aeDN/rRVY=";
-+    hash = "sha256-T9KYb+fVcCWtb33ImHyoipJqsLr2em4GoYyvsSgIWx0=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
+    /build/source/src/server/common/server_base.cpp:84:27: error: call of overloaded 'spawn(boost::asio::io_service&, server_base::start_server()::<lambda(boost::asio::yield_context)>)' is ambiguous
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367957
+base-commit: cf56aed31d168cf64822ee8f24fc6f6946d61ce2

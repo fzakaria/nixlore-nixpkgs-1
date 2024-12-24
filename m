@@ -1,21 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wsjtz: init at 2.7.0-rc7-1.43
-Date: Tue, 24 Dec 2024 17:28:18 +0000
-Message-ID: <367971.c2561307239@nixpkgs.nixlore.dev>
-In-Reply-To: <367971@nixpkgs.nixlore.dev>
-References: <367971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
+Date: Tue, 24 Dec 2024 17:34:26 +0000
+Message-ID: <367695.c2561310247@nixpkgs.nixlore.dev>
+In-Reply-To: <367695@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367971#issuecomment-2561307239
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2561310247
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi [scd31](https://github.com/scd31)
+This should be testable (including torch) if you have an instinct MI50 or newer, Radeon VII, W/RX 6800 or similar, W/RX 78/900 or similar.
 
-You need to set your package in `nixpkgs/pkgs/by-name/ws/`
-Also [pkgs/top-level/all-packages.nix](https://github.com/NixOS/nixpkgs/pull/367971/files#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22) is not needed now.
-And last point you need to rename your commit `wsjtz: init at 2.7.0-rc7-1.43`
+Cards which relied on the ISA compat patches like iGPUs or 66/7xx aren't going to work, haven't applied @GZGavinZhao's updated patches yet.
 
-Best Regards
+If you're going to try to test it you want >200G free space so hipblaslt can spew an unfathomable amount of asm into the build temp directory and a lot of cores or you'll be here all month.

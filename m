@@ -1,79 +1,47 @@
-From: "seth" <getchoo@tuta.io>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modrinth-app: 0.8.9 -> 0.9.0
-Date: Tue, 24 Dec 2024 13:13:00 +0000
-Message-ID: <367909.patch.a89419c3682d@nixpkgs.nixlore.dev>
-In-Reply-To: <367909@nixpkgs.nixlore.dev>
-References: <367909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blackbeard: init at 0-unstable-2024-01-02
+Date: Tue, 24 Dec 2024 13:13:27 +0000
+Message-ID: <367910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367909/commits/a89419c3682dc712609240c3785d01f378667e21
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367910
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/modrinth/code/compare/refs/tags/v0.8.9...v0.9.0
-(cherry picked from commit 04e4b6a585089dccc98fe14f4baeac773b6e4c58)
----
- .../mo/modrinth-app-unwrapped/package.nix        | 16 +++++++++++-----
- pkgs/by-name/mo/modrinth-app/package.nix         |  3 +--
- 2 files changed, 12 insertions(+), 7 deletions(-)
+Fix https://github.com/NixOS/nixpkgs/issues/367885
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 39891514cb34..695d42ca6ea0 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -22,21 +22,21 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "modrinth-app-unwrapped";
--  version = "0.8.9";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "modrinth";
-     repo = "code";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-DR1aPbSqAVhL/m/Maa3mPzNWwK4A1WvDd/PwEMVYn5g=";
-+    tag = "v${version}";
-+    hash = "sha256-uDG+WHeMY/quzF8mHBn5o8xod4/G5+S4/zD2lbqdN0M=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-cIJooOuAmDieikpm7W78rjTjxO1c+Sk005Y/VN/cqRg=";
-+  cargoHash = "sha256-D9hkdliyKc8m9i2D9pG3keGmZsx+rzrgVXZws9Ot24I=";
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit pname version src;
--    hash = "sha256-murZ82LV2pGng/Cg08NoWr/mDIVECrf00utVrs6PKRg=";
-+    hash = "sha256-nFuPFgwJw38XVxhW0QXmU31o+hqJKGJysnPg2YSg2D0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,6 +53,12 @@ rustPlatform.buildRustPackage rec {
-     ++ lib.optional stdenv.hostPlatform.isDarwin apple-sdk_11
-     ++ lib.optional stdenv.hostPlatform.isLinux webkitgtk_4_1;
- 
-+  # Tests fail on other, unrelated packages in the monorepo
-+  cargoTestFlags = [
-+    "--package"
-+    "theseus_gui"
-+  ];
-+
-   env = {
-     TURBO_BINARY_PATH = lib.getExe turbo;
-   };
-diff --git a/pkgs/by-name/mo/modrinth-app/package.nix b/pkgs/by-name/mo/modrinth-app/package.nix
-index 87935320bebc..65ea5598cb1a 100644
---- a/pkgs/by-name/mo/modrinth-app/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app/package.nix
-@@ -24,8 +24,7 @@
-   xorg,
- }:
- 
--symlinkJoin rec {
--  name = "${pname}-${version}";
-+symlinkJoin {
-   pname = "modrinth-app";
-   inherit (modrinth-app-unwrapped) version;
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367910
+base-commit: 45b0aee7aed7d23e2b4f84cacc009fe567d667d0

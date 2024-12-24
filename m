@@ -1,47 +1,49 @@
-From: "benpye" <benpye@users.noreply.github.com>
+From: "Ben Pye" <ben@curlybracket.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-gpu-tools: 1.29 -> 1.30
-Date: Tue, 24 Dec 2024 05:05:08 +0000
-Message-ID: <367805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-gpu-tools: 1.29 -> 1.30
+Date: Tue, 24 Dec 2024 05:05:09 +0000
+Message-ID: <367805.patch.4780e19ce0c2@nixpkgs.nixlore.dev>
+In-Reply-To: <367805@nixpkgs.nixlore.dev>
+References: <367805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367805/commits/4780e19ce0c2e4980ec50c78d0f531dd25f4384a
 X-GitHub-Login: benpye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Update intel-gpu-tools to 1.30.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/intel-gpu-tools/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367805
-base-commit: f1f275a93fefa32cf3a6a4b2a7534cb5dcc728c4
+diff --git a/pkgs/by-name/in/intel-gpu-tools/package.nix b/pkgs/by-name/in/intel-gpu-tools/package.nix
+index 5bcc2385682d..76a5680c7e7f 100644
+--- a/pkgs/by-name/in/intel-gpu-tools/package.nix
++++ b/pkgs/by-name/in/intel-gpu-tools/package.nix
+@@ -44,24 +44,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "intel-gpu-tools";
+-  version = "1.29";
++  version = "1.30";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "drm";
+     repo = "igt-gpu-tools";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-t6DeFmIgTomMNwE53n5JicnvuCd/QfpNYWCdwPwc30E=";
++    hash = "sha256-lZNDDWfySz7etxzN/28bo9qDE8SxK2vPAAOR3hxSoWY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "basename.patch";
+-      url = "https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/commit/604dec781ef283885f65968358bd9ae88c5193c3.patch";
+-      hash = "sha256-zU6U9uuTDvuADVYmT9sMYA85Xgtvqgy378LvWFDVEJw=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     bison
+     docbook_xsl

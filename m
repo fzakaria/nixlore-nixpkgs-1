@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-mongodb-exporter: 0.43.0 -> 0.43.1
-Date: Tue, 24 Dec 2024 09:36:21 +0000
-Message-ID: <367861.patch.a9db27f07c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <367861@nixpkgs.nixlore.dev>
-References: <367861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxplay: 1.70 -> 1.71.1
+Date: Tue, 24 Dec 2024 09:38:13 +0000
+Message-ID: <367701.c2560905688@nixpkgs.nixlore.dev>
+In-Reply-To: <367701@nixpkgs.nixlore.dev>
+References: <367701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367861/commits/a9db27f07c8e6c2222009aacbe047a18dc5d4b09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367701#issuecomment-2560905688
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/mongodb-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-index 0b481422db39..c22a8e8dcda4 100644
---- a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "mongodb_exporter";
--  version = "0.43.0";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "percona";
-     repo = "mongodb_exporter";
-     rev = "v${version}";
--    hash = "sha256-MmevWy5RJaSC1ocuuxqFYpagyjIaHBbd5PQ8HfCF0R0=";
-+    hash = "sha256-lf5sh9ADz1L5thNsjj1EdGJGuNmlcFOMUxwOUZUf8Xo=";
-   };
- 
--  vendorHash = "sha256-VHQdmEOCHTwszUUOF5JTbBWacgLM6MyuxAC6FNFD5PI=";
-+  vendorHash = "sha256-c5PET4xGR2RzgOW9gUxo2JB/P1XO1JgWr2hQ/vGfk6E=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367701`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uxplay

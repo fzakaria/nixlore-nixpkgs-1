@@ -1,15 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darklua: 0.14.1 -> 0.15.0
-Date: Tue, 24 Dec 2024 14:04:52 +0000
-Message-ID: <367798.c2561164603@nixpkgs.nixlore.dev>
-In-Reply-To: <367798@nixpkgs.nixlore.dev>
-References: <367798@nixpkgs.nixlore.dev>
+Subject: Re: Package request: BlackBeard
+Date: Tue, 24 Dec 2024 14:05:03 +0000
+Message-ID: <367885.c2561164764@nixpkgs.nixlore.dev>
+In-Reply-To: <367885@nixpkgs.nixlore.dev>
+References: <367885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367798#issuecomment-2561164603
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367885#issuecomment-2561164764
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build darklua
+Hi @liberodark,
+I'm not sure what the question is.  I haven't tried it personally, but I would be surprised if it didn't work, as the project seems quite big already (it has ~100 commits).  But maybe wcofun has changed its interface recently and it broken this app?

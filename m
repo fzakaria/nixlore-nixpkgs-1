@@ -1,48 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim-require-check-hook: include check inputs; vimPlugins: nativeCheckInputs -> checkInputs
-Date: Tue, 24 Dec 2024 04:54:25 +0000
-Message-ID: <367802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovim-require-check-hook: include check inputs
+Date: Tue, 24 Dec 2024 04:54:26 +0000
+Message-ID: <367802.patch.af22e6717b7e@nixpkgs.nixlore.dev>
+In-Reply-To: <367802@nixpkgs.nixlore.dev>
+References: <367802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367802/commits/af22e6717b7e8c4a789f2b497a371f971e934d2e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Including checkInputs in the test and migrating current examples to use checkInputs over nativeCheckInputs because it's too easy to accidentally disable the check via trying to add inputs to fix a test case.
-
-Since this is a full plugin set rebuild, going to see what other tweaks can be made to reduce amount of rebuilds we do.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Currently only including the nativeCheckInputs, but it would be more
+ergonomical to allow people to define checkInputs so they don't
+accidentally disable the check phase.
 ---
+ .../editors/vim/plugins/neovim-require-check-hook.sh        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367802
-base-commit: f1f275a93fefa32cf3a6a4b2a7534cb5dcc728c4
+diff --git a/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh b/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
+index d5bd1c515451..242db546e766 100644
+--- a/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
++++ b/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
+@@ -51,7 +51,8 @@ run_require_checks() {
+ 
+     export HOME="$TMPDIR"
+     local deps="${dependencies[*]}"
+-    local checks="${nativeBuildInputs[*]}"
++    local nativeCheckInputs="${nativeBuildInputs[*]}"
++    local checkInputs="${buildInputs[*]}"
+     set +e
+     for name in "${nvimRequireCheck[@]}"; do
+         local skip=false
+@@ -67,7 +68,8 @@ run_require_checks() {
+             echo "Attempting to require module: $name"
+             if @nvimBinary@ -es --headless -n -u NONE -i NONE --clean -V1 \
+                 --cmd "set rtp+=$out,${deps// /,}" \
+-                --cmd "set rtp+=$out,${checks// /,}" \
++                --cmd "set rtp+=$out,${nativeCheckInputs// /,}" \
++                --cmd "set rtp+=$out,${checkInputs// /,}" \
+                 --cmd "lua require('$name')"; then
+                 check_passed=true
+                 successful_modules+=("$name")

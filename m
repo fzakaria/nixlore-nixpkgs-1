@@ -1,27 +1,28 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Tue, 24 Dec 2024 02:16:52 +0000
-Message-ID: <348390.rc1896293921@nixpkgs.nixlore.dev>
-In-Reply-To: <348390.rc1896198340@nixpkgs.nixlore.dev>
-References: <348390@nixpkgs.nixlore.dev> <348390.rc1896198340@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 02:37:21 +0000
+Message-ID: <348390.rc1896306635@nixpkgs.nixlore.dev>
+In-Reply-To: <348390.rc1896187347@nixpkgs.nixlore.dev>
+References: <348390@nixpkgs.nixlore.dev> <348390.rc1896187347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896293921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896306635
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -265,11 +284,12 @@ update() {
+> diff --git a/pkgs/by-name/dn/dnspy/package.nix b/pkgs/by-name/dn/dnspy/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> 
-> -    local release_content aspnetcore_version runtime_version
-> +    local release_content aspnetcore_version windowsdesktop_version runtime_version
->      local -a sdk_versions
-> 
->      release_content=$(release "$content" "$major_minor_patch")
->      aspnetcore_version=$(jq -r '."aspnetcore-runtime".version' <<< "$release_content")
-> +    windowsdesktop_version=$(jq -r '."windowsdesktop".version' <<< "$release_content")
+> +if (!stdenvNoCC.hostPlatform.isWindows) then
+> +  callPackage ./wrapper.nix {
+> +    inherit (if is32Bit then pkgsCross.mingw32 else pkgsCross.mingwW64) dnspy;
+> +    inherit is32Bit;
+> +  }
+> +else
+> +  let
+> +    self = buildDotnetModule {
 
-Yeah, ideally we should check every single version, but since your PR is only about the windows part so you can add only that part if you want.
+As we spoke in matrix, this is not a 1:1 translation so you can ignore it.
+Up to you if you keep the `self` stuff or use `rec` instead.

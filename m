@@ -1,23 +1,21 @@
-From: "ozkutuk" <ozkutuk@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.unbound-generics: Unmark broken
-Date: Tue, 24 Dec 2024 12:08:15 +0000
-Message-ID: <367503.c2561053374@nixpkgs.nixlore.dev>
-In-Reply-To: <367503@nixpkgs.nixlore.dev>
-References: <367503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
+Date: Tue, 24 Dec 2024 12:21:23 +0000
+Message-ID: <367229.c2561065998@nixpkgs.nixlore.dev>
+In-Reply-To: <367229@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367503#issuecomment-2561053374
-X-GitHub-Login: ozkutuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2561065998
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unbound-generics-unify is failing: https://hydra.nixos.org/build/282938583
+> @Eveeifyeve I'm sorry but your review comments make no sense. You either need to get more familiar with nix and nixpkgs before you start reviewing PRs, or you are simply a troll.
 
-Is that a problem? I don't know too much about nixpkgs-haskell maintenance, but the way I understand it, running `regenerate-transitive-broken-packages` script removed `unbound-generics-unify` from `transitive-broken.yaml` since it was broken because of `unbound-generics`, but now it is broken for a different reason.
+I am not a troll, but I just didn't know if it was IFD or not. 
 
-What I did was roughly:
-1. remove `unbound-generics` from `broken.yaml`
-2. run `regenerate-hackage-packages.sh`
-3. run `regenerate-transitive-broken-packages.sh`
-4. edit the diffs a bit to remove unrelated changes
+> I am kindly asking you to refrain from further review comments on this PR. If you do continue despite this, I will report you to the moderation team.
+
+Ok sounds good, I will report this to them just to let them know that I didn't know if this IFD or not.

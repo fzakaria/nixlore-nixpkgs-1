@@ -1,27 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: Build as a standalone without Python
-Date: Tue, 24 Dec 2024 07:28:49 +0000
-Message-ID: <358029.rc1896490226@nixpkgs.nixlore.dev>
-In-Reply-To: <358029.rc1896281182@nixpkgs.nixlore.dev>
-References: <358029@nixpkgs.nixlore.dev> <358029.rc1896281182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zettlr: 3.2.0 -> 3.3.1 and make it possible to take commandLineArgs
+Date: Tue, 24 Dec 2024 10:51:56 +0000
+Message-ID: <357759.c2560982831@nixpkgs.nixlore.dev>
+In-Reply-To: <357759@nixpkgs.nixlore.dev>
+References: <357759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358029#discussion_r1896490226
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759#issuecomment-2560982831
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-> @@ -39,38 +33,25 @@ python3Packages.buildPythonPackage rec {
-> [...]
-> -    ''
-> -    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> -      installShellCompletion --cmd ruff \
-> -        --bash <($bin/bin/ruff generate-shell-completion bash) \
-> -        --fish <($bin/bin/ruff generate-shell-completion fish) \
-> -        --zsh <($bin/bin/ruff generate-shell-completion zsh)
-> -    '';
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+- They released versions 3.4.0 and 3.4.1.
+- I think this package is a candidate for https://github.com/NixOS/nixpkgs/issues/296939.
 
-Oh cool ! I removed the `optionalString`.
+I may not have enough bandwidth to address these changes, so closing now. Thanks for reviewing. :pray:

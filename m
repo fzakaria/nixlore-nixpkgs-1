@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etc-overlay: make the etc overlay compatible with nixos-enter and nixos-install
-Date: Mon, 23 Dec 2024 17:19:36 +0000
-Message-ID: <364239.c2560057938@nixpkgs.nixlore.dev>
-In-Reply-To: <364239@nixpkgs.nixlore.dev>
-References: <364239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.re:_1.11.0_=E2=86=92_1.12.0?=
+Date: Tue, 24 Dec 2024 13:44:39 +0000
+Message-ID: <364464.merged.1735047879@nixpkgs.nixlore.dev>
+In-Reply-To: <364464@nixpkgs.nixlore.dev>
+References: <364464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364239#issuecomment-2560057938
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364464
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur @ElvishJerricco any objections to these changes? I've been using this on 4 systems for the last two weeks and others confirmed that this indeed solves the issues that they were having with nixos-install.
+Merged into master as 79a93b5d52be77c87d2d082eecd25c0c1500cd80.

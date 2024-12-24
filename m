@@ -1,58 +1,142 @@
-From: "ShadowApex" <ShadowApex@users.noreply.github.com>
+From: "William Edwards" <shadowapex@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opengamepadui: init at 0.35.7
-Date: Tue, 24 Dec 2024 23:00:51 +0000
-Message-ID: <368017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opengamepadui: init at 0.35.7
+Date: Tue, 24 Dec 2024 23:00:52 +0000
+Message-ID: <368017.patch.8999ddeb1af4@nixpkgs.nixlore.dev>
+In-Reply-To: <368017@nixpkgs.nixlore.dev>
+References: <368017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017/commits/8999ddeb1af464d6b37ae4b6b85b19f6847f9e4d
 X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a derivation to run [OpenGamepadUI](https://github.com/ShadowBlip/OpenGamepadUI/) on NixOS.
-
-OpenGamepadUI is a free and open source game launcher and overlay written using the [Godot Game Engine](https://godotengine.org/) designed for a console-like, gamepad native experience in mind. Features include:
-
-- In-game overlay menus
-- Power tools (TDP control, SMT, etc.) through [PowerStation](https://github.com/ShadowBlip/PowerStation)
-- Fully configurable gamepad input (buttons, axes, mouse & keyboard, etc.) through [InputPlumber](https://github.com/ShadowBlip/InputPlumber/)
-- Per-game customizable gamepad profiles
-- Launch games from multiple sources
-- Automatic artwork downloading
-- Plugin architecture
-
-The gamescope session config for OpenGamepadUI is based off of the equivalent [Steam](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/steam.nix) gamescope session.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opengamepadui/package.nix | 117 ++++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+ create mode 100644 pkgs/by-name/op/opengamepadui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368017
-base-commit: 69e1760a51389261049a29987382f683fd64656e
+diff --git a/pkgs/by-name/op/opengamepadui/package.nix b/pkgs/by-name/op/opengamepadui/package.nix
+new file mode 100644
+index 000000000000..fe3dad70d731
+--- /dev/null
++++ b/pkgs/by-name/op/opengamepadui/package.nix
+@@ -0,0 +1,117 @@
++{
++  alsa-lib,
++  autoPatchelfHook,
++  cargo,
++  dbus,
++  fetchFromGitHub,
++  gamescope,
++  godot_4,
++  godot_4-export-templates,
++  hwdata,
++  lib,
++  libGL,
++  libpulseaudio,
++  mesa-demos,
++  nix-update-script,
++  pkg-config,
++  rustPlatform,
++  stdenv,
++  udev,
++  upower,
++  vulkan-loader,
++  xorg,
++  withDebug ? false,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "opengamepadui";
++  version = "0.35.7";
++
++  buildType = if withDebug then "debug" else "release";
++
++  src = fetchFromGitHub {
++    owner = "ShadowBlip";
++    repo = "OpenGamepadUI";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yOFxtDDYdxCtN8L8RtXgxebjRwK1Blsp/RG1E+UfUEI=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) src;
++    sourceRoot = "source/${finalAttrs.cargoRoot}";
++    hash = "sha256-sTzMewIfKHbmVhSPZgUIzFFz1ahK+PMoQ5oB4GEt8nY=";
++  };
++  cargoRoot = "extensions";
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    cargo
++    godot_4
++    godot_4-export-templates
++    pkg-config
++    rustPlatform.cargoSetupHook
++  ];
++
++  runtimeDependencies = [
++    alsa-lib
++    dbus
++    gamescope
++    hwdata
++    libGL
++    libpulseaudio
++    mesa-demos
++    udev
++    upower
++    vulkan-loader
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXext
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXres
++    xorg.libXtst
++  ];
++
++  dontStrip = withDebug;
++
++  env =
++    let
++      versionAndRelease = lib.splitString "-" godot_4.version;
++    in
++    {
++      GODOT = lib.getExe godot_4;
++      GODOT_VERSION = lib.elemAt versionAndRelease 0;
++      GODOT_RELEASE = lib.elemAt versionAndRelease 1;
++      EXPORT_TEMPLATE = "${godot_4-export-templates}";
++      BUILD_TYPE = "${finalAttrs.buildType}";
++    };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  buildFlags = [ "build" ];
++
++  preBuild = ''
++    # Godot looks for export templates in HOME
++    export HOME=$(mktemp -d)
++    mkdir -p $HOME/.local/share/godot/export_templates
++    ln -s "${godot_4-export-templates}" "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.$GODOT_RELEASE"
++  '';
++
++  postInstall = ''
++    # The Godot binary looks in "../lib" for gdextensions
++    mkdir -p $out/share/lib
++    mv $out/share/opengamepadui/*.so $out/share/lib
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Open source gamepad-native game launcher and overlay";
++    homepage = "https://github.com/ShadowBlip/OpenGamepadUI";
++    license = lib.licenses.gpl3Only;
++    platforms = [ "x86_64-linux" ];
++    changelog = "https://github.com/ShadowBlip/OpenGamepadUI/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ shadowapex ];
++    mainProgram = "opengamepadui";
++  };
++})

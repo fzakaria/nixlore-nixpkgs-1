@@ -1,12 +1,12 @@
 From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
-Date: Tue, 24 Dec 2024 17:03:50 +0000
-Message-ID: <358586.rc1896878426@nixpkgs.nixlore.dev>
-In-Reply-To: <358586.rc1893275916@nixpkgs.nixlore.dev>
-References: <358586@nixpkgs.nixlore.dev> <358586.rc1893275916@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 17:04:35 +0000
+Message-ID: <358586.rc1896878820@nixpkgs.nixlore.dev>
+In-Reply-To: <358586.rc1893272763@nixpkgs.nixlore.dev>
+References: <358586@nixpkgs.nixlore.dev> <358586.rc1893272763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#discussion_r1896878426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#discussion_r1896878820
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
 > @@ -61,12 +66,83 @@ buildGoModule {
 > [...]
-> +      }: caddy.overrideAttrs (finalAttrs: prevAttrs:
-> +      let
-> +        pluginsSorted = builtins.sort builtins.lessThan plugins;
-> +        pluginsList = lib.concatMapStrings (plugin: "${plugin}-") pluginsSorted;
-> +        pluginsHash = builtins.hashString "md5" pluginsList;
-> +        pluginsWithoutVersion = builtins.filter (p: !lib.hasInfix "@" p) pluginsSorted;
-> +      in
-> +      assert lib.assertMsg (builtins.length pluginsWithoutVersion == 0)
+> +    tests = {
+> +      inherit (nixosTests) caddy;
+> +      version = testers.testVersion {
+> +        command = "${caddy}/bin/caddy version";
+> +        package = caddy;
+> +      };
+>      };
+> +    withPlugins =
 
-Done, except for `builtins.hashString` as there does not seem there is an equivalent.
+Done, moved to `plugins.nix` and use of `callPackage`. I think this is the right way, but maybe I should inherit more stuff?

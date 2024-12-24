@@ -1,34 +1,27 @@
-From: "Takeshi Abe" <tabe@fixedpoint.jp>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.curl: 5.2.1 -> 6.0.1
-Date: Tue, 24 Dec 2024 07:28:39 +0000
-Message-ID: <367838.patch.3cfe38339c76@nixpkgs.nixlore.dev>
-In-Reply-To: <367838@nixpkgs.nixlore.dev>
-References: <367838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerstation: init at 0.4.2
+Date: Tue, 24 Dec 2024 07:31:00 +0000
+Message-ID: <367781.rc1896491918@nixpkgs.nixlore.dev>
+In-Reply-To: <367781.rc1896428493@nixpkgs.nixlore.dev>
+References: <367781@nixpkgs.nixlore.dev> <367781.rc1896428493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367838/commits/3cfe38339c76c0a20b9b131fb79612e711d7474d
-X-GitHub-Login: tabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367781#discussion_r1896491918
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build on darwin.
----
- pkgs/development/r-modules/cran-packages.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/powerstation.nix b/nixos/modules/services/hardware/powerstation.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +let
+> +  cfg = config.services.powerstation;
+> +in
+> +{
+> +  options.services.powerstation = {
+> +    enable = lib.mkEnableOption "PowerStation";
+> +    package = lib.mkPackageOption pkgs "powerstation" { };
+> +  };
 
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 5ab76e95d392..a296422f8d29 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -52461,8 +52461,8 @@
-     },
-     "curl": {
-       "name": "curl",
--      "version": "5.2.1",
--      "sha256": "147smp4am6z23c3j21bd0zcjxsmhnkkssn4wrlpwl6xa1264syja",
-+      "version": "6.0.1",
-+      "sha256": "sha256-hByQvtd0X5cqtSTlQrH1w2MnZ+PVIcFj1IPkNvPUI2I=",
-       "depends": []
-     },
-     "currencyapi": {
+Yes, [OpenGamepadUI](https://github.com/ShadowBlip/OpenGamepadUI) (which I am also working on packaging for NixOS) provides a UI for both PowerStation and InputPlumber. Both tools are UI agnostic though, so can be used via cli, scripting, or another user interface.

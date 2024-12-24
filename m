@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: updateScript: use upstream declarations and website generation scripts rather than parsing the website
-Date: Tue, 24 Dec 2024 15:27:51 +0000
-Message-ID: <365900.c2561232506@nixpkgs.nixlore.dev>
-In-Reply-To: <365900@nixpkgs.nixlore.dev>
-References: <365900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.57.4 -> 1.58.1
+Date: Tue, 24 Dec 2024 15:46:44 +0000
+Message-ID: <366011.merged.1735055204@nixpkgs.nixlore.dev>
+In-Reply-To: <366011@nixpkgs.nixlore.dev>
+References: <366011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365900#issuecomment-2561232506
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366011
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> given that a clone (or at least partial clone) is necessary
-
-Is it? Doesn't it only need to look at the tags (pointers)?
+Merged into master as 5f6d337541be9499481ec72f3b9b93a670bea09c.

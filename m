@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rattler-build: 0.32.1 -> 0.33.1
-Date: Tue, 24 Dec 2024 06:51:20 +0000
-Message-ID: <367830.patch.e52ed6eeb1b7@nixpkgs.nixlore.dev>
-In-Reply-To: <367830@nixpkgs.nixlore.dev>
-References: <367830@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-24.05 iteration 7 - 2024-12-24
+Date: Tue, 24 Dec 2024 06:52:10 +0000
+Message-ID: <367831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367830/commits/e52ed6eeb1b7ba147d5bbc1db64393128ce32218
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367831
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rattler-build/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This will be the last staging iteration for 24.05.  We only promised to maintain 24.05 until the end of 2024.
 
-diff --git a/pkgs/by-name/ra/rattler-build/package.nix b/pkgs/by-name/ra/rattler-build/package.nix
-index c563b1f19da5..bd9646242741 100644
---- a/pkgs/by-name/ra/rattler-build/package.nix
-+++ b/pkgs/by-name/ra/rattler-build/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rattler-build";
--  version = "0.32.1";
-+  version = "0.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "prefix-dev";
-     repo = "rattler-build";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jVYck9UCeOJlRaQsdk3GTPZLYZbRjoDH4NbEdwNr6mM=";
-+    hash = "sha256-yceScRfZuMVnNVNVg3Xs+jU3spdFn0hPMmwMLaYzkNE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-8TK5xtKAMv5QCbq+he/ptnQf+pbrR5UfNb76qTh99+c=";
-+  cargoHash = "sha256-eJH7a+9asSPDv0gBwvLc4zssJGCY2jAfVKKOWb3oQ/Q=";
- 
-   doCheck = false; # test requires network access
- 
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-24.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-24.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-24.05 PR: https://github.com/NixOS/nixpkgs/pull/352800
+- - - 
+##### Significant breakages
+(will be edited based on progress)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367831
+base-commit: d19eb06286da7d91276afccb4ffb2bd85da6f65d

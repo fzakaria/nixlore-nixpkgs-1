@@ -1,52 +1,91 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-24.11] backport xz firmware compression
-Date: Tue, 24 Dec 2024 06:58:20 +0000
-Message-ID: <367832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/firmware: make compression configurable
+Date: Tue, 24 Dec 2024 06:58:21 +0000
+Message-ID: <367832.patch.4b39b2b37a73@nixpkgs.nixlore.dev>
+In-Reply-To: <367832@nixpkgs.nixlore.dev>
+References: <367832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367832/commits/4b39b2b37a732a8e6d45281ed1bef1c316894e50
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+In nixos-images for nixos-anywhere, we optimize for the smallest
+possible image size because our installer is loaded into RAM.
 
-This is a backport of https://github.com/NixOS/nixpkgs/pull/364924 and https://github.com/NixOS/nixpkgs/pull/365532
-
-It does not change the default behavior for compression. However it makes it configurable.
-The reason is that we are currently depending on xz compression for nixos-anywhere to
-not crash on systems with 1GB of RAM.
-With this patch we can rely on automatic updates again because we are currently manually bumping nixpkgs for the stable release.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0a9dd5612dbd6c574628618d2294c5d141b3ab1c)
 ---
+ nixos/modules/services/hardware/udev.nix | 44 +++++++++++++++++++-----
+ 1 file changed, 35 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367832
-base-commit: 6c90912761c43e22b6fb000025ab96dd31c971ff
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index a532f629efd0..b0c68c41cd1c 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -162,15 +162,9 @@ let
+     '';
+ 
+   compressFirmware = firmware:
+-    let
+-      inherit (config.boot.kernelPackages) kernelAtLeast;
+-    in
+-      if ! (firmware.compressFirmware or true) then
+-        firmware
+-      else
+-        if kernelAtLeast "5.19" then pkgs.compressFirmwareZstd firmware
+-        else if kernelAtLeast "5.3" then pkgs.compressFirmwareXz firmware
+-        else firmware;
++    if config.hardware.firmwareCompression == "none" || (firmware.compressFirmware or false) == false then firmware
++    else if config.hardware.firmwareCompression == "zstd" then pkgs.compressFirmwareZstd firmware
++    else pkgs.compressFirmwareXz firmware;
+ 
+   # Udev has a 512-character limit for ENV{PATH}, so create a symlink
+   # tree to work around this.
+@@ -279,6 +273,21 @@ in
+       };
+     };
+ 
++    hardware.firmwareCompression = lib.mkOption {
++      type = lib.types.enum [ "xz" "zstd" "none" ];
++      default = if config.boot.kernelPackages.kernelAtLeast "5.19" then "zstd"
++        else if config.boot.kernelPackages.kernelAtLeast "5.3" then "xz"
++        else "none";
++      defaultText = "auto";
++      description = ''
++        Whether to compress firmware files.
++        Defaults depend on the kernel version.
++        For kernels older than 5.3, firmware files are not compressed.
++        For kernels 5.3 and newer, firmware files are compressed with xz.
++        For kernels 5.19 and newer, firmware files are compressed with zstd.
++      '';
++    };
++
+     networking.usePredictableInterfaceNames = lib.mkOption {
+       default = true;
+       type = lib.types.bool;
+@@ -346,6 +355,23 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+ 
++    assertions = [
++      {
++        assertion = config.hardware.firmwareCompression == "zstd" -> config.boot.kernelPackages.kernelAtLeast "5.19";
++        message = ''
++          The firmware compression method is set to zstd, but the kernel version is too old.
++          The kernel version must be at least 5.3 to use zstd compression.
++        '';
++      }
++      {
++        assertion = config.hardware.firmwareCompression == "xz" -> config.boot.kernelPackages.kernelAtLeast "5.3";
++        message = ''
++          The firmware compression method is set to xz, but the kernel version is too old.
++          The kernel version must be at least 5.3 to use xz compression.
++        '';
++      }
++    ];
++
+     services.udev.extraRules = nixosRules;
+ 
+     services.udev.packages = [ extraUdevRules extraHwdbFile ];

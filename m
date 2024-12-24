@@ -1,47 +1,45 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.*: NCG is no longer available on sparc for >= 9.4
-Date: Tue, 24 Dec 2024 18:00:21 +0000
-Message-ID: <367975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.*: NCG is no longer available on sparc for >= 9.4
+Date: Tue, 24 Dec 2024 18:00:22 +0000
+Message-ID: <367975.patch.45ab7eb93beb@nixpkgs.nixlore.dev>
+In-Reply-To: <367975@nixpkgs.nixlore.dev>
+References: <367975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367975/commits/45ab7eb93beb0d9a9803ef3f4d2f9e5c6befb0c5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://downloads.haskell.org/~ghc/9.4.1/docs/users_guide/9.4.1-notes.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/common-hadrian.nix            | 1 -
+ pkgs/development/compilers/ghc/common-make-native-bignum.nix | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367975
-base-commit: a4089153dfcb067b06d2ac694905ff2a74962fca
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 3ea73b14653a..1bf79f29bf65 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -41,7 +41,6 @@
+ 
+ , useLLVM ? !(stdenv.targetPlatform.isx86
+               || stdenv.targetPlatform.isPower
+-              || stdenv.targetPlatform.isSparc
+               || stdenv.targetPlatform.isAarch64
+               || stdenv.targetPlatform.isGhcjs
+               || (lib.versionAtLeast version "9.12" && stdenv.targetPlatform.isRiscV64))
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index d4cb0f706572..7420164e93a0 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -38,7 +38,7 @@
+     !(
+       stdenv.targetPlatform.isx86
+       || stdenv.targetPlatform.isPower
+-      || stdenv.targetPlatform.isSparc
++      || (lib.versionOlder version "9.4" && stdenv.targetPlatform.isSparc)
+       || (lib.versionAtLeast version "9.2" && stdenv.targetPlatform.isAarch64)
+     ),
+   # LLVM is conceptually a run-time-only dependency, but for

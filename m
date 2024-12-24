@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2rayn: 7.4.1 -> 7.6.2
-Date: Tue, 24 Dec 2024 16:32:21 +0000
-Message-ID: <367858.c2561276245@nixpkgs.nixlore.dev>
-In-Reply-To: <367858@nixpkgs.nixlore.dev>
-References: <367858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] butterfly: 2.2.2 -> 2.2.3
+Date: Tue, 24 Dec 2024 16:32:22 +0000
+Message-ID: <367867.c2561276256@nixpkgs.nixlore.dev>
+In-Reply-To: <367867@nixpkgs.nixlore.dev>
+References: <367867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367858#issuecomment-2561276245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367867#issuecomment-2561276256
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

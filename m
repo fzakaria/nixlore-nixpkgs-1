@@ -1,38 +1,29 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-editor: 6.5.2 -> 6.5.8
-Date: Tue, 24 Dec 2024 11:44:56 +0000
-Message-ID: <367891.patch.bd57668ad50e@nixpkgs.nixlore.dev>
-In-Reply-To: <367891@nixpkgs.nixlore.dev>
-References: <367891@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Tue, 24 Dec 2024 11:46:02 +0000
+Message-ID: <367876.c2561033035@nixpkgs.nixlore.dev>
+In-Reply-To: <367876@nixpkgs.nixlore.dev>
+References: <367876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367891/commits/bd57668ad50e23656cd3212f1340c2ceea6d3a12
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367876#issuecomment-2561033035
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/apps/deepin-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/deepin/apps/deepin-editor/default.nix b/pkgs/desktops/deepin/apps/deepin-editor/default.nix
-index 096a353224d4..28ec4b9600e2 100644
---- a/pkgs/desktops/deepin/apps/deepin-editor/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-editor/default.nix
-@@ -16,13 +16,13 @@
+```patch
+diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+index d5b0118bf66b..6a4df356ef15 100644
+--- a/pkgs/by-name/aw/awscli2/package.nix
++++ b/pkgs/by-name/aw/awscli2/package.nix
+@@ -74,6 +74,7 @@ py.pkgs.buildPythonApplication rec {
  
- stdenv.mkDerivation rec {
-   pname = "deepin-editor";
--  version = "6.5.2";
-+  version = "6.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Z3fsnjo4Pcu1e8lKvWdWBhpoOFFy0dSrI2HehRYKJ0k=";
-+    hash = "sha256-QMq7DIggMhY4EseIa7/tvgxGwZn07OitOm1YjrzMFHg=";
-   };
- 
-   nativeBuildInputs = [
+   postPatch = ''
+     substituteInPlace pyproject.toml \
++      --replace-fail 'flit_core>=3.7.1,<3.9.1' 'flit_core>=3.7.1' \
+       --replace-fail 'awscrt>=0.19.18,<=0.22.0' 'awscrt>=0.22.0' \
+       --replace-fail 'cryptography>=40.0.0,<43.0.2' 'cryptography>=43.0.0' \
+       --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
+```
+I have to run, but this gets rid of the build-system pin.

@@ -1,15 +1,15 @@
-From: "aronvandepol" <aronvandepol@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_neovim_0.10.2_=E2=86=92_0.10.3?=
-Date: Tue, 24 Dec 2024 03:48:14 +0000
-Message-ID: <367785.closed.1735012094@nixpkgs.nixlore.dev>
-In-Reply-To: <367785@nixpkgs.nixlore.dev>
-References: <367785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigquery-emulator: don't reference pname in fetchFromGitHub
+Date: Tue, 24 Dec 2024 03:50:30 +0000
+Message-ID: <367622.merged.1735012230@nixpkgs.nixlore.dev>
+In-Reply-To: <367622@nixpkgs.nixlore.dev>
+References: <367622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367785
-X-GitHub-Login: aronvandepol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367622
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d9e47289002ddf41ed6436c51c25a0ec8686f7ed.

@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "zimeg" <zimeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.62.1 -> 2.63.10
-Date: Tue, 24 Dec 2024 19:30:14 +0000
-Message-ID: <367455.c2561363911@nixpkgs.nixlore.dev>
-In-Reply-To: <367455@nixpkgs.nixlore.dev>
-References: <367455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.virtual-glob: init at 0.2.0
+Date: Tue, 24 Dec 2024 19:32:45 +0000
+Message-ID: <367475.c2561364886@nixpkgs.nixlore.dev>
+In-Reply-To: <367475@nixpkgs.nixlore.dev>
+References: <367475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367455#issuecomment-2561363911
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367475#issuecomment-2561364886
+X-GitHub-Login: zimeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367475`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.virtual-glob
+- python312Packages.virtual-glob.dist
+- python313Packages.virtual-glob
+- python313Packages.virtual-glob.dist

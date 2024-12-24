@@ -1,29 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] fvm: init at 3.2.1
-Date: Tue, 24 Dec 2024 00:23:19 +0000
-Message-ID: <367700.rc1896227615@nixpkgs.nixlore.dev>
-In-Reply-To: <367700.rc1896084509@nixpkgs.nixlore.dev>
-References: <367700@nixpkgs.nixlore.dev> <367700.rc1896084509@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_proxmox-backup-client_3.2.2_=E2=86=92_3.3.2?= =?utf-8?q?-1?=
+Date: Tue, 24 Dec 2024 00:23:45 +0000
+Message-ID: <367730.c2560465137@nixpkgs.nixlore.dev>
+In-Reply-To: <367730@nixpkgs.nixlore.dev>
+References: <367730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367700#discussion_r1896227615
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367730#issuecomment-2560465137
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fv/fvm/package.nix b/pkgs/by-name/fv/fvm/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  version = "3.2.1";
-> +  src = fetchFromGitHub {
-> +    owner = "leoafarias";
-> +    repo = pname;
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-i7sJRBrS5qyW8uGlx+zg+wDxsxgmolTMcikHyOzv3Bs=";
-> +  };
-> +  autoPubspecLock = "${src}/pubspec.lock";
+> it is marked as -1 on their website. 
 
-Nixpkgs assumes one would evaluate all nix code, generate all the derivations then start building.
+Again, this is something **specific to Debian packaging**, also known as _revision_ in Debian terms. See also: https://www.debian.org/doc/debian-policy/ch-controlfields.html#version
 
-With this, the eval phase would depend on a build and this is forbidden, and make stuff much slower.
+Upstream always packages with Debian in mind. 
+
+> anyway, 3.3.2 has been out for a while... 
+
+Yes, and it has been updated in nixpkgs very soon after. It is the **exact same** package.
+
+> packages on other platforms also have that numbering sometimes
+
+As Debian and derivaties are very widespread (e.g. Ubuntu is just Debian repackaged).
+
+Please note; that in nixpkgs, we do not adhere to distro-specific conventions of _other_ distributions - for very obvious reasons.

@@ -1,19 +1,15 @@
-From: "drako-esoteric" <drako-esoteric@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: haiku-icon-theme
-Date: Tue, 24 Dec 2024 16:13:39 +0000
-Message-ID: <367777.c2561264635@nixpkgs.nixlore.dev>
-In-Reply-To: <367777@nixpkgs.nixlore.dev>
-References: <367777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rubyPackages.rails-html-sanitizer: 1.6.0 -> 1.6.1
+Date: Tue, 24 Dec 2024 16:13:47 +0000
+Message-ID: <367598.merged.1735056827@nixpkgs.nixlore.dev>
+In-Reply-To: <367598@nixpkgs.nixlore.dev>
+References: <367598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367777#issuecomment-2561264635
-X-GitHub-Login: drako-esoteric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367598
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got them working with your configuration, but the icons don't always scale well. Here's a screenshot from my file picker.
-
-![scrot_2024-12-24_10:08:41_AM](https://github.com/user-attachments/assets/238532c2-e213-4547-8a37-ee79392cf8b1)
-
-Is this something on my end?
+Merged into release-24.11 as fda981dc62b366934b509d2bee101611a15c2e50.

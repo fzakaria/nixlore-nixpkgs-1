@@ -1,15 +1,15 @@
-From: "zimeg" <zimeg@users.noreply.github.com>
+From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.virtual-glob: init at 0.2.0
-Date: Tue, 24 Dec 2024 00:18:43 +0000
-Message-ID: <367475.r2521277533@nixpkgs.nixlore.dev>
-In-Reply-To: <367475@nixpkgs.nixlore.dev>
-References: <367475@nixpkgs.nixlore.dev>
+Subject: Re: Allow extending unitConfig for restic backups
+Date: Tue, 24 Dec 2024 01:29:25 +0000
+Message-ID: <367359.c2560511231@nixpkgs.nixlore.dev>
+In-Reply-To: <367359@nixpkgs.nixlore.dev>
+References: <367359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367475#pullrequestreview-2521277533
-X-GitHub-Login: zimeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367359#issuecomment-2560511231
+X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👋 left a few comments of (imo) non-blocking changes, but the commit message might need to be changed to "virtual-glob: init at 0.2.0" too!
+Hmm, seems like maybe I looked up the wrong list to figure out who contributed to the module. Sry about that

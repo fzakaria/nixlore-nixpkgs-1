@@ -1,28 +1,23 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Tue, 24 Dec 2024 02:08:13 +0000
-Message-ID: <348390.rc1896287859@nixpkgs.nixlore.dev>
-In-Reply-To: <348390.rc1896187347@nixpkgs.nixlore.dev>
-References: <348390@nixpkgs.nixlore.dev> <348390.rc1896187347@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 02:09:54 +0000
+Message-ID: <348390.rc1896288998@nixpkgs.nixlore.dev>
+In-Reply-To: <348390.rc1896185420@nixpkgs.nixlore.dev>
+References: <348390@nixpkgs.nixlore.dev> <348390.rc1896185420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896287859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1896288998
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dn/dnspy/package.nix b/pkgs/by-name/dn/dnspy/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +if (!stdenvNoCC.hostPlatform.isWindows) then
-> +  callPackage ./wrapper.nix {
-> +    inherit (if is32Bit then pkgsCross.mingw32 else pkgsCross.mingwW64) dnspy;
-> +    inherit is32Bit;
-> +  }
-> +else
-> +  let
-> +    self = buildDotnetModule {
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -95,7 +95,7 @@ let
+>  
+>        platforms =
+>          if args ? meta.platforms then
+> -          lib.intersectLists args.meta.platforms dotnet-sdk.meta.platforms
+> +          args.meta.platforms
 
-No, I mean using `buildDotnetModule (self: { ... })`.
-The usual name for the argument is `finalAttrs` instead of `self`.
+Yes, the correct would be for it to get the runtime's platforms. In this case it doesn't really matter but I guess there could be cases where a runtime exists for a platform which the SDK doesn't in the future.

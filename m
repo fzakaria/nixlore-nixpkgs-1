@@ -1,31 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docling: init at 2.17.0
-Date: Tue, 24 Dec 2024 19:10:14 +0000
-Message-ID: <359783.rc1896927232@nixpkgs.nixlore.dev>
-In-Reply-To: <359783.rc1896523005@nixpkgs.nixlore.dev>
-References: <359783@nixpkgs.nixlore.dev> <359783.rc1896523005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: rename options to match upstream nomenclature
+Date: Tue, 24 Dec 2024 23:17:22 +0000
+Message-ID: <359870.c2561486275@nixpkgs.nixlore.dev>
+In-Reply-To: <359870@nixpkgs.nixlore.dev>
+References: <359870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783#discussion_r1896927232
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359870#issuecomment-2561486275
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docling/package.nix b/pkgs/by-name/do/docling/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      tesserocr
-> +    ];
-> +  };
-> +
-> +  pythonImportsCheck = [
-> +    "docling"
-> +  ];
-> +
+I agree that the current names are not the best, I also got slightly confused while upgrading.
+However, it seems like kanidm uses different names in different places. So, there’s no canonical spelling that we can adopt.
+E.g. if I run `kanidm system oauth2 list`, I get the names we currently use:
+```haskell
+$ kanidm system oauth2 list
+class: account
+class: memberof
+class: oauth2_resource_server
+class: oauth2_resource_server_basic
+class: object
+displayname: App
+name: oauth-app-name
+oauth2_rs_origin: …
+oauth2_rs_origin_landing: …
+…
+```
 
-I was waiting for this to build before doing the tests.
-Because of tje two missing dependencies this wont work.
-I checked yesterday, and it looks pdfium2 is packaged as part of a PR that was never merged, so we should be able to copy tyat.
-However the other dependency is pulling different repos to compile them with cmake, its going to be a pain to actually package.
-But once these two dependencies are in, yes, i should try to enable tje tests.
+Changing the name used in NixOS has a cost as it’s a breaking change.
+As long as the names used in NixOS are also used in kanidm, I think we don’t need to change them (as we’d basically just switch the place in kanidm that is consistent/inconsistent with our names).

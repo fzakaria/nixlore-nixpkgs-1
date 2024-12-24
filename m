@@ -1,51 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: init at 2024-12-19
-Date: Tue, 24 Dec 2024 15:19:24 +0000
-Message-ID: <367786.c2561226218@nixpkgs.nixlore.dev>
-In-Reply-To: <367786@nixpkgs.nixlore.dev>
-References: <367786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add Rishik
+Date: Tue, 24 Dec 2024 15:20:27 +0000
+Message-ID: <367939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367786#issuecomment-2561226218
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367939
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I just added a package for Termius-beta
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/pull/367897
 
-Command: `nixpkgs-review pr 367786`
+(One of the error over there is simply due to my username not being a maintainer)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.fugit2-nvim
-- vimPluginsUpdater
+Which i am doing to fix that issue
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.fugit2-nvim
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.fugit2-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.fugit2-nvim
-- vimPluginsUpdater
+GitHub: https://github.com/NixOS/nixpkgs/pull/367939
+base-commit: e905913c43d0547a131ca9c7917fa9089b627e01

@@ -1,51 +1,84 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_openafs:_1.8.13_=E2=86=92_1.8.13.1?=
-Date: Tue, 24 Dec 2024 21:33:39 +0000
-Message-ID: <368005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_openafs:_1.8.13_=E2=86=92_1.8.13.1?=
+Date: Tue, 24 Dec 2024 21:33:40 +0000
+Message-ID: <368005.patch.d345aa9c88bf@nixpkgs.nixlore.dev>
+In-Reply-To: <368005@nixpkgs.nixlore.dev>
+References: <368005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368005/commits/d345aa9c88bf1409b550721720fdcd94d1c2dd14
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade OpenAFS to 1.8.13.1, which includes the patches for Linux kernel 6.12 support that we had applied separately.
-
-- https://lists.openafs.org/pipermail/openafs-announce/2024/000552.html
-- https://www.openafs.org/frameset/dl/openafs/1.8.13.1/ChangeLog
-- https://www.openafs.org/dl/openafs/1.8.13.1/RELNOTES-1.8.13.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/servers/openafs/1.8/module.nix | 22 +---------------------
+ pkgs/servers/openafs/1.8/srcs.nix   |  6 +++---
+ 2 files changed, 4 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368005
-base-commit: 11f42cceb012fb06a963676931d555403dc5c78b
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index d0e600f056ec..b2584ca00e35 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -11,7 +11,6 @@
+ , perl
+ , libtool_2
+ , libkrb5
+-, fetchpatch
+ }:
+ 
+ let
+@@ -26,26 +25,7 @@ stdenv.mkDerivation {
+   version = "${version}-${kernel.modDirVersion}";
+   inherit src;
+ 
+-  patches = [
+-    # Linux: Define Clear/Set PageError macros as NOPs
+-    (fetchpatch {
+-      url = "https://gerrit.openafs.org/changes/15964/revisions/917d071a1b3c3e23c984ca8e5501ddccd62a01b6/patch";
+-      decode = "base64 -d";
+-      hash = "sha256-WqAHRN1YZj7Cz4X4iF1K3DJC1h8nXlnA9gveClL3KHc=";
+-    })
+-    # Linux: Refactor afs_linux_write_begin() variants
+-    (fetchpatch {
+-      url = "https://gerrit.openafs.org/changes/15965/revisions/c955b666b904b96620df10328a9a37c2fb5f2ed6/patch";
+-      decode = "base64 -d";
+-      hash = "sha256-U2W+8YrD1K7Pb/Jq08uBcuPnGkVvcSyTpwaWWcTbq0w=";
+-    })
+-    # Linux: Use folios for aops->write_begin/end
+-    (fetchpatch {
+-      url = "https://gerrit.openafs.org/changes/15966/revisions/d1706bdc5080b86b1876d10f062c369e8d898188/patch";
+-      decode = "base64 -d";
+-      hash = "sha256-jY+r9LO/4g6K9J1stxNCa38nyr1/J3beOhG9YilEbzg=";
+-    })
+-  ];
++  patches = [ ];
+ 
+   nativeBuildInputs = [ autoconf automake flex libtool_2 perl which bison ]
+     ++ kernel.moduleBuildDependencies;
+diff --git a/pkgs/servers/openafs/1.8/srcs.nix b/pkgs/servers/openafs/1.8/srcs.nix
+index 3c4c24f1661b..82aadbb0f6ea 100644
+--- a/pkgs/servers/openafs/1.8/srcs.nix
++++ b/pkgs/servers/openafs/1.8/srcs.nix
+@@ -1,16 +1,16 @@
+ { fetchurl }:
+ rec {
+-  version = "1.8.13";
++  version = "1.8.13.1";
+   src = fetchurl {
+     url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
+-    hash = "sha256-eRABcMokkLEpXZuLEwWPMOI9eruJe/GgcXVddnB4vdE=";
++    hash = "sha256-eVc9fu/RzGUODFSd1oeiObxrGn7iys82KxoqOz9G/To=";
+   };
+ 
+   srcs = [
+     src
+     (fetchurl {
+       url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
+-      hash = "sha256-1PPUL05XZkfbIV2rc8Nl0gQ9MmrT0hqA+MRzGdPkP+U=";
++      hash = "sha256-JwGqr0g1tanct8VISVOggiH63BOfrAVQ2kIukG5Xtcs=";
+     })
+   ];
+ }

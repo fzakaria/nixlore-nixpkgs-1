@@ -1,36 +1,20 @@
-From: "westpain" <homicide@disroot.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add stellessia
-Date: Tue, 24 Dec 2024 13:41:54 +0000
-Message-ID: <367917.patch.6089f9d7b7dd@nixpkgs.nixlore.dev>
-In-Reply-To: <367917@nixpkgs.nixlore.dev>
-References: <367917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] coq: keep compiling master
+Date: Tue, 24 Dec 2024 13:42:29 +0000
+Message-ID: <367918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367917/commits/6089f9d7b7dda682d8bffd3ba3cca42a0ed36675
-X-GitHub-Login: stellessia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #367074.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e55b7c07349f..e3359f8c5678 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21572,6 +21572,13 @@
-     githubId = 22163194;
-     name = "Stel Abrego";
-   };
-+  stellessia = {
-+    name = "Rachel Podya";
-+    email = "homicide@disroot.org";
-+    github = "stellessia";
-+    githubId = 81514356;
-+    keys = [ { fingerprint = "38E8 7F79 AE86 CA98 F8BC  45F8 1060 00A0 5E5B DB90"; } ];
-+  };
-   stepbrobd = {
-     name = "Yifei Sun";
-     email = "ysun@hey.com";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367918
+base-commit: 037a4b4e30409cc12f6a9a72c40a42db1193a385

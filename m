@@ -1,47 +1,106 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir: add maximumOTPVersion assertion
-Date: Tue, 24 Dec 2024 19:37:40 +0000
-Message-ID: <367986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir: add maximumOTPVersion assertion
+Date: Tue, 24 Dec 2024 19:37:41 +0000
+Message-ID: <367986.patch.1e73e22f30d7@nixpkgs.nixlore.dev>
+In-Reply-To: <367986@nixpkgs.nixlore.dev>
+References: <367986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367986/commits/1e73e22f30d7ea6f6fbca53142f49ebaf81940a0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an assertion to provide an upper bounds for elixir+OTP compatibility, matching upstream's documentation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/elixir/1.14.nix |  1 +
+ pkgs/development/interpreters/elixir/1.15.nix |  1 +
+ pkgs/development/interpreters/elixir/1.16.nix |  1 +
+ .../interpreters/elixir/generic-builder.nix   | 30 +++++++++++++++++--
+ 4 files changed, 30 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367986
-base-commit: ce1a731d1f20bbaa9ebfb5556c9f9498302acf98
+diff --git a/pkgs/development/interpreters/elixir/1.14.nix b/pkgs/development/interpreters/elixir/1.14.nix
+index 1b20938a6108..173941779e40 100644
+--- a/pkgs/development/interpreters/elixir/1.14.nix
++++ b/pkgs/development/interpreters/elixir/1.14.nix
+@@ -5,4 +5,5 @@ mkDerivation {
+   sha256 = "sha256-bCCTjFT+FG1hz+0H6k/izbCmi0JgO3Kkqc3LWWCs5Po=";
+   # https://hexdocs.pm/elixir/1.14.5/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
+   minimumOTPVersion = "23";
++  maximumOTPVersion = "26";
+ }
+diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
+index fe11d552a837..4ed8e67bb8e4 100644
+--- a/pkgs/development/interpreters/elixir/1.15.nix
++++ b/pkgs/development/interpreters/elixir/1.15.nix
+@@ -4,5 +4,6 @@ mkDerivation {
+   sha256 = "sha256-6GfZycylh+sHIuiQk/GQr1pRQRY1uBycSQdsVJ0J13k=";
+   # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
+   minimumOTPVersion = "24";
++  maximumOTPVersion = "26";
+   escriptPath = "lib/elixir/scripts/generate_app.escript";
+ }
+diff --git a/pkgs/development/interpreters/elixir/1.16.nix b/pkgs/development/interpreters/elixir/1.16.nix
+index fdd9dff12700..1fdb4094494e 100644
+--- a/pkgs/development/interpreters/elixir/1.16.nix
++++ b/pkgs/development/interpreters/elixir/1.16.nix
+@@ -4,5 +4,6 @@ mkDerivation {
+   sha256 = "sha256-WUBqoz3aQvBlSG3pTxGBpWySY7I0NUcDajQBgq5xYTU=";
+   # https://hexdocs.pm/elixir/1.16.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
+   minimumOTPVersion = "24";
++  maximumOTPVersion = "26";
+   escriptPath = "lib/elixir/scripts/generate_app.escript";
+ }
+diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+index 64582c98c45b..fb7d83c8cf42 100644
+--- a/pkgs/development/interpreters/elixir/generic-builder.nix
++++ b/pkgs/development/interpreters/elixir/generic-builder.nix
+@@ -16,6 +16,7 @@
+   version,
+   erlang ? inputs.erlang,
+   minimumOTPVersion,
++  maximumOTPVersion ? null,
+   sha256 ? null,
+   rev ? "v${version}",
+   src ? fetchFromGitHub {
+@@ -28,14 +29,37 @@
+ 
+ let
+   inherit (lib)
++    assertMsg
++    concatStringsSep
+     getVersion
+-    versionAtLeast
+     optional
+-    concatStringsSep
++    optionalString
++    toInt
++    versions
++    versionAtLeast
++    versionOlder
+     ;
+ 
++  compatibilityMsg = ''
++    Unsupported elixir and erlang OTP combination.
++
++    elixir ${version}
++    erlang OTP ${getVersion erlang} is not >= ${minimumOTPVersion} ${
++      optionalString (maximumOTPVersion != null) "and <= ${maximumOTPVersion}"
++    }
++
++    See https://hexdocs.pm/elixir/${version}/compatibility-and-deprecations.html
++  '';
++
++  maxShiftMajor = builtins.toString ((toInt (versions.major maximumOTPVersion)) + 1);
++  maxAssert =
++    if (maximumOTPVersion == null) then
++      true
++    else
++      versionOlder (versions.major (getVersion erlang)) maxShiftMajor;
+ in
+-assert versionAtLeast (getVersion erlang) minimumOTPVersion;
++assert assertMsg (versionAtLeast (getVersion erlang) minimumOTPVersion) compatibilityMsg;
++assert assertMsg maxAssert compatibilityMsg;
+ 
+ stdenv.mkDerivation ({
+   pname = "${baseName}";

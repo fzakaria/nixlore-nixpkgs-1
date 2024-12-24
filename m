@@ -1,54 +1,20 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avahi: apply patch for CVE-2024-52616
-Date: Tue, 24 Dec 2024 06:37:09 +0000
-Message-ID: <367827.patch.41db15ccc381@nixpkgs.nixlore.dev>
-In-Reply-To: <367827@nixpkgs.nixlore.dev>
-References: <367827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] avahi: apply patch for CVE-2024-52616
+Date: Tue, 24 Dec 2024 06:37:22 +0000
+Message-ID: <367828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367827/commits/41db15ccc381773aaa047085f1f87ae73df3f7a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367828
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-52616 / https://github.com/avahi/avahi/security/advisories/GHSA-r9j3-vjjh-p8vm
+Bot-based backport to `staging-24.11`, triggered by a label in #364996.
 
-(cherry picked from commit a7e9d5524b2e5ecca81c41752907096b0f5c14fd)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/libraries/avahi/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index e56b173e207d..c622cd088705 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -10,6 +10,7 @@
-   expat,
-   gettext,
-   glib,
-+  autoreconfHook,
-   libiconv,
-   libevent,
-   nixosTests,
-@@ -126,6 +127,12 @@ stdenv.mkDerivation rec {
-         "fuzz/fuzz-packet.c"
-       ];
-     })
-+    # https://github.com/avahi/avahi/pull/659 merged Nov 19
-+    (fetchpatch {
-+      name = "CVE-2024-52616.patch";
-+      url = "https://github.com/avahi/avahi/commit/f8710bdc8b29ee1176fe3bfaeabebbda1b7a79f7.patch";
-+      hash = "sha256-BUQOQ4evKLBzV5UV8xW8XL38qk1rg6MJ/vcT5NBckfA=";
-+    })
-   ];
- 
-   depsBuildBuild = [
-@@ -136,6 +143,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     gettext
-     glib
-+    autoreconfHook
-   ];
- 
-   buildInputs =
+GitHub: https://github.com/NixOS/nixpkgs/pull/367828
+base-commit: 47b0a8b581d0e434bc1c53f735d5dcfaa2f82c67

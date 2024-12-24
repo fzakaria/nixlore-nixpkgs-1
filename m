@@ -1,49 +1,15 @@
-From: "Darwin" <accfordarwin@gmail.com>
+From: "darwincereska" <darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ncp: init 0.1.5
-Date: Tue, 24 Dec 2024 20:03:26 +0000
-Message-ID: <367992.patch.36f62c10b6dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ncp: init 0.1.5
+Date: Tue, 24 Dec 2024 20:03:52 +0000
+Message-ID: <367992.closed.1735070632@nixpkgs.nixlore.dev>
 In-Reply-To: <367992@nixpkgs.nixlore.dev>
 References: <367992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367992/commits/36f62c10b6dd6f4c93b8712496f4156706473145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367992
 X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nc/ncp/package.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
- create mode 100644 pkgs/by-name/nc/ncp/package.nix
-
-diff --git a/pkgs/by-name/nc/ncp/package.nix b/pkgs/by-name/nc/ncp/package.nix
-new file mode 100644
-index 000000000000..71081ab40173
---- /dev/null
-+++ b/pkgs/by-name/nc/ncp/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+}:
-+buildGoModule rec {
-+  pname = "ncp";
-+  version = "0.1.5";
-+  src = fetchFromGitHub {
-+    owner = "kha7iq";
-+    repo = "ncp";
-+    rev = "v${version}";
-+    hash = "sha256-3YqY7FtpwYHgZuroICrtI8tvTZCiU2xlWOFCGRgbmPo=";
-+  };
-+  vendorHash = "sha256-Q6nYI9u5Jl7rxv8b8tLVTLhbJw5GSe/Sl+QOK285E8I=";
-+
-+  meta = {
-+    description = "Effortlessly transfer files and folders, to and from your NFS server.";
-+    homepage = "https://github.com/kha7iq/ncp";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ darwincereska ];
-+    mainProgram = "ncp";
-+  };
-+}
+Closed without merging.

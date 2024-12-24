@@ -1,17 +1,49 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: BlackBeard
-Date: Tue, 24 Dec 2024 18:06:28 +0000
-Message-ID: <367885.c2561328036@nixpkgs.nixlore.dev>
-In-Reply-To: <367885@nixpkgs.nixlore.dev>
-References: <367885@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.pysaml2
+Date: Tue, 24 Dec 2024 18:08:15 +0000
+Message-ID: <367976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367885#issuecomment-2561328036
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367976
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested both build, and indeed failed to make it work in both cases, with any provider.  I have opened an issue at blackbeard ([matheusfillipe/blackbeard#1](https://github.com/matheusfillipe/blackbeard/issues/1)), I think upstream needs to fix the API.
+## Steps To Reproduce
 
-I'm not sure what the policy is in this case, should the packaged be included in nixpkgs anyways; or the PR are just left open, waiting for upstream fix; or should we just close everything until upstream produces a working software?
+Steps to reproduce the behavior:
+
+1. build `python312Packages.pysaml2`
+
+## Build log
+
+https://pb.ny4.dev/1Mxszc
+
+## Additional context
+This packages is a dependency of `matrix-synapse`.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.0-rc3, NixOS, 25.05 (Warbler), 25.05.20241224.430374d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/j8dj0k38p10zpnpvi87xfraxygclysbx-source`
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367976

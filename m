@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [24.05] gst_all_1.*: 1.24.3 -> 1.24.10
-Date: Tue, 24 Dec 2024 06:26:05 +0000
-Message-ID: <365245.merged.1735021565@nixpkgs.nixlore.dev>
-In-Reply-To: <365245@nixpkgs.nixlore.dev>
-References: <365245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: undo split / re-merge library and server
+Date: Tue, 24 Dec 2024 10:28:15 +0000
+Message-ID: <365428.c2560958867@nixpkgs.nixlore.dev>
+In-Reply-To: <365428@nixpkgs.nixlore.dev>
+References: <365428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365245
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365428#issuecomment-2560958867
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 6eb01a67e1fc558644daed33eaeb937145e17696.
+Could you split the "merge" and the "update" into separate commits?
+
+Merge first, then update. This would allow us to test that the update of both together works well with the update script.

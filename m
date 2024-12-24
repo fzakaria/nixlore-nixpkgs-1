@@ -1,20 +1,17 @@
-From: "drako-esoteric" <drako-esoteric@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module request: haiku-icon-theme
-Date: Tue, 24 Dec 2024 00:58:58 +0000
-Message-ID: <367777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2024-11-21 -> 0-unstable-2024-12-23
+Date: Tue, 24 Dec 2024 01:05:35 +0000
+Message-ID: <367747.c2560497008@nixpkgs.nixlore.dev>
+In-Reply-To: <367747@nixpkgs.nixlore.dev>
+References: <367747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367777
-X-GitHub-Login: drako-esoteric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367747#issuecomment-2560497008
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+> Are you on NixOS? Did you enable the ladybird option?
 
-An icon theme I've been seeing around new desktops is the Haiku theme from HaikuOS. They're low-poly and isometric, giving them a unique look. I think they would be a valuable addition to the nix repository.
-
-Someone [here](https://github.com/darealshinji/haiku-icons) has already exported the icons to SVG, PNG, and HVIF. Though the repository hasn't been updated since 8 months ago.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367777
+Yes and I didn't, so that might have been the problem

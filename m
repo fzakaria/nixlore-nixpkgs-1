@@ -1,56 +1,43 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.langchain: fix build - disable some test paths
-Date: Tue, 24 Dec 2024 16:42:08 +0000
-Message-ID: <367958.patch.cd9c3b884baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.langchain-community: fix build, disable some tests
+Date: Tue, 24 Dec 2024 16:42:09 +0000
+Message-ID: <367958.patch.ee4442b36c1e@nixpkgs.nixlore.dev>
 In-Reply-To: <367958@nixpkgs.nixlore.dev>
 References: <367958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367958/commits/cd9c3b884baa1c6f50768a89f39966e1f137a5f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367958/commits/ee4442b36c1ed53fe4b16fd08690ba57a9221151
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain/default.nix      | 20 ++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ .../python-modules/langchain-community/default.nix         | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index ad7821606b96..c9788da19f19 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -59,7 +59,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index cccbca601e32..50b3992a9b61 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -53,6 +53,7 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
  
-   buildInputs = [ bash ];
- 
--  pythonRelaxDeps = [ "tenacity" ];
-+  pythonRelaxDeps = [
+   pythonRelaxDeps = [
 +    "numpy"
-+    "tenacity"
-+  ];
- 
-   dependencies = [
-     aiohttp
-@@ -118,6 +121,21 @@ buildPythonPackage rec {
-     "test_aliases_hidden"
+     "pydantic-settings"
+     "tenacity"
+   ];
+@@ -107,6 +108,12 @@ buildPythonPackage rec {
+     # See https://github.com/NixOS/nixpkgs/pull/326337 and https://github.com/wasmerio/wasmer-python/issues/778
+     "test_table_info"
+     "test_sql_database_run"
++    # pydantic.errors.PydanticUserError: `SQLDatabaseToolkit` is not fully defined; you should define `BaseCache`, then call `SQLDatabaseToolkit.model_rebuild()`.
++    "test_create_sql_agent"
++    # pydantic.errors.PydanticUserError: `NatBotChain` is not fully defined; you should define `BaseCache`, then call `NatBotChain.model_rebuild()`.
++    "test_proper_inputs"
++    # pydantic.errors.PydanticUserError: `NatBotChain` is not fully defined; you should define `BaseCache`, then call `NatBotChain.model_rebuild()`.
++    "test_variable_key_naming"
    ];
  
-+  disabledTestPaths = [
-+    # pydantic.errors.PydanticUserError: `ConversationSummaryMemory` is not fully defined; you should define `BaseCache`, then call `ConversationSummaryMemory.model_rebuild()`.
-+    "tests/unit_tests/chains/test_conversation.py"
-+    # pydantic.errors.PydanticUserError: `ConversationSummaryMemory` is not fully defined; you should define `BaseCache`, then call `ConversationSummaryMemory.model_rebuild()`.
-+    "tests/unit_tests/chains/test_memory.py"
-+    # pydantic.errors.PydanticUserError: `ConversationSummaryBufferMemory` is not fully defined; you should define `BaseCache`, then call `ConversationSummaryBufferMemory.model_rebuild()`.
-+    "tests/unit_tests/chains/test_summary_buffer_memory.py"
-+    "tests/unit_tests/output_parsers/test_fix.py"
-+    "tests/unit_tests/chains/test_llm_checker.py"
-+    # TypeError: Can't instantiate abstract class RunnableSerializable[RetryOutputParserRetryChainInput, str] without an implementation for abstract method 'invoke'
-+    "tests/unit_tests/output_parsers/test_retry.py"
-+    # pydantic.errors.PydanticUserError: `LLMSummarizationCheckerChain` is not fully defined; you should define `BaseCache`, then call `LLMSummarizationCheckerChain.model_rebuild()`.
-+    "tests/unit_tests/chains/test_llm_summarization_checker.py"
-+  ];
-+
-   pythonImportsCheck = [ "langchain" ];
- 
-   passthru = {
+   meta = {

@@ -1,17 +1,37 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Tue, 24 Dec 2024 02:41:12 +0000
-Message-ID: <366067.c2560561508@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 04:28:50 +0000
+Message-ID: <366067.c2560629814@nixpkgs.nixlore.dev>
 In-Reply-To: <366067@nixpkgs.nixlore.dev>
 References: <366067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#issuecomment-2560561508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#issuecomment-2560629814
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the interest of not having another entry to https://github.com/NixOS/nixpkgs/issues/310373, I'll be undoing a few of the `finalAttrs` changes that are in this PR.
+## `nixpkgs-review` result
 
-alttpr-opentracker also released a new version with .NET 8 support so I'll be upgrading to that as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366067`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- dafny
+- formula
+- ilspycmd
+- inklecate
+- knossosnet
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist

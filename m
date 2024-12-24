@@ -1,84 +1,108 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_openafs:_1.8.13_=E2=86=92_1.8.13.1?=
-Date: Tue, 24 Dec 2024 21:33:40 +0000
-Message-ID: <368005.patch.d345aa9c88bf@nixpkgs.nixlore.dev>
-In-Reply-To: <368005@nixpkgs.nixlore.dev>
-References: <368005@nixpkgs.nixlore.dev>
+Subject: Build failure: runescape
+Date: Tue, 24 Dec 2024 21:43:50 +0000
+Message-ID: <368006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368005/commits/d345aa9c88bf1409b550721720fdcd94d1c2dd14
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368006
+X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/servers/openafs/1.8/module.nix | 22 +---------------------
- pkgs/servers/openafs/1.8/srcs.nix   |  6 +++---
- 2 files changed, 4 insertions(+), 24 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index d0e600f056ec..b2584ca00e35 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -11,7 +11,6 @@
- , perl
- , libtool_2
- , libkrb5
--, fetchpatch
- }:
- 
- let
-@@ -26,26 +25,7 @@ stdenv.mkDerivation {
-   version = "${version}-${kernel.modDirVersion}";
-   inherit src;
- 
--  patches = [
--    # Linux: Define Clear/Set PageError macros as NOPs
--    (fetchpatch {
--      url = "https://gerrit.openafs.org/changes/15964/revisions/917d071a1b3c3e23c984ca8e5501ddccd62a01b6/patch";
--      decode = "base64 -d";
--      hash = "sha256-WqAHRN1YZj7Cz4X4iF1K3DJC1h8nXlnA9gveClL3KHc=";
--    })
--    # Linux: Refactor afs_linux_write_begin() variants
--    (fetchpatch {
--      url = "https://gerrit.openafs.org/changes/15965/revisions/c955b666b904b96620df10328a9a37c2fb5f2ed6/patch";
--      decode = "base64 -d";
--      hash = "sha256-U2W+8YrD1K7Pb/Jq08uBcuPnGkVvcSyTpwaWWcTbq0w=";
--    })
--    # Linux: Use folios for aops->write_begin/end
--    (fetchpatch {
--      url = "https://gerrit.openafs.org/changes/15966/revisions/d1706bdc5080b86b1876d10f062c369e8d898188/patch";
--      decode = "base64 -d";
--      hash = "sha256-jY+r9LO/4g6K9J1stxNCa38nyr1/J3beOhG9YilEbzg=";
--    })
--  ];
-+  patches = [ ];
- 
-   nativeBuildInputs = [ autoconf automake flex libtool_2 perl which bison ]
-     ++ kernel.moduleBuildDependencies;
-diff --git a/pkgs/servers/openafs/1.8/srcs.nix b/pkgs/servers/openafs/1.8/srcs.nix
-index 3c4c24f1661b..82aadbb0f6ea 100644
---- a/pkgs/servers/openafs/1.8/srcs.nix
-+++ b/pkgs/servers/openafs/1.8/srcs.nix
-@@ -1,16 +1,16 @@
- { fetchurl }:
- rec {
--  version = "1.8.13";
-+  version = "1.8.13.1";
-   src = fetchurl {
-     url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
--    hash = "sha256-eRABcMokkLEpXZuLEwWPMOI9eruJe/GgcXVddnB4vdE=";
-+    hash = "sha256-eVc9fu/RzGUODFSd1oeiObxrGn7iys82KxoqOz9G/To=";
-   };
- 
-   srcs = [
-     src
-     (fetchurl {
-       url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
--      hash = "sha256-1PPUL05XZkfbIV2rc8Nl0gQ9MmrT0hqA+MRzGdPkP+U=";
-+      hash = "sha256-JwGqr0g1tanct8VISVOggiH63BOfrAVQ2kIukG5Xtcs=";
-     })
-   ];
- }
+Steps to reproduce the behavior:
+
+1. build *runescape*
+
+## Build log
+
+Build Log
+```
+building Nix...
+building the system configuration...
+error:
+       … while calling the 'head' builtin
+         at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/attrsets.nix:1:35741:
+       … while evaluating the attribute 'value'
+         at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:1:33591:
+       … while evaluating the option `system.build.toplevel':
+
+       … while evaluating definitions from `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/top-level.nix':
+
+       … while evaluating the option `system.systemBuilderArgs':
+
+       … while evaluating definitions from `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/activatable-system.nix':
+
+       … while evaluating the option `system.activationScripts.etc.text':
+
+       … while evaluating definitions from `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/etc/etc-activation.nix':
+
+       … while evaluating definitions from `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/etc/etc.nix':
+
+       … while evaluating the option `environment.etc.dbus-1.source':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Package ‘openssl-1.1.1w’ in /nix/store/k28ffmxpkv9ajcvc190ppfpwdr92r9rp-nixos-24.11/nixos/pkgs/development/libraries/openssl/default.nix:247 is marked as insecure, refusing to evaluate.
+
+
+       Known issues:
+        - OpenSSL 1.1 is reaching its end of life on 2023/09/11 and cannot be supported through the NixOS 23.11 release cycle. https://www.openssl.org/blog/blog/2023/03/28/1.1.1-EOL/
+
+       You can install it anyway by allowing this package, using the
+       following methods:
+
+       a) To temporarily allow all insecure packages, you can use an environment
+          variable for a single invocation of the nix tools:
+
+            $ export NIXPKGS_ALLOW_INSECURE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) for `nixos-rebuild` you can add ‘openssl-1.1.1w’ to
+          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+          like so:
+
+            {
+              nixpkgs.config.permittedInsecurePackages = [
+                "openssl-1.1.1w"
+              ];
+            }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+          ‘openssl-1.1.1w’ to `permittedInsecurePackages` in
+          ~/.config/nixpkgs/config.nix, like so:
+
+            {
+              permittedInsecurePackages = [
+                "openssl-1.1.1w"
+              ];
+            }
+```
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 24.11 (Vicuna), 24.11.709933.c71ad5c34d51`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+## Notify maintainers
+
+@GRBurst  can you please check this repo? it's not working cause of the openssl version
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368006

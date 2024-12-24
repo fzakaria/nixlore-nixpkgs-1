@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] update-python-libraries: migrate git revs to tag
-Date: Tue, 24 Dec 2024 10:43:11 +0000
-Message-ID: <362222.c2560974037@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 11:02:45 +0000
+Message-ID: <362222.c2560993496@nixpkgs.nixlore.dev>
 In-Reply-To: <362222@nixpkgs.nixlore.dev>
 References: <362222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362222#issuecomment-2560974037
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362222#issuecomment-2560993496
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps what I wrote was also ambiguous or maybe we're just talking past each other: nixpkgs-update doesn't depend on src for meta. The issue is that sometimes the migration of a python package from rev to tag is incomplete.
+Yes and the cause of that is the layer violation I talked about; depending on an internal property of `src`. If that property changes, breakage occurs. Therefore, you should not depend on the internal property.

@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gitbutler_0.12.16_=E2=86=92_0.12.20?=
-Date: Tue, 24 Dec 2024 13:16:27 +0000
-Message-ID: <335875.closed.1735046187@nixpkgs.nixlore.dev>
-In-Reply-To: <335875@nixpkgs.nixlore.dev>
-References: <335875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autotier: init at 1.2.0, lib45d: init at 0.3.6, nixos/autotierfs: init module
+Date: Tue, 24 Dec 2024 23:25:43 +0000
+Message-ID: <335846.c2561488074@nixpkgs.nixlore.dev>
+In-Reply-To: <335846@nixpkgs.nixlore.dev>
+References: <335846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335875
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335846#issuecomment-2561488074
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The service generator works! Uses ``wantedBy = [ "local-fs.target" ];`` to get automounted at boot/system rebuild etc.
+Here it is using the sample config from the pr description.
+![Using the sample config from the pr description](https://github.com/user-attachments/assets/286803d0-e7eb-4573-80c1-967f53fd7e3d)
+
+I havent done speed/balancing tests to validate that autotier itself is working as intended, but creating files is working, and the nixos module is now working as expected.

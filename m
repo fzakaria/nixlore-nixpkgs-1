@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] schroot: init at 1.6.13-5
-Date: Mon, 23 Dec 2024 08:57:18 +0000
-Message-ID: <351765.merged.1734944238@nixpkgs.nixlore.dev>
-In-Reply-To: <351765@nixpkgs.nixlore.dev>
-References: <351765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [wip] triton-bin: fix build
+Date: Tue, 24 Dec 2024 20:21:12 +0000
+Message-ID: <351627.c2561383578@nixpkgs.nixlore.dev>
+In-Reply-To: <351627@nixpkgs.nixlore.dev>
+References: <351627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351765
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351627#issuecomment-2561383578
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 852e3f019e07f8ea5a65f78a8ec9ddd5f05d6c57.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/can-i-get-a-working-shell-nix-for-pytorch-in-24-11/57299/3

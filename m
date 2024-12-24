@@ -1,17 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update-python-libraries: migrate git revs to tag
-Date: Tue, 24 Dec 2024 11:55:23 +0000
-Message-ID: <362222.c2561040991@nixpkgs.nixlore.dev>
-In-Reply-To: <362222@nixpkgs.nixlore.dev>
-References: <362222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 5.5.0 -> 6.0.2
+Date: Tue, 24 Dec 2024 17:23:52 +0000
+Message-ID: <362406.c2561305157@nixpkgs.nixlore.dev>
+In-Reply-To: <362406@nixpkgs.nixlore.dev>
+References: <362406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362222#issuecomment-2561040991
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362406#issuecomment-2561305157
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mweinelt Seems this is blocking a lot of `nixpkgs-update` python packages updates, migrating the `src` to `tag` works but it then fails trying to eval `src.rev` in `meta.changelog`.
+> > There were some changes pushed recently that fix some breakage and some incorrect icons. The hash may have changed, not sure.
+> 
+> > 
+> 
+> > See [SylEleuth/gruvbox-plus-icon-pack#112 (comment)](https://github.com/SylEleuth/gruvbox-plus-icon-pack/discussions/112#discussioncomment-11493420)
+> 
+> 
+> 
+> v6.0.2 Seems to work for me, built just fine.
 
-Thanks, I'll have a look in the next few days.
+This was in reference to v6.0.0

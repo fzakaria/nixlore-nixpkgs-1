@@ -1,15 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-12-15
-Date: Tue, 24 Dec 2024 07:32:16 +0000
-Message-ID: <367585.merged.1735025536@nixpkgs.nixlore.dev>
-In-Reply-To: <367585@nixpkgs.nixlore.dev>
-References: <367585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-12-20
+Date: Tue, 24 Dec 2024 07:33:49 +0000
+Message-ID: <367839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367585
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367839
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as eaceabec75da392530cdab2d76e80b1565e7f9d0.
+Bot-based backport to `release-24.05`, triggered by a label in #367161.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367839
+base-commit: eaceabec75da392530cdab2d76e80b1565e7f9d0

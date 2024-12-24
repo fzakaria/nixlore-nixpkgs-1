@@ -1,39 +1,23 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: picolibc
-Date: Tue, 24 Dec 2024 23:16:32 +0000
-Message-ID: <368022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: update deps to make cmake stop complaining and fix nix-update script.
+Date: Tue, 24 Dec 2024 23:16:55 +0000
+Message-ID: <368007.rc1896994097@nixpkgs.nixlore.dev>
+In-Reply-To: <368007.rc1896980641@nixpkgs.nixlore.dev>
+References: <368007@nixpkgs.nixlore.dev> <368007.rc1896980641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368022
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368007#discussion_r1896994097
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+> @@ -173,7 +201,8 @@ stdenv.mkDerivation rec {
+>  
+>    passthru.updateScript = gitUpdater {
+>      rev-prefix = "release-";
+> -    url = "https://github.com/darktable-org/darktable";
+> +    odd-unstable = true;
 
-"a C library designed for embedded 32- and 64- bit systems."
-This libc implementation might also have less issues with an LLVM toolchain compared to newlib. 
-
-https://github.com/NixOS/nixpkgs/issues/307600 is a prerequisite - you can't pass a specific derivation to use when cross compiling with crossSystem so picolibc can't be used until that is figured out
-
-## Metadata
-
-* homepage URL: https://keithp.com/picolibc/
-* source URL: https://github.com/picolibc/picolibc
-* license: BSD-2-clause + BSD-3-clause
-* platforms: all (it's a baremetal libc meant to be compiled for embedded systems)
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368022
+TIL !

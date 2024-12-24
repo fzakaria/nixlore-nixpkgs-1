@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timetagger: 24.12.1 -> 24.12.2
-Date: Tue, 24 Dec 2024 14:16:05 +0000
-Message-ID: <367487.merged.1735049765@nixpkgs.nixlore.dev>
-In-Reply-To: <367487@nixpkgs.nixlore.dev>
-References: <367487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 11.34.0 -> 11.35.0
+Date: Tue, 24 Dec 2024 14:19:03 +0000
+Message-ID: <367402.merged.1735049943@nixpkgs.nixlore.dev>
+In-Reply-To: <367402@nixpkgs.nixlore.dev>
+References: <367402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367402
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba39b4c6435db595505d3cb1dcd5ddd69d8e73df.
+Merged into master as 9b4288967421db4c407633e976a0cb5899ce1173.

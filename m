@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages: update font related packages (fonttools, ufoprocessor, afdko, fontpens)
-Date: Mon, 23 Dec 2024 23:44:52 +0000
-Message-ID: <363578.merged.1734997492@nixpkgs.nixlore.dev>
-In-Reply-To: <363578@nixpkgs.nixlore.dev>
-References: <363578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] python312Packages.python-multipart: fix CVE-2024-53981
+Date: Tue, 24 Dec 2024 06:23:03 +0000
+Message-ID: <363660.r2521536012@nixpkgs.nixlore.dev>
+In-Reply-To: <363660@nixpkgs.nixlore.dev>
+References: <363660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363578
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363660#pullrequestreview-2521536012
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 874fd878255f93f20fd60136f54ff1559a856085.
+Changes requested.
+
+The patches won't apply.

@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pfetch: 0.6.0 -> 1.7.0
-Date: Tue, 24 Dec 2024 08:00:26 +0000
-Message-ID: <367570.merged.1735027226@nixpkgs.nixlore.dev>
-In-Reply-To: <367570@nixpkgs.nixlore.dev>
-References: <367570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: backport removing incomplete layers fix
+Date: Tue, 24 Dec 2024 08:01:39 +0000
+Message-ID: <367629.c2560802726@nixpkgs.nixlore.dev>
+In-Reply-To: <367629@nixpkgs.nixlore.dev>
+References: <367629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367570
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367629#issuecomment-2560802726
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19a0241918179bc8dc22bb7626f5043469d3a9cc.
+```
+nix-build -A podman.tests
+/nix/store/3m1vjlkjymw8cmrvvg5nfpjjy15lmr4g-vm-test-run-oci-containers-podman
+/nix/store/jxi5fa74hliq0yc602ylp56x6irvnd11-vm-test-run-podman
+/nix/store/991y1paxamplh65q29vw83k4jqgcp7ra-vm-test-run-podman-tls-ghostunnel
+/nix/store/fkqjlli8x5q5x59vi755faqicdpgxnjm-podman-5.3.1-test-version
+```

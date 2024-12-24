@@ -1,37 +1,15 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeipmi: fix build with GCC14
-Date: Tue, 24 Dec 2024 13:55:18 +0000
-Message-ID: <367923.patch.00a8abb5e1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <367923@nixpkgs.nixlore.dev>
-References: <367923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rmsd: 1.6.1 -> 1.6.2
+Date: Tue, 24 Dec 2024 13:57:05 +0000
+Message-ID: <367725.merged.1735048625@nixpkgs.nixlore.dev>
+In-Reply-To: <367725@nixpkgs.nixlore.dev>
+References: <367725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367923/commits/00a8abb5e1ddc9438e70245a229941782de0d9d3
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367725
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #367702
-
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
-Co-authored-by: Reno Dakota <paparodeo@proton.me>
----
- pkgs/by-name/fr/freeipmi/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index d1a4a16c5366..7c4c0e008650 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -30,6 +30,10 @@ stdenv.mkDerivation rec {
-     "ac_cv_file__dev_random=true"
-   ];
- 
-+  # Fix GCC 14 build.
-+  # https://savannah.gnu.org/bugs/?65203
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+
-   doCheck = true;
- 
-   meta = {
+Merged into master as a62e4bca267efce01a00c0d15c522ca0e8b93d4c.

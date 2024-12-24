@@ -1,17 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild` and `nix build` use different TMPDIR for builddirs
-Date: Tue, 17 Dec 2024 17:17:23 +0000
-Message-ID: <293114.c2549084938@nixpkgs.nixlore.dev>
-In-Reply-To: <293114@nixpkgs.nixlore.dev>
-References: <293114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_standardnotes_3.181.23_=E2=86=92_3.191.4?=
+Date: Tue, 24 Dec 2024 15:29:48 +0000
+Message-ID: <293270.closed.1735054188@nixpkgs.nixlore.dev>
+In-Reply-To: <293270@nixpkgs.nixlore.dev>
+References: <293270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293114#issuecomment-2549084938
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293270
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This keeps biting me when building mongo (shudder). The size of the src and the 20GB or so each `ld` invocation requires (which run in parallel) will just kill the system.
-
-`nix.settings.cores=1;` or `nixos-rebuild --cores 1` will help, but my other 15 cores feel left out.
+Closed.

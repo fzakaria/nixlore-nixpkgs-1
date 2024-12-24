@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nco: 5.2.9 -> 5.3.0
-Date: Tue, 24 Dec 2024 04:38:28 +0000
-Message-ID: <367797.patch.5730da7f4c72@nixpkgs.nixlore.dev>
-In-Reply-To: <367797@nixpkgs.nixlore.dev>
-References: <367797@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: reiser4progs and partitionmanager after staging-next 2024-12-04 #361878
+Date: Tue, 24 Dec 2024 04:39:43 +0000
+Message-ID: <367696.c2560637199@nixpkgs.nixlore.dev>
+In-Reply-To: <367696@nixpkgs.nixlore.dev>
+References: <367696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367797/commits/5730da7f4c72dae807fe71ced8e512d89858fa52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367696#issuecomment-2560637199
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nc/nco/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+IIRC, ReiserFS is deprecated for quite some time and [is removed](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=c01f664e4ca210823b7594b50669bbd9b0a3c3b0) in the next Linux 6.13 release. The last release of reiser4progs is also 3 years ago.
 
-diff --git a/pkgs/by-name/nc/nco/package.nix b/pkgs/by-name/nc/nco/package.nix
-index ab8a316c4e14..4892b28c3e35 100644
---- a/pkgs/by-name/nc/nco/package.nix
-+++ b/pkgs/by-name/nc/nco/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nco";
--  version = "5.2.9";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "nco";
-     repo = "nco";
-     rev = finalAttrs.version;
--    hash = "sha256-EEBtHbaPS6LmtZL2xJPVvQmLsJaxMbxcOeFePRPxCws=";
-+    hash = "sha256-ACXz+Rd80qejtKqjJMs35l6HwojnFEDtLMinH4DmnTg=";
-   };
- 
-   nativeBuildInputs = [
+Could we consider removing all relevant packages and disable these features from downstream programs? I'm not sure how many ReiserFS users are there though...

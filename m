@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.unbound-generics: Unmark broken
-Date: Mon, 23 Dec 2024 23:46:19 +0000
-Message-ID: <367503.merged.1734997579@nixpkgs.nixlore.dev>
-In-Reply-To: <367503@nixpkgs.nixlore.dev>
-References: <367503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bicep: fix update script deps
+Date: Tue, 24 Dec 2024 00:00:07 +0000
+Message-ID: <367554.merged.1734998407@nixpkgs.nixlore.dev>
+In-Reply-To: <367554@nixpkgs.nixlore.dev>
+References: <367554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367503
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367554
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d43d9d17fad427095dceb69e4a70677484f4a6a9.
+Merged into master as 18ed05989e032f1c118ab213aedee7146d65df3d.

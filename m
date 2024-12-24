@@ -1,15 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uxplay: 1.70 -> 1.71.1
-Date: Tue, 24 Dec 2024 09:38:25 +0000
-Message-ID: <367701.c2560905916@nixpkgs.nixlore.dev>
+Date: Tue, 24 Dec 2024 09:38:33 +0000
+Message-ID: <367701.merged.1735033113@nixpkgs.nixlore.dev>
 In-Reply-To: <367701@nixpkgs.nixlore.dev>
 References: <367701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367701#issuecomment-2560905916
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367701
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 17117a4ce0633f402eb533ce9689aa64dc922770.

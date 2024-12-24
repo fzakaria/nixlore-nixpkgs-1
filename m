@@ -1,43 +1,70 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/k3s: use same k3s package in multi-node test
-Date: Tue, 24 Dec 2024 09:40:36 +0000
-Message-ID: <367862.patch.c4dad2b2a40b@nixpkgs.nixlore.dev>
-In-Reply-To: <367862@nixpkgs.nixlore.dev>
-References: <367862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.flask-security: fix test
+Date: Tue, 24 Dec 2024 09:47:33 +0000
+Message-ID: <367863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367862/commits/c4dad2b2a40be6261d4a117d5ed769c8c0863cbf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367863
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test previously violated the Kubernetes version skew policy by
-deploying a kubelet of hte most recent version in a cluster with an
-older apiserver.
+Currently, `flask-security` fails on master. This has been fixed upstream and was due to an update of flask to 3.1
 
-(cherry picked from commit 2a79402b1e5be29cf2548229911ad3bdf1aa982d)
+see https://github.com/pallets-eco/flask-security/pull/1040
+
+Log was:
+```
+flask-security> =================================== FAILURES ===================================
+flask-security> ___________________ test_authenticate_with_root_domain_next ____________________
+flask-security>
+flask-security> app = <SecurityFixture 'tests.conftest'>
+flask-security> client = <FlaskClient <SecurityFixture 'tests.conftest'>>
+flask-security> get_message = <function get_message.<locals>.fn at 0x7ffff146dee0>
+flask-security>
+flask-security>     @pytest.mark.settings(subdomain="auth")
+flask-security>     def test_authenticate_with_root_domain_next(app, client, get_message):
+flask-security>         app.config["SERVER_NAME"] = "lp.com"
+flask-security>         app.config["SECURITY_REDIRECT_ALLOW_SUBDOMAINS"] = True
+flask-security>         data = dict(email="matt@lp.com", password="password")
+flask-security>         response = client.post("http://auth.lp.com/login?next=http://lp.com", data=data)
+flask-security> >       assert response.status_code == 302
+flask-security> E       assert 404 == 302
+flask-security> E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+flask-security>
+flask-security> tests/test_basic.py:164: AssertionError
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/k3s/multi-node.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/k3s/multi-node.nix b/nixos/tests/k3s/multi-node.nix
-index 58b98b2a1853..ff9774b15f15 100644
---- a/nixos/tests/k3s/multi-node.nix
-+++ b/nixos/tests/k3s/multi-node.nix
-@@ -116,6 +116,7 @@ import ../make-test-python.nix (
-           services.k3s = {
-             inherit tokenFile;
-             enable = true;
-+            package = k3s;
-             serverAddr = "https://192.168.1.1:6443";
-             clusterInit = false;
-             extraFlags = builtins.toString [
-@@ -161,6 +162,7 @@ import ../make-test-python.nix (
-             inherit tokenFile;
-             enable = true;
-             role = "agent";
-+            package = k3s;
-             serverAddr = "https://192.168.1.3:6443";
-             extraFlags = lib.concatStringsSep " " [
-               "--pause-image"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367863
+base-commit: 17117a4ce0633f402eb533ce9689aa64dc922770

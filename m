@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] plow: 1.3.1 -> 1.3.2
-Date: Tue, 24 Dec 2024 04:46:01 +0000
-Message-ID: <367800.patch.085ee162cd78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] plow: fix plow.passthru.tests
+Date: Tue, 24 Dec 2024 04:46:02 +0000
+Message-ID: <367800.patch.b9ce1f483ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <367800@nixpkgs.nixlore.dev>
 References: <367800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367800/commits/085ee162cd78d348724000c575ed7f369aa22ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367800/commits/b9ce1f483ffdc0402c54da2ad7ebc080d0bbd1e9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pl/plow/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pl/plow/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/pl/plow/package.nix b/pkgs/by-name/pl/plow/package.nix
-index 25baa628f55f..82eca42c3821 100644
+index 82eca42c3821..c3620102724a 100644
 --- a/pkgs/by-name/pl/plow/package.nix
 +++ b/pkgs/by-name/pl/plow/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "plow";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "six-ddc";
-     repo = "plow";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TynFq7e4MtZlA5SmGMybhmCVw67yHYgZWffQjuyhTDA=";
-+    hash = "sha256-q9k5GzhYPOP8p8VKrqpoHc3B9Qak+4DtZAZZuFlkED0=";
-   };
- 
--  vendorHash = "sha256-t2lBPyCn8bu9hLsWmaCGir9egbX0mQR+8kB0RfY7nHE=";
-+  vendorHash = "sha256-KfnDJI6M6tzfoI7krKId5FXUw27eV6cEoz3UaNrlXWk=";
- 
+@@ -22,6 +22,7 @@ buildGoModule rec {
    ldflags = [
      "-s"
+     "-w"
++    "-X main.version=${version}"
+   ];
+ 
+   passthru.tests.version = testers.testVersion {

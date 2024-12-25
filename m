@@ -1,39 +1,104 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MrGeniusProgrammer" <MrGeniusProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nbsphinx: 0.9.5 -> 0.9.6
-Date: Wed, 25 Dec 2024 18:09:30 +0000
-Message-ID: <368167.patch.ee0d70074141@nixpkgs.nixlore.dev>
-In-Reply-To: <368167@nixpkgs.nixlore.dev>
-References: <368167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] manager-io: init at 24.12.23.1999
+Date: Wed, 25 Dec 2024 18:11:34 +0000
+Message-ID: <368162.c2561967944@nixpkgs.nixlore.dev>
+In-Reply-To: <368162@nixpkgs.nixlore.dev>
+References: <368162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368167/commits/ee0d700741418f8f5417e81b9df25106e8eab8ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368162#issuecomment-2561967944
+X-GitHub-Login: MrGeniusProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbsphinx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+use this as an example. quick warning when you install it check if you are able to create businesses or able to click on them without crashing.
 
-diff --git a/pkgs/development/python-modules/nbsphinx/default.nix b/pkgs/development/python-modules/nbsphinx/default.nix
-index c819eee79ab6..633fc72c0ed3 100644
---- a/pkgs/development/python-modules/nbsphinx/default.nix
-+++ b/pkgs/development/python-modules/nbsphinx/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "nbsphinx";
--  version = "0.9.5";
-+  version = "0.9.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-c2kW57Daso/JBPSprjtTqaUMKfzMYynAUvzHSFq88rc=";
-+    hash = "sha256-wrKKLXAvEVmpW4Q4MXmOhuYKF/xke5v/m6FYU1XeVOM=";
-   };
- 
-   build-system = [ setuptools ];
+```nix
+{
+	stdenv,
+	fetchurl,
+	lib,
+	appimageTools,
+
+	icu,
+	webkitgtk_6_0,
+	webkitgtk_4_0, # for older devices
+	mono,
+	libnotify,
+	lttng-ust,
+}: 
+
+let 
+	pname = "manager-io";
+	version = "24.12.23.1999";
+  name = "${pname}-${version}";
+	src = fetchurl {
+	  url = "https://github.com/Manager-io/Manager/releases/download/${version}/Manager-linux-x64.AppImage";
+		hash = "sha256-RwpuI08w0lnP+2V4tiubw4wzc6ya6sAajJi4k5eUyzo=";
+	}; 
+
+	appimageContents = appimageTools.extract {
+		inherit pname version src;
+
+		postExtra = 
+			let 
+				libPath = lib.makeLibraryPath [
+					icu
+					webkitgtk_6_0
+					webkitgtk_4_0 # for older devices
+					mono 
+					libnotify
+					stdenv.cc.cc
+					lttng-ust
+				];
+
+			in ''
+				patchelf \
+					--add-needed libicui18n.so \
+					--add-needed libicuuc.so \
+					$out/opt/manager/libcoreclr.so \
+					$out/opt/manager/*System.Globalization.Native.so
+				patchelf \
+					--add-needed libgssapi_krb5.so \
+					$out/opt/manager/*System.Net.Security.Native.so
+				patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/opt/manager/libcoreclrtraceptprovider.so
+				patchelf --add-needed libssl.so \
+					 $out/opt/manager/*System.Security.Cryptography.Native.OpenSsl.so
+				patchelf \
+					--set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+					--set-rpath "${libPath}" \
+					$out/opt/manager/ManagerDesktop
+			'';
+    };
+in
+
+appimageTools.wrapType2 {
+	inherit pname version src;
+
+  extraInstallCommands = ''
+    install -m 444 -D ${appimageContents}/manager.desktop -t $out/share/applications
+		cp -r ${appimageContents}/usr/share/icons $out/share
+  '';
+
+	extraPkgs = pkgs: with pkgs; [
+		icu 
+		webkitgtk_6_0
+		webkitgtk_4_0 # for older devices
+		mono 
+		libnotify
+		stdenv.cc.cc
+		lttng-ust
+	];
+
+  meta = {
+    description = "Free Accounting software for Windows, Mac and Linux";
+    homepage = "https://www.manager.io";
+    license = with lib.licenses; [ unfree ];
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    platforms = [
+      "x86_64-linux"
+    ];
+  };
+}
+```

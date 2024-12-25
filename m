@@ -1,15 +1,31 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_kstars_3.7.2_=E2=86=92_3.7.4?=
-Date: Wed, 25 Dec 2024 11:00:26 +0000
-Message-ID: <365956.closed.1735124426@nixpkgs.nixlore.dev>
-In-Reply-To: <365956@nixpkgs.nixlore.dev>
-References: <365956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.0.21 -> 2.1.0
+Date: Wed, 25 Dec 2024 14:06:54 +0000
+Message-ID: <365991.c2561904573@nixpkgs.nixlore.dev>
+In-Reply-To: <365991@nixpkgs.nixlore.dev>
+References: <365991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365956
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365991#issuecomment-2561904573
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365991`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+
+  :white_check_mark: 1 package built:
+
+- kotlin

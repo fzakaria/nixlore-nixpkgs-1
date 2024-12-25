@@ -1,101 +1,52 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "darwincereska" <darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: epson-escpr-1.7.20 failed with exit code 2 after 11s in buildPhase
-Date: Wed, 25 Dec 2024 16:53:51 +0000
-Message-ID: <368161@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] manager-io: init at 24.12.23.1999
+Date: Wed, 25 Dec 2024 17:02:40 +0000
+Message-ID: <368162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368161
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368162
+X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Closes #367590 and adds manager-io to nixpkgs
+adds darwincereska to maintainers-list.nix
 
-epson-escpr package for printer driver fails to build on nixos-unstable with log-
-```
- Making all in src
-3609   │ make[2]: Entering directory '/build/epson-inkjet-printer-escpr-1.7.20/src'
-3610   │ gcc -DHAVE_CONFIG_H -I. -I..    -I../lib -g -O2 -c -o epson_escpr-filter.o `test -f 'filter.c' || echo './'`filter.c
-3611   │ filter.c: In function 'epsInitJob':
-3612   │ filter.c:131:9: error: implicit declaration of function 'obsClear' [
-       │ cit-function-declaration^G-Wimplicit-function-declaration]
-3613   │   131 |         obsClear();
-3614   │       |         ^~~~~~~~
-3615   │ filter.c: In function 'main':
-3616   │ filter.c:345:15: error: implicit declaration of function 'SetupJobAttrib' [
-       │ -Wimplicit-function-declaration^G-Wimplicit-function-declaration]
-3617   │   345 |         err = SetupJobAttrib(&jobAttr);
-3618   │       |               ^~~~~~~~~~~~~~
-3619   │ filter.c:354:15: error: implicit declaration of function 'pageAllocBuffer' [
-       │ x-Wimplicit-function-declaration^G-Wimplicit-function-declaration]
-3620   │   354 |         err = pageAllocBuffer();
-3621   │       |               ^~~~~~~~~~~~~~~
-3622   │ filter.c:373:15: error: implicit declaration of function 'SendStartJob'; did you mean 'epsStartJob'? [
-       │ /Warning-Options.html#index-Wimplicit-function-declaration^G-Wimplicit-function-declaration]
-3623   │   373 |         err = SendStartJob(FALSE);
-3624   │       |               ^~~~~~~~~~~~
-3625   │       |               epsStartJob
-3626   │ filter.c:536:33: error: implicit declaration of function 'PrintBand'; did you mean 'epsPrintBand'? [
-       │ arning-Options.html#index-Wimplicit-function-declaration^G-Wimplicit-function-declaration]
-3627   │   536 |                                 PrintBand (rever_buf, bandBmp.widthBytes, &printHeight);
-3628   │       |                                 ^~~~~~~~~
-3629   │       |                                 epsPrintBand
-3630   │ filter.c: In function 'set_pips_parameter':
-3631   │ filter.c:832:9: warning: ignoring return value of 'read' declared with attribute 'warn_unused_result' [
-       │ c/Warning-Options.html#index-Wno-unused-result^G-Wunused-result]
-3632   │   832 |         read (STDIN_FILENO, &page_num, 1);
-3633   │       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-3634   │ make[2]: *** [Makefile:476: epson_escpr-filter.o] Error 1
-3635   │ make[2]: Leaving directory '/build/epson-inkjet-printer-escpr-1.7.20/src'
-3636   │ make[1]: *** [Makefile:445: all-recursive] Error 1
-3637   │ make[1]: Leaving directory '/build/epson-inkjet-printer-escpr-1.7.20'
-3638   │ make: *** [Makefile:372: all] Error 2
-```
-## Steps To Reproduce
+Accounting software. Available for Windows, Mac and Linux.
+[manager.io](https://manager.io)
 
-Steps to reproduce the behavior:
+Notes: You need libicu for the program to work
+## Things done
 
-1. Nix flake-
-```nix
-  services = {
-    printing.enable = true;
-    printing.drivers = [pkgs.epson-escpr];
-};
-```
-2. rebuild switch
-
-**Entire Log file-**
-[epson.log](https://github.com/user-attachments/files/18246714/epson.log)
-
-## Expected behavior
-
-Nix build without errors
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241217.4989a24`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos, nixpkgs"`
- - nixpkgs: `/nix/store/9bdl6wa2qck3q0f7l892plk5lwy3pvx1-source`
-
-## Notify maintainers
-
-@artuuge
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/368161
+GitHub: https://github.com/NixOS/nixpkgs/pull/368162
+base-commit: 16e046229f3b4f53257973a5532bcbb72457d2f2

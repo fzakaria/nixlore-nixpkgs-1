@@ -1,43 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 5.0.3 -> 5.0.4
-Date: Wed, 25 Dec 2024 00:24:11 +0000
-Message-ID: <368030.patch.721897ec613a@nixpkgs.nixlore.dev>
-In-Reply-To: <368030@nixpkgs.nixlore.dev>
-References: <368030@nixpkgs.nixlore.dev>
+Subject: Package request: onnx-simplifier
+Date: Wed, 25 Dec 2024 00:26:24 +0000
+Message-ID: <368031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368030/commits/721897ec613abd91671e2e08b701a922e08e7b78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368031
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 3835a1a062fc..ef1ec50aa68e 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -17,17 +17,17 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo-runner";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-c1s2n4s2LY4KvQrPZJpAnXzJCTe6Fbc0cf1plwHZPiA=";
-+    hash = "sha256-juCOIa7dX1WbGlo6mIR7XQs9v7zb7TtKPRJwXagP89Q=";
-   };
- 
--  vendorHash = "sha256-DQcVknodbVlHygJkrGSfVGPKXR9kLGeyivNjYmjtFNs=";
-+  vendorHash = "sha256-hQV4j22+WkLelcwNE6T5Y2PYcoahsOwUAkBuxaDYgsA=";
- 
-   ldflags = [
-     "-s"
+It is a python package that improves onnx quality with 3.9k github stars.
+
+> ONNX is great, but sometimes too complicated.
+
+## Metadata
+
+* homepage URL:https://github.com/daquexian/onnx-simplifier
+* source URL: https://github.com/daquexian/onnx-simplifier
+* license: Apache 2.0
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368031

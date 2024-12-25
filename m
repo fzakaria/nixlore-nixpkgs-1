@@ -1,15 +1,15 @@
-From: "13621" <13621@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soarca: init at 1.1.0-beta-1-unstable-2024-12-19
-Date: Wed, 25 Dec 2024 22:10:16 +0000
-Message-ID: <367485.c2562010230@nixpkgs.nixlore.dev>
-In-Reply-To: <367485@nixpkgs.nixlore.dev>
-References: <367485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20240901_a -> 20241201_a
+Date: Wed, 25 Dec 2024 22:59:30 +0000
+Message-ID: <367159.merged.1735167570@nixpkgs.nixlore.dev>
+In-Reply-To: <367159@nixpkgs.nixlore.dev>
+References: <367159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367485#issuecomment-2562010230
-X-GitHub-Login: 13621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367159
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test soarca
+Merged into master as 444c1e08d4fc93dd5a53ff052397d2d2b26dfe7a.

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plumber: 2.8.0 -> 2.9.0
-Date: Wed, 25 Dec 2024 01:54:51 +0000
-Message-ID: <368045.patch.429a95e3c507@nixpkgs.nixlore.dev>
-In-Reply-To: <368045@nixpkgs.nixlore.dev>
-References: <368045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] idris2Packages.pack: fix runtime building of Idris2 versions
+Date: Wed, 25 Dec 2024 01:58:37 +0000
+Message-ID: <368046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368045/commits/429a95e3c5071f11487d59048945276b54ce3425
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #362622.
 
-diff --git a/pkgs/by-name/pl/plumber/package.nix b/pkgs/by-name/pl/plumber/package.nix
-index febd8ca76fb4..1c838f2456db 100644
---- a/pkgs/by-name/pl/plumber/package.nix
-+++ b/pkgs/by-name/pl/plumber/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "plumber";
--  version = "2.8.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "streamdal";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-38tLlFeQtXIiHuQa9c/IfIYbyf+GrOsERAdWQnHSeck=";
-+    hash = "sha256-0pyeCTkmS7gG51Xm4Gc62p+I5DRUA2F9tPHaZjO+/WE=";
-   };
- 
-   vendorHash = null;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368046
+base-commit: 0f7fdb2ef5a6182601b9ba528b45f43822bb72aa

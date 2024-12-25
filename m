@@ -1,28 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.1 -> 0.5.4
-Date: Wed, 25 Dec 2024 15:27:31 +0000
-Message-ID: <365718.rc1897404478@nixpkgs.nixlore.dev>
-In-Reply-To: <365718.patch.be7b92e97dac@nixpkgs.nixlore.dev>
-References: <365718@nixpkgs.nixlore.dev> <365718.patch.be7b92e97dac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: Request reviews from changed package maintainers
+Date: Wed, 25 Dec 2024 15:39:03 +0000
+Message-ID: <366046.rc1897407603@nixpkgs.nixlore.dev>
+In-Reply-To: <366046.rc1894615047@nixpkgs.nixlore.dev>
+References: <366046@nixpkgs.nixlore.dev> <366046.rc1894615047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365718#discussion_r1897404478
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366046#discussion_r1897407603
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -191,20 +187,13 @@ goBuild {
+> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+> @@ -0,0 +1,123 @@
 > [...]
->  
-> -  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-> -    # copy libggml_*.so and runners into lib
-> -    # https://github.com/ollama/ollama/blob/v0.4.4/llama/make/gpu.make#L90
-> -    mkdir -p $out/lib
-> -    cp -r dist/*/lib/* $out/lib/
-> -  '';
-> -
+> +          # ".meta.position" has the following form:
+> +          #   "pkgs/tools/package-management/nix/default.nix:155"
+> +          # We transform it to the following:
+> +          #   { file = "pkgs/tools/package-management/nix/default.nix"; }
+> +          { file = lib.head (lib.splitString ":" (drv.meta.position or "")); }
+> +        ]
+> +      )
+> +    ));
 
-This was failing, so I removed it. It now builds fine.
-Not 100% sure about the eventual consequences.
+@infinisil

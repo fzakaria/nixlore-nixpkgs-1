@@ -1,40 +1,83 @@
 From: =?utf-8?q?Joshua_Kobsch=C3=A4tzki?= <kobschaetzki@zib.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python3Packages.tablib: 3.6.1 -> 3.7.0
-Date: Wed, 25 Dec 2024 00:52:35 +0000
-Message-ID: <368036.patch.d8df4b608d9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python3Packages.django-rq3: init at 3.0
+Date: Wed, 25 Dec 2024 00:52:36 +0000
+Message-ID: <368036.patch.bd2f6893cf14@nixpkgs.nixlore.dev>
 In-Reply-To: <368036@nixpkgs.nixlore.dev>
 References: <368036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368036/commits/d8df4b608d9bd45bb7d78a8c7d653eff4ebbd98d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368036/commits/bd2f6893cf14b85a3da120be1a520f158a2ab584
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For new major version of rq, see previous commit in 368036.
+This is an intermediate fix for netbox and may be removed in favor of
+updating django-rq directly.
 ---
- pkgs/development/python-modules/tablib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/django-rq/3.nix            | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-rq/3.nix
 
-diff --git a/pkgs/development/python-modules/tablib/default.nix b/pkgs/development/python-modules/tablib/default.nix
-index bd1ed07849ed..f44b70962c7d 100644
---- a/pkgs/development/python-modules/tablib/default.nix
-+++ b/pkgs/development/python-modules/tablib/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/django-rq/3.nix b/pkgs/development/python-modules/django-rq/3.nix
+new file mode 100644
+index 000000000000..9b34bb7b6847
+--- /dev/null
++++ b/pkgs/development/python-modules/django-rq/3.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  isPy27,
++  fetchFromGitHub,
++  django,
++  redis,
++  rq2,
++  sentry-sdk,
++}:
++
++buildPythonPackage rec {
++  pname = "django-rq";
++  version = "3.0";
++  format = "setuptools";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "rq";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-5X3Fnud33SuC2dbM1dpSQRDF5s45AHk7/DVsQwzOmjg=";
++  };
++
++  propagatedBuildInputs = [
++    django
++    redis
++    rq2
++    sentry-sdk
++  ];
++
++  pythonImportsCheck = [ "django_rq" ];
++
++  meta = with lib; {
++    description = "Simple app that provides django integration for RQ (Redis Queue)";
++    homepage = "https://github.com/rq/django-rq";
++    changelog = "https://github.com/rq/django-rq/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5b0fa7b0b197..18e119aeb654 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3617,6 +3617,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "tablib";
--  version = "3.6.1";
-+  version = "3.7.0";
-   format = "pyproject";
+   django-rq = callPackage ../development/python-modules/django-rq { };
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
++  django-rq3 = callPackage ../development/python-modules/django-rq/3.nix { };
++
+   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BAaF/eEekjdnX0Pphe25S2MlCl6SNvidVhzm+xRluDk=";
-+    hash = "sha256-+duE7TmN9RCb1pwR1GYT0WzFcvua0yE/ENleK18SwY4=";
-   };
- 
-   postPatch = ''
+   djangorestframework-dataclasses = callPackage ../development/python-modules/djangorestframework-dataclasses { };

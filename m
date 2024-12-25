@@ -1,22 +1,15 @@
-From: "joe-warren" <joe-warren@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix haskellPackages/opencascade-hs
-Date: Tue, 24 Dec 2024 14:59:38 +0000
-Message-ID: <363022.c2561210108@nixpkgs.nixlore.dev>
-In-Reply-To: <363022@nixpkgs.nixlore.dev>
-References: <363022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2Packages.pack: fix runtime building of Idris2 versions
+Date: Wed, 25 Dec 2024 01:57:40 +0000
+Message-ID: <362622.merged.1735091860@nixpkgs.nixlore.dev>
+In-Reply-To: <362622@nixpkgs.nixlore.dev>
+References: <362622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363022#issuecomment-2561210108
-X-GitHub-Login: joe-warren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362622
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey! You kinda need to decide: Either direct this PR at haskell-updates or regenerate the hackage-packages.nix file so that what we merge into master is consistent.
-
-Thanks, I've updated the PR to point to haskell-updates
-
-----
-
-~Sorry, whitespace error, working on it~
-This should be fixed now
+Merged into master as e014f1e922988dcc1a4f9f8ff7845f3b31649abb.

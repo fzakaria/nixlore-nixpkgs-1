@@ -1,49 +1,21 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] influxdb: fix build with Rust 1.83
-Date: Wed, 25 Dec 2024 13:37:26 +0000
-Message-ID: <368122.patch.fc4e2d36f296@nixpkgs.nixlore.dev>
-In-Reply-To: <368122@nixpkgs.nixlore.dev>
-References: <368122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx-greemdev: 1.2.76 -> 1.2.78
+Date: Wed, 25 Dec 2024 13:38:08 +0000
+Message-ID: <368059.r2522595718@nixpkgs.nixlore.dev>
+In-Reply-To: <368059@nixpkgs.nixlore.dev>
+References: <368059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368122/commits/fc4e2d36f29655238a470e43c909ead69bc11931
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368059#pullrequestreview-2522595718
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/servers/nosql/influxdb/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-index 030590dabe0c..efd6a31d3baa 100644
---- a/pkgs/servers/nosql/influxdb/default.nix
-+++ b/pkgs/servers/nosql/influxdb/default.nix
-@@ -34,7 +34,14 @@ let
-         hash = "sha256-6LOTgbOCfETNTmshyXgtDZf9y4t/2iqRuVPkz9dYPHc=";
-       })
-       ../influxdb2/fix-unsigned-char.patch
-+      # https://github.com/influxdata/flux/pull/5516
-+      ../influxdb2/rust_lifetime.patch
-     ];
-+    # Don't fail on missing code documentation
-+    postPatch = ''
-+      substituteInPlace flux-core/src/lib.rs \
-+        --replace-fail "deny(warnings, missing_docs))]" "deny(warnings))]"
-+    '';
-     sourceRoot = "${src.name}/libflux";
-     cargoHash = "sha256-O+t4f4P5291BuyARH6Xf3LejMFEQEBv+qKtyjHRhclA=";
-     nativeBuildInputs = [ rustPlatform.bindgenHook ];
-@@ -95,7 +102,9 @@ buildGoModule rec {
- 
-   excludedPackages = "test";
- 
--  passthru.tests = { inherit (nixosTests) influxdb; };
-+  passthru.tests = {
-+    inherit (nixosTests) influxdb;
-+  };
- 
-   meta = with lib; {
-     description = "Open-source distributed time series database";
+LGTM
+
+Backportable to 24.11?
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

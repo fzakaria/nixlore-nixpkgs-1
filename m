@@ -1,57 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ollama: 0.5.1 -> 0.5.4
-Date: Wed, 25 Dec 2024 17:23:10 +0000
-Message-ID: <365718.c2561957579@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2024 17:33:52 +0000
+Message-ID: <365718.c2561959826@nixpkgs.nixlore.dev>
 In-Reply-To: <365718@nixpkgs.nixlore.dev>
 References: <365718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365718#issuecomment-2561957579
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365718#issuecomment-2561959826
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`ollama-rocm` is failing to build on `master`, so it's not necessarily a problem with this PR, but likely something caused by a breaking change or bug in a package dependency.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365718`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- ollama-rocm
-
-  :white_check_mark: 4 packages built:
-
-- alpaca
-- chatd
-- ollama
-- ollama-cuda
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- alpaca
-- chatd
-- ollama
-- ollama-cuda
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- ollama
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- ollama
+I'm currently running `git bisect` to see if I can figure out the cause, but due to the way `nixpkgs` has a lot of large merges (like with `staging` and `staging-next`), I've found it difficult to bisect to the exact original faulty commit in the past, which could happen again.

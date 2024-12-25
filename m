@@ -1,27 +1,15 @@
-From: "geodic" <geodic@users.noreply.github.com>
+From: "MH0386" <MH0386@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
-Date: Wed, 25 Dec 2024 12:11:01 +0000
-Message-ID: <368048.rc1897342234@nixpkgs.nixlore.dev>
-In-Reply-To: <368048.rc1897063649@nixpkgs.nixlore.dev>
-References: <368048@nixpkgs.nixlore.dev> <368048.rc1897063649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] fvm: init at 3.2.1
+Date: Wed, 25 Dec 2024 12:25:17 +0000
+Message-ID: <367700.c2561869310@nixpkgs.nixlore.dev>
+In-Reply-To: <367700@nixpkgs.nixlore.dev>
+References: <367700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#discussion_r1897342234
-X-GitHub-Login: geodic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367700#issuecomment-2561869310
+X-GitHub-Login: MH0386
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
-> @@ -0,0 +1,215 @@
-> [...]
-> +
-> +    meta = with lib; {
-> +      description = "A terminal for a more modern age";
-> +      homepage = "https://tabby.sh";
-> +      license = licenses.mit;
-> +      mainProgram = "tabby";
-> +      maintainers = with maintainers; [ geodic ];
-> +      platforms = [ "x86_64-linux" ];
-
-Thanks. Will try...
+What next?

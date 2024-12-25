@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "13621" <13621@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.webauthn 2.2.0 -> 2.4.0
-Date: Wed, 25 Dec 2024 21:43:28 +0000
-Message-ID: <367457.c2562005790@nixpkgs.nixlore.dev>
-In-Reply-To: <367457@nixpkgs.nixlore.dev>
-References: <367457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soarca: init at 1.1.0-beta-1-unstable-2024-12-19
+Date: Wed, 25 Dec 2024 22:10:09 +0000
+Message-ID: <367485.c2562010215@nixpkgs.nixlore.dev>
+In-Reply-To: <367485@nixpkgs.nixlore.dev>
+References: <367485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367457#issuecomment-2562005790
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367485#issuecomment-2562010215
+X-GitHub-Login: 13621
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5004
+Hardened the systemd unit for good measure.

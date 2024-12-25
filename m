@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tuba: 0.9.0 -> 0.9.1
-Date: Wed, 25 Dec 2024 10:32:29 +0000
-Message-ID: <368090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuba: 0.9.0 -> 0.9.1
+Date: Wed, 25 Dec 2024 10:32:30 +0000
+Message-ID: <368090.patch.d129db4721d1@nixpkgs.nixlore.dev>
+In-Reply-To: <368090@nixpkgs.nixlore.dev>
+References: <368090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368090/commits/d129db4721d1f4faf0723a65a0fb15eb0fb128fe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #367818.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.9.1
+Diff: https://github.com/GeopJr/Tuba/compare/v0.9.0...v0.9.1
+(cherry picked from commit 749f0858bf46c9b6f304600c3316eab53bc7a5e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368090
-base-commit: 33f385442cd4989cfb9239cb5ad9a5d3fba618f8
+ pkgs/by-name/tu/tuba/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
+index 0713c2b1022c..35cacc8c3c86 100644
+--- a/pkgs/by-name/tu/tuba/package.nix
++++ b/pkgs/by-name/tu/tuba/package.nix
+@@ -36,13 +36,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tuba";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "GeopJr";
+     repo = "Tuba";
+     rev = "v${version}";
+-    hash = "sha256-+Xw5mf1iLXvHMZsdpcANglsMOsebvHNOTuVRrXCqBOk=";
++    hash = "sha256-ouS/aGfjTLd88nWc5lJwYJ20ukzuXE+b7uZ4eMEsdSk=";
+   };
+ 
+   nativeBuildInputs = [

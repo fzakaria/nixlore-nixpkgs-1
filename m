@@ -1,41 +1,40 @@
-From: "seth" <getchoo@tuta.io>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuba: 0.9.0 -> 0.9.1
-Date: Wed, 25 Dec 2024 10:32:30 +0000
-Message-ID: <368090.patch.d129db4721d1@nixpkgs.nixlore.dev>
-In-Reply-To: <368090@nixpkgs.nixlore.dev>
-References: <368090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hugo: 0.139.3 -> 0.140.1 and refactor
+Date: Wed, 25 Dec 2024 10:40:28 +0000
+Message-ID: <368072.c2561829359@nixpkgs.nixlore.dev>
+In-Reply-To: <368072@nixpkgs.nixlore.dev>
+References: <368072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368090/commits/d129db4721d1f4faf0723a65a0fb15eb0fb128fe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368072#issuecomment-2561829359
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.9.1
-Diff: https://github.com/GeopJr/Tuba/compare/v0.9.0...v0.9.1
-(cherry picked from commit 749f0858bf46c9b6f304600c3316eab53bc7a5e2)
----
- pkgs/by-name/tu/tuba/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
-index 0713c2b1022c..35cacc8c3c86 100644
---- a/pkgs/by-name/tu/tuba/package.nix
-+++ b/pkgs/by-name/tu/tuba/package.nix
-@@ -36,13 +36,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tuba";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${version}";
--    hash = "sha256-+Xw5mf1iLXvHMZsdpcANglsMOsebvHNOTuVRrXCqBOk=";
-+    hash = "sha256-ouS/aGfjTLd88nWc5lJwYJ20ukzuXE+b7uZ4eMEsdSk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368072`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hugo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hugo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hugo

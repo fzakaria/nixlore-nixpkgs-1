@@ -1,55 +1,36 @@
 From: "Sergei Zimmerman" <145775305+xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] ecwolf: use finalAttrs
-Date: Wed, 25 Dec 2024 20:07:25 +0000
-Message-ID: <368178.patch.45484b9a5c82@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] ecwolf: make sure that a tag is fetched
+Date: Wed, 25 Dec 2024 20:07:26 +0000
+Message-ID: <368178.patch.32c483ca576a@nixpkgs.nixlore.dev>
 In-Reply-To: <368178@nixpkgs.nixlore.dev>
 References: <368178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368178/commits/45484b9a5c829ca8cd69c91b98131c46dc5360d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368178/commits/32c483ca576a96b7e7a607491b806f0e81a233a1
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, the ecwolf package used a recursive attribute set.
-In general, it’s recommended that you avoid using recursive attribute
-sets [1]. This change makes it so that the ecwolf package uses
-finalAttrs instead of a recursive attribute set. As an added bonus, this
-also means that ecwolf.src.rev will automatically get updated if someone
-calls ecwolf.overrideAttrs and overrides ecwolf.version.
+Before this change, ecwolf.src.rev was set to the name of a tag. This is
+generally not recommended. It’s better to set rev to
+"refs/tags/<tag-name>" [1].
 
-[1]: <https://nix.dev/guides/best-practices.html#recursive-attribute-set-rec>
-
-Co-authored-by: Jason Yundt <jason@jasonyundt.email>
+[1]: <https://nixos.org/manual/nixpkgs/stable/#fetchgit>
 ---
- pkgs/by-name/ec/ecwolf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ec/ecwolf/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ec/ecwolf/package.nix b/pkgs/by-name/ec/ecwolf/package.nix
-index 6faeba5aa5c0..68b8b503a044 100644
+index 68b8b503a044..dee16bc3d3b0 100644
 --- a/pkgs/by-name/ec/ecwolf/package.nix
 +++ b/pkgs/by-name/ec/ecwolf/package.nix
-@@ -18,14 +18,14 @@
-   fetchpatch,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ecwolf";
-   version = "1.4.1";
- 
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromBitbucket {
      owner = "ecwolf";
      repo = "ecwolf";
--    rev = version;
-+    rev = finalAttrs.version;
+-    rev = finalAttrs.version;
++    rev = "refs/tags/${finalAttrs.version}";
      sha256 = "V2pSP8i20zB50WtUMujzij+ISSupdQQ/oCYYrOaTU1g=";
    };
  
-@@ -115,4 +115,4 @@ stdenv.mkDerivation rec {
-     ];
-     platforms = platforms.all;
-   };
--}
-+})

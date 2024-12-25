@@ -1,38 +1,49 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pinact: set CGO_ENABLED=0
-Date: Wed, 25 Dec 2024 07:47:57 +0000
-Message-ID: <368078.patch.c6a2750e4117@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pinact: prefer tag rather than rev for fetchFromGitHub
+Date: Wed, 25 Dec 2024 07:47:58 +0000
+Message-ID: <368078.patch.1750892a928f@nixpkgs.nixlore.dev>
 In-Reply-To: <368078@nixpkgs.nixlore.dev>
 References: <368078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368078/commits/c6a2750e4117341344cda6a82d228d77e82c9f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368078/commits/1750892a928fe72f01c1cff33e051a8f1f39b0a8
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream sets 0 in the release
-
-https://github.com/suzuki-shunsuke/pinact/blob/v1.0.0/.goreleaser.yml#L13
-
-nixpkgs sets 1 by default
-
-https://github.com/NixOS/nixpkgs/blob/471addceb995f4f9e84618c471d07c97597da2c5/doc/languages-frameworks/go.section.md?plain=1#L252
+introduced in 7822cb34f86bcdd0b9f31f2955062216857a6757
 ---
- pkgs/by-name/pi/pinact/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/pi/pinact/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
-index 9ec8b7888ebc..55d97614e117 100644
+index 55d97614e117..0c9e868185de 100644
 --- a/pkgs/by-name/pi/pinact/package.nix
 +++ b/pkgs/by-name/pi/pinact/package.nix
-@@ -22,6 +22,8 @@ buildGoModule {
+@@ -12,7 +12,7 @@ let
+   src = fetchFromGitHub {
+     owner = "suzuki-shunsuke";
+     repo = "pinact";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-fOmQDfqG1aWzpL80Nc8JA6HWQR+z9mhqtwU4rC2g2Gg=";
+   };
+   mainProgram = "pinact";
+@@ -40,14 +40,14 @@ buildGoModule {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=${version} -X main.commit=${src.rev}"
++    "-X main.version=${version} -X main.commit=v${version}"
+   ];
  
-   vendorHash = "sha256-AFlkzs5mL/x9CwfF2apLcQbiu60GD33oFH6lQDHAL1M=";
- 
-+  env.CGO_ENABLED = 0;
-+
-   doCheck = true;
- 
-   nativeInstallCheckInputs = [
+   meta = with lib; {
+     inherit mainProgram;
+     description = "Pin GitHub Actions versions";
+     homepage = "https://github.com/suzuki-shunsuke/pinact";
+-    changelog = "https://github.com/suzuki-shunsuke/pinact/releases/tag/${src.rev}";
++    changelog = "https://github.com/suzuki-shunsuke/pinact/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = [ maintainers.kachick ];
+   };

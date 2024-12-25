@@ -1,21 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ffmpy: 0.4.0 -> 0.5.0
-Date: Wed, 25 Dec 2024 20:06:59 +0000
-Message-ID: <367775.rc1897464698@nixpkgs.nixlore.dev>
-In-Reply-To: <367775.rc1896262533@nixpkgs.nixlore.dev>
-References: <367775@nixpkgs.nixlore.dev> <367775.rc1896262533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 5.0.3 -> 5.0.4
+Date: Wed, 25 Dec 2024 20:07:12 +0000
+Message-ID: <368030.c2561990079@nixpkgs.nixlore.dev>
+In-Reply-To: <368030@nixpkgs.nixlore.dev>
+References: <368030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367775#discussion_r1897464698
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368030#issuecomment-2561990079
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
-> @@ -21,12 +21,12 @@ buildPythonPackage rec {
->      owner = "Ch00k";
->      repo = "ffmpy";
->      rev = "refs/tags/${version}";
-
-* https://github.com/NixOS/nixpkgs/pull/368177
+@NixOS/nixpkgs-merge-bot merge

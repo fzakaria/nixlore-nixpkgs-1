@@ -1,65 +1,31 @@
 From: "Philip Abernethy" <gitlab.rddlf@slmails.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] goverlay: delete find-xdg-data-dirs.patch
-Date: Wed, 25 Dec 2024 21:24:40 +0000
-Message-ID: <368202.patch.f6fa10a460ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] goverlay: add 25.05 release notes entry
+Date: Wed, 25 Dec 2024 21:24:41 +0000
+Message-ID: <368202.patch.34e62a308f64@nixpkgs.nixlore.dev>
 In-Reply-To: <368202@nixpkgs.nixlore.dev>
 References: <368202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368202/commits/f6fa10a460ff9f4454ef660336c7166a3401fa3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368202/commits/34e62a308f64cdc23ea81c2fa29a20e970c7ab61
 X-GitHub-Login: Chais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../goverlay/find-xdg-data-files.patch        | 40 -------------------
- 1 file changed, 40 deletions(-)
- delete mode 100644 pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch b/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
-deleted file mode 100644
-index 17ba9ed1140e..000000000000
---- a/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
-+++ /dev/null
-@@ -1,40 +0,0 @@
--diff --git a/overlayunit.pas b/overlayunit.pas
--index 97a088d..4c42414 100644
----- a/overlayunit.pas
--+++ b/overlayunit.pas
--@@ -5007,7 +5007,7 @@ begin
--    //Determine Mangohud dependency status
-- 
--           //locate MangoHud and store result in tmp folder
---          RunCommand('bash -c ''find /usr/share/vulkan/implicit_layer.d/MangoHud.json >> /tmp/goverlay/dependency_mangohud''', s);
--+          RunCommand('bash -c ''find-xdg-data-files vulkan/implicit_layer.d/MangoHud.json >> /tmp/goverlay/dependency_mangohud''', s);
-- 
--           // Assign Text file dependency_mangohud to variable mangohudVAR
--           AssignFile(mangohudVAR, '/tmp/goverlay/dependency_mangohud');
--@@ -5016,7 +5016,7 @@ begin
--           CloseFile(mangohudVAR);
-- 
--           // Read String and store value on mangohuddependencyVALUE based on result
---          if mangohudSTR = '/usr/share/vulkan/implicit_layer.d/MangoHud.json' then
--+          if mangohudSTR <> '' then
--           mangohuddependencyVALUE := 1
--           else
--           mangohuddependencyVALUE := 0;
--@@ -5025,7 +5025,7 @@ begin
--    //Determine vkBasalt dependency staus
-- 
--            //locate vkBasalt and store result in tmp folder
---           RunCommand('bash -c ''find /usr/share/vulkan/implicit_layer.d/vkBasalt.json >> /tmp/goverlay/dependency_vkbasalt''', s);
--+           RunCommand('bash -c ''find-xdg-data-files vulkan/implicit_layer.d/vkBasalt.json >> /tmp/goverlay/dependency_vkbasalt''', s);
-- 
--            // Assign Text file dependency_mangohud to variable mangohudVAR
--            AssignFile(vkbasaltVAR, '/tmp/goverlay/dependency_vkbasalt');
--@@ -5034,7 +5034,7 @@ begin
--            CloseFile(vkbasaltVAR);
-- 
--            // Read String and store value on vkbasaltdependencyVALUE based on result
---           if vkbasaltSTR = '/usr/share/vulkan/implicit_layer.d/vkBasalt.json' then
--+           if vkbasaltSTR <> '' then
--            vkbasaltdependencyVALUE := 1
--            else
--            vkbasaltdependencyVALUE := 0;
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index d55c94795ea6..70bbeb8887e5 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -261,6 +261,8 @@
+   - Overriding Wayland compositor is possible using `enableWaylandSession` option, but you might need to take care [`xfce4-session`](https://gitlab.xfce.org/xfce/xfce4-session/-/merge_requests/49), [`dbus-update-activation-environment`](https://github.com/labwc/labwc/blob/eaf11face68ee1f1bcc7ce1498304ca8c108c8ba/src/config/session.c#L234) and [`systemctl --user import-environment`](https://github.com/labwc/labwc/blob/eaf11face68ee1f1bcc7ce1498304ca8c108c8ba/src/config/session.c#L239) on startup.
+   - For new Xfce installations, default panel layout has [changed](https://gitlab.xfce.org/xfce/xfce4-panel/-/merge_requests/158/diffs) to not include external panel plugins by default. You can still add them yourself using the "Panel Preferences" dialog.
+ 
++- GOverlay has been updated to 1.2, please check the [upstream changelog](https://github.com/benjamimgois/goverlay/releases) for more details.
++
+ - `networking.wireguard` now has an optional networkd backend. It is enabled by default when `networking.useNetworkd` is enabled, and it can be enabled alongside scripted networking with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option.
+ 
+ - `services.avahi.ipv6` now defaults to true.

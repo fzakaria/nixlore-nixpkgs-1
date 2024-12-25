@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: 20240901_a -> 20241201_a
-Date: Wed, 25 Dec 2024 22:59:30 +0000
-Message-ID: <367159.merged.1735167570@nixpkgs.nixlore.dev>
-In-Reply-To: <367159@nixpkgs.nixlore.dev>
-References: <367159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocamlformat-mlx: init at 0.26.2.0
+Date: Wed, 25 Dec 2024 23:34:38 +0000
+Message-ID: <367235.c2562023860@nixpkgs.nixlore.dev>
+In-Reply-To: <367235@nixpkgs.nixlore.dev>
+References: <367235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367159
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367235#issuecomment-2562023860
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 444c1e08d4fc93dd5a53ff052397d2d2b26dfe7a.
+I guess ill have to add `--eval local` in default workflow args
+![Screenshot_20241225-203406](https://github.com/user-attachments/assets/97a4b83d-41fe-4e3d-a89f-7bdca8135669)

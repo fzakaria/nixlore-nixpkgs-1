@@ -1,148 +1,65 @@
 From: "Philip Abernethy" <gitlab.rddlf@slmails.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] goverlay: 0.7.1 -> 1.2
-Date: Wed, 25 Dec 2024 21:24:39 +0000
-Message-ID: <368202.patch.9f6bddf441b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] goverlay: delete find-xdg-data-dirs.patch
+Date: Wed, 25 Dec 2024 21:24:40 +0000
+Message-ID: <368202.patch.f6fa10a460ff@nixpkgs.nixlore.dev>
 In-Reply-To: <368202@nixpkgs.nixlore.dev>
 References: <368202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368202/commits/9f6bddf441b383f7639abb61b4881282dd7f9cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368202/commits/f6fa10a460ff9f4454ef660336c7166a3401fa3a
 X-GitHub-Login: Chais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/goverlay/default.nix | 41 +++++++-----------------
- pkgs/top-level/all-packages.nix          |  5 ++-
- 2 files changed, 14 insertions(+), 32 deletions(-)
+ .../goverlay/find-xdg-data-files.patch        | 40 -------------------
+ 1 file changed, 40 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
 
-diff --git a/pkgs/tools/graphics/goverlay/default.nix b/pkgs/tools/graphics/goverlay/default.nix
-index ae0beb65cc65..b59d5de8ac3c 100644
---- a/pkgs/tools/graphics/goverlay/default.nix
-+++ b/pkgs/tools/graphics/goverlay/default.nix
-@@ -3,12 +3,12 @@
-   stdenv,
-   fetchFromGitHub,
-   bash,
--  breeze-qt5,
-   coreutils,
-   fpc,
-   git,
-   gnugrep,
--  lazarus-qt5,
-+  iproute2,
-+  lazarus-qt6,
-   libGL,
-   libGLU,
-   libnotify,
-@@ -17,36 +17,23 @@
-   nix-update-script,
-   polkit,
-   procps,
-+  qt6,
-   systemd,
-   util-linux,
-   vulkan-tools,
-   which,
-   wrapQtAppsHook,
--  writeScriptBin,
- }:
- 
--let
--  # Finds data files using the XDG Base Directory Specification
--  # See https://specifications.freedesktop.org/basedir-spec/latest
--  find-xdg-data-files = writeScriptBin "find-xdg-data-files" ''
--    #!${bash}/bin/sh
--    IFS=:
--    for xdg_data_dir in ''${XDG_DATA_HOME:-$HOME/.local/share}:''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
--      if [ -f "$xdg_data_dir/$1" ]; then
--        echo "$xdg_data_dir/$1"
--      fi
--    done
--  '';
--in
- stdenv.mkDerivation rec {
-   pname = "goverlay";
--  version = "0.7.1";
-+  version = "1.2";
- 
-   src = fetchFromGitHub {
-     owner = "benjamimgois";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oXkGrMHjs8uui0pzGYW8jnttet/5IX0r8eat0n5saFk=";
-+    sha256 = "sha256-tSpM+XLlFQLfL750LTNWbWFg1O+0fSfsPRXuRCm/KlY=";
-   };
- 
-   outputs = [
-@@ -54,38 +41,35 @@ stdenv.mkDerivation rec {
-     "man"
-   ];
- 
--  patches = [
--    # Find MangoHud & vkBasalt Vulkan layers using the XDG Base Directory Specification
--    ./find-xdg-data-files.patch
--  ];
--
-   postPatch = ''
-     substituteInPlace Makefile \
--      --replace 'prefix = /usr/local' "prefix = $out"
-+      --replace-fail 'prefix = /usr/local' "prefix = $out"
- 
-     substituteInPlace overlayunit.pas \
--      --replace '/usr/share/icons/hicolor/128x128/apps/goverlay.png' "$out/share/icons/hicolor/128x128/apps/goverlay.png"
-+      --replace-fail '/usr/share/icons/hicolor/128x128/apps/goverlay.png' "$out/share/icons/hicolor/128x128/apps/goverlay.png" \
-+      --replace-fail '/sbin/ip' "${lib.getExe' iproute2 "ip"}" \
-+      --replace-fail '/bin/bash' "${lib.getExe' bash "bash"}"
-   '';
- 
-   nativeBuildInputs = [
-     fpc
--    lazarus-qt5
-+    lazarus-qt6
-     wrapQtAppsHook
-   ];
- 
-   buildInputs = [
--    breeze-qt5
-     libGL
-     libGLU
-     libqtpas
-     libX11
-+    qt6.qtbase
-   ];
- 
-   NIX_LDFLAGS = "-lGLU -rpath ${lib.makeLibraryPath buildInputs}";
- 
-   buildPhase = ''
-     runHook preBuild
--    HOME=$(mktemp -d) lazbuild --lazarusdir=${lazarus-qt5}/share/lazarus -B goverlay.lpi
-+    HOME=$(mktemp -d) lazbuild --lazarusdir=${lazarus-qt6}/share/lazarus -B goverlay.lpi
-     runHook postBuild
-   '';
- 
-@@ -94,7 +78,6 @@ stdenv.mkDerivation rec {
-       lib.makeBinPath [
-         bash
-         coreutils
--        find-xdg-data-files
-         git
-         gnugrep
-         libnotify
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27cedbcd5f8d..498d0003f6c8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3581,9 +3581,8 @@ with pkgs;
- 
-   gdown = with python3Packages; toPythonApplication gdown;
- 
--  goverlay = callPackage ../tools/graphics/goverlay {
--    inherit (libsForQt5) libqtpas wrapQtAppsHook;
--    inherit (plasma5Packages) breeze-qt5;
-+  goverlay = qt6Packages.callPackage ../tools/graphics/goverlay {
-+    inherit (qt6Packages) libqtpas wrapQtAppsHook;
-   };
- 
-   gpt4all-cuda = gpt4all.override {
+diff --git a/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch b/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
+deleted file mode 100644
+index 17ba9ed1140e..000000000000
+--- a/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
++++ /dev/null
+@@ -1,40 +0,0 @@
+-diff --git a/overlayunit.pas b/overlayunit.pas
+-index 97a088d..4c42414 100644
+---- a/overlayunit.pas
+-+++ b/overlayunit.pas
+-@@ -5007,7 +5007,7 @@ begin
+-    //Determine Mangohud dependency status
+- 
+-           //locate MangoHud and store result in tmp folder
+--          RunCommand('bash -c ''find /usr/share/vulkan/implicit_layer.d/MangoHud.json >> /tmp/goverlay/dependency_mangohud''', s);
+-+          RunCommand('bash -c ''find-xdg-data-files vulkan/implicit_layer.d/MangoHud.json >> /tmp/goverlay/dependency_mangohud''', s);
+- 
+-           // Assign Text file dependency_mangohud to variable mangohudVAR
+-           AssignFile(mangohudVAR, '/tmp/goverlay/dependency_mangohud');
+-@@ -5016,7 +5016,7 @@ begin
+-           CloseFile(mangohudVAR);
+- 
+-           // Read String and store value on mangohuddependencyVALUE based on result
+--          if mangohudSTR = '/usr/share/vulkan/implicit_layer.d/MangoHud.json' then
+-+          if mangohudSTR <> '' then
+-           mangohuddependencyVALUE := 1
+-           else
+-           mangohuddependencyVALUE := 0;
+-@@ -5025,7 +5025,7 @@ begin
+-    //Determine vkBasalt dependency staus
+- 
+-            //locate vkBasalt and store result in tmp folder
+--           RunCommand('bash -c ''find /usr/share/vulkan/implicit_layer.d/vkBasalt.json >> /tmp/goverlay/dependency_vkbasalt''', s);
+-+           RunCommand('bash -c ''find-xdg-data-files vulkan/implicit_layer.d/vkBasalt.json >> /tmp/goverlay/dependency_vkbasalt''', s);
+- 
+-            // Assign Text file dependency_mangohud to variable mangohudVAR
+-            AssignFile(vkbasaltVAR, '/tmp/goverlay/dependency_vkbasalt');
+-@@ -5034,7 +5034,7 @@ begin
+-            CloseFile(vkbasaltVAR);
+- 
+-            // Read String and store value on vkbasaltdependencyVALUE based on result
+--           if vkbasaltSTR = '/usr/share/vulkan/implicit_layer.d/vkBasalt.json' then
+-+           if vkbasaltSTR <> '' then
+-            vkbasaltdependencyVALUE := 1
+-            else
+-            vkbasaltdependencyVALUE := 0;

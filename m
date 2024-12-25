@@ -1,17 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wesnoth after staging-next 2024-12-04 #361878
-Date: Wed, 25 Dec 2024 10:17:50 +0000
-Message-ID: <367705.c2561816865@nixpkgs.nixlore.dev>
-In-Reply-To: <367705@nixpkgs.nixlore.dev>
-References: <367705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satty: 0.14.0 -> 0.15.0
+Date: Wed, 25 Dec 2024 10:30:33 +0000
+Message-ID: <367671.merged.1735122633@nixpkgs.nixlore.dev>
+In-Reply-To: <367671@nixpkgs.nixlore.dev>
+References: <367671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367705#issuecomment-2561816865
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367671
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar 
-Hi! Could it be useful?
-https://github.com/NixOS/nixpkgs/pull/367923/commits/00a8abb5e1ddc9438e70245a229941782de0d9d3
+Merged into master as 61606894972144685e08839e260bf2065172461c.

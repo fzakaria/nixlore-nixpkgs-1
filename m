@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ninolt" <ninolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [wip] triton-bin: fix build
-Date: Tue, 24 Dec 2024 20:21:12 +0000
-Message-ID: <351627.c2561383578@nixpkgs.nixlore.dev>
-In-Reply-To: <351627@nixpkgs.nixlore.dev>
-References: <351627@nixpkgs.nixlore.dev>
+Subject: Re: Package request: planka
+Date: Wed, 25 Dec 2024 11:43:39 +0000
+Message-ID: <351566.c2561853949@nixpkgs.nixlore.dev>
+In-Reply-To: <351566@nixpkgs.nixlore.dev>
+References: <351566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351627#issuecomment-2561383578
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351566#issuecomment-2561853949
+X-GitHub-Login: ninolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Looks like it requires Nginx, node.js, and postgresql to build.
 
-https://discourse.nixos.org/t/can-i-get-a-working-shell-nix-for-pytorch-in-24-11/57299/3
+I might have missed something, but don't see where Nginx is a dependency. Should'nt the nixpkgs just try to reproduce this ? 
+
+https://docs.planka.cloud/docs/installation/manual_installation/debian_ubuntu
+
+**EDIT** : Ah, do you refer to this "Automated installation" guide ? https://docs.planka.cloud/docs/installation/automated_installation/informations

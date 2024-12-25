@@ -1,15 +1,29 @@
-From: "Eviepayne" <Eviepayne@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stash-box
-Date: Wed, 25 Dec 2024 03:59:29 +0000
-Message-ID: <367763.c2561590842@nixpkgs.nixlore.dev>
-In-Reply-To: <367763@nixpkgs.nixlore.dev>
-References: <367763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-3ds: init at 0.1.3
+Date: Wed, 25 Dec 2024 04:00:09 +0000
+Message-ID: <367583.rc1897084575@nixpkgs.nixlore.dev>
+In-Reply-To: <367583.patch.f99b8d30f3e0@nixpkgs.nixlore.dev>
+References: <367583@nixpkgs.nixlore.dev> <367583.patch.f99b8d30f3e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367763#issuecomment-2561590842
-X-GitHub-Login: Eviepayne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367583#discussion_r1897084575
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merci Beaucoup
+> diff --git a/pkgs/by-name/ca/cargo-3ds/package.nix b/pkgs/by-name/ca/cargo-3ds/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cargo-3ds";
+> +  version = "0.1.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rust3ds";
+> +    repo = pname;
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

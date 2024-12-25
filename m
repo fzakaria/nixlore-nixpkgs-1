@@ -1,40 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pinact: 1.0.0 -> 1.1.2 and set CGO_ENABLED=0
-Date: Wed, 25 Dec 2024 08:14:49 +0000
-Message-ID: <368078.c2561706789@nixpkgs.nixlore.dev>
-In-Reply-To: <368078@nixpkgs.nixlore.dev>
-References: <368078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] agebox: 0.7.1 -> 0.7.2
+Date: Wed, 25 Dec 2024 08:18:56 +0000
+Message-ID: <368080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368078#issuecomment-2561706789
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368080
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #367884.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368078`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pinact
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pinact
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pinact
+GitHub: https://github.com/NixOS/nixpkgs/pull/368080
+base-commit: 9e6465a6975ea07eb71eed0345954c68c12d3f6c

@@ -1,26 +1,21 @@
-From: "felix2908" <felix2908@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: offload clang offloading support
-Date: Wed, 25 Dec 2024 11:29:21 +0000
-Message-ID: <368099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_14: fix build
+Date: Wed, 25 Dec 2024 11:29:58 +0000
+Message-ID: <368091.c2561849028@nixpkgs.nixlore.dev>
+In-Reply-To: <368091@nixpkgs.nixlore.dev>
+References: <368091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368099
-X-GitHub-Login: felix2908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368091#issuecomment-2561849028
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> Does this affect v14 only or other versions as well?
 
-LLVM 19 added new offload config options.
+Only v14 :D
 
-Gentoo added a new package named offload [link](https://gitweb.gentoo.org/repo/gentoo.git/tree/llvm-runtimes/offload/offload-19.1.6.ebuild) for nixos it would be nice if all gpus (AMD & Nvidia) would be enabled.
+> Is this a new thing? Because 2.91.1 exists for a while now.
 
-
-## Metadata
-
-* homepage URL:  https://llvm.org/
-* platforms:  linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368099
+I haven't bisected neither nixpkgs nor nix, so I can't tell when it started to appear. I just realized when trying to update PostgREST's CI, which also runs postgresql 14.

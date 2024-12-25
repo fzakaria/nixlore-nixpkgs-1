@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
-Date: Wed, 25 Dec 2024 18:59:03 +0000
-Message-ID: <365218.c2561977168@nixpkgs.nixlore.dev>
-In-Reply-To: <365218@nixpkgs.nixlore.dev>
-References: <365218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixVersions.nix_2_24: 2.24.10 -> 2.24.11
+Date: Wed, 25 Dec 2024 21:12:55 +0000
+Message-ID: <365335.merged.1735161175@nixpkgs.nixlore.dev>
+In-Reply-To: <365335@nixpkgs.nixlore.dev>
+References: <365335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#issuecomment-2561977168
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365335
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2167
+Merged into release-24.11 as 911febb143f8141e3e3266903ce409fa81a065a8.

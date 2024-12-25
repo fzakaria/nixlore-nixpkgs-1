@@ -1,51 +1,49 @@
-From: "Thibault Gagnaux" <tgagnaux@gmail.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sonarlint-ls: fix update script
-Date: Wed, 25 Dec 2024 19:53:13 +0000
-Message-ID: <368174.patch.2240543b6a6d@nixpkgs.nixlore.dev>
-In-Reply-To: <368174@nixpkgs.nixlore.dev>
-References: <368174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xboxdrv: drop
+Date: Wed, 25 Dec 2024 19:56:17 +0000
+Message-ID: <368175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368174/commits/2240543b6a6d376c287807cd408d88a0e7e4516b
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368175
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonarlint-ls/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Resolves #368119
+- remove `xboxdrv` from Lutris inputs
+- drop `xboxdrv` as it has been discontinued upstream
 
-diff --git a/pkgs/by-name/so/sonarlint-ls/package.nix b/pkgs/by-name/so/sonarlint-ls/package.nix
-index 535d1c472448..50319f1d8e78 100644
---- a/pkgs/by-name/so/sonarlint-ls/package.nix
-+++ b/pkgs/by-name/so/sonarlint-ls/package.nix
-@@ -86,17 +86,23 @@ maven.buildMavenPackage rec {
-           gnused
-         ];
-         text = ''
--          LATEST_TAG=$(curl -L https://api.github.com/repos/${src.owner}/${src.repo}/tags | \
-+          if [ -z "''${GITHUB_TOKEN:-}" ]; then
-+              echo "no GITHUB_TOKEN provided - you could meet API request limiting" >&2
-+          fi
-+
-+          LATEST_TAG=$(curl -H "Accept: application/vnd.github+json" \
-+            ''${GITHUB_TOKEN:+-H "Authorization: bearer $GITHUB_TOKEN"} \
-+            -Lsf https://api.github.com/repos/${src.owner}/${src.repo}/tags | \
-             jq -r '[.[] | select(.name | test("^[0-9]"))] | sort_by(.name | split(".") |
-             map(tonumber)) | reverse | .[0].name')
--          update-source-version sonarlint-ls "$LATEST_TAG"
-+          update-source-version ${pname} "$LATEST_TAG"
-           sed -i '0,/mvnHash *= *"[^"]*"/{s/mvnHash = "[^"]*"/mvnHash = ""/}' ${pkgFile}
- 
-           echo -e "\nFetching all mvn dependencies to calculate the mvnHash. This may take a while ..."
--          nix-build -A sonarlint-ls.fetchedMavenDeps 2> sonarlint-ls-stderr.log || true
-+          nix-build -A ${pname}.fetchedMavenDeps 2> ${pname}-stderr.log || true
- 
--          NEW_MVN_HASH=$(grep "got:" sonarlint-ls-stderr.log | awk '{print ''$2}')
--          rm sonarlint-ls-stderr.log
-+          NEW_MVN_HASH=$(grep "got:" ${pname}-stderr.log | awk '{print ''$2}')
-+          rm ${pname}-stderr.log
-           # escaping double quotes looks ugly but is needed for variable substitution
-           # use # instead of / as separator because the sha256 might contain the / character
-           sed -i "0,/mvnHash *= *\"[^\"]*\"/{s#mvnHash = \"[^\"]*\"#mvnHash = \"$NEW_MVN_HASH\"#}" ${pkgFile}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368175
+base-commit: e44c7507fecce8df6ef11b5fd7d8faa1219c39dc

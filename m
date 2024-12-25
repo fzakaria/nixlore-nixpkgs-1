@@ -1,45 +1,133 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pgpy: fix build
-Date: Wed, 25 Dec 2024 12:09:42 +0000
-Message-ID: <368110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pgpy: fix build
+Date: Wed, 25 Dec 2024 12:09:43 +0000
+Message-ID: <368110.patch.777b711efc19@nixpkgs.nixlore.dev>
+In-Reply-To: <368110@nixpkgs.nixlore.dev>
+References: <368110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110/commits/777b711efc19312d5b1ff4fa7cac31473e5a036c
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pgpy/default.nix           | 24 +++++++---
+ .../python-modules/pgpy/pr-443.patch          | 45 +++++++++++++++++++
+ 2 files changed, 63 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pgpy/pr-443.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368110
-base-commit: 634fd46801442d760e09493a794c4f15db2d0cbb
+diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
+index d9366a754276..09b810b3b46b 100644
+--- a/pkgs/development/python-modules/pgpy/default.nix
++++ b/pkgs/development/python-modules/pgpy/default.nix
+@@ -5,6 +5,7 @@
+   buildPythonPackage,
+   setuptools,
+   pyasn1,
++  fetchpatch,
+   cryptography,
+   pytestCheckHook,
+ }:
+@@ -15,7 +16,7 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.6";
+ 
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SecurityInnovation";
+@@ -24,24 +25,35 @@ buildPythonPackage rec {
+     hash = "sha256-47YiHNxmjyCOYHHUV3Zyhs3Att9HZtCXYfbN34ooTxU=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     pyasn1
+     cryptography
+   ];
+ 
++  patches = [
++    # https://github.com/SecurityInnovation/PGPy/issues/462
++    ./pr-443.patch
++  ];
++
++  postPatch = ''
++    # https://github.com/SecurityInnovation/PGPy/issues/472
++    substituteInPlace tests/test_10_exceptions.py \
++      --replace-fail ", 512" ", 1024" # We need longer test key because pgp deprecated length=512
++  '';
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/SecurityInnovation/PGPy";
+     description = "Pretty Good Privacy for Python";
+     longDescription = ''
+       PGPy is a Python library for implementing Pretty Good Privacy into Python
+       programs, conforming to the OpenPGP specification per RFC 4880.
+     '';
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
+       eadwu
+       dotlambda
+     ];
+diff --git a/pkgs/development/python-modules/pgpy/pr-443.patch b/pkgs/development/python-modules/pgpy/pr-443.patch
+new file mode 100644
+index 000000000000..4ae677f401d1
+--- /dev/null
++++ b/pkgs/development/python-modules/pgpy/pr-443.patch
+@@ -0,0 +1,45 @@
++From 221a1f15a42f3ef76ccafcddf66b7c4ade391bff Mon Sep 17 00:00:00 2001
++From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
++Date: Sat, 11 Feb 2023 12:17:00 -0500
++Subject: [PATCH] drop use of imghdr
++
++imghdr is deprecated and will be removed in python 3.13 (see https://peps.python.org/pep-0594/#imghdr)
++
++The relevant code in imghdr is just:
++
++```
++def test_jpeg(h, f):
++    """JPEG data with JFIF or Exif markers; and raw JPEG"""
++    if h[6:10] in (b'JFIF', b'Exif'):
++        return 'jpeg'
++    elif h[:4] == b'\xff\xd8\xff\xdb':
++        return 'jpeg'
++```
++
++So we transplant it directly
++---
++ pgpy/constants.py | 4 +---
++ 1 file changed, 1 insertion(+), 3 deletions(-)
++
++diff --git a/pgpy/constants.py b/pgpy/constants.py
++index 28a4561a..983916d4 100644
++--- a/pgpy/constants.py
+++++ b/pgpy/constants.py
++@@ -2,7 +2,6 @@
++ """
++ import bz2
++ import hashlib
++-import imghdr
++ import os
++ import zlib
++ import warnings
++@@ -429,8 +428,7 @@ class ImageEncoding(IntEnum):
++ 
++     @classmethod
++     def encodingof(cls, imagebytes):
++-        type = imghdr.what(None, h=imagebytes)
++-        if type == 'jpeg':
+++        if imagebytes[6:10] in (b'JFIF', b'Exif') or imagebytes[:4] == b'\xff\xd8\xff\xdb':
++             return ImageEncoding.JPEG
++         return ImageEncoding.Unknown  # pragma: no cover
++ 

@@ -1,18 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] readarr: 0.4.5.2699 -> 0.4.6.2711
-Date: Wed, 25 Dec 2024 18:14:22 +0000
-Message-ID: <367611.c2561968479@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2024 18:43:57 +0000
+Message-ID: <367611.merged.1735152237@nixpkgs.nixlore.dev>
 In-Reply-To: <367611@nixpkgs.nixlore.dev>
 References: <367611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367611#issuecomment-2561968479
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367611
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devusb merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+Merged into master as e86bead9cab712363d7ddc646061d461fdbe9b86.

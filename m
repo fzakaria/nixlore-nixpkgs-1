@@ -1,17 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting `networking.hostName` requires reboot
-Date: Tue, 24 Dec 2024 15:33:09 +0000
-Message-ID: <363368.c2561236512@nixpkgs.nixlore.dev>
-In-Reply-To: <363368@nixpkgs.nixlore.dev>
-References: <363368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
+Date: Wed, 25 Dec 2024 02:38:34 +0000
+Message-ID: <363449.rc1897055869@nixpkgs.nixlore.dev>
+In-Reply-To: <363449.rc1894971247@nixpkgs.nixlore.dev>
+References: <363449@nixpkgs.nixlore.dev> <363449.rc1894971247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363368#issuecomment-2561236512
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1897055869
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what the correct behaviour is here. I know that `sethostname()` is called very early during boot; I don't know whether changing it at runtime is a thing you can do without causing breakage.
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -1065,160 +1065,173 @@ let
+> [...]
+> -                fetchpatch {
+> -                  url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
+> -                  hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
+> -                }
+> -              );
+> -      };
+> -    }
+> +        libc = if stdenv.targetPlatform.libc == "llvm" then libraries.libc-full else libraries.libc-overlay;
 
-What happens in other distros when you set the hostname?
+I've added the shim.

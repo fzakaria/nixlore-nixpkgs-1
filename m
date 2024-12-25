@@ -1,45 +1,57 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aerogramme: unbroken
-Date: Wed, 25 Dec 2024 13:59:43 +0000
-Message-ID: <368128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aerogramme: re-enable build
+Date: Wed, 25 Dec 2024 13:59:44 +0000
+Message-ID: <368128.patch.40effac24bad@nixpkgs.nixlore.dev>
+In-Reply-To: <368128@nixpkgs.nixlore.dev>
+References: <368128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368128/commits/40effac24bad6f1f3bcfb326fb2226477c728776
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ae/aerogramme/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368128
-base-commit: 04e40bca2a68d7ca85f1c47f00598abb062a8b12
+diff --git a/pkgs/by-name/ae/aerogramme/package.nix b/pkgs/by-name/ae/aerogramme/package.nix
+index a8643ba1b6cf..b28ebe1eb61c 100644
+--- a/pkgs/by-name/ae/aerogramme/package.nix
++++ b/pkgs/by-name/ae/aerogramme/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   src = fetchgit {
+     url = "https://git.deuxfleurs.fr/Deuxfleurs/aerogramme/";
+-    rev = "refs/tags/${version}";
++    tag = version;
+     hash = "sha256-ER+P/XGqNzTLwDLK5EBZq/Dl29ZZKl2FdxDb+oLEJ8Y=";
+   };
+ 
+@@ -20,16 +20,8 @@ rustPlatform.buildRustPackage rec {
+     ./0001-update-time-rs.patch
+   ];
+ 
+-  # must use our own Cargo.lock due to git dependencies
+-  cargoLock = {
+-    lockFile = ./Cargo.lock;
+-    outputHashes = {
+-      "imap-codec-2.0.0" = "sha256-o64Q74Q84xLRfU4K4JtcjyS0J8mfoApvUs9siscd0RA=";
+-      "imap-flow-0.1.0" = "sha256-IopxybuVt5OW6vFiw/4MxojzaNZrKu2xyfaX6F8IYlA=";
+-      "k2v-client-0.0.4" = "sha256-V71FCIsgK3VStFOzVntm8P0vXRobF5rQ74qar+cKyik=";
+-      "smtp-message-0.1.0" = "sha256-FoSakm3D1xg1vefLf/zkyvzsij1G0QstK3CRo+LbByE=";
+-    };
+-  };
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-GPj8qhfKgfAadQD9DJafN4ec8L6oY62PS/w/ljkPHpw=";
+ 
+   # disable network tests as Nix sandbox breaks them
+   doCheck = false;
+@@ -50,6 +42,5 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ supinie ];
+     mainProgram = "aerogramme";
+     platforms = lib.platforms.linux;
+-    broken = true; # https://github.com/rust-lang/rust/issues/129811
+   };
+ }

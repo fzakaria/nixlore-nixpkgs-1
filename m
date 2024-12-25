@@ -1,35 +1,15 @@
-From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
+From: "darwincereska" <darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] Update maintainer-list.nix
-Date: Wed, 25 Dec 2024 15:00:20 +0000
-Message-ID: <368140.patch.6298d6c78704@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] Merge branch 'NixOS:master' into managerio-init
+Date: Wed, 25 Dec 2024 15:00:21 +0000
+Message-ID: <368140.patch.2ba038d577d5@nixpkgs.nixlore.dev>
 In-Reply-To: <368140@nixpkgs.nixlore.dev>
 References: <368140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368140/commits/6298d6c787048422a9c00a9f67c006140d5e12db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368140/commits/2ba038d577d58d720f565ed55663543fce156cc1
 X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15b5ee49584b..46da3c8fcb19 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5073,6 +5073,12 @@
-     github = "Daru-san";
-     githubId = 135046711;
-   };
-+  darwincereska = {
-+    name = "Darwin Cereska";
-+    email = "darwin@durrstudios.dev";
-+    github = "darwincereska";
-+    githubId = 157426553;
-+  };
-   das-g = {
-     email = "nixpkgs@raphael.dasgupta.ch";
-     github = "das-g";
+[nixlore: commit 2ba038d577d58d720f565ed55663543fce156cc1 is a merge and has no patch of its own.]

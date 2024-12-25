@@ -1,40 +1,51 @@
 From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] Update package.nix
-Date: Wed, 25 Dec 2024 03:06:19 +0000
-Message-ID: <368056.patch.2a341e10df25@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] Update package.nix
+Date: Wed, 25 Dec 2024 03:06:20 +0000
+Message-ID: <368056.patch.5507b054d7d9@nixpkgs.nixlore.dev>
 In-Reply-To: <368056@nixpkgs.nixlore.dev>
 References: <368056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368056/commits/2a341e10df25a5aecbfbbe7e5a46e2bd3152967d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368056/commits/5507b054d7d90cb6e6061296680cce689107a5cb
 X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/managerio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/managerio/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ma/managerio/package.nix b/pkgs/by-name/ma/managerio/package.nix
-index 07fe16ce3591..2199b7fe61e3 100644
+index 2199b7fe61e3..e9f4818daddb 100644
 --- a/pkgs/by-name/ma/managerio/package.nix
 +++ b/pkgs/by-name/ma/managerio/package.nix
-@@ -14,14 +14,14 @@ appimageTools.wrapType2 rec {
-     description = "Free accounting software for Windows, Mac and Linux";
-     homepage = "https://www.manager.io/";
+@@ -4,24 +4,21 @@
+   fetchurl,
+ }:
+ appimageTools.wrapType2 rec {
+-  pname = "manager";
++  pname = "manager-io";
+   version = "24.12.23.1999";
+   src = fetchurl {
+     url = "https://github.com/Manager-io/Manager/releases/download/${version}/Manager-linux-x64.AppImage";
+     hash = "sha256-Q4bH1cFvZfNSOWGXmg/RAOtjK6u5p2iRfUrOvetnoOs=";
+   };
+   meta = {
+-    description = "Free accounting software for Windows, Mac and Linux";
+-    homepage = "https://www.manager.io/";
++    description = "Accounting software for Windows, Mac and Linux";
++    homepage = "https://www.manager.io";
      maintainers = with lib.maintainers; [ darwincereska ];
--   license = with lib.licenses; [ free ]; # Unspecified freeware
--   sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = with lib.licenses; [ free ]; # Unspecified freeware
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = with lib.licenses; [ free ]; # Unspecified freeware
++    license = with lib.licenses; [ unfree ]; # Unspecified freeware
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
      platforms = [
        "x86_64-linux"
        "x86_64-darwin"
-       "aarch64-darwin"
-       # "x86_64-windows" # Windows ones are optional, really, feel free to exclude them
-       # "i686-windows"
--   ];
-+    ];
+-      "aarch64-darwin"
+-      # "x86_64-windows" # Windows ones are optional, really, feel free to exclude them
+-      # "i686-windows"
+     ];
    };
  }

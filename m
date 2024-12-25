@@ -1,10 +1,12 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lrcget: 0.5.0 -> 0.9.0
-Date: Wed, 25 Dec 2024 17:33:17 +0000
-Message-ID: <368164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lrcget: 0.5.0 -> 0.9.0
+Date: Wed, 25 Dec 2024 17:33:18 +0000
+Message-ID: <368164.patch.a33f200bfcdd@nixpkgs.nixlore.dev>
+In-Reply-To: <368164@nixpkgs.nixlore.dev>
+References: <368164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368164/commits/a33f200bfcdd59f9939a549b11d6b555d50bc819
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,70 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tranxuanthang/lrcget/compare/refs/tags/0.5.0...0.9.0
 
 Changelog: https://github.com/tranxuanthang/lrcget/releases/tag/0.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lr/lrcget/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368164
-base-commit: cfeb7de067cb4fee49f7fef528e28d69c0dacb9a
+diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
+index 8b293a59ddc5..fa71bb3e0de0 100644
+--- a/pkgs/by-name/lr/lrcget/package.nix
++++ b/pkgs/by-name/lr/lrcget/package.nix
+@@ -2,7 +2,7 @@
+   dbus,
+   openssl,
+   gtk3,
+-  webkitgtk_4_0,
++  webkitgtk_4_1,
+   pkg-config,
+   wrapGAppsHook3,
+   fetchFromGitHub,
+@@ -17,18 +17,18 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "lrcget";
+-  version = "0.5.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tranxuanthang";
+     repo = "lrcget";
+     rev = "${version}";
+-    hash = "sha256-phsiVscbgQwMVWwVizb1n/6OlftQYWvkJ5+As5ITFrQ=";
++    hash = "sha256-XaQV3YwG15VLcgFJLGsRxCz4n50vAIYxXk09c0GKn5g=";
+   };
+ 
+   sourceRoot = "${src.name}/src-tauri";
+ 
+-  cargoHash = "sha256-mHti3KLjKe25qPLFf0ofzcM2wU4nvhiusIC4bpUdtiY=";
++  cargoHash = "sha256-l8HMkMMXiYlmaZx+tHE0CXZa2bZakSO/uvJ1lq44Ybk=";
+ 
+   frontend = buildNpmPackage {
+     inherit version src;
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+     # To fix `npm ERR! Your cache folder contains root-owned files`
+     makeCacheWritable = true;
+ 
+-    npmDepsHash = "sha256-vjDj3b7GVZvM9ioVBp5JpRbWUa33EK6qFTDVgCZkGRA=";
++    npmDepsHash = "sha256-N48+C3NNPYg/rOpnRNmkZfZU/ZHp8imrG/tiDaMGsCE=";
+ 
+     postBuild = ''
+       cp -r dist/ $out
+@@ -53,7 +53,8 @@ rustPlatform.buildRustPackage rec {
+   postPatch = ''
+     cp -r $frontend ./frontend
+ 
+-    substituteInPlace tauri.conf.json --replace-fail '"distDir": "../dist"' '"distDir": "./frontend"'
++    substituteInPlace tauri.conf.json \
++      --replace-fail '"frontendDist": "../dist"' '"frontendDist": "./frontend"'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -70,7 +71,7 @@ rustPlatform.buildRustPackage rec {
+       gtk3
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-      webkitgtk_4_0
++      webkitgtk_4_1
+       alsa-lib
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [

@@ -1,40 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] csharp-ls: 0.15.0 -> 0.16.0; mark as broken on `aarch64-darwin`
-Date: Wed, 25 Dec 2024 20:18:48 +0000
-Message-ID: <367940.c2561992175@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2024 20:20:32 +0000
+Message-ID: <367940.r2522657515@nixpkgs.nixlore.dev>
 In-Reply-To: <367940@nixpkgs.nixlore.dev>
 References: <367940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367940#issuecomment-2561992175
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367940#pullrequestreview-2522657515
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367940`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
+Reviewed-by: drupol <drupol@users.noreply.github.com>

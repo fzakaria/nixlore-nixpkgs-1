@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby-grpc: gcc-14 fixes
-Date: Wed, 25 Dec 2024 09:47:56 +0000
-Message-ID: <367783.merged.1735120076@nixpkgs.nixlore.dev>
-In-Reply-To: <367783@nixpkgs.nixlore.dev>
-References: <367783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow-editor: init at 0.2.1
+Date: Wed, 25 Dec 2024 10:00:28 +0000
+Message-ID: <367866.rc1897243636@nixpkgs.nixlore.dev>
+In-Reply-To: <367866.rc1897077361@nixpkgs.nixlore.dev>
+References: <367866@nixpkgs.nixlore.dev> <367866.rc1897077361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367783
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#discussion_r1897243636
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45b0aee7aed7d23e2b4f84cacc009fe567d667d0.
+> diff --git a/pkgs/by-name/fl/flow-editor/package.nix b/pkgs/by-name/fl/flow-editor/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    zig.hook
+> +  ];
+> +
+> +  zigBuildFlags = [
+> +    "-Doptimize=ReleaseSafe"
+
+Yeah, I had not checked the build flags, I removed it

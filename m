@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "faho" <faho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fcitx5: handle multi-line string and escape in quickPhrase
-Date: Wed, 25 Dec 2024 18:10:30 +0000
-Message-ID: <367332.merged.1735150230@nixpkgs.nixlore.dev>
-In-Reply-To: <367332@nixpkgs.nixlore.dev>
-References: <367332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
+Date: Wed, 25 Dec 2024 19:22:44 +0000
+Message-ID: <367229.rc1897455968@nixpkgs.nixlore.dev>
+In-Reply-To: <367229.rc1896535375@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev> <367229.rc1896535375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367332
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1897455968
+X-GitHub-Login: faho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3765be9ac657af75d0047d79e39c4b31e6d4d003.
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -141,9 +148,9 @@ let
+> [...]
+>  
+> -  fish = stdenv.mkDerivation rec {
+> +  fish = stdenv.mkDerivation (finalAttrs: {
+>      pname = "fish";
+> -    version = "3.7.1";
+> +    version = "4.0b1";
+>  
+>      src = fetchurl {
+
+If you fetch from github, you'll have to generate the docs yourself, which needs sphinx.

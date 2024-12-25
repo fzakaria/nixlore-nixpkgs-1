@@ -1,15 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: runescape
-Date: Wed, 25 Dec 2024 23:06:14 +0000
-Message-ID: <368006.c2562019261@nixpkgs.nixlore.dev>
-In-Reply-To: <368006@nixpkgs.nixlore.dev>
-References: <368006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] immersed: 10.5.0 -> 10.6.0
+Date: Wed, 25 Dec 2024 23:11:51 +0000
+Message-ID: <367765.c2562020128@nixpkgs.nixlore.dev>
+In-Reply-To: <367765@nixpkgs.nixlore.dev>
+References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368006#issuecomment-2562019261
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765#issuecomment-2562020128
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would be best, of course. But it seems likely that Runescape uses 1.1 specific APIs. I can check in a few days.
+The PR's base branch is set to master, but 3465 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
+  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 1807c2b91223227ad5599d7067a61665c52d1295
+  git push --force-with-lease
+  ```

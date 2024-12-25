@@ -1,15 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rotonda: 0.1.0 -> 0.2.1
-Date: Wed, 25 Dec 2024 10:46:21 +0000
-Message-ID: <367538.merged.1735123581@nixpkgs.nixlore.dev>
-In-Reply-To: <367538@nixpkgs.nixlore.dev>
-References: <367538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] libmamba: 1.5.8 -> 2.0.4; python312Packages.libmambapy: fix build; python312Packages.conda-libmamba-solver
+Date: Wed, 25 Dec 2024 10:47:52 +0000
+Message-ID: <367540.merged.1735123672@nixpkgs.nixlore.dev>
+In-Reply-To: <367540@nixpkgs.nixlore.dev>
+References: <367540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367540
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8ffe1fe6ebb5899e1df93e7adfe474f8e4fb1d29.
+Merged into release-24.11 as 7bf118e0535643f81858637599483bfcb8bee355.

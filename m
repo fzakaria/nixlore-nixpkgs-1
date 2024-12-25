@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazarr: 1.4.5 -> 1.5.0
-Date: Wed, 25 Dec 2024 00:44:21 +0000
-Message-ID: <368033.patch.89e79d587694@nixpkgs.nixlore.dev>
-In-Reply-To: <368033@nixpkgs.nixlore.dev>
-References: <368033@nixpkgs.nixlore.dev>
+Subject: nixos: nginx.resolver.ipv6 defaults to `true` even if `networking.enableIPv6` is `false`
+Date: Wed, 25 Dec 2024 00:46:30 +0000
+Message-ID: <368034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368033/commits/89e79d58769436a8cfd0d80ae28012d51134f2f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368034
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazarr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
-index d08dfe0e14a9..0e4cc9c4e9c0 100644
---- a/pkgs/by-name/ba/bazarr/package.nix
-+++ b/pkgs/by-name/ba/bazarr/package.nix
-@@ -17,11 +17,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bazarr";
--  version = "1.4.5";
-+  version = "1.5.0";
- 
-   src = fetchzip {
-     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
--    hash = "sha256-BV+ON+SavPc0ZUlIk6tlsvmWub8TiYSSJSRutZb1q+g=";
-+    hash = "sha256-Q/KlqvVWhegSxkxHls0WwCClaQwkmLAfuzfi3X4xgAY=";
-     stripRoot = false;
-   };
- 
+`nginx.resolver.ipv6` setting in nginx NixOS module is always set to true by default even if IPv6 is disabled on the networking level.
+
+This then can give pretty cryptic and intermittent failures when using it for proxying or whatever else.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+Set `networking.enableIPv6 = false`. Set something in `services.nginx.resolver.addresses`. Check the generated nginx config and note that it doesn't add `ipv6=off` to resolver line.
+
+## Expected behavior
+
+It should probably `ipv6=off` automatically, especially as we already have the `enableIPv6` value visible in the module and used for other stuff.
+
+## Metadata
+
+I'm on
+```
+      url = "https://github.com/NixOS/nixpkgs/archive/5ae933ec0d684e382ee12971de262583524e4538.tar.gz";
+```
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368034

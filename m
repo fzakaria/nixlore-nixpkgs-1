@@ -1,69 +1,48 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] pnpm.fetchDeps: ensure consistent permissions for fetcherVersion >=2
-Date: Wed, 25 Dec 2024 02:05:34 +0000
-Message-ID: <368048.patch.abc5f98daeed@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.pyatv: 0.16.0 -> 0.16.1
+Date: Wed, 25 Dec 2024 02:05:35 +0000
+Message-ID: <368048.patch.d52db17aaa20@nixpkgs.nixlore.dev>
 In-Reply-To: <368048@nixpkgs.nixlore.dev>
 References: <368048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/abc5f98daeed9d69bb57e7a8dcd3022c5f1ec5bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/d52db17aaa20b6fbc48e23c396c3c96c8f10a529
 X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Oliver Breitwieser <oliver@breitwieser.eu>
 ---
- doc/languages-frameworks/javascript.section.md  |  3 ++-
- .../tools/pnpm/fetch-deps/default.nix           | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyatv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index f91ea3e60e0e..166e0d4c7266 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -444,7 +444,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     hash = "...";
--    fetcherVersion = 1;
-+    fetcherVersion = 2;
+diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
+index 8bb069700b9a..767b8c5eb067 100644
+--- a/pkgs/development/python-modules/pyatv/default.nix
++++ b/pkgs/development/python-modules/pyatv/default.nix
+@@ -29,14 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyatv";
+-  version = "0.16.0";
++  version = "0.16.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "postlund";
+     repo = "pyatv";
+     tag = "v${version}";
+-    hash = "sha256-yjPbSTmHoKnVwNArZw5mGf3Eh4Ei1+DkY9y2XRRy4YA=";
++    hash = "sha256-b5u9u5CD/1W422rCxHvoyBqT5CuBAh68/EUBzNDcXoE=";
    };
- })
- ```
-@@ -593,6 +593,7 @@ Changes can include workarounds or bug fixes to existing PNPM issues.
- ##### Version history {#javascript-pnpm-fetcherVersion-versionHistory}
  
- - 1: Initial version, nothing special
-+- 2: [Ensure consistent permissions](https://github.com/NixOS/nixpkgs/pull/422975)
- 
- ### Yarn {#javascript-yarn}
- 
-diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-index 3d784c5eab9e..164feec97923 100644
---- a/pkgs/development/tools/pnpm/fetch-deps/default.nix
-+++ b/pkgs/development/tools/pnpm/fetch-deps/default.nix
-@@ -118,6 +118,23 @@ in
-               jq --sort-keys "del(.. | .checkedAt?)" $f | sponge $f
-             done
- 
-+            # Ensure consistent permissions
-+            # NOTE: For reasons not yet fully understood, pnpm might create files with
-+            # inconsistent permissions, for example inside the ubuntu-24.04
-+            # github actions runner.
-+            # To ensure stable derivations, we need to set permissions
-+            # consistently, namely:
-+            # * All files with `-exec` suffix have 555.
-+            # * All other files have 444.
-+            # * All folders have 555.
-+            # See https://github.com/NixOS/nixpkgs/pull/350063
-+            # See https://github.com/NixOS/nixpkgs/issues/422889
-+            if [[ ${toString fetcherVersion} -ge 2 ]]; then
-+              find $out -type f -name "*-exec" -print0 | xargs -0 chmod 555
-+              find $out -type f -not -name "*-exec" -print0 | xargs -0 chmod 444
-+              find $out -type d -print0 | xargs -0 chmod 555
-+            fi
-+
-             runHook postFixup
-           '';
- 
+   postPatch = ''
+@@ -109,7 +109,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client library for the Apple TV";
+     homepage = "https://github.com/postlund/pyatv";
+-    changelog = "https://github.com/postlund/pyatv/blob/v${version}/CHANGES.md";
++    changelog = "https://github.com/postlund/pyatv/blob/${src.tag}/CHANGES.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

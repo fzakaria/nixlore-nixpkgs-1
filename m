@@ -1,46 +1,94 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/opensmtpd: fix opensmtpd-rspamd test
-Date: Wed, 25 Dec 2024 20:00:41 +0000
-Message-ID: <368176.patch.ec50999518a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fix opensmtpd's sendmail, add relevant test
+Date: Wed, 25 Dec 2024 20:00:42 +0000
+Message-ID: <368176.patch.0b0a21cc56a7@nixpkgs.nixlore.dev>
 In-Reply-To: <368176@nixpkgs.nixlore.dev>
 References: <368176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368176/commits/ec50999518a438eb6327e78f572ac17af4ac9523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368176/commits/0b0a21cc56a79722de9b91ecd01229d03b86dea2
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/opensmtpd-rspamd.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ nixos/modules/services/mail/opensmtpd.nix |  8 ++++---
+ nixos/tests/opensmtpd.nix                 | 29 +++++++++++++++++++++--
+ 2 files changed, 32 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/opensmtpd-rspamd.nix b/nixos/tests/opensmtpd-rspamd.nix
-index 58b0e3b3414d..20f530f99b94 100644
---- a/nixos/tests/opensmtpd-rspamd.nix
-+++ b/nixos/tests/opensmtpd-rspamd.nix
-@@ -29,12 +29,8 @@ import ./make-test-python.nix {
-               "${pkgs.dovecot}/libexec/dovecot/deliver -d %{user.username}"
-             match from any for local action dovecot_deliver
+diff --git a/nixos/modules/services/mail/opensmtpd.nix b/nixos/modules/services/mail/opensmtpd.nix
+index 1e846e6e5564..d1f944ac88eb 100644
+--- a/nixos/modules/services/mail/opensmtpd.nix
++++ b/nixos/modules/services/mail/opensmtpd.nix
+@@ -113,9 +113,11 @@ in
+       source = "${cfg.package}/bin/smtpctl";
+     };
  
--            action do_relay relay
--            # DO NOT DO THIS IN PRODUCTION!
--            # Setting up authentication requires a certificate which is painful in
--            # a test environment, but THIS WOULD BE DANGEROUS OUTSIDE OF A
--            # WELL-CONTROLLED ENVIRONMENT!
--            match from any for any action do_relay
-+            action relay_smtp2 relay host "smtp://192.168.1.2"
-+            match from any for any action relay_smtp2
-           '';
+-    services.mail.sendmailSetuidWrapper = lib.mkIf cfg.setSendmail (
+-      security.wrappers.smtpctl // { program = "sendmail"; }
+-    );
++    services.mail.sendmailSetuidWrapper = lib.mkIf cfg.setSendmail
++      (security.wrappers.smtpctl // {
++        source = "${sendmail}/bin/sendmail";
++        program = "sendmail";
++      });
+ 
+     systemd.tmpfiles.rules = [
+       "d /var/spool/smtpd 711 root - - -"
+diff --git a/nixos/tests/opensmtpd.nix b/nixos/tests/opensmtpd.nix
+index d5b5d0fcc356..483464362fa7 100644
+--- a/nixos/tests/opensmtpd.nix
++++ b/nixos/tests/opensmtpd.nix
+@@ -16,7 +16,24 @@ import ./make-test-python.nix {
+             }
+           ];
          };
-         services.dovecot2 = {
-@@ -107,7 +103,7 @@ import ./make-test-python.nix {
-               import smtplib, sys
+-        environment.systemPackages = [ pkgs.opensmtpd ];
++        environment.systemPackages = let
++          testSendmail = pkgs.writeScriptBin "test-sendmail" ''
++            #!/bin/sh
++            set -euxo pipefail
++            echo "========= SENDING" >&2
++            ${pkgs.system-sendmail}/bin/sendmail -v -f alice@smtp1 bob@smtp2 >&2 <<EOF
++            From: alice@smtp1
++            To: bob@smtp2
++            Subject: Sendmail Test
++
++            Hello World
++            EOF
++            echo "=========== FINISHED SENDING" >&2
++          '';
++        in [
++          pkgs.opensmtpd
++          testSendmail
++        ];
+         services.opensmtpd = {
+           enable = true;
+           extraServerArgs = [ "-v" ];
+@@ -108,9 +125,12 @@ import ./make-test-python.nix {
+                 print("===> content:", content)
+                 split = content.split(b'\r\n')
+                 print("===> split:", split)
+-                lastline = split[-3]
++                split.reverse()
++                lastline = next(filter(lambda x: x != b"", map(bytes.strip, split)))
+                 print("===> lastline:", lastline)
+                 assert lastline.strip() == b'Hello World'
++                imap.store(refs[0], '+FLAGS', '\\Deleted')
++                imap.expunge()
+             '';
+           in
+           [
+@@ -139,6 +159,11 @@ import ./make-test-python.nix {
+     smtp1.wait_until_fails("smtpctl show queue | egrep .")
+     smtp2.wait_until_fails("smtpctl show queue | egrep .")
+     client.succeed("check-mail-landed >&2")
++
++    smtp1.succeed("test-sendmail")
++    smtp1.wait_until_fails("smtpctl show queue | egrep .")
++    smtp2.wait_until_fails("smtpctl show queue | egrep .")
++    client.succeed("check-mail-landed >&2")
+   '';
  
-               with smtplib.SMTP('192.168.1.1') as smtp:
--                smtp.sendmail('alice@[192.168.1.1]', 'bob@[192.168.1.2]', """
-+                smtp.sendmail('alice@smtp1', 'bob@smtp2', """
-                   From: alice@smtp1
-                   To: bob@smtp2
-                   Subject: Test
+   meta.timeout = 1800;

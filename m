@@ -1,52 +1,44 @@
-From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
+From: "gefla" <gefla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] Delete pkgs/by-name/ma/managerio directory
-Date: Wed, 25 Dec 2024 14:50:00 +0000
-Message-ID: <368136.patch.8ecf238f37de@nixpkgs.nixlore.dev>
-In-Reply-To: <368136@nixpkgs.nixlore.dev>
-References: <368136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/paperless: Support remote databases
+Date: Wed, 25 Dec 2024 14:50:26 +0000
+Message-ID: <368137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368136/commits/8ecf238f37de65c3981caf17dd64711b1f6128a6
-X-GitHub-Login: darwincereska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368137
+X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/managerio/package.nix | 27 ---------------------------
- 1 file changed, 27 deletions(-)
- delete mode 100644 pkgs/by-name/ma/managerio/package.nix
+When the database is on another host, unit isolation for the document consumer has to be disabled.
 
-diff --git a/pkgs/by-name/ma/managerio/package.nix b/pkgs/by-name/ma/managerio/package.nix
-deleted file mode 100644
-index 2199b7fe61e3..000000000000
---- a/pkgs/by-name/ma/managerio/package.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{
--  lib,
--  appimageTools,
--  fetchurl,
--}:
--appimageTools.wrapType2 rec {
--  pname = "manager";
--  version = "24.12.23.1999";
--  src = fetchurl {
--    url = "https://github.com/Manager-io/Manager/releases/download/${version}/Manager-linux-x64.AppImage";
--    hash = "sha256-Q4bH1cFvZfNSOWGXmg/RAOtjK6u5p2iRfUrOvetnoOs=";
--  };
--  meta = {
--    description = "Free accounting software for Windows, Mac and Linux";
--    homepage = "https://www.manager.io/";
--    maintainers = with lib.maintainers; [ darwincereska ];
--    license = with lib.licenses; [ free ]; # Unspecified freeware
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    platforms = [
--      "x86_64-linux"
--      "x86_64-darwin"
--      "aarch64-darwin"
--      # "x86_64-windows" # Windows ones are optional, really, feel free to exclude them
--      # "i686-windows"
--    ];
--  };
--}
+## Things done
+
+Using this in a local setup.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@leona @SuperSandro2000 @erikarvstedt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368137
+base-commit: c2200b55db4ad0a30a49dd3b5cd9fb5d6369acdb

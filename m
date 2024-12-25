@@ -1,19 +1,17 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ananicy-cpp: patch to fix build on llvm_19
-Date: Wed, 25 Dec 2024 08:02:24 +0000
-Message-ID: <367927.c2561698782@nixpkgs.nixlore.dev>
-In-Reply-To: <367927@nixpkgs.nixlore.dev>
-References: <367927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: init at 4.8.2.3; nixos/programs/amnezia-vpn: init
+Date: Wed, 25 Dec 2024 08:03:46 +0000
+Message-ID: <367972.c2561699684@nixpkgs.nixlore.dev>
+In-Reply-To: <367972@nixpkgs.nixlore.dev>
+References: <367972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367927#issuecomment-2561698782
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367972#issuecomment-2561699684
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The above patch indeed fixes the build. Perhaps you could open a PR upstream?
-> 
-> Also pinging @aviallon, an ananicy-cpp maintainer
+Added `openvpn` and `tun2socks` execution path patch. Unfortunately, this does not help.
 
-Thanks for pinging me. This part of the code was written by @vnepogodin, but it seems trivial enough for me to upstream.
+XRay fails with 602 error, OpenVPN freeze on `Connecting...` state.

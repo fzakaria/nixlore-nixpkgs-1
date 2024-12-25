@@ -1,15 +1,27 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bmputil: init at 0.1.3
-Date: Wed, 25 Dec 2024 04:11:13 +0000
-Message-ID: <367176.r2522313375@nixpkgs.nixlore.dev>
-In-Reply-To: <367176@nixpkgs.nixlore.dev>
-References: <367176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imager: init at 4.4-01
+Date: Wed, 25 Dec 2024 04:12:48 +0000
+Message-ID: <367248.rc1897088766@nixpkgs.nixlore.dev>
+In-Reply-To: <367248.patch.f651ab9b7b13@nixpkgs.nixlore.dev>
+References: <367248@nixpkgs.nixlore.dev> <367248.patch.f651ab9b7b13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#pullrequestreview-2522313375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#discussion_r1897088766
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/im/imager/package.nix b/pkgs/by-name/im/imager/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "4.4-01";
+> +  pname = "imager";
+> +
+> +  src = fetchurl {
+> +    url = "https://dave.oasu.u-bordeaux.fr:5000/5964614a-44f2-47fd-ba18-5f155543044e/imager-last.tgz";
+
+This... does not look like a stable download link. Are you sure?

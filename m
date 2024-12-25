@@ -1,17 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
-Date: Tue, 24 Dec 2024 23:59:14 +0000
-Message-ID: <358586.r2522241487@nixpkgs.nixlore.dev>
-In-Reply-To: <358586@nixpkgs.nixlore.dev>
-References: <358586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kimai: fix incorrect service name for PHP-FPM service mixin, set PHP package for PHP-FPM pool to Kimai's PHP package
+Date: Wed, 25 Dec 2024 20:03:44 +0000
+Message-ID: <358743.c2561989162@nixpkgs.nixlore.dev>
+In-Reply-To: <358743@nixpkgs.nixlore.dev>
+References: <358743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#pullrequestreview-2522241487
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358743#issuecomment-2561989162
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
+@OPNA2608 could you please have a look at this PR?

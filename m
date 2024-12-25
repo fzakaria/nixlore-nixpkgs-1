@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yt-dlp: drop inactive maintainer
-Date: Wed, 25 Dec 2024 01:37:01 +0000
-Message-ID: <368042.patch.335ee5c9d9e9@nixpkgs.nixlore.dev>
-In-Reply-To: <368042@nixpkgs.nixlore.dev>
-References: <368042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
+Date: Wed, 25 Dec 2024 01:39:05 +0000
+Message-ID: <367998.c2561533273@nixpkgs.nixlore.dev>
+In-Reply-To: <367998@nixpkgs.nixlore.dev>
+References: <367998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368042/commits/335ee5c9d9e90eaaa550ad5de5a128cf3b17f19e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#issuecomment-2561533273
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc61427f23d9fdb28742b5ed3892f0adb2675180)
----
- pkgs/by-name/yt/yt-dlp/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index d9c0ca2ba1fb..8317d9da71bb 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -98,7 +98,6 @@ python3Packages.buildPythonApplication rec {
-     changelog = "https://github.com/yt-dlp/yt-dlp/blob/HEAD/Changelog.md";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [
--      mkg20001
-       SuperSandro2000
-       donteatoreo
-     ];
+Can we make changes like this PR in maintainers/scripts/haskell?

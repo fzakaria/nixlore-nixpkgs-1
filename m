@@ -1,27 +1,17 @@
-From: "geodic" <geodic@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
-Date: Wed, 25 Dec 2024 03:13:05 +0000
-Message-ID: <368048.rc1897068605@nixpkgs.nixlore.dev>
-In-Reply-To: <368048.rc1897064671@nixpkgs.nixlore.dev>
-References: <368048@nixpkgs.nixlore.dev> <368048.rc1897064671@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libgit2
+Date: Wed, 25 Dec 2024 03:14:13 +0000
+Message-ID: <367930.c2561574578@nixpkgs.nixlore.dev>
+In-Reply-To: <367930@nixpkgs.nixlore.dev>
+References: <367930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#discussion_r1897068605
-X-GitHub-Login: geodic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367930#issuecomment-2561574578
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
-> @@ -0,0 +1,215 @@
-> [...]
-> +
-> +    buildPhase =
-> +      # Start a fake (and completely unnecessary) http-server to let electron-rebuild "download" the headers and hashes
-> +      ''
-> +        mkdir -p http-cache/v${electronVersion}
-> +        cp $electronHeaders http-cache/v${electronVersion}/node-v${electronVersion}-headers.tar.gz
-> +        cp $electronHeadersSHA http-cache/v${electronVersion}/SHASUMS256.txt
-> +        http-server http-cache &
+> Can you PR that fix? Thanks!
 
-I tried to set the `--dist-url` to a file url, but it throws an error saying that it only supports HTTP(S)
+https://github.com/NixOS/nixpkgs/pull/368052

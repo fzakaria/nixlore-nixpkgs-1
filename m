@@ -1,35 +1,49 @@
 From: "Darwin Cereska" <157426553+darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Added darwincereska to maintainers-list.nix
-Date: Wed, 25 Dec 2024 16:24:50 +0000
-Message-ID: <368153.patch.1993dbd86ac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Create package.nix
+Date: Wed, 25 Dec 2024 16:24:51 +0000
+Message-ID: <368153.patch.4951c820fd27@nixpkgs.nixlore.dev>
 In-Reply-To: <368153@nixpkgs.nixlore.dev>
 References: <368153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368153/commits/1993dbd86ac29736c5df0af69acf6ee5d4ceedaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368153/commits/4951c820fd27e9098cc2007bfe909de04f73542f
 X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ma/manager-io/package.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/ma/manager-io/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15b5ee49584b..46da3c8fcb19 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5073,6 +5073,12 @@
-     github = "Daru-san";
-     githubId = 135046711;
-   };
-+  darwincereska = {
-+    name = "Darwin Cereska";
-+    email = "darwin@durrstudios.dev";
-+    github = "darwincereska";
-+    githubId = 157426553;
+diff --git a/pkgs/by-name/ma/manager-io/package.nix b/pkgs/by-name/ma/manager-io/package.nix
+new file mode 100644
+index 000000000000..e9f4818daddb
+--- /dev/null
++++ b/pkgs/by-name/ma/manager-io/package.nix
+@@ -0,0 +1,24 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++appimageTools.wrapType2 rec {
++  pname = "manager-io";
++  version = "24.12.23.1999";
++  src = fetchurl {
++    url = "https://github.com/Manager-io/Manager/releases/download/${version}/Manager-linux-x64.AppImage";
++    hash = "sha256-Q4bH1cFvZfNSOWGXmg/RAOtjK6u5p2iRfUrOvetnoOs=";
 +  };
-   das-g = {
-     email = "nixpkgs@raphael.dasgupta.ch";
-     github = "das-g";
++  meta = {
++    description = "Accounting software for Windows, Mac and Linux";
++    homepage = "https://www.manager.io";
++    maintainers = with lib.maintainers; [ darwincereska ];
++    license = with lib.licenses; [ unfree ]; # Unspecified freeware
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++    ];
++  };
++}

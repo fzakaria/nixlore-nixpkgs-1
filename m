@@ -1,44 +1,43 @@
-From: "gefla" <gefla@users.noreply.github.com>
+From: "Gerd Flaig" <gefla@pond.sub.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/paperless: Support remote databases
-Date: Wed, 25 Dec 2024 14:50:26 +0000
-Message-ID: <368137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/paperless: Support remote databases
+Date: Wed, 25 Dec 2024 14:50:27 +0000
+Message-ID: <368137.patch.fe0b1ecf0a05@nixpkgs.nixlore.dev>
+In-Reply-To: <368137@nixpkgs.nixlore.dev>
+References: <368137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368137/commits/fe0b1ecf0a05895cee6b2ffd93ea9b8741e77c51
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the database is on another host, unit isolation for the document consumer has to be disabled.
-
-## Things done
-
-Using this in a local setup.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@leona @SuperSandro2000 @erikarvstedt
-
+When the database is on another host, unit isolation for the document
+consumer and scheduler have to be disabled. This is currently enabled by
+default via `PrivateNetwork = false` in defaultServiceConfig. Following
+https://github.com/NixOS/nixpkgs/pull/368137#pullrequestreview-2522617890
+making this conditional on the `database.createLocally` option.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368137
-base-commit: c2200b55db4ad0a30a49dd3b5cd9fb5d6369acdb
+ nixos/modules/services/misc/paperless.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 9ffb233bd71c..69b8bd959eeb 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -331,6 +331,7 @@ in
+         ExecStart = "${cfg.package}/bin/celery --app paperless beat --loglevel INFO";
+         Restart = "on-failure";
+         LoadCredential = lib.optionalString (cfg.passwordFile != null) "PAPERLESS_ADMIN_PASSWORD:${cfg.passwordFile}";
++        PrivateNetwork = cfg.database.createLocally; # defaultServiceConfig enables this by default, needs to be disabled for remote DBs
+       };
+       environment = env;
+ 
+@@ -407,6 +408,7 @@ in
+         User = cfg.user;
+         ExecStart = "${cfg.package}/bin/paperless-ngx document_consumer";
+         Restart = "on-failure";
++        PrivateNetwork = cfg.database.createLocally; # defaultServiceConfig enables this by default, needs to be disabled for remote DBs
+       };
+       environment = env;
+       # Allow the consumer to access the private /tmp directory of the server.

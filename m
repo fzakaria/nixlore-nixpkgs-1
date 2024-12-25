@@ -1,15 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] services.mysqlBackup: add option to change compression algorithm
-Date: Tue, 24 Dec 2024 22:33:39 +0000
-Message-ID: <364630.c2561476340@nixpkgs.nixlore.dev>
-In-Reply-To: <364630@nixpkgs.nixlore.dev>
-References: <364630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsm-client: 8.1.24.0 -> 8.1.25.0 (and update URLs)
+Date: Wed, 25 Dec 2024 10:02:25 +0000
+Message-ID: <365012.c2561765975@nixpkgs.nixlore.dev>
+In-Reply-To: <365012@nixpkgs.nixlore.dev>
+References: <365012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364630#issuecomment-2561476340
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365012#issuecomment-2561765975
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok since it looks like the diff is to complicated I'll split it ... ito 3 commits and refactor it a bit
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5002

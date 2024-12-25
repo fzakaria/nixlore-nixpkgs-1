@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 Plasma6 ISO is broken
-Date: Wed, 25 Dec 2024 08:57:40 +0000
-Message-ID: <363797.closed.1735117060@nixpkgs.nixlore.dev>
-In-Reply-To: <363797@nixpkgs.nixlore.dev>
-References: <363797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin-media-player: fix broken UI
+Date: Wed, 25 Dec 2024 15:57:36 +0000
+Message-ID: <363612.c2561936730@nixpkgs.nixlore.dev>
+In-Reply-To: <363612@nixpkgs.nixlore.dev>
+References: <363612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363612#issuecomment-2561936730
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2166

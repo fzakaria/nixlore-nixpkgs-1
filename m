@@ -1,36 +1,25 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: java-readline (libreadline-java, homebrew/debian/suse name)
-Date: Wed, 25 Dec 2024 18:45:49 +0000
-Message-ID: <368170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-libwebrtc: fix builds on darwin
+Date: Wed, 25 Dec 2024 18:49:08 +0000
+Message-ID: <368147.c2561975391@nixpkgs.nixlore.dev>
+In-Reply-To: <368147@nixpkgs.nixlore.dev>
+References: <368147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368170
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368147#issuecomment-2561975391
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## `nixpkgs-review` result
 
-Port of GNU readline for Java
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Metadata
+Command: `nixpkgs-review`
+                                                                                                              ---
+### `aarch64-darwin`
+  :white_check_mark: 2 packages built:
 
-* homepage URL: https://github.com/aclemons/java-readline
-* source URL: https://github.com/aclemons/java-readline
-* license: lgpl
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368170
+- livekit-libwebrtc
+- zed-editor

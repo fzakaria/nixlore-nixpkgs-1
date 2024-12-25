@@ -1,15 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
-Date: Wed, 25 Dec 2024 20:17:33 +0000
-Message-ID: <367750.c2561992022@nixpkgs.nixlore.dev>
-In-Reply-To: <367750@nixpkgs.nixlore.dev>
-References: <367750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.15.0 -> 0.16.0; mark as broken on `aarch64-darwin`
+Date: Wed, 25 Dec 2024 20:18:48 +0000
+Message-ID: <367940.c2561992175@nixpkgs.nixlore.dev>
+In-Reply-To: <367940@nixpkgs.nixlore.dev>
+References: <367940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367750#issuecomment-2561992022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367940#issuecomment-2561992175
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python312Packages.pyiceberg` is already broken on `master`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367940`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls

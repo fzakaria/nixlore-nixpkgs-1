@@ -1,26 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "darwincereska" <darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lrcget: 0.5.0 -> 0.9.0
-Date: Wed, 25 Dec 2024 17:41:34 +0000
-Message-ID: <368164.c2561961388@nixpkgs.nixlore.dev>
-In-Reply-To: <368164@nixpkgs.nixlore.dev>
-References: <368164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] manager-io: init at 24.12.23.1999
+Date: Wed, 25 Dec 2024 17:43:11 +0000
+Message-ID: <368162.c2561961729@nixpkgs.nixlore.dev>
+In-Reply-To: <368162@nixpkgs.nixlore.dev>
+References: <368162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368164#issuecomment-2561961388
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368162#issuecomment-2561961729
+X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Please install icons and desktop files in `extraInstallCommands`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368164`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lrcget
+how do i generate a desktop file for it I'm not familiar with the command

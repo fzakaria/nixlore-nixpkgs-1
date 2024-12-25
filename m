@@ -1,42 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] tproxy: 0.9.0 -> 0.9.1
-Date: Wed, 25 Dec 2024 02:04:25 +0000
-Message-ID: <368048.patch.4a21ec144f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.nitrokey: 0.3.1 -> 0.3.2
+Date: Wed, 25 Dec 2024 02:04:26 +0000
+Message-ID: <368048.patch.47033f2dbe25@nixpkgs.nixlore.dev>
 In-Reply-To: <368048@nixpkgs.nixlore.dev>
 References: <368048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/4a21ec144f76790f84b0a84a9cb3225b875e81f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/47033f2dbe250b7b5ab88cb2225a04200939d1c6
 X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tp/tproxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nitrokey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tp/tproxy/package.nix b/pkgs/by-name/tp/tproxy/package.nix
-index 451fb3d0a35f..3d864c06552c 100644
---- a/pkgs/by-name/tp/tproxy/package.nix
-+++ b/pkgs/by-name/tp/tproxy/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
+index d21635145b01..8258a73e57bd 100644
+--- a/pkgs/development/python-modules/nitrokey/default.nix
++++ b/pkgs/development/python-modules/nitrokey/default.nix
+@@ -17,12 +17,12 @@
  
- buildGoModule rec {
-   pname = "tproxy";
--  version = "0.9.0";
-+  version = "0.9.1";
+ buildPythonPackage rec {
+   pname = "nitrokey";
+-  version = "0.3.1";
++  version = "0.3.2";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "kevwan";
-     repo = "tproxy";
-     tag = "v${version}";
--    hash = "sha256-LiYZ9S7Jga4dQWHmqsPvlGDAAw5reO16LAYaNJZFnhE=";
-+    hash = "sha256-Ck7WtCxWiZxkKlx7D/N0EZmFEgrW7MpPj5ATvJxGXgg=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Lf20du+DDwMrHrC+wCXxFNG8ThBnbonx4wq7DatH4X4=";
++    hash = "sha256-JAgorA2V+WHgqtwk8fEPjdwoog7Q3xk93aKSJ0mxHkQ=";
    };
  
--  vendorHash = "sha256-YjkYb5copw0SM2lago+DyVgHIrqLDSBnO+4zLMq+YJ8=";
-+  vendorHash = "sha256-xYPF3RGrOQ1e2EPHtvlM9QKSE+V4cnG8f9JTS0hkAYU=";
- 
-   ldflags = [
-     "-w"
+   disabled = pythonOlder "3.9";

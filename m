@@ -1,29 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lilioid" <lilioid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jupyter: migrate service to jupyter 7 setup
-Date: Wed, 25 Dec 2024 14:34:08 +0000
-Message-ID: <367106.rc1897389223@nixpkgs.nixlore.dev>
-In-Reply-To: <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
-References: <367106@nixpkgs.nixlore.dev> <367106.patch.cc109136cd3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ietf-cli: init at v1.27
+Date: Wed, 25 Dec 2024 14:58:09 +0000
+Message-ID: <367404.rc1897396521@nixpkgs.nixlore.dev>
+In-Reply-To: <367404.rc1897190839@nixpkgs.nixlore.dev>
+References: <367404@nixpkgs.nixlore.dev> <367404.rc1897190839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1897389223
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367404#discussion_r1897396521
+X-GitHub-Login: lilioid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
-> @@ -37,14 +45,36 @@ in
+> diff --git a/pkgs/by-name/ie/ietf-cli/package.nix b/pkgs/by-name/ie/ietf-cli/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +          pkgs.python3.pkgs.nbconvert
-> +          pkgs.python3.pkgs.playwright
-> +        ]
-> +      '';
-> +      description = ''Extra packages to be available in the jupyter runtime enviroment'';
-> +    };
-> +    extraEnvironmentVariables = lib.mkOption {
-> +      type = lib.types.attrsOf lib.types.anything;
+> +  python3,
+> +  rsync,
+> +  nix-update-script,
+> +}:
+> +python3.pkgs.buildPythonApplication rec {
+> +  name = "ietf-cli";
+> +  version = "1.27";
+> +  format = "other";
 
-I think we should [inherit](https://github.com/NixOS/nixpkgs/blob/6c90912761c43e22b6fb000025ab96dd31c971ff/nixos/modules/config/shells-environment.nix#L41-L43) the `type` and `apply` from `environment.variables` like how `environment.sessionVariables` does.
-
-https://github.com/NixOS/nixpkgs/blob/6c90912761c43e22b6fb000025ab96dd31c971ff/nixos/modules/config/system-environment.nix#L32
+thanks; changed now

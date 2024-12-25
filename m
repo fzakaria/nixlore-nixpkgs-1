@@ -1,86 +1,47 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hugo: 0.139.3 -> 0.140.1 and refactor
-Date: Wed, 25 Dec 2024 07:43:51 +0000
-Message-ID: <368072.c2561689112@nixpkgs.nixlore.dev>
-In-Reply-To: <368072@nixpkgs.nixlore.dev>
-References: <368072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] pinact: 1.0.0 -> 1.1.2 and set CGO_ENABLED=0
+Date: Wed, 25 Dec 2024 07:47:55 +0000
+Message-ID: <368078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368072#issuecomment-2561689112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368078
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed only in x86_64-darwin
+Diff: https://github.com/suzuki-shunsuke/pinact/compare/v1.0.0...v1.1.2
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368072`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- hugo
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- hugo
-```
-Running phase: checkPhase
-@nix { "action": "setPhase", "phase": "checkPhase" }
-go: downloading github.com/bep/helpers v0.5.0
---- FAIL: TestCommands (0.00s)
-    --- FAIL: TestCommands/server__error_recovery_edit_config (6.81s)
-        testscript.go:584: # Test the hugo server command when adding an error to a config file
-            # and then fixing it. (6.796s)
-            > hugo server &
-            > waitServer
-            > httpget ${HUGOTEST_BASEURL_0}p1/ 'Title: P1'
-            > replace $WORK/hugo.toml 'title =' 'titlefoo'
-            > httpget ${HUGOTEST_BASEURL_0}p1/ 'failed'
-            FAIL: testscripts/commands/server__error_recovery_edit_config.txt:11: timeout waiting for "http://localhost:1313/p1/": response body "<script src=\"/livereload.js?mindelay=10&am
-p;v=2&amp;port=1313&amp;path=livereload\" data-no-instant defer></script>Title: P1|BaseURL: http://localhost:1313/|\n" for URL "http://localhost:1313/p1/" does not match "failed"
-            [background] hugo server: exit status 0
-            [stdout]
-            Watching for changes in $WORK/{content,layouts,static}
-            Watching for config changes in $WORK/hugo.toml
-            Start building sites …
-            hugo v0.140.1+extended+withdeploy darwin/amd64 BuildDate=unknown VendorInfo=nixpkgs
-
-
-                               | EN
-            -------------------+-----
-              Pages            |  4
-              Paginator pages  |  0
-              Non-page files   |  0
-              Static files     |  1
-              Processed images |  0
-              Aliases          |  0
-              Cleaned          |  0
-
-            Built in 4 ms
-            Environment: "development"
-            Serving pages from disk
-            Running in Fast Render Mode. For full rebuilds on change: hugo server --disableFastRender
-            Web Server is available at http://localhost:1313/ (bind address 127.0.0.1)
-            Press Ctrl+C to stop
-
-FAIL
-FAIL    github.com/gohugoio/hugo    17.939s
-FAIL
-
-```
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hugo
+GitHub: https://github.com/NixOS/nixpkgs/pull/368078
+base-commit: 3c6c6920b38e2f5a6d082f670a203ad9ec9ed855

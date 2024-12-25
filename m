@@ -1,47 +1,29 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "faho" <faho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conjure-tor: init at 0-unstable-2024-11-11
-Date: Wed, 25 Dec 2024 19:48:42 +0000
-Message-ID: <367417.c2561986464@nixpkgs.nixlore.dev>
-In-Reply-To: <367417@nixpkgs.nixlore.dev>
-References: <367417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
+Date: Wed, 25 Dec 2024 19:57:39 +0000
+Message-ID: <367229.rc1897463030@nixpkgs.nixlore.dev>
+In-Reply-To: <367229.rc1896535375@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev> <367229.rc1896535375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367417#issuecomment-2561986464
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1897463030
+X-GitHub-Login: faho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -141,9 +148,9 @@ let
+> [...]
+>  
+> -  fish = stdenv.mkDerivation rec {
+> +  fish = stdenv.mkDerivation (finalAttrs: {
+>      pname = "fish";
+> -    version = "3.7.1";
+> +    version = "4.0b1";
+>  
+>      src = fetchurl {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In terms of upstream: Install sphinx before you run cmake.
 
-Command: `nixpkgs-review pr 367417`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- conjure-tor
+No idea if nix needs anything special.

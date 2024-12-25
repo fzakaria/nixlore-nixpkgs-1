@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] agebox: 0.7.1 -> 0.7.2
-Date: Wed, 25 Dec 2024 08:18:56 +0000
-Message-ID: <368080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agebox: 0.7.1 -> 0.7.2
+Date: Wed, 25 Dec 2024 08:18:57 +0000
+Message-ID: <368080.patch.e0c2cdb0640e@nixpkgs.nixlore.dev>
+In-Reply-To: <368080@nixpkgs.nixlore.dev>
+References: <368080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368080/commits/e0c2cdb0640e26a766f0253f1d206305ec04b96a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #367884.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes:
+https://github.com/slok/agebox/releases/tag/v0.7.2
+(cherry picked from commit 987a75d61475aad2e7ed2b88d27bf331372df7a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368080
-base-commit: 9e6465a6975ea07eb71eed0345954c68c12d3f6c
+ pkgs/by-name/ag/agebox/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ag/agebox/package.nix b/pkgs/by-name/ag/agebox/package.nix
+index 3f9d73063ac2..bad13fc543da 100644
+--- a/pkgs/by-name/ag/agebox/package.nix
++++ b/pkgs/by-name/ag/agebox/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGo123Module rec {
+   pname = "agebox";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "slok";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-RtFa7k+tw0hyf7bYm51aIxptaD4uOH6/3WDjeoWEEKA=";
++    hash = "sha256-QH0kkquLnB00oKuwb5j2ZoAKPnZkSHJRGaq3RXO5ggg=";
+   };
+ 
+-  vendorHash = "sha256-57YbYDvRYOzQATEFpAuGzQzOYNY8n5LUrcu8jhjSiNI=";
++  vendorHash = "sha256-s3LZgQpUF0t9ETNloJux4gXXSn5Kg+pcuhJSMfWWnSo=";
+ 
+   ldflags = [
+     "-s"

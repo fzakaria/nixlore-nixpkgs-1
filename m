@@ -1,15 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "geodic" <geodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitstatus: unvendor zlib
-Date: Wed, 25 Dec 2024 03:13:00 +0000
-Message-ID: <368052.c2561574138@nixpkgs.nixlore.dev>
-In-Reply-To: <368052@nixpkgs.nixlore.dev>
-References: <368052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
+Date: Wed, 25 Dec 2024 03:13:05 +0000
+Message-ID: <368048.rc1897068605@nixpkgs.nixlore.dev>
+In-Reply-To: <368048.rc1897064671@nixpkgs.nixlore.dev>
+References: <368048@nixpkgs.nixlore.dev> <368048.rc1897064671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368052#issuecomment-2561574138
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#discussion_r1897068605
+X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gitstatus zsh-powerlevel10k
+> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +
+> +    buildPhase =
+> +      # Start a fake (and completely unnecessary) http-server to let electron-rebuild "download" the headers and hashes
+> +      ''
+> +        mkdir -p http-cache/v${electronVersion}
+> +        cp $electronHeaders http-cache/v${electronVersion}/node-v${electronVersion}-headers.tar.gz
+> +        cp $electronHeadersSHA http-cache/v${electronVersion}/SHASUMS256.txt
+> +        http-server http-cache &
+
+I tried to set the `--dist-url` to a file url, but it throws an error saying that it only supports HTTP(S)

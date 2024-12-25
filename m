@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate fetchgit `rev = "refs/tags/..."` to `tag`
-Date: Wed, 25 Dec 2024 20:28:36 +0000
-Message-ID: <368177.c2561993915@nixpkgs.nixlore.dev>
-In-Reply-To: <368177@nixpkgs.nixlore.dev>
-References: <368177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xboxdrv: drop
+Date: Wed, 25 Dec 2024 20:30:26 +0000
+Message-ID: <368175.c2561994195@nixpkgs.nixlore.dev>
+In-Reply-To: <368175@nixpkgs.nixlore.dev>
+References: <368175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368177#issuecomment-2561993915
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368175#issuecomment-2561994195
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR only migrates `drv.meta.changelog` to use `src.tag`, which is lazily evaluated and thus not a problem for most override cases. If src is overridden to use a `rev` then the url would be incorrect anyway
+LGTM! Thanks for taking the time to make this PR!

@@ -1,918 +1,107 @@
-From: "berryoda" <berryoda@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: electrum-ltc
-Date: Wed, 25 Dec 2024 11:49:13 +0000
-Message-ID: <368106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.pygtk: fix build with `-fpermissive`
+Date: Wed, 25 Dec 2024 11:49:47 +0000
+Message-ID: <368107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368106
-X-GitHub-Login: berryoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368107
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+- fix build with `-fpermissive`, previously failing with [`-Wall`](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wall)
+- adopt the package: add @bryango to maintainers.
 
-`nix-build . -A electrum-ltc`
-
-## Build log
-
-Build Log
+P.S. build failure log
 ```
-** log edited to not exceed Github comment length limit**
-
-Running phase: pytestCheckPhase
-Executing pytestCheckPhase
-============================= test session starts ==============================
-platform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0
-rootdir: /build/Electrum-LTC-4.2.2.1
-collected 0 items / 25 errors                                                  
-
-==================================== ERRORS ====================================
-...
-_____________ ERROR collecting electrum_ltc/tests/test_lnrouter.py _____________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-___________ ERROR collecting electrum_ltc/tests/test_lntransport.py ____________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-______________ ERROR collecting electrum_ltc/tests/test_lnutil.py ______________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_____________ ERROR collecting electrum_ltc/tests/test_mnemonic.py _____________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-____________ ERROR collecting electrum_ltc/tests/test_mpp_split.py _____________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_____________ ERROR collecting electrum_ltc/tests/test_network.py ______________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_______________ ERROR collecting electrum_ltc/tests/test_psbt.py _______________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_____________ ERROR collecting electrum_ltc/tests/test_revealer.py _____________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-__________ ERROR collecting electrum_ltc/tests/test_simple_config.py ___________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_________ ERROR collecting electrum_ltc/tests/test_storage_upgrade.py __________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-___________ ERROR collecting electrum_ltc/tests/test_transaction.py ____________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_______________ ERROR collecting electrum_ltc/tests/test_util.py _______________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_____________ ERROR collecting electrum_ltc/tests/test_verifier.py _____________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-______________ ERROR collecting electrum_ltc/tests/test_wallet.py ______________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_________ ERROR collecting electrum_ltc/tests/test_wallet_vertical.py __________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-_______________ ERROR collecting electrum_ltc/tests/test_x509.py _______________
-/nix/store/zv1kaq7f1q20x62kbjv6pfjygw5jmwl6-python3-3.12.7/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1387: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1360: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:935: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:995: in exec_module
-    ???
-<frozen importlib._bootstrap>:488: in _call_with_frames_removed
-    ???
-electrum_ltc/__init__.py:16: in <module>
-    from .wallet import Wallet
-electrum_ltc/wallet.py:68: in <module>
-    from .storage import StorageEncryptionVersion, WalletStorage
-electrum_ltc/storage.py:37: in <module>
-    from .wallet_db import WalletDB
-electrum_ltc/wallet_db.py:45: in <module>
-    from .paymentrequest import PaymentRequest
-electrum_ltc/paymentrequest.py:37: in <module>
-    from . import paymentrequest_pb2 as pb2
-electrum_ltc/paymentrequest_pb2.py:36: in <module>
-    _descriptor.FieldDescriptor(
-/nix/store/gb9jkhq47nx31pfdr2ppkv7b9r85mg3r-python3.12-protobuf-5.28.3/lib/python3.12/site-packages/google/protobuf/descriptor.py:621: in __new__
-    _message.Message._CheckCalledFromGeneratedFile()
-E   TypeError: Descriptors cannot be created directly.
-E   If this call came from a _pb2.py file, your generated code is out of date and must be regenerated with protoc >= 3.19.0.
-E   If you cannot immediately regenerate your protos, some other possible workarounds are:
-E    1. Downgrade the protobuf package to 3.20.x or lower.
-E    2. Set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python (but this will use pure-Python parsing and will be much slower).
-E   
-E   More information: https://developers.google.com/protocol-buffers/docs/news/2022-05-06#python-updates
-=========================== short test summary info ============================
-ERROR electrum_ltc/tests/test_bitcoin.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_blockchain.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_bolt11.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_coinchooser.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_commands.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_lnchannel.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_lnhtlc.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_lnmsg.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_lnpeer.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_lnrouter.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_lntransport.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_lnutil.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_mnemonic.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_mpp_split.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_network.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_psbt.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_revealer.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_simple_config.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_storage_upgrade.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_transaction.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_util.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_verifier.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_wallet.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_wallet_vertical.py - TypeError: Descriptors cannot be created directly.
-ERROR electrum_ltc/tests/test_x509.py - TypeError: Descriptors cannot be created directly.
-!!!!!!!!!!!!!!!!!!! Interrupted: 25 errors during collection !!!!!!!!!!!!!!!!!!!
-============================== 25 errors in 4.07s ==============================
+python2.7-pygtk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/nix/store/iml7d74jcxijq03k57pw9lcr4b4csrkb-python-2.7.18.8/include/python2.7 -I/nix/store/iml7d74jcxijq03k57pw9lcr4b4csrkb-python-2.7.18.8/include/python2.7 -I/nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include -I/nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0 -I/nix/store/rb870mk51kxlxq9crkldzs8n4vwr9sk4-glib-2.82.1/lib/glib-2.0/include -I/nix/store/y2f8mjbk85by3lak018g8aq71g52q91k-python2.7-pygobject-2.28.7/include/pygtk-2.0 -pthread -I/nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include -I/nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0 -I/nix/store/rb870mk51kxlxq9crkldzs8n4vwr9sk4-glib-2.82.1/lib/glib-2.0/include -I./gtk -I/nix/store/akxwqfa5h9n4giv2zp04m3v4ngabb18j-pango-1.54.0-dev/include/pango-1.0 -I/nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include -I/nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0 -I/nix/store/rb870mk51kxlxq9crkldzs8n4vwr9sk4-glib-2.82.1/lib/glib-2.0/include -I/nix/store/9w2ars9rx8k0y48pq9fbmqxypmmfga3q-harfbuzz-10.1.0-dev/include/harfbuzz -g -O2 -Wall -fno-strict-aliasing -std=c9x -c pango.c  -fPIC -DPIC -o .libs/pango_la-pango.o
+python2.7-pygtk> In file included from pango.override:27:
+python2.7-pygtk> /nix/store/y2f8mjbk85by3lak018g8aq71g52q91k-python2.7-pygobject-2.28.7/include/pygtk-2.0/pygobject.h:153:40: warning: ‘GParameter’ is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+python2.7-pygtk>   153 |                                        GParameter  *params,
+python2.7-pygtk>       |                                        ^~~~~~~~~~
+python2.7-pygtk> In file included from /nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/gobject/gobject.h:28,
+python2.7-pygtk>                  from /nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/gobject/gbinding.h:31,
+python2.7-pygtk>                  from /nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/glib-object.h:24,
+python2.7-pygtk>                  from /nix/store/y2f8mjbk85by3lak018g8aq71g52q91k-python2.7-pygobject-2.28.7/include/pygtk-2.0/pygobject.h:8:
+python2.7-pygtk> /nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/gobject/gparam.h:278:8: note: declared here
+python2.7-pygtk>   278 | struct _GParameter /* auxiliary structure for _setv() variants */
+python2.7-pygtk>       |        ^~~~~~~~~~~
+python2.7-pygtk> /nix/store/y2f8mjbk85by3lak018g8aq71g52q91k-python2.7-pygobject-2.28.7/include/pygtk-2.0/pygobject.h:187:40: warning: ‘GParameter’ is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+python2.7-pygtk>   187 |                                        GParameter *parameters);
+python2.7-pygtk>       |                                        ^~~~~~~~~~
+python2.7-pygtk> /nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/gobject/gparam.h:278:8: note: declared here
+python2.7-pygtk>   278 | struct _GParameter /* auxiliary structure for _setv() variants */
+python2.7-pygtk>       |        ^~~~~~~~~~~
+python2.7-pygtk> pango.c: In function ‘_wrap_PangoFont__proxy_do_get_metrics’:
+python2.7-pygtk> pango.c:3986:16: error: implicit declaration of function ‘pango_font_metrics_new’; did you mean ‘pango_font_metrics_ref’? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+python2.7-pygtk>  3986 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk>       |                pango_font_metrics_ref
+python2.7-pygtk> pango.c:3986:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  3986 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk> pango.c:4000:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  4000 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk> pango.c:4011:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  4011 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk> pango.c:4021:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  4021 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk> pango.c: In function ‘_wrap_pango_font_map_get_shape_engine_type’:
+python2.7-pygtk> pango.c:4710:11: error: implicit declaration of function ‘pango_font_map_get_shape_engine_type’; did you mean ‘_wrap_pango_font_map_get_shape_engine_type’? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+python2.7-pygtk>  4710 |     ret = pango_font_map_get_shape_engine_type(PANGO_FONT_MAP(self->obj));
+python2.7-pygtk>       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk>       |           _wrap_pango_font_map_get_shape_engine_type
+python2.7-pygtk> pango.c:4710:9: error: assignment to ‘const gchar *’ {aka ‘const char *’} from ‘int’ makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  4710 |     ret = pango_font_map_get_shape_engine_type(PANGO_FONT_MAP(self->obj));
+python2.7-pygtk>       |         ^
+python2.7-pygtk> pango.c: In function ‘_wrap_PangoFontset__proxy_do_get_metrics’:
+python2.7-pygtk> pango.c:5382:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  5382 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk> pango.c:5392:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  5392 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk> pango.c:5402:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  5402 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
+python2.7-pygtk> pango.c:5411:16: error: returning ‘int’ from a function with return type ‘PangoFontMetrics *’ {aka ‘struct _PangoFontMetrics *’} makes pointer from integer without a cast [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-conversion-Wint-conversion8;;]
+python2.7-pygtk>  5411 |         return pango_font_metrics_new();
+python2.7-pygtk>       |                ^~~~~~~~~~~~~~~~~~~~~~~~
 ```
-## Additional context
+## Things done
 
-Affects nixpkgs branches `master`, `nixos-24.11`
-Works in branch `nixos-24.05`
-
-## Metadata
-
-Platform: `x86_64-linux`
-
-## Notify maintainers
-
-@bbjubjub2494
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/368106
+GitHub: https://github.com/NixOS/nixpkgs/pull/368107
+base-commit: 06ebfab2b5f97ec62a1d6c4c5ab965ae925c081e

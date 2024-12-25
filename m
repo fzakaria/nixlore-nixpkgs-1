@@ -1,13 +1,13 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
-Date: Wed, 25 Dec 2024 04:02:56 +0000
-Message-ID: <367650.rc1897085542@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2024 04:05:27 +0000
+Message-ID: <367650.rc1897086324@nixpkgs.nixlore.dev>
 In-Reply-To: <367650.rc1897057829@nixpkgs.nixlore.dev>
 References: <367650@nixpkgs.nixlore.dev> <367650.rc1897057829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1897085542
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1897086324
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl { inherit (info) url hash; };
 > +  sourceRoot = ".";
 
-This is needed, if I don't add this, I need add `cd ..` after unpackPhase.
+Well, I mean, the source is a ZIP file anyway so you should use `fetchzip` instead of relying on the default unpack phase

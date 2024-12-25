@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Sun, 22 Dec 2024 23:00:37 +0000
-Message-ID: <331011.c2558637326@nixpkgs.nixlore.dev>
-In-Reply-To: <331011@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev>
+Subject: Re: python3-venv broken
+Date: Wed, 25 Dec 2024 08:50:26 +0000
+Message-ID: <330583.c2561727870@nixpkgs.nixlore.dev>
+In-Reply-To: <330583@nixpkgs.nixlore.dev>
+References: <330583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#issuecomment-2558637326
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330583#issuecomment-2561727870
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zig 0.10 is also unused after https://github.com/NixOS/nixpkgs/pull/365116
+Seems like this was fixed, I can no longer reproduce.

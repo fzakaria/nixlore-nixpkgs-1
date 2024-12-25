@@ -1,27 +1,30 @@
-From: "Chais" <Chais@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] goverlay: 0.7.1 -> 1.2
-Date: Wed, 25 Dec 2024 21:54:00 +0000
-Message-ID: <368202.rc1897485789@nixpkgs.nixlore.dev>
-In-Reply-To: <368202.rc1897481913@nixpkgs.nixlore.dev>
-References: <368202@nixpkgs.nixlore.dev> <368202.rc1897481913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] music-player: set broken on Darwin
+Date: Wed, 25 Dec 2024 21:54:08 +0000
+Message-ID: <368209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368202#discussion_r1897485789
-X-GitHub-Login: Chais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368209
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/goverlay/default.nix b/pkgs/tools/graphics/goverlay/default.nix
-> @@ -1,91 +1,73 @@
-> [...]
-> +  stdenv,
->    systemd,
->    util-linux,
->    vulkan-tools,
->    which,
-> -  nix-update-script,
-> +  wrapQtAppsHook,
->  }:
+The `coreaudio-sys` crate is a required build dependency for `music-player`, and that crate is broken on Darwin: https://github.com/RustAudio/coreaudio-sys/issues/25.
 
-The sorting I can split out, I'm not sure how useful the removal of `find-xdg-data-files` is on its own. It was required with 0.7.1 but isn't with 1.2. Unless you're referring of the deletion of `find-xdg-data-files.patch`, than I can easily separate.
+## Things done
+
+- [x] No rebuilds.
+- [x] No release notes: change is minor.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368209
+base-commit: 25d89fa0b0cc49f076b9847752b138d77a169376

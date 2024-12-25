@@ -1,29 +1,16 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "darwincereska" <darwincereska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
-Date: Wed, 25 Dec 2024 02:50:57 +0000
-Message-ID: <368048.rc1897060554@nixpkgs.nixlore.dev>
-In-Reply-To: <368048.r2522289846@nixpkgs.nixlore.dev>
-References: <368048@nixpkgs.nixlore.dev> <368048.r2522289846@nixpkgs.nixlore.dev>
+Subject: Re: Package request: managerio
+Date: Wed, 25 Dec 2024 02:56:11 +0000
+Message-ID: <367590.c2561566958@nixpkgs.nixlore.dev>
+In-Reply-To: <367590@nixpkgs.nixlore.dev>
+References: <367590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#discussion_r1897060554
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367590#issuecomment-2561566958
+X-GitHub-Login: darwincereska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
-> @@ -0,0 +1,215 @@
-> [...]
-> +  tabby = rec {
-> +    pname = "tabby-terminal";
-> +    version = "1.0.215";
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "Eugeny";
-> +      repo = "tabby";
-> +      rev = "v${version}";
-
-```suggestion
-      tag = "v${version}";
-```
+Heres my pull request you need libicu installed
+[#368056](https://github.com/NixOS/nixpkgs/pull/368056)

@@ -1,31 +1,42 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] hydra: disable nixpkgs-update
-Date: Wed, 25 Dec 2024 02:04:29 +0000
-Message-ID: <368048.patch.787d28c43d8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] yew-fmt: 0.6.1 -> 0.6.2
+Date: Wed, 25 Dec 2024 02:04:30 +0000
+Message-ID: <368048.patch.4a9be290a70d@nixpkgs.nixlore.dev>
 In-Reply-To: <368048@nixpkgs.nixlore.dev>
 References: <368048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/787d28c43d8f1f73cb0e5637dc53d2e4fc30bc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/4a9be290a70d7d931566a4efd3c2e5f45b6241a6
 X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-prevent the bot from sending PRs where the only upstream change is a flake.lock update
 ---
- pkgs/by-name/hy/hydra/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ye/yew-fmt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 3feeeed41fb1..1e5c1d91ab9b 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -131,6 +131,7 @@ in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
-   version = "0-unstable-2025-06-15";
-+  # nixpkgs-update: no auto update
+diff --git a/pkgs/by-name/ye/yew-fmt/package.nix b/pkgs/by-name/ye/yew-fmt/package.nix
+index 52763818adc1..7dc716500b6f 100644
+--- a/pkgs/by-name/ye/yew-fmt/package.nix
++++ b/pkgs/by-name/ye/yew-fmt/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "yew-fmt";
+-  version = "0.6.1";
++  version = "0.6.2";
  
    src = fetchFromGitHub {
-     owner = "NixOS";
+     owner = "its-the-shrimp";
+     repo = "yew-fmt";
+     tag = "v${version}";
+-    hash = "sha256-kUelvhWUj9+nEHNWolhTJa8emdBInKV9cK2dF/H7dNQ=";
++    hash = "sha256-IrfL4t92neaJS8UybnHeAg9hShER6TLK1nuFqPHYoMg=";
+   };
+ 
+-  cargoHash = "sha256-oIliRYc6HU8KFmlTTIlV+nmeRUx1gJhy93QjPnGxiK8=";
++  cargoHash = "sha256-AvtrqqsUGW9qG+ZHd/PrCLAHKk9psS3tnd1SPkdsNXw=";
+   nativeCheckInputs = [ rustfmt ];
+   passthru.updateScript = nix-update-script { };
+   useFetchCargoVendor = true;

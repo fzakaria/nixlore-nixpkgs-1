@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxmox-backup-client: 3.2.2 -> 3.3.2
-Date: Wed, 25 Dec 2024 19:42:22 +0000
-Message-ID: <368012.c2561985286@nixpkgs.nixlore.dev>
-In-Reply-To: <368012@nixpkgs.nixlore.dev>
-References: <368012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: build the grpc gem with gcc13
+Date: Wed, 25 Dec 2024 19:48:24 +0000
+Message-ID: <367707.c2561986417@nixpkgs.nixlore.dev>
+In-Reply-To: <367707@nixpkgs.nixlore.dev>
+References: <367707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368012#issuecomment-2561985286
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367707#issuecomment-2561986417
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did send a bug report to upstream about the lack of tags
-
-https://bugzilla.proxmox.com/show_bug.cgi?id=6020
+Ah, man.  The failure apparently remained on aarch64-linux, so it's still blocking `nixos-unstable`.  EDIT: confirmed also separately on `aarch64.nixos.community` machine.

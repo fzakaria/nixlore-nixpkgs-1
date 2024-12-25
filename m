@@ -1,71 +1,55 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.litestar-htmx: init at 0.4.1
-Date: Wed, 25 Dec 2024 13:35:20 +0000
-Message-ID: <368121.patch.ec058a1565c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.polyfactory: 2.18.1 -> 2.18.1-unstable-2024-12-22
+Date: Wed, 25 Dec 2024 13:35:21 +0000
+Message-ID: <368121.patch.e0edb71e2cab@nixpkgs.nixlore.dev>
 In-Reply-To: <368121@nixpkgs.nixlore.dev>
 References: <368121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368121/commits/ec058a1565c55ffa338e1b9bbc853389b3827c9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368121/commits/e0edb71e2cabd5d627d801a275f9efc6c1d57383
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/litestar-htmx/default.nix  | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/litestar-htmx/default.nix
+ .../python-modules/polyfactory/default.nix          | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/litestar-htmx/default.nix b/pkgs/development/python-modules/litestar-htmx/default.nix
-new file mode 100644
-index 000000000000..2eec220ce2c9
---- /dev/null
-+++ b/pkgs/development/python-modules/litestar-htmx/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  buildPythonPackage,
-+  lib,
-+  fetchPypi,
-+  hatchling,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "litestar-htmx";
-+  version = "0.4.1";
-+
-+  src = fetchPypi {
-+    pname = "litestar_htmx";
-+    inherit version;
-+    hash = "sha256-uiU3AI64zBi/yL7lzssoCSTHgYuxwGbXnq5LIhaWygg=";
-+  };
-+
-+  pyproject = true;
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  meta = {
-+    homepage = "https://docs.litestar.dev/latest/usage/htmx.html";
-+    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    description = "HTMX Integration for Litesstar";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f15d0ec2bb3e..472da6127bb5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7517,6 +7517,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
+index d0adce39c0cd..d3e1fb11e33d 100644
+--- a/pkgs/development/python-modules/polyfactory/default.nix
++++ b/pkgs/development/python-modules/polyfactory/default.nix
+@@ -1,7 +1,7 @@
+ {
+   buildPythonPackage,
+   lib,
+-  fetchPypi,
++  fetchFromGitHub,
+   hatchling,
+   hypothesis,
+   faker,
+@@ -14,16 +14,19 @@
+   pydantic,
+   pytestCheckHook,
+   email-validator,
++  pytest-lazy-fixtures,
+ }:
  
-   litemapy = callPackage ../development/python-modules/litemapy { };
+ buildPythonPackage rec {
+   pname = "polyfactory";
+-  version = "2.18.1";
++  version = "2.18.1-unstable-2024-12-22";
+   pyproject = true;
  
-+  litestar-htmx = callPackage ../development/python-modules/litestar-htmx { };
-+
-   littleutils = callPackage ../development/python-modules/littleutils { };
+-  src = fetchPypi {
+-    inherit version pname;
+-    hash = "sha256-F8nbGK/k+4192OW6KW5p2g/PfQ87Y9GEDrENE1rtWq0=";
++  src = fetchFromGitHub {
++    owner = "litestar-org";
++    repo = "polyfactory";
++    rev = "d6a886a4f3b33c77774e14ec190531128ce504c2";
++    hash = "sha256-w13pgxVAUY/THSpwktqVgfQiGeSar9iGpzXeWv6I/vA=";
+   };
  
-   livelossplot = callPackage ../development/python-modules/livelossplot { };
+   build-system = [ hatchling ];

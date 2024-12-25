@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: fixup build with gcc14
-Date: Wed, 25 Dec 2024 07:27:15 +0000
-Message-ID: <367685.merged.1735111635@nixpkgs.nixlore.dev>
-In-Reply-To: <367685@nixpkgs.nixlore.dev>
-References: <367685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cunicu: 0.5.72 -> 0.6.5
+Date: Wed, 25 Dec 2024 07:30:02 +0000
+Message-ID: <368015.c2561681773@nixpkgs.nixlore.dev>
+In-Reply-To: <368015@nixpkgs.nixlore.dev>
+References: <368015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367685
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368015#issuecomment-2561681773
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7352e1adaad9122aecdcef007f9e99d81d3b8228.
+@NixOS/nixpkgs-merge-bot merge

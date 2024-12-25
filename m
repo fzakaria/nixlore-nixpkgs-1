@@ -1,84 +1,78 @@
 From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.basic-colormath: init at 0.5.0
-Date: Wed, 25 Dec 2024 01:27:22 +0000
-Message-ID: <368041.patch.e32d5bd9a6d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.color-manager: init at 0-unstable-2024-11-15
+Date: Wed, 25 Dec 2024 01:27:23 +0000
+Message-ID: <368041.patch.17101ad0914d@nixpkgs.nixlore.dev>
 In-Reply-To: <368041@nixpkgs.nixlore.dev>
 References: <368041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368041/commits/e32d5bd9a6d80a765e4c5799ed44c7117ee08642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368041/commits/17101ad0914d594712be58d27ef264d5b0de46bf
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../basic-colormath/default.nix               | 45 +++++++++++++++++++
+ .../python-modules/color-manager/default.nix  | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/basic-colormath/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/color-manager/default.nix
 
-diff --git a/pkgs/development/python-modules/basic-colormath/default.nix b/pkgs/development/python-modules/basic-colormath/default.nix
+diff --git a/pkgs/development/python-modules/color-manager/default.nix b/pkgs/development/python-modules/color-manager/default.nix
 new file mode 100644
-index 000000000000..1888b58fbde4
+index 000000000000..df9a67b8e47f
 --- /dev/null
-+++ b/pkgs/development/python-modules/basic-colormath/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/color-manager/default.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
++  tqdm,
++  basic-colormath,
++  unstableGitUpdater,
 +  setuptools,
-+  setuptools-scm,
-+  pillow,
-+  nix-update-script,
-+  numpy,
-+  colormath,
-+  pytestCheckHook,
 +}:
-+buildPythonPackage rec {
-+  pname = "basic-colormath";
-+  version = "0.5.0";
++buildPythonPackage {
++  pname = "color-manager";
++  version = "0-unstable-2024-11-15";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "basic_colormath";
-+    hash = "sha256-p/uNuNg5kqKIkeMmX5sWY8umGAg0E4/otgQxhzIuo0E=";
++  src = fetchFromGitHub {
++    owner = "NicklasVraa";
++    repo = "Color-manager";
++    rev = "9e55e0971ecd0e3141ed5d7d9a8377f7052cef96";
++    hash = "sha256-kXRjp1sFgSiIQC9+fUQcNRK990Hd5nZwJpRGB7qRYrY=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++  build-system = [ setuptools ];
++
++  dependencies = [
++    tqdm
++    basic-colormath
 +  ];
 +
-+  dependencies = [ pillow ];
++  doCheck = false;
 +
-+  passthru.updateScript = nix-update-script { };
-+
-+  nativeCheckInputs = [
-+    numpy
-+    colormath
-+    pytestCheckHook
-+  ];
++  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
 +
 +  meta = {
-+    description = "Simple color conversion and perceptual (DeltaE CIE 2000) difference";
-+    homepage = "https://github.com/ShayHill/basic_colormath";
-+    license = lib.licenses.mit;
++    description = "Recolor icon packs, themes, wallpapers and assets with a few clicks or lines of code";
++    homepage = "https://github.com/NicklasVraa/Color-manager";
++    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ anomalocaris ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5566867bdfd2..9b903352f437 100644
+index 9b903352f437..31ee2ebcc6ff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1703,6 +1703,8 @@ self: super: with self; {
+@@ -2777,6 +2777,8 @@ self: super: with self; {
  
-   bashlex = callPackage ../development/python-modules/bashlex { };
+   collidoscope = callPackage ../development/python-modules/collidoscope { };
  
-+  basic-colormath = callPackage ../development/python-modules/basic-colormath { };
++  color-manager = callPackage ../development/python-modules/color-manager { };
 +
-   basiciw = callPackage ../development/python-modules/basiciw { };
+   color-operations = callPackage ../development/python-modules/color-operations { };
  
-   basswood-av = callPackage ../development/python-modules/basswood-av { };
+   color-parser-py = callPackage ../development/python-modules/color-parser-py { };

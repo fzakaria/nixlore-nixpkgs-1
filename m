@@ -1,54 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.133 -> 9.2.134
-Date: Wed, 25 Dec 2024 09:44:49 +0000
-Message-ID: <368085.c2561757315@nixpkgs.nixlore.dev>
-In-Reply-To: <368085@nixpkgs.nixlore.dev>
-References: <368085@nixpkgs.nixlore.dev>
+Subject: Unable to add Flathub repository
+Date: Wed, 25 Dec 2024 09:45:49 +0000
+Message-ID: <368086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368085#issuecomment-2561757315
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368086
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368085`
+## Encountering error while adding Flathub repo
+**Description**
+I added these lines inside `/etc/nixos/configuration.nix`
+```
+services.flatpak.enable = true;
+environment.systemPackages = with pkgs; [
+ flatpak
+];
+systemd.services.flatpak-repo = {
+  wantedBy = [ "multi-user.target" ];
+  path = [ pkgs.flatpak ];
+  script = ''
+    flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+  '';
+};
+```
+And I also tried adding Flathub repository manully:
+`$ flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`
+But, I'm getting this error with every kind of flatpak commands which says:
+`error: While opening repository /var/lib/flatpak/repo: opening repo: openat(config): No such file or directory`
+But, there are folder and files inside `/var/lib/flatpak/repo` which are:
+`exports` `objects` `tmp`
+## Expected behavior
+It is supposed to add Flathub repo and I should be able to install packages as per NixOS Wiki
+https://nixos.wiki/wiki/Flatpak
+## Additional Information
+Desktop Environment: KDE Plasma 6 (wayland)
+OS: NixOS 24.11.711349.394571358ce8 (Vicuna) x86_64
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+DISCLAIMER: I'm newbie to Github, Linux and NixOS. Kind of forcing myself to adjust/ learn.
 
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
+---
 
-  :white_check_mark: 20 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- python312Packages.ailment
-- python312Packages.ailment.dist
-- python312Packages.archinfo
-- python312Packages.archinfo.dist
-- python312Packages.claripy
-- python312Packages.claripy.dist
-- python312Packages.cle
-- python312Packages.cle.dist
-- python312Packages.pyvex
-- python312Packages.pyvex.dist
-- python313Packages.ailment
-- python313Packages.ailment.dist
-- python313Packages.archinfo
-- python313Packages.archinfo.dist
-- python313Packages.claripy
-- python313Packages.claripy.dist
-- python313Packages.cle
-- python313Packages.cle.dist
-- python313Packages.pyvex
-- python313Packages.pyvex.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368086

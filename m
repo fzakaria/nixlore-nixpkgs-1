@@ -1,51 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waymore: init at 4.7
-Date: Wed, 25 Dec 2024 14:54:17 +0000
-Message-ID: <366822.c2561919315@nixpkgs.nixlore.dev>
-In-Reply-To: <366822@nixpkgs.nixlore.dev>
-References: <366822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] koboldcpp: update `cudaArches` example, remove `gitUpdater`, drop `openblas`, 1.79.1 -> 1.80.1
+Date: Wed, 25 Dec 2024 14:54:56 +0000
+Message-ID: <366837.r2522614914@nixpkgs.nixlore.dev>
+In-Reply-To: <366837@nixpkgs.nixlore.dev>
+References: <366837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366822#issuecomment-2561919315
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837#pullrequestreview-2522614914
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366822`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- waymore
-- waymore.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- waymore
-- waymore.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- waymore
-- waymore.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- waymore
-- waymore.dist
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

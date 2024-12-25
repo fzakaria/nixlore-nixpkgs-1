@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
-Date: Wed, 25 Dec 2024 04:48:43 +0000
-Message-ID: <367650.rc1897101106@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2024 05:13:27 +0000
+Message-ID: <367650.rc1897109527@nixpkgs.nixlore.dev>
 In-Reply-To: <367650.rc1897057829@nixpkgs.nixlore.dev>
 References: <367650@nixpkgs.nixlore.dev> <367650.rc1897057829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1897101106
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1897109527
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl { inherit (info) url hash; };
 > +  sourceRoot = ".";
 
-Well you can just update the hash to what `fetchzip` outputs 😓
+No. I can’t. Because this hash is updated from notion’s update info yaml file ("https://desktop-release.notion-static.com/latest-mac.yml" | "https://desktop-release.notion-static.com/arm64-mac.yml") by update/update.mjs

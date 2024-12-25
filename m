@@ -1,27 +1,27 @@
-From: "geodic" <geodic@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
-Date: Wed, 25 Dec 2024 04:39:55 +0000
-Message-ID: <368048.rc1897098020@nixpkgs.nixlore.dev>
-In-Reply-To: <368048@nixpkgs.nixlore.dev>
-References: <368048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
+Date: Wed, 25 Dec 2024 04:48:43 +0000
+Message-ID: <367650.rc1897101106@nixpkgs.nixlore.dev>
+In-Reply-To: <367650.rc1897057829@nixpkgs.nixlore.dev>
+References: <367650@nixpkgs.nixlore.dev> <367650.rc1897057829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#discussion_r1897098020
-X-GitHub-Login: geodic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1897101106
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
-> @@ -0,0 +1,215 @@
+> diff --git a/pkgs/by-name/no/notion-app/package.nix b/pkgs/by-name/no/notion-app/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +      hash = "sha256-0mCnKIR3GS1TL+g0h+y2cAlqbBogf88WxN8xJvmFl4g=";
-> +    };
-> +
-> +    buildInputs = [
-> +      nodejs
-> +      python3
-> +      fontconfig
-> +      electron_29
+> +    (builtins.fromJSON (builtins.readFile ./info.json))."${stdenvNoCC.targetPlatform.system}"
+> +      or (throw "notion-app: unsupported system ${stdenvNoCC.targetPlatform.system}");
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "notion-app";
+> +  version = info.version;
+> +  src = fetchurl { inherit (info) url hash; };
+> +  sourceRoot = ".";
 
-Is there any way to make nix tooling ignore the fact that Tabby depends on an older version of electron?
+Well you can just update the hash to what `fetchzip` outputs 😓

@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.ihm: 2.6 -> 2.7
-Date: Wed, 25 Dec 2024 02:04:24 +0000
-Message-ID: <368048.patch.27f62aabcfc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] tproxy: 0.9.0 -> 0.9.1
+Date: Wed, 25 Dec 2024 02:04:25 +0000
+Message-ID: <368048.patch.4a21ec144f76@nixpkgs.nixlore.dev>
 In-Reply-To: <368048@nixpkgs.nixlore.dev>
 References: <368048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/27f62aabcfc8b202df4140affde8f069a7ebd27d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048/commits/4a21ec144f76790f84b0a84a9cb3225b875e81f4
 X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ihm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tp/tproxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ihm/default.nix b/pkgs/development/python-modules/ihm/default.nix
-index 23617b9fba5c..f6ff9245d69b 100644
---- a/pkgs/development/python-modules/ihm/default.nix
-+++ b/pkgs/development/python-modules/ihm/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/tp/tproxy/package.nix b/pkgs/by-name/tp/tproxy/package.nix
+index 451fb3d0a35f..3d864c06552c 100644
+--- a/pkgs/by-name/tp/tproxy/package.nix
++++ b/pkgs/by-name/tp/tproxy/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "ihm";
--  version = "2.6";
-+  version = "2.7";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "tproxy";
+-  version = "0.9.0";
++  version = "0.9.1";
  
    src = fetchFromGitHub {
-     owner = "ihmwg";
-     repo = "python-ihm";
-     tag = version;
--    hash = "sha256-g8ELTPPWnSXpzH7IiPTe4MS+jIFQPXx48D/X9dL2nPk=";
-+    hash = "sha256-ZMHVYuNcUjhMKJUr5bCIELO6F0CNi0ESfbsBm5vOiA4=";
+     owner = "kevwan";
+     repo = "tproxy";
+     tag = "v${version}";
+-    hash = "sha256-LiYZ9S7Jga4dQWHmqsPvlGDAAw5reO16LAYaNJZFnhE=";
++    hash = "sha256-Ck7WtCxWiZxkKlx7D/N0EZmFEgrW7MpPj5ATvJxGXgg=";
    };
  
-   nativeBuildInputs = [ swig ];
+-  vendorHash = "sha256-YjkYb5copw0SM2lago+DyVgHIrqLDSBnO+4zLMq+YJ8=";
++  vendorHash = "sha256-xYPF3RGrOQ1e2EPHtvlM9QKSE+V4cnG8f9JTS0hkAYU=";
+ 
+   ldflags = [
+     "-w"

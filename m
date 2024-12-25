@@ -1,49 +1,48 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: nginx.resolver.ipv6 defaults to `true` even if `networking.enableIPv6` is `false`
-Date: Wed, 25 Dec 2024 00:46:30 +0000
-Message-ID: <368034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limbo: 0.0.9 -> 0.0.10
+Date: Wed, 25 Dec 2024 00:52:04 +0000
+Message-ID: <368035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368034
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368035
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+- Update version to [0.0.10](https://github.com/tursodatabase/limbo/releases/tag/v0.0.10) ([changelog](https://github.com/tursodatabase/limbo/blob/v0.0.10/CHANGELOG.md))
+- Fix changelog url
 
-`nginx.resolver.ipv6` setting in nginx NixOS module is always set to true by default even if IPv6 is disabled on the networking level.
+## Things done
 
-This then can give pretty cryptic and intermittent failures when using it for proxying or whatever else.
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-Set `networking.enableIPv6 = false`. Set something in `services.nginx.resolver.addresses`. Check the generated nginx config and note that it doesn't add `ipv6=off` to resolver line.
-
-## Expected behavior
-
-It should probably `ipv6=off` automatically, especially as we already have the `enableIPv6` value visible in the module and used for other stuff.
-
-## Metadata
-
-I'm on
-```
-      url = "https://github.com/NixOS/nixpkgs/archive/5ae933ec0d684e382ee12971de262583524e4538.tar.gz";
-```
-## Notify maintainers
-
----
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/368034
+GitHub: https://github.com/NixOS/nixpkgs/pull/368035
+base-commit: 6437a6b9b705c28904bfda98977a3f9fe451744c

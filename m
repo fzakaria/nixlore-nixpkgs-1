@@ -1,38 +1,51 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agebox: move to buildGoModule
-Date: Wed, 25 Dec 2024 08:18:58 +0000
-Message-ID: <368080.patch.be7d82397e53@nixpkgs.nixlore.dev>
-In-Reply-To: <368080@nixpkgs.nixlore.dev>
-References: <368080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] x32edit,m32edit: 4.1 -> 4.3
+Date: Wed, 25 Dec 2024 08:28:40 +0000
+Message-ID: <368081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368080/commits/be7d82397e5347a63dc85aca27cad70dbb21e37f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368081
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4cfa72545293229b28f24a687a8779477e3a1cb2)
----
- pkgs/by-name/ag/agebox/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Update x32edit and m32edit to the latest version 4.3. The program starts, but please check if all functions work as expected.
+Since version 4.3 (built 2021) the executable is linked against libcurl3-gnutls, which is not available in nixpkgs.
+I had to link the original Debian package to the executable. The approach is novel, so please have a deeper look.
 
-diff --git a/pkgs/by-name/ag/agebox/package.nix b/pkgs/by-name/ag/agebox/package.nix
-index bad13fc543da..62219e46e576 100644
---- a/pkgs/by-name/ag/agebox/package.nix
-+++ b/pkgs/by-name/ag/agebox/package.nix
-@@ -1,12 +1,10 @@
- {
-   lib,
--  # Required based on 'go' directive in go.mod,
--  # remove when Go in nixpkgs defaults to 1.23 or later.
--  buildGo123Module,
-+  buildGoModule,
-   fetchFromGitHub,
- }:
- 
--buildGo123Module rec {
-+buildGoModule rec {
-   pname = "agebox";
-   version = "0.7.2";
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+cc @Korny666  @markuskowa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368081
+base-commit: b1d7e575928178d279fa191d78bf924987d8ecd0

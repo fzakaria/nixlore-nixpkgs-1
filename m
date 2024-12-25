@@ -1,17 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: reiser4progs and partitionmanager after staging-next 2024-12-04 #361878
-Date: Wed, 25 Dec 2024 10:41:25 +0000
-Message-ID: <367696.c2561829747@nixpkgs.nixlore.dev>
-In-Reply-To: <367696@nixpkgs.nixlore.dev>
-References: <367696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] arma3-unix-launcher: replace curlpp.src with srcOnly curlpp to resolve build failure / remove unused dependencies
+Date: Wed, 25 Dec 2024 10:48:36 +0000
+Message-ID: <367561.merged.1735123716@nixpkgs.nixlore.dev>
+In-Reply-To: <367561@nixpkgs.nixlore.dev>
+References: <367561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367696#issuecomment-2561829747
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367561
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxalica @peterhoeg 
-could it be useful?
-https://github.com/NixOS/nixpkgs/commit/00a8abb5e1ddc9438e70245a229941782de0d9d3
+Merged into release-24.11 as 887aba9afbfe467d639983e8dd791f991e4fe15d.

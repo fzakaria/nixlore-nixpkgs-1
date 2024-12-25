@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: fix cross
-Date: Wed, 25 Dec 2024 20:18:28 +0000
-Message-ID: <368168.closed.1735157908@nixpkgs.nixlore.dev>
-In-Reply-To: <368168@nixpkgs.nixlore.dev>
-References: <368168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.133 -> 9.2.134
+Date: Wed, 25 Dec 2024 20:20:45 +0000
+Message-ID: <368085.c2561992485@nixpkgs.nixlore.dev>
+In-Reply-To: <368085@nixpkgs.nixlore.dev>
+References: <368085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368168
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368085#issuecomment-2561992485
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Claripy had empty logs somehow

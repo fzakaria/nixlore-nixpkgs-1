@@ -1,30 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distribution: 3.0.0-rc.1 -> 3.0.0-rc.2
-Date: Wed, 25 Dec 2024 20:40:41 +0000
-Message-ID: <366219.rc1897471694@nixpkgs.nixlore.dev>
-In-Reply-To: <366219.patch.62daff4d21e7@nixpkgs.nixlore.dev>
-References: <366219@nixpkgs.nixlore.dev> <366219.patch.62daff4d21e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] manaplus: fix build, disable internalsdlgfx, move to by-name
+Date: Wed, 25 Dec 2024 20:42:43 +0000
+Message-ID: <366351.c2561996264@nixpkgs.nixlore.dev>
+In-Reply-To: <366351@nixpkgs.nixlore.dev>
+References: <366351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366219#discussion_r1897471694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366351#issuecomment-2561996264
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/distribution/package.nix b/pkgs/by-name/di/distribution/package.nix
-> @@ -9,13 +9,13 @@
-> [...]
->    pname = "distribution";
-> -  version = "3.0.0-rc.1";
-> +  version = "3.0.0-rc.2";
->  
->    src = fetchFromGitHub {
->      owner = "distribution";
->      repo = "distribution";
->      rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
-If you don't mind, please use the new `tag` argument which is preferred.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366351`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- manaplus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- manaplus

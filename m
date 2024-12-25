@@ -1,17 +1,15 @@
-From: "ofek" <ofek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.hatchling: 1.26.1 -> 1.27.0; hatch: 1.13.0 -> 1.14.0
-Date: Wed, 25 Dec 2024 01:36:18 +0000
-Message-ID: <367901.r2522265064@nixpkgs.nixlore.dev>
-In-Reply-To: <367901@nixpkgs.nixlore.dev>
-References: <367901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2024.12.13 -> 2024.12.23
+Date: Wed, 25 Dec 2024 01:36:28 +0000
+Message-ID: <367872.merged.1735090588@nixpkgs.nixlore.dev>
+In-Reply-To: <367872@nixpkgs.nixlore.dev>
+References: <367872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367901#pullrequestreview-2522265064
-X-GitHub-Login: ofek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367872
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ofek <ofek@users.noreply.github.com>
+Merged into master as 90b5bf615ef4b88173fd92a43446a5326ff3038b.

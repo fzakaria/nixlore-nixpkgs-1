@@ -1,27 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow-editor: init at 0.2.1
-Date: Wed, 25 Dec 2024 03:38:22 +0000
-Message-ID: <367866.rc1897077361@nixpkgs.nixlore.dev>
-In-Reply-To: <367866.patch.dcd0629aa1ce@nixpkgs.nixlore.dev>
-References: <367866@nixpkgs.nixlore.dev> <367866.patch.dcd0629aa1ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
+Date: Wed, 25 Dec 2024 03:38:56 +0000
+Message-ID: <367650.rc1897077540@nixpkgs.nixlore.dev>
+In-Reply-To: <367650.rc1897057675@nixpkgs.nixlore.dev>
+References: <367650@nixpkgs.nixlore.dev> <367650.rc1897057675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#discussion_r1897077361
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#discussion_r1897077540
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flow-editor/package.nix b/pkgs/by-name/fl/flow-editor/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/no/notion-app/package.nix b/pkgs/by-name/no/notion-app/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [
-> +    zig.hook
-> +  ];
-> +
-> +  zigBuildFlags = [
-> +    "-Doptimize=ReleaseSafe"
+> +  jq,
+> +  writeText,
+> +  runCommand,
+> +}:
+> +let
+> +  info =
+> +    (builtins.fromJSON (builtins.readFile ./info.json))."${stdenvNoCC.targetPlatform.system}"
+> +      or (throw "notion-app: unsupported system ${stdenvNoCC.targetPlatform.system}");
 
-I thought it's ReleaseSafe by default? (I might be wrong)
+If I don't add this, ci will fail

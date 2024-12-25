@@ -1,65 +1,47 @@
-From: "Mathew Polzin" <matt.polzin@gmail.com>
+From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idris2Packages.pack: fix runtime building of Idris2 versions
-Date: Wed, 25 Dec 2024 01:58:38 +0000
-Message-ID: <368046.patch.fc0be3dec8dd@nixpkgs.nixlore.dev>
-In-Reply-To: <368046@nixpkgs.nixlore.dev>
-References: <368046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pysolfc: fix desktop entry
+Date: Wed, 25 Dec 2024 01:59:36 +0000
+Message-ID: <368047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368046/commits/fc0be3dec8dd1598e29bad89516a01280d2e16df
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368047
+X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1beac4cd1023cb0d81ef32264fbc781f34f7776)
----
- pkgs/development/compilers/idris2/pack.nix | 28 ++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+Currently, PySolFC's desktop entry is patched to hard-code the icon location. The location appears to no longer exist and so no icon is displayed in app menus. This simply removes the patching to use the unmodified upstream desktop entry.
 
-diff --git a/pkgs/development/compilers/idris2/pack.nix b/pkgs/development/compilers/idris2/pack.nix
-index 7e65a3f73a77..f041e3bce857 100644
---- a/pkgs/development/compilers/idris2/pack.nix
-+++ b/pkgs/development/compilers/idris2/pack.nix
-@@ -2,6 +2,12 @@
-   lib,
-   idris2Packages,
-   fetchFromGitHub,
-+  clang,
-+  chez,
-+  gmp,
-+  zsh,
-+  makeBinaryWrapper,
-+  stdenv,
- }:
- let
-   inherit (idris2Packages) idris2Api buildIdris;
-@@ -42,6 +48,28 @@ let
-       filepath
-     ];
- 
-+    nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+    buildInputs = [
-+      gmp
-+      clang
-+      chez
-+    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ];
-+
-+    postInstall = ''
-+      wrapProgram $out/bin/pack \
-+        --suffix C_INCLUDE_PATH : ${lib.makeIncludePath [ gmp ]} \
-+        --suffix PATH : ${
-+          lib.makeBinPath (
-+            [
-+              clang
-+              chez
-+            ]
-+            ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ]
-+          )
-+        }
-+    '';
-+
-     meta = {
-       description = "An Idris2 Package Manager with Curated Package Collections";
-       mainProgram = "pack";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368047
+base-commit: e014f1e922988dcc1a4f9f8ff7845f3b31649abb

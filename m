@@ -1,17 +1,15 @@
-From: "darwincereska" <darwincereska@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] manager-io: init at 24.12.23.1999
-Date: Wed, 25 Dec 2024 17:54:21 +0000
-Message-ID: <368162.c2561963996@nixpkgs.nixlore.dev>
-In-Reply-To: <368162@nixpkgs.nixlore.dev>
-References: <368162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lrcget: 0.5.0 -> 0.9.0
+Date: Wed, 25 Dec 2024 18:04:17 +0000
+Message-ID: <368164.c2561966240@nixpkgs.nixlore.dev>
+In-Reply-To: <368164@nixpkgs.nixlore.dev>
+References: <368164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368162#issuecomment-2561963996
-X-GitHub-Login: darwincereska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368164#issuecomment-2561966240
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is already a desktop file provided by the AppImage. it is in `${appimageContents}/manager.desktop`. use `appimageTools.extract` to extract appimage contents.
-
-okay thank you
+@ofborg build lrcget

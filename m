@@ -1,15 +1,25 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubico-piv-tool: 2.6.1 -> 2.7.1
-Date: Wed, 25 Dec 2024 04:27:17 +0000
-Message-ID: <367868.merged.1735100837@nixpkgs.nixlore.dev>
-In-Reply-To: <367868@nixpkgs.nixlore.dev>
-References: <367868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ananicy-cpp: patch to fix build on llvm_19
+Date: Wed, 25 Dec 2024 04:32:37 +0000
+Message-ID: <367927.rc1897095618@nixpkgs.nixlore.dev>
+In-Reply-To: <367927.patch.f03e79ebd9c6@nixpkgs.nixlore.dev>
+References: <367927@nixpkgs.nixlore.dev> <367927.patch.f03e79ebd9c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367868
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367927#discussion_r1897095618
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65e49dc1b18b8e8a7f22fc6ba69d0dc334178254.
+> diff --git a/pkgs/by-name/an/ananicy-cpp/package.nix b/pkgs/by-name/an/ananicy-cpp/package.nix
+> @@ -38,6 +38,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+>      ./match-wrappers.patch
+>      # https://gitlab.com/ananicy-cpp/ananicy-cpp/-/merge_requests/27
+>      ./reliable-mounts-file.patch
+> +    ./fix-llvm-19-build.patch
+
+```suggestion
+    # https://gitlab.com/ananicy-cpp/ananicy-cpp/-/issues/79
+    ./fix-llvm-19-build.patch
+```

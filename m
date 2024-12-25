@@ -1,13 +1,13 @@
-From: "faho" <faho@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Wed, 25 Dec 2024 19:57:39 +0000
-Message-ID: <367229.rc1897463030@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2024 21:22:02 +0000
+Message-ID: <367229.rc1897479697@nixpkgs.nixlore.dev>
 In-Reply-To: <367229.rc1896535375@nixpkgs.nixlore.dev>
 References: <367229@nixpkgs.nixlore.dev> <367229.rc1896535375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1897463030
-X-GitHub-Login: faho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1897479697
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 >      src = fetchurl {
 
-In terms of upstream: Install sphinx before you run cmake.
+> Install sphinx before you run cmake.
 
-No idea if nix needs anything special.
+Also known as just putting `sphinx` in `nativeBuildInputs` and hoping `cmake` picks it up.
+
+(ideally put the `fetchFromGithub` and `sphinx` improvements in separate commits)

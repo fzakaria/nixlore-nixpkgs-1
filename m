@@ -1,49 +1,84 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.color-manager: init at 0-unstable-2024-11-15
-Date: Wed, 25 Dec 2024 01:27:21 +0000
-Message-ID: <368041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.basic-colormath: init at 0.5.0
+Date: Wed, 25 Dec 2024 01:27:22 +0000
+Message-ID: <368041.patch.e32d5bd9a6d8@nixpkgs.nixlore.dev>
+In-Reply-To: <368041@nixpkgs.nixlore.dev>
+References: <368041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368041/commits/e32d5bd9a6d80a765e4c5799ed44c7117ee08642
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Color Manager](https://github.com/NicklasVraa/Color-manager), a Python library for recoloring icons, css stylesheets, and images. It also provides a Python script that launches a GUI program, but I cannot figure out how to expose it as an executable.
-
-I also added [`basic_colormath`](https://github.com/ShayHill/basic_colormath), a simpler and more performant version of `python-colormath` because it is a required dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../basic-colormath/default.nix               | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/basic-colormath/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368041
-base-commit: a66fdcbf442afb2e4c3b8795c73a3c3ded92392a
+diff --git a/pkgs/development/python-modules/basic-colormath/default.nix b/pkgs/development/python-modules/basic-colormath/default.nix
+new file mode 100644
+index 000000000000..1888b58fbde4
+--- /dev/null
++++ b/pkgs/development/python-modules/basic-colormath/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  setuptools-scm,
++  pillow,
++  nix-update-script,
++  numpy,
++  colormath,
++  pytestCheckHook,
++}:
++buildPythonPackage rec {
++  pname = "basic-colormath";
++  version = "0.5.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "basic_colormath";
++    hash = "sha256-p/uNuNg5kqKIkeMmX5sWY8umGAg0E4/otgQxhzIuo0E=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [ pillow ];
++
++  passthru.updateScript = nix-update-script { };
++
++  nativeCheckInputs = [
++    numpy
++    colormath
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Simple color conversion and perceptual (DeltaE CIE 2000) difference";
++    homepage = "https://github.com/ShayHill/basic_colormath";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ anomalocaris ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5566867bdfd2..9b903352f437 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1703,6 +1703,8 @@ self: super: with self; {
+ 
+   bashlex = callPackage ../development/python-modules/bashlex { };
+ 
++  basic-colormath = callPackage ../development/python-modules/basic-colormath { };
++
+   basiciw = callPackage ../development/python-modules/basiciw { };
+ 
+   basswood-av = callPackage ../development/python-modules/basswood-av { };

@@ -1,16 +1,15 @@
 From: "masoo" <masoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ruby_3_4: 3.4.0.preview2 -> 3.4.1
-Date: Wed, 25 Dec 2024 10:24:25 +0000
-Message-ID: <368077.c2561822088@nixpkgs.nixlore.dev>
+Date: Wed, 25 Dec 2024 10:24:47 +0000
+Message-ID: <368077.closed.1735122287@nixpkgs.nixlore.dev>
 In-Reply-To: <368077@nixpkgs.nixlore.dev>
 References: <368077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368077#issuecomment-2561822088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368077
 X-GitHub-Login: masoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for providing the solution.
-I will close this pull request and create a new one targeting the master branch.
+Closed without merging.

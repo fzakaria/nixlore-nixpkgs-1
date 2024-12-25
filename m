@@ -1,48 +1,52 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: onnx-simplifier
-Date: Wed, 25 Dec 2024 00:34:04 +0000
-Message-ID: <368031.c2561509120@nixpkgs.nixlore.dev>
-In-Reply-To: <368031@nixpkgs.nixlore.dev>
-References: <368031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nak: 0.7.6 -> 0.9.1
+Date: Wed, 25 Dec 2024 00:36:46 +0000
+Message-ID: <368032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368031#issuecomment-2561509120
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368032
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am working on a way to write a derivation for it myself for a project of mine but i had some issues.
+- Use `tag` instead of `rev = "refs/tags..."`
+- Fix changelog url
+- Add version check hook
+- Add update script
 
-This is a python package that also compiles cpp with cmake and utilizes couple of submodules.
+Changelog: https://github.com/fiatjaf/nak/releases/tag/v0.9.1
 
-First of all this project has submodules but it references them using ssh. Nix couldnt fetch this source with the submodules so i had to fork the repository and change the `.gitmodules`. I suspect one could do this with using patches 
+## Things done
 
-After that i couldnt get past this error:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-One cmake recipe tries to download abseil-cpp, but there is no internet access during build process in nix so it doesnt work. I couldnt figure out how could i get past this.
+---
 
-Here is my current progress:
-```
-onnxsim = pkgs.python3Packages.buildPythonPackage {
-  pname = "onnxsim";
-  version = "0.4.36";
-  src = pkgs.fetchFromGitHub {
-    owner = "osbm";
-    repo = "onnx-simplifier";
-    rev = "v0.4.36";
-    fetchSubmodules = true;
-    sha256 = "sha256-quuTuMlHyMCw7fgDm0MwnFPXq4RJ2zUZJTwNc0chUh4=";
-  };
-  propagatedBuildInputs = with pkgs.python3Packages; [
-    numpy
-  ];
+Add a :+1: [reaction] to [pull requests you find important].
 
-  nativeBuildInputs = with pkgs; [
-    cmake
-    abseil-cpp
-    python3Packages.setuptools
-  ];
-};
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368032
+base-commit: 6437a6b9b705c28904bfda98977a3f9fe451744c

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roadrunner: 2024.3.0 -> 2024.3.1
-Date: Wed, 25 Dec 2024 11:08:09 +0000
-Message-ID: <367899.c2561840504@nixpkgs.nixlore.dev>
-In-Reply-To: <367899@nixpkgs.nixlore.dev>
-References: <367899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] narsil: 1.3.0-350-ga51756908 -> 7ee652d7a1284002f38ae653a91f17ceae55ba90
+Date: Wed, 25 Dec 2024 11:10:50 +0000
+Message-ID: <367881.c2561841579@nixpkgs.nixlore.dev>
+In-Reply-To: <367881@nixpkgs.nixlore.dev>
+References: <367881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367899#issuecomment-2561840504
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367881#issuecomment-2561841579
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closing this, still waiting for someone to approve and merge https://github.com/NixOS/nixpkgs/pull/360714 as it's the latest proper release.

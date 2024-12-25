@@ -1,49 +1,57 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] deno: fix clang build failure
-Date: Wed, 25 Dec 2024 11:36:55 +0000
-Message-ID: <368102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] deno: fix clang build failure
+Date: Wed, 25 Dec 2024 11:36:56 +0000
+Message-ID: <368102.patch.a9ee50d9536e@nixpkgs.nixlore.dev>
+In-Reply-To: <368102@nixpkgs.nixlore.dev>
+References: <368102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368102/commits/a9ee50d9536e4af26d7ca7917364114f5c2f9b40
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/282160517/log/tail
-
-Fixes #367962
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/deno/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368102
-base-commit: 9e867d498bcb41cc6e2b2ea550cea6f3409c002d
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index 680c352d8433..a8a3ec169f9c 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -12,6 +12,7 @@
+   librusty_v8 ? callPackage ./librusty_v8.nix {
+     inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
+   },
++  libffi,
+ }:
+ 
+ let
+@@ -33,7 +34,10 @@ rustPlatform.buildRustPackage rec {
+   postPatch = ''
+     # upstream uses lld on aarch64-darwin for faster builds
+     # within nix lld looks for CoreFoundation rather than CoreFoundation.tbd and fails
+-    substituteInPlace .cargo/config.toml --replace "-fuse-ld=lld " ""
++    substituteInPlace .cargo/config.toml --replace-fail "-fuse-ld=lld " ""
++
++    # Use patched nixpkgs libffi in order to fix https://github.com/libffi/libffi/pull/857
++    substituteInPlace ext/ffi/Cargo.toml --replace-fail "libffi = \"=3.2.0\"" "libffi = { version = \"3.2.0\", features = [\"system\"] }"
+   '';
+ 
+   # uses zlib-ng but can't dynamically link yet
+@@ -46,7 +50,12 @@ rustPlatform.buildRustPackage rec {
+     installShellFiles
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++  configureFlags = lib.optionals stdenv.cc.isClang [
++    # This never worked with clang, but became a hard error recently: https://github.com/llvm/llvm-project/commit/3d5b610c864c8f5980eaa16c22b71ff1cf462fae
++    "--disable-multi-os-directory"
++  ];
++
++  buildInputs = [ libffi ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     apple-sdk_11
+     # V8 supports 10.15+; binary references `aligned_alloc` directly
+     (darwinMinVersionHook "10.15")

@@ -1,104 +1,51 @@
-From: "MrGeniusProgrammer" <MrGeniusProgrammer@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] manager-io: init at 24.12.23.1999
-Date: Wed, 25 Dec 2024 18:11:34 +0000
-Message-ID: <368162.c2561967944@nixpkgs.nixlore.dev>
-In-Reply-To: <368162@nixpkgs.nixlore.dev>
-References: <368162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbound: fix cross
+Date: Wed, 25 Dec 2024 18:13:40 +0000
+Message-ID: <368168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368162#issuecomment-2561967944
-X-GitHub-Login: MrGeniusProgrammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368168
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use this as an example. quick warning when you install it check if you are able to create businesses or able to click on them without crashing.
+Since c011c36c003c801a21d60d884128c87710a00c02 unbound is built directly from git checkout. This does not contain flex/bison generated files, so we need both of those in order when cross-compiling. Moving bison from `nativeCheckInputs` to `nativeBuildInputs` fixes this problem for cross. For native builds that would have surfaced with `doCheck = false`.
 
-```nix
-{
-	stdenv,
-	fetchurl,
-	lib,
-	appimageTools,
+Context: https://github.com/NixOS/nixpkgs/pull/350185
 
-	icu,
-	webkitgtk_6_0,
-	webkitgtk_4_0, # for older devices
-	mono,
-	libnotify,
-	lttng-ust,
-}: 
+Sending this to master since the eval is identical.
 
-let 
-	pname = "manager-io";
-	version = "24.12.23.1999";
-  name = "${pname}-${version}";
-	src = fetchurl {
-	  url = "https://github.com/Manager-io/Manager/releases/download/${version}/Manager-linux-x64.AppImage";
-		hash = "sha256-RwpuI08w0lnP+2V4tiubw4wzc6ya6sAajJi4k5eUyzo=";
-	}; 
+## Things done
 
-	appimageContents = appimageTools.extract {
-		inherit pname version src;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-		postExtra = 
-			let 
-				libPath = lib.makeLibraryPath [
-					icu
-					webkitgtk_6_0
-					webkitgtk_4_0 # for older devices
-					mono 
-					libnotify
-					stdenv.cc.cc
-					lttng-ust
-				];
+---
 
-			in ''
-				patchelf \
-					--add-needed libicui18n.so \
-					--add-needed libicuuc.so \
-					$out/opt/manager/libcoreclr.so \
-					$out/opt/manager/*System.Globalization.Native.so
-				patchelf \
-					--add-needed libgssapi_krb5.so \
-					$out/opt/manager/*System.Net.Security.Native.so
-				patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/opt/manager/libcoreclrtraceptprovider.so
-				patchelf --add-needed libssl.so \
-					 $out/opt/manager/*System.Security.Cryptography.Native.OpenSsl.so
-				patchelf \
-					--set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-					--set-rpath "${libPath}" \
-					$out/opt/manager/ManagerDesktop
-			'';
-    };
-in
+Add a :+1: [reaction] to [pull requests you find important].
 
-appimageTools.wrapType2 {
-	inherit pname version src;
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  extraInstallCommands = ''
-    install -m 444 -D ${appimageContents}/manager.desktop -t $out/share/applications
-		cp -r ${appimageContents}/usr/share/icons $out/share
-  '';
-
-	extraPkgs = pkgs: with pkgs; [
-		icu 
-		webkitgtk_6_0
-		webkitgtk_4_0 # for older devices
-		mono 
-		libnotify
-		stdenv.cc.cc
-		lttng-ust
-	];
-
-  meta = {
-    description = "Free Accounting software for Windows, Mac and Linux";
-    homepage = "https://www.manager.io";
-    license = with lib.licenses; [ unfree ];
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    platforms = [
-      "x86_64-linux"
-    ];
-  };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368168
+base-commit: 7ffdc09e68e980eaab11ed29c72cf92415bfc0bb

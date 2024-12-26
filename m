@@ -1,20 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "DarkReaperBoy" <DarkReaperBoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makejinja: 2.6.2 -> 2.7.2
-Date: Thu, 26 Dec 2024 10:02:27 +0000
-Message-ID: <367762.c2562390279@nixpkgs.nixlore.dev>
-In-Reply-To: <367762@nixpkgs.nixlore.dev>
-References: <367762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2rayn: 7.4.1 -> 7.6.2
+Date: Thu, 26 Dec 2024 10:02:59 +0000
+Message-ID: <367858.c2562390774@nixpkgs.nixlore.dev>
+In-Reply-To: <367858@nixpkgs.nixlore.dev>
+References: <367858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367762#issuecomment-2562390279
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367858#issuecomment-2562390774
+X-GitHub-Login: DarkReaperBoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, makes sense. Should I use the GitHub releases page as the changelog?
+> First delete the `~/.config/autostart/v2rayN.desktop`, then run the application `nix run github:aucub/nixpkgs/e746ac11331742a9e5663f22891b431b360e0f65#v2rayn`, open it, save the settings, and reboot
 
-I think the usual was it's done is that you use the changelog file if possible and fall back to the release page if that's not present.
-
-In this case, since there's a changelog file, you'd use this:
-`https://github.com/mirkolenz/makejinja/blob/${src.rev}/CHANGELOG.md`
+works, 10/10.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mediawiki: change user in maintenance scripts, use maintenance/run.php script
-Date: Wed, 25 Dec 2024 20:31:46 +0000
-Message-ID: <352521.c2561994455@nixpkgs.nixlore.dev>
-In-Reply-To: <352521@nixpkgs.nixlore.dev>
-References: <352521@nixpkgs.nixlore.dev>
+Subject: Re: Onlyoffice document server fail to start
+Date: Thu, 26 Dec 2024 01:50:20 +0000
+Message-ID: <352443.c2562067736@nixpkgs.nixlore.dev>
+In-Reply-To: <352443@nixpkgs.nixlore.dev>
+References: <352443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352521#issuecomment-2561994455
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352443#issuecomment-2562067736
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #368184
+I'm working on fix. Today's late-night debugging session found the culprit, which was #348973. I'm going to submit a PR after fixing the issue.

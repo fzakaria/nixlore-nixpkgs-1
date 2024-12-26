@@ -1,34 +1,26 @@
-From: "K900" <me@0upti.me>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: fix broken vaapi/vdpau symlinks
-Date: Thu, 26 Dec 2024 07:02:07 +0000
-Message-ID: <368261.patch.1337b7d77741@nixpkgs.nixlore.dev>
-In-Reply-To: <368261@nixpkgs.nixlore.dev>
-References: <368261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] gitbutler: 0.12.16 -> 0.14.4
+Date: Thu, 26 Dec 2024 07:18:13 +0000
+Message-ID: <368258.c2562244858@nixpkgs.nixlore.dev>
+In-Reply-To: <368258@nixpkgs.nixlore.dev>
+References: <368258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368261/commits/1337b7d77741c8bd8694b2e87544cd102f746d08
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368258#issuecomment-2562244858
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 5e2651b764b3..37b96d30e867 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -361,6 +361,11 @@ in stdenv.mkDerivation {
-       fi
-     done
- 
-+    # update symlinks pointing to libgallium in $out
-+    for link in $drivers/lib/dri/*_drv_video.so $drivers/lib/vdpau/*.so.1.0.0; do
-+      ln -sf $drivers/lib/libgallium*.so $link
-+    done
-+
-     # Don't depend on build python
-     patchShebangs --host --update $out/bin/*
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368258`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitbutler

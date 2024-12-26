@@ -1,38 +1,37 @@
-From: "jdev082" <jdev082@jdev.eu.org>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catalyst-browser: 3.9.5 -> 3.9.6
-Date: Thu, 26 Dec 2024 18:17:16 +0000
-Message-ID: <368388.patch.3001b69c7491@nixpkgs.nixlore.dev>
-In-Reply-To: <368388@nixpkgs.nixlore.dev>
-References: <368388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {ecwolf,lzwolf}: fix build with gcc-14, cleanup
+Date: Thu, 26 Dec 2024 18:25:44 +0000
+Message-ID: <368178.c2563008582@nixpkgs.nixlore.dev>
+In-Reply-To: <368178@nixpkgs.nixlore.dev>
+References: <368178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368388/commits/3001b69c7491f1e282b65a774cccf0fa1b0c08a5
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368178#issuecomment-2563008582
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: jdev082 <jdev082@jdev.eu.org>
----
- pkgs/by-name/ca/catalyst-browser/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+I've checked that `lzwolf` launches on `x86_64-linux`:
 
-diff --git a/pkgs/by-name/ca/catalyst-browser/package.nix b/pkgs/by-name/ca/catalyst-browser/package.nix
-index 9769000f2fff..97c53a44a57c 100644
---- a/pkgs/by-name/ca/catalyst-browser/package.nix
-+++ b/pkgs/by-name/ca/catalyst-browser/package.nix
-@@ -14,12 +14,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "catalyst-browser";
--  version = "3.9.5";
-+  version = "3.9.6";
- 
-   src = fetchurl {
-     url = "https://github.com/CatalystDevOrg/Catalyst/releases/download/v${version}/catalyst-${version}.AppImage";
--    hash = "sha256-7lODV9qbl3gcJ5v/0EiJ2IgGCW7pY6RQFlMzClGt2DU=
--";
-+    hash = "sha256-aqEwVykPt6p3HjDAsr7N/+uHnEK5yTUAgCsaT7OmI0w=";
-     name = "catalyst-${version}.AppImage";
-   };
- 
+![image](https://github.com/user-attachments/assets/9310b873-f876-4b41-96cf-80eadd24bdac)
+
+Though in the long run I think we should consider dropping `lzwolf`, as it seems abandoned: https://beta.wolf3d.net/engines/LZWolf.
+
+> Unfortunately, LZWolf's development has been discontinued as of the 5th of March, 2023. The engine is still a fantastic source port for the building of mods, with a lot of cool features to take advantage of, but will not be following ECWolf to a 1.4 release.
+
+Now it's pretty easy to get it working, but further breakages will be harder to fix and continuing to carry downstream patches is always a burden.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368178`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ecwolf
+- lzwolf

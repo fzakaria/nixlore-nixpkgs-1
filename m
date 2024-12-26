@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_24: remove as unmaintained
-Date: Thu, 26 Dec 2024 15:01:53 +0000
-Message-ID: <368342.merged.1735225313@nixpkgs.nixlore.dev>
-In-Reply-To: <368342@nixpkgs.nixlore.dev>
-References: <368342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add astronvim plugins
+Date: Thu, 26 Dec 2024 15:06:20 +0000
+Message-ID: <368283.c2562872112@nixpkgs.nixlore.dev>
+In-Reply-To: <368283@nixpkgs.nixlore.dev>
+References: <368283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368342
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368283#issuecomment-2562872112
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb549f01a3f9746577d732afcc5d1246d35298ad.
+Thank you. Works like a charm. For full reproducibility, I guess the proper way is to fork the AstroNvim template repo, add my customization and tell homemanager to clone my template repo into `~/.config/nvim`?

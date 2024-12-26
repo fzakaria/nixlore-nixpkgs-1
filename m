@@ -1,73 +1,27 @@
-From: "jthulhu" <adrien.lc.mathieu@gmail.com>
+From: "oystercafe" <oystercafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snow-plow: init at 0.1.0
-Date: Thu, 26 Dec 2024 09:04:17 +0000
-Message-ID: <368273.patch.41ba76ce7834@nixpkgs.nixlore.dev>
-In-Reply-To: <368273@nixpkgs.nixlore.dev>
-References: <368273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upcloud-cli: init at 3.14.0
+Date: Thu, 26 Dec 2024 09:04:20 +0000
+Message-ID: <368124.rc1897770688@nixpkgs.nixlore.dev>
+In-Reply-To: <368124.rc1897498444@nixpkgs.nixlore.dev>
+References: <368124@nixpkgs.nixlore.dev> <368124.rc1897498444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368273/commits/41ba76ce7834b67a67ee6773b48d5fe025b24ba4
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#discussion_r1897770688
+X-GitHub-Login: oystercafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snow-plow/package.nix | 48 +++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/sn/snow-plow/package.nix
+> diff --git a/pkgs/tools/admin/upcloud-cli/default.nix b/pkgs/tools/admin/upcloud-cli/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "upcloud-cli";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-0hXqqLqZLX9zkRk6/sOh3/w+v5piuAV1277Nk6w1i6s=";
+> +  };
+> +
+> +  vendorHash = "sha256-Sl9D8PyqWfTBrPsVxJtLmU3Qxe5f3kpwd5Oi+5YZ4oo=";
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/sn/snow-plow/package.nix b/pkgs/by-name/sn/snow-plow/package.nix
-new file mode 100644
-index 000000000000..ef333a057739
---- /dev/null
-+++ b/pkgs/by-name/sn/snow-plow/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  rustPlatform,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "snow-plow";
-+  version = "0.1.0";
-+  src = fetchFromGitHub {
-+    owner = "JeanCASPAR";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-8S47yuG0xaKxBE8hVt3C6R7Bes6I/ambRwY0nqMyzfY=";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    mkdir $out/artifacts
-+    pushd $out/artifacts
-+
-+    $out/bin/snow-plow gen-man
-+    for shell in bash fish zsh; do
-+      $out/bin/snow-plow gen-completion $shell
-+    done
-+    popd
-+
-+    installManPage $out/artifacts/*.1
-+    installShellCompletion \
-+      --cmd snow-plow \
-+      --bash $out/artifacts/snow-plow.bash \
-+      --fish $out/artifacts/snow-plow.fish \
-+      --zsh $out/artifacts/_snow-plow
-+
-+    rm -r $out/artifacts
-+  '';
-+
-+  cargoHash = "sha256-y8o3rn6+0Q/mDfi31sPYGynp4kMF5yFAWYp6vQgQEJc=";
-+
-+  meta = {
-+    description = "Utility to update several flakes with one command, to improve sharing of dependencies on your computer";
-+    homepage = "https://github.com/JeanCASPAR/snow-plow";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jthulhu ];
-+    mainProgram = "snow-plow";
-+  };
-+}
+changed, thanks for the link

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ccstudio
-Date: Thu, 26 Dec 2024 06:36:29 +0000
-Message-ID: <363998.c2562213437@nixpkgs.nixlore.dev>
-In-Reply-To: <363998@nixpkgs.nixlore.dev>
-References: <363998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [haskell-updates] bump again to latest LTS 22
+Date: Thu, 26 Dec 2024 14:41:54 +0000
+Message-ID: <363650.merged.1735224114@nixpkgs.nixlore.dev>
+In-Reply-To: <363650@nixpkgs.nixlore.dev>
+References: <363650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363998#issuecomment-2562213437
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363650
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/running-binary-installers-in-install-phase/41137/9
+Merged into haskell-updates as 3403ebc8b70c52237ad832fc3b2ffbd31959d241.

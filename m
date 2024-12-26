@@ -1,73 +1,82 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] libchdr: init at 0-unstable-2025-12-27
-Date: Thu, 26 Dec 2024 23:07:30 +0000
-Message-ID: <368431.patch.0c22d8527e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] highscore-mednafen: init at 0-unstable-2025-12-28
+Date: Thu, 26 Dec 2024 23:07:31 +0000
+Message-ID: <368431.patch.e0ad0092208a@nixpkgs.nixlore.dev>
 In-Reply-To: <368431@nixpkgs.nixlore.dev>
 References: <368431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368431/commits/0c22d8527e045d03481b3758341cb044255d735c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368431/commits/e0ad0092208a0e193fd67766bee25e8fb7400917
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libchdr/package.nix | 48 +++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/li/libchdr/package.nix
+ .../by-name/hi/highscore-mednafen/package.nix | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/hi/highscore-mednafen/package.nix
 
-diff --git a/pkgs/by-name/li/libchdr/package.nix b/pkgs/by-name/li/libchdr/package.nix
+diff --git a/pkgs/by-name/hi/highscore-mednafen/package.nix b/pkgs/by-name/hi/highscore-mednafen/package.nix
 new file mode 100644
-index 000000000000..453c20d9382c
+index 000000000000..27283551044a
 --- /dev/null
-+++ b/pkgs/by-name/li/libchdr/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/hi/highscore-mednafen/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
++  meson,
++  ninja,
 +  pkg-config,
-+  zlib,
++  libhighscore,
 +  zstd,
++  libchdr,
++  libvorbis,
++  unstableGitUpdater,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "libchdr";
-+  version = "0-unstable-2025-12-27";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "highscore-mednafen";
++  version = "0-unstable-2025-12-28";
 +
 +  src = fetchFromGitHub {
-+    owner = "rtissera";
-+    repo = "libchdr";
-+    rev = "07a7dad23378b001f4ab174ef51bd6553f883edd";
-+    hash = "sha256-FCZ442mDF/pO5sNHNcPtWxSOB8o3I0YwwNXzu1B2vVQ=";
++    owner = "highscore-emu";
++    repo = "mednafen-highscore";
++    rev = "58404782e3f69186c7be821a880cf1442b240f2f";
++    hash = "sha256-FXSfBAPpi+Ch9vuPQf6nqLMKxvrbXG+6F5HHaU9fs2s=";
 +  };
 +
++  sourceRoot = "${finalAttrs.src.name}/highscore";
++
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail "run_command('git', 'describe', '--always', '--dirty', check: false).stdout().strip()" \
++        "'${finalAttrs.src.rev}'"
++  '';
++
 +  nativeBuildInputs = [
-+    cmake
++    meson
++    ninja
 +    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    zlib
++    libhighscore
 +    zstd
++    libchdr
++    libvorbis
 +  ];
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "INSTALL_STATIC_LIBS" stdenv.hostPlatform.isStatic)
-+    (lib.cmakeBool "WITH_SYSTEM_ZLIB" true)
-+    (lib.cmakeBool "WITH_SYSTEM_ZSTD" true)
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+  ];
++  passthru.updateScript = unstableGitUpdater {
++    hardcodeZeroVersion = true;
++  };
 +
 +  meta = {
-+    description = "Standalone library for reading MAME's CHDv1-v5 formats";
-+    homepage = "https://github.com/rtissera/libchdr";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ aleksana ];
-+    platforms = lib.platforms.all;
++    description = "Port of Mednafen to Highscore";
++    homepage = "https://github.com/highscore-emu/mednafen-highscore";
++    license = lib.licenses.gpl2Plus;
++    inherit (libhighscore.meta) maintainers platforms;
 +  };
-+}
++})

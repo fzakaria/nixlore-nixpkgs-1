@@ -1,49 +1,34 @@
-From: "samfundev" <samfundev@users.noreply.github.com>
+From: "samfundev" <samdinner@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grayjay: init at 5
-Date: Thu, 26 Dec 2024 22:55:36 +0000
-Message-ID: <368427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add samfundev
+Date: Thu, 26 Dec 2024 22:55:37 +0000
+Message-ID: <368427.patch.2680c1eaffbb@nixpkgs.nixlore.dev>
+In-Reply-To: <368427@nixpkgs.nixlore.dev>
+References: <368427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427/commits/2680c1eaffbbaad244e694b1846811a55634b3ba
 X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Grayjay Desktop. Fixes #366543
-
-This is the first time I've attempted to package an application so I appreciate any help. I tested this by opening the application, installing the YouTube source and playing a video. I copied the runtime dependencies from [here](https://gitlab.futo.org/videostreaming/Grayjay.Desktop#nixos-config), but I'm not sure if all of those are necessary. Especially since the updater is something that I intentionally left broken. I should also give credit to @Electrostasy whose [nix file](https://github.com/NixOS/nixpkgs/issues/366543#issuecomment-2559966100) I built off of.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368427
-base-commit: 54d56a1cfd4a610756f828b6276c6c4d38113cdd
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f06d2c2cfdcd..5082b4caa204 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21209,6 +21209,11 @@
+     github = "samemrecebi";
+     githubId = 64419750;
+   };
++  samfundev = {
++    name = "samfundev";
++    github = "samfundev";
++    githubId = 6759716;
++  };
+   samhug = {
+     email = "s@m-h.ug";
+     github = "samhug";

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyiceberg: enable distutils patch on python3.12
-Date: Thu, 26 Dec 2024 21:13:35 +0000
-Message-ID: <368281.merged.1735247615@nixpkgs.nixlore.dev>
-In-Reply-To: <368281@nixpkgs.nixlore.dev>
-References: <368281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp: add withSystemd option
+Date: Thu, 26 Dec 2024 21:17:00 +0000
+Message-ID: <368416.r2523491894@nixpkgs.nixlore.dev>
+In-Reply-To: <368416@nixpkgs.nixlore.dev>
+References: <368416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368281
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368416#pullrequestreview-2523491894
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fc9b1280d5c632e9fb929f1306e75fde2ec6d3b.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distribution: 3.0.0-rc.1 -> 3.0.0-rc.2
-Date: Thu, 26 Dec 2024 13:53:18 +0000
-Message-ID: <366219.r2523220355@nixpkgs.nixlore.dev>
-In-Reply-To: <366219@nixpkgs.nixlore.dev>
-References: <366219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Date: Thu, 26 Dec 2024 14:47:31 +0000
+Message-ID: <366067.r2523262830@nixpkgs.nixlore.dev>
+In-Reply-To: <366067@nixpkgs.nixlore.dev>
+References: <366067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366219#pullrequestreview-2523220355
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#pullrequestreview-2523262830
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `__darwinAllowLocalNetworking = true;` after `checkFlags`. This will maybe fix the darwin failure.
+Approved.
+
+Reviewed-by: cdombroski <cdombroski@users.noreply.github.com>

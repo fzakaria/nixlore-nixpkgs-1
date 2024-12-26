@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.onnxmltools: 1.12.0 -> 1.13
-Date: Thu, 26 Dec 2024 06:08:25 +0000
-Message-ID: <368259.patch.57b90e89385e@nixpkgs.nixlore.dev>
-In-Reply-To: <368259@nixpkgs.nixlore.dev>
-References: <368259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitstatus: fix build with GCC14 and on darwin
+Date: Thu, 26 Dec 2024 06:08:39 +0000
+Message-ID: <368183.rc1897662026@nixpkgs.nixlore.dev>
+In-Reply-To: <368183.rc1897501763@nixpkgs.nixlore.dev>
+References: <368183@nixpkgs.nixlore.dev> <368183.rc1897501763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368259/commits/57b90e89385e998ad8ae13c42aa618b8f0c8be48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368183#discussion_r1897662026
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/onnxmltools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gi/gitstatus/package.nix b/pkgs/by-name/gi/gitstatus/package.nix
+> @@ -72,7 +80,9 @@ stdenv.mkDerivation rec {
+>      git
+>      zsh
+>    ];
+> -  doInstallCheck = true;
+> +  # On darwin:
+> +  # "zsh compinit: insecure directories, run compaudit for list."
+> +  doInstallCheck = stdenv.hostPlatform.isLinux;
 
-diff --git a/pkgs/development/python-modules/onnxmltools/default.nix b/pkgs/development/python-modules/onnxmltools/default.nix
-index 656e3631a9ca..6458a8323b77 100644
---- a/pkgs/development/python-modules/onnxmltools/default.nix
-+++ b/pkgs/development/python-modules/onnxmltools/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "onnxmltools";
--  version = "1.12.0";
-+  version = "1.13";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "onnx";
-     repo = "onnxmltools";
--    rev = "refs/tags/${version}";
--    hash = "sha256-/UKGo56riLnATcn7kA++QoFkkILVGYBwqRZZ+PYB1/0=";
-+    tag = "v${version}";
-+    hash = "sha256-uNd7N7/FgX8zaJp8ouvftwGqGqas8lZRXFmjpS+t2B4=";
-   };
- 
-   propagatedBuildInputs = [
+> > so perhaps you have a `zshenv` or `zshrc` which is causing the issue? I don't think this test should get disabled as it should run on hydra.
+> 
+> Maybe, but your original PR didn't finish evaluating for aarch64-Darwin and did not (yet) get build.
+
+I built it and it failed for you. so there is either an issue with your machine or mine.
+
+> Can you point me to the hydra url which did build your PR?
+
+hydra has not built my PR but it build fine before the llvm-19 merge. please try to diagnose why your machine is failing before assuming that all machines fail. one thing to try is to see if you have the same problem when building before staging-next merged when hydra was successful.
+
+additionally, it seems quite unlikely that dynamically linking to nixpkgs zlib rather than statically using the vendored zlib is causing your issues -- so the onus is on you to show that it is.
+
+thanks.

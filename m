@@ -1,55 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typstyle: 0.12.13 -> 0.12.14
-Date: Thu, 26 Dec 2024 23:03:06 +0000
-Message-ID: <368430.patch.9e9e09cb952d@nixpkgs.nixlore.dev>
-In-Reply-To: <368430@nixpkgs.nixlore.dev>
-References: <368430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Thu, 26 Dec 2024 23:04:04 +0000
+Message-ID: <368404.rc1898139933@nixpkgs.nixlore.dev>
+In-Reply-To: <368404.rc1898103055@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev> <368404.rc1898103055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368430/commits/9e9e09cb952df3ba7a78f03fea15694e4c7d0c74
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898139933
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Enter-tainer/typstyle/compare/None...v0.12.14
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +      fast, feature-rich, and native. While there are many excellent terminal
+> +      emulators available, they all force you to choose between speed,
+> +      features, or native UIs. Ghostty provides all three.
+> +    '';
+> +    downloadPage = "https://ghostty.org/download";
+> +
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
 
-Changelog: https://github.com/Enter-tainer/typstyle/blob/v0.12.14/CHANGELOG.md
----
- pkgs/by-name/ty/typstyle/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ty/typstyle/package.nix b/pkgs/by-name/ty/typstyle/package.nix
-index 6cc812c52020..4ab5c985f87f 100644
---- a/pkgs/by-name/ty/typstyle/package.nix
-+++ b/pkgs/by-name/ty/typstyle/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typstyle";
--  version = "0.12.13";
-+  version = "0.12.14";
- 
-   src = fetchFromGitHub {
-     owner = "Enter-tainer";
-     repo = "typstyle";
-     tag = "v${version}";
--    hash = "sha256-mEpMKXN07qjQ+qQSSTKVKss0c/x4bm0K5WcwLTjdejs=";
-+    hash = "sha256-TOu/1NiIofY87ttdBPDM2tVRg57FL8v8FCwkf0NFdBQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-1NZmLH845oXb/IVQzwSv9hqoUGR5ZuGtsk4SCn/s2kk=";
-+  cargoHash = "sha256-2BX1Ol7eCWs7b5cIwQWWBwFksQ4HO7NmnoP9D384TUQ=";
- 
-   # Disabling tests requiring network access
-   checkFlags = [
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/Enter-tainer/typstyle/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/Enter-tainer/typstyle/blob/v${version}/CHANGELOG.md";
-     description = "Format your typst source code";
-     homepage = "https://github.com/Enter-tainer/typstyle";
-     license = lib.licenses.asl20;
+I think it makes more sense for the moment to repackage the DMG. We do that for other packages, for example, MS Teams.
+I suggest this because it's cleaner than punching holes into the sandbox, and it's less likely to have side effects.
+Though it is quite interesting that according to the link @anund shared, it seems to build.

@@ -1,26 +1,26 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] xfce.xfce4-fsguard-plugin: 1.1.3 -> 1.1.4
-Date: Thu, 26 Dec 2024 14:34:49 +0000
-Message-ID: <368351.patch.0bc097d59be9@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] xfce.xfce4-genmon-plugin: 4.2.0 -> 4.2.1
+Date: Thu, 26 Dec 2024 14:34:50 +0000
+Message-ID: <368351.patch.f588a43eff6d@nixpkgs.nixlore.dev>
 In-Reply-To: <368351@nixpkgs.nixlore.dev>
 References: <368351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368351/commits/0bc097d59be9e768fa8cd8de8a3dba0b0a1265f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368351/commits/f588a43eff6def5a50ae618cd871b70dab75205b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-fsguard-plugin/-/compare/xfce4-fsguard-plugin-1.1.3...xfce4-fsguard-plugin-1.1.4
+https://gitlab.xfce.org/panel-plugins/xfce4-genmon-plugin/-/compare/xfce4-genmon-plugin-4.2.0...xfce4-genmon-plugin-4.2.1
 ---
- .../xfce/panel-plugins/xfce4-fsguard-plugin/default.nix   | 8 ++++----
+ .../xfce/panel-plugins/xfce4-genmon-plugin/default.nix    | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-index 7b0b5efd4a5d..63c4ee9754aa 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+index 09d07cfef314..db753c33998e 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
 @@ -2,8 +2,8 @@
    lib,
    stdenv,
@@ -30,18 +30,18 @@ index 7b0b5efd4a5d..63c4ee9754aa 100644
 -  intltool,
    libxfce4util,
    xfce4-panel,
-   libxfce4ui,
-@@ -18,16 +18,16 @@ let
+   xfconf,
+@@ -17,16 +17,16 @@ let
  in
  stdenv.mkDerivation rec {
-   pname = "xfce4-fsguard-plugin";
--  version = "1.1.3";
-+  version = "1.1.4";
+   pname = "xfce4-genmon-plugin";
+-  version = "4.2.0";
++  version = "4.2.1";
  
    src = fetchurl {
      url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-hO+LtHUiktZMDvEBut97FESHkL+gqF3mRNv6Iphuwlg=";
-+    sha256 = "sha256-JLN4m+bekmeOcDZnhTDE2ks4OKo82kKEOaqNFAcEpKY=";
+-    sha256 = "sha256-lI0I7l8hQIR/EJtTG8HUzGJoSWkT6nYA08WtiQJaA2I=";
++    sha256 = "sha256-3lQFYuHqWPNanIFeIHNtJq9UGgqTcgERSMt1tfC2WVE=";
    };
  
    nativeBuildInputs = [

@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-language-server: use nixpkgs fmt
-Date: Thu, 26 Dec 2024 04:51:00 +0000
-Message-ID: <368248.merged.1735188660@nixpkgs.nixlore.dev>
-In-Reply-To: <368248@nixpkgs.nixlore.dev>
-References: <368248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pgpy: fix build
+Date: Thu, 26 Dec 2024 04:54:08 +0000
+Message-ID: <368110.c2562153903@nixpkgs.nixlore.dev>
+In-Reply-To: <368110@nixpkgs.nixlore.dev>
+References: <368110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368248
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110#issuecomment-2562153903
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9767900c410ce390d4eee9c70e59dd81ddecb5.
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow started
+
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12499805297

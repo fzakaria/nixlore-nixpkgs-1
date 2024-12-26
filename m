@@ -1,55 +1,35 @@
-From: "r6t" <r6t@users.noreply.github.com>
+From: "r6t" <git@r6t.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cht-sh: add fish shell support with completions
-Date: Thu, 26 Dec 2024 20:27:03 +0000
-Message-ID: <368406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cht-sh: add fish shell support with completions
+Date: Thu, 26 Dec 2024 20:27:04 +0000
+Message-ID: <368406.patch.1f1f5ec2aa03@nixpkgs.nixlore.dev>
+In-Reply-To: <368406@nixpkgs.nixlore.dev>
+References: <368406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368406/commits/1f1f5ec2aa03eca7ac5e42547ccd953a5d9095e1
 X-GitHub-Login: r6t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-Implement cht.sh fish shell support
-
-## Testing
-1. Built the package locally
-2. Checked the fish function and completion files are installed correctly
-3. Tested the `cht.sh` function in fish shell
-4. Confirmed tab completion works for cht.sh topics
-5. Tested with a few cheat sheet topics (python, git, linux)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/cht-sh/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368406
-base-commit: 98afe02bd1a33e6e56a668f152c73e776d9a2275
+diff --git a/pkgs/by-name/ch/cht-sh/package.nix b/pkgs/by-name/ch/cht-sh/package.nix
+index 0cba6cd2e58c..e8420f86ba84 100644
+--- a/pkgs/by-name/ch/cht-sh/package.nix
++++ b/pkgs/by-name/ch/cht-sh/package.nix
+@@ -30,9 +30,11 @@ stdenv.mkDerivation {
+     install -m755 -D share/cht.sh.txt "$out/bin/cht.sh"
+ 
+     # install shell completion files
+-    mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions
++    mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions $out/share/fish/{vendor_completions.d,vendor_functions.d}
+     mv share/bash_completion.txt $out/share/bash-completion/completions/cht.sh
+     cp share/zsh.txt $out/share/zsh/site-functions/_cht
++    sed 's/function cheat.sh/function cht.sh/' share/fish.txt > $out/share/fish/vendor_functions.d/cht.sh.fish
++    echo "complete -c cht.sh -xa '(curl -s cheat.sh/:list)'" > $out/share/fish/vendor_completions.d/cht.sh.fish
+ 
+     wrapProgram "$out/bin/cht.sh" \
+       --prefix PATH : "${

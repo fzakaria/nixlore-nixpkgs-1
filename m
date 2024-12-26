@@ -1,53 +1,58 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-24.11] fix linuxPackages_latest.ipu6-drivers build
-Date: Thu, 26 Dec 2024 13:17:59 +0000
-Message-ID: <368326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.ipu6-drivers: fix build on Linux >= 6.12
+Date: Thu, 26 Dec 2024 13:18:00 +0000
+Message-ID: <368326.patch.51880101414a@nixpkgs.nixlore.dev>
+In-Reply-To: <368326@nixpkgs.nixlore.dev>
+References: <368326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368326/commits/51880101414a9fd419922b4027f325a9f7d6a480
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/357050 to 24.11.
+There's been some header files being moved around, and these paches are
+necessary to build on Linux >= 6.12.
 
-Had to be done manually due to nixfmt formattings breaking the cherry-picking.
+Tested compilation with 6.11 and 6.12.
 
-Fixes #367697.
-
-cc @johnhamelink
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 162195d35b12be323d7b7b9dbd85a9a6b966ff1a)
 ---
+ pkgs/os-specific/linux/ipu6-drivers/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368326
-base-commit: 8e6157bfb2a94d02d5222f4341ba51a0c5114705
+diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+index 60530d356848..94635f85260d 100644
+--- a/pkgs/os-specific/linux/ipu6-drivers/default.nix
++++ b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   ivsc-driver,
+   kernel,
+ }:
+@@ -17,7 +18,20 @@ stdenv.mkDerivation rec {
+     hash = "sha256-xdMwINoKrdRHCPMpdZQn86ATi1dAXncMU39LLXS16mc=";
+   };
+ 
+-  patches = [ "${src}/patches/0001-v6.10-IPU6-headers-used-by-PSYS.patch" ];
++  patches = [
++    "${src}/patches/0001-v6.10-IPU6-headers-used-by-PSYS.patch"
++
++    # Fix compilation with kernels >= 6.12
++    # https://github.com/intel/ipu6-drivers/pull/283
++    (fetchpatch {
++      url = "https://github.com/intel/ipu6-drivers/pull/283/commits/391832777148e8e59ebf08e5d04f87dc8f3cef5b.patch";
++      hash = "sha256-oC7wn4jrHNtvsgouq7F+ufIE02pJcm42ZmgU2TrAvjA=";
++    })
++    (fetchpatch {
++      url = "https://github.com/intel/ipu6-drivers/pull/283/commits/5379758bcb21be56b600817edf989dcc2c1775cf.patch";
++      hash = "sha256-9nOm0ffSNoyVV1y4J6RKBVRVYRxrEPOnggFXGIExLxs=";
++    })
++  ];
+ 
+   postPatch = ''
+     cp --no-preserve=mode --recursive --verbose \

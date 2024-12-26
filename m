@@ -1,27 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Thu, 26 Dec 2024 19:24:45 +0000
-Message-ID: <367248.rc1898074723@nixpkgs.nixlore.dev>
-In-Reply-To: <367248@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.inform: 1.32 -> 1.33
+Date: Thu, 26 Dec 2024 20:10:38 +0000
+Message-ID: <367351.merged.1735243838@nixpkgs.nixlore.dev>
+In-Reply-To: <367351@nixpkgs.nixlore.dev>
+References: <367351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#discussion_r1898074723
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367351
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imager/wrapper.patch b/pkgs/by-name/im/imager/wrapper.patch
-> @@ -0,0 +1,20 @@
-> [...]
-> ++  PYTHONPATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/python"
-> ++else
-> ++  PYTHONPATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/python:${PYTHONPATH}"
-> ++fi
-> ++export PYTHONPATH
-> ++export LD_LIBRARY_PATH=${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/lib/
-> ++me=`basename $0`
-> ++exec ${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/bin/${me} ${*}
-
-Wait, if this is a new wrapper script, then we should implement this via `make(Binary)Wrapper` instead
+Merged into master as 145f8e404256b1ae75fc6b97d8d228461823d63a.

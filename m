@@ -1,19 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.importCargoLock: allow duplicated packages with git.
-Date: Wed, 18 Dec 2024 20:37:54 +0000
-Message-ID: <282798.c2552224812@nixpkgs.nixlore.dev>
-In-Reply-To: <282798@nixpkgs.nixlore.dev>
-References: <282798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiveris: init at 5.3.1
+Date: Thu, 26 Dec 2024 17:02:51 +0000
+Message-ID: <282848.c2562955214@nixpkgs.nixlore.dev>
+In-Reply-To: <282848@nixpkgs.nixlore.dev>
+References: <282848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282798#issuecomment-2552224812
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282848#issuecomment-2562955214
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @poelzi As you probably know, this is a fenix or vscode issue.
-> 
-> > Error: Function 'buildVscodeExtension' called without required argument 'pname'
+> #272380 got merged, so you should adapt this (it should greatly simplify the code). See https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gradle.section.md
 
-This was already fixed in nixpkgs via #361052
+@chayleaf Full ACK. When I wrote the PR, I think `mitmCache` wasn't widely used, so I took the approach I saw in other packages. Updated the PR accordingly.
+
+(CC @FliegendeWurst)

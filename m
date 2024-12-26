@@ -1,15 +1,20 @@
-From: "geodic" <geodic@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
-Date: Thu, 26 Dec 2024 21:05:04 +0000
-Message-ID: <368048.c2563099458@nixpkgs.nixlore.dev>
-In-Reply-To: <368048@nixpkgs.nixlore.dev>
-References: <368048@nixpkgs.nixlore.dev>
+Subject: Re: proton-pass minimize and close argument no longer working
+Date: Thu, 26 Dec 2024 21:07:57 +0000
+Message-ID: <368026.c2563100914@nixpkgs.nixlore.dev>
+In-Reply-To: <368026@nixpkgs.nixlore.dev>
+References: <368026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#issuecomment-2563099458
-X-GitHub-Login: geodic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368026#issuecomment-2563100914
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @pluiedev; patching this many dependencies didn't sit right with me either. I already opened a PR on the upstream repo. If it doesn't get resolved within ~2 weeks, then we could use this as a temporary solution.
+Hi again,
+don't worry :)
+
+Unluckily, implementing that kind of behavior means heavily modifying the source code, and I don't feel like doing it, since we only have a "transpiled" version of it in the Electron's ASAR. You can open a discussion on Proton's forums and ask for the feature to be implemented, though :)
+
+Have a nice day.

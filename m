@@ -1,31 +1,20 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.owl: re-enable tests
-Date: Thu, 26 Dec 2024 20:43:03 +0000
-Message-ID: <368409.patch.eb03a25d8eac@nixpkgs.nixlore.dev>
-In-Reply-To: <368409@nixpkgs.nixlore.dev>
-References: <368409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nextcloud-talk-desktop: add desktop item
+Date: Thu, 26 Dec 2024 20:45:28 +0000
+Message-ID: <368410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368409/commits/eb03a25d8eac2f9192a246ace9f86a0804ed8c44
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/owl/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #367079.
 
-diff --git a/pkgs/development/ocaml-modules/owl/default.nix b/pkgs/development/ocaml-modules/owl/default.nix
-index 5826a1ba39b8..720bb6fb5df6 100644
---- a/pkgs/development/ocaml-modules/owl/default.nix
-+++ b/pkgs/development/ocaml-modules/owl/default.nix
-@@ -26,7 +26,5 @@ buildDunePackage rec {
-     npy
-   ];
- 
--  doCheck = false;
--  # Tests fail with Clang: https://github.com/owlbarn/owl/issues/462
--  # and with GCC 13: https://github.com/owlbarn/owl/issues/653
-+  doCheck = true;
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368410
+base-commit: d6c2ee8bb9095334054b376270f8ea27eba208c3

@@ -1,15 +1,15 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] fishPlugins.bang-bang: init at 0-unstable-2023-07-23
-Date: Thu, 26 Dec 2024 21:15:47 +0000
-Message-ID: <367721.merged.1735247747@nixpkgs.nixlore.dev>
-In-Reply-To: <367721@nixpkgs.nixlore.dev>
-References: <367721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komac: 2.6.0 -> 2.8.0
+Date: Thu, 26 Dec 2024 21:16:17 +0000
+Message-ID: <367710.merged.1735247777@nixpkgs.nixlore.dev>
+In-Reply-To: <367710@nixpkgs.nixlore.dev>
+References: <367710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367710
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 30577387b4e52256d49a2f6a7e740a659f0ba868.
+Merged into master as b7ac82ecc581cbcc593e58da44e8c96118ece204.

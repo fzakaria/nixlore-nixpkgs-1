@@ -1,46 +1,29 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ddclient: fix missing iproute2
-Date: Thu, 26 Dec 2024 18:39:38 +0000
-Message-ID: <368390.patch.c57408c014df@nixpkgs.nixlore.dev>
-In-Reply-To: <368390@nixpkgs.nixlore.dev>
-References: <368390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] miniforge: added default.nix
+Date: Thu, 26 Dec 2024 18:51:23 +0000
+Message-ID: <368381.rc1898063380@nixpkgs.nixlore.dev>
+In-Reply-To: <368381.patch.4e99293d5f3e@nixpkgs.nixlore.dev>
+References: <368381@nixpkgs.nixlore.dev> <368381.patch.4e99293d5f3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368390/commits/c57408c014df7952d59580e9483ab19c2f2c0d18
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368381#discussion_r1898063380
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When obtaining the IP address from an interface iproute2 is missing:
+> diff --git a/pkgs/development/python-modules/miniforge/default.nix b/pkgs/development/python-modules/miniforge/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  version = "24.11.0-0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "conda-forge";
+> +    repo = "miniforge";
+> +    rev = version;
+> +    sha256 =
+> +      "sha256-Mtw0TI5LWv7aC2kCx7EStYXEUa9J3xTwUPpN/z9GvAQ=";
 
-"Unable to obtain information for 'bond-wan' -- missing ip or ifconfig command"
-
-The prefix check to include iproute2 is incorrect for "usev4" and "usev6".
-
-Currently the NixOS module checks for the "if" prefix.  This prefix is
-not valid with "usev4" and "usev6":
-
-"Invalid Value for keyword 'usev4' = 'if'"
-
-"ifv4" must be used with "usev4", and "ifv6" with "usev6".
-
-I updated the nixos module to check for the correct prefix with "usev4"
-and "usev6", and include iproute2 as necessary.
----
- nixos/modules/services/networking/ddclient.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-index 90a3993df686..0f91f0e99ed9 100644
---- a/nixos/modules/services/networking/ddclient.nix
-+++ b/nixos/modules/services/networking/ddclient.nix
-@@ -222,7 +222,7 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       restartTriggers = lib.optional (cfg.configFile != null) cfg.configFile;
--      path = lib.optional (lib.hasPrefix "if," cfg.use || lib.hasPrefix "if," cfg.usev4 || lib.hasPrefix "if," cfg.usev6) pkgs.iproute2;
-+      path = lib.optional (lib.hasPrefix "if," cfg.use || lib.hasPrefix "ifv4," cfg.usev4 || lib.hasPrefix "ifv6," cfg.usev6) pkgs.iproute2;
- 
-       serviceConfig = {
-         DynamicUser = true;
+```suggestion
+    hash = "sha256-Mtw0TI5LWv7aC2kCx7EStYXEUa9J3xTwUPpN/z9GvAQ="; 
+```

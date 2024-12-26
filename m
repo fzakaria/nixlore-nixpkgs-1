@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ankama-launcher: 3.12.27 -> 3.12.28
-Date: Thu, 26 Dec 2024 15:01:25 +0000
-Message-ID: <368354.merged.1735225285@nixpkgs.nixlore.dev>
-In-Reply-To: <368354@nixpkgs.nixlore.dev>
-References: <368354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_24: remove as unmaintained
+Date: Thu, 26 Dec 2024 15:01:53 +0000
+Message-ID: <368342.merged.1735225313@nixpkgs.nixlore.dev>
+In-Reply-To: <368342@nixpkgs.nixlore.dev>
+References: <368342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368354
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368342
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as c070f6ecd4c5320ebc8b4c923c80856f4fe6ed71.
+Merged into master as eb549f01a3f9746577d732afcc5d1246d35298ad.

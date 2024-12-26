@@ -1,32 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moar: 1.27.2 -> 1.30.0
-Date: Thu, 26 Dec 2024 11:04:01 +0000
-Message-ID: <361096.r2523088157@nixpkgs.nixlore.dev>
-In-Reply-To: <361096@nixpkgs.nixlore.dev>
-References: <361096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 2.2.0 -> 2.3.0
+Date: Thu, 26 Dec 2024 15:50:33 +0000
+Message-ID: <361059.r2523307582@nixpkgs.nixlore.dev>
+In-Reply-To: <361059@nixpkgs.nixlore.dev>
+References: <361059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361096#pullrequestreview-2523088157
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361059#pullrequestreview-2523307582
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested binary on x86_64-linux, LGTM!
+Tested this PR on my personal mealie deployment and it worked as expected. I tested:
 
-## `nixpkgs-review` result
+* Looking at existing recipes
+* Importing [a new one](https://www.hellofresh.co.uk/recipes/stovetop-veggie-nduja-mac-and-cheese-65f9b4b18b3de89f4a787c29)
+* Trying out the revamped cooking mode.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+All seems to work well. Thanks!
 
-Command: `nixpkgs-review pr 361096`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- moar
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Reviewed-by: anoadragon453 <anoadragon453@users.noreply.github.com>

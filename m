@@ -1,17 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] goverlay: 0.7.1 -> 1.2
-Date: Thu, 26 Dec 2024 21:53:44 +0000
-Message-ID: <368202.r2523505999@nixpkgs.nixlore.dev>
-In-Reply-To: <368202@nixpkgs.nixlore.dev>
-References: <368202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] nextcloud: update packages
+Date: Thu, 26 Dec 2024 21:54:04 +0000
+Message-ID: <368413.merged.1735250044@nixpkgs.nixlore.dev>
+In-Reply-To: <368413@nixpkgs.nixlore.dev>
+References: <368413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368202#pullrequestreview-2523505999
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368413
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+Merged into release-24.11 as f94171939157cb69a9c3f0cfea675c491f17d198.

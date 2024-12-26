@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12-ansible-core-2.17.6 after staging-next 2024-12-04 #361878
-Date: Thu, 26 Dec 2024 09:11:38 +0000
-Message-ID: <367687.closed.1735204298@nixpkgs.nixlore.dev>
-In-Reply-To: <367687@nixpkgs.nixlore.dev>
-References: <367687@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud30Packages.app.contacts: version and sha256 do not match the tarball
+Date: Thu, 26 Dec 2024 09:58:46 +0000
+Message-ID: <367892.c2562387095@nixpkgs.nixlore.dev>
+In-Reply-To: <367892@nixpkgs.nixlore.dev>
+References: <367892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367687
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367892#issuecomment-2562387095
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @onny

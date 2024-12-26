@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xboxdrv
-Date: Thu, 26 Dec 2024 21:08:51 +0000
-Message-ID: <368119.closed.1735247331@nixpkgs.nixlore.dev>
-In-Reply-To: <368119@nixpkgs.nixlore.dev>
-References: <368119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitprompt-rs: 0.3.0 -> 0.4.1
+Date: Thu, 26 Dec 2024 21:09:29 +0000
+Message-ID: <368200.merged.1735247369@nixpkgs.nixlore.dev>
+In-Reply-To: <368200@nixpkgs.nixlore.dev>
+References: <368200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368200
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0c725eda4b06b4c635020bccf2831dbeeec811f1.

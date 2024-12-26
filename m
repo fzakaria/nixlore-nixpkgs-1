@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitstatus: fix build with GCC14 and on darwin
-Date: Thu, 26 Dec 2024 06:08:39 +0000
-Message-ID: <368183.rc1897662026@nixpkgs.nixlore.dev>
+Date: Thu, 26 Dec 2024 06:16:01 +0000
+Message-ID: <368183.rc1897666047@nixpkgs.nixlore.dev>
 In-Reply-To: <368183.rc1897501763@nixpkgs.nixlore.dev>
 References: <368183@nixpkgs.nixlore.dev> <368183.rc1897501763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368183#discussion_r1897662026
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368183#discussion_r1897666047
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,16 +22,28 @@ Content-Transfer-Encoding: 8bit
 > +  # "zsh compinit: insecure directories, run compaudit for list."
 > +  doInstallCheck = stdenv.hostPlatform.isLinux;
 
-> > so perhaps you have a `zshenv` or `zshrc` which is causing the issue? I don't think this test should get disabled as it should run on hydra.
+> maybe the something specific in your `/etc/zshrc` or similar is causing issues? maybe something like this to disable global rcs if you're not running in the sandbox(?).
+> zsh -d
 > 
-> Maybe, but your original PR didn't finish evaluating for aarch64-Darwin and did not (yet) get build.
+> ```diff
+> diff --git a/pkgs/by-name/gi/gitstatus/package.nix b/pkgs/by-name/gi/gitstatus/package.nix
+> index 04afd67b7c21..d0eab16e0dec 100644
+> --- a/pkgs/by-name/gi/gitstatus/package.nix
+> +++ b/pkgs/by-name/gi/gitstatus/package.nix
+> @@ -111,7 +111,7 @@ stdenv.mkDerivation rec {
+>      # run zsh as a full-fledged independent process and then wait for it to
+>      # exit. (The "exit" statements in the zshrc ensure that zsh will exit
+>      # almost immediately after starting.)
+> -    ZDOTDIR=. zsh -i &
+> +    ZDOTDIR=. zsh -d -i &
+>      wait $!
+>    '';
+>  
+> ```
+> 
 
-I built it and it failed for you. so there is either an issue with your machine or mine.
+this works, thanks!
 
-> Can you point me to the hydra url which did build your PR?
+> and thanks for taking up this PR -- I don't use this package but have seen enough of these vendored zlib issues from working on the llvm-19 update.
 
-hydra has not built my PR but it build fine before the llvm-19 merge. please try to diagnose why your machine is failing before assuming that all machines fail. one thing to try is to see if you have the same problem when building before staging-next merged when hydra was successful.
-
-additionally, it seems quite unlikely that dynamically linking to nixpkgs zlib rather than statically using the vendored zlib is causing your issues -- so the onus is on you to show that it is.
-
-thanks.
+Sure, thanks for your patch!

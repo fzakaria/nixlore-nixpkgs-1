@@ -1,67 +1,50 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elixir: update default to 1.18
-Date: Thu, 26 Dec 2024 15:09:49 +0000
-Message-ID: <368356.c2562874809@nixpkgs.nixlore.dev>
-In-Reply-To: <368356@nixpkgs.nixlore.dev>
-References: <368356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: improve lib.compareLists documentation
+Date: Thu, 26 Dec 2024 15:14:36 +0000
+Message-ID: <368360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368356#issuecomment-2562874809
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368360
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Improve the documentation of `lib.compareLists`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I was motivated by seeing the current documentation of the noogle.dev function of the day :smile:
+This made me thinking: "we already have a language operator for list comparison ... so whats the difference here"
 
-Command: `nixpkgs-review pr 368356`
+## Things done
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 7 packages built:
-
-- elixir
-- elixir-ls
-- lexical
-- mix2nix
-- next-ls
-- protoc-gen-elixir
-- sonic-pi
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- elixir
-- elixir-ls
-- lexical
-- mix2nix
-- next-ls
-- protoc-gen-elixir
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 7 packages built:
-
-- elixir
-- elixir-ls
-- lexical
-- mix2nix
-- next-ls
-- protoc-gen-elixir
-- sonic-pi
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368360
+base-commit: e0d9824adeb481ae151e926ba9344c40d83832aa

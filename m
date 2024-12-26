@@ -1,26 +1,25 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] gitbutler: 0.12.16 -> 0.14.4
-Date: Thu, 26 Dec 2024 07:18:13 +0000
-Message-ID: <368258.c2562244858@nixpkgs.nixlore.dev>
-In-Reply-To: <368258@nixpkgs.nixlore.dev>
-References: <368258@nixpkgs.nixlore.dev>
+Subject: NetworkManager doesn't start on boot
+Date: Thu, 26 Dec 2024 07:48:26 +0000
+Message-ID: <368262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368258#issuecomment-2562244858
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368262
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368258`
+## Describe the bug
+After upgrading my flakes and rebuilding network manager doesn't start automatically on boot. Have to use `systemctl` to start it. 
+It works atleast till `25.05.20241217.d3c42f1`
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [issues you find important].
 
-- gitbutler
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368262

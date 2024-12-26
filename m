@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Thu, 26 Dec 2024 17:02:02 +0000
-Message-ID: <367998.c2562954573@nixpkgs.nixlore.dev>
-In-Reply-To: <367998@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
+Date: Thu, 26 Dec 2024 17:29:15 +0000
+Message-ID: <368048.rc1898032659@nixpkgs.nixlore.dev>
+In-Reply-To: <368048.r2523369274@nixpkgs.nixlore.dev>
+References: <368048@nixpkgs.nixlore.dev> <368048.r2523369274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#issuecomment-2562954573
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#discussion_r1898032659
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, hackage-packages.nix may not be edited manually. You can re do your PR based on the `haskell-updates` branch where `haskellPackages.hasktorch` already points to the 0.2.1.1 version. Small modifications and fixes can be done via overrides in `configuration-common.nix` (for temporary workarounds) and/or `configuration-nix.nix` (for fixes that will always be necessary in nix(pkgs)). There are also platform and compiler specific files if need be.
+> diff --git a/pkgs/by-name/ta/tabby-terminal/fix-deps-for-new-electron.patch b/pkgs/by-name/ta/tabby-terminal/fix-deps-for-new-electron.patch
+> @@ -0,0 +1,434 @@
+> +diff --git a/app/package.json b/app/package.json
+
+Hmm. Patching a lot of lockfiles in a very active project feels perilous. Maybe we should just wait for upstream to update?

@@ -1,15 +1,49 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: fixup revision in tests
-Date: Thu, 26 Dec 2024 23:16:34 +0000
-Message-ID: <368426.c2563163083@nixpkgs.nixlore.dev>
-In-Reply-To: <368426@nixpkgs.nixlore.dev>
-References: <368426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Thu, 26 Dec 2024 23:17:03 +0000
+Message-ID: <368404.c2563163353@nixpkgs.nixlore.dev>
+In-Reply-To: <368404@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368426#issuecomment-2563163083
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#issuecomment-2563163353
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368404`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- ghostty
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- ghostty
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim

@@ -1,42 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.yaramod: 4.0.1 -> 4.0.2
-Date: Thu, 26 Dec 2024 14:44:55 +0000
-Message-ID: <368353.patch.05886deae142@nixpkgs.nixlore.dev>
-In-Reply-To: <368353@nixpkgs.nixlore.dev>
-References: <368353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ankama-launcher: 3.12.27 -> 3.12.28
+Date: Thu, 26 Dec 2024 14:44:56 +0000
+Message-ID: <368354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368353/commits/05886deae14230a7c300f80c3bca0bfb9f93999a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/avast/yaramod/compare/refs/tags/v4.0.1...v4.0.2
+Bot-based backport to `release-24.11`, triggered by a label in #368337.
 
-Changelog: https://github.com/avast/yaramod/blob/v4.0.2/CHANGELOG.md
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/yaramod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yaramod/default.nix b/pkgs/development/python-modules/yaramod/default.nix
-index 87cd9ffcee7f..b54cc0d22db0 100644
---- a/pkgs/development/python-modules/yaramod/default.nix
-+++ b/pkgs/development/python-modules/yaramod/default.nix
-@@ -21,14 +21,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "yaramod";
--  version = "4.0.1";
-+  version = "4.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "avast";
-     repo = "yaramod";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EkGG3J84mTFnor1YX9B1TyjvW6mCCF/AH904DaVX+VU=";
-+    hash = "sha256-npEg6eJpxX4ZTS7KFRIBoVVk+JnA6vTqU7aD3zmnxk0=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/368354
+base-commit: acd6983569fd7b44a10935cae23d45d861f99a5d

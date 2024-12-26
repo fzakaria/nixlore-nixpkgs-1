@@ -1,36 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: miniforge
-Date: Thu, 26 Dec 2024 14:50:20 +0000
-Message-ID: <368355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobilizon: pin to erlang 26
+Date: Thu, 26 Dec 2024 14:57:15 +0000
+Message-ID: <368345.c2562864931@nixpkgs.nixlore.dev>
+In-Reply-To: <368345@nixpkgs.nixlore.dev>
+References: <368345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368355
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368345#issuecomment-2562864931
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## `nixpkgs-review` result
 
-A conda-forge distribution
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Metadata
-
-* homepage URL: https://github.com/conda-forge/miniforge
-* source URL: https://github.com/conda-forge/miniforge
-* license: bsd
-* platforms: linux, darwin
+Command: `nixpkgs-review pr 368345`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368355
+- mobilizon

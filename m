@@ -1,58 +1,45 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pv-migrate: use tag in src, do not use src in other places
-Date: Thu, 26 Dec 2024 03:22:30 +0000
-Message-ID: <368244.patch.26ec4029576e@nixpkgs.nixlore.dev>
-In-Reply-To: <368244@nixpkgs.nixlore.dev>
-References: <368244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitstatus: fix build with GCC14 and on darwin
+Date: Thu, 26 Dec 2024 03:23:58 +0000
+Message-ID: <368183.rc1897590638@nixpkgs.nixlore.dev>
+In-Reply-To: <368183.rc1897501763@nixpkgs.nixlore.dev>
+References: <368183@nixpkgs.nixlore.dev> <368183.rc1897501763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368244/commits/26ec4029576e682723f7f1e5a9eda8c804aa28c4
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368183#discussion_r1897590638
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/pv/pv-migrate/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/gi/gitstatus/package.nix b/pkgs/by-name/gi/gitstatus/package.nix
+> @@ -72,7 +80,9 @@ stdenv.mkDerivation rec {
+>      git
+>      zsh
+>    ];
+> -  doInstallCheck = true;
+> +  # On darwin:
+> +  # "zsh compinit: insecure directories, run compaudit for list."
+> +  doInstallCheck = stdenv.hostPlatform.isLinux;
 
-diff --git a/pkgs/by-name/pv/pv-migrate/package.nix b/pkgs/by-name/pv/pv-migrate/package.nix
-index b1d3f8786d6c..8d78ef3882d0 100644
---- a/pkgs/by-name/pv/pv-migrate/package.nix
-+++ b/pkgs/by-name/pv/pv-migrate/package.nix
-@@ -12,7 +12,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "utkuozdemir";
-     repo = pname;
--    rev = "v${version}";
-+    tag = "v${version}";
-     sha256 = "sha256-QD/yacQOII1AS9VHB/2cTgoxLioyKYoROSizkHooX9w=";
-   };
- 
-@@ -24,7 +24,7 @@ buildGoModule rec {
-     "-s"
-     "-w"
-     "-X main.version=v${version}"
--    "-X main.commit=${src.rev}"
-+    "-X main.commit=v${version}"
-     "-X main.date=1970-01-01-00:00:01"
-   ];
- 
-@@ -39,12 +39,12 @@ buildGoModule rec {
-       --zsh <($out/bin/pv-migrate completion zsh)
-   '';
- 
--  meta = with lib; {
--    description = "CLI tool to easily migrate Kubernetes persistent volumes";
-+  meta = {
-     mainProgram = "pv-migrate";
-+    description = "CLI tool to easily migrate Kubernetes persistent volumes";
-     homepage = "https://github.com/utkuozdemir/pv-migrate";
--    changelog = "https://github.com/utkuozdemir/pv-migrate/releases/tag/${version}";
--    license = licenses.afl20;
-+    changelog = "https://github.com/utkuozdemir/pv-migrate/releases/tag/v${version}";
-+    license = lib.licenses.afl20;
-     maintainers = with lib.maintainers; [
-       ivankovnatsky
-       qjoly
+yup. with sandbox disabled `/etc/{zshenv,zshrc}` will get sourced if they exist
+```
+$ nix-build -E 'with import <nixpkgs>{}; runCommand "test" { nativeBuildInputs = [ zsh ]; } "zsh -o SOURCE_TRACE -i -c exit; exit 1"'
+this derivation will be built:
+  /nix/store/q5pcpipj51cw6g0vmjiznbys13xb91d1-test.drv
+building '/nix/store/q5pcpipj51cw6g0vmjiznbys13xb91d1-test.drv'...
++/nix/store/v4l4c5spjykdl678rd7l69sxwxk09r5n-zsh-5.9/etc/zshenv:1> <sourcetrace>
++/etc/zshenv:1> <sourcetrace>
++/nix/store/v4l4c5spjykdl678rd7l69sxwxk09r5n-zsh-5.9/share/zsh/5.9/scripts/newuser:1> <sourcetrace>
++/etc/zshrc:1> <sourcetrace>
+/etc/zshrc:7: command not found: locale
++/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh:1> <sourcetrace>
+```
+adding `-d` limits it to but `/etc/zshenv` will always get sourced when run outside of the sandbox
+```
+building '/nix/store/hfjnkczbds487zwp6dk9zf75md2f9isl-test.drv'...
++/nix/store/v4l4c5spjykdl678rd7l69sxwxk09r5n-zsh-5.9/etc/zshenv:1> <sourcetrace>
++/etc/zshenv:1> <sourcetrace>
++/nix/store/v4l4c5spjykdl678rd7l69sxwxk09r5n-zsh-5.9/share/zsh/5.9/scripts/newuser:1> <sourcetrace>
+```
+so perhaps you have a `zshenv` or `zshrc` which is causing the issue? I don't think this test should get disabled as it should run on hydra.

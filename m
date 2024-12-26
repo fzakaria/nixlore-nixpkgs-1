@@ -1,49 +1,79 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add astronvim plugins
-Date: Thu, 26 Dec 2024 09:47:37 +0000
-Message-ID: <368283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.astrocore: init at 2024-12-23
+Date: Thu, 26 Dec 2024 09:47:38 +0000
+Message-ID: <368283.patch.79795a57979b@nixpkgs.nixlore.dev>
+In-Reply-To: <368283@nixpkgs.nixlore.dev>
+References: <368283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368283/commits/79795a57979b7bf213e624f6661855fa651cf1a6
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to propose a better PR name
-
-Closes #311887
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  6 +++++-
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 18 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368283
-base-commit: d9952f66349e4cb74aafd618a9be06cfe28bc893
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 0ef72ff3e9c4..7c57c724ef7d 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -749,6 +749,18 @@ final: prev:
+     meta.homepage = "https://github.com/otavioschwanck/arrow.nvim/";
+   };
+ 
++  astrocore = buildVimPlugin {
++    pname = "astrocore";
++    version = "2024-12-23";
++    src = fetchFromGitHub {
++      owner = "AstroNvim";
++      repo = "astrocore";
++      rev = "ecaf7c76484d3313b966856c2c29672a6abbc3f4";
++      sha256 = "1n9akfpm7lmby20w2dmh99vspff8hack81f6d0as531yjjflbcy0";
++    };
++    meta.homepage = "https://github.com/AstroNvim/astrocore/";
++  };
++
+   astrotheme = buildVimPlugin {
+     pname = "astrotheme";
+     version = "2024-12-10";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index ef0550d089de..71f59ea3c5bc 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -143,6 +143,10 @@ in
+     nvimRequireCheck = "advanced_git_search.utils";
+   };
+ 
++  astrocore = super.astrocore.overrideAttrs {
++    dependencies = [ self.lazy-nvim ];
++  };
++
+   astrotheme = super.astrotheme.overrideAttrs {
+     nvimRequireCheck = "astrotheme";
+   };
+@@ -2345,7 +2349,7 @@ in
+       openscad
+     ];
+ 
+-    # FIXME: cant find plugin root dir
++    # FIXME: can't find plugin root dir
+     nvimSkipModule = [
+       "openscad"
+       "openscad.snippets.openscad"
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 86c4d7989bdb..a8b9ce8003f6 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -61,6 +61,7 @@ https://github.com/ckarnell/antonys-macro-repeater/,,
+ https://github.com/solarnz/arcanist.vim/,,
+ https://github.com/vim-scripts/argtextobj.vim/,,
+ https://github.com/otavioschwanck/arrow.nvim/,,
++https://github.com/AstroNvim/astrocore/,HEAD,
+ https://github.com/AstroNvim/astrotheme/,,
+ https://github.com/prabirshrestha/async.vim/,,
+ https://github.com/prabirshrestha/asyncomplete-buffer.vim/,HEAD,

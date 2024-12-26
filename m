@@ -1,15 +1,32 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ansible: 10.4.0 -> 11.1.0
-Date: Thu, 26 Dec 2024 09:10:25 +0000
-Message-ID: <360687.merged.1735204225@nixpkgs.nixlore.dev>
-In-Reply-To: <360687@nixpkgs.nixlore.dev>
-References: <360687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 2409 -> 2412
+Date: Thu, 26 Dec 2024 11:57:29 +0000
+Message-ID: <360948.r2523124329@nixpkgs.nixlore.dev>
+In-Reply-To: <360948@nixpkgs.nixlore.dev>
+References: <360948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360687
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360948#pullrequestreview-2523124329
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c63c2c49a1a01fd8dbcf361f45b7e27950d70d9.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360948`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu
+
+Can you or someone run @ofborg eval?
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

@@ -1,88 +1,52 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `python312Packages.tpm2-pytss`
-Date: Thu, 26 Dec 2024 20:14:40 +0000
-Message-ID: <368402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mixxx: 2.4.2 -> 2.5.0
+Date: Thu, 26 Dec 2024 20:17:57 +0000
+Message-ID: <368403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368402
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368403
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Changes performed:
 
-`nix-build -A python312Packages.tpm2-pytss`
+- build with Qt6, as per upstream recommendation
+- use qtWrapperArgs attr, as shown in Nixpkgs manual
+- fix license
+- add changelog
 
-I'm trying to bisect this now.
+## Things done
 
-## Build log
-
-`nix-build -A python312Packages.tpm2-pytss`
-```
-============================= test session starts ==============================
-platform linux -- Python 3.12.8, pytest-8.3.3, pluggy-1.5.0
-rootdir: /build/tpm2-pytss-2.3.0
-configfile: pyproject.toml
-collected 611 items
-
-test/test_crypto.py ................................................     [  7%]
-test/test_cryptography.py ...............................                [ 12%]
-test/test_encoding.py .................................................. [ 21%]
-..F...................                                                   [ 24%]
-test/test_esapi.py .ss.................................................. [ 33%]
-..s.................ss.s................................................ [ 45%]
-..                                                                       [ 45%]
-test/test_exception.py ......                                            [ 46%]
-test/test_fapi.py ...................................................... [ 55%]
-.................................................................        [ 65%]
-test/test_import.py ...                                                  [ 66%]
-test/test_internal.py .                                                  [ 66%]
-test/test_policy.py ..............                                       [ 68%]
-test/test_tcti.py s.s....s.....s..s...                                   [ 72%]
-test/test_tcti_spi_helper.py ......                                      [ 73%]
-test/test_tsskey.py .............                                        [ 75%]
-test/test_types.py ..................................................... [ 83%]
-........................................................................ [ 95%]
-                                                                         [ 95%]
-test/test_utils.py ...............ss.........                            [100%]
-
-=================================== FAILURES ===================================
-_____________ ToolsTest.test_tools_decode_tpml_tagged_tpm_property _____________
-
-self = <test.test_encoding.ToolsTest testMethod=test_tools_decode_tpml_tagged_tpm_property>
-
-    def test_tools_decode_tpml_tagged_tpm_property(self):
-        if not self.has_tools:
-            self.skipTest("tools not in path")
-        elif not self.tpm.tcti_name_conf.startswith("swtpm"):
-            self.skipTest("swtpm required")
-
-        fixedyml = self.run_tool("getcap", "properties-fixed")
-        fl = from_yaml(fixedyml, TPML_TAGGED_TPM_PROPERTY())
-        self.assertEqual(fl[0].property, TPM2_PT.FAMILY_INDICATOR)
-        self.assertEqual(fl[0].value, 0x322E3000)
-        self.assertEqual(fl[1].property, TPM2_PT.LEVEL)
-        self.assertEqual(fl[1].value, 0)
-        self.assertEqual(fl[2].property, TPM2_PT.REVISION)
->       self.assertEqual(fl[2].value, 0xA4)
-E       AssertionError: 183 != 164
-
-test/test_encoding.py:1160: AssertionError
-```
-## Additional context
-
-This was definitely broken somewhere in the #361878 staging train.
-
-## Notify maintainers
-
-@baloo
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368402
+GitHub: https://github.com/NixOS/nixpkgs/pull/368403
+base-commit: 1bcd7ac6f2ab0b6c12c0453991aef16c21ef5cdb

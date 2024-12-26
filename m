@@ -1,27 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlformat-mlx: init at 0.26.2.0
-Date: Thu, 26 Dec 2024 10:09:08 +0000
-Message-ID: <367235.rc1897815935@nixpkgs.nixlore.dev>
-In-Reply-To: <367235.rc1897815375@nixpkgs.nixlore.dev>
-References: <367235@nixpkgs.nixlore.dev> <367235.rc1897815375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jenkins-job-builder: 6.4.1 -> 6.4.2
+Date: Thu, 26 Dec 2024 10:28:01 +0000
+Message-ID: <367285.c2562415574@nixpkgs.nixlore.dev>
+In-Reply-To: <367285@nixpkgs.nixlore.dev>
+References: <367285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367235#discussion_r1897815935
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367285#issuecomment-2562415574
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocamlformat-mlx/default.nix b/pkgs/development/ocaml-modules/ocamlformat-mlx/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  cmdliner,
-> +  odoc,
-> +  ocamlformat-mlx-lib,
-> +  re,
-> +}:
-> +buildDunePackage rec {
-> +  pname = "ocamlformat-mlx";
-> +  version = "0.26.2.0";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Not sure if minimalOcamlVersion is inheritable as well
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5006

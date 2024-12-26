@@ -1,43 +1,60 @@
 From: "rein" <manavrj.07@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] Updated default.nix
-Date: Thu, 26 Dec 2024 17:08:32 +0000
-Message-ID: <368381.patch.f682ac66b002@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] Update default.nix
+Date: Thu, 26 Dec 2024 17:08:33 +0000
+Message-ID: <368381.patch.54323cae8df2@nixpkgs.nixlore.dev>
 In-Reply-To: <368381@nixpkgs.nixlore.dev>
 References: <368381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368381/commits/f682ac66b002797f67ca38c1d6a2cf71e3ab0128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368381/commits/54323cae8df26085af4e483cb30e482c9ac4ce93
 X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/miniforge/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/miniforge/default.nix      | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/miniforge/default.nix b/pkgs/development/python-modules/miniforge/default.nix
-index f975b3ebbe04..77076763641f 100644
+index 77076763641f..e4f5d883c430 100644
 --- a/pkgs/development/python-modules/miniforge/default.nix
 +++ b/pkgs/development/python-modules/miniforge/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, python3, conda }:
-+{ lib, buildPythonPackage, stdenv, fetchFromGitHub, python3, conda }:
+@@ -1,4 +1,11 @@
+-{ lib, buildPythonPackage, stdenv, fetchFromGitHub, python3, conda }:
++{
++  lib,
++  buildPythonPackage,
++  stdenv,
++  fetchFromGitHub,
++  python3,
++  conda,
++}:
  
  stdenv.mkDerivation rec {
    pname = "miniforge";
-@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
-     ln -s $out/miniforge3/bin/conda $out/bin/miniforge-conda
-   '';
+@@ -8,10 +15,13 @@ stdenv.mkDerivation rec {
+     owner = "conda-forge";
+     repo = "miniforge";
+     rev = version;
+-    hash = "sha256-Mtw0TI5LWv7aC2kCx7EStYXEUa9J3xTwUPpN/z9GvAQ="; 
++    hash = "sha256-Mtw0TI5LWv7aC2kCx7EStYXEUa9J3xTwUPpN/z9GvAQ=";
+   };
  
--  meta = with lib; {
-+  meta = {
-     description = "Conda-forge distribution with mamba";
+-  buildInputs = [ python3 conda ];
++  buildInputs = [
++    python3
++    conda
++  ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+@@ -24,7 +34,6 @@ stdenv.mkDerivation rec {
      homepage = "https://github.com/conda-forge/miniforge";
      license = licenses.bsd3;
      platforms = platforms.unix;
-     maintainers = with maintainers;
--      [ ]; 
-+      [ qxrein ]; 
+-    maintainers = with maintainers;
+-      [ qxrein ]; 
++    maintainers = with maintainers; [ qxrein ];
    };
  }

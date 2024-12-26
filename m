@@ -1,47 +1,45 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] elixir: update default to 1.18
-Date: Thu, 26 Dec 2024 14:58:07 +0000
-Message-ID: <368356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] elixir: update default to 1.18
+Date: Thu, 26 Dec 2024 14:58:08 +0000
+Message-ID: <368356.patch.3ccfb4568da8@nixpkgs.nixlore.dev>
+In-Reply-To: <368356@nixpkgs.nixlore.dev>
+References: <368356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368356/commits/3ccfb4568da8a7208aefece9160138028680c9f4
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many in-tree elixir apps are already pinned to previous releases.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ pkgs/development/beam-modules/default.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368356
-base-commit: abbb41cbb10e5ef1d77a035bac4adeb8169fe031
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 1fdaef9cc7d2..19627beb972a 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -20,6 +20,8 @@
+ 
+ - The default Erlang OTP version has been updated to 27.
+ 
++- The default Elixir version has been updated to 1.18.
++
+ - `nixos-rebuild-ng`, a full rewrite of `nixos-rebuild` in Python, is available for testing. You can enable it by setting [system.rebuild.enableNg](options.html#opt-system.rebuild.enableNg) in your configuration (this will replace the old `nixos-rebuild`), or by adding `nixos-rebuild-ng` to your `environment.systemPackages` (in this case, it will live side-by-side with `nixos-rebuild` as `nixos-rebuild-ng`). It is expected that the next major version of NixOS (25.11) will enable `system.rebuild.enableNg` by default.
+ - A `nixos-rebuild build-image` sub-command has been added.
+ 
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index e8e7d9edceaa..fb12ebd58154 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -43,7 +43,7 @@ let
+       elvis-erlang = callPackage ./elvis-erlang { };
+ 
+       # BEAM-based languages.
+-      elixir = elixir_1_17;
++      elixir = elixir_1_18;
+ 
+       elixir_1_18 = lib'.callElixir ../interpreters/elixir/1.18.nix {
+         inherit erlang;

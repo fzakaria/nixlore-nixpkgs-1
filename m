@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxmox-backup-client: 3.2.2 -> 3.3.2
-Date: Wed, 25 Dec 2024 23:26:38 +0000
-Message-ID: <368012.c2562022419@nixpkgs.nixlore.dev>
-In-Reply-To: <368012@nixpkgs.nixlore.dev>
-References: <368012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
+Date: Thu, 26 Dec 2024 00:04:51 +0000
+Message-ID: <367998.rc1897510852@nixpkgs.nixlore.dev>
+In-Reply-To: <367998.rc1897431146@nixpkgs.nixlore.dev>
+References: <367998@nixpkgs.nixlore.dev> <367998.rc1897431146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368012#issuecomment-2562022419
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#discussion_r1897510852
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the lockfile is in the repo there is a way. I did workaround this limitation in flet-client-flutter.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+
+Thank you for your review! I'll check the place.

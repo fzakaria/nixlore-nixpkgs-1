@@ -1,33 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lychee: 0.17.0 -> 0.18.0
-Date: Thu, 26 Dec 2024 18:01:14 +0000
-Message-ID: <368341.c2562993841@nixpkgs.nixlore.dev>
-In-Reply-To: <368341@nixpkgs.nixlore.dev>
-References: <368341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {ecwolf,lzwolf}: fix build with gcc-14, cleanup
+Date: Thu, 26 Dec 2024 18:05:27 +0000
+Message-ID: <368178.r2523391487@nixpkgs.nixlore.dev>
+In-Reply-To: <368178@nixpkgs.nixlore.dev>
+References: <368178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368341#issuecomment-2562993841
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368178#pullrequestreview-2523391487
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good to me. `ecwolf` works fine. I haven’t tested `lzwolf`.
 
-Command: `nixpkgs-review pr 368341`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lychee
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lychee
+Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>

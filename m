@@ -1,33 +1,43 @@
 From: "rein" <manavrj.07@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] Update pkgs/development/python-modules/miniforge/default.nix
-Date: Thu, 26 Dec 2024 17:08:31 +0000
-Message-ID: <368381.patch.dd23daa703e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] Updated default.nix
+Date: Thu, 26 Dec 2024 17:08:32 +0000
+Message-ID: <368381.patch.f682ac66b002@nixpkgs.nixlore.dev>
 In-Reply-To: <368381@nixpkgs.nixlore.dev>
 References: <368381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368381/commits/dd23daa703e199d12d6b4d7457ae83b8843d876d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368381/commits/f682ac66b002797f67ca38c1d6a2cf71e3ab0128
 X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 ---
- pkgs/development/python-modules/miniforge/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/miniforge/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/miniforge/default.nix b/pkgs/development/python-modules/miniforge/default.nix
-index 0b149d35996f..f975b3ebbe04 100644
+index f975b3ebbe04..77076763641f 100644
 --- a/pkgs/development/python-modules/miniforge/default.nix
 +++ b/pkgs/development/python-modules/miniforge/default.nix
-@@ -8,8 +8,7 @@ stdenv.mkDerivation rec {
-     owner = "conda-forge";
-     repo = "miniforge";
-     rev = version;
--    sha256 =
--      "sha256-Mtw0TI5LWv7aC2kCx7EStYXEUa9J3xTwUPpN/z9GvAQ="; 
-+    hash = "sha256-Mtw0TI5LWv7aC2kCx7EStYXEUa9J3xTwUPpN/z9GvAQ="; 
-   };
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, python3, conda }:
++{ lib, buildPythonPackage, stdenv, fetchFromGitHub, python3, conda }:
  
-   buildInputs = [ python3 conda ];
+ stdenv.mkDerivation rec {
+   pname = "miniforge";
+@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
+     ln -s $out/miniforge3/bin/conda $out/bin/miniforge-conda
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Conda-forge distribution with mamba";
+     homepage = "https://github.com/conda-forge/miniforge";
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = with maintainers;
+-      [ ]; 
++      [ qxrein ]; 
+   };
+ }

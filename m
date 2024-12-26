@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: 3.11.49 -> 3.11.58
-Date: Tue, 24 Dec 2024 00:03:54 +0000
-Message-ID: <361058.closed.1734998634@nixpkgs.nixlore.dev>
-In-Reply-To: <361058@nixpkgs.nixlore.dev>
-References: <361058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moar: 1.27.2 -> 1.30.0
+Date: Thu, 26 Dec 2024 10:49:49 +0000
+Message-ID: <361096.c2562432578@nixpkgs.nixlore.dev>
+In-Reply-To: <361096@nixpkgs.nixlore.dev>
+References: <361096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361058
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361096#issuecomment-2562432578
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval

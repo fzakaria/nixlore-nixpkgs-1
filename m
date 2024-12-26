@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1288 -> 3.0.1289
-Date: Thu, 26 Dec 2024 14:08:29 +0000
-Message-ID: <368288.c2562789686@nixpkgs.nixlore.dev>
-In-Reply-To: <368288@nixpkgs.nixlore.dev>
-References: <368288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.35.86 -> 1.35.87, python312Packages.botocore-stubs: 1.35.86 -> 1.35.87
+Date: Thu, 26 Dec 2024 14:09:54 +0000
+Message-ID: <368193.c2562792007@nixpkgs.nixlore.dev>
+In-Reply-To: <368193@nixpkgs.nixlore.dev>
+References: <368193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368288#issuecomment-2562789686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368193#issuecomment-2562792007
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 368288`
+Command: `nixpkgs-review pr 368193`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 14 packages built:
 
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

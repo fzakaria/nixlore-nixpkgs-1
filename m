@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gefla" <gefla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] lrcget: 0.5.0 -> 0.9.0
-Date: Thu, 26 Dec 2024 12:51:23 +0000
-Message-ID: <368317.merged.1735217483@nixpkgs.nixlore.dev>
-In-Reply-To: <368317@nixpkgs.nixlore.dev>
-References: <368317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: Support remote databases
+Date: Thu, 26 Dec 2024 12:51:37 +0000
+Message-ID: <368137.c2562661873@nixpkgs.nixlore.dev>
+In-Reply-To: <368137@nixpkgs.nixlore.dev>
+References: <368137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368317
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368137#issuecomment-2562661873
+X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8e6157bfb2a94d02d5222f4341ba51a0c5114705.
+> I won't accept a new option for this. How about we make it conditional on the local database option added in #359563 ?
+
+Updated. PTAL.

@@ -1,16 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voicevox: 0.20.0 -> 0.22.3; voicevox-engine: 0.20.0 -> 0.22.2; voicevox-core: 0.15.4 -> 0.15.7
-Date: Thu, 26 Dec 2024 16:18:05 +0000
-Message-ID: <367083.c2562925407@nixpkgs.nixlore.dev>
-In-Reply-To: <367083@nixpkgs.nixlore.dev>
-References: <367083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imager: init at 4.4-01
+Date: Thu, 26 Dec 2024 16:20:49 +0000
+Message-ID: <367248.rc1898004650@nixpkgs.nixlore.dev>
+In-Reply-To: <367248.rc1897092132@nixpkgs.nixlore.dev>
+References: <367248@nixpkgs.nixlore.dev> <367248.rc1897092132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367083#issuecomment-2562925407
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#discussion_r1898004650
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some manual bisecting and looks like there was a staging-next merge recently and I think that caused it to start rebuilding. (maybe it doesn't build, so it didn't get cached)
-I'll look into it.
+> diff --git a/pkgs/by-name/im/imager/package.nix b/pkgs/by-name/im/imager/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Interferometric imaging package";
+> +    longDescription = ''IMAGER is an interferometric imaging package in the GILDAS software, tailored for usage simplicity and efficiency for multi-spectral data sets. IMAGER was developed and optimized to handle large data files. Therefore, IMAGER works mostly on internal buffers and avoids as much as possible saving data to intermediate files. File saving is done ultimately once the data analysis process is complete, which offers an optimum use of the disk bandwidth.'';
+> +    homepage = "https://imager.oasu.u-bordeaux.fr";
+> +    license = lib.licenses.free;
+> +    maintainers = [ lib.maintainers.smaret ];
+> +    platforms = lib.platforms.all;
+
+Fixed with 7d28587

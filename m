@@ -1,15 +1,26 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] miniforge: added default.nix
-Date: Thu, 26 Dec 2024 17:52:06 +0000
-Message-ID: <368381.c2562987538@nixpkgs.nixlore.dev>
-In-Reply-To: <368381@nixpkgs.nixlore.dev>
-References: <368381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antora-ui-default: 0-unstable-2024-09-20 -> 0-unstable-2024-12-26
+Date: Thu, 26 Dec 2024 17:54:00 +0000
+Message-ID: <368384.c2562988779@nixpkgs.nixlore.dev>
+In-Reply-To: <368384@nixpkgs.nixlore.dev>
+References: <368384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368381#issuecomment-2562987538
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368384#issuecomment-2562988779
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your suggestion, but I have already tried this, and it’s still not working.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368384`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- antora-ui-default

@@ -1,19 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-24.11] fix linuxPackages_latest.ipu6-drivers build
-Date: Thu, 26 Dec 2024 19:40:42 +0000
-Message-ID: <368326.r2523444611@nixpkgs.nixlore.dev>
-In-Reply-To: <368326@nixpkgs.nixlore.dev>
-References: <368326@nixpkgs.nixlore.dev>
+Subject: Re: nixos: /run/opengl-driver/lib/gbm/dri_gbm.so not available
+Date: Thu, 26 Dec 2024 19:42:09 +0000
+Message-ID: <368379.c2563054352@nixpkgs.nixlore.dev>
+In-Reply-To: <368379@nixpkgs.nixlore.dev>
+References: <368379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368326#pullrequestreview-2523444611
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368379#issuecomment-2563054352
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Seems like a hardware configuration problem.
 
-LGTM.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+- `i5 7200U`: Happens
+- `Ryzen 5 5600G + RTX 3060`: Doesn't happen

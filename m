@@ -1,30 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hashlink
-Date: Thu, 26 Dec 2024 01:56:25 +0000
-Message-ID: <368216.c2562069968@nixpkgs.nixlore.dev>
-In-Reply-To: <368216@nixpkgs.nixlore.dev>
-References: <368216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/borgmatic: automatically add binaries required for database dumping
+Date: Thu, 26 Dec 2024 02:02:14 +0000
+Message-ID: <368229.c2562075142@nixpkgs.nixlore.dev>
+In-Reply-To: <368229@nixpkgs.nixlore.dev>
+References: <368229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368216#issuecomment-2562069968
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368229#issuecomment-2562075142
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has the above patch been tested on MacOS? From a quick glance it could break some stuff...
-
-I built it on x64 darwin and checked the shared lib with otool -- the current version leaves shared lib without the full path in the name, the diff I posted fixes it.
-```
-$ otool -D result/lib/libhl.1.14.0.dylib
-result/lib/libhl.1.14.0.dylib:
-/nix/store/pdf3mvslp84fdfvzzj7xdsd424z9apkr-hashlink-1.14/lib/libhl.1.dylib
-$ ./result/bin/hl -h
-HL/JIT 1.14.0 (c)2015-2023 Haxe Foundation
-  Usage : hl [--debug <port>] [--debug-wait] <file>
-```
-```
-$ otool -h
-...
-        -D print shared library id name
-```
+Do not land yet: the sudo mechanism is not yet ready due to systemd privilege restrictions. I'm in the process of fixing that up by relaxing the restrictions by default iff sudo is required by default, but that'll likely take me a bit more time, while I figure out exactly which hardening parameters I exactly need to disable.

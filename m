@@ -1,10 +1,12 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mixxx: 2.4.2 -> 2.5.0
-Date: Thu, 26 Dec 2024 20:17:57 +0000
-Message-ID: <368403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mixxx: 2.4.2 -> 2.5.0
+Date: Thu, 26 Dec 2024 20:17:58 +0000
+Message-ID: <368403.patch.a55ea1e8f175@nixpkgs.nixlore.dev>
+In-Reply-To: <368403@nixpkgs.nixlore.dev>
+References: <368403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368403/commits/a55ea1e8f175375d128b4dd109678b3547a75d86
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +18,120 @@ Changes performed:
 - use qtWrapperArgs attr, as shown in Nixpkgs manual
 - fix license
 - add changelog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/mixxx/default.nix | 30 ++++++++++-------------
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 14 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368403
-base-commit: 1bcd7ac6f2ab0b6c12c0453991aef16c21ef5cdb
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index 13ddb4be6481..8c9022df6eca 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  mkDerivation,
+   fetchFromGitHub,
+   chromaprint,
+   cmake,
+@@ -38,11 +37,11 @@
+   portaudio,
+   portmidi,
+   protobuf,
++  qt5compat,
+   qtbase,
++  qtdeclarative,
+   qtkeychain,
+-  qtscript,
+   qtsvg,
+-  qtx11extras,
+   rubberband,
+   serd,
+   sord,
+@@ -53,28 +52,26 @@
+   upower,
+   vamp-plugin-sdk,
+   wavpack,
+-  wrapGAppsHook3,
++  wrapQtAppsHook,
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "mixxx";
+-  version = "2.4.2";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mixxxdj";
+     repo = "mixxx";
+     rev = version;
+-    hash = "sha256-YfpFRLosIIND+HnZN+76ZY0dQqEJaFkWZS84gZOCdfc=";
++    hash = "sha256-1ZE2hVwacZve0+IOQs+htK/kl7zFsOWkh/KcrnI6u/M=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    wrapGAppsHook3
++    wrapQtAppsHook
+   ];
+ 
+-  dontWrapGApps = true;
+-
+   buildInputs = [
+     chromaprint
+     faad2
+@@ -109,11 +106,11 @@ mkDerivation rec {
+     portaudio
+     portmidi
+     protobuf
++    qt5compat
+     qtbase
++    qtdeclarative
+     qtkeychain
+-    qtscript
+     qtsvg
+-    qtx11extras
+     rubberband
+     serd
+     sord
+@@ -126,9 +123,7 @@ mkDerivation rec {
+     wavpack
+   ];
+ 
+-  preFixup = ''
+-    qtWrapperArgs+=(--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive ''${gappsWrapperArgs[@]})
+-  '';
++  qtWrapperArgs = [ "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive" ];
+ 
+   # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
+   # let's disable this and install udev rules manually via postInstall
+@@ -151,10 +146,11 @@ mkDerivation rec {
+     homepage = "https://mixxx.org";
+     description = "Digital DJ mixing software";
+     mainProgram = "mixxx";
+-    license = licenses.gpl2Plus;
++    changelog = "https://github.com/mixxxdj/mixxx/blob/${version}/CHANGELOG.md";
++    license = licenses.gpl2;
+     maintainers = with maintainers; [
+-      bfortz
+       benley
++      bfortz
+     ];
+     platforms = platforms.linux;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0950490b692d..d438ca15d84c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14605,7 +14605,7 @@ with pkgs;
+ 
+   minitube = libsForQt5.callPackage ../applications/video/minitube { };
+ 
+-  mixxx = libsForQt5.callPackage ../applications/audio/mixxx { };
++  mixxx = qt6Packages.callPackage ../applications/audio/mixxx { };
+ 
+   mldonkey = callPackage ../applications/networking/p2p/mldonkey {
+     ocamlPackages = ocaml-ng.ocamlPackages_4_14_unsafe_string;

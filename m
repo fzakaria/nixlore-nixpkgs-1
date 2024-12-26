@@ -1,15 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: 2.6.0 -> 2.8.0
-Date: Thu, 26 Dec 2024 21:16:17 +0000
-Message-ID: <367710.merged.1735247777@nixpkgs.nixlore.dev>
-In-Reply-To: <367710@nixpkgs.nixlore.dev>
-References: <367710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2024-11-21 -> 0-unstable-2024-12-23
+Date: Thu, 26 Dec 2024 21:23:27 +0000
+Message-ID: <367747.c2563108629@nixpkgs.nixlore.dev>
+In-Reply-To: <367747@nixpkgs.nixlore.dev>
+References: <367747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367710
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367747#issuecomment-2563108629
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7ac82ecc581cbcc593e58da44e8c96118ece204.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367747`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ladybird

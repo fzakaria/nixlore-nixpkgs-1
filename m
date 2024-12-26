@@ -1,54 +1,23 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lanzaboote-tool: 0.3.0 -> 0.4.1
-Date: Thu, 26 Dec 2024 03:36:41 +0000
-Message-ID: <368246.patch.193179855be7@nixpkgs.nixlore.dev>
-In-Reply-To: <368246@nixpkgs.nixlore.dev>
-References: <368246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv-migrate: use tag in src, do not use src in other places
+Date: Thu, 26 Dec 2024 03:37:06 +0000
+Message-ID: <368244.rc1897595111@nixpkgs.nixlore.dev>
+In-Reply-To: <368244.patch.26ec4029576e@nixpkgs.nixlore.dev>
+References: <368244@nixpkgs.nixlore.dev> <368244.patch.26ec4029576e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368246/commits/193179855be72e53e844adf44a60c2a5be8b0a79
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368244#discussion_r1897595111
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/la/lanzaboote-tool/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pv/pv-migrate/package.nix b/pkgs/by-name/pv/pv-migrate/package.nix
+> @@ -3,6 +3,7 @@
+>    buildGoModule,
+>    fetchFromGitHub,
+>    installShellFiles,
+> +  gitUpdater,
 
-diff --git a/pkgs/by-name/la/lanzaboote-tool/package.nix b/pkgs/by-name/la/lanzaboote-tool/package.nix
-index 9751bf580a50..bc783cc504c7 100644
---- a/pkgs/by-name/la/lanzaboote-tool/package.nix
-+++ b/pkgs/by-name/la/lanzaboote-tool/package.nix
-@@ -11,17 +11,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lanzaboote-tool";
--  version = "0.3.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "lanzaboote";
-     tag = "v${version}";
--    hash = "sha256-Fb5TeRTdvUlo/5Yi2d+FC8a6KoRLk2h1VE0/peMhWPs=";
-+    hash = "sha256-eSZyrQ9uoPB9iPQ8Y5H7gAmAgAvCw3InStmU3oEjqsE=";
-   };
- 
-   sourceRoot = "source/rust/tool";
--  cargoHash = "sha256-g4WzqfH6DZVUuNb0jV3MFdm3h7zy2bQ6d3agrXesWgc=";
-+  cargoHash = "sha256-veUpirIxUhTanUWhZgK1grgqsjYDBpgAUp21nNiZjMs=";
- 
-   env.TEST_SYSTEMD = systemd;
-   doCheck = lib.meta.availableOn stdenv.hostPlatform systemd;
-@@ -31,6 +31,9 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   postInstall = ''
-+    if [[ -f $out/bin/lzbt-systemd ]]; then
-+      mv $out/bin/lzbt{-systemd,}
-+    fi
-     # Clean PATH to only contain what we need to do objcopy.
-     # This is still an unwrapped lanzaboote tool lacking of the
-     # UEFI stub location.
+this isn't needed -- nix-update will work fine for updating github releases
+https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/#nixpkgs-maintainer-faq

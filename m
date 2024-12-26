@@ -1,27 +1,27 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Revert "nodejs_22: fix build with libuv 1.48.0"
-Date: Thu, 26 Dec 2024 16:04:27 +0000
-Message-ID: <368368.patch.f1551090d4ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nodejs_23: drop reverts
+Date: Thu, 26 Dec 2024 16:04:28 +0000
+Message-ID: <368368.patch.f15d40f531ce@nixpkgs.nixlore.dev>
 In-Reply-To: <368368@nixpkgs.nixlore.dev>
 References: <368368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368368/commits/f1551090d4ed3ab9b8233f23f7badab7349dba26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368368/commits/f15d40f531cecd7e58e7b216e2971674a4f43878
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f1f3028fd230b3a410c4f25d7a014c0a4f29c85c.
+(cherry picked from commit 982e3fc31d8f83e1f6792e5cfe0af21881a2c801)
 ---
- pkgs/development/web/nodejs/v22.nix | 28 ----------------------------
+ pkgs/development/web/nodejs/v23.nix | 28 ----------------------------
  1 file changed, 28 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 09713913621f..2e4645af5590 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -19,34 +19,6 @@ buildNodejs {
+diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
+index 712c4d41d3a7..f5048109cab7 100644
+--- a/pkgs/development/web/nodejs/v23.nix
++++ b/pkgs/development/web/nodejs/v23.nix
+@@ -25,34 +25,6 @@ buildNodejs {
      ./use-correct-env-in-tests.patch
      ./bin-sh-node-run-v22.patch
  
@@ -53,6 +53,6 @@ index 09713913621f..2e4645af5590 100644
 -      hash = "sha256-gmIyiSyNzC3pClL1SM2YicckWM+/2tsbV1xv2S3d5G0=";
 -      revert = true;
 -    })
-     # Fix for https://github.com/NixOS/nixpkgs/issues/355919
      # FIXME: remove after a minor point release
      (fetchpatch2 {
+       url = "https://github.com/nodejs/node/commit/49acdc8748fe9fe83bc1b444e24c456dff00ecc5.patch?full_index=1";

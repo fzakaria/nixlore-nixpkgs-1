@@ -1,58 +1,37 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nodejs_23: drop reverts
-Date: Thu, 26 Dec 2024 16:04:28 +0000
-Message-ID: <368368.patch.f15d40f531ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] libuv: disable flaky darwin test
+Date: Thu, 26 Dec 2024 16:04:29 +0000
+Message-ID: <368368.patch.9c676becd11a@nixpkgs.nixlore.dev>
 In-Reply-To: <368368@nixpkgs.nixlore.dev>
 References: <368368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368368/commits/f15d40f531cecd7e58e7b216e2971674a4f43878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368368/commits/9c676becd11aabf5545cdc9d989ac424f227981e
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 982e3fc31d8f83e1f6792e5cfe0af21881a2c801)
----
- pkgs/development/web/nodejs/v23.nix | 28 ----------------------------
- 1 file changed, 28 deletions(-)
+test fails on darwin sometimes
 
-diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
-index 712c4d41d3a7..f5048109cab7 100644
---- a/pkgs/development/web/nodejs/v23.nix
-+++ b/pkgs/development/web/nodejs/v23.nix
-@@ -25,34 +25,6 @@ buildNodejs {
-     ./use-correct-env-in-tests.patch
-     ./bin-sh-node-run-v22.patch
- 
--    # Those reverts are due to a mismatch with the libuv version used upstream
--    (fetchpatch2 {
--      url = "https://github.com/nodejs/node/commit/84fe809535b0954bbfed8658d3ede8a2f0e030db.patch?full_index=1";
--      hash = "sha256-C1xG2K9Ejofqkl/vKWLBz3vE0mIPBjCdfA5GX2wlS0I=";
--      revert = true;
--    })
--    (fetchpatch2 {
--      url = "https://github.com/nodejs/node/commit/dcbc5fbe65b068a90c3d0970155d3a68774caa38.patch?full_index=1";
--      hash = "sha256-Q7YrooolMjsGflTQEj5ra6hRVGhMP6APaydf1MGH54Q=";
--      revert = true;
--      excludes = [ "doc/*" ];
--    })
--    (fetchpatch2 {
--      url = "https://github.com/nodejs/node/commit/ec867ac7ce4e4913a8415eda48a7af9fc226097d.patch?full_index=1";
--      hash = "sha256-zfnHxC7ZMZAiu0/6PsX7RFasTevHMETv+azhTZnKI64=";
--      revert = true;
--      excludes = [ "doc/*" ];
--    })
--    (fetchpatch2 {
--      url = "https://github.com/nodejs/node/commit/f97865fab436fba24b46dad14435ec4b482243a2.patch?full_index=1";
--      hash = "sha256-o5aPQqUXubtJKMX28jn8LdjZHw37/BqENkYt6RAR3kY=";
--      revert = true;
--    })
--    (fetchpatch2 {
--      url = "https://github.com/nodejs/node/commit/54d55f2337ebe04451da770935ad453accb147f9.patch?full_index=1";
--      hash = "sha256-gmIyiSyNzC3pClL1SM2YicckWM+/2tsbV1xv2S3d5G0=";
--      revert = true;
--    })
-     # FIXME: remove after a minor point release
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/49acdc8748fe9fe83bc1b444e24c456dff00ecc5.patch?full_index=1";
+(cherry picked from commit c247ef1ff52042750e76f1b4d43c12c869c9885b)
+---
+ pkgs/development/libraries/libuv/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index a639f037641e..acee3efcef28 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -122,6 +122,11 @@ stdenv.mkDerivation (finalAttrs: {
+           "udp_create_early_bad_bind"
+           "fs_event_watch_delete_dir"
+         ]
++        ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionOlder finalAttrs.version "1.49.3") [
++          # https://github.com/libuv/libuv/issues/4650
++          # can enable on upgrade from 1.49.2
++          "udp_mmsg"
++        ]
+         ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+           # fail on macos < 10.15 (starting in libuv 1.47.0)
+           "fs_write_alotof_bufs_with_offset"

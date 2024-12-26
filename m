@@ -1,15 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gvm-tools: 24.8.0 -> 24.12.1
-Date: Thu, 26 Dec 2024 10:55:02 +0000
-Message-ID: <368219.merged.1735210502@nixpkgs.nixlore.dev>
-In-Reply-To: <368219@nixpkgs.nixlore.dev>
-References: <368219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add astronvim plugins
+Date: Thu, 26 Dec 2024 10:58:48 +0000
+Message-ID: <368283.c2562447652@nixpkgs.nixlore.dev>
+In-Reply-To: <368283@nixpkgs.nixlore.dev>
+References: <368283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368219
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368283#issuecomment-2562447652
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7c66bac5f126f2340b32f6ba5ed15d4b39d79e9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- vimPlugins.astrocore
+- vimPlugins.astrolsp
+- vimPlugins.astrotheme
+- vimPlugins.astroui
+- vimPlugins.mason-null-ls-nvim
+- vimPlugins.mason-nvim-dap-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- vimPlugins.astrocore
+- vimPlugins.astrolsp
+- vimPlugins.astrotheme
+- vimPlugins.astroui
+- vimPlugins.mason-null-ls-nvim
+- vimPlugins.mason-nvim-dap-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- vimPlugins.astrocore
+- vimPlugins.astrolsp
+- vimPlugins.astrotheme
+- vimPlugins.astroui
+- vimPlugins.mason-null-ls-nvim
+- vimPlugins.mason-nvim-dap-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- vimPlugins.astrocore
+- vimPlugins.astrolsp
+- vimPlugins.astrotheme
+- vimPlugins.astroui
+- vimPlugins.mason-null-ls-nvim
+- vimPlugins.mason-nvim-dap-nvim
+- vimPluginsUpdater

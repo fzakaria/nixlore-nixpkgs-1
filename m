@@ -1,12 +1,12 @@
 From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vimPlugins.astroui: init at 2024-12-23
-Date: Thu, 26 Dec 2024 09:47:40 +0000
-Message-ID: <368283.patch.173f27f7d964@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vimPlugins.mason-null-ls-nvim: init at 2024-04-09
+Date: Thu, 26 Dec 2024 09:47:41 +0000
+Message-ID: <368283.patch.834fa310e1d1@nixpkgs.nixlore.dev>
 In-Reply-To: <368283@nixpkgs.nixlore.dev>
 References: <368283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368283/commits/173f27f7d9645a4415f686c84b41a7c09e54c6b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368283/commits/834fa310e1d1378ceb08eca03afd307c9f844792
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  | 11 ++++++++++-
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  7 +++++++
  .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 23 insertions(+), 1 deletion(-)
+ 3 files changed, 20 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 78c067c88ce8..ec867d55466d 100644
+index ec867d55466d..6a93b90c1b39 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -785,6 +785,18 @@ final: prev:
-     meta.homepage = "https://github.com/AstroNvim/astrotheme/";
+@@ -6543,6 +6543,18 @@ final: prev:
+     meta.homepage = "https://github.com/williamboman/mason-lspconfig.nvim/";
    };
  
-+  astroui = buildVimPlugin {
-+    pname = "astroui";
-+    version = "2024-12-23";
++  mason-null-ls-nvim = buildVimPlugin {
++    pname = "mason-null-ls.nvim";
++    version = "2024-04-09";
 +    src = fetchFromGitHub {
-+      owner = "AstroNvim";
-+      repo = "astroui";
-+      rev = "81ddd0315ac4b260a4563a00be943992901ae5e5";
-+      sha256 = "1qv9ny98wxyjdyzsw5gmn4wfsklrl01m27hxaba0mypirjr0kv1r";
++      owner = "jay-babu";
++      repo = "mason-null-ls.nvim";
++      rev = "de19726de7260c68d94691afb057fa73d3cc53e7";
++      sha256 = "1jxslvqp05hzsz3vrspg5yal94314agh15b2p9cimiwj955igbys";
 +    };
-+    meta.homepage = "https://github.com/AstroNvim/astroui/";
++    meta.homepage = "https://github.com/jay-babu/mason-null-ls.nvim/";
 +  };
 +
-   async-vim = buildVimPlugin {
-     pname = "async.vim";
-     version = "2022-04-04";
+   mason-nvim = buildVimPlugin {
+     pname = "mason.nvim";
+     version = "2024-07-16";
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 71f59ea3c5bc..a24abd823128 100644
+index a24abd823128..e19f2b36d734 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -148,9 +148,18 @@ in
+@@ -1569,6 +1569,13 @@ in
+     nvimRequireCheck = "mason-lspconfig";
    };
  
-   astrotheme = super.astrotheme.overrideAttrs {
--    nvimRequireCheck = "astrotheme";
-+    nvimSkipModule = [
-+      # attempt to index local 'c' (a nil value)
-+      "astrotheme.groups.plugins.flash"
-+      "astrotheme.groups.plugins.todo-comments"
++  mason-null-ls-nvim = super.mason-null-ls-nvim.overrideAttrs {
++    dependencies = with self; [
++      mason-nvim
++      null-ls-nvim
 +    ];
-   };
- 
-+  astroui = super.astroui.overrideAttrs (oa: {
-+    # Readme states that astrocore is an optional dependency
-+    nativeCheckInputs = oa.nativeCheckInputs ++ [ self.astrocore ];
-+  });
++  };
 +
-   asyncrun-vim = super.asyncrun-vim.overrideAttrs {
-     nvimSkipModule = [
-       # vim plugin with optional toggleterm integration
+   mason-nvim = super.mason-nvim.overrideAttrs {
+     # lua/mason-vendor/zzlib/inflate-bwo.lua:15: 'end' expected near '&'
+     nvimSkipModule = "mason-vendor.zzlib.inflate-bwo";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index a14de70e8ad2..9e7bbcf737bc 100644
+index 9e7bbcf737bc..8dd765b73728 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -64,6 +64,7 @@ https://github.com/otavioschwanck/arrow.nvim/,,
- https://github.com/AstroNvim/astrocore/,HEAD,
- https://github.com/AstroNvim/astrolsp/,HEAD,
- https://github.com/AstroNvim/astrotheme/,,
-+https://github.com/AstroNvim/astroui/,HEAD,
- https://github.com/prabirshrestha/async.vim/,,
- https://github.com/prabirshrestha/asyncomplete-buffer.vim/,HEAD,
- https://github.com/prabirshrestha/asyncomplete-file.vim/,HEAD,
+@@ -542,6 +542,7 @@ https://github.com/David-Kunz/markid/,HEAD,
+ https://github.com/chentoast/marks.nvim/,,
+ https://github.com/OXY2DEV/markview.nvim/,HEAD,
+ https://github.com/williamboman/mason-lspconfig.nvim/,HEAD,
++https://github.com/jay-babu/mason-null-ls.nvim/,HEAD,
+ https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim/,HEAD,
+ https://github.com/williamboman/mason.nvim/,HEAD,
+ https://github.com/vim-scripts/matchit.zip/,,

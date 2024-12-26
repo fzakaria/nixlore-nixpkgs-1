@@ -1,56 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cuda-modules: fix `sort` predicate stability
-Date: Thu, 26 Dec 2024 15:49:33 +0000
-Message-ID: <368366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.torch: fix cudnn attribute access
+Date: Thu, 26 Dec 2024 15:49:34 +0000
+Message-ID: <368366.patch.8fa343c6b445@nixpkgs.nixlore.dev>
+In-Reply-To: <368366@nixpkgs.nixlore.dev>
+References: <368366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368366/commits/8fa343c6b4451df0ad9ecb976e76e793ccb8f90a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incorrect sorting predicate was found as part of
-https://github.com/NixOS/nix/issues/12106 where `nix` was crashing on the code like:
+Without the change the eval fails as:
 
-    $ nix eval --expr 'builtins.sort (a: b: true) [ 1 2 3 ]'
-    ...
-    Aborted (core dumped)
-
-Note: the crash happens here because sorting predicate does not implement `isLess` and triggers assertion failures for `std::stable_sort` that backs `builtins.sort`.
-
-THe change restore `isLess` semantic for `preferable`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+    $ nix build --no-link -f. opensplatWithCuda --argstr system aarch64-linux
+    error:
+       error: attribute 'lib' missing
+       at /home/slyfox/dev/git/nixpkgs-master/pkgs/development/python-modules/torch/default.nix:357:30:
+          356|       export CUDNN_INCLUDE_DIR=${lib.getLib cudnn}/include
+          357|       export CUDNN_LIB_DIR=${cudnn.lib}/lib
+             |                              ^
+          358|     ''
 ---
+ pkgs/development/python-modules/torch/source/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368366
-base-commit: c7ea289e5fd8766835ac9285508ad4b1ef95f872
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index 3fd0e9d11ee7..187d7821b2cd 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -364,7 +364,7 @@ buildPythonPackage rec {
+     ''
+     + lib.optionalString (cudaSupport && cudaPackages ? cudnn) ''
+       export CUDNN_INCLUDE_DIR=${lib.getLib cudnn}/include
+-      export CUDNN_LIB_DIR=${cudnn.lib}/lib
++      export CUDNN_LIB_DIR=${lib.getLib cudnn}/lib
+     ''
+     + lib.optionalString rocmSupport ''
+       export ROCM_PATH=${rocmtoolkit_joined}

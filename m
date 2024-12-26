@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tempest: 41.0.0 -> 42.0.0
-Date: Thu, 26 Dec 2024 14:05:53 +0000
-Message-ID: <368344.patch.aba7516e98cb@nixpkgs.nixlore.dev>
-In-Reply-To: <368344@nixpkgs.nixlore.dev>
-References: <368344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oracledb: 2.4.1 -> 2.5.1
+Date: Thu, 26 Dec 2024 14:06:34 +0000
+Message-ID: <368309.c2562786609@nixpkgs.nixlore.dev>
+In-Reply-To: <368309@nixpkgs.nixlore.dev>
+References: <368309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368344/commits/aba7516e98cb45946d326d77f4f92cc6aeea1470
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368309#issuecomment-2562786609
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tempest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
-index 976b9e0a2035..1e9762bbaf0c 100644
---- a/pkgs/development/python-modules/tempest/default.nix
-+++ b/pkgs/development/python-modules/tempest/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage rec {
-   pname = "tempest";
--  version = "41.0.0";
-+  version = "42.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-e0cxWm0ZNQl2bJnVzcMiiN+Wadd65nJZoLJnBRr2Qqw=";
-+    hash = "sha256-nW6cSOhC56YkyUQiXcJTqaojRseIf9q8YGSe4skhTA4=";
-   };
- 
-   pythonRelaxDeps = [ "defusedxml" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368309`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.oracledb
+- python312Packages.oracledb.dist
+- python313Packages.oracledb
+- python313Packages.oracledb.dist

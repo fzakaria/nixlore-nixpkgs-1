@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python312Packages.{jax,jaxlib}: 0.4.28 -> 0.4.38; use jaxlib-bin by default
-Date: Thu, 26 Dec 2024 17:26:23 +0000
-Message-ID: <363130.c2562971105@nixpkgs.nixlore.dev>
+Date: Thu, 26 Dec 2024 18:06:40 +0000
+Message-ID: <363130.c2562997560@nixpkgs.nixlore.dev>
 In-Reply-To: <363130@nixpkgs.nixlore.dev>
 References: <363130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#issuecomment-2562971105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#issuecomment-2562997560
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 363130`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :fast_forward: 24 packages marked as broken and skipped:
 
@@ -48,7 +48,7 @@ Command: `nixpkgs-review pr 363130`
 - tts
 - tts.dist
 
-  :x: 167 packages failed to build:
+  :x: 165 packages failed to build:
 
 - beets (beetsPackages.beets ,beetsPackages.beets-stable)
 - beets-unstable (beetsPackages.beets-unstable)
@@ -101,8 +101,6 @@ Command: `nixpkgs-review pr 363130`
 - python312Packages.distrax.dist
 - python312Packages.edward
 - python312Packages.edward.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
 - python312Packages.evosax
 - python312Packages.evosax.dist
 - python312Packages.flax
@@ -118,14 +116,14 @@ Command: `nixpkgs-review pr 363130`
 - python312Packages.jax-cuda12-pjrt
 - python312Packages.jax-cuda12-plugin
 - python312Packages.jax-cuda12-plugin.dist
+- python312Packages.jaxlibWithCuda
+- python312Packages.jaxlibWithCuda.dist
 - python312Packages.jaxopt
 - python312Packages.jaxopt.dist
 - python312Packages.keras
 - python312Packages.keras.dist
 - python312Packages.librosa
 - python312Packages.librosa.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
 - python312Packages.loopy
 - python312Packages.loopy.dist
 - python312Packages.manifold3d
@@ -142,8 +140,6 @@ Command: `nixpkgs-review pr 363130`
 - python312Packages.numpyro.dist
 - python312Packages.nutpie
 - python312Packages.nutpie.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
 - python312Packages.oryx
 - python312Packages.oryx.dist
 - python312Packages.phonopy
@@ -203,6 +199,8 @@ Command: `nixpkgs-review pr 363130`
 - python313Packages.jax-cuda12-pjrt
 - python313Packages.jax-cuda12-plugin
 - python313Packages.jax-cuda12-plugin.dist
+- python313Packages.jaxlibWithCuda
+- python313Packages.jaxlibWithCuda.dist
 - python313Packages.jaxopt
 - python313Packages.jaxopt.dist
 - python313Packages.lineax
@@ -226,29 +224,29 @@ Command: `nixpkgs-review pr 363130`
 - python312Packages.chex.dist
 - python312Packages.dm-haiku
 - python312Packages.dm-haiku.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
 - python312Packages.jax
 - python312Packages.jax.dist
 - python312Packages.jaxlib (python312Packages.jaxlib-bin ,python312Packages.jaxlibWithoutCuda)
 - python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist ,python312Packages.jaxlibWithoutCuda.dist)
-- python312Packages.jaxlibWithCuda
-- python312Packages.jaxlibWithCuda.dist
 - python312Packages.jmp
 - python312Packages.jmp.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
 - python312Packages.nifty8
 - python312Packages.nifty8.dist
 - python312Packages.optax
 - python312Packages.optax.dist
 - python312Packages.optax.testsout
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
 - python312Packages.orbax-checkpoint
 - python312Packages.orbax-checkpoint.dist
-- python312Packages.tensorflowWithCuda
-- python312Packages.tensorflowWithCuda.dist
 - python313Packages.jax
 - python313Packages.jax.dist
 - python313Packages.jaxlib (python313Packages.jaxlib-bin ,python313Packages.jaxlibWithoutCuda)
 - python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist ,python313Packages.jaxlibWithoutCuda.dist)
-- python313Packages.jaxlibWithCuda
-- python313Packages.jaxlibWithCuda.dist
 - python313Packages.jmp
 - python313Packages.jmp.dist
 - python313Packages.nifty8

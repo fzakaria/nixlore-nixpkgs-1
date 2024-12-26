@@ -1,47 +1,61 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: add graphics to check if gbm is there
-Date: Thu, 26 Dec 2024 19:10:26 +0000
-Message-ID: <368393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: add graphics to check if gbm is there
+Date: Thu, 26 Dec 2024 19:10:27 +0000
+Message-ID: <368393.patch.1e7c52f42a02@nixpkgs.nixlore.dev>
+In-Reply-To: <368393@nixpkgs.nixlore.dev>
+References: <368393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368393/commits/1e7c52f42a029f2ccfd5111e4e92cdcbb6fe6273
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **nixos/tests: add graphics to check if gbm is there**
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/graphics.nix  | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/graphics.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368393
-base-commit: efd9668e9b64c716a793cac7785e369766b4d7c0
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e932f8ab686d..b62af1cb0c1e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -410,6 +410,7 @@ in {
+   gotosocial = runTest ./web-apps/gotosocial.nix;
+   grafana = handleTest ./grafana {};
+   grafana-agent = handleTest ./grafana-agent.nix {};
++  graphics = handleTest ./graphics.nix {};
+   graphite = handleTest ./graphite.nix {};
+   graylog = handleTest ./graylog.nix {};
+   greetd-no-shadow = handleTest ./greetd-no-shadow.nix {};
+diff --git a/nixos/tests/graphics.nix b/nixos/tests/graphics.nix
+new file mode 100644
+index 000000000000..f7ca4740bead
+--- /dev/null
++++ b/nixos/tests/graphics.nix
+@@ -0,0 +1,22 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++  {
++    name = "graphics-gbm";
++    meta = {
++      maintainers = [ lib.maintainers.lucasew ];
++    };
++    nodes = {
++      battlestation =
++        { config, ... }:
++        {
++          hardware.graphics.enable = true;
++        };
++    };
++
++    testScript = ''
++      start_all()
++      battlestation.wait_for_unit('multi-user.target')
++      battlestation.succeed('[ -e /run/opengl-driver/lib/gbm/dri_gbm.so ]')
++    '';
++  }
++)

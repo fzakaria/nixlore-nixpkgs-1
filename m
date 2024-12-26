@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.odds: init at 1.2
-Date: Thu, 26 Dec 2024 11:47:05 +0000
-Message-ID: <368180.r2523117579@nixpkgs.nixlore.dev>
-In-Reply-To: <368180@nixpkgs.nixlore.dev>
-References: <368180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ruby_3_4: 3.4.0.preview2 -> 3.4.1
+Date: Thu, 26 Dec 2024 11:47:08 +0000
+Message-ID: <368290.merged.1735213628@nixpkgs.nixlore.dev>
+In-Reply-To: <368290@nixpkgs.nixlore.dev>
+References: <368290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368180#pullrequestreview-2523117579
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368290
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Merged into release-24.11 as 7ff2d4855a66dbd8c5ddf8206aab40a2f5766b25.

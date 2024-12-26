@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monado: gate tracing support behind argument
-Date: Thu, 26 Dec 2024 10:33:56 +0000
-Message-ID: <368279.merged.1735209236@nixpkgs.nixlore.dev>
-In-Reply-To: <368279@nixpkgs.nixlore.dev>
-References: <368279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] monado: gate tracing support behind argument
+Date: Thu, 26 Dec 2024 10:34:30 +0000
+Message-ID: <368291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368279
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25495b599a16a93658b95e3f7e5a86b8f87a29a0.
+Bot-based backport to `release-24.11`, triggered by a label in #368279.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368291
+base-commit: 2ef6cb75ba14df45c688ecb343eadabdb0c88cf2

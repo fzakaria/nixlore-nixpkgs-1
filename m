@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1288 -> 3.0.1289
-Date: Thu, 26 Dec 2024 10:16:00 +0000
-Message-ID: <368288.patch.be86a5f876b1@nixpkgs.nixlore.dev>
-In-Reply-To: <368288@nixpkgs.nixlore.dev>
-References: <368288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.model-checker: 0.5.6 -> 0.6.2
+Date: Thu, 26 Dec 2024 10:16:23 +0000
+Message-ID: <368198.merged.1735208183@nixpkgs.nixlore.dev>
+In-Reply-To: <368198@nixpkgs.nixlore.dev>
+References: <368198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368288/commits/be86a5f876b12fa1f0652d9a503aa3f30d92621e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368198
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1288...3.0.1289
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1289/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index e4a9cc011480..eb69e65c1e53 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1288";
-+  version = "3.0.1289";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-cBNWXZP+BilIWlML/voRG+dutqoHJqsJ7iOhAkngC1A=";
-+    hash = "sha256-8i7E9WTHJf4C/1JoS34BObtD/tc60CqYwgyNBKZjAhc=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as a00506d064a5183b971a7d9d48754d458ea5b426.

@@ -1,49 +1,63 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libcava: init at 0.10.3
-Date: Thu, 26 Dec 2024 12:15:24 +0000
-Message-ID: <368312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcava: init at 0.10.3
+Date: Thu, 26 Dec 2024 12:15:25 +0000
+Message-ID: <368312.patch.2d25f7224f27@nixpkgs.nixlore.dev>
+In-Reply-To: <368312@nixpkgs.nixlore.dev>
+References: <368312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368312/commits/2d25f7224f2763e6d0bdc43c4b96b8110957bc27
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LukashonakV/cava: Fork of CAVA to build it as a shared library (cava is Console-based Audio Visualizer for Alsa)
-
-I was packaging https://github.com/Aylur/astal and found out that their cava module depends on a fork.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libcava/package.nix | 38 +++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/li/libcava/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368312
-base-commit: 05e9272a3967dae66e148646b57e9de412e86eb8
+diff --git a/pkgs/by-name/li/libcava/package.nix b/pkgs/by-name/li/libcava/package.nix
+new file mode 100644
+index 000000000000..4bb2d772936c
+--- /dev/null
++++ b/pkgs/by-name/li/libcava/package.nix
+@@ -0,0 +1,38 @@
++{
++  cava,
++  fetchFromGitHub,
++  nix-update-script,
++  meson,
++  ninja,
++}:
++cava.overrideAttrs (old: rec {
++  pname = "libcava";
++  # fork may not be updated when we update upstream
++  version = "0.10.3";
++
++  src = fetchFromGitHub {
++    owner = "LukashonakV";
++    repo = "cava";
++    tag = version;
++    hash = "sha256-ZDFbI69ECsUTjbhlw2kHRufZbQMu+FQSMmncCJ5pagg=";
++  };
++
++  nativeBuildInputs = old.nativeBuildInputs ++ [
++    meson
++    ninja
++  ];
++
++  # Automatically enable all optional dependencies
++  # (instead, Nix sets this option to "enabled" which
++  # forces all optional dependencies to be required
++  # or disabled individually)
++  mesonAutoFeatures = "auto";
++
++  dontVersionCheck = true; # no `bin/cava`
++  passthru.updateScript = nix-update-script { };
++
++  meta = old.meta // {
++    homepage = "https://github.com/LukashonakV/cava";
++    description = "Fork of CAVA to build it as a shared library";
++  };
++})

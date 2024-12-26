@@ -1,31 +1,15 @@
-From: "happysalada" <raphael@megzari.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.posthog: fix build
-Date: Thu, 26 Dec 2024 15:29:50 +0000
-Message-ID: <368362.patch.1d490aeff094@nixpkgs.nixlore.dev>
-In-Reply-To: <368362@nixpkgs.nixlore.dev>
-References: <368362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1288 -> 3.0.1289
+Date: Thu, 26 Dec 2024 15:30:06 +0000
+Message-ID: <368288.merged.1735227006@nixpkgs.nixlore.dev>
+In-Reply-To: <368288@nixpkgs.nixlore.dev>
+References: <368288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368362/commits/1d490aeff094b67c41e5e85cb0484e4b4629bed0
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/posthog/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
-index d9562f0dd1f3..dd2a257ca9ae 100644
---- a/pkgs/development/python-modules/posthog/default.nix
-+++ b/pkgs/development/python-modules/posthog/default.nix
-@@ -50,6 +50,8 @@ buildPythonPackage rec {
-     "test_request"
-     "test_trying_to_use_django_integration"
-     "test_upload"
-+    # AssertionError: 2 != 3
-+    "test_flush_interval"
-   ];
- 
-   meta = with lib; {
+Merged into master as fa3448dfaaabec0ff2572274571afba87a89e639.

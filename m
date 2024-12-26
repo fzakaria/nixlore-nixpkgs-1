@@ -1,34 +1,20 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpoly: remove -Werror; fix clang-19
-Date: Thu, 26 Dec 2024 19:47:43 +0000
-Message-ID: <368397.patch.b57b45463cd1@nixpkgs.nixlore.dev>
-In-Reply-To: <368397@nixpkgs.nixlore.dev>
-References: <368397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/ddclient: update defaults for usev4/6
+Date: Thu, 26 Dec 2024 19:49:17 +0000
+Message-ID: <368398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368397/commits/b57b45463cd1af467faddd2602ee568f45ce4e39
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libpoly/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #363740.
 
-diff --git a/pkgs/by-name/li/libpoly/package.nix b/pkgs/by-name/li/libpoly/package.nix
-index f11ce14ce59d..2ffc34ba5a55 100644
---- a/pkgs/by-name/li/libpoly/package.nix
-+++ b/pkgs/by-name/li/libpoly/package.nix
-@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-7aFz+6XJOVEA/Fmi0ywd6rZdTW8sHq8MoHqXR0Hc2o4=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace src/CMakeLists.txt \
-+      --replace-warn " -Werror " " "
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368398
+base-commit: 7ac4af8f9dc76c8c10a81cbb08c2729a3b78b66f

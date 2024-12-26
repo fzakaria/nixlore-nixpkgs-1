@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] virtualboxGuestAdditions: Additional 7.1.4 fixes
-Date: Thu, 26 Dec 2024 08:45:17 +0000
-Message-ID: <366080.c2562324610@nixpkgs.nixlore.dev>
-In-Reply-To: <366080@nixpkgs.nixlore.dev>
-References: <366080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Date: Thu, 26 Dec 2024 09:14:03 +0000
+Message-ID: <366067.r2522990314@nixpkgs.nixlore.dev>
+In-Reply-To: <366067@nixpkgs.nixlore.dev>
+References: <366067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366080#issuecomment-2562324610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#pullrequestreview-2522990314
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #368268
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

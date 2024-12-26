@@ -1,15 +1,15 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "FloralExMachina" <FloralExMachina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inav-configurator: added versioning support + cleaned up
-Date: Sat, 21 Dec 2024 09:52:31 +0000
-Message-ID: <320052.c2558068955@nixpkgs.nixlore.dev>
-In-Reply-To: <320052@nixpkgs.nixlore.dev>
-References: <320052@nixpkgs.nixlore.dev>
+Subject: Re: nixos: alsa-store.service crashes because `/var/lib/alsa/asound.state` does not exist
+Date: Thu, 26 Dec 2024 03:00:39 +0000
+Message-ID: <319809.c2562103441@nixpkgs.nixlore.dev>
+In-Reply-To: <319809@nixpkgs.nixlore.dev>
+References: <319809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320052#issuecomment-2558068955
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319809#issuecomment-2562103441
+X-GitHub-Login: FloralExMachina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther I''ve moved it back to `pkgs/by-name`. Now we have to get https://github.com/NixOS/nixpkgs/pull/310809 moving.
+I recently fixed this by running `sudo alsactl store --ignore` manually and restarted the service

@@ -1,36 +1,34 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] xfce.xfce4-battery-plugin: 1.1.5 -> 1.1.6
-Date: Thu, 26 Dec 2024 14:34:43 +0000
-Message-ID: <368351.patch.276c474e0a0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] xfce.xfce4-clipman-plugin: 1.6.6 -> 1.6.7
+Date: Thu, 26 Dec 2024 14:34:44 +0000
+Message-ID: <368351.patch.dfa87c4df956@nixpkgs.nixlore.dev>
 In-Reply-To: <368351@nixpkgs.nixlore.dev>
 References: <368351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368351/commits/276c474e0a0d70df946e63127100192f49ad3a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368351/commits/dfa87c4df956938810f9c6d2eb22086f3b626eaa
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-battery-plugin/-/compare/xfce4-battery-plugin-1.1.5...xfce4-battery-plugin-1.1.6
+https://gitlab.xfce.org/panel-plugins/xfce4-clipman-plugin/-/compare/xfce4-clipman-plugin-1.6.6...xfce4-clipman-plugin-1.6.7
 ---
- .../xfce/panel-plugins/xfce4-battery-plugin/default.nix       | 4 ++--
+ .../xfce/panel-plugins/xfce4-clipman-plugin/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
-index 24b1d3e81e5c..65a1d5a0963d 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
-@@ -12,10 +12,10 @@
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+index 6f64560ac370..f146ad78a6b9 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+@@ -18,8 +18,8 @@
  mkXfceDerivation {
    category = "panel-plugins";
-   pname = "xfce4-battery-plugin";
--  version = "1.1.5";
-+  version = "1.1.6";
-   rev-prefix = "xfce4-battery-plugin-";
-   odd-unstable = false;
--  sha256 = "sha256-X5EGDZaPZdTxiLXyeLwnMx97P6wPy+H09hi9+OFYyY0=";
-+  sha256 = "sha256-tbI4zg6BFsPzREbh/tdFiEbZVXkAsblxzcZdIaQIqa0=";
+   pname = "xfce4-clipman-plugin";
+-  version = "1.6.6";
+-  sha256 = "sha256-wdEoM4etco+s0+dULkBvWJZ3WBCW3Ph2bdY0E/l5VRc=";
++  version = "1.6.7";
++  sha256 = "sha256-kbcA1X5LBnk1FcrhVqpCENp5bleJga2jnCh1RltN72o=";
  
-   buildInputs = [
-     glib
+   nativeBuildInputs = [
+     wayland-scanner

@@ -1,48 +1,64 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lanzaboote-tool: use tag in src, do not reference src, remove with lib in meta, add update script, 0.3.0 -> 0.4.1
-Date: Thu, 26 Dec 2024 03:36:39 +0000
-Message-ID: <368246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lanzaboote-tool: use tag in src, do not reference src, remove with lib in meta, add update script
+Date: Thu, 26 Dec 2024 03:36:40 +0000
+Message-ID: <368246.patch.d6bb86c7be94@nixpkgs.nixlore.dev>
+In-Reply-To: <368246@nixpkgs.nixlore.dev>
+References: <368246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368246/commits/d6bb86c7be947ef53edea63d83561509c8634f0a
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **lanzaboote-tool: use tag in src, do not reference src, remove with lib in meta, add update script**
-- **lanzaboote-tool: 0.3.0 -> 0.4.1**
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/by-name/la/lanzaboote-tool/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368246
-base-commit: fa920008aa687c95906c5d2fdac714309a1a4bea
+diff --git a/pkgs/by-name/la/lanzaboote-tool/package.nix b/pkgs/by-name/la/lanzaboote-tool/package.nix
+index c13a0b8974df..9751bf580a50 100644
+--- a/pkgs/by-name/la/lanzaboote-tool/package.nix
++++ b/pkgs/by-name/la/lanzaboote-tool/package.nix
+@@ -7,6 +7,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   lib,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "lanzaboote-tool";
+@@ -15,11 +16,11 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "lanzaboote";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-Fb5TeRTdvUlo/5Yi2d+FC8a6KoRLk2h1VE0/peMhWPs=";
+   };
+ 
+-  sourceRoot = "${src.name}/rust/tool";
++  sourceRoot = "source/rust/tool";
+   cargoHash = "sha256-g4WzqfH6DZVUuNb0jV3MFdm3h7zy2bQ6d3agrXesWgc=";
+ 
+   env.TEST_SYSTEMD = systemd;
+@@ -48,12 +49,14 @@ rustPlatform.buildRustPackage rec {
+     sbsigntool
+   ];
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    mainProgram = "lzbt";
+     description = "Lanzaboote UEFI tooling for SecureBoot enablement on NixOS systems";
+     homepage = "https://github.com/nix-community/lanzaboote";
+-    license = licenses.gpl3Only;
+-    mainProgram = "lzbt";
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
+       raitobezarius
+       nikstur
+     ];

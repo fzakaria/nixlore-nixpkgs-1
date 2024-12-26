@@ -1,74 +1,47 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-posh: use tag in src, do not use src in other places, add updater
-Date: Thu, 26 Dec 2024 03:17:18 +0000
-Message-ID: <368240.patch.61a6fbd4d758@nixpkgs.nixlore.dev>
-In-Reply-To: <368240@nixpkgs.nixlore.dev>
-References: <368240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiny: use rustls
+Date: Thu, 26 Dec 2024 03:17:28 +0000
+Message-ID: <368241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368240/commits/61a6fbd4d758813431bdadbc979b796cde4c52fe
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368241
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/oh/oh-my-posh/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+I've changed the value of useOpenSSL to false, so the default package will use rustls. This is the default behavior as [stated in the README](https://github.com/osa1/tiny?tab=readme-ov-file#installation). Also, nowadays rustls shows a better performance overall. The old value didn't make a lot of sense since OpenSSL is available on Darwin.
 
-diff --git a/pkgs/by-name/oh/oh-my-posh/package.nix b/pkgs/by-name/oh/oh-my-posh/package.nix
-index 1060858c04d6..88f3bd6100ac 100644
---- a/pkgs/by-name/oh/oh-my-posh/package.nix
-+++ b/pkgs/by-name/oh/oh-my-posh/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-+  gitUpdater,
- }:
- 
- buildGoModule rec {
-@@ -12,13 +13,13 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "jandedobbeleer";
-     repo = pname;
--    rev = "refs/tags/v${version}";
-+    tag = "v${version}";
-     hash = "sha256-hb5XgwBg9llX/PDX8A8hL5fJbG03nTjrvEd252k2Il0=";
-   };
- 
-   vendorHash = "sha256-bOjIwBPxu/BfRaAcZTXf4xCGvVXnumb2++JZTx7ZG1s=";
- 
--  sourceRoot = "${src.name}/src";
-+  sourceRoot = "source/src";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -45,20 +46,22 @@ buildGoModule rec {
-   postInstall = ''
-     mv $out/bin/{src,oh-my-posh}
-     mkdir -p $out/share/oh-my-posh
--    cp -r ${src}/themes $out/share/oh-my-posh/
-+    cp -r $src/themes $out/share/oh-my-posh/
-     installShellCompletion --cmd oh-my-posh \
-       --bash <($out/bin/oh-my-posh completion bash) \
-       --fish <($out/bin/oh-my-posh completion fish) \
-       --zsh <($out/bin/oh-my-posh completion zsh)
-   '';
- 
--  meta = with lib; {
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = {
-     description = "Prompt theme engine for any shell";
-     mainProgram = "oh-my-posh";
-     homepage = "https://ohmyposh.dev";
-     changelog = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       lucperkins
-       urandom
-     ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368241
+base-commit: 354e6458a997dbc287b32bbd38d64721fb7d2a6d

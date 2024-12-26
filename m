@@ -1,17 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mastoca" <mastoca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: don't require network-online.target for multi-user.taget v2
-Date: Thu, 26 Dec 2024 14:43:39 +0000
-Message-ID: <365809.c2562845356@nixpkgs.nixlore.dev>
-In-Reply-To: <365809@nixpkgs.nixlore.dev>
-References: <365809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.5.1 -> 0.5.4
+Date: Thu, 26 Dec 2024 15:36:09 +0000
+Message-ID: <365718.rc1897985457@nixpkgs.nixlore.dev>
+In-Reply-To: <365718.patch.be7b92e97dac@nixpkgs.nixlore.dev>
+References: <365718@nixpkgs.nixlore.dev> <365718.patch.be7b92e97dac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365809#issuecomment-2562845356
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365718#discussion_r1897985457
+X-GitHub-Login: mastoca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, `nixosTests.networking.networkmanager` was passing. Maybe the test script was doing something that would start the service.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -191,20 +187,13 @@ goBuild {
+>      make -j $NIX_BUILD_CORES
 
-Anyway, I don't know how NetworkManager is supposed to be started: for comparison dhcpcd wants network.target and is wanted by multi-user.target, while network-manager for some reason is wanted by network.target, but there's a NetworkManager-ensure-profiles service part of multi-user that pulls NetworkManager.service in...
+this needs to be changed to 
+
+`make dist -j $NIX_BUILD_CORES`
+
+This fixes cuda for me.

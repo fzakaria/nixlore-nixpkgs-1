@@ -1,165 +1,68 @@
 From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] highscore-unwrapped: init at 0-unstable-2026-01-01
-Date: Thu, 26 Dec 2024 23:07:25 +0000
-Message-ID: <368431.patch.6911b31b92e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] highscore-blastem: init at 0-unstable-2025-06-28
+Date: Thu, 26 Dec 2024 23:07:26 +0000
+Message-ID: <368431.patch.ae4fd750b967@nixpkgs.nixlore.dev>
 In-Reply-To: <368431@nixpkgs.nixlore.dev>
 References: <368431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368431/commits/6911b31b92e6c7b5b654d9c8a3e6e8fe18086fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368431/commits/ae4fd750b9671ffb3df7b8fe2987164b1b23f77e
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cores-dir-from-envvar.patch               |  25 ++++
- .../hi/highscore-unwrapped/package.nix        | 117 ++++++++++++++++++
- 2 files changed, 142 insertions(+)
- create mode 100644 pkgs/by-name/hi/highscore-unwrapped/cores-dir-from-envvar.patch
- create mode 100644 pkgs/by-name/hi/highscore-unwrapped/package.nix
+ pkgs/by-name/hi/highscore-blastem/package.nix | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/hi/highscore-blastem/package.nix
 
-diff --git a/pkgs/by-name/hi/highscore-unwrapped/cores-dir-from-envvar.patch b/pkgs/by-name/hi/highscore-unwrapped/cores-dir-from-envvar.patch
+diff --git a/pkgs/by-name/hi/highscore-blastem/package.nix b/pkgs/by-name/hi/highscore-blastem/package.nix
 new file mode 100644
-index 000000000000..5c728842924c
+index 000000000000..a8a60f13a6ad
 --- /dev/null
-+++ b/pkgs/by-name/hi/highscore-unwrapped/cores-dir-from-envvar.patch
-@@ -0,0 +1,25 @@
-+diff --git a/shared/config.vapi b/shared/config.vapi
-+index 1b0d8d7..e25bfbc 100644
-+--- a/shared/config.vapi
-++++ b/shared/config.vapi
-+@@ -9,7 +9,6 @@ namespace Config {
-+     public const string VERSION_SUFFIX;
-+     public const string VCS_TAG;
-+     public const string PROFILE;
-+-    public const string CORES_DIR;
-+     public const string DATA_DIR;
-+     public const string RUNNER_PATH;
-+ }
-+diff --git a/src/core-register.vala b/src/core-register.vala
-+index 892aca7..2485cc7 100644
-+--- a/src/core-register.vala
-++++ b/src/core-register.vala
-+@@ -15,7 +15,7 @@ public class Highscore.CoreRegister : Object {
-+         suggested_cores = new HashTable<string, SuggestedCore?> (str_hash, str_equal);
-+ 
-+         try {
-+-            scan_directory (File.new_for_path (Config.CORES_DIR));
-++            scan_directory (File.new_for_path (Environment.get_variable ("HIGHSCORE_CORES_DIR")));
-+         } catch (Error e) {
-+             critical ("Failed to scan cores: %s", e.message);
-+         }
-diff --git a/pkgs/by-name/hi/highscore-unwrapped/package.nix b/pkgs/by-name/hi/highscore-unwrapped/package.nix
-new file mode 100644
-index 000000000000..1a309c758d21
---- /dev/null
-+++ b/pkgs/by-name/hi/highscore-unwrapped/package.nix
-@@ -0,0 +1,117 @@
++++ b/pkgs/by-name/hi/highscore-blastem/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
-+  blueprint-compiler,
++  fetchFromGitHub,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  vala,
-+  glib,
-+  gtk4,
-+  desktop-file-utils,
-+  itstool,
-+  python3,
-+  json-glib,
-+  libgee,
-+  libadwaita,
-+  libarchive,
-+  libglycin,
 +  libhighscore,
-+  libmanette,
-+  sqlite,
-+  libGL,
-+  libepoxy,
-+  libpulseaudio,
-+  SDL2,
-+  librsvg,
-+  libmirage,
-+  feedbackd,
 +  unstableGitUpdater,
 +}:
 +
-+let
-+  libmanette-1-alpha = libmanette.overrideAttrs (prev: {
-+    version = "0.2.13-unstable-2025-10-10";
-+    src = fetchFromGitLab {
-+      domain = "gitlab.gnome.org";
-+      owner = "GNOME";
-+      repo = "libmanette";
-+      rev = "9b1b45e2aa3221938cd23e5f87a79b69e1996f64";
-+      hash = "sha256-4Vinc3sBU2PJmOZUOrod6AJbRq6W2nNLcC//FVHGuhg=";
-+    };
-+
-+    buildInputs = prev.buildInputs ++ [ libadwaita ];
-+  });
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "highscore-unwrapped";
-+  version = "0-unstable-2026-01-01";
++  pname = "highscore-blastem";
++  version = "0-unstable-2025-06-28";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "World";
-+    repo = "highscore";
-+    rev = "c9f537e06414a32632e9f9d7a73d9028b788f275";
-+    hash = "sha256-6sBfjVFIFg0w3apzJBYMYEIjTavnOAE0YK3ayzoyDks=";
++  src = fetchFromGitHub {
++    owner = "highscore-emu";
++    repo = "blastem-highscore";
++    rev = "d19e9a8ddd0accf017f44dcc81bdd2661f63f25f";
++    hash = "sha256-KetitwqL4S0T4GayeTdwR5hG/LVUF+mJ8oGIN6XPLfU=";
 +  };
 +
-+  patches = [
-+    # Highscore finds cores under $out/lib/highscore/cores/
-+    # Allow the wrapper to override it with $HIGHSCORE_CORES_DIR
-+    ./cores-dir-from-envvar.patch
-+  ];
++  sourceRoot = "${finalAttrs.src.name}/highscore";
 +
 +  postPatch = ''
-+    substituteInPlace meson.build --replace-fail \
-+      "run_command('git', 'rev-parse', '--short', 'HEAD').stdout().strip()" \
-+      "'${finalAttrs.src.rev}'"
++    patchShebangs gen-db.sh
++
++    substituteInPlace meson.build \
++      --replace-fail "run_command('git', 'describe', '--always', '--dirty').stdout().strip()" \
++        "'${finalAttrs.src.rev}'"
 +  '';
 +
 +  nativeBuildInputs = [
-+    blueprint-compiler
 +    meson
 +    ninja
 +    pkg-config
-+    vala
-+    glib # For glib-compile-resources
-+    gtk4 # For gtk4-update-icon-cache
-+    desktop-file-utils
-+    itstool
-+    # Used in build time, detected by meson
-+    (python3.withPackages (ps: [ ps.pygobject3 ]))
-+    # To prevent double wrapping, not wrapping it here
-+    # wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
-+    glib
-+    libgee
-+    gtk4
-+    json-glib
-+    libadwaita
-+    libarchive
-+    libglycin
 +    libhighscore
-+    libmanette-1-alpha
-+    sqlite
-+    libGL
-+    libepoxy
-+    libpulseaudio
-+    SDL2
-+    librsvg
-+    libmirage
-+    feedbackd
 +  ];
 +
 +  passthru.updateScript = unstableGitUpdater {
@@ -167,9 +70,10 @@ index 000000000000..1a309c758d21
 +  };
 +
 +  meta = {
-+    description = "Rewrite of Highscore, formerly gnome-games";
-+    homepage = "https://gitlab.gnome.org/World/highscore/";
++    description = "Port of BlastEm to Highscore";
++    homepage = "https://github.com/highscore-emu/blastem-highscore";
 +    license = lib.licenses.gpl3Plus;
 +    inherit (libhighscore.meta) maintainers platforms;
++    badPlatforms = lib.platforms.aarch64;
 +  };
 +})

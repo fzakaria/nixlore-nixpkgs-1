@@ -1,50 +1,57 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] libuv: remove redundant conditionally disabled tests
-Date: Thu, 26 Dec 2024 16:04:30 +0000
-Message-ID: <368368.patch.5e20820d4561@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nodejs_22: use shared SQLite
+Date: Thu, 26 Dec 2024 16:04:31 +0000
+Message-ID: <368368.patch.86822077216f@nixpkgs.nixlore.dev>
 In-Reply-To: <368368@nixpkgs.nixlore.dev>
 References: <368368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368368/commits/5e20820d4561acff35e02ef55e02cec57300335c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368368/commits/86822077216f6c8955b065bcff7fb3beb5f21f4e
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove conditionally disabled tests if they are already disabled by
-default.
-
-(cherry picked from commit 69dd998de1bf49d766ee7669f5b18beb5510bfe8)
+(cherry picked from commit 5ec3e7b30e2c2a60f3571b85392c2fc3dcda74a1)
 ---
- pkgs/development/libraries/libuv/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/web/nodejs/nodejs.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index acee3efcef28..eee3d55c1225 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -83,7 +83,6 @@ stdenv.mkDerivation (finalAttrs: {
-           "tcp_ref3"
-           "tcp_ref4"
-           "tcp_bind6_error_inval"
--          "tcp_bind6_error_addrinuse"
-           "tcp_read_stop"
-           "tcp_unexpected_read"
-           "tcp_write_to_half_open_connection"
-@@ -98,7 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
-           "tcp_open"
-           "tcp_write_queue_order"
-           "tcp_try_write"
--          "tcp_writealot"
-           "multiple_listen"
-           "delayed_accept"
-           "udp_recv_in_a_row"
-@@ -109,7 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
-           "tty_pty"
-           "condvar_5"
-           "hrtime"
--          "udp_multicast_join"
-           # Tests that fail when sandboxing is enabled.
-           "fs_event_close_in_callback"
-           "fs_event_watch_dir"
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index b2c007e339e7..2c4f996aa2a6 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, http-parser, icu, bash
++{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, sqlite, http-parser, icu, bash
+ , ninja, pkgconf, unixtools, runCommand, buildPackages
+ , testers
+ # for `.pkgs` attribute
+@@ -97,8 +97,15 @@ let
+   # TODO: also handle MIPS flags (mips_arch, mips_fpu, mips_float_abi).
+ 
+   useSharedHttpParser = !stdenv.hostPlatform.isDarwin && lib.versionOlder "${majorVersion}.${minorVersion}" "11.4";
+-
+-  sharedLibDeps = { inherit openssl zlib libuv; } // (lib.optionalAttrs useSharedHttpParser { inherit http-parser; });
++  useSharedSQLite = lib.versionAtLeast version "22.5";
++
++  sharedLibDeps = {
++    inherit openssl zlib libuv;
++  } // (lib.optionalAttrs useSharedHttpParser {
++    inherit http-parser;
++  }) // (lib.optionalAttrs useSharedSQLite {
++    inherit sqlite;
++  });
+ 
+   copyLibHeaders =
+     map
+@@ -151,7 +158,8 @@ let
+     # wrappers over the corresponding JS scripts. There are some packages though
+     # that use bash wrappers, e.g. polaris-web.
+     buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ApplicationServices ]
+-      ++ [ zlib libuv openssl http-parser icu bash ];
++      ++ [ zlib libuv openssl http-parser icu bash ]
++      ++ lib.optionals useSharedSQLite [ sqlite ];
+ 
+     nativeBuildInputs =
+       [

@@ -1,29 +1,19 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
-Date: Thu, 26 Dec 2024 21:50:33 +0000
-Message-ID: <368404.rc1898120860@nixpkgs.nixlore.dev>
-In-Reply-To: <368404.rc1898117020@nixpkgs.nixlore.dev>
-References: <368404@nixpkgs.nixlore.dev> <368404.rc1898117020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [backport staging-24.11] libuv and Node.js changes
+Date: Thu, 26 Dec 2024 21:51:46 +0000
+Message-ID: <368368.r2523505275@nixpkgs.nixlore.dev>
+In-Reply-To: <368368@nixpkgs.nixlore.dev>
+References: <368368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898120860
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368368#pullrequestreview-2523505275
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +  outputs = [
-> +    "out"
-> +    "terminfo"
-> +    "shell_integration"
-> +    "vim"
-> +  ];
-> +
-> +  checkPhase = ''
+Changes requested.
 
-~~You can more specifically add additional flags via `zigCheckFlags`~~ nm if `-Doptimize=Debug` is necessary @pluiedev is correct
+this change f91efefb30ff3f324200c3c6b018135b2c6ead67 should be dropped as it will break x64 darwin on 24.11 (x64 darwin sdk was bumped to 11 on master but remains at 10.12 on 24.11)
 
-https://github.com/NixOS/nixpkgs/blob/6437a6b9b705c28904bfda98977a3f9fe451744c/pkgs/development/compilers/zig/0.13/setup-hook.sh#L24-L35
+[edit] the change has been dropped from this PR so all good here.

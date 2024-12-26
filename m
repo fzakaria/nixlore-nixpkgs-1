@@ -1,28 +1,24 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clazy: fix darwin builds
-Date: Thu, 26 Dec 2024 16:44:20 +0000
-Message-ID: <366479.rc1898014371@nixpkgs.nixlore.dev>
-In-Reply-To: <366479.patch.62492d508971@nixpkgs.nixlore.dev>
-References: <366479@nixpkgs.nixlore.dev> <366479.patch.62492d508971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lammps: Use cudaPackages.backendStdenv if needed
+Date: Thu, 26 Dec 2024 21:17:50 +0000
+Message-ID: <366528.rc1898111694@nixpkgs.nixlore.dev>
+In-Reply-To: <366528.patch.cfd773a632d0@nixpkgs.nixlore.dev>
+References: <366528@nixpkgs.nixlore.dev> <366528.patch.cfd773a632d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366479#discussion_r1898014371
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366528#discussion_r1898111694
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
-> @@ -28,6 +28,11 @@ stdenv.mkDerivation rec {
->      makeWrapper
->    ];
->  
-> +  postPatch = ''
-> +    # clazy expects brew readlink on macOS, but we have the GNU version
-> +    substituteInPlace CMakeLists.txt --replace-fail greadlink readlink
+> diff --git a/pkgs/by-name/la/lammps/package.nix b/pkgs/by-name/la/lammps/package.nix
+> @@ -44,9 +45,27 @@
+>    extraCmakeFlags ? { },
+>    # Extra `buildInputs` - meant for packages that require more inputs
+>    extraBuildInputs ? [ ],
+> +  # If false, the `stdenv` argument will be used no matter what is the state of
+> +  # extraCmakeFlags.GPU_API or config.cudaSupport . See logic for stdenv' below.
+> +  overrideStdenv ? true,
 
-Maybe this should refer to `coreutils` as well
-
-```suggestion
-    substituteInPlace CMakeLists.txt --replace-fail greadlink ${coreutils}/bin/readlink
-```
+H'm, how do you intend to use this flag?

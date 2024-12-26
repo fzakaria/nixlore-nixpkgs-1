@@ -1,48 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: 8.14 -> 8.15
-Date: Wed, 25 Dec 2024 10:16:31 +0000
-Message-ID: <360765.c2561810687@nixpkgs.nixlore.dev>
-In-Reply-To: <360765@nixpkgs.nixlore.dev>
-References: <360765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
+Date: Thu, 26 Dec 2024 07:47:51 +0000
+Message-ID: <360844.r2522914268@nixpkgs.nixlore.dev>
+In-Reply-To: <360844@nixpkgs.nixlore.dev>
+References: <360844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360765#issuecomment-2561810687
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#pullrequestreview-2522914268
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360765`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- racket
-- racket-minimal
-- vscode-extensions.eugleo.magic-racket
-
----
-### `x86_64-darwin`
-
-  :x: 3 packages failed to build:
-
-- racket
-- racket-minimal
-- vscode-extensions.eugleo.magic-racket
-
----
-### `aarch64-darwin`
-
-  :x: 3 packages failed to build:
-
-- racket
-- racket-minimal
-- vscode-extensions.eugleo.magic-racket
-
-Edit: Logs: https://gist.github.com/Scrumplex/f8eba934688866f729c6902569063e5a
+Reviewed-by: camillemndn <camillemndn@users.noreply.github.com>

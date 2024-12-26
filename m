@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.notion-client: 2.2.1 -> 2.3.0
-Date: Thu, 26 Dec 2024 10:19:48 +0000
-Message-ID: <368289.patch.0147b6de2dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <368289@nixpkgs.nixlore.dev>
-References: <368289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rabbitmq-server: Fix reported version
+Date: Thu, 26 Dec 2024 10:20:04 +0000
+Message-ID: <368204.r2523051348@nixpkgs.nixlore.dev>
+In-Reply-To: <368204@nixpkgs.nixlore.dev>
+References: <368204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368289/commits/0147b6de2dd5dc926202b3286d9cb99058ff6d09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368204#pullrequestreview-2523051348
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notion-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/notion-client/default.nix b/pkgs/development/python-modules/notion-client/default.nix
-index 12500e9fe854..46a6f2041f53 100644
---- a/pkgs/development/python-modules/notion-client/default.nix
-+++ b/pkgs/development/python-modules/notion-client/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "notion-client";
--  version = "2.2.1";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ramnes";
-     repo = "notion-sdk-py";
--    rev = "refs/tags/${version}";
--    hash = "sha256-IEWFrdqrawFbuwA8bUewanmBoGWsjHJ7ucgvHQEaMcA=";
-+    tag = version;
-+    hash = "sha256-oqYBT7K0px0QvShSx1fnr2181h+QXz7I8sdURsBRgWw=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+The Darwin failures are identical as the ones on `master`.
+
+Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>

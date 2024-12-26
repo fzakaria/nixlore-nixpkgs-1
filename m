@@ -1,49 +1,73 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-webui: 0.4.8 -> 0.5.2
-Date: Thu, 26 Dec 2024 20:46:40 +0000
-Message-ID: <368411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-webui: 0.4.8 -> 0.5.2
+Date: Thu, 26 Dec 2024 20:46:41 +0000
+Message-ID: <368411.patch.31a9079aa2e8@nixpkgs.nixlore.dev>
+In-Reply-To: <368411@nixpkgs.nixlore.dev>
+References: <368411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368411/commits/31a9079aa2e8bd4e329b6e9109104d4473e8c7d2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In draft because `triton-llvm` is broken at the moment.
-
-Follow the issue at https://github.com/NixOS/nixpkgs/issues/367784, https://github.com/NixOS/nixpkgs/issues/363965
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/open-webui/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368411
-base-commit: 9ed8350bbb68301f9af0f9d67cf99834232aa232
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 0057e06040b7..ba4d9fea1ce1 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -7,19 +7,19 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.4.8";
++  version = "0.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-9N/t8hxODM6Dk/eMKS26/2Sh1lJVkq9pNkPcEtbXqb4=";
++    tag = "v${version}";
++    hash = "sha256-QQSJaef/0G8elj3c3uVWq9Yh7puNhe0vZc+IVH3rDpE=";
+   };
+ 
+   frontend = buildNpmPackage {
+     inherit pname version src;
+ 
+-    npmDepsHash = "sha256-ThOGBurFjndBZcdpiGugdXpv1YCwCN7s3l2JjSk/hY0=";
++    npmDepsHash = "sha256-SUrI5nKtW/NoqT2BNRjBM9Aw9KIZL/T6SEtEbazhvPQ=";
+ 
+     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
+     # Until this is solved, running python packages from the browser will not work.
+@@ -90,6 +90,9 @@ python312.pkgs.buildPythonApplication rec {
+     flask-cors
+     fpdf2
+     ftfy
++    google-api-python-client
++    google-auth-httplib2
++    google-auth-oauthlib
+     google-generativeai
+     googleapis-common-protos
+     iso-639
+@@ -156,11 +159,14 @@ python312.pkgs.buildPythonApplication rec {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/open-webui/open-webui/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/open-webui/open-webui/blob/${src.tag}/CHANGELOG.md";
+     description = "Comprehensive suite for LLMs with a user-friendly WebUI";
+     homepage = "https://github.com/open-webui/open-webui";
+     license = lib.licenses.mit;
+     mainProgram = "open-webui";
+-    maintainers = with lib.maintainers; [ shivaraj-bh ];
++    maintainers = with lib.maintainers; [
++      drupol
++      shivaraj-bh
++    ];
+   };
+ }

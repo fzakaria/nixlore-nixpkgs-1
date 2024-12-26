@@ -1,50 +1,64 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs-replication: add package option
-Date: Thu, 26 Dec 2024 11:47:31 +0000
-Message-ID: <368310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs-replication: add package option
+Date: Thu, 26 Dec 2024 11:47:32 +0000
+Message-ID: <368310.patch.e5f2ebf6d335@nixpkgs.nixlore.dev>
+In-Reply-To: <368310@nixpkgs.nixlore.dev>
+References: <368310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368310/commits/e5f2ebf6d3350d367bc130fc53d60e8914120b1e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Add a `package` option
-- Little cosmetic refactor of the `ExecScript`
-
 ---
+ .../services/backup/zfs-replication.nix       | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368310
-base-commit: 52248ea94bd1de9a705ae12eca73e9bbe582a288
+diff --git a/nixos/modules/services/backup/zfs-replication.nix b/nixos/modules/services/backup/zfs-replication.nix
+index 9f048ffdfb1e..f6dc40171d1b 100644
+--- a/nixos/modules/services/backup/zfs-replication.nix
++++ b/nixos/modules/services/backup/zfs-replication.nix
+@@ -6,14 +6,14 @@
+ }:
+ let
+   cfg = config.services.zfs.autoReplication;
+-  recursive = lib.optionalString cfg.recursive " --recursive";
+-  followDelete = lib.optionalString cfg.followDelete " --follow-delete";
+ in
+ {
+   options = {
+     services.zfs.autoReplication = {
+       enable = lib.mkEnableOption "ZFS snapshot replication";
+ 
++      package = lib.mkPackageOption pkgs "zfs-replicate" { };
++
+       followDelete = lib.mkOption {
+         description = "Remove remote snapshots that don't have a local correspondent.";
+         default = true;
+@@ -76,7 +76,23 @@ in
+         "https://github.com/alunduil/zfs-replicate"
+       ];
+       restartIfChanged = false;
+-      serviceConfig.ExecStart = "${pkgs.zfs-replicate}/bin/zfs-replicate${recursive} -l ${lib.escapeShellArg cfg.username} -i ${lib.escapeShellArg cfg.identityFilePath}${followDelete} ${lib.escapeShellArg cfg.host} ${lib.escapeShellArg cfg.remoteFilesystem} ${lib.escapeShellArg cfg.localFilesystem}";
++      serviceConfig.ExecStart =
++        let
++          args = lib.map lib.escapeShellArg (
++            [
++              "-l"
++              cfg.username
++              "-i"
++              cfg.identityFilePath
++              cfg.host
++              cfg.remoteFilesystem
++              cfg.localFilesystem
++            ]
++            ++ (lib.optional cfg.recursive "--recursive")
++            ++ (lib.optional cfg.followDelete "--follow-delete")
++          );
++        in
++        "${lib.getExe cfg.package} ${lib.concatStringSep " " args}";
+       wantedBy = [
+         "zfs-snapshot-daily.service"
+         "zfs-snapshot-frequent.service"

@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Denommus" <Denommus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Test
-Date: Thu, 26 Dec 2024 11:32:23 +0000
-Message-ID: <368305.closed.1735212743@nixpkgs.nixlore.dev>
-In-Reply-To: <368305@nixpkgs.nixlore.dev>
-References: <368305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.odds: init at 1.2
+Date: Thu, 26 Dec 2024 11:35:57 +0000
+Message-ID: <368180.c2562521900@nixpkgs.nixlore.dev>
+In-Reply-To: <368180@nixpkgs.nixlore.dev>
+References: <368180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368305
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368180#issuecomment-2562521900
+X-GitHub-Login: Denommus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ulrikstrid done

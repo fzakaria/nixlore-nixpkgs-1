@@ -1,47 +1,77 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "WxNzEMof" <143541718+WxNzEMof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] playwright-test: Add PLAYWRIGHT_BROWSERS_PATH to build environment
-Date: Thu, 26 Dec 2024 18:54:40 +0000
-Message-ID: <368391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] playwright-test: Add PLAYWRIGHT_BROWSERS_PATH to build environment
+Date: Thu, 26 Dec 2024 18:54:41 +0000
+Message-ID: <368391.patch.682e3b71a0c5@nixpkgs.nixlore.dev>
+In-Reply-To: <368391@nixpkgs.nixlore.dev>
+References: <368391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368391/commits/682e3b71a0c53d9aad6af1f51bc577a67b913c0f
 X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows writing self-contained node scripts (using a `nix-shell` shebang), without requiring a separate `shell.nix` which sets `PLAYWRIGHT_BROWSERS_PATH` to `pkgs.playwright-driver.browsers`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows writing self-contained node scripts (using a nix-shell
+shebang), without requiring a separate shell.nix which sets
+PLAYWRIGHT_BROWSERS_PATH to pkgs.playwright-driver.browsers.
 ---
+ pkgs/development/web/playwright/driver.nix | 19 +++++++++++++++++++
+ pkgs/development/web/playwright/test.js    |  8 ++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/web/playwright/test.js
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368391
-base-commit: 7796d95836e26e0bca22b61a172f415d3cf9b788
+diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+index 1058a61d48fb..ad38908c036f 100644
+--- a/pkgs/development/web/playwright/driver.nix
++++ b/pkgs/development/web/playwright/driver.nix
+@@ -12,6 +12,7 @@
+   makeFontsConf,
+   makeWrapper,
+   runCommand,
++  writeText,
+   cacert,
+ }:
+ let
+@@ -191,9 +192,27 @@ let
+       runHook postInstall
+     '';
+ 
++    setupHook = writeText "setupHook.sh" ''
++      addBrowsersPath () {
++        if [[ ! -v PLAYWRIGHT_BROWSERS_PATH ]] ; then
++          export PLAYWRIGHT_BROWSERS_PATH="${playwright-core.passthru.browsers}"
++        fi
++      }
++
++      addEnvHooks "$targetOffset" addBrowsersPath
++    '';
++
+     meta = playwright.meta // {
+       mainProgram = "playwright";
+     };
++
++    passthru.tests.env = runCommand "playwright-core-env-test" {
++      buildInputs = [
++        nodejs
++        playwright-core
++        playwright-test
++      ];
++    } "node ${./test.js}";
+   });
+ 
+   browsers-mac = stdenv.mkDerivation {
+diff --git a/pkgs/development/web/playwright/test.js b/pkgs/development/web/playwright/test.js
+new file mode 100644
+index 000000000000..2390bfe513b1
+--- /dev/null
++++ b/pkgs/development/web/playwright/test.js
+@@ -0,0 +1,8 @@
++const playwright = require('playwright');
++const fs = require('fs');
++playwright.chromium.launch()
++    .then((browser) => {
++        console.log('OK');
++        fs.writeFileSync(process.env.out, '');
++        process.exit(0);
++    });

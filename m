@@ -1,17 +1,17 @@
-From: "trishtzy" <trishtzy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.binance-connector: 3.10.0 -> 3.11.0
-Date: Thu, 26 Dec 2024 05:49:22 +0000
-Message-ID: <367738.r2522821944@nixpkgs.nixlore.dev>
-In-Reply-To: <367738@nixpkgs.nixlore.dev>
-References: <367738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarnConfigHook: fix darwin permissions
+Date: Thu, 26 Dec 2024 05:54:22 +0000
+Message-ID: <367974.c2562186709@nixpkgs.nixlore.dev>
+In-Reply-To: <367974@nixpkgs.nixlore.dev>
+References: <367974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367738#pullrequestreview-2522821944
-X-GitHub-Login: trishtzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367974#issuecomment-2562186709
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Darwin review just hanging on `python3.12-flask-session-0.8.0 (pytestRemoveBytecodePhase)`
 
-Reviewed-by: trishtzy <trishtzy@users.noreply.github.com>
+Looks like that's also the behavior current on Hydra https://hydra.nixos.org/build/282823764

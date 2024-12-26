@@ -1,48 +1,84 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "dansbandit" <4530687+dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-djvulibre: 0.9.0 -> 0.9.1
-Date: Thu, 26 Dec 2024 01:42:15 +0000
-Message-ID: <368232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-djvulibre: 0.9.0 -> 0.9.1
+Date: Thu, 26 Dec 2024 01:42:16 +0000
+Message-ID: <368232.patch.00e02d300019@nixpkgs.nixlore.dev>
+In-Reply-To: <368232@nixpkgs.nixlore.dev>
+References: <368232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368232/commits/00e02d300019b4d9735eca47bf0a1bebbb2e13c3
 X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/FriedrichFroebel/python-djvulibre/releases/tag/0.9.1
-diff: https://github.com/FriedrichFroebel/python-djvulibre/compare/0.9.0...0.9.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-djvulibre/default.nix              | 26 +++++++++----------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368232
-base-commit: 3fd6fcf0a896c789573955df6e674e7dad64da67
+diff --git a/pkgs/development/python-modules/python-djvulibre/default.nix b/pkgs/development/python-modules/python-djvulibre/default.nix
+index ce454d057abc..3b79b0a35221 100644
+--- a/pkgs/development/python-modules/python-djvulibre/default.nix
++++ b/pkgs/development/python-modules/python-djvulibre/default.nix
+@@ -1,49 +1,47 @@
+ {
+   lib,
+-  buildPythonPackage,
++  python3Packages,
+   fetchFromGitHub,
+-  cython,
+   djvulibre,
+   ghostscript_headless,
+-  packaging,
+   pkg-config,
+-  setuptools,
+   unittestCheckHook,
+-  wheel,
+ }:
+ 
+-buildPythonPackage rec {
++python3Packages.buildPythonPackage rec {
+   pname = "python-djvulibre";
+-  version = "0.9.0";
++  version = "0.9.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "FriedrichFroebel";
+     repo = "python-djvulibre";
+     rev = version;
+-    hash = "sha256-OrOZFvzDEBwBmIc+i3LjNTh6K2vhe6NWtSJrFTSkrgA=";
++    hash = "sha256-5jOJyVPGJvR4YgxgJgyN47/OzsK3ASJXfn1Gt9y8rbs=";
+   };
+ 
+-  nativeBuildInputs = [
+-    cython
+-    packaging
++  build-system = [
++    python3Packages.cython
++    djvulibre
++    ghostscript_headless
+     pkg-config
+-    setuptools
+-    wheel
++    python3Packages.setuptools
+   ];
+ 
+-  buildInputs = [
++  dependencies = with python3Packages; [
+     djvulibre
+     ghostscript_headless
+   ];
+ 
+   preCheck = ''
+     rm -rf djvu
++    rm -rf tests/examples
+   '';
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
+   unittestFlagsArray = [
++    "-s"
+     "tests"
+     "-v"
+   ];

@@ -1,35 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs-replication: add package option
-Date: Thu, 26 Dec 2024 14:02:45 +0000
-Message-ID: <368310.c2562780548@nixpkgs.nixlore.dev>
-In-Reply-To: <368310@nixpkgs.nixlore.dev>
-References: <368310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241221 -> 1.0.2.20241225
+Date: Thu, 26 Dec 2024 14:02:56 +0000
+Message-ID: <368195.merged.1735221776@nixpkgs.nixlore.dev>
+In-Reply-To: <368195@nixpkgs.nixlore.dev>
+References: <368195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368310#issuecomment-2562780548
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368195
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368310`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Merged into master as 8528b2836456a9dd4286833e2748002e53dcc50b.

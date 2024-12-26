@@ -1,47 +1,33 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiny: use rustls
-Date: Thu, 26 Dec 2024 03:17:28 +0000
-Message-ID: <368241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiny: use rustls
+Date: Thu, 26 Dec 2024 03:17:29 +0000
+Message-ID: <368241.patch.e25fe364faa4@nixpkgs.nixlore.dev>
+In-Reply-To: <368241@nixpkgs.nixlore.dev>
+References: <368241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368241/commits/e25fe364faa40a6010a62019200b9e09e086bd33
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've changed the value of useOpenSSL to false, so the default package will use rustls. This is the default behavior as [stated in the README](https://github.com/osa1/tiny?tab=readme-ov-file#installation). Also, nowadays rustls shows a better performance overall. The old value didn't make a lot of sense since OpenSSL is available on Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/irc/tiny/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368241
-base-commit: 354e6458a997dbc287b32bbd38d64721fb7d2a6d
+diff --git a/pkgs/applications/networking/irc/tiny/default.nix b/pkgs/applications/networking/irc/tiny/default.nix
+index 6a875fcceedd..5d1f6569447f 100644
+--- a/pkgs/applications/networking/irc/tiny/default.nix
++++ b/pkgs/applications/networking/irc/tiny/default.nix
+@@ -7,8 +7,8 @@
+   Foundation,
+   dbusSupport ? stdenv.hostPlatform.isLinux,
+   dbus,
+-  # rustls will be used for TLS if useOpenSSL=false
+-  useOpenSSL ? stdenv.hostPlatform.isLinux,
++  # rustls will be used for TLS, enable this option to use OpenSSL instead
++  useOpenSSL ? false,
+   openssl,
+   notificationSupport ? stdenv.hostPlatform.isLinux,
+ }:

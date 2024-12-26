@@ -1,15 +1,52 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Thu, 26 Dec 2024 19:06:12 +0000
-Message-ID: <367695.c2563033522@nixpkgs.nixlore.dev>
-In-Reply-To: <367695@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev>
+Subject: Re: Package request: picolibc
+Date: Thu, 26 Dec 2024 19:26:39 +0000
+Message-ID: <368022.c2563045636@nixpkgs.nixlore.dev>
+In-Reply-To: <368022@nixpkgs.nixlore.dev>
+References: <368022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2563033522
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368022#issuecomment-2563045636
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a separate HIP compiler working and successfully compiled `rocsparse` (because it's the quickest one to build :sweat_smile:). Currently, this compiler still uses the GCC toolchains (e.g. glibc and libstdc++). Ideally I want it to use the LLVM toolchains (llvm-libc, compiler-rt, and libc++) so it's fully self-contained and eliminates the chance of clashing with whatever `stdenv` derivations choose to use, so I'm working on that. This should hopefully resolve the `llama-cpp` clashing error @alapshin mentioned.
+I cant get to build it for `x86`, keep getting 
+```
+FAILED: semihost/machine/x86/bios
+gcc  -o semihost/machine/x86/bios semihost/machine/x86/bios.p/bios.S.o -Wl,--as-needed -Wl,--no-undefined -nostdlib -m32 -Wl,--build-id=none -T /build/source/semihost/machine/x86/bios.ld
+/nix/store/j7p46r8v9gcpbxx89pbqlh61zhd33gzv-binutils-2.43.1/bin/ld: semihost/machine/x86/bios section `.note.gnu.property' will not fit in region `bios'
+```
+despite using the latest revision (where the fix pr is merged)
+
+```nix
+{
+  stdenv,
+  fetchFromGitHub,
+  meson,
+  ninja,
+  lib,
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  name = "picolibc";
+  version = "1.8.8-unstable-2024-11-17";
+
+  src = fetchFromGitHub {
+    owner = "picolibc";
+    repo = "picolibc";
+    # On latest release, x86 bios ld-script fails.
+    # see: https://github.com/picolibc/picolibc/pull/839
+    rev = "b92478f0686b84832114dcfd2d6facde693380f7";
+    hash = "sha256-SinUFpBAkyEaUIH1eOiJdxxS/4zjbvfW6mz+Y3tgAGo=";
+  };
+
+  nativeBuildInputs = [ meson ninja ];
+
+  meta = {
+    description = "C library designed for embedded 32- and 64- bit systems";
+    license = with lib.licenses; [ bsd2 bsd3 ];
+  };
+})
+```

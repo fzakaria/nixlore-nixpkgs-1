@@ -1,17 +1,15 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Thu, 26 Dec 2024 00:04:51 +0000
-Message-ID: <367998.rc1897510852@nixpkgs.nixlore.dev>
-In-Reply-To: <367998.rc1897431146@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev> <367998.rc1897431146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] idris2Packages.pack: fix runtime building of Idris2 versions
+Date: Thu, 26 Dec 2024 00:09:10 +0000
+Message-ID: <368046.merged.1735171750@nixpkgs.nixlore.dev>
+In-Reply-To: <368046@nixpkgs.nixlore.dev>
+References: <368046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#discussion_r1897510852
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368046
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-
-Thank you for your review! I'll check the place.
+Merged into release-24.11 as 03b02bb3356e29e9d4d1200f9b1f5f36bf3780f0.

@@ -1,15 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "xel" <xel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: fixed script to generate rPackages set
-Date: Thu, 26 Dec 2024 23:35:19 +0000
-Message-ID: <368435.merged.1735256119@nixpkgs.nixlore.dev>
-In-Reply-To: <368435@nixpkgs.nixlore.dev>
-References: <368435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Thu, 26 Dec 2024 23:35:44 +0000
+Message-ID: <368404.rc1898147130@nixpkgs.nixlore.dev>
+In-Reply-To: <368404.rc1898103055@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev> <368404.rc1898103055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368435
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898147130
+X-GitHub-Login: xel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as .
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +      fast, feature-rich, and native. While there are many excellent terminal
+> +      emulators available, they all force you to choose between speed,
+> +      features, or native UIs. Ghostty provides all three.
+> +    '';
+> +    downloadPage = "https://ghostty.org/download";
+> +
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
+
+Can confirm it builds. But I agree with @tymscar's suggestion to repackage the DMG. There's no need for extra work here.

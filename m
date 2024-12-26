@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Chais" <Chais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.oslo-concurrency: 6.1.0 -> 6.2.0
-Date: Thu, 26 Dec 2024 21:03:12 +0000
-Message-ID: <368272.merged.1735246992@nixpkgs.nixlore.dev>
-In-Reply-To: <368272@nixpkgs.nixlore.dev>
-References: <368272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] goverlay: 0.7.1 -> 1.2
+Date: Thu, 26 Dec 2024 21:04:44 +0000
+Message-ID: <368202.c2563099296@nixpkgs.nixlore.dev>
+In-Reply-To: <368202@nixpkgs.nixlore.dev>
+References: <368202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368202#issuecomment-2563099296
+X-GitHub-Login: Chais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edc08c763858607e2e627863908ac5360981f071.
+`nixfmt` check still fails after running it. Would be helpful to know what the check takes offense at.

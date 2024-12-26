@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: update packages
-Date: Thu, 26 Dec 2024 22:15:44 +0000
-Message-ID: <367852.c2563133483@nixpkgs.nixlore.dev>
-In-Reply-To: <367852@nixpkgs.nixlore.dev>
-References: <367852@nixpkgs.nixlore.dev>
+Subject: Re: proton-pass minimize and close argument no longer working
+Date: Thu, 26 Dec 2024 22:33:51 +0000
+Message-ID: <368026.c2563142375@nixpkgs.nixlore.dev>
+In-Reply-To: <368026@nixpkgs.nixlore.dev>
+References: <368026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367852#issuecomment-2563133483
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368026#issuecomment-2563142375
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually backported to NixOS 24.05 here: https://github.com/NixOS/nixpkgs/pull/368423
+That's' a fair response. I'll try that.
+
+You have a nice day as well.

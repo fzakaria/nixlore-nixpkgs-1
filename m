@@ -1,64 +1,137 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] borgmatic: 1.8.14 -> 1.9.5
-Date: Fri, 27 Dec 2024 20:03:59 +0000
-Message-ID: <368632.patch.d7b5992d16a3@nixpkgs.nixlore.dev>
-In-Reply-To: <368632@nixpkgs.nixlore.dev>
-References: <368632@nixpkgs.nixlore.dev>
+Subject: Build failure: uasm
+Date: Fri, 27 Dec 2024 20:06:54 +0000
+Message-ID: <368633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368632/commits/d7b5992d16a31c0845351c79ef4ffe257b37c97e
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368633
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2505.section.md |  2 ++
- pkgs/by-name/bo/borgmatic/package.nix             | 11 +++++++++--
- 2 files changed, 11 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 39e75a30446e..eabed5d42c22 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -194,6 +194,8 @@
-   +extraCreateArgs+=("--exclude" "/some/path")
-   ```
- 
-+- `borgmatic` has been updated from 1.8.14 to 1.9.5, please check the [upstream changelog](https://projects.torsion.org/borgmatic-collective/borgmatic/releases) for more details, especially for a few possibly breaking changes noted in the [1.9.0 changelog](https://projects.torsion.org/borgmatic-collective/borgmatic/releases/tag/1.9.0).
-+
- - `nodePackages.ganache` has been removed, as the package has been deprecated by upstream.
- 
- - `virtualisation.azure.agent` option provided by `azure-agent.nix` is replaced by `services.waagent`, and will be removed in a future release.
-diff --git a/pkgs/by-name/bo/borgmatic/package.nix b/pkgs/by-name/bo/borgmatic/package.nix
-index 9bfa633e63e5..2a43a4295dfc 100644
---- a/pkgs/by-name/bo/borgmatic/package.nix
-+++ b/pkgs/by-name/bo/borgmatic/package.nix
-@@ -14,11 +14,12 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "borgmatic";
--  version = "1.8.14";
-+  version = "1.9.5";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WYs7wiwZ1TvTdeUpWv7FbREXWfdGcYRarP4FXFOfp0Y=";
-+    hash = "sha256-wVGM2BsgmZiKWttceIw5pbJGYY2V3+MY1Iv86PwIcU8=";
-   };
- 
-   nativeCheckInputs =
-@@ -36,6 +37,12 @@ python3Packages.buildPythonApplication rec {
-     "test_borgmatic_version_matches_news_version"
-   ];
- 
-+  # by default only 70.02% coverage is reached
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace '--cov-fail-under=100' '--cov-fail-under=70'
-+  '';
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   propagatedBuildInputs = with python3Packages; [
+Steps to reproduce the behavior:
+
+1. build uasm from unstable (`github:nixos/nixpkgs/634fd46801442d760e09493a794c4f15db2d0cbb`).
+
+## Build log
+
+Build Log
+```
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/w98ia5fj94bmi7zm17wq63cc3rya2hrh-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/96jj8d9f05shwww7nrzx60k4q4077p8s-fix-v2_55-compilation-on-macos.patch
+patching file ClangOSX64.mak
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+build flags: -j3 SHELL=/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash CC=cc
+mkdir GccUnixR
+cc -D __UNIX__ -c -IH -D __UNIX__ -DNDEBUG -O2 -funsigned-char -Wwrite-strings   -o GccUnixR/main.o main.c
+cc -D __UNIX__ -c -IH -D __UNIX__ -DNDEBUG -O2 -funsigned-char -Wwrite-strings   -o GccUnixR/apiemu.o apiemu.c
+cc -D __UNIX__ -c -IH -D __UNIX__ -DNDEBUG -O2 -funsigned-char -Wwrite-strings   -o GccUnixR/orgfixup.o orgfixup.c
+cc -D __UNIX__ -c -IH -D __UNIX__ -DNDEBUG -O2 -funsigned-char -Wwrite-strings   -o GccUnixR/assemble.o assemble.c
+main.c: In function 'main':
+main.c:95:17: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   95 |         argv[0] = pEnv;
+      |                 ^
+cc -D __UNIX__ -c -IH -D __UNIX__ -DNDEBUG -O2 -funsigned-char -Wwrite-strings   -o GccUnixR/assume.o assume.c
+cc -D __UNIX__ -c -IH -D __UNIX__ -DNDEBUG -O2 -funsigned-char -Wwrite-strings   -o GccUnixR/atofloat.o atofloat.c
+assemble.c: In function 'PassOneChecks':
+assemble.c:1042:32: warning: comparison between pointer and integer
+ 1042 |         if ( curr->sym.altname > 1 )
+      |                                ^
+assemble.c: In function 'OnePass':
+assemble.c:1181:17: error: implicit declaration of function 'AddSimdTypes' [-Wimplicit-function-declaration]
+ 1181 |                 AddSimdTypes();
+      |                 ^~~~~~~~~~~~
+In file included from assemble.c:18:
+assemble.c: In function 'get_module_name':
+H/globals.h:51:17: error: implicit declaration of function 'strupr'; did you mean '_strupr'? [-Wimplicit-function-declaration]
+   51 | #define _strupr strupr
+      |                 ^~~~~~
+assemble.c:1280:5: note: in expansion of macro '_strupr'
+ 1280 |     _strupr( ModuleInfo.name );
+      |     ^~~~~~~
+assemble.c: In function 'GetExt':
+assemble.c:1430:23: warning: return discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1430 |                 return( EXE_EXT );
+      |                       ^
+assemble.c:1433:23: warning: return discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1433 |                 return( BIN_EXT );
+      |                       ^
+assemble.c:1435:15: warning: return discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1435 |         return( OBJ_EXT );
+      |               ^
+assemble.c:1437:15: warning: return discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1437 |         return( LST_EXT );
+      |               ^
+assemble.c:1439:15: warning: return discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1439 |         return( ERR_EXT );
+      |               ^
+In file included from assemble.c:94:
+assemble.c: In function 'AssembleModule':
+H/Colors.h:12:15: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'uint_32' {aka 'unsi>
+   12 | #define KWHT  "\x1B[37m"
+      |               ^~~~~~~~~~
+H/Colors.h:20:17: note: in expansion of macro 'KWHT'
+   20 | #define FWHT(x) KWHT x RST
+      |                 ^~~~
+assemble.c:1801:56: note: in expansion of macro 'FWHT'
+ 1801 |                                                 printf(FWHT("%s: %lu lines, "), GetFNamePart(GetFName(ModuleInfo.srcfile)->
+      |                                                        ^~~~
+make: *** [gccLinux64.mak:35: GccUnixR/assemble.o] Error 1
+make: *** Waiting for unfinished jobs....
+```
+## Additional context
+
+From what I can see, probably related to new gcc 14 default.
+I set `nixpkgs.hostPlatform.gcc.{arch,tune}` to `"znver4"`, which may be relevant.
+
+The package was being built as a dependency of `7zz`, because I had had `useUasm` enabled because the feature flag didn't work correctly before a recent commit.
+I have since disabled it, and `7zz` builds fine, so this is no longer relevant to me, but still a failure that should probably be addressed.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5-xanmod1, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/alfarel/.config/nix/nix.conf:/nix/store/v5pkh7wda19iw13vsc4ma7cr8sbhzxs1-stylix-kde-config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/alfarel/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/alfarel/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/alfarel/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/3vdv3p0nhfzz4k3xv5dfmn6qw653xc2z-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+
+## Notify maintainers
+
+@thiagokokada
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368633

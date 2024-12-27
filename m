@@ -1,19 +1,19 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.corefreq: 1.98.7 -> 2.0.0
-Date: Fri, 27 Dec 2024 19:10:26 +0000
-Message-ID: <368186.r2524325489@nixpkgs.nixlore.dev>
-In-Reply-To: <368186@nixpkgs.nixlore.dev>
-References: <368186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Fri, 27 Dec 2024 19:12:15 +0000
+Message-ID: <368404.r2524326453@nixpkgs.nixlore.dev>
+In-Reply-To: <368404@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368186#pullrequestreview-2524325489
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#pullrequestreview-2524326453
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Launches correctly for me
+Imo this is good enough to merge, I'm sure given the popularity of ghostty further improvements will happen in follow-up prs.
 
-Reviewed-by: mrene <mrene@users.noreply.github.com>
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

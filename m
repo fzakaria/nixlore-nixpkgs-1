@@ -1,15 +1,26 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: folly 2024.11.18 (and therefore watchman) stopped compiling on darwin
-Date: Fri, 27 Dec 2024 10:27:36 +0000
-Message-ID: <368501.c2563556814@nixpkgs.nixlore.dev>
-In-Reply-To: <368501@nixpkgs.nixlore.dev>
-References: <368501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_devcontainer:_0.71.0_=E2=86=92_0.72.0,_fix_buil?= =?utf-8?q?d?=
+Date: Fri, 27 Dec 2024 10:31:44 +0000
+Message-ID: <368516.c2563560458@nixpkgs.nixlore.dev>
+In-Reply-To: <368516@nixpkgs.nixlore.dev>
+References: <368516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368501#issuecomment-2563556814
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368516#issuecomment-2563560458
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, for some reason I thought that `2024.11.8` didn't have the `char_types` issue, bummer. a fix + update is already in staging: https://github.com/NixOS/nixpkgs/pull/362234 but probably will take 2-4 weeks to make it into master.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368516`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devcontainer

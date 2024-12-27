@@ -1,26 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: octavePackages.ltfat (darwin)
-Date: Fri, 27 Dec 2024 21:51:44 +0000
-Message-ID: <368187.c2564053937@nixpkgs.nixlore.dev>
-In-Reply-To: <368187@nixpkgs.nixlore.dev>
-References: <368187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opensnitch: fix eval for `services.opensnitch.settings.ProcMonitorMethod` different than default (`ebpf`)
+Date: Fri, 27 Dec 2024 22:05:04 +0000
+Message-ID: <368415.c2564059727@nixpkgs.nixlore.dev>
+In-Reply-To: <368415@nixpkgs.nixlore.dev>
+References: <368415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368187#issuecomment-2564053937
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368415#issuecomment-2564059727
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Testing functions in package 'ltfat':
-
-Integrated test scripts:
-
-                                                                                  [ CPU    /  CLOCK ]
-  ..ctave/octave_packages/ltfat-2.6.0/mulaclab/octave_poly2mask.m  pass    7/7    [ 0.024s /  0.024s]
-
-Fixed test scripts:
-
-                                                        total time (CPU / CLOCK)  [   0.9s /    0.9s]
-```
+Because the ebpf opensnitch kernel module requires `debugfs=on`, opensnitch on ebpf is currently incompatible with the hardened profile. This fix is required to allow using opensnitch with the hardened profile again.

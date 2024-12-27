@@ -1,45 +1,52 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dropbear: 2022.83 -> 2024.86
-Date: Fri, 27 Dec 2024 19:55:04 +0000
-Message-ID: <368627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dropbear: 2022.83 -> 2024.86
+Date: Fri, 27 Dec 2024 19:55:05 +0000
+Message-ID: <368627.patch.f25b22df56b6@nixpkgs.nixlore.dev>
+In-Reply-To: <368627@nixpkgs.nixlore.dev>
+References: <368627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368627/commits/f25b22df56b6272c3e71d82ed01db6121bccfa5c
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux (pkgs, pkgsStatic)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dr/dropbear/package.nix     | 4 ++--
+ pkgs/by-name/dr/dropbear/pass-path.patch | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368627
-base-commit: e45f8499ce642df75a3911aa73a18142a8d14437
+diff --git a/pkgs/by-name/dr/dropbear/package.nix b/pkgs/by-name/dr/dropbear/package.nix
+index 72369b720249..dfcd5539d939 100644
+--- a/pkgs/by-name/dr/dropbear/package.nix
++++ b/pkgs/by-name/dr/dropbear/package.nix
+@@ -20,11 +20,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "dropbear";
+-  version = "2022.83";
++  version = "2024.86";
+ 
+   src = fetchurl {
+     url = "https://matt.ucc.asn.au/dropbear/releases/dropbear-${version}.tar.bz2";
+-    sha256 = "sha256-vFoSH/vJS1FxrV6+Ab5CdG1Qqnl8lUmkY5iUoWdJRDs=";
++    sha256 = "sha256-54k23/w5Xy4NsJkyHWvmWRkJZrmXErVcUw3QoYIuCl4=";
+   };
+ 
+   CFLAGS = lib.pipe (lib.attrNames dflags) [
+diff --git a/pkgs/by-name/dr/dropbear/pass-path.patch b/pkgs/by-name/dr/dropbear/pass-path.patch
+index 6f37d0155744..003e162add65 100644
+--- a/pkgs/by-name/dr/dropbear/pass-path.patch
++++ b/pkgs/by-name/dr/dropbear/pass-path.patch
+@@ -1,7 +1,7 @@
+-diff --git a/svr-chansession.c b/svr-chansession.c
++diff --git a/src/svr-chansession.c b/src/svr-chansession.c
+ index 9ae2e60..2db7598 100644
+---- a/svr-chansession.c
+-+++ b/svr-chansession.c
++--- a/src/svr-chansession.c
+++++ b/src/svr-chansession.c
+ @@ -948,6 +948,8 @@ static void addchildpid(struct ChanSess *chansess, pid_t pid) {
+  static void execchild(const void *user_data) {
+  	const struct ChanSess *chansess = user_data;

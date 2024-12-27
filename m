@@ -1,49 +1,43 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.pydicom: 2.4.4 -> 3.0.1; unbreak
-Date: Fri, 27 Dec 2024 16:39:33 +0000
-Message-ID: <368584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.pylibjpeg: add optional-dependencies
+Date: Fri, 27 Dec 2024 16:39:34 +0000
+Message-ID: <368584.patch.b5b9581eeaaf@nixpkgs.nixlore.dev>
+In-Reply-To: <368584@nixpkgs.nixlore.dev>
+References: <368584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368584/commits/b5b9581eeaaf17f62cc598a5ba820f4da3e50b70
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python312Packages.nibabel: 5.2.1 -> 5.3.2
-
-`nixpkgs-review` will show a lot of failures, but the `pydicom` v3 bump is forced by the numpy 2 switch, which breaks 2.x; some packages depending on `pydicom` have not been updated yet (and others have but additional refactoring is needed, e.g. additional packaging work).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pylibjpeg/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368584
-base-commit: 2c9288a6e426f106e940970d1acafed698553a76
+diff --git a/pkgs/development/python-modules/pylibjpeg/default.nix b/pkgs/development/python-modules/pylibjpeg/default.nix
+index 155b3f1fe8c0..2e253d8d63b3 100644
+--- a/pkgs/development/python-modules/pylibjpeg/default.nix
++++ b/pkgs/development/python-modules/pylibjpeg/default.nix
+@@ -9,6 +9,7 @@
+   pydicom,
+   pylibjpeg-data,
+   pylibjpeg-libjpeg,
++  pylibjpeg-openjpeg,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,6 +30,12 @@ buildPythonPackage rec {
+ 
+   dependencies = [ numpy ];
+ 
++  optional-dependencies = {
++    libjpeg = [ pylibjpeg-libjpeg ];
++    openjpeg = [ pylibjpeg-openjpeg ];
++    #rle = [ pylibjpeg-rle ]; # not in Nixpkgs
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pydicom

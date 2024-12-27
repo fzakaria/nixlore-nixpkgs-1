@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "44100hertz" <44100hertz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_sozu:_0.15.19_=E2=86=92_1.0.2,_init_module?=
-Date: Thu, 19 Dec 2024 01:04:22 +0000
-Message-ID: <318057.closed.1734570262@nixpkgs.nixlore.dev>
-In-Reply-To: <318057@nixpkgs.nixlore.dev>
-References: <318057@nixpkgs.nixlore.dev>
+Subject: Re: vcv-rack: Could not initialize GLFW
+Date: Fri, 27 Dec 2024 03:41:16 +0000
+Message-ID: <318205.c2563281456@nixpkgs.nixlore.dev>
+In-Reply-To: <318205@nixpkgs.nixlore.dev>
+References: <318205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318057
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318205#issuecomment-2563281456
+X-GitHub-Login: 44100hertz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm still having this issue...

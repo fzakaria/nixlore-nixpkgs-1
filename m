@@ -1,17 +1,15 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright-test: Add PLAYWRIGHT_BROWSERS_PATH to build environment
-Date: Fri, 27 Dec 2024 04:46:33 +0000
-Message-ID: <368391.r2523654968@nixpkgs.nixlore.dev>
-In-Reply-To: <368391@nixpkgs.nixlore.dev>
-References: <368391@nixpkgs.nixlore.dev>
+Subject: Re: Color channels swapped in OpenGL applications after upgrade to NixOS 24.11
+Date: Fri, 27 Dec 2024 05:01:41 +0000
+Message-ID: <368424.c2563318497@nixpkgs.nixlore.dev>
+In-Reply-To: <368424@nixpkgs.nixlore.dev>
+References: <368424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368391#pullrequestreview-2523654968
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368424#issuecomment-2563318497
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we still need  ` --set-default PLAYWRIGHT_BROWSERS_PATH "${playwright-core.passthru.browsers}"` in makeWrapper?
-
-Also the python library needs the same changes.
+If this is the upstream issue I think it is, it should be fixed in Mesa 24.2.8, which should be making it into the next staging-24.11 cycle.

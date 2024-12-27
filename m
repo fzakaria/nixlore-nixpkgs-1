@@ -1,39 +1,17 @@
-From: "Andrew Bruce" <me@andrewbruce.net>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: 0.38.0 -> 0.38.1
-Date: Fri, 27 Dec 2024 16:29:24 +0000
-Message-ID: <368580.patch.9143f62a0047@nixpkgs.nixlore.dev>
-In-Reply-To: <368580@nixpkgs.nixlore.dev>
-References: <368580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coredns: 1.11.3 -> 1.12.0
+Date: Fri, 27 Dec 2024 16:31:53 +0000
+Message-ID: <368581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368580/commits/9143f62a0047fdd941aedb9ac17e67dbcae49ebd
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368581
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/kitty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/coredns/coredns/releases/tag/v1.12.0
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-index 2bde298a7faf..dee1115cb404 100644
---- a/pkgs/applications/terminal-emulators/kitty/default.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/default.nix
-@@ -35,14 +35,14 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.38.0";
-+  version = "0.38.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XURoUYo0Nejcfi49s9AlyoG5fpE0/mjMke2UWG8lUiA=";
-+    hash = "sha256-0M4Bvhh3j9vPedE/d+8zaiZdET4mXcrSNUgLllhaPJw=";
-   };
- 
-   goModules = (buildGo123Module {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368581
+base-commit: eda595acd85d7c8607994d3517a92fcb9211a5cd

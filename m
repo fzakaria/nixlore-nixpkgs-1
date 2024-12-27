@@ -1,15 +1,15 @@
-From: "FloralExMachina" <FloralExMachina@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: alsa-store.service crashes because `/var/lib/alsa/asound.state` does not exist
-Date: Thu, 26 Dec 2024 03:00:39 +0000
-Message-ID: <319809.c2562103441@nixpkgs.nixlore.dev>
-In-Reply-To: <319809@nixpkgs.nixlore.dev>
-References: <319809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Mobroute, Mobsql, Transito: init at 0.5.0
+Date: Fri, 27 Dec 2024 16:55:26 +0000
+Message-ID: <319598.c2563871282@nixpkgs.nixlore.dev>
+In-Reply-To: <319598@nixpkgs.nixlore.dev>
+References: <319598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319809#issuecomment-2562103441
-X-GitHub-Login: FloralExMachina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319598#issuecomment-2563871282
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently fixed this by running `sudo alsactl store --ignore` manually and restarted the service
+@FliegendeWurst, please direct your attention to GH-335613.

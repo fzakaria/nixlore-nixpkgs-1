@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexical: 0.7.1 -> 0.7.2
-Date: Fri, 27 Dec 2024 16:08:04 +0000
-Message-ID: <368500.merged.1735315684@nixpkgs.nixlore.dev>
-In-Reply-To: <368500@nixpkgs.nixlore.dev>
-References: <368500@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: folly 2024.11.18 (and therefore watchman) stopped compiling on darwin
+Date: Fri, 27 Dec 2024 16:13:23 +0000
+Message-ID: <368501.c2563840233@nixpkgs.nixlore.dev>
+In-Reply-To: <368501@nixpkgs.nixlore.dev>
+References: <368501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368500
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368501#issuecomment-2563840233
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e4fc99f1f3c5f680de697a8e95c6b57485e8f5d.
+Fixed by https://github.com/NixOS/nixpkgs/pull/368576.

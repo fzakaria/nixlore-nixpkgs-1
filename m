@@ -1,31 +1,24 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
-Date: Fri, 27 Dec 2024 09:59:31 +0000
-Message-ID: <368404.rc1898409148@nixpkgs.nixlore.dev>
-In-Reply-To: <368404.rc1898402912@nixpkgs.nixlore.dev>
-References: <368404@nixpkgs.nixlore.dev> <368404.rc1898402912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pgpy: fix build
+Date: Fri, 27 Dec 2024 10:00:54 +0000
+Message-ID: <368110.rc1898409831@nixpkgs.nixlore.dev>
+In-Reply-To: <368110.rc1898385155@nixpkgs.nixlore.dev>
+References: <368110@nixpkgs.nixlore.dev> <368110.rc1898385155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898409148
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110#discussion_r1898409831
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +  zlib,
-> +}:
-> +let
-> +  # Ghostty needs to be built with --release=fast, --release=debug and
-> +  # --release=safe enable too many runtime safety checks.
-> +  zig_hook = zig_0_13.hook.overrideAttrs {
-> +    zig_default_flags = "-Dcpu=baseline -Doptimize=ReleaseFast --color off";
-> +  };
+> diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
+> @@ -7,6 +7,7 @@
+>    pyasn1,
+>    cryptography,
+>    pytestCheckHook,
+> +  standard-imghdr,
 
-The debug builds are intended only for developers and are *insanely* slow (like, slower by *a hundredfold*, and there's a banner warning you that it's in debug mode and performance is going to be absolutely terrible). 
+That patch is so small that it seems like a winning option to me. (PR 443)
 
-The merit of offering a ReleaseSafe build is debatable but currently there's a lot of sanity checks in ReleaseSafe that also grind performance to a halt. Maybe we should disable some of them for ReleaseSafe, but that's a decision for later.
-
-TL;DR ReleaseFast is the only option as of now that offers any reasonable performance.
+Distutils is just too widely used it will take a while to remove. Imhdr is old and unmaintained so should only be added when it's the least effort required option

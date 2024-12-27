@@ -1,32 +1,20 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ctypes-foreign: fix build with gcc-14
-Date: Fri, 27 Dec 2024 18:30:50 +0000
-Message-ID: <368607.patch.5c6e2c0a905d@nixpkgs.nixlore.dev>
-In-Reply-To: <368607@nixpkgs.nixlore.dev>
-References: <368607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dotnetCorePackages.dotnet_{8,9}.vmr: switch CDN URL
+Date: Fri, 27 Dec 2024 18:30:57 +0000
+Message-ID: <368608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368607/commits/5c6e2c0a905d7a2fa483fdee625c44f034e3f8d6
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ctypes/foreign.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #367825.
 
-diff --git a/pkgs/development/ocaml-modules/ctypes/foreign.nix b/pkgs/development/ocaml-modules/ctypes/foreign.nix
-index 1e082bff94dc..cb8f454e0e0c 100644
---- a/pkgs/development/ocaml-modules/ctypes/foreign.nix
-+++ b/pkgs/development/ocaml-modules/ctypes/foreign.nix
-@@ -24,6 +24,9 @@ buildDunePackage rec {
-     lwt
-   ];
- 
-+  # Fix build with gcc 14
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+
-   meta = ctypes.meta // {
-     description = "Dynamic access to foreign C libraries using Ctypes";
-   };
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368608
+base-commit: 53a28725caec02f5c3f99e383d6de0f040502b84

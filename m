@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.hatchling: 1.26.1 -> 1.27.0; hatch: 1.13.0 -> 1.14.0
-Date: Fri, 27 Dec 2024 23:41:10 +0000
-Message-ID: <367901.c2564094608@nixpkgs.nixlore.dev>
-In-Reply-To: <367901@nixpkgs.nixlore.dev>
-References: <367901@nixpkgs.nixlore.dev>
+Subject: Re: `triton-llvm-19.1.0` build failure on x86_64-linux as of `3b01f602`
+Date: Fri, 27 Dec 2024 23:47:46 +0000
+Message-ID: <367784.closed.1735343266@nixpkgs.nixlore.dev>
+In-Reply-To: <367784@nixpkgs.nixlore.dev>
+References: <367784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367901#issuecomment-2564094608
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367784
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hatch` is still failing, but it is not a regression from this PR.
+Closed as not planned.

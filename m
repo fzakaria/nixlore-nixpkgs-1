@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-gmmlib: 22.5.5 -> 22.6.0
-Date: Fri, 27 Dec 2024 08:46:04 +0000
-Message-ID: <368506.patch.0f25d2b50670@nixpkgs.nixlore.dev>
-In-Reply-To: <368506@nixpkgs.nixlore.dev>
-References: <368506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad: fix build
+Date: Fri, 27 Dec 2024 08:48:26 +0000
+Message-ID: <368477.rc1898368737@nixpkgs.nixlore.dev>
+In-Reply-To: <368477.rc1898282229@nixpkgs.nixlore.dev>
+References: <368477@nixpkgs.nixlore.dev> <368477.rc1898282229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368506/commits/0f25d2b50670ca57c5eaa92203324cfe92bc7bdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368477#discussion_r1898368737
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-gmmlib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/openscad/default.nix b/pkgs/applications/graphics/openscad/default.nix
+> @@ -64,6 +64,11 @@ mkDerivation rec {
+>      })
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace src/FileModule.cc \
+> +      --replace-fail 'fs::is_regular' 'fs::is_regular_file'
 
-diff --git a/pkgs/by-name/in/intel-gmmlib/package.nix b/pkgs/by-name/in/intel-gmmlib/package.nix
-index 240f641bc908..d0db954fe51d 100644
---- a/pkgs/by-name/in/intel-gmmlib/package.nix
-+++ b/pkgs/by-name/in/intel-gmmlib/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-gmmlib";
--  version = "22.5.5";
-+  version = "22.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "gmmlib";
-     rev = "intel-gmmlib-${version}";
--    hash = "sha256-F8e9FzEn6A7U8lyso5YDhWaB+S5M45HRvj95AyteovQ=";
-+    hash = "sha256-3A5bTrRIm7ZOz2Si8u2GSDr5vIOr9NOaMRu0PbqZAIs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+> > this seems like it might cause an issue if the file Is changed to use fs::is_regular_file
+> 
+> Yes, but (1) it'll still cause a build time failure and (2) upstream already fixed this so on the next update using --replace-fail will fail at build time (good) unlike sed (bad).
+
+I guess we can agree to disagree on this one.

@@ -1,36 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: octavePackages.ltfat (darwin)
-Date: Fri, 27 Dec 2024 11:24:44 +0000
-Message-ID: <368187.c2563601215@nixpkgs.nixlore.dev>
-In-Reply-To: <368187@nixpkgs.nixlore.dev>
-References: <368187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Fri, 27 Dec 2024 11:33:32 +0000
+Message-ID: <368404.c2563607685@nixpkgs.nixlore.dev>
+In-Reply-To: <368404@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368187#issuecomment-2563601215
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#issuecomment-2563607685
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, adding `-L$(shell $(MKOCTFILE) -p OCTLIBDIR)` to `LDFLAGS` in `Makefile_unix` fixes it
-> 
-> ```shell
-> bash-5.2$ ls `mkoctfile -p LIBDIR`
-> octave	pkgconfig
-> bash-5.2$ ls `mkoctfile -p OCTLIBDIR`
-> liboctave.11.dylib  liboctave.dylib  liboctave.la  liboctinterp.12.dylib  liboctinterp.dylib  liboctinterp.la  oct  site
-> ```
-> 
-> Maybe the layout is different on linux? weird. Not sure whether this would be considered an upstream issue
+If one is that eager to test it (like me 😉), just copy the two nix files to your own config and build the package yourself. 😁
+For me, that's: https://github.com/pbek/nixcfg/tree/main/apps/ghostty
+I also added some theming: https://github.com/pbek/nixcfg/blob/7dca177846233172665331b17df55802020600a8/modules/mixins/ghostty.nix#L16-L40
 
-I think because octave is compiled with `--enable-link-all-dependencies` on darwin -- which seems like it was the default but then reverted https://github.com/gnu-octave/octave/commit/d4479bd8aef35911e07851ef3aee89ef3954604b so perhaps it should also be removed for nixpkgs?
-
-https://savannah.gnu.org/bugs/?55367
-
-says that home-brew used the flag too but it looks like they removed it:
-https://github.com/Homebrew/homebrew-core/blob/f2f1efa3bf01f48abf86a27a203b3b3b99739733/Formula/o/octave.rb#L86-L108
-
-
-here's where it was added to nixpkgs: https://github.com/NixOS/nixpkgs/pull/83185 (when macOS support added)
-
-flag removed from hombrew https://github.com/Homebrew/homebrew-core/commit/a01651b19e4babace008b7dd94899807f1818116
+Don't forget to do a `infocmp -x | ssh YOUR-SERVER -- tic -x -` when you want to SSH into a server with it (see https://ghostty.org/docs/help/terminfo).

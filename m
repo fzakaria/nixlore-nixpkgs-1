@@ -1,29 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
-Date: Fri, 27 Dec 2024 00:46:06 +0000
-Message-ID: <368404.rc1898163270@nixpkgs.nixlore.dev>
-In-Reply-To: <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
-References: <368404@nixpkgs.nixlore.dev> <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate fetchgit `rev = "refs/tags/..."` to `tag`
+Date: Fri, 27 Dec 2024 00:46:32 +0000
+Message-ID: <368177.c2563200120@nixpkgs.nixlore.dev>
+In-Reply-To: <368177@nixpkgs.nixlore.dev>
+References: <368177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898163270
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368177#issuecomment-2563200120
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +  buildInputs = [
-> +    bzip2
-> +    expat
-> +    fontconfig
-> +    freetype
-> +    glib
-> +    gsettings-desktop-schemas
-> +    gtk4
-
-```suggestion
-```
-glib and gtk4 are already pulled in by wrapGAppsHook4. Pretty sure gsettings-desktop-schemas isn't required here either, but correct me if i'm wrong
+A new concern just struck me: the `rev = ...;` line usually sits right next to the FOD hashes, which makes this migration likely to cause merge conflicts with open bump PRs and bumps in staging. This could wreak havoc on the periodic `master->staging{,-next}` merges if we do a complete treewide

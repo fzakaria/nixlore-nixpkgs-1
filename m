@@ -1,15 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: uotantoolboxnt
-Date: Fri, 27 Dec 2024 09:03:34 +0000
-Message-ID: <367969.c2563483849@nixpkgs.nixlore.dev>
-In-Reply-To: <367969@nixpkgs.nixlore.dev>
-References: <367969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: build the grpc gem with gcc13
+Date: Fri, 27 Dec 2024 09:12:11 +0000
+Message-ID: <367707.c2563491064@nixpkgs.nixlore.dev>
+In-Reply-To: <367707@nixpkgs.nixlore.dev>
+References: <367707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367969#issuecomment-2563483849
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367707#issuecomment-2563491064
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It requires Avalonia 11.2.0-rc-2 and above
+So maybe we just demote aarch64?  https://github.com/NixOS/nixpkgs/pull/368509

@@ -1,18 +1,29 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_wluma:_4.5.1_=E2=86=92_4.6.0?=
-Date: Fri, 27 Dec 2024 16:49:35 +0000
-Message-ID: <368586.c2563867297@nixpkgs.nixlore.dev>
-In-Reply-To: <368586@nixpkgs.nixlore.dev>
-References: <368586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.38.0 -> 0.38.1
+Date: Fri, 27 Dec 2024 16:59:02 +0000
+Message-ID: <368580.c2563874051@nixpkgs.nixlore.dev>
+In-Reply-To: <368580@nixpkgs.nixlore.dev>
+References: <368580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368586#issuecomment-2563867297
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368580#issuecomment-2563874051
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Future reference for testing,
-This version build was very resource intensive and Boiled my laptop up to 93°C,
-running for almost 20 mins (was watching squid game 2)
-So only test it in your free time..
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368580`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo

@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] nextcloud: updates
-Date: Fri, 27 Dec 2024 08:09:09 +0000
-Message-ID: <368423.merged.1735286949@nixpkgs.nixlore.dev>
-In-Reply-To: <368423@nixpkgs.nixlore.dev>
-References: <368423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerogramme: unbroken
+Date: Fri, 27 Dec 2024 08:14:02 +0000
+Message-ID: <368128.c2563443024@nixpkgs.nixlore.dev>
+In-Reply-To: <368128@nixpkgs.nixlore.dev>
+References: <368128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368423
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368128#issuecomment-2563443024
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 31ac92f9628682b294026f0860e14587a09ffb4b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5009

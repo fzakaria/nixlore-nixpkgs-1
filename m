@@ -1,15 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distribution: 3.0.0-rc.1 -> 3.0.0-rc.2
-Date: Fri, 27 Dec 2024 18:52:57 +0000
-Message-ID: <366219.merged.1735325577@nixpkgs.nixlore.dev>
-In-Reply-To: <366219@nixpkgs.nixlore.dev>
-References: <366219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lammps: Use cudaPackages.backendStdenv if needed
+Date: Fri, 27 Dec 2024 19:06:05 +0000
+Message-ID: <366528.rc1898675370@nixpkgs.nixlore.dev>
+In-Reply-To: <366528.rc1897861164@nixpkgs.nixlore.dev>
+References: <366528@nixpkgs.nixlore.dev> <366528.rc1897861164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366219
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366528#discussion_r1898675370
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 831ec770471104081922bf82ab077162ea22c6d9.
+> diff --git a/pkgs/by-name/la/lammps/package.nix b/pkgs/by-name/la/lammps/package.nix
+> @@ -44,9 +45,22 @@
+> [...]
+>  }:
+>  
+> -stdenv.mkDerivation (finalAttrs: {
+> +let
+> +  # Ease adding CUDA support. See:
+> +  # https://github.com/lammps/lammps/issues/4420
+> +  stdenv' =
+> +    if overrideStdenv && (config.cudaSupport || ((extraCmakeFlags.GPU_API or "") == "cuda")) then
+
+I think understand the problem. However, if the config is too complex and if the intention is to configure it externally via `extraCmakeFlags`, I am non sure `overrideStdenv` is even needed here.
+I that case you could override it accordingly and have more transparency:
+```
+lammps.override {
+  stdenv = cudaPackages.backendStdenv;
+  extraCmakeFlags.GPU_API = "cuda";
+  <+ what else needs to be overriden>
+}
+```

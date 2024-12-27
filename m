@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factoriolab: 3.8.5 -> 3.8.9
-Date: Fri, 27 Dec 2024 14:37:36 +0000
-Message-ID: <367628.merged.1735310256@nixpkgs.nixlore.dev>
-In-Reply-To: <367628@nixpkgs.nixlore.dev>
-References: <367628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtfm: drop
+Date: Fri, 27 Dec 2024 14:42:24 +0000
+Message-ID: <367995.c2563765170@nixpkgs.nixlore.dev>
+In-Reply-To: <367995@nixpkgs.nixlore.dev>
+References: <367995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367628
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367995#issuecomment-2563765170
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a825f65c06b648b0c49f49b44993adc6402ae6ba.
+Looks like the `rtfm` program additionally has documentation for Crystal whereas `biblioteca` is focused on GNOME

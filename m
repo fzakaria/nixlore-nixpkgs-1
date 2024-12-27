@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: choose automatically quictl when building with http3
-Date: Fri, 27 Dec 2024 18:20:14 +0000
-Message-ID: <351864.merged.1735323614@nixpkgs.nixlore.dev>
-In-Reply-To: <351864@nixpkgs.nixlore.dev>
-References: <351864@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgs.pulumi
+Date: Fri, 27 Dec 2024 23:06:51 +0000
+Message-ID: <351955.c2564082086@nixpkgs.nixlore.dev>
+In-Reply-To: <351955@nixpkgs.nixlore.dev>
+References: <351955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351864
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351955#issuecomment-2564082086
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd366762095e28edbe93a83fe0c1c4d93a0bb7d8.
+I know how to make `pkgs.pulumi` build again (see comments in #363539) but to be honest I'm too confused about how pulumi is meant to be used in NixOS to submit a PR. There's `pulumi.withPackages`, there's `pulumi-bin`, and there's pulumi-related packages in the Python package set (and possibly other languages, I only use Python). When I get pulumi working locally, it's usually with a venv and feels like a hack. What's the "intended" usage of all this stuff?

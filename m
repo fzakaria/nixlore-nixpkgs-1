@@ -1,43 +1,33 @@
-From: "Jennifer Graul" <jgraul@relaix.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/librenms: enable optimizations and view-cache
-Date: Fri, 27 Dec 2024 09:03:33 +0000
-Message-ID: <368508.patch.884cf43329d0@nixpkgs.nixlore.dev>
-In-Reply-To: <368508@nixpkgs.nixlore.dev>
-References: <368508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.gitlab: do not block nixos-unstable on aarch64
+Date: Fri, 27 Dec 2024 09:10:20 +0000
+Message-ID: <368509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368508/commits/884cf43329d01814aae1b75a2414918b9bd0ad17
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368509
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables optimizations and view cache for the librenms module.
-Optimizations and view cache are both regenerated with each package
-update.
+gitlab (or its test) commonly needs work to keep succeeding, and currently I fail to see energy to keep it in sufficient shape for aarch64 to remain a channel blocker.  (x86_64 still will be)
 
-(cherry picked from commit 6abc69d2cf9086e572b34e0803e84baff4ee4f46)
+## Things done
+
+_Most of the usual checklist doesn't apply here._
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/monitoring/librenms.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
-index 5275d61ecbdf..6e7b5b3de4c8 100644
---- a/nixos/modules/services/monitoring/librenms.nix
-+++ b/nixos/modules/services/monitoring/librenms.nix
-@@ -603,10 +603,14 @@ in
-         ''
-       )
-       + ''
--        # clear cache after update
-+        # clear cache after update and regenerate optimizations
-         OLD_VERSION=$(cat ${cfg.dataDir}/version)
-         if [[ $OLD_VERSION != "${package.version}" ]]; then
-           rm -r ${cfg.dataDir}/cache/*
-+          ${artisanWrapper}/bin/librenms-artisan view:clear
-+          ${artisanWrapper}/bin/librenms-artisan optimize:clear
-+          ${artisanWrapper}/bin/librenms-artisan view:cache
-+          ${artisanWrapper}/bin/librenms-artisan optimize
-           echo "${package.version}" > ${cfg.dataDir}/version
-         fi
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368509
+base-commit: 3c14d26ee9537a565151e7c8518d8555db4c09c7

@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "punkeel" <punkeel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hspell: remove build perl from runtime closure
-Date: Mon, 18 Nov 2024 23:06:23 +0000
-Message-ID: <263182.merged.1731971183@nixpkgs.nixlore.dev>
-In-Reply-To: <263182@nixpkgs.nixlore.dev>
-References: <263182@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Label Studio
+Date: Fri, 27 Dec 2024 16:00:51 +0000
+Message-ID: <263060.c2563830411@nixpkgs.nixlore.dev>
+In-Reply-To: <263060@nixpkgs.nixlore.dev>
+References: <263060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263182
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263060#issuecomment-2563830411
+X-GitHub-Login: punkeel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b329f8050d026fa3490d21af1b5c58cf13b384.
+dupe of #304914

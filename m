@@ -1,15 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nixos-rebuild-install-bootloader: fix build on hydra
-Date: Fri, 27 Dec 2024 12:43:26 +0000
-Message-ID: <336819.c2563667277@nixpkgs.nixlore.dev>
-In-Reply-To: <336819@nixpkgs.nixlore.dev>
-References: <336819@nixpkgs.nixlore.dev>
+Subject: Re: Fcitx5 shows blank emoji on Plasma6
+Date: Fri, 27 Dec 2024 14:18:51 +0000
+Message-ID: <336989.c2563745967@nixpkgs.nixlore.dev>
+In-Reply-To: <336989@nixpkgs.nixlore.dev>
+References: <336989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336819#issuecomment-2563667277
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336989#issuecomment-2563745967
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if the list could be generated automatically, otherwise any change to NixOS could potentially break the test, right?
+```nix
+  fonts.fontconfig.localConf = ''
+    <match target="font">
+      <test name="family" qual="first">
+        <string>Noto Color Emoji</string>
+      </test>
+      <edit name="antialias" mode="assign">
+        <bool>false</bool>
+      </edit>
+    </match>
+  '';
+```
+I encounter the problem too. The code will probably solve your problem. It disables antialias, which emoji doesn't support.
+See this [Arch Wiki Page](https://wiki.archlinux.org/title/Fcitx5#Emoji_show_abnormally_in_the_candidate_box) for more details.

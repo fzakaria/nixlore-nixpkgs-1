@@ -1,34 +1,49 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] grandperspective: add DimitarNestorov to maintainers
-Date: Fri, 27 Dec 2024 18:21:15 +0000
-Message-ID: <368605.patch.0bc3a8936d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] grandperspective: remove `with lib;`
+Date: Fri, 27 Dec 2024 18:21:16 +0000
+Message-ID: <368605.patch.0cb7e95fcf07@nixpkgs.nixlore.dev>
 In-Reply-To: <368605@nixpkgs.nixlore.dev>
 References: <368605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368605/commits/0bc3a8936d4433b16fae50f04a908aa5d107b748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368605/commits/0cb7e95fcf0762aaf68cd41fb6ce52d9cde5f691
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grandperspective/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/gr/grandperspective/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/gr/grandperspective/package.nix b/pkgs/by-name/gr/grandperspective/package.nix
-index 4c2e2c098926..d33d9b1a56d9 100644
+index d33d9b1a56d9..6a9f812a12fe 100644
 --- a/pkgs/by-name/gr/grandperspective/package.nix
 +++ b/pkgs/by-name/gr/grandperspective/package.nix
-@@ -61,7 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+   });
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open-source macOS application to analyze disk usage";
+     longDescription = ''
+       GrandPerspective is a small utility application for macOS that graphically shows the disk usage within a file
+@@ -59,13 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     mainProgram = "grandperspective";
      homepage = "https://grandperspectiv.sourceforge.net";
-     license = licenses.gpl2Only;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [ eliandoran ];
-+    maintainers = with maintainers; [
-+      eliandoran
-+      DimitarNestorov
-+    ];
-     platforms = platforms.darwin;
+-    license = licenses.gpl2Only;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl2Only;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = with lib.maintainers; [
+       eliandoran
+       DimitarNestorov
+     ];
+-    platforms = platforms.darwin;
++    platforms = lib.platforms.darwin;
    };
  
+ })

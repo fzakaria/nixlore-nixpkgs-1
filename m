@@ -1,15 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3_4_{8_5,8,11,12}: fix clang-19 build
-Date: Fri, 27 Dec 2024 19:24:19 +0000
-Message-ID: <368333.c2563970485@nixpkgs.nixlore.dev>
-In-Reply-To: <368333@nixpkgs.nixlore.dev>
-References: <368333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Fri, 27 Dec 2024 19:28:13 +0000
+Message-ID: <368404.c2563972883@nixpkgs.nixlore.dev>
+In-Reply-To: <368404@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368333#issuecomment-2563970485
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#issuecomment-2563972883
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will conflict with #327052 though we should still add the patches there.
+> Imo this is good enough to merge, I'm sure given the popularity of ghostty further improvements will happen in follow-up prs.
+
+I agree. I plan to merge this shortly if there is no opposition.
+
+@jcollie can you fix the formatting issue please ?

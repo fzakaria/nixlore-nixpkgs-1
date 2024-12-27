@@ -1,33 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_6_1: 6.1.121 -> 6.1.122
-Date: Fri, 27 Dec 2024 20:08:38 +0000
-Message-ID: <368634.patch.30a99d46e872@nixpkgs.nixlore.dev>
-In-Reply-To: <368634@nixpkgs.nixlore.dev>
-References: <368634@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pam_ssh_agent_auth
+Date: Fri, 27 Dec 2024 20:08:56 +0000
+Message-ID: <368603.c2564000182@nixpkgs.nixlore.dev>
+In-Reply-To: <368603@nixpkgs.nixlore.dev>
+References: <368603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368634/commits/30a99d46e872611a84745ecd52bc67ab970e58f9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368603#issuecomment-2564000182
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oops. I bisected this to 2113dc2020181400045527fac221a30d42100a64 yesterday, but forgot to make an issue for it.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 3e7d3932982d..3b5c5feea1b5 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -4,8 +4,8 @@
-         "hash": "sha256:0ca986ycx3k69j1km1j4fyjh0d1wvxnyx1fzlb52g930r1jymp39"
-     },
-     "6.1": {
--        "version": "6.1.121",
--        "hash": "sha256:0hrv9l2m4yqhh6cwr8xj9jvx8y3sfwmd394g0f2iawrgc3d1dg6x"
-+        "version": "6.1.122",
-+        "hash": "sha256:0l3frvlzpl23f9j1vjm2y29d1ppv0ynq40h695i7w2qhh2rw14p8"
-     },
-     "5.15": {
-         "version": "5.15.175",
+FWIW, Debian appears to already have a patch for this in sid:
+
+https://sources.debian.org/src/pam-ssh-agent-auth/0.10.3-11/debian/patches/1000-gcc-14.patch/

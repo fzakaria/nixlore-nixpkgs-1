@@ -1,40 +1,56 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] grandperspective: 3.4.2 -> 3.5.1
-Date: Fri, 27 Dec 2024 18:21:13 +0000
-Message-ID: <368605.patch.f6d6becd5765@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] grandperspective: add update script
+Date: Fri, 27 Dec 2024 18:21:14 +0000
+Message-ID: <368605.patch.c9ac7e44aafb@nixpkgs.nixlore.dev>
 In-Reply-To: <368605@nixpkgs.nixlore.dev>
 References: <368605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368605/commits/f6d6becd5765eed64f338f33cc79b37480402085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368605/commits/c9ac7e44aafbc42dbbf2f888e79884d0c1d82d2c
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grandperspective/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gr/grandperspective/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/by-name/gr/grandperspective/package.nix b/pkgs/by-name/gr/grandperspective/package.nix
-index 3c56cfb8bb29..b444e18b4ef6 100644
+index b444e18b4ef6..4c2e2c098926 100644
 --- a/pkgs/by-name/gr/grandperspective/package.nix
 +++ b/pkgs/by-name/gr/grandperspective/package.nix
-@@ -7,7 +7,7 @@
+@@ -4,6 +4,11 @@
+   fetchurl,
+   undmg,
+   makeWrapper,
++  writeShellApplication,
++  curl,
++  cacert,
++  gnugrep,
++  common-updater-scripts,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
--  version = "3.4.2";
-+  version = "3.5.1";
-   pname = "grandperspective";
+@@ -29,6 +34,21 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper "$out/Applications/GrandPerspective.app/Contents/MacOS/GrandPerspective" "$out/bin/grandperspective"
+   '';
  
-   src = fetchurl {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "mirror://sourceforge/grandperspectiv/GrandPerspective-${
-       lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-     }.dmg";
--    hash = "sha256-ZgyBeQCoixLGCFS8+UFoMilvtswplEC8MzK3BE4ocDg=";
-+    hash = "sha256-ZD6XUtsbwxHe3MYdCH9I/pYBCGgilPhhbYQChr0wCj4=";
-   };
- 
-   sourceRoot = "GrandPerspective.app";
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "grandperspective-update-script";
++    runtimeInputs = [
++      curl
++      cacert
++      gnugrep
++      common-updater-scripts
++    ];
++    text = ''
++      url="https://sourceforge.net/p/grandperspectiv/documentation/ci/master/tree/CHANGES.txt?format=raw"
++      version=$(curl -s "$url" | grep -oP 'Version \K[0-9.]+(?=,)' | head -n 1)
++      update-source-version grandperspective "$version"
++    '';
++  });
++
+   meta = with lib; {
+     description = "Open-source macOS application to analyze disk usage";
+     longDescription = ''

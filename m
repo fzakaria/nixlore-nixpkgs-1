@@ -1,43 +1,72 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "turtton" <turtton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pynordpool: 0.2.3 -> 0.2.4
-Date: Fri, 27 Dec 2024 12:24:18 +0000
-Message-ID: <368529.patch.0dc79dda75c0@nixpkgs.nixlore.dev>
-In-Reply-To: <368529@nixpkgs.nixlore.dev>
-References: <368529@nixpkgs.nixlore.dev>
+Subject: Build failure: libskk
+Date: Fri, 27 Dec 2024 12:25:24 +0000
+Message-ID: <368530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368529/commits/0dc79dda75c0cfb314daabd288f8385788665138
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368530
+X-GitHub-Login: turtton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gjohansson-ST/pynordpool/compare/refs/tags/v0.2.3...v0.2.4
+## Steps To Reproduce
 
-Changelog: https://github.com/gjohansson-ST/pynordpool/releases/tag/v0.2.4
+Steps to reproduce the behavior:
+
+1. build *libskk* on `nixpkgs-unstable`
+
+## Build log
+
+Build Log
+```
+candidate-list.c: In function 'skk_candidate_list_get_type':
+/nix/store/y8fxzs8srzd6d74a85zbpssjr8wkj9q4-glib-2.82.1-dev/include/glib-2.0/glib/gmessages.h:671:16: error: returning 'void *' from a function with return type 'gboolean' {aka 'int'} makes integer from pointer without a cast [-Wint-conversion]
+  671 |         return (val); \
+      |
+```
+## Additional context
+
+I tried to detect root cause using `git bisect` and git showed 880ce64860235b645eaed12c0ebbc8f13b7eea5a, but I could not unserstand the relation of this commit.
+
+Tried commands
+```shell
+git clone --shallow-since "2024/12/17" --branch nixpkgs-unstable git@github.com:NixOS/nixpkgs.git libskk-search
+cd libskk-search
+git bisect start
+git bisect bad
+git bisect good 4989a246d7a390a859852baddb1013f825435cee
+nix-build . -A libskk
+...
+```
+Also I used `nix-tree` to search dependencies
+`nix run nixpkgs#nix-tree -- --derivation /nix/store/wkrkfk8kcxbsq16mlyfazmsgjkw8kycj-libskk-1.0.5.drv`
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63-xanmod1, NixOS, 25.05 (Warbler), 25.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+## Notify maintainers
+
+@yadokani389 @midchildan @natsukium
+
+Original maintainer account(yuriaisaka) looks removed from github
+
 ---
- pkgs/development/python-modules/pynordpool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynordpool/default.nix b/pkgs/development/python-modules/pynordpool/default.nix
-index 3b2f0d6b51a0..38246ac14072 100644
---- a/pkgs/development/python-modules/pynordpool/default.nix
-+++ b/pkgs/development/python-modules/pynordpool/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pynordpool";
--  version = "0.2.3";
-+  version = "0.2.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "gjohansson-ST";
-     repo = "pynordpool";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QNPq2KKUDgxf2VQ/O+/dywLY6RcHfU2RaC2sohjVmaI=";
-+    hash = "sha256-OGCVNVFbJfhjNKKpLRUvZIj7ZIYz/IVlt9xEPJb5W8E=";
-   };
- 
-   build-system = [ poetry-core ];
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368530

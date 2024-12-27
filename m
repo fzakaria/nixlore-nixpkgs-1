@@ -1,84 +1,20 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdm: 2.19.3 -> 2.22.1
-Date: Fri, 27 Dec 2024 14:18:58 +0000
-Message-ID: <368557.patch.5306088e5d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <368557@nixpkgs.nixlore.dev>
-References: <368557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ente-auth: 4.1.6 -> 4.2.1
+Date: Fri, 27 Dec 2024 14:26:21 +0000
+Message-ID: <368558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368557/commits/5306088e5d1dc6437c81866f4f15a23272564556
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368558
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/pd/pdm/package.nix | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #367587.
 
-diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
-index 88b026cb4564..800e8f457e31 100644
---- a/pkgs/by-name/pd/pdm/package.nix
-+++ b/pkgs/by-name/pd/pdm/package.nix
-@@ -8,31 +8,45 @@
-   pdm,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    self = python;
-+    packageOverrides = _: super: {
-+      resolvelib = super.resolvelib.overridePythonAttrs (old: rec {
-+        version = "1.1.0";
-+        src = old.src.override {
-+          rev = version;
-+          hash = "sha256-UBdgFN+fvbjz+rp8+rog8FW2jwO/jCfUPV7UehJKiV8=";
-+        };
-+      });
-+    };
-+  };
-+in
-+python.pkgs.buildPythonApplication rec {
-   pname = "pdm";
--  version = "2.19.3";
-+  version = "2.22.1";
-   pyproject = true;
- 
--  disabled = python3.pkgs.pythonOlder "3.8";
-+  disabled = python.pkgs.pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xgwIPHlTtmgCNN4R6/BJsqmI9hbA0wFAiq4YCa+r/UM=";
-+    hash = "sha256-khAS/OpuvZTJGh9/lIGtKONajIonCwc/M9D9lSwzFvw=";
-   };
- 
-   pythonRelaxDeps = [ "hishel" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  build-system = with python3.pkgs; [
-+  build-system = with python.pkgs; [
-     pdm-backend
-     pdm-build-locked
-   ];
- 
-   dependencies =
--    with python3.pkgs;
-+    with python.pkgs;
-     [
-       blinker
-       dep-logic
-@@ -74,7 +88,7 @@ python3.pkgs.buildPythonApplication rec {
-     unset PDM_LOG_DIR
-   '';
- 
--  nativeCheckInputs = with python3.pkgs; [
-+  nativeCheckInputs = with python.pkgs; [
-     first
-     pytestCheckHook
-     pytest-mock
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368558
+base-commit: 3f02dc2866b6a8f2f5ecde6a7632bb3aa82b26a3

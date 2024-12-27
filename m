@@ -1,15 +1,16 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librenms: generate i18n files
-Date: Fri, 27 Dec 2024 08:49:58 +0000
-Message-ID: <367646.c2563472298@nixpkgs.nixlore.dev>
-In-Reply-To: <367646@nixpkgs.nixlore.dev>
-References: <367646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/librenms: enable optimizations and view-cache
+Date: Fri, 27 Dec 2024 09:03:32 +0000
+Message-ID: <367679.c2563483831@nixpkgs.nixlore.dev>
+In-Reply-To: <367679@nixpkgs.nixlore.dev>
+References: <367679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367646#issuecomment-2563472298
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367679#issuecomment-2563483831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, since the VM-Test was broken on ofborg too (also because of syslinux).
+Successfully created backport PR for `release-24.11`:
+- #368508

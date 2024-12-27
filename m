@@ -1,33 +1,55 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: fix build with gcc14
-Date: Fri, 27 Dec 2024 20:58:40 +0000
-Message-ID: <368612.rc1898711724@nixpkgs.nixlore.dev>
-In-Reply-To: <368612.rc1898697756@nixpkgs.nixlore.dev>
-References: <368612@nixpkgs.nixlore.dev> <368612.rc1898697756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.debugpy: fix hash due to .gitattributes
+Date: Fri, 27 Dec 2024 21:02:22 +0000
+Message-ID: <368643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368612#discussion_r1898711724
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368643
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix b/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix
-> @@ -54,6 +54,11 @@ stdenv.mkDerivation rec {
->      "--with-cflags=-I$PWD"
->    ];
->  
-> +  env.NIX_CFLAGS_COMPILE = toString [
-> +    "-Wno-error=implicit-function-declaration"
-> +    "-Wno-error=incompatible-pointer-types"
-> +  ];
+The hash changed since I originally grabbed the source, due to a file being dynamically generated with [.gitattributes](https://github.com/microsoft/debugpy/blob/main/.gitattributes):
+```diff
+diff -r /nix/store/zg3sg435gawa050z8pr2l3k8y0sdacni-source/src/debugpy/_version.py /nix/store/c78m61nhd2whyby19jgcag6wfalmji5a-source/src/debugpy/_version.py
+28c28
+<     git_refnames = " (HEAD -> main, tag: v1.8.11)"
+---
+>     git_refnames = " (tag: v1.8.11)"
+```
+Fixes #368636
 
-It looks like it is stable enough, there are already a handful of packages with Debian patches being pulled in:
+## Things done
 
-https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+sources.debian.org&type=code
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In August of last year, someone added a helper for fetching Debian patches, [`fetchDebianPatch`](https://github.com/NixOS/nixpkgs/blob/e752b73238588a9959a3d89697e408cf90dca606/pkgs/build-support/fetchdebianpatch/default.nix)[[docs]](https://ryantm.github.io/nixpkgs/builders/fetchers/#fetchdebianpatch):
+---
 
-https://github.com/NixOS/nixpkgs/blob/e752b73238588a9959a3d89697e408cf90dca606/pkgs/build-support/fetchdebianpatch/default.nix#L1-L24
+Add a :+1: [reaction] to [pull requests you find important].
 
-It is less-utilized than just fetching directly from sources.debian.org, but is probably the cleaner way to go.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368643
+base-commit: c6b562095ca548d5c4b718ed5c53efa8e12025cd

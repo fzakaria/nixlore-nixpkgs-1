@@ -1,91 +1,52 @@
-From: "Mathieu Rene" <mathieu.rene@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pam_ssh_agent_auth: fix build with gcc14
-Date: Fri, 27 Dec 2024 18:43:02 +0000
-Message-ID: <368612.patch.777cd4573c77@nixpkgs.nixlore.dev>
-In-Reply-To: <368612@nixpkgs.nixlore.dev>
-References: <368612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zenohd: add module and test
+Date: Fri, 27 Dec 2024 18:51:29 +0000
+Message-ID: <368613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368612/commits/777cd4573c774ed7b04c26852f450a1006e95a28
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368613
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/pa/pam_ssh_agent_auth/package.nix | 46 ++++++++++++++++---
- 1 file changed, 40 insertions(+), 6 deletions(-)
+Added a NixOS module and test for the [Zenoh](https://zenoh.io/) router daemon.
+The module provides the basic features to run the service.
 
-diff --git a/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix b/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix
-index 178deb281d4d..6ba71b483e24 100644
---- a/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix
-+++ b/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix
-@@ -3,9 +3,11 @@
-   stdenv,
-   nixosTests,
-   fetchFromGitHub,
-+  fetchDebianPatch,
-   pam,
-   openssl,
-   perl,
-+  autoreconfHook,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -26,18 +28,50 @@ stdenv.mkDerivation rec {
-     sha256 = "ETFpIaWQnlYG8ZuDG2dNjUJddlvibB4ukHquTFn3NZM=";
-   };
- 
-+  # Required because of fix-configure.patch
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-   buildInputs = [
-     pam
-     openssl
-     perl
-   ];
- 
--  patches = [
--    # Allow multiple colon-separated authorized keys files to be
--    # specified in the file= option.
--    ./multiple-key-files.patch
--    ./edcsa-crash-fix.patch
--  ];
-+  patches =
-+    let
-+      fetchDebianPatch' =
-+        args:
-+        fetchDebianPatch (
-+          {
-+            pname = "pam-ssh-agent-auth";
-+            version = "0.10.3";
-+            debianRevision = "11";
-+          }
-+          // args
-+        );
-+    in
-+    [
-+      # Allow multiple colon-separated authorized keys files to be
-+      # specified in the file= option.
-+      ./multiple-key-files.patch
-+      ./edcsa-crash-fix.patch
-+
-+      # Patch configure to remove implicit function declaration errors under gcc14
-+      # Requires autoreconfHook
-+      (fetchDebianPatch' {
-+        patch = "fix-configure.patch";
-+        hash = "sha256-ymXv2o/NpFeVQ6r0hvJEeMpvs5Ht9jq4RSw8ssv43FY=";
-+      })
-+
-+      # Avoided incompatible pointer passing to fix GCC 14 build errors. Add missing 'const', cast to expected pointer type (DSA_SIG) and avoid
-+      # pointer to pointer when pointer is required.
-+      (fetchDebianPatch' {
-+        patch = "1000-gcc-14.patch";
-+        hash = "sha256-EvdaIhrfKZ1mB7qvNiGx/hYdthStgnhK7xvJEhhAFDQ=";
-+      })
-+    ];
- 
-   configureFlags = [
-     # It's not clear to me why this is necessary, but without it, you see:
+Closes https://github.com/NixOS/nixpkgs/issues/367602
+
+CC @ck3d
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368613
+base-commit: c9f456aaad5888b0e7745f0bbe91ab1b73fb838f

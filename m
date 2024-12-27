@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.flet-runtime: drop
-Date: Fri, 27 Dec 2024 17:59:12 +0000
-Message-ID: <368599.patch.40df8af7db88@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.flet: tweaking
+Date: Fri, 27 Dec 2024 17:59:13 +0000
+Message-ID: <368599.patch.6cafa1c0ba3f@nixpkgs.nixlore.dev>
 In-Reply-To: <368599@nixpkgs.nixlore.dev>
 References: <368599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/40df8af7db88a9771bb03938eb7bc5f773cc5ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/6cafa1c0ba3fc604762fc2d1d32ab7575d0ee8a3
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,94 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../flet-runtime/_setup_runtime.py            |  3 --
- .../python-modules/flet-runtime/default.nix   | 47 -------------------
- 2 files changed, 50 deletions(-)
- delete mode 100644 pkgs/development/python-modules/flet-runtime/_setup_runtime.py
- delete mode 100644 pkgs/development/python-modules/flet-runtime/default.nix
+ .../python-modules/flet/default.nix           | 19 +++++++------------
+ pkgs/top-level/python-packages.nix            |  4 ----
+ 2 files changed, 7 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flet-runtime/_setup_runtime.py b/pkgs/development/python-modules/flet-runtime/_setup_runtime.py
-deleted file mode 100644
-index 3a25fb7b959a..000000000000
---- a/pkgs/development/python-modules/flet-runtime/_setup_runtime.py
-+++ /dev/null
-@@ -1,3 +0,0 @@
--import os
--if 'FLET_VIEW_PATH' not in os.environ:
--  os.environ["FLET_VIEW_PATH"] = "@flet-client-flutter@/bin"
-diff --git a/pkgs/development/python-modules/flet-runtime/default.nix b/pkgs/development/python-modules/flet-runtime/default.nix
-deleted file mode 100644
-index d9679fdc4f45..000000000000
---- a/pkgs/development/python-modules/flet-runtime/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  flet-client-flutter,
--  poetry-core,
+diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
+index ea052649f4b1..bace224fc428 100644
+--- a/pkgs/development/python-modules/flet/default.nix
++++ b/pkgs/development/python-modules/flet/default.nix
+@@ -5,34 +5,32 @@
+ 
+   # build-system
+   poetry-core,
++  pytestCheckHook,
+ 
+   # propagates
+   fastapi,
 -  flet-core,
--  httpx,
--  oauthlib,
--}:
+-  flet-runtime,
+   httpx,
+   oauthlib,
+   packaging,
+   qrcode,
++  repath,
+   cookiecutter,
+   uvicorn,
+   watchdog,
+   websocket-client,
+   websockets,
 -
--buildPythonPackage rec {
--  pname = "flet-runtime";
--  inherit (flet-client-flutter) version src;
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "flet";
+   inherit (flet-client-flutter) version src;
 -
--  pyproject = true;
--
--  sourceRoot = "${src.name}/sdk/python/packages/flet-runtime";
--
--  postPatch = ''
--    substitute ${./_setup_runtime.py} src/flet_runtime/_setup_runtime.py \
--      --replace @flet-client-flutter@ ${flet-client-flutter}
--
--    echo -e "import flet_runtime._setup_runtime\n$(cat src/flet_runtime/__init__.py)" > src/flet_runtime/__init__.py
--  '';
--
+   pyproject = true;
+ 
+   sourceRoot = "${src.name}/sdk/python/packages/flet";
+ 
 -  nativeBuildInputs = [
 -    poetry-core
 -  ];
--
--  pythonRelaxDeps = [ "httpx" ];
--
++  build-system = [ poetry-core ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   makeWrapperArgs = [
+     "--prefix"
+@@ -49,10 +47,8 @@ buildPythonPackage rec {
+     "websockets"
+   ];
+ 
 -  propagatedBuildInputs = [
++  dependencies = [
+     fastapi
 -    flet-core
--    httpx
--    oauthlib
--  ];
+-    flet-runtime
+     uvicorn
+     websocket-client
+     watchdog
+@@ -60,14 +56,13 @@ buildPythonPackage rec {
+     websockets
+     httpx
+     packaging
++    repath
+     qrcode
+     cookiecutter
+     fastapi
+     uvicorn
+   ];
+ 
+-  doCheck = false;
 -
--  pythonImportsCheck = [ "flet_runtime" ];
+   pythonImportsCheck = [ "flet" ];
+ 
+   meta = {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78a8674d3e1d..b0cdf4d203ab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4776,10 +4776,6 @@ self: super: with self; {
+ 
+   flet = callPackage ../development/python-modules/flet { };
+ 
+-  flet-core = callPackage ../development/python-modules/flet-core { };
 -
--  meta = {
--    changelog = "https://github.com/flet-dev/flet/releases/tag/v${version}";
--    description = "Base package for Flet desktop and Flet mobile";
--    homepage = "https://flet.dev/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ lucasew ];
--  };
--}
+-  flet-runtime = callPackage ../development/python-modules/flet-runtime { };
+-
+   flexcache = callPackage ../development/python-modules/flexcache { };
+ 
+   flexit-bacnet = callPackage ../development/python-modules/flexit-bacnet { };

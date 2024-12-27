@@ -1,12 +1,12 @@
 From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swaylock, swaybg: apply wrapGAppsHook for gdk-pixbuf to work
-Date: Fri, 27 Dec 2024 17:21:41 +0000
-Message-ID: <355180.rc1898631979@nixpkgs.nixlore.dev>
+Date: Fri, 27 Dec 2024 17:24:43 +0000
+Message-ID: <355180.rc1898634254@nixpkgs.nixlore.dev>
 In-Reply-To: <355180.patch.8dabd5d53633@nixpkgs.nixlore.dev>
 References: <355180@nixpkgs.nixlore.dev> <355180.patch.8dabd5d53633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355180#discussion_r1898631979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355180#discussion_r1898634254
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -, wayland-scanner
 > +, wayland-scanner, librsvg, gnome, wrapGAppsHook
 
-Are `librsvg` and `gnome` needed here as they are not used in the file?
+```suggestion
+, wayland-scanner, wrapGAppsHook4
+```

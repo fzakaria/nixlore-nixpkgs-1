@@ -1,52 +1,36 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] xfce.xfce4-mailwatch-plugin: 1.3.1 -> 1.3.2
-Date: Fri, 27 Dec 2024 14:12:45 +0000
-Message-ID: <368555.patch.3fee6e7334d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] xfce.xfce4-netload-plugin: 1.4.1 -> 1.4.2
+Date: Fri, 27 Dec 2024 14:12:46 +0000
+Message-ID: <368555.patch.e70b676dbe62@nixpkgs.nixlore.dev>
 In-Reply-To: <368555@nixpkgs.nixlore.dev>
 References: <368555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368555/commits/3fee6e7334d90ea8ab195f409ae4ac7af8df9157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368555/commits/e70b676dbe62b383e7f428b1d8cc8aa063be80f0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-mailwatch-plugin/-/compare/xfce4-mailwatch-plugin-1.3.1...xfce4-mailwatch-plugin-1.3.2
+https://gitlab.xfce.org/panel-plugins/xfce4-netload-plugin/-/compare/xfce4-netload-plugin-1.4.1...xfce4-netload-plugin-1.4.2
 ---
- .../xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../xfce/panel-plugins/xfce4-netload-plugin/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
-index 56c1a1ed732f..7bea96464437 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
-@@ -2,8 +2,8 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  gettext,
-   pkg-config,
--  intltool,
-   xfce4-panel,
-   libxfce4ui,
-   libxfce4util,
-@@ -21,15 +21,15 @@ in
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
+index d27bb2517f1d..dbd2bb31f285 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
+@@ -11,10 +11,10 @@
+ mkXfceDerivation {
+   category = "panel-plugins";
+   pname = "xfce4-netload-plugin";
+-  version = "1.4.1";
++  version = "1.4.2";
+   rev-prefix = "xfce4-netload-plugin-";
+   odd-unstable = false;
+-  sha256 = "sha256-PwbyYi9EeSTKilVXlbseY2zkabcL7o2CGnk2DFFVI94=";
++  sha256 = "sha256-g4pkNzggVjC0AuUnJeleR3RQCrneetjDyv8eCXmrYzI=";
  
- stdenv.mkDerivation rec {
-   pname = "xfce4-mailwatch-plugin";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchurl {
-     url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-BUlk6f5MpmhIZACZHOHqAdB6rHuiNfSxTUqPfZgABGo=";
-+    sha256 = "sha256-xHg/FTOJHNLgw0Bm2oWYZNzkWiPKpgFbWMufqdZafkQ=";
-   };
- 
-   nativeBuildInputs = [
--    intltool
-+    gettext
-     pkg-config
-   ];
- 
+   buildInputs = [
+     glib

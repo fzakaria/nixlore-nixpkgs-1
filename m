@@ -1,27 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carl: init at 0.3.1
-Date: Fri, 27 Dec 2024 16:56:21 +0000
-Message-ID: <368115.rc1898621434@nixpkgs.nixlore.dev>
-In-Reply-To: <368115.rc1897464036@nixpkgs.nixlore.dev>
-References: <368115@nixpkgs.nixlore.dev> <368115.rc1897464036@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: octavePackages.ltfat (darwin)
+Date: Fri, 27 Dec 2024 17:06:37 +0000
+Message-ID: <368187.c2563879578@nixpkgs.nixlore.dev>
+In-Reply-To: <368187@nixpkgs.nixlore.dev>
+References: <368187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368115#discussion_r1898621434
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368187#issuecomment-2563879578
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/carl/package.nix b/pkgs/by-name/ca/carl/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "b1rger";
-> +    repo = "carl";
-> +    rev = "v${version}";
-> +    hash = "sha256-+l11eP+1qKrWbZhyUJgQ8FgQ+2rncx778F5RPzCfvV4=";
-> +  };
-> +
-> +  doCheck = false;
+I just tested your suggestion @paparodeo, and I also got ltfat building and running. I ran ltfat through its tests (though it is a **very** small test suite), and things went fine.
 
-Seems like some kind of nix issue. I cloned and ran the test on latest master and v0.3.1 and all ran successfully.
+I'm going to go through and rebuild and test all packages to see if removing `--enable-link-all-dependencies` really does not break anything in Octave or any add-on package.

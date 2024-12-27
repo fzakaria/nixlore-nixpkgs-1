@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate fetchgit `rev = "refs/tags/..."` to `tag`
-Date: Fri, 27 Dec 2024 11:55:20 +0000
-Message-ID: <368177.c2563624510@nixpkgs.nixlore.dev>
-In-Reply-To: <368177@nixpkgs.nixlore.dev>
-References: <368177@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: octavePackages.ltfat (darwin)
+Date: Fri, 27 Dec 2024 12:08:42 +0000
+Message-ID: <368187.c2563639773@nixpkgs.nixlore.dev>
+In-Reply-To: <368187@nixpkgs.nixlore.dev>
+References: <368187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368177#issuecomment-2563624510
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368187#issuecomment-2563639773
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added an extra check and ran it over all of nixpkgs overnight resulting in additional 4191 files affected. Should we fragment it over multiple PRs or make this one a mega PR an try to race the merge conflict?
+build octave without `--enable-link-all-dependencies` and verified that `octavePackages.ltfat` built.

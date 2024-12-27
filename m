@@ -1,21 +1,15 @@
-From: "ninolt" <ninolt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: planka
-Date: Wed, 25 Dec 2024 11:43:39 +0000
-Message-ID: <351566.c2561853949@nixpkgs.nixlore.dev>
-In-Reply-To: <351566@nixpkgs.nixlore.dev>
-References: <351566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: choose automatically quictl when building with http3
+Date: Fri, 27 Dec 2024 18:20:14 +0000
+Message-ID: <351864.merged.1735323614@nixpkgs.nixlore.dev>
+In-Reply-To: <351864@nixpkgs.nixlore.dev>
+References: <351864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351566#issuecomment-2561853949
-X-GitHub-Login: ninolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351864
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like it requires Nginx, node.js, and postgresql to build.
-
-I might have missed something, but don't see where Nginx is a dependency. Should'nt the nixpkgs just try to reproduce this ? 
-
-https://docs.planka.cloud/docs/installation/manual_installation/debian_ubuntu
-
-**EDIT** : Ah, do you refer to this "Automated installation" guide ? https://docs.planka.cloud/docs/installation/automated_installation/informations
+Merged into master as cd366762095e28edbe93a83fe0c1c4d93a0bb7d8.

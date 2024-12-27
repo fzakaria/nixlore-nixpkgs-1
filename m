@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayugram-desktop: init at 5.8.3
-Date: Fri, 27 Dec 2024 18:20:32 +0000
-Message-ID: <368375.c2563931081@nixpkgs.nixlore.dev>
-In-Reply-To: <368375@nixpkgs.nixlore.dev>
-References: <368375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sfeed: 2.0 -> 2.1
+Date: Fri, 27 Dec 2024 18:33:20 +0000
+Message-ID: <368455.c2563939436@nixpkgs.nixlore.dev>
+In-Reply-To: <368455@nixpkgs.nixlore.dev>
+References: <368455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368375#issuecomment-2563931081
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368455#issuecomment-2563939436
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5013
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368455`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sfeed

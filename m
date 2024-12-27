@@ -1,33 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.gitlab: do not block nixos-unstable on aarch64
-Date: Fri, 27 Dec 2024 09:10:20 +0000
-Message-ID: <368509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.gitlab: do not block nixos-unstable on aarch64
+Date: Fri, 27 Dec 2024 09:10:21 +0000
+Message-ID: <368509.patch.055ed2091b3e@nixpkgs.nixlore.dev>
+In-Reply-To: <368509@nixpkgs.nixlore.dev>
+References: <368509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368509/commits/055ed2091b3ebfc88c898d3d68ab873387a5ce8b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gitlab (or its test) commonly needs work to keep succeeding, and currently I fail to see energy to keep it in sufficient shape for aarch64 to remain a channel blocker.  (x86_64 still will be)
-
-## Things done
-
-_Most of the usual checklist doesn't apply here._
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+gitlab (or its test) commonly needs work to keep succeeding,
+and currently I fail to see energy to keep it in sufficient shape
+for aarch64 to remain a channel blocker.  (x86_64 still will be)
 ---
+ nixos/release-combined.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368509
-base-commit: 3c14d26ee9537a565151e7c8518d8555db4c09c7
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 3b1c85a44142..6d2afade31a0 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -99,7 +99,7 @@ rec {
+ 
+         (onFullSupported "nixos.tests.firewall")
+         (onFullSupported "nixos.tests.fontconfig-default-fonts")
+-        (onFullSupported "nixos.tests.gitlab")
++        (onSystems [ "x86_64-linux" ] "nixos.tests.gitlab") # we lack energy to really debug aarch64 here
+         (onFullSupported "nixos.tests.gnome")
+         (onFullSupported "nixos.tests.gnome-xorg")
+         (onSystems [ "x86_64-linux" ] "nixos.tests.hibernate")

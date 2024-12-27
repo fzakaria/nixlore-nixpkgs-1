@@ -1,24 +1,27 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: octavePackages.ltfat (darwin)
-Date: Fri, 27 Dec 2024 21:31:09 +0000
-Message-ID: <368187.c2564044625@nixpkgs.nixlore.dev>
-In-Reply-To: <368187@nixpkgs.nixlore.dev>
-References: <368187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {ecwolf,lzwolf}: fix build with gcc-14, cleanup
+Date: Fri, 27 Dec 2024 21:37:11 +0000
+Message-ID: <368178.c2564047375@nixpkgs.nixlore.dev>
+In-Reply-To: <368178@nixpkgs.nixlore.dev>
+References: <368178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368187#issuecomment-2564044625
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368178#issuecomment-2564047375
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to just test a singular package from the shell, you can do:
+## `nixpkgs-review` result
 
-```bash
-octave-cli --eval 'pkg test $pkg-name'
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So:
-```bash
-octave-cli --eval 'pkg test ltfat'
-```
+Command: `nixpkgs-review pr 368178`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ecwolf
+- lzwolf

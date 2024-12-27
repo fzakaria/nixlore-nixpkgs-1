@@ -1,49 +1,100 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] temurin-bin: add version 25 (early access)
-Date: Fri, 27 Dec 2024 17:57:28 +0000
-Message-ID: <368598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] temurin-bin: add feature to update script to fetch ea versions
+Date: Fri, 27 Dec 2024 17:57:29 +0000
+Message-ID: <368598.patch.eb46cade2ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <368598@nixpkgs.nixlore.dev>
+References: <368598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368598/commits/eb46cade2ea1c5e82900b278a9fa0f0c96e2aab1
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-To be able to test with this version, and as preparation for when it becomes GA (which is expected to be before the next Nix release, https://www.oracle.com/java/technologies/java-se-support-roadmap.html)
-
-I think I would *ideally* prefer this to live outside of nixpkgs until it becomes stable, but I don't think this is currently easy to do, and it's anyway a good stepping stone towards more fully packaging OpenJDK 25 later anyway, so I think on balance it makes sense to have it in nixpkgs.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To be able to test other software with this temurin version,
+and as preparation for when this temurin version becomes GA
 ---
+ .../compilers/temurin-bin/generate-sources.py | 52 +++++++++++++++++--
+ 1 file changed, 48 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368598
-base-commit: 13cfd16cf16c3ed4e52bfa0a6d30d0a8343b2d73
+diff --git a/pkgs/development/compilers/temurin-bin/generate-sources.py b/pkgs/development/compilers/temurin-bin/generate-sources.py
+index 9a4e75dcb4fc..efc384e6f8a1 100755
+--- a/pkgs/development/compilers/temurin-bin/generate-sources.py
++++ b/pkgs/development/compilers/temurin-bin/generate-sources.py
+@@ -6,7 +6,14 @@ import re
+ import requests
+ import sys
+ 
++if len(sys.argv) < 2:
++    print("Pass a GitHub token as the first parameter to this script to avoid rate limits")
++    GITHUB_TOKEN = None
++else:
++    GITHUB_TOKEN = sys.argv[1]
++
+ feature_versions = (8, 11, 17, 21, 23, 24)
++ea_feature_versions = (25,)
+ oses = ("mac", "linux", "alpine-linux")
+ types = ("jre", "jdk")
+ impls = ("hotspot",)
+@@ -54,12 +61,9 @@ def generate_sources(assets, feature_version, out):
+                 "build": build,
+             }
+ 
+-    return out
+-
+-
+ out = {}
+ for feature_version in feature_versions:
+-    # Default user-agenet is blocked by Azure WAF.
++    # Default user-agent is blocked by Azure WAF.
+     headers = {'user-agent': 'nixpkgs-temurin-generate-sources/1.0.0'}
+     resp = requests.get(f"https://api.adoptium.net/v3/assets/latest/{feature_version}/hotspot", headers=headers)
+ 
+@@ -68,6 +72,46 @@ for feature_version in feature_versions:
+         sys.exit(1)
+     generate_sources(resp.json(), f"openjdk{feature_version}", out)
+ 
++# these are not found in the API yet
++for feature_version in ea_feature_versions:
++    github_headers = {}
++    if GITHUB_TOKEN:
++        github_headers['Authorization'] = f"token {GITHUB_TOKEN}"
++    resp = requests.get(f"https://api.github.com/repos/adoptium/temurin{feature_version}-binaries/releases", headers = github_headers)
++    if resp.status_code != 200:
++        print("error: could not fetch data for release {} (code {}) {}".format(feature_version, resp.status_code, resp.content), file=sys.stderr)
++        sys.exit(1)
++
++    asset_descriptions = []
++    newest = sorted(resp.json(), key=lambda x: x['published_at'], reverse=True)[0]
++    for asset in newest['assets']:
++        name = asset['name']
++        if (name.startswith('OpenJDK-jre_') or name.startswith('OpenJDK-jdk_')) and name.endswith('json'):
++            # This allows the Temurin admins to steal your GitHub token...
++            # but you didn't give this script access to a privileged token
++            # anyway, right?
++            resp = requests.get(asset['browser_download_url'], headers = github_headers)
++            if resp.status_code != 200:
++                print("error: could not fetch data for release {} asset {} (code {}) {}".format(feature_version, asset['name'], resp.status_code, resp.content), file=sys.stderr)
++                sys.exit(1)
++            a = resp.json()
++            asset_descriptions.append({
++                "binary": {
++                    "os": a["os"],
++                    "image_type": name[8:11],
++                    "jvm_impl": "hotspot",
++                    "heap_size": "normal",
++                    "architecture": a["arch"],
++                    "package": {
++                        "link": asset['browser_download_url'][:-5],
++                        "checksum": a["sha256"]
++                    },
++                },
++                "version": a["version"],
++            })
++
++    generate_sources(asset_descriptions, f"openjdk{feature_version}", out)
++
+ with open("sources.json", "w") as f:
+     json.dump(out, f, indent=2, sort_keys=True)
+     f.write('\n')

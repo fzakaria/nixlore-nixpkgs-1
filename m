@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 2.0.3 -> 2.0.4
-Date: Fri, 27 Dec 2024 19:39:17 +0000
-Message-ID: <368621.merged.1735328357@nixpkgs.nixlore.dev>
-In-Reply-To: <368621@nixpkgs.nixlore.dev>
-References: <368621@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tootik:_0.13.0_=E2=86=92_0.14.0?=
+Date: Fri, 27 Dec 2024 19:39:36 +0000
+Message-ID: <368620.c2563979526@nixpkgs.nixlore.dev>
+In-Reply-To: <368620@nixpkgs.nixlore.dev>
+References: <368620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368621
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368620#issuecomment-2563979526
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e45f8499ce642df75a3911aa73a18142a8d14437.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368620`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tootik

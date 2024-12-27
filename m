@@ -1,81 +1,43 @@
-From: "linuxissuper" <m+nix@linuxistcool.de>
+From: "stiglers-eponym" <stiglers-eponym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxqt-panel-profiles: init at 1.1
-Date: Fri, 27 Dec 2024 22:38:30 +0000
-Message-ID: <368665.patch.eeb060be62ee@nixpkgs.nixlore.dev>
-In-Reply-To: <368665@nixpkgs.nixlore.dev>
-References: <368665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beamerpresenter: 0.2.5 -> 0.2.6
+Date: Fri, 27 Dec 2024 22:47:46 +0000
+Message-ID: <368666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368665/commits/eeb060be62ee3fe08dfc82615b8424808e0c8288
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368666
+X-GitHub-Login: stiglers-eponym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
----
- .../lx/lxqt-panel-profiles/package.nix        | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/lx/lxqt-panel-profiles/package.nix
+Changelog: https://github.com/stiglers-eponym/BeamerPresenter/blob/main/CHANGELOG.md
 
-diff --git a/pkgs/by-name/lx/lxqt-panel-profiles/package.nix b/pkgs/by-name/lx/lxqt-panel-profiles/package.nix
-new file mode 100644
-index 000000000000..d87630bddf16
---- /dev/null
-+++ b/pkgs/by-name/lx/lxqt-panel-profiles/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  python3Packages,
-+  qt6,
-+  bash,
-+}:
-+let
-+  pythonWithPyqt6 = python3Packages.python.withPackages (ps: [
-+    ps.pyqt6
-+  ]);
-+in
-+stdenv.mkDerivation rec {
-+  pname = "lxqt-panel-profiles";
-+  version = "1.1";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "MrReplikant";
-+    repo = "lxqt-panel-profiles";
-+    rev = version;
-+    hash = "sha256-YGjgTLodVTtDzP/SOEg+Ehf1LYggTnG1H1rN5m1jaNM=";
-+  };
-+
-+  postPatch = ''
-+    # after copying the layouts folder from the nix store
-+    # add write permissions to the folder, so saving profiles works
-+    substituteInPlace usr/bin/lxqt-panel-profiles \
-+    --replace-fail 'cp -r /usr/share/lxqt-panel-profiles/layouts $XDG_DATA_HOME/lxqt-panel-profiles' 'cp -r /usr/share/lxqt-panel-profiles/layouts $XDG_DATA_HOME/lxqt-panel-profiles; chmod -R u+w,g+w $XDG_DATA_HOME/lxqt-panel-profiles;'
-+
-+    substituteInPlace usr/bin/lxqt-panel-profiles \
-+    --replace-fail "/bin/bash" "${bash}/bin/bash" \
-+    --replace-fail "/usr/share/" "$out/usr/share/" \
-+    --replace-fail "python3" "${pythonWithPyqt6}/bin/python"
-+
-+    substituteInPlace usr/share/lxqt-panel-profiles/lxqt-panel-profiles.py \
-+    --replace-fail "qdbus" "${qt6.qttools}/bin/qdbus"
-+  '';
-+
-+  installPhase = ''
-+    mkdir $out
-+    mv usr $out/usr
-+  '';
-+
-+  meta = {
-+    description = "";
-+    homepage = "https://codeberg.org/MrReplikant/lxqt-panel-profiles/";
-+    changelog = "https://codeberg.org/MrReplikant/lxqt-panel-profiles/releases/tag/${version}";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ linuxissuper ];
-+    mainProgram = "lxqt-panel-profiles";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+closes https://github.com/NixOS/nixpkgs/pull/368683
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368666
+base-commit: 5ad06b93ab6cfada988cde51d2b925a079dc8c3f

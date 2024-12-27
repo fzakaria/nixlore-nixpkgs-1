@@ -1,15 +1,15 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: fix STEP importer library not found
-Date: Thu, 26 Dec 2024 21:22:34 +0000
-Message-ID: <366654.c2563108184@nixpkgs.nixlore.dev>
-In-Reply-To: <366654@nixpkgs.nixlore.dev>
-References: <366654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] synergy: drop
+Date: Fri, 27 Dec 2024 01:19:07 +0000
+Message-ID: <366863.c2563213003@nixpkgs.nixlore.dev>
+In-Reply-To: <366863@nixpkgs.nixlore.dev>
+References: <366863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366654#issuecomment-2563108184
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366863#issuecomment-2563213003
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm that's weird, I haven't changed anything to do with the build literally just reinstated the postInstall step from prusa-slicer to move the library to the correct path. It seems that the build is broken on master regardless of these changes.
+I don't use this so feel free to ignore, but it sounds like Synergy has just moved to https://github.com/deskflow/deskflow , is that a drop-in replacement or would more work be needed?

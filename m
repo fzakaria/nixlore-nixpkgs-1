@@ -1,53 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf-make: 0.47.0 -> 0.52.0
-Date: Fri, 27 Dec 2024 18:15:30 +0000
-Message-ID: <368604.patch.42ef7993247f@nixpkgs.nixlore.dev>
-In-Reply-To: <368604@nixpkgs.nixlore.dev>
-References: <368604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] grandperspective: 3.4.2 -> 3.5.1, add update script
+Date: Fri, 27 Dec 2024 18:21:12 +0000
+Message-ID: <368605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368604/commits/42ef7993247fe10c18b3f07da8ff5726107894c0
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368605
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzf-make/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fz/fzf-make/package.nix b/pkgs/by-name/fz/fzf-make/package.nix
-index 741851095cc9..ffcd2953fef6 100644
---- a/pkgs/by-name/fz/fzf-make/package.nix
-+++ b/pkgs/by-name/fz/fzf-make/package.nix
-@@ -10,16 +10,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fzf-make";
--  version = "0.47.0";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "kyu08";
-     repo = "fzf-make";
-     rev = "v${version}";
--    hash = "sha256-EqxMsxQpcoPPvWzzl/1JcekLJljmxJcoubXgAMqMhXY=";
-+    hash = "sha256-KJdGUo7qSMIDJ8jvcBX/cla8pQkB/EGytIP0YzV/3fY=";
-   };
- 
--  cargoHash = "sha256-GjOeiusc0zVEBOuEfsuy/MABDO1c5x+mA/twwm3yZF8=";
-+  cargoHash = "sha256-nrttuY9x61aE3RJOtbUWZbqOX6ZRyghQSruu5EdX470=";
-+
-+  useFetchCargoVendor = true;
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-@@ -31,7 +33,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = {
-     description = "Fuzzy finder for Makefile";
--    homepage = "https://github.com/kyu08/fzf-make";
-+    inherit (src.meta) homepage;
-     changelog = "https://github.com/kyu08/fzf-make/releases/tag/${src.rev}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ figsoda sigmanificient ];
+Updated GrandPerspective. Changelog: https://sourceforge.net/p/grandperspectiv/documentation/ci/master/tree/CHANGES.txt#l6
+Added update script
+Added myself as a maintainer
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368605
+base-commit: 5048836ab7a6de47e490a6e6259b15822d5f5753

@@ -1,24 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pgpy: fix build
-Date: Fri, 27 Dec 2024 09:09:36 +0000
-Message-ID: <368110.rc1898379999@nixpkgs.nixlore.dev>
-In-Reply-To: <368110@nixpkgs.nixlore.dev>
-References: <368110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-test: Add PLAYWRIGHT_BROWSERS_PATH to build environment
+Date: Fri, 27 Dec 2024 09:10:48 +0000
+Message-ID: <368391.rc1898380597@nixpkgs.nixlore.dev>
+In-Reply-To: <368391.rc1898377846@nixpkgs.nixlore.dev>
+References: <368391@nixpkgs.nixlore.dev> <368391.rc1898377846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110#discussion_r1898379999
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368391#discussion_r1898380597
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -15427,6 +15427,8 @@ self: super: with self; {
->  
->    stamina = callPackage ../development/python-modules/stamina { };
->  
-> +  standard-imghdr = callPackage ../development/python-modules/standard-imghdr { };
+> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+> @@ -101,6 +112,9 @@ buildPythonPackage rec {
+>        {
+>          driver = playwright-driver;
+>          browsers = playwright-driver.browsers;
+> +        env = runCommand "playwright-env-test" {
 
-```suggestion
-  standard-imghdr = if pythonOlder "3.13" then null else callPackage ../development/python-modules/standard-imghdr { };
-```
+I think this change will not apply to that test. There, we don't run Playwright from a derivation directly, but instead use `writePython3Bin` which will create a command that we will then run from outside later, with a different environment that won't have that variable.

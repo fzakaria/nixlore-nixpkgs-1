@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python3Packages.flet-desktop: init
-Date: Fri, 27 Dec 2024 17:59:15 +0000
-Message-ID: <368599.patch.e52080a8b950@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.flet-web: init
+Date: Fri, 27 Dec 2024 17:59:16 +0000
+Message-ID: <368599.patch.036dc8690894@nixpkgs.nixlore.dev>
 In-Reply-To: <368599@nixpkgs.nixlore.dev>
 References: <368599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/e52080a8b950fe52bf08f631e022ce11ab001c85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/036dc8690894f5cefe13d372801750d6b17cfbed
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +15,37 @@ Content-Transfer-Encoding: 8bit
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
  .../python-modules/flet-cli/default.nix       |  2 +
- .../python-modules/flet-desktop/default.nix   | 43 +++++++++++++++++++
+ .../python-modules/flet-web/default.nix       | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/flet-desktop/default.nix
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flet-web/default.nix
 
 diff --git a/pkgs/development/python-modules/flet-cli/default.nix b/pkgs/development/python-modules/flet-cli/default.nix
-index f6e4f971e544..37b0705cc483 100644
+index 37b0705cc483..735d8308720d 100644
 --- a/pkgs/development/python-modules/flet-cli/default.nix
 +++ b/pkgs/development/python-modules/flet-cli/default.nix
-@@ -7,6 +7,7 @@
-   poetry-core,
+@@ -8,6 +8,7 @@
  
    flet,
-+  flet-desktop,
+   flet-desktop,
++  flet-web,
    qrcode,
    toml,
    watchdog,
-@@ -23,6 +24,7 @@ buildPythonPackage rec {
- 
+@@ -25,6 +26,7 @@ buildPythonPackage rec {
    dependencies = [
      flet
-+    flet-desktop
+     flet-desktop
++    flet-web
      qrcode
      toml
      watchdog
-diff --git a/pkgs/development/python-modules/flet-desktop/default.nix b/pkgs/development/python-modules/flet-desktop/default.nix
+diff --git a/pkgs/development/python-modules/flet-web/default.nix b/pkgs/development/python-modules/flet-web/default.nix
 new file mode 100644
-index 000000000000..cedf0ecaa113
+index 000000000000..7d5a37a89d80
 --- /dev/null
-+++ b/pkgs/development/python-modules/flet-desktop/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/flet-web/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -55,31 +55,25 @@ index 000000000000..cedf0ecaa113
 +  poetry-core,
 +
 +  flet,
++  fastapi,
++  uvicorn,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flet-desktop";
++  pname = "flet-web";
 +  inherit (flet-client-flutter) version src;
 +  pyproject = true;
 +
-+  sourceRoot = "${src.name}/sdk/python/packages/flet-desktop";
++  sourceRoot = "${src.name}/sdk/python/packages/flet-web";
 +
 +  build-system = [ poetry-core ];
 +
-+  dependencies = [ flet ];
++  dependencies = [ flet fastapi uvicorn ];
 +
-+  _flet_setup_view = ''
-+    if 'FLET_VIEW_PATH' not in os.environ:
-+      os.environ['FLET_VIEW_PATH'] = '${flet-client-flutter}/bin'
-+  '';
-+  postPatch = ''
-+    echo "$_flet_setup_view" >> src/flet_desktop/__init__.py
-+  '';
-+
-+  pythonImportsCheck = [ "flet_desktop" ];
++  pythonImportsCheck = [ "flet_web" ];
 +
 +  meta = {
-+    description = "Compiled Flutter Flet desktop client.";
++    description = "Flet web client in Flutter.";
 +    homepage = "https://flet.dev/";
 +    changelog = "https://github.com/flet-dev/flet/releases/tag/v${version}";
 +    license = lib.licenses.asl20;
@@ -90,14 +84,14 @@ index 000000000000..cedf0ecaa113
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4c22310ee0c4..71a6360e885e 100644
+index 71a6360e885e..0e5053da5fe5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4778,6 +4778,8 @@ self: super: with self; {
+@@ -4780,6 +4780,8 @@ self: super: with self; {
  
-   flet-cli = callPackage ../development/python-modules/flet-cli { };
+   flet-desktop = callPackage ../development/python-modules/flet-desktop { };
  
-+  flet-desktop = callPackage ../development/python-modules/flet-desktop { };
++  flet-web = callPackage ../development/python-modules/flet-web { };
 +
    flexcache = callPackage ../development/python-modules/flexcache { };
  

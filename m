@@ -1,47 +1,66 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "Tim Schubert" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jsonpath-python: init at 1.0.6
-Date: Fri, 27 Dec 2024 10:32:41 +0000
-Message-ID: <368517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jsonpath-python: init at 1.0.6
+Date: Fri, 27 Dec 2024 10:32:42 +0000
+Message-ID: <368517.patch.ae1430edcace@nixpkgs.nixlore.dev>
+In-Reply-To: <368517@nixpkgs.nixlore.dev>
+References: <368517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368517/commits/ae1430edcace78833f8c3d4915bfa0d48182b53e
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init at 1.0.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../jsonpath-python/default.nix               | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jsonpath-python/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368517
-base-commit: ef6dc6c882797d8f36141870db7b588fcacf8799
+diff --git a/pkgs/development/python-modules/jsonpath-python/default.nix b/pkgs/development/python-modules/jsonpath-python/default.nix
+new file mode 100644
+index 000000000000..ac8dc699f845
+--- /dev/null
++++ b/pkgs/development/python-modules/jsonpath-python/default.nix
+@@ -0,0 +1,27 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  pytestCheckHook,
++  setuptools,
++}:
++buildPythonPackage rec {
++  pname = "jsonpath-python";
++  version = "1.0.6";
++  pyproject = true;
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-3Vvkpy2KKZXD9YPPgr880alUTP2r8tIllbZ6/wc0lmY=";
++  };
++  build-system = [ setuptools ];
++  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "jsonpath" ];
++  pytestFlagsArray = [ "test/test*.py" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/sean2077/jsonpath-python";
++    description = "A more powerful JSONPath implementations in modern python.";
++    maintainers = with maintainers; [ dadada ];
++    license = with licenses; [ mit ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78a8674d3e1d..36ec58f3f884 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6719,6 +6719,8 @@ self: super: with self; {
+ 
+   jsonpath-ng = callPackage ../development/python-modules/jsonpath-ng { };
+ 
++  jsonpath-python = callPackage ../development/python-modules/jsonpath-python { };
++
+   jsonpickle = callPackage ../development/python-modules/jsonpickle { };
+ 
+   jsonpointer = callPackage ../development/python-modules/jsonpointer { };

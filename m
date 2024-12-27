@@ -1,51 +1,101 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos-rebuild-ng: refactors
-Date: Fri, 27 Dec 2024 19:14:11 +0000
-Message-ID: <368619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos-rebuild-ng: remote-build{,-flake} -> build-remote{,-flake}
+Date: Fri, 27 Dec 2024 19:14:12 +0000
+Message-ID: <368619.patch.51a9200c0d86@nixpkgs.nixlore.dev>
+In-Reply-To: <368619@nixpkgs.nixlore.dev>
+References: <368619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368619/commits/51a9200c0d8670525ad8df3a7bf321325b10325d
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was starting some preparation to port #347275 to `nixos-rebuild-ng` and realise that the usage of kwargs made the "API" really messy. This PR cleans-up by removing all usages of kwargs in `nix` namespace.
-
-This PR also fixes 2 issues:
-- Missing copy flags for `nix copy`
-- Passing the wrong arguments to `nix eval` in `nix.build_remote_flake`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py     | 4 ++--
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 4 ++--
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py    | 8 ++++----
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368619
-base-commit: 831ec770471104081922bf82ab077162ea22c6d9
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index f2adccb9ed9e..c3138a9c5042 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -395,7 +395,7 @@ def execute(argv: list[str]) -> None:
+                 case (_, True, _, _):
+                     raise NRError(f"--rollback is incompatible with '{action}'")
+                 case (_, False, Remote(_), Flake(_)):
+-                    path_to_config = nix.remote_build_flake(
++                    path_to_config = nix.build_remote_flake(
+                         attr,
+                         flake,
+                         build_host,
+@@ -412,7 +412,7 @@ def execute(argv: list[str]) -> None:
+                         **flake_build_flags,
+                     )
+                 case (_, False, Remote(_), None):
+-                    path_to_config = nix.remote_build(
++                    path_to_config = nix.build_remote(
+                         attr,
+                         build_attr,
+                         build_host,
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index c26a771c26f8..99b02b497aee 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -70,7 +70,7 @@ def build_flake(
+     return Path(r.stdout.strip())
+ 
+ 
+-def remote_build(
++def build_remote(
+     attr: str,
+     build_attr: BuildAttr,
+     build_host: Remote | None,
+@@ -124,7 +124,7 @@ def remote_build(
+         run_wrapper(["rm", "-rf", remote_tmpdir], remote=build_host, check=False)
+ 
+ 
+-def remote_build_flake(
++def build_remote_flake(
+     attr: str,
+     flake: Flake,
+     build_host: Remote,
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index c2bef1fffe97..d589b23ea4d0 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -76,7 +76,7 @@ def test_build_flake(mock_run: Any) -> None:
+ 
+ @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
+ @patch(get_qualified_name(n.uuid4, n), autospec=True)
+-def test_remote_build(mock_uuid4: Any, mock_run: Any, monkeypatch: Any) -> None:
++def test_build_remote(mock_uuid4: Any, mock_run: Any, monkeypatch: Any) -> None:
+     build_host = m.Remote("user@host", [], None)
+     monkeypatch.setenv("NIX_SSHOPTS", "--ssh opts")
+ 
+@@ -97,7 +97,7 @@ def test_remote_build(mock_uuid4: Any, mock_run: Any, monkeypatch: Any) -> None:
+     mock_run.side_effect = run_wrapper_side_effect
+     mock_uuid4.side_effect = [uuid.UUID(int=1), uuid.UUID(int=2)]
+ 
+-    assert n.remote_build(
++    assert n.build_remote(
+         "config.system.build.toplevel",
+         m.BuildAttr("<nixpkgs/nixos>", "preAttr"),
+         build_host,
+@@ -164,12 +164,12 @@ def test_remote_build(mock_uuid4: Any, mock_run: Any, monkeypatch: Any) -> None:
+     autospec=True,
+     return_value=CompletedProcess([], 0, stdout=" \n/path/to/file\n "),
+ )
+-def test_remote_build_flake(mock_run: Any, monkeypatch: Any) -> None:
++def test_build_remote_flake(mock_run: Any, monkeypatch: Any) -> None:
+     flake = m.Flake.parse(".#hostname")
+     build_host = m.Remote("user@host", [], None)
+     monkeypatch.setenv("NIX_SSHOPTS", "--ssh opts")
+ 
+-    assert n.remote_build_flake(
++    assert n.build_remote_flake(
+         "config.system.build.toplevel",
+         flake,
+         build_host,

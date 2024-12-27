@@ -1,12 +1,12 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] ISSUE_TEMPLATE: convert the build failure template into an YAML form
-Date: Fri, 27 Dec 2024 22:07:38 +0000
-Message-ID: <368656.patch.9c605cfb703c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] ISSUE_TEMPLATE: convert the missing documentation issue template into an YAML form
+Date: Fri, 27 Dec 2024 22:07:39 +0000
+Message-ID: <368656.patch.76881db85c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <368656@nixpkgs.nixlore.dev>
 References: <368656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656/commits/9c605cfb703c60ef75666628a1dc012412c7ff3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656/commits/76881db85c2c941084a343236feb672ab822d6cd
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- .github/ISSUE_TEMPLATE/04_build_failure.yml | 149 ++++++++++++++++++++
- .github/ISSUE_TEMPLATE/build_failure.md     |  53 -------
- 2 files changed, 149 insertions(+), 53 deletions(-)
- create mode 100644 .github/ISSUE_TEMPLATE/04_build_failure.yml
- delete mode 100644 .github/ISSUE_TEMPLATE/build_failure.md
+ .../09_documentation_request.yml              | 86 +++++++++++++++++++
+ .../ISSUE_TEMPLATE/missing_documentation.md   | 41 ---------
+ 2 files changed, 86 insertions(+), 41 deletions(-)
+ create mode 100644 .github/ISSUE_TEMPLATE/09_documentation_request.yml
+ delete mode 100644 .github/ISSUE_TEMPLATE/missing_documentation.md
 
-diff --git a/.github/ISSUE_TEMPLATE/04_build_failure.yml b/.github/ISSUE_TEMPLATE/04_build_failure.yml
+diff --git a/.github/ISSUE_TEMPLATE/09_documentation_request.yml b/.github/ISSUE_TEMPLATE/09_documentation_request.yml
 new file mode 100644
-index 000000000000..335b3146f25c
+index 000000000000..5efe7f8c6005
 --- /dev/null
-+++ b/.github/ISSUE_TEMPLATE/04_build_failure.yml
-@@ -0,0 +1,149 @@
-+name: "Build failure"
-+description: "Report a package that is failing to build."
-+title: "Build failure: PACKAGENAME"
-+labels: ["0.kind: build failure"]
++++ b/.github/ISSUE_TEMPLATE/09_documentation_request.yml
+@@ -0,0 +1,86 @@
++name: "Request: documentation"
++description: "Report missing or incorrect documentation in the NixOS or Nixpkgs manuals."
++title: "Missing Documentation: PACKAGENAME"
++labels: ["0.kind: enhancement", "9.needs: documentation"]
 +body:
 +  - type: "markdown"
 +    attributes:
@@ -44,91 +44,30 @@ index 000000000000..335b3146f25c
 +          </a>
 +        </p>
 +
-+        Welcome to Nixpkgs. Please replace the **`Build failure: PACKAGENAME`** template above with the correct package name (As seen in the [NixOS Package Search](https://search.nixos.org/packages)).
++        Welcome to Nixpkgs. Please replace the **`Missing Documentation: PACKAGENAME`** template above with the correct package name (As seen in the [NixOS Package Search](https://search.nixos.org/packages)) or module name (As seen in the [NixOS Option Search](https://search.nixos.org/options)).
 +
 +        > [!TIP]
-+        > For instance, if you were filing a build failure against the [`hello`](https://search.nixos.org/packages?channel=unstable&from=0&size=1&buckets=%7B%22package_attr_set%22%3A%5B%22No%20package%20set%22%5D%2C%22package_license_set%22%3A%5B%22GNU%20General%20Public%20License%20v3.0%20or%20later%22%5D%2C%22package_maintainers_set%22%3A%5B%5D%2C%22package_platforms%22%3A%5B%5D%7D&sort=relevance&type=packages&query=hello) package, your title would be as follows:
-+        > `Build failure: hello`
++        > For instance, if you were filing an issue against the [`hello`](https://search.nixos.org/packages?channel=unstable&from=0&size=1&buckets=%7B%22package_attr_set%22%3A%5B%22No%20package%20set%22%5D%2C%22package_license_set%22%3A%5B%22GNU%20General%20Public%20License%20v3.0%20or%20later%22%5D%2C%22package_maintainers_set%22%3A%5B%5D%2C%22package_platforms%22%3A%5B%5D%7D&sort=relevance&type=packages&query=hello) package about it not having any NixOS-specific documentation, your title would be as follows:
++        > `Missing Documentation: hello`
 +
 +        ---
-+  - type: "dropdown"
-+    id: "version"
++  - type: "textarea"
++    id: "description"
 +    attributes:
-+      label: "Nixpkgs version"
-+      description: |
-+        In what version of Nixpkgs did the build failure occur?
-+
-+        > [!IMPORTANT]
-+        > If you are using an older version, please update to the latest stable version and check if the build failure persists before continuing this report.
-+        > If you are purposefully trying to build an ancient version of a package in an older Nixpkgs, please coordinate with the [NixOS Archivists](https://matrix.to/#/#archivists:nixos.org).
-+      options:
-+        - "Please select a version."
-+        - "- Unstable (25.05)"
-+        - "- Stable (24.11)"
-+        - "- Previous Stable (24.05)"
-+      default: 0
++      label: "Describe the problem"
++      description: "Please include a clear and concise description of what the issue is."
 +    validations:
 +      required: true
 +  - type: "textarea"
-+    id: "how-to-reproduce"
++    id: "proposal"
 +    attributes:
-+      label: "Steps to reproduce"
-+      description: "Please include a step-by-step guide for reproducing this build failure. Consider writing in concise, numbered bullet points to ensure that Nixpkgs developers can retrace your steps."
-+    validations:
-+      required: true
-+  - type: "dropdown"
-+    id: "hydra"
-+    attributes:
-+      label: "Can Hydra reproduce this build failure?"
++      label: "Proposed solution"
 +      description: |
-+        Can [Hydra](https://hydra.nixos.org), Nixpkgs' Continuous Integration system, reproduce this build failure?
-+        Please use the search function in the header bar to locate the last build job for the package in question.
-+        - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-red-x-274c.svg" width="20px" align="top" alt="Red X"> icon near the package entry, say '**Yes, Hydra can reproduce this build failure.**'
-+        - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-gray-x-2716.svg" width="20px" align="top" alt="Dark Gray X"> icon near the package entry, then the build failure occurs with another package, and you need to track the original failing package by going down the chain of 'Cached failures' until you reach the final package in the failing dependency chain. Once you locate the failing package, re-write this report against that package and say '**Yes, Hydra can reproduce this build failure.**'
-+        - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-check-2714.svg" width="20px" align="top" alt="Green Check Mark"> icon near the package entry, then it most likely means it's a local issue with your system. (Maybe you ran out of space?)
-+          You can still open a build failure report, but please say '**No, Hydra cannot reproduce this build failure.**' below.
-+        - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-question-2754.svg" width="20px" align="top" alt="Gray Question Mark"> icon near the package entry, say '**Hydra is currently rebuilding this package.**'
-+        - If there's a <img src="https://raw.githubusercontent.com/NixOS/hydra/refs/heads/master/src/root/static/images/emojione-stopsign-1f6d1.svg" width="20px" align="top" alt="Red Stop Sign"> icon near the package entry, then the build job was stopped manually. If this occurs, please coordinate with the [Infrastructure Team](https://matrix.to/#/#infra:nixos.org), and say '**The last build job was manually cancelled.**'
-+      options:
-+        - "Please select the Hydra Status."
-+        - "Yes, Hydra can reproduce this build failure."
-+        - "No, Hydra cannot reproduce this build failure."
-+        - "Hydra is currently rebuilding this package."
-+        - "The last build job was manually cancelled."
-+      default: 0
-+    validations:
-+      required: true
-+  - type: "input"
-+    id: "hydra-logs"
-+    attributes:
-+      label: "Link to Hydra build job"
-+      description: "If you answered 'yes' in the question above, please copy-and-paste the link to the failing Hydra job here."
++        If possible, please draft a tentative documentation chapter to resolve this issue.
++        Your proposal should be written in CommonMark Markdown, optionally enhanced with [Nix-specific extensions](https://github.com/NixOS/nixpkgs/tree/master/doc#syntax).
++      render: "markdown"
 +    validations:
 +      required: false
-+  - type: "textarea"
-+    id: "logs"
-+    attributes:
-+      label: "Relevant log output"
-+      description: |
-+        Please copy and paste the logs from the failed build.
-+        This will be automatically formatted into code, so no need for backticks.
-+      render: "console"
-+    validations:
-+      required: true
-+  - type: "textarea"
-+    id: "additional-context"
-+    attributes:
-+      label: "Additional context"
-+      description: "Add any other context about the problem here."
-+    validations:
-+      required: false
-+  - type: "textarea"
-+    id: "metadata"
-+    attributes:
-+      label: "System metadata"
-+      description: "Please run `nix-shell -p nix-info --run \"nix-info -m\"` on a terminal and paste the output of that command here."
-+    validations:
-+      required: true
 +  - type: "textarea"
 +    id: "maintainers"
 +    attributes:
@@ -146,12 +85,10 @@ index 000000000000..335b3146f25c
 +    id: "sanity-check"
 +    attributes:
 +      label: "I assert that this issue is relevant for Nixpkgs"
-+      description: |
-+        This bug tracker is for actionable issues that are not the result of user error. If you need help using your system and are unsure if this is a bug with Nixpkgs, please consider asking for help on the [NixOS Discourse](https://discourse.nixos.org/) or the [NixOS Matrix Space](https://matrix.to/#/#community:nixos.org) before opening an issue.
 +      options:
-+        - label: "I assert that this is a bug and not a support request."
++        - label: "I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals."
 +          required: true
-+        - label: "I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). "
++        - label: "I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22)."
 +          required: true
 +        - label: "I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it."
 +          required: true
@@ -162,7 +99,7 @@ index 000000000000..335b3146f25c
 +
 +        ---
 +  - type: "textarea"
-+    id: "prioritisation"
++    id: "priorisation"
 +    attributes:
 +      label: "Is this issue important to you?"
 +      description: |
@@ -175,54 +112,36 @@ index 000000000000..335b3146f25c
 +
 +        [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
 +        [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-diff --git a/.github/ISSUE_TEMPLATE/build_failure.md b/.github/ISSUE_TEMPLATE/build_failure.md
+diff --git a/.github/ISSUE_TEMPLATE/missing_documentation.md b/.github/ISSUE_TEMPLATE/missing_documentation.md
 deleted file mode 100644
-index 32804a446e72..000000000000
---- a/.github/ISSUE_TEMPLATE/build_failure.md
+index a7f0fd83c5bc..000000000000
+--- a/.github/ISSUE_TEMPLATE/missing_documentation.md
 +++ /dev/null
-@@ -1,53 +0,0 @@
+@@ -1,41 +0,0 @@
 ----
--name: Build failure
--about: Create a report to help us improve
--title: 'Build failure: PACKAGENAME'
--labels: '0.kind: build failure'
+-name: Missing or incorrect documentation
+-about: Help us improve the Nixpkgs and NixOS reference manuals
+-title: 'Documentation: '
+-labels: '9.needs: documentation'
 -assignees: ''
 -
 ----
 -
--## Steps to reproduce
+-## Problem
 -
--Steps to reproduce the behavior:
+-<!-- describe your problem -->
 -
--1. build *X*
+-## Proposal
 -
--## Build log
+-<!-- propose a solution (optional) -->
 -
--<!-- insert build log in code block in collapsable section -->
+-## Checklist
 -
--<details>
+-<!-- make sure this issue is not redundant or obsolete -->
 -
--<summary>Build Log</summary>
--
--```
--```
--
--</details>
--
--## Additional context
--
--<!-- Add any other context about the problem here. -->
--
--## Metadata
--
--<!-- Please insert the output of running `nix-shell -p nix-info --run "nix-info -m"` below this line -->
--
--## Notify maintainers
--
--<!--
--Please @ people who are in the `meta.maintainers` list of the offending package or module.
--If in doubt, check `git blame` for whoever last touched something.
---->
+-- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+-- [ ] checked [open documentation issues] for possible duplicates
+-- [ ] checked [open documentation pull requests] for possible solutions
 -
 ----
 -
@@ -234,3 +153,9 @@ index 32804a446e72..000000000000
 -
 -[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
 -[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22

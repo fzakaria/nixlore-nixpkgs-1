@@ -1,22 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8,9}.vmr: switch CDN URL
-Date: Fri, 27 Dec 2024 18:38:28 +0000
-Message-ID: <367825.rc1898664486@nixpkgs.nixlore.dev>
-In-Reply-To: <367825.rc1896904658@nixpkgs.nixlore.dev>
-References: <367825@nixpkgs.nixlore.dev> <367825.rc1896904658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xpadneo: 0.9.6 -> 0.9.7
+Date: Fri, 27 Dec 2024 19:57:47 +0000
+Message-ID: <367667.merged.1735329467@nixpkgs.nixlore.dev>
+In-Reply-To: <367667@nixpkgs.nixlore.dev>
+References: <367667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367825#discussion_r1898664486
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367667
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.nix b/pkgs/development/compilers/dotnet/update.nix
-> @@ -129,6 +129,7 @@ writeScript "update-dotnet-vmr.sh" ''
->                map(select(.PrivateSourceBuiltArtifactsUrl))
->                | .[] | .PrivateSourceBuiltArtifactsUrl' eng/Versions.props)
->        fi
-> +      artifactsUrl="''${artifactsUrl/dotnetcli.azureedge.net/builds.dotnet.microsoft.com}"
-
-True, I was thinking more of previous versions but we don't need to keep supporting those now that I think of it.
+Merged into master as e752b73238588a9959a3d89697e408cf90dca606.

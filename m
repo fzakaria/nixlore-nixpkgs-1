@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cht-sh: add fish shell support with completions
-Date: Fri, 27 Dec 2024 14:03:44 +0000
-Message-ID: <368406.rc1898529866@nixpkgs.nixlore.dev>
-In-Reply-To: <368406.patch.07ade871ae19@nixpkgs.nixlore.dev>
-References: <368406@nixpkgs.nixlore.dev> <368406.patch.07ade871ae19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: 24.08 -> 24.12
+Date: Fri, 27 Dec 2024 14:16:52 +0000
+Message-ID: <368063.c2563744245@nixpkgs.nixlore.dev>
+In-Reply-To: <368063@nixpkgs.nixlore.dev>
+References: <368063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368406#discussion_r1898529866
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368063#issuecomment-2563744245
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/cht-sh/package.nix b/pkgs/by-name/ch/cht-sh/package.nix
-> @@ -30,9 +30,11 @@ stdenv.mkDerivation {
-> [...]
->  
->      # install shell completion files
-> -    mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions
-> +    mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions $out/share/fish/{vendor_completions.d,vendor_functions.d}
->      mv share/bash_completion.txt $out/share/bash-completion/completions/cht.sh
->      cp share/zsh.txt $out/share/zsh/site-functions/_cht
-> +    sed 's/function cheat.sh/function cht.sh/' share/fish.txt > $out/share/fish/vendor_functions.d/cht.sh.fish
-> +    echo "complete -c cht.sh -xa '(curl -s cheat.sh/:list)'" > $out/share/fish/vendor_completions.d/cht.sh.fish
+> @jmbaur While on it, could you add another patch for moving it into the by-name structure?
 
-Is this something that can be contributed upstream?
+What do we think that would look like? Since `coreboot-toolchain` is an attrset of derivations, I don't think it's immediately transferable to `pkgs/by-name` without some restructuring.

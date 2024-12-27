@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "c-leri" <c-leri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ankama-launcher: init at 3.12.24
-Date: Thu, 26 Dec 2024 13:55:29 +0000
-Message-ID: <337438.c2562768741@nixpkgs.nixlore.dev>
+Date: Fri, 27 Dec 2024 19:13:37 +0000
+Message-ID: <337438.c2563964131@nixpkgs.nixlore.dev>
 In-Reply-To: <337438@nixpkgs.nixlore.dev>
 References: <337438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337438#issuecomment-2562768741
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337438#issuecomment-2563964131
+X-GitHub-Login: c-leri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea... I have opened a PR to update it: https://github.com/NixOS/nixpkgs/pull/368337
-Maybe give it a try.
+I encountered the same issue, for some reason you need to set the APPIMAGE env variable when launching the launcher for the first time, it works fine after that

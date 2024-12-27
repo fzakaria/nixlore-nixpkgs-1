@@ -1,40 +1,52 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Xfce updates 2024-12-27
-Date: Fri, 27 Dec 2024 14:12:44 +0000
-Message-ID: <368555@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] xfce.xfce4-mailwatch-plugin: 1.3.1 -> 1.3.2
+Date: Fri, 27 Dec 2024 14:12:45 +0000
+Message-ID: <368555.patch.3fee6e7334d9@nixpkgs.nixlore.dev>
+In-Reply-To: <368555@nixpkgs.nixlore.dev>
+References: <368555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368555/commits/3fee6e7334d90ea8ab195f409ae4ac7af8df9157
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Previous:  #368351
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/panel-plugins/xfce4-mailwatch-plugin/-/compare/xfce4-mailwatch-plugin-1.3.1...xfce4-mailwatch-plugin-1.3.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368555
-base-commit: 0b242ca2ca207342b009d8f2e38341a61be69b75
+ .../xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
+index 56c1a1ed732f..7bea96464437 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
+@@ -2,8 +2,8 @@
+   lib,
+   stdenv,
+   fetchurl,
++  gettext,
+   pkg-config,
+-  intltool,
+   xfce4-panel,
+   libxfce4ui,
+   libxfce4util,
+@@ -21,15 +21,15 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "xfce4-mailwatch-plugin";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchurl {
+     url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-BUlk6f5MpmhIZACZHOHqAdB6rHuiNfSxTUqPfZgABGo=";
++    sha256 = "sha256-xHg/FTOJHNLgw0Bm2oWYZNzkWiPKpgFbWMufqdZafkQ=";
+   };
+ 
+   nativeBuildInputs = [
+-    intltool
++    gettext
+     pkg-config
+   ];
+ 

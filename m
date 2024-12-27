@@ -1,25 +1,25 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.debugpy after #365740
-Date: Fri, 27 Dec 2024 20:50:03 +0000
-Message-ID: <368636.c2564023448@nixpkgs.nixlore.dev>
-In-Reply-To: <368636@nixpkgs.nixlore.dev>
-References: <368636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: fix build with gcc14
+Date: Fri, 27 Dec 2024 20:52:33 +0000
+Message-ID: <368612.rc1898709817@nixpkgs.nixlore.dev>
+In-Reply-To: <368612.rc1898697756@nixpkgs.nixlore.dev>
+References: <368612@nixpkgs.nixlore.dev> <368612.rc1898697756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368636#issuecomment-2564023448
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368612#discussion_r1898709817
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @spiage!
+> diff --git a/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix b/pkgs/by-name/pa/pam_ssh_agent_auth/package.nix
+> @@ -54,6 +54,11 @@ stdenv.mkDerivation rec {
+>      "--with-cflags=-I$PWD"
+>    ];
+>  
+> +  env.NIX_CFLAGS_COMPILE = toString [
+> +    "-Wno-error=implicit-function-declaration"
+> +    "-Wno-error=incompatible-pointer-types"
+> +  ];
 
-Looks like I originally grabbed the source while 1.8.11 was still the HEAD commit :melting_face:
-```diff
-diff -r /nix/store/zg3sg435gawa050z8pr2l3k8y0sdacni-source/src/debugpy/_version.py /nix/store/c78m61nhd2whyby19jgcag6wfalmji5a-source/src/debugpy/_version.py
-28c28
-<     git_refnames = " (HEAD -> main, tag: v1.8.11)"
----
->     git_refnames = " (tag: v1.8.11)"
-```
-`git_refnames` is dynamically set with [.gitattributes](https://github.com/microsoft/debugpy/blob/main/.gitattributes)
+Thanks for the pointer. Do you know if these patch urls are stable enough to fetch them, or is it customary to copy them over?

@@ -1,27 +1,20 @@
-From: "r17x" <r17x@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
-Date: Fri, 27 Dec 2024 13:16:28 +0000
-Message-ID: <368404.rc1898505929@nixpkgs.nixlore.dev>
-In-Reply-To: <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
-References: <368404@nixpkgs.nixlore.dev> <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Xfce updates 2024-12-26
+Date: Fri, 27 Dec 2024 13:25:00 +0000
+Message-ID: <368351.c2563700036@nixpkgs.nixlore.dev>
+In-Reply-To: <368351@nixpkgs.nixlore.dev>
+References: <368351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898505929
-X-GitHub-Login: r17x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368351#issuecomment-2563700036
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +    pandoc
-> +    pkg-config
-> +    removeReferencesTo
-> +    wrapGAppsHook4
-> +    zig_hook
-> +  ];
-> +
-> +  buildInputs = [
 
-I think it will be nice when we have conditional buildInputs for Linux. It can be help for supporting MacOS
+@ofborg build xfce.xfce4-genmon-plugin xfce.xfce4-fsguard-plugin xfce.xfce4-eyes-plugin xfce.xfce4-docklike-plugin xfce.xfce4-cpugraph-plugin xfce.xfce4-cpufreq-plugin xfce.xfce4-clipman-plugin xfce.xfce4-battery-plugin
+
+![](https://github.com/user-attachments/assets/ba471eca-f835-4eb0-bc00-6ddf9f14f0d4)
+
+Tested all plugins in this PR.

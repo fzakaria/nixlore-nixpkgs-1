@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: update defaults for usev4/6
-Date: Thu, 26 Dec 2024 19:49:18 +0000
-Message-ID: <363740.c2563058795@nixpkgs.nixlore.dev>
-In-Reply-To: <363740@nixpkgs.nixlore.dev>
-References: <363740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
+Date: Fri, 27 Dec 2024 11:14:57 +0000
+Message-ID: <363992.c2563594078@nixpkgs.nixlore.dev>
+In-Reply-To: <363992@nixpkgs.nixlore.dev>
+References: <363992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363740#issuecomment-2563058795
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#issuecomment-2563594078
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #368398
+>  And I keep getting these errors
+
+You could try `nix eval .#zen-browser -vvv` to find where this error happens

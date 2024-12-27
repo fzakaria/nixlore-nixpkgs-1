@@ -1,19 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: 4.1.6 -> 4.2.1
-Date: Fri, 27 Dec 2024 11:26:43 +0000
-Message-ID: <367587.r2523976542@nixpkgs.nixlore.dev>
-In-Reply-To: <367587@nixpkgs.nixlore.dev>
-References: <367587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: init at 4.8.2.3; nixos/programs/amnezia-vpn: init
+Date: Fri, 27 Dec 2024 11:40:05 +0000
+Message-ID: <367972.c2563612415@nixpkgs.nixlore.dev>
+In-Reply-To: <367972@nixpkgs.nixlore.dev>
+References: <367972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367587#pullrequestreview-2523976542
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367972#issuecomment-2563612415
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Binary works
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5010

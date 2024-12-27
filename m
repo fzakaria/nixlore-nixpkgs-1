@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "themaxhero" <themaxhero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic-browser: init at 0.3.1
-Date: Wed, 25 Dec 2024 01:53:09 +0000
-Message-ID: <348387.rc1897039149@nixpkgs.nixlore.dev>
-In-Reply-To: <348387.patch.b1e76d4f1b4f@nixpkgs.nixlore.dev>
-References: <348387@nixpkgs.nixlore.dev> <348387.patch.b1e76d4f1b4f@nixpkgs.nixlore.dev>
+Subject: Re: Odin lang raylib is broken
+Date: Fri, 27 Dec 2024 22:20:12 +0000
+Message-ID: <348498.c2564065852@nixpkgs.nixlore.dev>
+In-Reply-To: <348498@nixpkgs.nixlore.dev>
+References: <348498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348387#discussion_r1897039149
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348498#issuecomment-2564065852
+X-GitHub-Login: themaxhero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/restic-browser/package.nix b/pkgs/by-name/re/restic-browser/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "tauri-plugin-window-state-0.1.1" = "sha256-Mf2/cnKotd751ZcSHfiSLNe2nxBfo4dMBdoCwQhe7yI=";
-> +    };
-> +  };
+> Can confirm aswell that on a Wayland only DE (COSMIC), raylib errors out with the exact same error.
 
-This should be using cargoVendor to avoid committing the big lock files.
+I have the same problem, and I'm running i3.

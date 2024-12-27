@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: fix crashing when settings.json or state.json are read-only
-Date: Fri, 27 Dec 2024 01:50:03 +0000
-Message-ID: <368221.c2563227191@nixpkgs.nixlore.dev>
-In-Reply-To: <368221@nixpkgs.nixlore.dev>
-References: <368221@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg-full crashes due to illegal instruction on x86_64 CPU without avx
+Date: Fri, 27 Dec 2024 01:50:27 +0000
+Message-ID: <368440.c2563227379@nixpkgs.nixlore.dev>
+In-Reply-To: <368440@nixpkgs.nixlore.dev>
+References: <368440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368221#issuecomment-2563227191
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368440#issuecomment-2563227379
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Missed the last comment as I was typing my own, though I believe my comment highlights another issue in its own right. Again, IMO requiring AVX is fine, AVX predates AVX-512 by at least 6 years. AVX-512 is IMO unreasonable, if it's unrelated then a new issue should be made to fix that.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-368221-to-release-24.11 origin/release-24.11
-cd .worktree/backport-368221-to-release-24.11
-git switch --create backport-368221-to-release-24.11
-git cherry-pick -x e0e8116c1857d8f66462eff7673bfcc6d0143627
-```
+Though back to this issue, lcevcdec seems to have some code that attempts to check cpuinfo:
+
+https://github.com/v-novaltd/LCEVCdec/blob/364ae4f11bc6573809b749056104b32109c517d7/src/core/decoder/src/common/simd.c#L53
+
+Surprised it's running that codepath in this case, unless I'm missing something?

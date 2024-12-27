@@ -1,16 +1,29 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: z3
-Date: Fri, 27 Dec 2024 13:53:07 +0000
-Message-ID: <368543.c2563723270@nixpkgs.nixlore.dev>
-In-Reply-To: <368543@nixpkgs.nixlore.dev>
-References: <368543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1289 -> 3.0.1290
+Date: Fri, 27 Dec 2024 13:53:30 +0000
+Message-ID: <368525.c2563723577@nixpkgs.nixlore.dev>
+In-Reply-To: <368525@nixpkgs.nixlore.dev>
+References: <368525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368543#issuecomment-2563723270
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368525#issuecomment-2563723577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ~https://github.com/NixOS/nixpkgs/pull/368333~
-- https://github.com/NixOS/nixpkgs/pull/327052
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368525`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

@@ -1,62 +1,55 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.nibabel: 5.2.1 -> 5.3.2
-Date: Fri, 27 Dec 2024 16:39:36 +0000
-Message-ID: <368584.patch.14729df8ea2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.nibabel: propagate typing-extensions
+Date: Fri, 27 Dec 2024 16:39:37 +0000
+Message-ID: <368584.patch.1c088c121438@nixpkgs.nixlore.dev>
 In-Reply-To: <368584@nixpkgs.nixlore.dev>
 References: <368584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368584/commits/14729df8ea2b46235d85a3692fa8cf4752712279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368584/commits/1c088c121438421f0c329558de818af1794bea7a
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nibabel/default.nix            | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/nibabel/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
-index c0a51cd1dd39..f3a7147491e7 100644
+index f3a7147491e7..b905f1c4a75d 100644
 --- a/pkgs/development/python-modules/nibabel/default.nix
 +++ b/pkgs/development/python-modules/nibabel/default.nix
-@@ -22,22 +22,22 @@
- 
- buildPythonPackage rec {
-   pname = "nibabel";
--  version = "5.2.1";
-+  version = "5.3.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tsgLLnKOS8K2XxFC2bjSKHqRAqi/hHfhFe8NgzRVmXU=";
-+    hash = "sha256-C9ymUDsceEtEbHRaRUI2fed1bPug1yFDuR+f+3i+Vps=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
+@@ -2,13 +2,13 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonAtLeast,
+   pythonOlder,
+   hatchling,
+   hatch-vcs,
+   numpy,
+   packaging,
+   importlib-resources,
++  typing-extensions,
+   pydicom,
+   pillow,
+   h5py,
+@@ -37,10 +37,13 @@ buildPythonPackage rec {
      hatch-vcs
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     packaging
-   ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
-@@ -65,11 +65,6 @@ buildPythonPackage rec {
-     export PATH=$out/bin:$PATH
-   '';
+-  dependencies = [
+-    numpy
+-    packaging
+-  ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
++  dependencies =
++    [
++      numpy
++      packaging
++    ]
++    ++ lib.optionals (pythonOlder "3.12") [ importlib-resources ]
++    ++ lib.optionals (pythonOlder "3.13") [ typing-extensions ];
  
--  disabledTestPaths = lib.optionals (pythonAtLeast "3.12") [
--    # uses distutils
--    "nisext/tests/test_sexts.py"
--  ];
--
-   meta = with lib; {
-     homepage = "https://nipy.org/nibabel";
-     changelog = "https://github.com/nipy/nibabel/blob/${version}/Changelog";
+   optional-dependencies = rec {
+     all = dicom ++ dicomfs ++ minc2 ++ spm ++ zstd;

@@ -1,87 +1,49 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "willy059" <willy059@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/caddy: add pkgs.caddy.withPlugins test
-Date: Fri, 27 Dec 2024 22:10:39 +0000
-Message-ID: <368657.patch.a466b8cc12e7@nixpkgs.nixlore.dev>
-In-Reply-To: <368657@nixpkgs.nixlore.dev>
-References: <368657@nixpkgs.nixlore.dev>
+Subject: OpenRGB mouse detection with plugins
+Date: Fri, 27 Dec 2024 22:11:11 +0000
+Message-ID: <368658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368657/commits/a466b8cc12e79ae27fc2de1b303682aa81212a36
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368658
+X-GitHub-Login: willy059
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/caddy.nix | 33 +++++++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
-index 57fe16f92d37..36d0051cf037 100644
---- a/nixos/tests/caddy.nix
-+++ b/nixos/tests/caddy.nix
-@@ -3,12 +3,15 @@ import ./make-test-python.nix (
-   {
-     name = "caddy";
-     meta = with pkgs.lib.maintainers; {
--      maintainers = [ Br1ght0ne ];
-+      maintainers = [
-+        Br1ght0ne
-+        stepbrobd
-+      ];
-     };
- 
-     nodes = {
-       webserver =
--        { pkgs, lib, ... }:
-+        { pkgs, ... }:
-         {
-           services.caddy.enable = true;
-           services.caddy.extraConfig = ''
-@@ -63,6 +66,24 @@ import ./make-test-python.nix (
-               respond "hello world"
-             '';
-           };
-+          specialisation.with-plugins.configuration = {
-+            services.caddy = {
-+              package = pkgs.caddy.withPlugins {
-+                plugins = [ "github.com/caddyserver/replace-response@v0.0.0-20241211194404-3865845790a7" ];
-+                hash = "sha256-zgMdtOJbmtRSfTlrrg8njr11in2C7OAXLB+34V23jek=";
-+              };
-+              configFile = pkgs.writeText "Caddyfile" ''
-+                {
-+                  order replace after encode
-+                }
-+
-+                localhost:80 {
-+                  respond "hello world"
-+                  replace world caddy
-+                }
-+              '';
-+            };
-+          };
-         };
-     };
- 
-@@ -73,6 +94,7 @@ import ./make-test-python.nix (
-         justReloadSystem = "${nodes.webserver.system.build.toplevel}/specialisation/config-reload";
-         multipleConfigs = "${nodes.webserver.system.build.toplevel}/specialisation/multiple-configs";
-         rfc42Config = "${nodes.webserver.system.build.toplevel}/specialisation/rfc42";
-+        withPluginsConfig = "${nodes.webserver.system.build.toplevel}/specialisation/with-plugins";
-       in
-       ''
-         url = "http://localhost/example.html"
-@@ -108,6 +130,13 @@ import ./make-test-python.nix (
-             )
-             webserver.wait_for_open_port(80)
-             webserver.succeed("curl http://localhost | grep hello")
-+
-+        with subtest("plugins are correctled installed and configurable"):
-+            webserver.succeed(
-+                "${withPluginsConfig}/bin/switch-to-configuration test >&2"
-+            )
-+            webserver.wait_for_open_port(80)
-+            webserver.succeed("curl http://localhost | grep caddy")
-       '';
-   }
- )
+OS: NixOS 24.11.712007.d49da4c08359 (Vicuna) x86_64
+Satanist Kernel: Linux 6.6.66
+
+1 - using services.hardware.openrgb.enable = true; result a working openrgb app without plugins, Logitech keyboard + mouse correctly detected.
+
+Mouse model Logitech G703
+Keyboard model Logitech G810
+
+2 - adding any packages to add plugins result loosing the mouse detection for OpenRGB
+          Tryed with "openrgb-plugin-effects" and "openrgb-with-all-plugins" packages
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. add services.hardware.openrgb.enable = true
+2. add any openrgb plugins
+
+## Expected behavior
+
+A mouse detection as without plugins
+
+## Additional context
+
+uninstalling the plugin package is not enough, you have to disable the service, restart and re-enable it to regain mouse detection
+
+## Captures
+1. Without plugin
+![Capture d’écran du 2024-12-28 18-58-23](https://github.com/user-attachments/assets/2485398d-4c07-4152-bfc2-1bf7a6d84819)
+
+2. With plugin
+![Capture d’écran du 2024-12-27 22-56-40](https://github.com/user-attachments/assets/9cfb8b43-28a7-4af5-9128-18a29ffdd95c)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368658

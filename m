@@ -1,20 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: reiser4progs and partitionmanager after staging-next 2024-12-04 #361878
-Date: Fri, 27 Dec 2024 02:59:38 +0000
-Message-ID: <367696.c2563262772@nixpkgs.nixlore.dev>
-In-Reply-To: <367696@nixpkgs.nixlore.dev>
-References: <367696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: 19.1 -> 19.1.2
+Date: Fri, 27 Dec 2024 03:12:49 +0000
+Message-ID: <367704.closed.1735269169@nixpkgs.nixlore.dev>
+In-Reply-To: <367704@nixpkgs.nixlore.dev>
+References: <367704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367696#issuecomment-2563262772
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367704
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could it be useful?
-> [00a8abb](https://github.com/NixOS/nixpkgs/commit/00a8abb5e1ddc9438e70245a229941782de0d9d3)
-
-No. The error from reiser4progs is an real error (mismatched parameter order, resulting in mismatched type) rather than a false alarm. I don't really wanna fix it because it's unmaintained anyway.
-
-I opened #368474
+Closed without merging.

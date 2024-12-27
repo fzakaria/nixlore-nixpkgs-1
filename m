@@ -1,31 +1,15 @@
-From: "crop" <crop_tech@proton.me>
+From: "crop2000" <crop2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Update faust2.nix
-Date: Fri, 27 Dec 2024 07:16:04 +0000
-Message-ID: <368498.patch.dd15b518dc84@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Merge branch 'NixOS:master' into patch-1
+Date: Fri, 27 Dec 2024 07:16:05 +0000
+Message-ID: <368498.patch.28e263e4ccd8@nixpkgs.nixlore.dev>
 In-Reply-To: <368498@nixpkgs.nixlore.dev>
 References: <368498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368498/commits/dd15b518dc8415f37facf2c5948599fdb6da4b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368498/commits/28e263e4ccd8001fe1df02c8373a51afbef0e4a0
 X-GitHub-Login: crop2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/faust/faust2.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-index 1c9d45fb7b3d..f255b33e9663 100644
---- a/pkgs/applications/audio/faust/faust2.nix
-+++ b/pkgs/applications/audio/faust/faust2.nix
-@@ -31,7 +31,7 @@ let
-     owner = "grame-cncm";
-     repo = "faust";
-     rev = version;
--    hash = "88fbe13e3de48c1affe74b08ee91db146826c6cac47102c0fe1def81e60e8c65";
-+    hash = "";
-     fetchSubmodules = true;
-   };
- 
+[nixlore: commit 28e263e4ccd8001fe1df02c8373a51afbef0e4a0 is a merge and has no patch of its own.]

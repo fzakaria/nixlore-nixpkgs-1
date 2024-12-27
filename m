@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: Make backlight device support built-in
-Date: Fri, 27 Dec 2024 21:39:29 +0000
-Message-ID: <367774.merged.1735335569@nixpkgs.nixlore.dev>
-In-Reply-To: <367774@nixpkgs.nixlore.dev>
-References: <367774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hatchling: 1.26.1 -> 1.27.0; hatch: 1.13.0 -> 1.14.0
+Date: Fri, 27 Dec 2024 21:41:30 +0000
+Message-ID: <367901.merged.1735335690@nixpkgs.nixlore.dev>
+In-Reply-To: <367901@nixpkgs.nixlore.dev>
+References: <367901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367774
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367901
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d7e283f878a8091c1913e136709c7f734a9180f.
+Merged into staging as 0d21be323cb0acdc5420771af56d8f169b4dc0a8.

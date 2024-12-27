@@ -1,15 +1,25 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdr: 2.6.9 -> 2.8.1
-Date: Fri, 27 Dec 2024 12:34:24 +0000
-Message-ID: <368522.r2524024404@nixpkgs.nixlore.dev>
-In-Reply-To: <368522@nixpkgs.nixlore.dev>
-References: <368522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad: fix build
+Date: Fri, 27 Dec 2024 12:42:59 +0000
+Message-ID: <368477.c2563666964@nixpkgs.nixlore.dev>
+In-Reply-To: <368477@nixpkgs.nixlore.dev>
+References: <368477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368522#pullrequestreview-2524024404
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368477#issuecomment-2563666964
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do not merge. Versions 2.7.x are development versions.
+Result of `nixpkgs-review pr 368477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- openscad
+- snis-unwrapped
+- vimPlugins.openscad-nvim

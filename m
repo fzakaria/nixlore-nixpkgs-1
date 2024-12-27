@@ -1,15 +1,15 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] synergy: drop
-Date: Fri, 27 Dec 2024 01:19:07 +0000
-Message-ID: <366863.c2563213003@nixpkgs.nixlore.dev>
-In-Reply-To: <366863@nixpkgs.nixlore.dev>
-References: <366863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.gitlab: 17.5.0 -> 17.6.1
+Date: Fri, 27 Dec 2024 07:31:59 +0000
+Message-ID: <366709.merged.1735284719@nixpkgs.nixlore.dev>
+In-Reply-To: <366709@nixpkgs.nixlore.dev>
+References: <366709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366863#issuecomment-2563213003
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366709
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use this so feel free to ignore, but it sounds like Synergy has just moved to https://github.com/deskflow/deskflow , is that a drop-in replacement or would more work be needed?
+Merged into master as 68778799f10dceca319f72484e9781499003aaa2.

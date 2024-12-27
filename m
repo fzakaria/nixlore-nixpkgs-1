@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebank: 5.8.5 -> 5.8.6
-Date: Fri, 27 Dec 2024 15:14:46 +0000
-Message-ID: <368531.c2563791302@nixpkgs.nixlore.dev>
-In-Reply-To: <368531@nixpkgs.nixlore.dev>
-References: <368531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpb: fix build with gcc-14
+Date: Fri, 27 Dec 2024 15:23:55 +0000
+Message-ID: <368537.r2524167092@nixpkgs.nixlore.dev>
+In-Reply-To: <368537@nixpkgs.nixlore.dev>
+References: <368537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368531#issuecomment-2563791302
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368537#pullrequestreview-2524167092
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #368564
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

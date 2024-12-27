@@ -1,26 +1,20 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha-theme-admin: 1.2.0 -> 1.4.4
-Date: Fri, 27 Dec 2024 15:10:19 +0000
-Message-ID: <368563.patch.eb90b7b3812c@nixpkgs.nixlore.dev>
-In-Reply-To: <368563@nixpkgs.nixlore.dev>
-References: <368563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] homebank: 5.8.5 -> 5.8.6
+Date: Fri, 27 Dec 2024 15:14:45 +0000
+Message-ID: <368564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368563/commits/eb90b7b3812c0c453dd45ebe8da10c80ed48eb36
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-24.11`, triggered by a label in #368531.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../ne/nezha-theme-admin/package-lock.json    | 7114 +++++++++++++++++
- pkgs/by-name/ne/nezha-theme-admin/package.nix |   13 +-
- 2 files changed, 7121 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ne/nezha-theme-admin/package-lock.json
-
-[nixlore: this patch is 308812 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/ne/nezha-theme-admin/package-lock.json b/pkgs/by-name/ne/nezha-theme-admin/package-lock.json
-diff --git a/pkgs/by-name/ne/nezha-theme-admin/package.nix b/pkgs/by-name/ne/nezha-theme-admin/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/eb90b7b3812c0c453dd45ebe8da10c80ed48eb36.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/368564
+base-commit: 3f02dc2866b6a8f2f5ecde6a7632bb3aa82b26a3

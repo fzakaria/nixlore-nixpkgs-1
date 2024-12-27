@@ -1,109 +1,45 @@
-From: "Tim Schubert" <dadada@dadada.li>
+From: "damidoug" <damidoug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyoxigraph: init at 0.4.8
-Date: Fri, 27 Dec 2024 15:47:27 +0000
-Message-ID: <368568.patch.0ff0d67f47aa@nixpkgs.nixlore.dev>
-In-Reply-To: <368568@nixpkgs.nixlore.dev>
-References: <368568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add damidoug
+Date: Fri, 27 Dec 2024 15:48:25 +0000
+Message-ID: <368569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368568/commits/0ff0d67f47aa8b9a96c12bd79cf5d768056a2873
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368569
+X-GitHub-Login: damidoug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyoxigraph/default.nix     | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyoxigraph/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/pyoxigraph/default.nix b/pkgs/development/python-modules/pyoxigraph/default.nix
-new file mode 100644
-index 000000000000..29115fa8573a
---- /dev/null
-+++ b/pkgs/development/python-modules/pyoxigraph/default.nix
-@@ -0,0 +1,70 @@
-+{
-+  stdenv,
-+  apple-sdk_15,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pkg-config,
-+  pythonOlder,
-+  pytestCheckHook,
-+  rustPlatform,
-+}:
-+buildPythonPackage rec {
-+  pname = "pyoxigraph";
-+  pyproject = true;
-+  version = "0.4.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "oxigraph";
-+    repo = "oxigraph";
-+    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-yMXNt7pGiwYDXjmHxKUQpqNrAmnFpg21Vc5R1DmwsHc=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-qOGpM3SOAOMO5W3wj4ruXlymp9bV4sqOU75gMVSEyfk=";
-+  };
-+
-+  buildAndTestSubdir = "python";
-+
-+  dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk_15
-+  ];
-+
-+  disabled = pythonOlder "3.8";
-+
-+  disabledTests = [
-+    "test_update_load"
-+  ];
-+
-+  disabledTestPaths = [
-+    # These require network access
-+    "lints/test_spec_links.py"
-+    "lints/test_debian_compatibility.py"
-+    "oxrocksdb-sys/rocksdb/tools/block_cache_analyzer/block_cache_pysim_test.py"
-+    "oxrocksdb-sys/rocksdb/tools"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "pyoxigraph" ];
-+
-+  meta = {
-+    homepage = "https://github.com/oxigraph/oxigraph";
-+    description = "SPARQL graph database";
-+    maintainers = with lib.maintainers; [ dadada ];
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b97a88a7f24..459ee752b591 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12643,6 +12643,8 @@ self: super: with self; {
- 
-   pyowm = callPackage ../development/python-modules/pyowm { };
- 
-+  pyoxigraph = callPackage ../development/python-modules/pyoxigraph { };
-+
-   pypager = callPackage ../development/python-modules/pypager { };
- 
-   pypamtest = toPythonModule (pkgs.libpam-wrapper.override {
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368569
+base-commit: ef6dc6c882797d8f36141870db7b588fcacf8799

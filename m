@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] miniforge: added default.nix
-Date: Fri, 27 Dec 2024 07:26:40 +0000
-Message-ID: <368381.c2563409101@nixpkgs.nixlore.dev>
-In-Reply-To: <368381@nixpkgs.nixlore.dev>
-References: <368381@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: octavePackages.ltfat (darwin)
+Date: Fri, 27 Dec 2024 07:28:14 +0000
+Message-ID: <368187.c2563410173@nixpkgs.nixlore.dev>
+In-Reply-To: <368187@nixpkgs.nixlore.dev>
+References: <368187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368381#issuecomment-2563409101
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368187#issuecomment-2563410173
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I am uncertain on how to port the distribution to nixpkgs. I invite you to seek for help within [the official discourse](https://discourse.nixos.org/c/learn/9), on the matrix channel or one of the community discord server.
-
-I hope you will be able to find something!
+opened an issue https://github.com/ltfat/ltfat/issues/198

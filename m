@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.flet-web: use web bundle from flet-client-flutter
-Date: Fri, 27 Dec 2024 17:59:17 +0000
-Message-ID: <368599.patch.abbad06cb3ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] flet: fmt
+Date: Fri, 27 Dec 2024 17:59:18 +0000
+Message-ID: <368599.patch.af97bd22a180@nixpkgs.nixlore.dev>
 In-Reply-To: <368599@nixpkgs.nixlore.dev>
 References: <368599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/abbad06cb3ac26be08b31034d72831f256edfd26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/af97bd22a180f6f7dc0ec60445626eb2440c157a
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,55 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/by-name/fl/flet-client-flutter/package.nix      | 3 +++
- pkgs/development/python-modules/flet-web/default.nix | 9 +++++++++
- 2 files changed, 12 insertions(+)
+ .../python-modules/flet-cli/default.nix          |  5 ++++-
+ .../python-modules/flet-web/default.nix          |  6 +++++-
+ pkgs/development/python-modules/flet/default.nix | 16 ++++++++--------
+ 3 files changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flet-client-flutter/package.nix b/pkgs/by-name/fl/flet-client-flutter/package.nix
-index ceb332276fe5..640c4f0846f8 100644
---- a/pkgs/by-name/fl/flet-client-flutter/package.nix
-+++ b/pkgs/by-name/fl/flet-client-flutter/package.nix
-@@ -14,6 +14,7 @@
- , libplacebo
- , _experimental-update-script-combinators
- , flet-client-flutter
-+, fletTarget ? "linux"
- }:
- 
- flutter.buildFlutterApplication rec {
-@@ -33,6 +34,8 @@ flutter.buildFlutterApplication rec {
-     "-DMIMALLOC_LIB=${mimalloc}/lib/mimalloc.o"
+diff --git a/pkgs/development/python-modules/flet-cli/default.nix b/pkgs/development/python-modules/flet-cli/default.nix
+index 735d8308720d..bade81dbaada 100644
+--- a/pkgs/development/python-modules/flet-cli/default.nix
++++ b/pkgs/development/python-modules/flet-cli/default.nix
+@@ -32,7 +32,10 @@ buildPythonPackage rec {
+     watchdog
    ];
  
-+  targetFlutterPlatform = fletTarget;
-+
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
+-  pythonRelaxDeps = [ "qrcode" "watchdog" ];
++  pythonRelaxDeps = [
++    "qrcode"
++    "watchdog"
++  ];
  
-   nativeBuildInputs = [
+   makeWrapperArgs = [
+     "--prefix"
 diff --git a/pkgs/development/python-modules/flet-web/default.nix b/pkgs/development/python-modules/flet-web/default.nix
-index 7d5a37a89d80..96348b8f19e2 100644
+index 96348b8f19e2..65c3dd1ccf6f 100644
 --- a/pkgs/development/python-modules/flet-web/default.nix
 +++ b/pkgs/development/python-modules/flet-web/default.nix
-@@ -9,6 +9,7 @@
-   flet,
-   fastapi,
-   uvicorn,
-+  python,
- }:
+@@ -21,7 +21,11 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -24,6 +25,14 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
+ 
+-  dependencies = [ flet fastapi uvicorn ];
++  dependencies = [
++    flet
++    fastapi
++    uvicorn
++  ];
  
    pythonImportsCheck = [ "flet_web" ];
  
-+  web = flet-client-flutter.override {
-+    fletTarget = "web";
-+  };
-+
-+  postInstall = ''
-+    ln -s $web $out/${python.sitePackages}/flet_web/web
-+  '';
-+
-   meta = {
-     description = "Flet web client in Flutter.";
-     homepage = "https://flet.dev/";
+diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
+index 794072e8b25c..c7e2775fe153 100644
+--- a/pkgs/development/python-modules/flet/default.nix
++++ b/pkgs/development/python-modules/flet/default.nix
+@@ -40,19 +40,19 @@ buildPythonPackage rec {
+   ];
+ 
+   _flet_version = ''
+-  version = "${version}"
+-  def update_version():
+-    pass
++    version = "${version}"
++    def update_version():
++      pass
+   '';
+   _flet_utils_pip = ''
+-  def install_flet_package(name: str):
+-    pass
++    def install_flet_package(name: str):
++      pass
+   '';
+ 
+   postPatch = ''
+-   # nerf out nagging about pip
+-  echo "$_flet_version" > src/flet/version.py
+-  echo "$_flet_utils_pip" >> src/flet/utils/pip.py
++     # nerf out nagging about pip
++    echo "$_flet_version" > src/flet/version.py
++    echo "$_flet_utils_pip" >> src/flet/utils/pip.py
+   '';
+ 
+   dependencies = [

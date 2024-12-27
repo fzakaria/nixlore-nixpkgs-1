@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "damidoug" <damidoug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass: 1.26.0 -> 1.27.0
-Date: Fri, 27 Dec 2024 14:36:35 +0000
-Message-ID: <368528.c2563760305@nixpkgs.nixlore.dev>
-In-Reply-To: <368528@nixpkgs.nixlore.dev>
-References: <368528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 3.8.3 -> 3.9.0
+Date: Fri, 27 Dec 2024 14:47:21 +0000
+Message-ID: <368544.c2563769095@nixpkgs.nixlore.dev>
+In-Reply-To: <368544@nixpkgs.nixlore.dev>
+References: <368544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368528#issuecomment-2563760305
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368544#issuecomment-2563769095
+X-GitHub-Login: damidoug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Why not passes on checks @MisileLab ?

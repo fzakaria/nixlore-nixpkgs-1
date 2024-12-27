@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: Update darwin sdk version
-Date: Thu, 26 Dec 2024 23:11:13 +0000
-Message-ID: <361319.merged.1735254673@nixpkgs.nixlore.dev>
-In-Reply-To: <361319@nixpkgs.nixlore.dev>
-References: <361319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podman-desktop: 1.13.2 -> 1.15.0
+Date: Fri, 27 Dec 2024 14:29:51 +0000
+Message-ID: <361460.c2563754699@nixpkgs.nixlore.dev>
+In-Reply-To: <361460@nixpkgs.nixlore.dev>
+References: <361460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361319
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361460#issuecomment-2563754699
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83c2a905d1a0aff0508ea0046f1bb46ca774856f.
+I have no idea how to fix the hash mismatch, at least this year. Sorry for closing this PR 🙇.

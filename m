@@ -1,52 +1,303 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zenohd: add module and test
-Date: Fri, 27 Dec 2024 18:51:29 +0000
-Message-ID: <368613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zenohd: add module and test
+Date: Fri, 27 Dec 2024 18:51:30 +0000
+Message-ID: <368613.patch.6298d3e530ee@nixpkgs.nixlore.dev>
+In-Reply-To: <368613@nixpkgs.nixlore.dev>
+References: <368613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368613/commits/6298d3e530ee25b42490d790a960cecf5d89dcd4
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a NixOS module and test for the [Zenoh](https://zenoh.io/) router daemon.
-The module provides the basic features to run the service.
-
-Closes https://github.com/NixOS/nixpkgs/issues/367602
-
-CC @ck3d
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/zenohd.nix  | 136 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/zenohd.nix                        |  94 ++++++++++++
+ 5 files changed, 234 insertions(+)
+ create mode 100644 nixos/modules/services/networking/zenohd.nix
+ create mode 100644 nixos/tests/zenohd.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368613
-base-commit: c9f456aaad5888b0e7745f0bbe91ab1b73fb838f
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 4533f26214f5..f07ad90dd544 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -43,6 +43,8 @@
+ 
+ - [Omnom](https://github.com/asciimoo/omnom), a webpage bookmarking and snapshotting service. Available as [services.omnom](options.html#opt-services.omnom.enable).
+ 
++- [Zenoh](https://zenoh.io/), a pub/sub/query protocol with low overhead. The Zenoh router daemon is available as [services.zenohd](options.html#opt-services.zenohd.enable)
++
+ - [MaryTTS](https://github.com/marytts/marytts), an open-source, multilingual text-to-speech synthesis system written in pure Java. Available as [services.marytts](options.html#opt-services.marytts).
+ 
+ - [networking.modemmanager](options.html#opt-networking.modemmanager) has been split out of [networking.networkmanager](options.html#opt-networking.networkmanager). NetworkManager still enables ModemManager by default, but options exist now to run NetworkManager without ModemManager.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 92e8db5ee8e1..b44240e0d87d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1315,6 +1315,7 @@
+   ./services/networking/yggdrasil.nix
+   ./services/networking/zapret.nix
+   ./services/networking/zerobin.nix
++  ./services/networking/zenohd.nix
+   ./services/networking/zeronet.nix
+   ./services/networking/zerotierone.nix
+   ./services/networking/zeronsd.nix
+diff --git a/nixos/modules/services/networking/zenohd.nix b/nixos/modules/services/networking/zenohd.nix
+new file mode 100644
+index 000000000000..70eceab48792
+--- /dev/null
++++ b/nixos/modules/services/networking/zenohd.nix
+@@ -0,0 +1,136 @@
++{
++  lib,
++  config,
++  pkgs,
++  ...
++}:
++
++let
++  inherit (lib)
++    types
++    mkDefault
++    mkOption
++    ;
++
++  json = pkgs.formats.json { };
++
++  cfg = config.services.zenohd;
++
++in
++{
++  options = {
++    services.zenohd = {
++      enable = lib.mkEnableOption "Zenoh daemon.";
++
++      package = mkOption {
++        description = "The zenoh package to use.";
++        type = types.package;
++        default = pkgs.zenoh;
++        defaultText = "pkgs.zenoh";
++      };
++
++      settings = mkOption {
++        description = ''
++          Config options for `zenoh.json5` configuration file.
++
++          See <https://github.com/eclipse-zenoh/zenoh/blob/main/DEFAULT_CONFIG.json5>
++          for more information.
++        '';
++        default = { };
++        type = types.submodule {
++          freeformType = json.type;
++        };
++      };
++
++      plugins = mkOption {
++        description = "Plugin packages to add to zenohd search paths.";
++        type = with types; listOf package;
++        default = [ ];
++        example = lib.literalExpression ''
++          [ pkgs.zenoh-plugin-mqtt ]
++        '';
++      };
++
++      backends = mkOption {
++        description = "Storage backend packages to add to zenohd search paths.";
++        type = with types; listOf package;
++        default = [ ];
++        example = lib.literalExpression ''
++          [ pkgs.zenoh-backend-rocksdb ]
++        '';
++      };
++
++      home = mkOption {
++        description = "Base directory for zenohd related files defined via ZENOH_HOME.";
++        type = types.str;
++        default = "/var/lib/zenoh";
++      };
++
++      env = mkOption {
++        description = ''
++          Set environment variables consumed by zenohd and its plugins.
++        '';
++        type = with types; attrsOf str;
++        default = { };
++      };
++
++      extraOptions = mkOption {
++        description = "Extra command line options for zenohd.";
++        type = with types; listOf str;
++        default = [ ];
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.services.zenohd =
++      let
++        cfgFile = json.generate "zenohd.json" cfg.settings;
++
++      in
++      {
++        wantedBy = [ "multi-user.target" ];
++        wants = [ "network-online.target" ];
++        after = [ "network-online.target" ];
++
++        environment = cfg.env;
++
++        serviceConfig = {
++          Type = "simple";
++          User = "zenohd";
++          Group = "zenohd";
++          ExecStart =
++            "${lib.getExe cfg.package} -c ${cfgFile} " + (lib.concatStringsSep " " cfg.extraOptions);
++        };
++      };
++
++    users = {
++      users.zenohd = {
++        description = "Zenoh daemon user";
++        group = "zenohd";
++        isSystemUser = true;
++      };
++
++      groups.zenohd = { };
++    };
++
++    services.zenohd = {
++      env.ZENOH_HOME = cfg.home;
++
++      settings = {
++        plugins_loading = {
++          enabled = mkDefault true;
++          search_dirs = mkDefault (
++            (map (x: "${lib.getLib x}/lib") cfg.plugins) ++ [ "${lib.getLib cfg.package}/lib" ]
++          ); # needed for internal plugins
++        };
++
++        plugins.storage_manager.backend_search_dirs = mkDefault (
++          map (x: "${lib.getLib x}/lib") cfg.backends
++        );
++      };
++    };
++
++    systemd.tmpfiles.rules = [ "d ${cfg.home} 750 zenohd zenohd -" ];
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2952c67d19c2..93fafe376a95 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1186,6 +1186,7 @@ in {
+   yggdrasil = handleTest ./yggdrasil.nix {};
+   your_spotify = handleTest ./your_spotify.nix {};
+   zammad = handleTest ./zammad.nix {};
++  zenohd = handleTest ./zenohd.nix {};
+   zeronet-conservancy = handleTest ./zeronet-conservancy.nix {};
+   zfs = handleTest ./zfs.nix {};
+   zigbee2mqtt = handleTest ./zigbee2mqtt.nix {};
+diff --git a/nixos/tests/zenohd.nix b/nixos/tests/zenohd.nix
+new file mode 100644
+index 000000000000..7d99460d6ade
+--- /dev/null
++++ b/nixos/tests/zenohd.nix
+@@ -0,0 +1,94 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++
++  {
++    name = "zenohd";
++    meta.maintainers = [ lib.maintainers.markuskowa ];
++
++    nodes = {
++      router =
++        {
++          pkgs,
++          lib,
++          config,
++          ...
++        }:
++        {
++          networking.firewall.allowedTCPPorts = [
++            7447 # zenohd default port
++            config.services.zenohd.settings.plugins.mqtt.port
++            config.services.zenohd.settings.plugins.webserver.http_port
++          ];
++
++          services.zenohd = {
++            enable = true;
++
++            plugins = with pkgs; [
++              zenoh-plugin-mqtt
++              zenoh-plugin-webserver
++            ];
++
++            backends = with pkgs; [
++              zenoh-backend-filesystem
++              zenoh-backend-rocksdb
++            ];
++
++            settings = {
++              plugins = {
++                mqtt = {
++                  port = 1883;
++                  allow = ".*";
++                };
++                webserver.http_port = 8000;
++                storage_manager = {
++                  volumes = {
++                    fs = { };
++                    rocksdb = { };
++                  };
++                  storages = {
++                    mem = {
++                      key_expr = "mem/**";
++                      volume = "memory";
++                    };
++                    fs = {
++                      key_expr = "fs/**";
++                      volume = {
++                        id = "fs";
++                        dir = "zenoh-fs";
++                        strip_prefix = "fs";
++                      };
++                    };
++                    rocksdb = {
++                      key_expr = "rocksdb/**";
++                      volume = {
++                        id = "rocksdb";
++                        dir = "zenoh-rocksdb";
++                        strip_prefix = "rocksdb";
++                        create_db = true;
++                      };
++                    };
++                  };
++                };
++              };
++            };
++          };
++        };
++
++      client = {
++        environment.systemPackages = [
++          pkgs.mosquitto
++        ];
++      };
++    };
++
++    testScript = ''
++      start_all()
++      router.wait_for_unit("zenohd.service")
++      client.wait_for_unit("multi-user.target")
++
++      for be in ["fs", "rocksdb", "mem" ]:
++        client.succeed(f"mosquitto_pub -h router -t {be}/test -m hello")
++        client.succeed(f"curl router:8000/{be}/test | grep hello")
++    '';
++  }
++)

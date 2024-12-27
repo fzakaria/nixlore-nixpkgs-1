@@ -1,48 +1,81 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "linuxissuper" <m+nix@linuxistcool.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt-panel-profiles: init at 1.1
-Date: Fri, 27 Dec 2024 22:38:29 +0000
-Message-ID: <368665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt-panel-profiles: init at 1.1
+Date: Fri, 27 Dec 2024 22:38:30 +0000
+Message-ID: <368665.patch.eeb060be62ee@nixpkgs.nixlore.dev>
+In-Reply-To: <368665@nixpkgs.nixlore.dev>
+References: <368665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368665/commits/eeb060be62ee3fe08dfc82615b8424808e0c8288
 X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LXQt Panel Profiles allows to backup, switch, export and import panel configurations. It is equivalent to XFCE's panel profiles program and behaves very similarly.
-from https://codeberg.org/MrReplikant/lxqt-panel-profiles/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
 ---
+ .../lx/lxqt-panel-profiles/package.nix        | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/lx/lxqt-panel-profiles/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368665
-base-commit: ac61f4ae0dacfb4212f3a30ab4db4eebb661a670
+diff --git a/pkgs/by-name/lx/lxqt-panel-profiles/package.nix b/pkgs/by-name/lx/lxqt-panel-profiles/package.nix
+new file mode 100644
+index 000000000000..d87630bddf16
+--- /dev/null
++++ b/pkgs/by-name/lx/lxqt-panel-profiles/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitea,
++  python3Packages,
++  qt6,
++  bash,
++}:
++let
++  pythonWithPyqt6 = python3Packages.python.withPackages (ps: [
++    ps.pyqt6
++  ]);
++in
++stdenv.mkDerivation rec {
++  pname = "lxqt-panel-profiles";
++  version = "1.1";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "MrReplikant";
++    repo = "lxqt-panel-profiles";
++    rev = version;
++    hash = "sha256-YGjgTLodVTtDzP/SOEg+Ehf1LYggTnG1H1rN5m1jaNM=";
++  };
++
++  postPatch = ''
++    # after copying the layouts folder from the nix store
++    # add write permissions to the folder, so saving profiles works
++    substituteInPlace usr/bin/lxqt-panel-profiles \
++    --replace-fail 'cp -r /usr/share/lxqt-panel-profiles/layouts $XDG_DATA_HOME/lxqt-panel-profiles' 'cp -r /usr/share/lxqt-panel-profiles/layouts $XDG_DATA_HOME/lxqt-panel-profiles; chmod -R u+w,g+w $XDG_DATA_HOME/lxqt-panel-profiles;'
++
++    substituteInPlace usr/bin/lxqt-panel-profiles \
++    --replace-fail "/bin/bash" "${bash}/bin/bash" \
++    --replace-fail "/usr/share/" "$out/usr/share/" \
++    --replace-fail "python3" "${pythonWithPyqt6}/bin/python"
++
++    substituteInPlace usr/share/lxqt-panel-profiles/lxqt-panel-profiles.py \
++    --replace-fail "qdbus" "${qt6.qttools}/bin/qdbus"
++  '';
++
++  installPhase = ''
++    mkdir $out
++    mv usr $out/usr
++  '';
++
++  meta = {
++    description = "";
++    homepage = "https://codeberg.org/MrReplikant/lxqt-panel-profiles/";
++    changelog = "https://codeberg.org/MrReplikant/lxqt-panel-profiles/releases/tag/${version}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ linuxissuper ];
++    mainProgram = "lxqt-panel-profiles";
++    platforms = lib.platforms.linux;
++  };
++}

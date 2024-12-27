@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.acme: 2.28.2 -> 2.29.0
-Date: Fri, 27 Dec 2024 07:36:12 +0000
-Message-ID: <368010.merged.1735284972@nixpkgs.nixlore.dev>
-In-Reply-To: <368010@nixpkgs.nixlore.dev>
-References: <368010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencorsairlink: fix build with GCC14
+Date: Fri, 27 Dec 2024 07:48:02 +0000
+Message-ID: <367878.merged.1735285682@nixpkgs.nixlore.dev>
+In-Reply-To: <367878@nixpkgs.nixlore.dev>
+References: <367878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368010
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367878
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c847ffcbe3014c58afe6f20da8b349606e276553.
+Merged into master as 5750f23d0a94144b597565dd56a50509f0ce532f.

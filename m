@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackbeard: init at 0-unstable-2024-01-02
-Date: Fri, 27 Dec 2024 08:14:04 +0000
-Message-ID: <367910.c2563443049@nixpkgs.nixlore.dev>
-In-Reply-To: <367910@nixpkgs.nixlore.dev>
-References: <367910@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud30Packages.app.contacts: version and sha256 do not match the tarball
+Date: Fri, 27 Dec 2024 08:18:40 +0000
+Message-ID: <367892.c2563446385@nixpkgs.nixlore.dev>
+In-Reply-To: <367892@nixpkgs.nixlore.dev>
+References: <367892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367910#issuecomment-2563443049
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367892#issuecomment-2563446385
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5009
+Fix backported to release-24.11 in a393ebcbea45dbf502a0a2979d124c574bbd5bd6.

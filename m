@@ -1,62 +1,56 @@
-From: "totaltaxamount" <shieldscoen@gmail.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmraid: patch dmevent_tool.c to compile on modern gcc versions
-Date: Fri, 27 Dec 2024 02:28:23 +0000
-Message-ID: <368470.patch.f298cd74e67a@nixpkgs.nixlore.dev>
-In-Reply-To: <368470@nixpkgs.nixlore.dev>
-References: <368470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dell-command-configure: fix missing include in wrapper
+Date: Fri, 27 Dec 2024 02:44:13 +0000
+Message-ID: <368471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368470/commits/f298cd74e67a841289fd0f10ef4ee85cfbbc4133
-X-GitHub-Login: TotalTaxAmount
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368471
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dmraid/default.nix     |  5 ++++-
- .../linux/dmraid/fix-dmevent_tool.patch       | 20 +++++++++++++++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/dmraid/fix-dmevent_tool.patch
+Also removes unused `rec`.
 
-diff --git a/pkgs/os-specific/linux/dmraid/default.nix b/pkgs/os-specific/linux/dmraid/default.nix
-index ab366ad88ad5..78ccf00831e4 100644
---- a/pkgs/os-specific/linux/dmraid/default.nix
-+++ b/pkgs/os-specific/linux/dmraid/default.nix
-@@ -16,7 +16,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches =
--    [ ./hardening-format.patch ]
-+    [
-+      ./hardening-format.patch
-+      ./fix-dmevent_tool.patch
-+    ]
-     ++ lib.optionals stdenv.hostPlatform.isMusl [
-       (fetchpatch {
-         url = "https://raw.githubusercontent.com/void-linux/void-packages/fceed4b8e96b3c1da07babf6f67b6ed1588a28b2/srcpkgs/dmraid/patches/006-musl-libc.patch";
-diff --git a/pkgs/os-specific/linux/dmraid/fix-dmevent_tool.patch b/pkgs/os-specific/linux/dmraid/fix-dmevent_tool.patch
-new file mode 100644
-index 000000000000..b7ef83cfa9b3
---- /dev/null
-+++ b/pkgs/os-specific/linux/dmraid/fix-dmevent_tool.patch
-@@ -0,0 +1,20 @@
-+--- a/1.0.0.rc16/tools/dmevent_tool.c.old	2024-12-26 18:39:04.294039876 -0700
-++++ a/1.0.0.rc16/tools/dmevent_tool.c	2024-12-26 18:45:59.416784807 -0700
-+@@ -123,7 +123,7 @@
-+ }
-+ 
-+ /* Increment option counters. */
-+-static _process_opt(int opt, const char *cmd)
-++static int _process_opt(int opt, const char *cmd)
-+ {
-+ 	struct opt_def_struct {
-+ 		const char opt;		/* Option character. */
-+@@ -148,7 +148,7 @@
-+ 
-+ 			optc[o->type]++;
-+ 			optc[OPT_SUM]++;
-+-			return;
-++			return 0;
-+ 		}
-+ 	}
-+ 
+Fixes:
+```
+Running phase: unpackPhase
+Running phase: patchPhase
+lib.c: In function 'access_wrapper':
+lib.c:13:16: error: implicit declaration of function 'access' [-Wimplicit-function-declaration]
+   13 |         return access(fn, mode);
+      |                ^~~~~~
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368471
+base-commit: 2c0af53ccaad810998a72c24c085ec644397dbfe

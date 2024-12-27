@@ -1,15 +1,19 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.34.1 -> 0.35.0
-Date: Fri, 27 Dec 2024 11:23:46 +0000
-Message-ID: <367804.c2563600571@nixpkgs.nixlore.dev>
-In-Reply-To: <367804@nixpkgs.nixlore.dev>
-References: <367804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: 4.1.6 -> 4.2.1
+Date: Fri, 27 Dec 2024 11:26:43 +0000
+Message-ID: <367587.r2523976542@nixpkgs.nixlore.dev>
+In-Reply-To: <367587@nixpkgs.nixlore.dev>
+References: <367587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367804#issuecomment-2563600571
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367587#pullrequestreview-2523976542
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also don't think this needs any change in the server module. LGTM
+Approved.
+
+Binary works
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

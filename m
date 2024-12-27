@@ -1,17 +1,19 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anydesk: add missing dependencies
-Date: Fri, 27 Dec 2024 11:48:35 +0000
-Message-ID: <366250.c2563618811@nixpkgs.nixlore.dev>
+Date: Fri, 27 Dec 2024 13:19:27 +0000
+Message-ID: <366250.r2524060262@nixpkgs.nixlore.dev>
 In-Reply-To: <366250@nixpkgs.nixlore.dev>
 References: <366250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366250#issuecomment-2563618811
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366250#pullrequestreview-2524060262
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheArcaneBrony, @gepbird, Good catch, thanks!
+Approved.
 
-Pushed this patch
+Tested binary, looks good
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swaylock, swaybg: apply wrapGAppsHook for gdk-pixbuf to work
-Date: Fri, 27 Dec 2024 17:36:12 +0000
-Message-ID: <355180.rc1898638786@nixpkgs.nixlore.dev>
+Date: Fri, 27 Dec 2024 17:49:29 +0000
+Message-ID: <355180.rc1898644352@nixpkgs.nixlore.dev>
 In-Reply-To: <355180.rc1898634254@nixpkgs.nixlore.dev>
 References: <355180@nixpkgs.nixlore.dev> <355180.rc1898634254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355180#discussion_r1898638786
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355180#discussion_r1898644352
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -, wayland-scanner
 > +, wayland-scanner, librsvg, gnome, wrapGAppsHook
 
-Is it a gtk4 app?
+For gdk-pixbuf, `wrapGAppsNoGuiHook` should be enough.

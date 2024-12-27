@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libskk
-Date: Fri, 27 Dec 2024 13:24:54 +0000
-Message-ID: <368530.c2563699955@nixpkgs.nixlore.dev>
-In-Reply-To: <368530@nixpkgs.nixlore.dev>
-References: <368530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 3.8.3 -> 3.9.0
+Date: Fri, 27 Dec 2024 13:26:29 +0000
+Message-ID: <368544.c2563701278@nixpkgs.nixlore.dev>
+In-Reply-To: <368544@nixpkgs.nixlore.dev>
+References: <368544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368530#issuecomment-2563699955
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368544#issuecomment-2563701278
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turtton Look like cause by gcc14.
+also see [this](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for how to add maintainers.

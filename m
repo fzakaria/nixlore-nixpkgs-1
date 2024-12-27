@@ -1,55 +1,70 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: set min version to 13 on darwin
-Date: Fri, 27 Dec 2024 13:03:37 +0000
-Message-ID: <368538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: set min version to 13 on darwin
+Date: Fri, 27 Dec 2024 13:03:38 +0000
+Message-ID: <368538.patch.84145f7bda3c@nixpkgs.nixlore.dev>
+In-Reply-To: <368538@nixpkgs.nixlore.dev>
+References: <368538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368538/commits/84145f7bda3cd9d8f1f4b9bf75700801b6b44703
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the warnings went unnoticed when the sdk was bumped. updating the min version to 13 fixes them
+the warnings went unnoticed when the sdk was bumped. updating the min
+version to 13 fixes them
+
 ```
 ./target/arm/hvf/hvf.c:974:29: warning: 'hv_vm_config_create' is only available on macOS 13.0 or newer [-Wunguarded-availability-new]
   974 |     hv_vm_config_t config = hv_vm_config_create();
       |                             ^~~~~~~~~~~~~~~~~~~
 ```
+
 add the sdk and version hook in depsBuildBuild
-
-recommend by @emilazy via matrix.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/qemu/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368538
-base-commit: e752b73238588a9959a3d89697e408cf90dca606
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 025a295d5e9a..9aa0c637d2b6 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -4,7 +4,7 @@
+ , sigtool
+ , makeWrapper, removeReferencesTo
+ , attr, libcap, libcap_ng, socat, libslirp
+-, apple-sdk_13, rez, setfile
++, apple-sdk_13, darwinMinVersionHook, rez, setfile
+ , guestAgentSupport ? (with stdenv.hostPlatform; isLinux || isNetBSD || isOpenBSD || isSunOS || isWindows) && !minimal
+ , numaSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32 && !minimal, numactl
+ , seccompSupport ? stdenv.hostPlatform.isLinux && !minimal, libseccomp
+@@ -56,6 +56,11 @@ assert lib.assertMsg (xenSupport -> hostCpuTargets == [ "i386-softmmu" ]) "Xen s
+ 
+ let
+   hexagonSupport = hostCpuTargets == null || lib.elem "hexagon" hostCpuTargets;
++
++  # needed in buildInputs and depsBuildBuild
++  # check log for warnings eg: `warning: 'hv_vm_config_get_max_ipa_size' is only available on macOS 13.0`
++  # to indicate if min version needs to get bumped.
++  darwinSDK = [ apple-sdk_13 (darwinMinVersionHook "13") ];
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -73,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ]
++    ++ lib.optionals stdenv.buildPlatform.isDarwin darwinSDK
+     ++ lib.optionals hexagonSupport [ pkg-config ];
+ 
+   nativeBuildInputs = [
+@@ -92,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals (!minimal) [ dtc pixman vde2 lzo snappy libtasn1 gnutls nettle libslirp ]
+     ++ lib.optionals (!userOnly) [ curl ]
+     ++ lib.optionals ncursesSupport [ ncurses ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_13 ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin darwinSDK
+     ++ lib.optionals seccompSupport [ libseccomp ]
+     ++ lib.optionals numaSupport [ numactl ]
+     ++ lib.optionals alsaSupport [ alsa-lib ]

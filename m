@@ -1,62 +1,24 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sfeed: modernize
-Date: Fri, 27 Dec 2024 00:50:41 +0000
-Message-ID: <368455.patch.b915f84168c3@nixpkgs.nixlore.dev>
-In-Reply-To: <368455@nixpkgs.nixlore.dev>
-References: <368455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Fri, 27 Dec 2024 00:51:25 +0000
+Message-ID: <368404.c2563202064@nixpkgs.nixlore.dev>
+In-Reply-To: <368404@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368455/commits/b915f84168c3c6a782d8b2e338862820724261cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#issuecomment-2563202064
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sf/sfeed/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Would it be possible to include a patch so that ghostty runs without io_uring (which is disabled on linux-hardened)?
 
-diff --git a/pkgs/by-name/sf/sfeed/package.nix b/pkgs/by-name/sf/sfeed/package.nix
-index fe66ee679b6f..87a1dd0ba2f7 100644
---- a/pkgs/by-name/sf/sfeed/package.nix
-+++ b/pkgs/by-name/sf/sfeed/package.nix
-@@ -5,14 +5,14 @@
-   ncurses,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "sfeed";
-   version = "2.1";
- 
-   src = fetchgit {
-     url = "git://git.codemadness.org/sfeed";
--    rev = version;
--    sha256 = "sha256-KVZsVCTkwyOVr37vIXbiPjQLnb9lbuIlNxpZNvHxbEo=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-KVZsVCTkwyOVr37vIXbiPjQLnb9lbuIlNxpZNvHxbEo=";
-   };
- 
-   buildInputs = [ ncurses ];
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   # otherwise does not find SIGWINCH
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://codemadness.org/sfeed-simple-feed-parser.html";
-     description = "RSS and Atom parser (and some format programs)";
-     longDescription = ''
-@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
-       to import and export OPML and to fetch, filter, merge and order feed
-       items.
-     '';
--    license = licenses.isc;
--    maintainers = [ maintainers.matthiasbeyer ];
--    platforms = platforms.all;
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.matthiasbeyer ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+```
+sed -i 's/^const xev = @import("xev");$/const xev = @import("xev").Epoll;/' **/*.zig
+```
+
+https://discord.com/channels/1005603569187160125/1312996817264181350 (sorry)
+https://github.com/mitchellh/libxev/issues/131
+
+No idea if this causes any visible performance issues

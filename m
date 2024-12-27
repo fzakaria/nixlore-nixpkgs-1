@@ -1,17 +1,15 @@
-From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to logout in Plasma 6
-Date: Fri, 27 Dec 2024 12:32:41 +0000
-Message-ID: <368473.c2563659132@nixpkgs.nixlore.dev>
-In-Reply-To: <368473@nixpkgs.nixlore.dev>
-References: <368473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdr: 2.6.9 -> 2.8.1
+Date: Fri, 27 Dec 2024 12:34:24 +0000
+Message-ID: <368522.r2524024404@nixpkgs.nixlore.dev>
+In-Reply-To: <368522@nixpkgs.nixlore.dev>
+References: <368522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368473#issuecomment-2563659132
-X-GitHub-Login: AchmadFathoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368522#pullrequestreview-2524024404
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> X11 or Wayland?
-
-Both. Strangely, if I change the second monitor layout in x11, the change will not take effect and then the login display is showing.
+Please do not merge. Versions 2.7.x are development versions.

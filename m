@@ -1,65 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pgpy: fix build
-Date: Fri, 27 Dec 2024 10:04:17 +0000
-Message-ID: <368110.c2563533674@nixpkgs.nixlore.dev>
-In-Reply-To: <368110@nixpkgs.nixlore.dev>
-References: <368110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Fri, 27 Dec 2024 10:09:34 +0000
+Message-ID: <368404.rc1898414720@nixpkgs.nixlore.dev>
+In-Reply-To: <368404.rc1898402912@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev> <368404.rc1898402912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110#issuecomment-2563533674
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898414720
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,149 @@
+> [...]
+> +  zlib,
+> +}:
+> +let
+> +  # Ghostty needs to be built with --release=fast, --release=debug and
+> +  # --release=safe enable too many runtime safety checks.
+> +  zig_hook = zig_0_13.hook.overrideAttrs {
+> +    zig_default_flags = "-Dcpu=baseline -Doptimize=ReleaseFast --color off";
+> +  };
 
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12514460061
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368110`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pgpy
-- python312Packages.pgpy.dist
-- python313Packages.pgpy
-- python313Packages.pgpy.dist
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368110`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pgpy
-- python312Packages.pgpy.dist
-- python313Packages.pgpy
-- python313Packages.pgpy.dist
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368110`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pgpy
-- python312Packages.pgpy.dist
-- python313Packages.pgpy
-- python313Packages.pgpy.dist
+https://github.com/ghostty-org/ghostty/blob/main/nix/package.nix#L28-L39 is upstream. (possible follow up pr...)

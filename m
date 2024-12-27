@@ -1,47 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] basilk: init at 0.2.0
-Date: Fri, 27 Dec 2024 21:52:05 +0000
-Message-ID: <350812.c2564054101@nixpkgs.nixlore.dev>
+Date: Fri, 27 Dec 2024 21:52:38 +0000
+Message-ID: <350812.r2524400568@nixpkgs.nixlore.dev>
 In-Reply-To: <350812@nixpkgs.nixlore.dev>
 References: <350812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350812#issuecomment-2564054101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350812#pullrequestreview-2524400568
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM !
 
-Command: `nixpkgs-review pr 350812`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- basilk
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- basilk
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- basilk
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- basilk
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

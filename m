@@ -1,15 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.vld: 0.18.0-unstable-2024-08-22 -> 0.18.0
-Date: Fri, 27 Dec 2024 20:19:04 +0000
-Message-ID: <368635.closed.1735330744@nixpkgs.nixlore.dev>
-In-Reply-To: <368635@nixpkgs.nixlore.dev>
-References: <368635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.8.14 -> 1.9.5
+Date: Fri, 27 Dec 2024 20:27:50 +0000
+Message-ID: <368632.c2564011101@nixpkgs.nixlore.dev>
+In-Reply-To: <368632@nixpkgs.nixlore.dev>
+References: <368632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368635
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368632#issuecomment-2564011101
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368632`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- borgmatic
+- borgmatic.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist

@@ -1,12 +1,12 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tijolo: drop
-Date: Fri, 27 Dec 2024 15:23:03 +0000
-Message-ID: <367996.r2524166450@nixpkgs.nixlore.dev>
-In-Reply-To: <367996@nixpkgs.nixlore.dev>
-References: <367996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: relax flit_core version pin
+Date: Fri, 27 Dec 2024 15:24:41 +0000
+Message-ID: <367979.r2524167686@nixpkgs.nixlore.dev>
+In-Reply-To: <367979@nixpkgs.nixlore.dev>
+References: <367979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367996#pullrequestreview-2524166450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367979#pullrequestreview-2524167686
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

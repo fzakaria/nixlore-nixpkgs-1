@@ -1,44 +1,30 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_spectre-meltdown-checker_0.46_=E2=86=92_unstabl?= =?utf-8?q?e?=
-Date: Fri, 27 Dec 2024 00:42:39 +0000
-Message-ID: <368453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Fri, 27 Dec 2024 00:43:12 +0000
+Message-ID: <368404.rc1898162657@nixpkgs.nixlore.dev>
+In-Reply-To: <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev> <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368453
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898162657
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +let
+> +  # Ghostty needs to be built with --release=fast, --release=debug and
+> +  # --release=safe enable too many runtime safety checks.
+> +  zig_hook = zig_0_13.hook.overrideAttrs {
+> +    zig_default_flags = "-Dcpu=baseline -Doptimize=ReleaseFast --color off";
+> +  };
+> +in
+> +stdenv.mkDerivation (final: {
 
-Should be updated to the latest commit on master. 0.46 shows `CVE-2017-5715:KO` where it should be OK on newer kernels.
-
-https://github.com/speed47/spectre-meltdown-checker/issues/490
-
-- Package name: spectre-meltdown-checker
-- Latest released version: 0.46(!)
-- Current version on the unstable channel: 0.46
-- Current version on the stable/release channel: 0.46
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@dotlambda
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368453
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+Nit, but `finalAttrs` is what's almost always used as the name of the lambda

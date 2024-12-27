@@ -1,17 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {hyprgui, hyprlauncher, hyprwall}: remove package
-Date: Fri, 27 Dec 2024 18:39:19 +0000
-Message-ID: <368524.r2524307888@nixpkgs.nixlore.dev>
-In-Reply-To: <368524@nixpkgs.nixlore.dev>
-References: <368524@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: folly 2024.11.18 (and therefore watchman) stopped compiling on darwin
+Date: Fri, 27 Dec 2024 19:28:52 +0000
+Message-ID: <368501.closed.1735327732@nixpkgs.nixlore.dev>
+In-Reply-To: <368501@nixpkgs.nixlore.dev>
+References: <368501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368524#pullrequestreview-2524307888
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368501
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: genga898 <genga898@users.noreply.github.com>
+Closed.

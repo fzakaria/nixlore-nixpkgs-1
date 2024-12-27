@@ -1,15 +1,15 @@
-From: "bohanubis" <bohanubis@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.hatchling: 1.26.1 -> 1.27.0; hatch: 1.13.0 -> 1.14.0
-Date: Fri, 27 Dec 2024 20:26:40 +0000
-Message-ID: <367901.c2564010370@nixpkgs.nixlore.dev>
-In-Reply-To: <367901@nixpkgs.nixlore.dev>
-References: <367901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miracle-wm: 0.3.7 -> 0.4.0
+Date: Fri, 27 Dec 2024 20:47:25 +0000
+Message-ID: <367621.c2564022108@nixpkgs.nixlore.dev>
+In-Reply-To: <367621@nixpkgs.nixlore.dev>
+References: <367621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367901#issuecomment-2564010370
-X-GitHub-Login: bohanubis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367621#issuecomment-2564022108
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will this be merged next week
+@ofborg build miracle-wm miracle-wm.passthru.tests

@@ -1,303 +1,156 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "fdnt7" <fdnt7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zenohd: add module and test
-Date: Fri, 27 Dec 2024 18:51:30 +0000
-Message-ID: <368613.patch.6298d3e530ee@nixpkgs.nixlore.dev>
-In-Reply-To: <368613@nixpkgs.nixlore.dev>
-References: <368613@nixpkgs.nixlore.dev>
+Subject: Build failure: jamesdsp
+Date: Fri, 27 Dec 2024 18:53:19 +0000
+Message-ID: <368614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368613/commits/6298d3e530ee25b42490d790a960cecf5d89dcd4
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368614
+X-GitHub-Login: fdnt7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2505.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/networking/zenohd.nix  | 136 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/zenohd.nix                        |  94 ++++++++++++
- 5 files changed, 234 insertions(+)
- create mode 100644 nixos/modules/services/networking/zenohd.nix
- create mode 100644 nixos/tests/zenohd.nix
+## Steps To Reproduce
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 4533f26214f5..f07ad90dd544 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -43,6 +43,8 @@
- 
- - [Omnom](https://github.com/asciimoo/omnom), a webpage bookmarking and snapshotting service. Available as [services.omnom](options.html#opt-services.omnom.enable).
- 
-+- [Zenoh](https://zenoh.io/), a pub/sub/query protocol with low overhead. The Zenoh router daemon is available as [services.zenohd](options.html#opt-services.zenohd.enable)
-+
- - [MaryTTS](https://github.com/marytts/marytts), an open-source, multilingual text-to-speech synthesis system written in pure Java. Available as [services.marytts](options.html#opt-services.marytts).
- 
- - [networking.modemmanager](options.html#opt-networking.modemmanager) has been split out of [networking.networkmanager](options.html#opt-networking.networkmanager). NetworkManager still enables ModemManager by default, but options exist now to run NetworkManager without ModemManager.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 92e8db5ee8e1..b44240e0d87d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1315,6 +1315,7 @@
-   ./services/networking/yggdrasil.nix
-   ./services/networking/zapret.nix
-   ./services/networking/zerobin.nix
-+  ./services/networking/zenohd.nix
-   ./services/networking/zeronet.nix
-   ./services/networking/zerotierone.nix
-   ./services/networking/zeronsd.nix
-diff --git a/nixos/modules/services/networking/zenohd.nix b/nixos/modules/services/networking/zenohd.nix
-new file mode 100644
-index 000000000000..70eceab48792
---- /dev/null
-+++ b/nixos/modules/services/networking/zenohd.nix
-@@ -0,0 +1,136 @@
-+{
-+  lib,
-+  config,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  inherit (lib)
-+    types
-+    mkDefault
-+    mkOption
-+    ;
-+
-+  json = pkgs.formats.json { };
-+
-+  cfg = config.services.zenohd;
-+
-+in
-+{
-+  options = {
-+    services.zenohd = {
-+      enable = lib.mkEnableOption "Zenoh daemon.";
-+
-+      package = mkOption {
-+        description = "The zenoh package to use.";
-+        type = types.package;
-+        default = pkgs.zenoh;
-+        defaultText = "pkgs.zenoh";
-+      };
-+
-+      settings = mkOption {
-+        description = ''
-+          Config options for `zenoh.json5` configuration file.
-+
-+          See <https://github.com/eclipse-zenoh/zenoh/blob/main/DEFAULT_CONFIG.json5>
-+          for more information.
-+        '';
-+        default = { };
-+        type = types.submodule {
-+          freeformType = json.type;
-+        };
-+      };
-+
-+      plugins = mkOption {
-+        description = "Plugin packages to add to zenohd search paths.";
-+        type = with types; listOf package;
-+        default = [ ];
-+        example = lib.literalExpression ''
-+          [ pkgs.zenoh-plugin-mqtt ]
-+        '';
-+      };
-+
-+      backends = mkOption {
-+        description = "Storage backend packages to add to zenohd search paths.";
-+        type = with types; listOf package;
-+        default = [ ];
-+        example = lib.literalExpression ''
-+          [ pkgs.zenoh-backend-rocksdb ]
-+        '';
-+      };
-+
-+      home = mkOption {
-+        description = "Base directory for zenohd related files defined via ZENOH_HOME.";
-+        type = types.str;
-+        default = "/var/lib/zenoh";
-+      };
-+
-+      env = mkOption {
-+        description = ''
-+          Set environment variables consumed by zenohd and its plugins.
-+        '';
-+        type = with types; attrsOf str;
-+        default = { };
-+      };
-+
-+      extraOptions = mkOption {
-+        description = "Extra command line options for zenohd.";
-+        type = with types; listOf str;
-+        default = [ ];
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.zenohd =
-+      let
-+        cfgFile = json.generate "zenohd.json" cfg.settings;
-+
-+      in
-+      {
-+        wantedBy = [ "multi-user.target" ];
-+        wants = [ "network-online.target" ];
-+        after = [ "network-online.target" ];
-+
-+        environment = cfg.env;
-+
-+        serviceConfig = {
-+          Type = "simple";
-+          User = "zenohd";
-+          Group = "zenohd";
-+          ExecStart =
-+            "${lib.getExe cfg.package} -c ${cfgFile} " + (lib.concatStringsSep " " cfg.extraOptions);
-+        };
-+      };
-+
-+    users = {
-+      users.zenohd = {
-+        description = "Zenoh daemon user";
-+        group = "zenohd";
-+        isSystemUser = true;
-+      };
-+
-+      groups.zenohd = { };
-+    };
-+
-+    services.zenohd = {
-+      env.ZENOH_HOME = cfg.home;
-+
-+      settings = {
-+        plugins_loading = {
-+          enabled = mkDefault true;
-+          search_dirs = mkDefault (
-+            (map (x: "${lib.getLib x}/lib") cfg.plugins) ++ [ "${lib.getLib cfg.package}/lib" ]
-+          ); # needed for internal plugins
-+        };
-+
-+        plugins.storage_manager.backend_search_dirs = mkDefault (
-+          map (x: "${lib.getLib x}/lib") cfg.backends
-+        );
-+      };
-+    };
-+
-+    systemd.tmpfiles.rules = [ "d ${cfg.home} 750 zenohd zenohd -" ];
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 2952c67d19c2..93fafe376a95 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1186,6 +1186,7 @@ in {
-   yggdrasil = handleTest ./yggdrasil.nix {};
-   your_spotify = handleTest ./your_spotify.nix {};
-   zammad = handleTest ./zammad.nix {};
-+  zenohd = handleTest ./zenohd.nix {};
-   zeronet-conservancy = handleTest ./zeronet-conservancy.nix {};
-   zfs = handleTest ./zfs.nix {};
-   zigbee2mqtt = handleTest ./zigbee2mqtt.nix {};
-diff --git a/nixos/tests/zenohd.nix b/nixos/tests/zenohd.nix
-new file mode 100644
-index 000000000000..7d99460d6ade
---- /dev/null
-+++ b/nixos/tests/zenohd.nix
-@@ -0,0 +1,94 @@
-+import ./make-test-python.nix (
-+  { pkgs, lib, ... }:
-+
-+  {
-+    name = "zenohd";
-+    meta.maintainers = [ lib.maintainers.markuskowa ];
-+
-+    nodes = {
-+      router =
-+        {
-+          pkgs,
-+          lib,
-+          config,
-+          ...
-+        }:
-+        {
-+          networking.firewall.allowedTCPPorts = [
-+            7447 # zenohd default port
-+            config.services.zenohd.settings.plugins.mqtt.port
-+            config.services.zenohd.settings.plugins.webserver.http_port
-+          ];
-+
-+          services.zenohd = {
-+            enable = true;
-+
-+            plugins = with pkgs; [
-+              zenoh-plugin-mqtt
-+              zenoh-plugin-webserver
-+            ];
-+
-+            backends = with pkgs; [
-+              zenoh-backend-filesystem
-+              zenoh-backend-rocksdb
-+            ];
-+
-+            settings = {
-+              plugins = {
-+                mqtt = {
-+                  port = 1883;
-+                  allow = ".*";
-+                };
-+                webserver.http_port = 8000;
-+                storage_manager = {
-+                  volumes = {
-+                    fs = { };
-+                    rocksdb = { };
-+                  };
-+                  storages = {
-+                    mem = {
-+                      key_expr = "mem/**";
-+                      volume = "memory";
-+                    };
-+                    fs = {
-+                      key_expr = "fs/**";
-+                      volume = {
-+                        id = "fs";
-+                        dir = "zenoh-fs";
-+                        strip_prefix = "fs";
-+                      };
-+                    };
-+                    rocksdb = {
-+                      key_expr = "rocksdb/**";
-+                      volume = {
-+                        id = "rocksdb";
-+                        dir = "zenoh-rocksdb";
-+                        strip_prefix = "rocksdb";
-+                        create_db = true;
-+                      };
-+                    };
-+                  };
-+                };
-+              };
-+            };
-+          };
-+        };
-+
-+      client = {
-+        environment.systemPackages = [
-+          pkgs.mosquitto
-+        ];
-+      };
-+    };
-+
-+    testScript = ''
-+      start_all()
-+      router.wait_for_unit("zenohd.service")
-+      client.wait_for_unit("multi-user.target")
-+
-+      for be in ["fs", "rocksdb", "mem" ]:
-+        client.succeed(f"mosquitto_pub -h router -t {be}/test -m hello")
-+        client.succeed(f"curl router:8000/{be}/test | grep hello")
-+    '';
-+  }
-+)
+Steps to reproduce the behavior:
+
+1. build *jamesdsp*
+
+## Build log
+
+Build Log
+```
+Running phase: qmakePrePhase
+@nix { "action": "setPhase", "phase": "qmakePrePhase" }
+Running phase: qtPreHook
+@nix { "action": "setPhase", "phase": "qtPreHook" }
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/7z6vyin837llzfswjg877av13fg7zgrz-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+QMAKEPATH=/nix/store/wbnjx3rfynzl533732sjwj5cs1ix65vg-qtbase-6.8.1-dev:/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1:/nix/store/2by3b885r305iwrpyy7gzskam6ks8li3-qtsvg-6.8.1-dev:/nix/store/02cpzfrnn16sm8q1xm3cg34scsrb2rfz-qtwayland-6.8.1-dev:/nix/store/wr239a7nr2zcnm5w6kb4gzdk15x548qj-qtdeclarative-6.8.1-dev:/nix/store/8vl6yaccvg97lnhzg6dg6jnjb0yx0da6-qtlanguageserver-6.8.1-dev:/nix/store/93bhmdrbmn6dha8dqrljyh4ag7h2d3kr-qtshadertools-6.8.1-dev:/nix/store/kfacgz2mdq6dfzpyiih9qq9x8n6cmail-qtdeclarative-6.8.1
+qmake PREFIX=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_OUT=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_DEV=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_BIN=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_QML=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0/lib/qt-6/qml NIX_OUTPUT_PLUGIN=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0/lib/qt-6/plugins
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Info: creating stash file /build/source/.qmake.stash
+qmake: enabled parallel building
+qmake: enabled parallel installing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+build flags: -j16 SHELL=/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash
+cd libjamesdsp/ && ( test -e Makefile || /nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/bin/qmake -o Makefile /build/source/libjamesdsp/libjamesdsp.pro PREFIX=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_OUT=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_DEV=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_BIN=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0 NIX_OUTPUT_QML=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0/lib/qt-6/qml NIX_OUTPUT_PLUGIN=/nix/store/y2vaqc1in3yrc7xwzx01sbb75nw4davf-jamesdsp-2.7.0/lib/qt-6/plugins ) && make -f Makefile 
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+make[1]: Entering directory '/build/source/libjamesdsp'
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o arbEqConv.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/arbEqConv.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o bs2b.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/bs2b.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o convolver1D.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/convolver1D.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o crossfeed.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o dbb.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/dbb.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o dynamic.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/dynamic.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o cpthread.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/cpthread.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o fft.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/fft.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o nseel-compiler.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o nseel-ram.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-ram.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o FFTConvolver.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FFTConvolver.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o cos_fib_paraunitary.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/cos_fib_paraunitary.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o eqnerror.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/eqnerror.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o firls.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/firls.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o generalFdesign.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/generalFdesign.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o polyphaseASRC.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/polyphaseASRC.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o polyphaseFilterbank.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/polyphaseFilterbank.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o MersenneTwister.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/MersenneTwister.c
+gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -Dprintf=redirected_printf -DANDROID_LOG_INFO=0 -DDEBUG -DQT_NO_DEBUG -DQT_CORE_LIB -I. -Isubtree/Main/libjamesdsp/jni/jamesdsp/jdsp -Isubtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/include/QtCore -I. -I/nix/store/dh5kclrfrvk7aknvk22n2bnz4x8kj1q6-qtbase-6.8.1/mkspecs/linux-g++ -o inv.o subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/SolveLinearSystem/inv.c
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c:[m[K In function '[01m[KCrossfeedEnable[m[K':
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c:65:45:[m[K [01;31m[Kerror: [m[Kassignment to '[01m[Kvoid (*)(struct dspsys *, size_t)[m[K' {aka '[01m[Kvoid (*)(struct dspsys *, long unsigned int)[m[K'} from incompatible pointer type '[01m[Kvoid (*)(JamesDSPLib *, size_t)[m[K' {aka '[01m[Kvoid (*)(struct dspsys *, long unsigned int)[m[K'} [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types]8;;[m[K]
+   65 |                         jdsp->advXF.process [01;31m[K=[m[K CrossfeedProcessFFTConvolver2x4x2;
+      |                                             [01;31m[K^[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c:73:45:[m[K [01;31m[Kerror: [m[Kassignment to '[01m[Kvoid (*)(struct dspsys *, size_t)[m[K' {aka '[01m[Kvoid (*)(struct dspsys *, long unsigned int)[m[K'} from incompatible pointer type '[01m[Kvoid (*)(JamesDSPLib *, size_t)[m[K' {aka '[01m[Kvoid (*)(struct dspsys *, long unsigned int)[m[K'} [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types]8;;[m[K]
+   73 |                         jdsp->advXF.process [01;31m[K=[m[K CrossfeedProcessTwoStageFFTConvolver2x4x2;
+      |                                             [01;31m[K^[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c:[m[K In function '[01m[KCrossfeedProcess[m[K':
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c:124:37:[m[K [01;31m[Kerror: [m[Kpassing argument 1 of '[01m[Kjdsp->advXF.process[m[K' from incompatible pointer type [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types]8;;[m[K]
+  124 |                 jdsp->advXF.process([01;31m[Kjdsp[m[K, (unsigned int)n);
+      |                                     [01;31m[K^~~~[m[K
+      |                                     [01;31m[K|[m[K
+      |                                     [01;31m[KJamesDSPLib * {aka struct dspsys *}[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c:124:37:[m[K [01;36m[Knote: [m[Kexpected '[01m[Kstruct dspsys *[m[K' but argument is of type '[01m[KJamesDSPLib *[m[K' {aka '[01m[Kstruct dspsys *[m[K'}
+make[1]: *** [Makefile:1047: crossfeed.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:[m[K In function '[01m[Kkth_smallest[m[K':
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:1649:18:[m[K [01;31m[Kerror: [m[Ktype defaults to '[01m[Kint[m[K' in declaration of '[01m[Ki[m[K' [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int]8;;[m[K]
+ 1649 |         register [01;31m[Ki[m[K, j, l, m;
+      |                  [01;31m[K^[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:1649:21:[m[K [01;31m[Kerror: [m[Ktype defaults to '[01m[Kint[m[K' in declaration of '[01m[Kj[m[K' [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int]8;;[m[K]
+ 1649 |         register i, [01;31m[Kj[m[K, l, m;
+      |                     [01;31m[K^[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:1649:24:[m[K [01;31m[Kerror: [m[Ktype defaults to '[01m[Kint[m[K' in declaration of '[01m[Kl[m[K' [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int]8;;[m[K]
+ 1649 |         register i, j, [01;31m[Kl[m[K, m;
+      |                        [01;31m[K^[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:1649:27:[m[K [01;31m[Kerror: [m[Ktype defaults to '[01m[Kint[m[K' in declaration of '[01m[Km[m[K' [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int]8;;[m[K]
+ 1649 |         register i, j, l, [01;31m[Km[m[K;
+      |                           [01;31m[K^[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:[m[K In function '[01m[K_eel_flacDecodeFile[m[K':
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:3859:92:[m[K [01;31m[Kerror: [m[Kpassing argument 4 of '[01m[Kdrflac_open_file_and_read_pcm_frames_f32[m[K' from incompatible pointer type [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types]8;;[m[K]
+ 3859 |         float *signal = drflac_open_file_and_read_pcm_frames_f32(filename, &channels, &fs, [01;31m[K&frameCount[m[K, 0);
+      |                                                                                            [01;31m[K^~~~~~~~~~~[m[K
+      |                                                                                            [01;31m[K|[m[K
+      |                                                                                            [01;31m[Kuint64_t * {aka long unsigned int *}[m[K
+In file included from [01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:3849[m[K:
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/dr_flac.h:11658:147:[m[K [01;36m[Knote: [m[Kexpected '[01m[Kdrflac_uint64 *[m[K' {aka '[01m[Klong long unsigned int *[m[K'} but argument is of type '[01m[Kuint64_t *[m[K' {aka '[01m[Klong unsigned int *[m[K'}
+11658 | DRFLAC_API float* drflac_open_file_and_read_pcm_frames_f32(const char* filename, unsigned int* channels, unsigned int* sampleRate, [01;36m[Kdrflac_uint64* totalPCMFrameCount[m[K, const drflac_allocation_callbacks* pAllocationCallbacks)
+      |                                                                                                                                    [01;36m[K~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:[m[K In function '[01m[K_eel_flacDecodeMemory[m[K':
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c:3921:107:[m[K [01;31m[Kerror: [m[Kpassing argument 5 of '[01m[Kdrflac_open_memory_and_read_pcm_frames_f32[m[K' from incompatible pointer type [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types]8;;[m[K]
+ 3921 |         float *signal = drflac_open_memory_and_read_pcm_frames_f32(memoryBlk, actualSize, &channels, &fs, [01;31m[K&frameCount[m[K, 0);
+      |                                                                                                           [01;31m[K^~~~~~~~~~~[m[K
+      |                                                                                                           [01;31m[K|[m[K
+      |                                                                                                           [01;31m[Kuint64_t * {aka long unsigned int *}[m[K
+[01m[Ksubtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/dr_flac.h:11725:162:[m[K [01;36m[Knote: [m[Kexpected '[01m[Kdrflac_uint64 *[m[K' {aka '[01m[Klong long unsigned int *[m[K'} but argument is of type '[01m[Kuint64_t *[m[K' {aka '[01m[Klong unsigned int *[m[K'}
+11725 | DRFLAC_API float* drflac_open_memory_and_read_pcm_frames_f32(const void* data, size_t dataSize, unsigned int* channels, unsigned int* sampleRate, [01;36m[Kdrflac_uint64* totalPCMFrameCount[m[K, const drflac_allocation_callbacks* pAllocationCallbacks)
+      |                                                                                                                                                   [01;36m[K~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~[m[K
+make[1]: *** [Makefile:1119: nseel-compiler.o] Error 1
+make[1]: Leaving directory '/build/source/libjamesdsp'
+make: *** [Makefile:48: sub-libjamesdsp-make_first] Error 2
+
+```
+## Additional context
+
+This only started to manifest from the latest revision of `nixpkgs-unstable`. The latest version number of the package on said channel is `2.7.0`.
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+```
+## Notify maintainers
+
+@pasqui23 @wineee
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368614

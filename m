@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradm: 3.1-202102241600 -> 3.1-202111052217
-Date: Fri, 27 Dec 2024 08:14:04 +0000
-Message-ID: <368103.c2563443041@nixpkgs.nixlore.dev>
-In-Reply-To: <368103@nixpkgs.nixlore.dev>
-References: <368103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pgpy: fix build
+Date: Fri, 27 Dec 2024 08:23:00 +0000
+Message-ID: <368110.rc1898353611@nixpkgs.nixlore.dev>
+In-Reply-To: <368110.patch.777b711efc19@nixpkgs.nixlore.dev>
+References: <368110@nixpkgs.nixlore.dev> <368110.patch.777b711efc19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368103#issuecomment-2563443041
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110#discussion_r1898353611
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
+> @@ -24,24 +25,30 @@ buildPythonPackage rec {
+> [...]
+>      pyasn1
+> +    standard-imghdr
+>      cryptography
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace tests/test_10_exceptions.py \
+> +      --replace-fail ", 512" ", 1024" # We need longer test key because pgp deprecated length=512
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5009
+Should we create issue upstream?

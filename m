@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust build support doesn't use `NIX_LDFLAGS` in link flags
-Date: Fri, 27 Dec 2024 19:22:15 +0000
-Message-ID: <326944.closed.1735327335@nixpkgs.nixlore.dev>
-In-Reply-To: <326944@nixpkgs.nixlore.dev>
-References: <326944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] z3: 4.8.17 -> 4.13.4; z3_4_12: 4.12.5 -> 4.12.6
+Date: Fri, 27 Dec 2024 19:25:37 +0000
+Message-ID: <327052.c2563971283@nixpkgs.nixlore.dev>
+In-Reply-To: <327052@nixpkgs.nixlore.dev>
+References: <327052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326944
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327052#issuecomment-2563971283
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@sternenseemann Gentle reminder, when you have a second. :-)

@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: create Android team
-Date: Fri, 27 Dec 2024 01:25:30 +0000
-Message-ID: <368434.c2563215731@nixpkgs.nixlore.dev>
-In-Reply-To: <368434@nixpkgs.nixlore.dev>
-References: <368434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] LInux Hardened Kernel Updates for 2024-12-25
+Date: Fri, 27 Dec 2024 01:25:50 +0000
+Message-ID: <368235.merged.1735262750@nixpkgs.nixlore.dev>
+In-Reply-To: <368235@nixpkgs.nixlore.dev>
+References: <368235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368434#issuecomment-2563215731
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368235
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, then everything is good to go.
+Merged into master as dc1d754341acca59d7ee32f5817ff87c435bf7af.

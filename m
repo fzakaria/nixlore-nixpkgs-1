@@ -1,27 +1,20 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-3ds: init at 0.1.3
-Date: Fri, 27 Dec 2024 02:34:26 +0000
-Message-ID: <367583.rc1898197364@nixpkgs.nixlore.dev>
-In-Reply-To: <367583.rc1895558584@nixpkgs.nixlore.dev>
-References: <367583@nixpkgs.nixlore.dev> <367583.rc1895558584@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: reiser4progs and partitionmanager after staging-next 2024-12-04 #361878
+Date: Fri, 27 Dec 2024 02:59:38 +0000
+Message-ID: <367696.c2563262772@nixpkgs.nixlore.dev>
+In-Reply-To: <367696@nixpkgs.nixlore.dev>
+References: <367696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367583#discussion_r1898197364
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367696#issuecomment-2563262772
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-3ds/package.nix b/pkgs/by-name/ca/cargo-3ds/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "cargo-3ds";
-> +  version = "0.1.3";
-> +
-> +  src = fetchFromGitHub {
+> could it be useful?
+> [00a8abb](https://github.com/NixOS/nixpkgs/commit/00a8abb5e1ddc9438e70245a229941782de0d9d3)
 
-I've ran the command, and confirmed it works. Thank you!
+No. The error from reiser4progs is an real error (mismatched parameter order, resulting in mismatched type) rather than a false alarm. I don't really wanna fix it because it's unmaintained anyway.
+
+I opened #368474

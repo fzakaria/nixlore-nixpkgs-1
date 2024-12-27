@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2024.04 -> 2024.11
-Date: Fri, 27 Dec 2024 19:36:43 +0000
-Message-ID: <368622.c2563977928@nixpkgs.nixlore.dev>
-In-Reply-To: <368622@nixpkgs.nixlore.dev>
-References: <368622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 2.0.3 -> 2.0.4
+Date: Fri, 27 Dec 2024 19:39:17 +0000
+Message-ID: <368621.merged.1735328357@nixpkgs.nixlore.dev>
+In-Reply-To: <368621@nixpkgs.nixlore.dev>
+References: <368621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368622#issuecomment-2563977928
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368621
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
-
-Im ask for backport this update if possible please.
-
-Best Regards
+Merged into master as e45f8499ce642df75a3911aa73a18142a8d14437.

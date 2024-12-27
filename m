@@ -1,17 +1,23 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apple_sdk's setup hook breaks /usr/bin/git in devshells
-Date: Thu, 26 Dec 2024 15:50:39 +0000
-Message-ID: <355486.c2562903000@nixpkgs.nixlore.dev>
-In-Reply-To: <355486@nixpkgs.nixlore.dev>
-References: <355486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaylock, swaybg: apply wrapGAppsHook for gdk-pixbuf to work
+Date: Fri, 27 Dec 2024 17:21:41 +0000
+Message-ID: <355180.rc1898631979@nixpkgs.nixlore.dev>
+In-Reply-To: <355180.patch.8dabd5d53633@nixpkgs.nixlore.dev>
+References: <355180@nixpkgs.nixlore.dev> <355180.patch.8dabd5d53633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2562903000
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355180#discussion_r1898631979
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@woile  Try `DEVELOPER_DIR= git commit`.
+> diff --git a/pkgs/by-name/sw/swaybg/package.nix b/pkgs/by-name/sw/swaybg/package.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv, fetchFromGitHub
+>  , meson, ninja, pkg-config, scdoc
+>  , wayland, wayland-protocols, cairo, gdk-pixbuf
+> -, wayland-scanner
+> +, wayland-scanner, librsvg, gnome, wrapGAppsHook
 
-There's an issue in https://github.com/NixOS/nixpkgs/issues/358795.
+Are `librsvg` and `gnome` needed here as they are not used in the file?

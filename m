@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate fetchgit `rev = "refs/tags/..."` to `tag`
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
 Date: Fri, 27 Dec 2024 00:46:32 +0000
-Message-ID: <368177.c2563200120@nixpkgs.nixlore.dev>
-In-Reply-To: <368177@nixpkgs.nixlore.dev>
-References: <368177@nixpkgs.nixlore.dev>
+Message-ID: <368404.rc1898163491@nixpkgs.nixlore.dev>
+In-Reply-To: <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev> <368404.patch.d9a2008b64ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368177#issuecomment-2563200120
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898163491
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new concern just struck me: the `rev = ...;` line usually sits right next to the FOD hashes, which makes this migration likely to cause merge conflicts with open bump PRs and bumps in staging. This could wreak havoc on the periodic `master->staging{,-next}` merges if we do a complete treewide
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +    libXcursor
+> +    libXi
+> +    libXrandr
+> +    oniguruma
+> +    zlib
+> +  ];
+> +
+> +  dontPatch = true;
+
+```suggestion
+```
+There's no real reason to have this here. It'd just be annoying to remove if we ever need to add patches, or someone overriding this would like to

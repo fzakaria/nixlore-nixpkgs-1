@@ -1,48 +1,42 @@
-From: "bleetube" <bleetube@users.noreply.github.com>
+From: "Brian Lee" <blee@satstack.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnd: 0.18.3 -> 0.18.4
-Date: Fri, 27 Dec 2024 00:31:11 +0000
-Message-ID: <368447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnd: 0.18.3 -> 0.18.4
+Date: Fri, 27 Dec 2024 00:31:12 +0000
+Message-ID: <368447.patch.4494998307a5@nixpkgs.nixlore.dev>
+In-Reply-To: <368447@nixpkgs.nixlore.dev>
+References: <368447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368447/commits/4494998307a50f54e0f1917c4698158072bbb2d8
 X-GitHub-Login: bleetube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- version update, see the [release notes](https://github.com/lightningnetwork/lnd/blob/0-18-4-branch/docs/release-notes/release-notes-0.18.4.md)
-- notably, this [fixes compatibility with bitcoin core v28](https://github.com/lightningnetwork/lnd/issues/9163) after a breaking rpc change
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ln/lnd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368447
-base-commit: 162b4bf7b304b9a655ee01da216924946293f760
+diff --git a/pkgs/by-name/ln/lnd/package.nix b/pkgs/by-name/ln/lnd/package.nix
+index f51f23f3f364..21f768dbd32b 100644
+--- a/pkgs/by-name/ln/lnd/package.nix
++++ b/pkgs/by-name/ln/lnd/package.nix
+@@ -23,16 +23,16 @@
+ 
+ buildGoModule rec {
+   pname = "lnd";
+-  version = "0.18.3-beta";
++  version = "0.18.4-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightningnetwork";
+     repo = "lnd";
+     rev = "v${version}";
+-    hash = "sha256-CNCMVYuLUVmNgW5YTTn3TR1+2UCLbF3/gXXZWiREj/E=";
++    hash = "sha256-vZ5A0AsxZ8gpvXB4tH+GQIIvlJbSFvk38UbR24BVOPc=";
+   };
+ 
+-  vendorHash = "sha256-dr8Ra8ywy+Zow8JF3K21XZ7lDIIdxvjRz+OD3E+348o=";
++  vendorHash = "sha256-Irlf2dwI0QZyzMFeBVr2I5iUe0PJyv20HX4rPOE8M54=";
+ 
+   subPackages = [
+     "cmd/lncli"

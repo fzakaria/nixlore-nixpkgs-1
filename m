@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-clash: 1.8.9 -> 1.9.0
+Subject: Re: [PATCH 0/1] gui-for-singbox: 1.8.9 -> 1.9.0
 Date: Fri, 27 Dec 2024 18:20:30 +0000
-Message-ID: <368129.c2563931058@nixpkgs.nixlore.dev>
-In-Reply-To: <368129@nixpkgs.nixlore.dev>
-References: <368129@nixpkgs.nixlore.dev>
+Message-ID: <368130.c2563931066@nixpkgs.nixlore.dev>
+In-Reply-To: <368130@nixpkgs.nixlore.dev>
+References: <368130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368129#issuecomment-2563931058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368130#issuecomment-2563931066
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

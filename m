@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: 1.34.2 -> 1.37.0
-Date: Thu, 26 Dec 2024 16:58:57 +0000
-Message-ID: <364971.c2562952380@nixpkgs.nixlore.dev>
-In-Reply-To: <364971@nixpkgs.nixlore.dev>
-References: <364971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 3.5.4 -> 3.6.0
+Date: Fri, 27 Dec 2024 19:23:16 +0000
+Message-ID: <364980.r2524332627@nixpkgs.nixlore.dev>
+In-Reply-To: <364980@nixpkgs.nixlore.dev>
+References: <364980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364971#issuecomment-2562952380
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364980#pullrequestreview-2524332627
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a issue about this https://github.com/NixOS/nixpkgs/issues/368379
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.flet: tweaking
-Date: Fri, 27 Dec 2024 17:59:13 +0000
-Message-ID: <368599.patch.6cafa1c0ba3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] flet: we are having progress bois
+Date: Fri, 27 Dec 2024 17:59:14 +0000
+Message-ID: <368599.patch.79e6edf346fd@nixpkgs.nixlore.dev>
 In-Reply-To: <368599@nixpkgs.nixlore.dev>
 References: <368599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/6cafa1c0ba3fc604762fc2d1d32ab7575d0ee8a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599/commits/79e6edf346fd7d6803a24331f73b88fe99ce2d9a
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,94 +14,120 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/flet/default.nix           | 19 +++++++------------
- pkgs/top-level/python-packages.nix            |  4 ----
- 2 files changed, 7 insertions(+), 16 deletions(-)
+ .../python-modules/flet-cli/default.nix       | 59 +++++++++++++++++++
+ .../python-modules/flet/default.nix           | 22 ++++---
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 76 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/python-modules/flet-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
-index ea052649f4b1..bace224fc428 100644
---- a/pkgs/development/python-modules/flet/default.nix
-+++ b/pkgs/development/python-modules/flet/default.nix
-@@ -5,34 +5,32 @@
- 
-   # build-system
-   poetry-core,
-+  pytestCheckHook,
- 
-   # propagates
-   fastapi,
--  flet-core,
--  flet-runtime,
-   httpx,
-   oauthlib,
-   packaging,
-   qrcode,
-+  repath,
-   cookiecutter,
-   uvicorn,
-   watchdog,
-   websocket-client,
-   websockets,
--
- }:
- 
- buildPythonPackage rec {
-   pname = "flet";
-   inherit (flet-client-flutter) version src;
--
-   pyproject = true;
- 
-   sourceRoot = "${src.name}/sdk/python/packages/flet";
- 
--  nativeBuildInputs = [
--    poetry-core
--  ];
+diff --git a/pkgs/development/python-modules/flet-cli/default.nix b/pkgs/development/python-modules/flet-cli/default.nix
+new file mode 100644
+index 000000000000..f6e4f971e544
+--- /dev/null
++++ b/pkgs/development/python-modules/flet-cli/default.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  buildPythonPackage,
++  flet-client-flutter,
++
++  # build-system
++  poetry-core,
++
++  flet,
++  qrcode,
++  toml,
++  watchdog,
++}:
++
++buildPythonPackage rec {
++  pname = "flet-cli";
++  inherit (flet-client-flutter) version src;
++  pyproject = true;
++
++  sourceRoot = "${src.name}/sdk/python/packages/flet-cli";
++
 +  build-system = [ poetry-core ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   makeWrapperArgs = [
-     "--prefix"
-@@ -49,10 +47,8 @@ buildPythonPackage rec {
-     "websockets"
-   ];
- 
--  propagatedBuildInputs = [
 +  dependencies = [
-     fastapi
--    flet-core
--    flet-runtime
-     uvicorn
-     websocket-client
-     watchdog
-@@ -60,14 +56,13 @@ buildPythonPackage rec {
-     websockets
-     httpx
-     packaging
-+    repath
-     qrcode
-     cookiecutter
-     fastapi
-     uvicorn
++    flet
++    qrcode
++    toml
++    watchdog
++  ];
++
++  pythonRelaxDeps = [ "qrcode" "watchdog" ];
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PYTHONPATH"
++    ":"
++    "$PYTHONPATH"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/bin
++    makeWrapper ${flet}/bin/flet $out/bin/flet \
++      --prefix PYTHONPATH : $PYTHONPATH
++  '';
++
++  pythonImportsCheck = [ "flet_cli" ];
++
++  meta = {
++    description = "Command-line interface tool for Flet, a framework for building interactive multi-platform applications using Python.";
++    homepage = "https://flet.dev/";
++    changelog = "https://github.com/flet-dev/flet/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      heyimnova
++      lucasew
++    ];
++    mainProgram = "flet";
++  };
++}
+diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
+index bace224fc428..794072e8b25c 100644
+--- a/pkgs/development/python-modules/flet/default.nix
++++ b/pkgs/development/python-modules/flet/default.nix
+@@ -39,13 +39,21 @@ buildPythonPackage rec {
+     "$PYTHONPATH"
    ];
  
--  doCheck = false;
--
-   pythonImportsCheck = [ "flet" ];
+-  pythonRelaxDeps = [
+-    "cookiecutter"
+-    "packaging"
+-    "qrcode"
+-    "watchdog"
+-    "websockets"
+-  ];
++  _flet_version = ''
++  version = "${version}"
++  def update_version():
++    pass
++  '';
++  _flet_utils_pip = ''
++  def install_flet_package(name: str):
++    pass
++  '';
++
++  postPatch = ''
++   # nerf out nagging about pip
++  echo "$_flet_version" > src/flet/version.py
++  echo "$_flet_utils_pip" >> src/flet/utils/pip.py
++  '';
  
-   meta = {
+   dependencies = [
+     fastapi
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78a8674d3e1d..b0cdf4d203ab 100644
+index b0cdf4d203ab..4c22310ee0c4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4776,10 +4776,6 @@ self: super: with self; {
+@@ -4776,6 +4776,8 @@ self: super: with self; {
  
    flet = callPackage ../development/python-modules/flet { };
  
--  flet-core = callPackage ../development/python-modules/flet-core { };
--
--  flet-runtime = callPackage ../development/python-modules/flet-runtime { };
--
++  flet-cli = callPackage ../development/python-modules/flet-cli { };
++
    flexcache = callPackage ../development/python-modules/flexcache { };
  
    flexit-bacnet = callPackage ../development/python-modules/flexit-bacnet { };

@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.smear-cursor-nvim: init at 2024-12-26
-Date: Fri, 27 Dec 2024 21:23:44 +0000
-Message-ID: <368641.r2524389991@nixpkgs.nixlore.dev>
-In-Reply-To: <368641@nixpkgs.nixlore.dev>
-References: <368641@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.debugpy after #365740
+Date: Fri, 27 Dec 2024 21:25:48 +0000
+Message-ID: <368636.c2564041986@nixpkgs.nixlore.dev>
+In-Reply-To: <368636@nixpkgs.nixlore.dev>
+References: <368636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368641#pullrequestreview-2524389991
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368636#issuecomment-2564041986
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Yeah, but this one is specifically caused by using `.gitattributes`, not a force push. I ran into a similar problem before with ccache: https://github.com/NixOS/nixpkgs/issues/316524#issuecomment-2143662429

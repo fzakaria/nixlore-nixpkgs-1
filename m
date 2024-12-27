@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.manifestoo-core: 1.8.1 -> 1.8.2
-Date: Fri, 27 Dec 2024 02:53:37 +0000
-Message-ID: <368472.patch.2fefb81c40b8@nixpkgs.nixlore.dev>
-In-Reply-To: <368472@nixpkgs.nixlore.dev>
-References: <368472@nixpkgs.nixlore.dev>
+Subject: Unable to logout in Plasma 6
+Date: Fri, 27 Dec 2024 02:55:43 +0000
+Message-ID: <368473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368472/commits/2fefb81c40b8873972712347dfa21d2111fee8eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368473
+X-GitHub-Login: AchmadFathoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/manifestoo-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug.
+When I try to logout  with Plasma 6, the screen just go black with mouse pointer. This happen both on my Nvidia Laptop.
 
-diff --git a/pkgs/development/python-modules/manifestoo-core/default.nix b/pkgs/development/python-modules/manifestoo-core/default.nix
-index ceaef4f91f14..f427fb1ff56a 100644
---- a/pkgs/development/python-modules/manifestoo-core/default.nix
-+++ b/pkgs/development/python-modules/manifestoo-core/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "manifestoo-core";
--  version = "1.8.1";
-+  version = "1.8.2";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "manifestoo_core";
--    hash = "sha256-aULT5xxkWEndzEBVcpwvWlIXQYxwfF0VxoI6EHC3JAs=";
-+    hash = "sha256-e/kpgGaaQqPI+4WeHXYpVc01t5vexHlmsDuAoGFShEM=";
-   };
- 
-   nativeBuildInputs = [ hatch-vcs ];
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Click meta -> leave -> logout -> logout now
+
+## Expected behavior
+
+Logout should happen followed by the display of the login window
+
+## Additional context
+[My nix configuration](https://gitlab.com/AchmadFathoni/nixos_nix/-/tree/vanilla_24.11?ref_type=heads)
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.6, NixOS, 24.11 (Vicuna), 24.11.20241225.4005c3f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/smgkshm3r00a4rl7gw5ymgfqsd2k573l-source`
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368473

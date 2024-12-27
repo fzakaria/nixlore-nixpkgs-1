@@ -1,22 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pgpy: fix build
-Date: Fri, 27 Dec 2024 10:29:09 +0000
-Message-ID: <368110.rc1898426677@nixpkgs.nixlore.dev>
-In-Reply-To: <368110.rc1898385155@nixpkgs.nixlore.dev>
-References: <368110@nixpkgs.nixlore.dev> <368110.rc1898385155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Fri, 27 Dec 2024 10:40:42 +0000
+Message-ID: <368404.c2563567770@nixpkgs.nixlore.dev>
+In-Reply-To: <368404@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110#discussion_r1898426677
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#issuecomment-2563567770
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
-> @@ -7,6 +7,7 @@
->    pyasn1,
->    cryptography,
->    pytestCheckHook,
-> +  standard-imghdr,
+> Are we in that much of a rush here? This is a quite a large, popular, and a bit complicated package. I think it'd be ok for us to take some time to clean things up a bit and make sure we land this in a good state -- it's only been 9 hours since this was originally submitted after all
 
-As you can see, I have switch to the patch and split standard-imghdr to another PR.
+Since this package is pretty hyped due to the private beta phase and the recent 1.0 public release, lots of people are eager to test this out. Just look at all those emoji reactions. :rocket: IMHO it makes sense to have an acceptable expression in unstable ASAP and fix minor issues later.

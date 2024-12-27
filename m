@@ -1,19 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distribution: 3.0.0-rc.1 -> 3.0.0-rc.2
-Date: Fri, 27 Dec 2024 11:10:37 +0000
-Message-ID: <366219.c2563590776@nixpkgs.nixlore.dev>
-In-Reply-To: <366219@nixpkgs.nixlore.dev>
-References: <366219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anydesk: add missing dependencies
+Date: Fri, 27 Dec 2024 11:48:35 +0000
+Message-ID: <366250.c2563618811@nixpkgs.nixlore.dev>
+In-Reply-To: <366250@nixpkgs.nixlore.dev>
+References: <366250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366219#issuecomment-2563590776
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366250#issuecomment-2563618811
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add `__darwinAllowLocalNetworking = true;` after `checkFlags`. This will maybe fix the darwin failure.
+@TheArcaneBrony, @gepbird, Good catch, thanks!
 
-@GaetanLepage Hm, that doesn't seem to work, at least not in my macos VM using nix v2.25.3.
-
-I read a bit through https://github.com/NixOS/nix/pull/11270 but I'm not sure whether this should be working with IPv6 and automatic port assignment.
+Pushed this patch

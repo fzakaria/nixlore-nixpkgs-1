@@ -1,17 +1,15 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Fri, 27 Dec 2024 03:20:15 +0000
-Message-ID: <367695.c2563272547@nixpkgs.nixlore.dev>
-In-Reply-To: <367695@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: reiser4progs and partitionmanager after staging-next 2024-12-04 #361878
+Date: Fri, 27 Dec 2024 05:20:14 +0000
+Message-ID: <367696.closed.1735276814@nixpkgs.nixlore.dev>
+In-Reply-To: <367696@nixpkgs.nixlore.dev>
+References: <367696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2563272547
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367696
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova Are you working on anything composable_kernel related? I remember seeing somewhere that `gfx1030` is having build issues on CK and I have the hardware to test it, so I'm currently building it and see if I can fix it.
-
-While I'm at it, I might as well merge the 2-stage CK build into one now that code objects can be compressed, but this change has a much higher chance to clash with your changes so just want to check if you're working on the merging thing, and if so I'll come back to it later.
+Closed.

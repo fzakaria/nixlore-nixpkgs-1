@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ropper: 1.3.8 -> 1.3.10
-Date: Fri, 27 Dec 2024 11:22:25 +0000
-Message-ID: <355042.merged.1735298545@nixpkgs.nixlore.dev>
-In-Reply-To: <355042@nixpkgs.nixlore.dev>
-References: <355042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk: 9.2.6 -> 9.3.1
+Date: Fri, 27 Dec 2024 11:43:09 +0000
+Message-ID: <354855.c2563614746@nixpkgs.nixlore.dev>
+In-Reply-To: <354855@nixpkgs.nixlore.dev>
+References: <354855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354855#issuecomment-2563614746
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bf8431fd58820fe8afc9925179ba50c77c9a8a1.
+I don’t think a timeout on `x86_64-darwin` ofborg is worth holding this up over. ofborg is separate infrastructure to Hydra and it doesn’t necessarily mean there’ll be issues on the latter. Probably the builder was just overloaded.
+
+BTW, `${lib.getInclude libGL}/include` is the most correct thing here.

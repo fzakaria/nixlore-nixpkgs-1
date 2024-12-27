@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.google-beta: 6.12.0 -> 6.14.1
-Date: Fri, 27 Dec 2024 07:31:39 +0000
-Message-ID: <366376.merged.1735284699@nixpkgs.nixlore.dev>
-In-Reply-To: <366376@nixpkgs.nixlore.dev>
-References: <366376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distribution: 3.0.0-rc.1 -> 3.0.0-rc.2
+Date: Fri, 27 Dec 2024 11:10:37 +0000
+Message-ID: <366219.c2563590776@nixpkgs.nixlore.dev>
+In-Reply-To: <366219@nixpkgs.nixlore.dev>
+References: <366219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366376
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366219#issuecomment-2563590776
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9279cc088120c4800d81ccd9720acaae97c00d7a.
+> Add `__darwinAllowLocalNetworking = true;` after `checkFlags`. This will maybe fix the darwin failure.
+
+@GaetanLepage Hm, that doesn't seem to work, at least not in my macos VM using nix v2.25.3.
+
+I read a bit through https://github.com/NixOS/nix/pull/11270 but I'm not sure whether this should be working with IPv6 and automatic port assignment.

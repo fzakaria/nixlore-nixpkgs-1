@@ -1,27 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raycast: add `archBuild`, refactor `passthru.updateScript`, 1.88.3 -> 1.88.4
-Date: Sat, 28 Dec 2024 01:32:03 +0000
-Message-ID: <368171.rc1898771537@nixpkgs.nixlore.dev>
-In-Reply-To: <368171.rc1898771374@nixpkgs.nixlore.dev>
-References: <368171@nixpkgs.nixlore.dev> <368171.rc1898771374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
+Date: Sat, 28 Dec 2024 01:37:57 +0000
+Message-ID: <368404.rc1898772183@nixpkgs.nixlore.dev>
+In-Reply-To: <368404.rc1898725231@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev> <368404.rc1898725231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368171#discussion_r1898771537
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898772183
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-> @@ -40,14 +56,26 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,149 @@
 > [...]
->        version=$(echo "$url" | jq -r '.version')
-> -      update-source-version raycast "$version" --file=./pkgs/by-name/ra/raycast/package.nix
+> +  ];
 > +
-> +      arm_url="https://releases.raycast.com/releases/$version/download?build=arm"
-> +      x86_url="https://releases.raycast.com/releases/$version/download?build=x86_64"
+> +  dontConfigure = true;
+> +  # doCheck is set to false because unit tests currently fail inside the Nix sandbox.
+> +  doCheck = false;
+> +  doInstallCheck = true;
 > +
-> +      arm_hash="sha256-$(curl -sL "$arm_url" | openssl dgst -sha256 -binary | openssl base64)"
-> +      x86_hash="sha256-$(curl -sL "$x86_url" | openssl dgst -sha256 -binary | openssl base64)"
+> +  deps = callPackage ./deps.nix { name = "${finalAttrs.pname}-cache-${finalAttrs.version}"; };
 
-I would usually run `APP=raycast; nix-shell --pure ./maintainers/scripts/update.nix --argstr package "$APP"`
+Done.

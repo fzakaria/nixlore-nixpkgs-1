@@ -1,37 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/65] code-cursor: 0.44.5 -> 0.44.9
-Date: Sat, 28 Dec 2024 23:18:56 +0000
-Message-ID: <368949.patch.de2f15759fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/65] nixos/networkmanager: match upstream units Install sections
+Date: Sat, 28 Dec 2024 23:18:57 +0000
+Message-ID: <368949.patch.69b630d89352@nixpkgs.nixlore.dev>
 In-Reply-To: <368949@nixpkgs.nixlore.dev>
 References: <368949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/de2f15759fe59b6583ac20c18ed61d06a11b4c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/69b630d89352730abb90be82d448af1cb5cac190
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The upstream NetworkManager.service unit[1] has this Install section:
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index 339f8ac909ef..9b6aa5918785 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -8,11 +8,11 @@
- }:
- let
-   pname = "cursor";
--  version = "0.44.5";
-+  version = "0.44.9";
-   appKey = "230313mzl4w4u92";
-   src = fetchurl {
--    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.5-build-241220s3ux0e1tv-x86_64.AppImage";
--    hash = "sha256-5IbIsOyJdIzDpxOd+CLe8UdxaocJFJckiZvNSuGXtys=";
-+    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.9-build-2412268nc6pfzgo-x86_64.AppImage";
-+    hash = "sha256-DV4Om5eAt7hDDPsyCwhALGhH36YAfvDk5u8Mnlhalsw=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit version pname src; };
- in
+  [Install]
+  WantedBy=multi-user.target
+  Also=NetworkManager-dispatcher.service
+  Also=NetworkManager-wait-online.service
+
+Let's just match that in NixOS and don't try to mess with
+network.target. The latter should only be used to order units at
+shutdown, not when booting.
+
+[1]: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/main/data/NetworkManager.service.in?ref_type=heads
+---
+ nixos/modules/services/networking/networkmanager.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index caa7b0fffffd..d2d49ee2eeb9 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -598,7 +598,7 @@ in
+     ];
+ 
+     systemd.services.NetworkManager = {
+-      wantedBy = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ configFile ];
+ 
+       aliases = [ "dbus-org.freedesktop.NetworkManager.service" ];
+@@ -614,7 +614,7 @@ in
+     };
+ 
+     systemd.services.NetworkManager-dispatcher = {
+-      wantedBy = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
+       restartTriggers = [
+         configFile
+         overrideNameserversScript

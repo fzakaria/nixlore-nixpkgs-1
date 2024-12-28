@@ -1,20 +1,39 @@
-From: "rhodes-b" <rhodes-b@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghostty: init at 1.0.0
-Date: Sat, 28 Dec 2024 01:41:55 +0000
-Message-ID: <368404.c2564132756@nixpkgs.nixlore.dev>
-In-Reply-To: <368404@nixpkgs.nixlore.dev>
-References: <368404@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 01:51:04 +0000
+Message-ID: <368404.rc1898773843@nixpkgs.nixlore.dev>
+In-Reply-To: <368404.rc1898725231@nixpkgs.nixlore.dev>
+References: <368404@nixpkgs.nixlore.dev> <368404.rc1898725231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#issuecomment-2564132756
-X-GitHub-Login: rhodes-b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368404#discussion_r1898773843
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can provide an option to build without gtk? kde users may want
-> 
-> No. The GLFW frontend is missing many features and is intended only for a rapid edit/compile/test cycle for developers. The macOS frontend only works on macOS, obviously. A native Qt frontend is possible, but that wildly out of the scope of a packaging request.
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,149 @@
+> [...]
+> +  ];
+> +
+> +  dontConfigure = true;
+> +  # doCheck is set to false because unit tests currently fail inside the Nix sandbox.
+> +  doCheck = false;
+> +  doInstallCheck = true;
+> +
+> +  deps = callPackage ./deps.nix { name = "${finalAttrs.pname}-cache-${finalAttrs.version}"; };
 
-To make this more explicit this is a quote from mitchell below, and it will continue to be a developer only runtime
-> Note the GLFW build has bugs, memory corruption, crashes, and is missing dozens of features. It’s only used for Dev and isn’t suitable for daily use.
+The error seems to actually be in deps.nix itself, not in the way it's called here
+
+> pkgs/by-name/gh/ghostty: File deps.nix at line 88 contains the path expression "/."
+
+And sure enough
+
+```nix
+artifact = /. + path;
+```
+
+Simple solution for now would be to probably just nuke this code path (L86-89) as it appears to be unused anyways
+
+I'd also revert the move to `import` here, as it's not very fun to use

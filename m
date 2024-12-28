@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gegl:_0.4.50_=E2=86=92_0.4.52?=
-Date: Sat, 28 Dec 2024 06:45:34 +0000
-Message-ID: <368691.c2564232653@nixpkgs.nixlore.dev>
-In-Reply-To: <368691@nixpkgs.nixlore.dev>
-References: <368691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.49 -> 0.1.51
+Date: Sat, 28 Dec 2024 06:47:36 +0000
+Message-ID: <368737.c2564233391@nixpkgs.nixlore.dev>
+In-Reply-To: <368737@nixpkgs.nixlore.dev>
+References: <368737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368691#issuecomment-2564232653
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368737#issuecomment-2564233391
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will disappear when rebased.
+@NixOS/nixpkgs-merge-bot merge

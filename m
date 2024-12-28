@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
-Date: Sat, 28 Dec 2024 22:39:32 +0000
-Message-ID: <368843.c2564522713@nixpkgs.nixlore.dev>
-In-Reply-To: <368843@nixpkgs.nixlore.dev>
-References: <368843@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule: cannot set argument `installPath` relative to `$out`
+Date: Sat, 28 Dec 2024 22:41:07 +0000
+Message-ID: <368936.c2564523391@nixpkgs.nixlore.dev>
+In-Reply-To: <368936@nixpkgs.nixlore.dev>
+References: <368936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564522713
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368936#issuecomment-2564523391
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the amount of rebuilds, it would probably open a PR to staging and skip nixpkgs-review
+Seems usable.

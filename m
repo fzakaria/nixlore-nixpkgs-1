@@ -1,40 +1,52 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/networkmanager: match upstream units Install sections
-Date: Sat, 28 Dec 2024 11:05:04 +0000
-Message-ID: <368791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/networkmanager: match upstream units Install sections
+Date: Sat, 28 Dec 2024 11:05:05 +0000
+Message-ID: <368791.patch.69b630d89352@nixpkgs.nixlore.dev>
+In-Reply-To: <368791@nixpkgs.nixlore.dev>
+References: <368791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368791/commits/69b630d89352730abb90be82d448af1cb5cac190
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Match how upstream starts NetworkManager.server at boot. See issue #368262
+The upstream NetworkManager.service unit[1] has this Install section:
 
-## Things done
+  [Install]
+  WantedBy=multi-user.target
+  Also=NetworkManager-dispatcher.service
+  Also=NetworkManager-wait-online.service
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested via `nixosTests.networking.networkmanager`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Let's just match that in NixOS and don't try to mess with
+network.target. The latter should only be used to order units at
+shutdown, not when booting.
 
+[1]: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/main/data/NetworkManager.service.in?ref_type=heads
 ---
+ nixos/modules/services/networking/networkmanager.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368791
-base-commit: 1b4a15a91f55a87de7bd6eccd705051df905d15c
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index caa7b0fffffd..d2d49ee2eeb9 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -598,7 +598,7 @@ in
+     ];
+ 
+     systemd.services.NetworkManager = {
+-      wantedBy = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ configFile ];
+ 
+       aliases = [ "dbus-org.freedesktop.NetworkManager.service" ];
+@@ -614,7 +614,7 @@ in
+     };
+ 
+     systemd.services.NetworkManager-dispatcher = {
+-      wantedBy = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
+       restartTriggers = [
+         configFile
+         overrideNameserversScript

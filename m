@@ -1,139 +1,208 @@
 From: "globule" <globule655@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] obs-studio-plugins.distroav: init at 6.0.0
-Date: Sat, 28 Dec 2024 21:26:26 +0000
-Message-ID: <368924.patch.24ff7ae79001@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ndi-6: init at 6.1.1
+Date: Sat, 28 Dec 2024 21:26:27 +0000
+Message-ID: <368924.patch.92c9f252eb49@nixpkgs.nixlore.dev>
 In-Reply-To: <368924@nixpkgs.nixlore.dev>
 References: <368924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924/commits/24ff7ae790016b99d735a5c8878f1b60e5cf3d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924/commits/92c9f252eb49dee51558827bae6181a9f5b6c6d3
 X-GitHub-Login: globule655
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This Version has major & large code changes.Starting v6 the plugin has
-been re-branded DistroAV from OBS-NDI.
-https://github.com/DistroAV/DistroAV/releases/tag/6.0.0
-
-"obs-studio-plugins.distroav: correct file formatting"
-
-"obs-studio-plugins.distroav: fixed fmt issue by adding tag"
-
-obs-studio-plugins.distroav: run nixfmt on the file to fix formatting
-
-osb-studio-plugins.distroav: changed lib reference to ndi-6
-
-obs-studio-plugins.distroav: fix ndi-6 reference
+Major update from existing 4.x package.
+Compatible with DistroAV obs-studio plugin
+https://docs.ndi.video/all/getting-started/release-notes#ndi-6.1.1
 ---
- .../video/obs-studio/plugins/default.nix      |  2 +
- .../obs-studio/plugins/distroav/default.nix   | 61 +++++++++++++++++++
- .../plugins/distroav/hardcode-ndi-path.patch  | 18 ++++++
- 3 files changed, 81 insertions(+)
- create mode 100644 pkgs/applications/video/obs-studio/plugins/distroav/default.nix
- create mode 100644 pkgs/applications/video/obs-studio/plugins/distroav/hardcode-ndi-path.patch
+ pkgs/by-name/nd/ndi-6/package.nix  | 86 ++++++++++++++++++++++++++++++
+ pkgs/by-name/nd/ndi-6/update.py    | 77 ++++++++++++++++++++++++++
+ pkgs/by-name/nd/ndi-6/version.json |  1 +
+ 3 files changed, 164 insertions(+)
+ create mode 100644 pkgs/by-name/nd/ndi-6/package.nix
+ create mode 100755 pkgs/by-name/nd/ndi-6/update.py
+ create mode 100644 pkgs/by-name/nd/ndi-6/version.json
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index 2eca00244349..a86719e5fb0d 100644
---- a/pkgs/applications/video/obs-studio/plugins/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -10,6 +10,8 @@
- 
-   droidcam-obs = callPackage ./droidcam-obs { };
- 
-+  distroav = qt6Packages.callPackage ./distroav { };
-+
-   input-overlay = qt6Packages.callPackage ./input-overlay.nix { };
- 
-   looking-glass-obs = callPackage ./looking-glass-obs.nix { };
-diff --git a/pkgs/applications/video/obs-studio/plugins/distroav/default.nix b/pkgs/applications/video/obs-studio/plugins/distroav/default.nix
+diff --git a/pkgs/by-name/nd/ndi-6/package.nix b/pkgs/by-name/nd/ndi-6/package.nix
 new file mode 100644
-index 000000000000..6654cb08ac40
+index 000000000000..1e121b7e5764
 --- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/distroav/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/nd/ndi-6/package.nix
+@@ -0,0 +1,86 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  obs-studio,
-+  cmake,
-+  qtbase,
-+  ndi-6,
-+  curl,
++  fetchurl,
++  avahi,
++  obs-studio-plugins,
 +}:
 +
++let
++  versionJSON = lib.importJSON ./version.json;
++  ndiPlatform =
++    if stdenv.hostPlatform.isAarch64 then
++      "aarch64-rpi4-linux-gnueabi"
++    else if stdenv.hostPlatform.isAarch32 then
++      "arm-rpi2-linux-gnueabihf"
++    else if stdenv.hostPlatform.isx86_64 then
++      "x86_64-linux-gnu"
++    else
++      throw "unsupported platform for NDI SDK";
++in
 +stdenv.mkDerivation rec {
-+  pname = "distroav";
-+  version = "6.0.0";
++  pname = "ndi-6";
++  version = versionJSON.version;
++  majorVersion = lib.versions.major version;
++  installerName = "Install_NDI_SDK_v${majorVersion}_Linux";
 +
-+  nativeBuildInputs = [
-+    cmake
-+    qtbase
-+  ];
-+
-+  buildInputs = [
-+    obs-studio
-+    qtbase
-+    ndi-6
-+    curl
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "DistroAV";
-+    repo = "DistroAV";
-+    tag = version;
-+    hash = "sha256-pr/5XCLo5fzergIQrYFC9o9K+KuP4leDk5/oRe5ct9Q=";
++  src = fetchurl {
++    url = "https://downloads.ndi.tv/SDK/NDI_SDK_Linux/${installerName}.tar.gz";
++    hash = versionJSON.hash;
 +  };
 +
-+  # Modify plugin-main.cpp file to fix ndi libs path
-+  patches = [ ./hardcode-ndi-path.patch ];
++  buildInputs = [ avahi ];
 +
-+  postPatch = ''
-+    # Add path (variable added in hardcode-ndi-path.patch
-+    substituteInPlace src/plugin-main.cpp --replace-fail "@NDI@" "${ndi-6}"
-+
-+    # Replace bundled NDI SDK with the upstream version
-+    # (This fixes soname issues)
-+    rm -rf lib/ndi
-+    ln -s ${ndi-6}/include lib/ndi
++  unpackPhase = ''
++    unpackFile $src
++    echo y | ./${installerName}.sh
++    sourceRoot="NDI SDK for Linux";
 +  '';
 +
-+  cmakeFlags = [ "-DENABLE_QT=ON" ];
++  installPhase = ''
++    mkdir $out
++    mv bin/${ndiPlatform} $out/bin
++    for i in $out/bin/*; do
++      if [ -L "$i" ]; then continue; fi
++      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$i"
++    done
++    patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" $out/bin/ndi-record
++    patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" $out/bin/ndi-free-audio
++    mv lib/${ndiPlatform} $out/lib
++    for i in $out/lib/*; do
++      if [ -L "$i" ]; then continue; fi
++      patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" "$i"
++    done
++    rm $out/bin/libndi.so.${majorVersion}
++    ln -s $out/lib/libndi.so.${version} $out/bin/libndi.so.${majorVersion}
++    # Fake ndi version 5 for compatibility with DistroAV (obs plugin using NDI)
++    ln -s $out/lib/libndi.so.${version} $out/bin/libndi.so.5
++    mv include examples $out/
++    mkdir -p $out/share/doc/ndi-6
++    mv licenses $out/share/doc/ndi-6/licenses
++    mv documentation/* $out/share/doc/ndi-6/
++  '';
 +
-+  env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
++  # Stripping breaks ndi-record.
++  dontStrip = true;
 +
-+  dontWrapQtApps = true;
++  passthru.tests = {
++    inherit (obs-studio-plugins) distroav;
++  };
++
++  passthru.updateScript = ./update.py;
 +
 +  meta = {
-+    description = "Network A/V plugin for OBS Studio (formerly obs-ndi)";
-+    homepage = "https://github.com/DistroAV/DistroAV";
-+    license = with lib.licenses; [ gpl2 ];
++    homepage = "https://ndi.video/ndi-sdk/";
++    description = "NDI Software Developer Kit";
++    platforms = [
++      "x86_64-linux"
++      "i686-linux"
++      "aarch64-linux"
++      "armv7l-linux"
++    ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ globule655 ];
-+    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/applications/video/obs-studio/plugins/distroav/hardcode-ndi-path.patch b/pkgs/applications/video/obs-studio/plugins/distroav/hardcode-ndi-path.patch
-new file mode 100644
-index 000000000000..567d5c4fbcb7
+diff --git a/pkgs/by-name/nd/ndi-6/update.py b/pkgs/by-name/nd/ndi-6/update.py
+new file mode 100755
+index 000000000000..1f828dab2275
 --- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/distroav/hardcode-ndi-path.patch
-@@ -0,0 +1,18 @@
-+diff --git a/src/plugin-main.cpp b/src/plugin-main.cpp
-+index 0d94add..617af73 100644
-+--- a/src/plugin-main.cpp
-++++ b/src/plugin-main.cpp
-+@@ -369,14 +369,7 @@ const NDIlib_v5 *load_ndilib() 
-+ 	if (!temp_path.isEmpty()) {
-+ 		locations << temp_path;
-+ 	}
-+-#if defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
-+-	// Linux, MacOS
-+-	// https://github.com/DistroAV/DistroAV/blob/master/lib/ndi/NDI%20SDK%20Documentation.pdf
-+-	// "6.1 LOCATING THE LIBRARY
-+-	// ... the redistributable on MacOS is installed within `/usr/local/lib` ..."
-+-	locations << "/usr/lib";
-+-	locations << "/usr/local/lib";
-+-#endif
-++	locations << "@NDI@/lib";
-+	auto lib_path = QString();
++++ b/pkgs/by-name/nd/ndi-6/update.py
+@@ -0,0 +1,77 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i python -p "python3.withPackages (ps: with ps; [ ps.absl-py ps.requests ])"
++
++import hashlib
++import io
++import json
++import os.path
++import tarfile
++
++import requests
++from absl import app, flags
++
++BASE_NAME = "Install_NDI_SDK_v6_Linux"
++NDI_SDK_URL = f"https://downloads.ndi.tv/SDK/NDI_SDK_Linux/{BASE_NAME}.tar.gz"
++NDI_EXEC = f"{BASE_NAME}.sh"
++
++NDI_ARCHIVE_MAGIC = b"__NDI_ARCHIVE_BEGIN__\n"
++
++FLAG_out = flags.DEFINE_string("out", None, "Path to read/write version.json from/to.")
++
++
++def find_version_json() -> str:
++    if FLAG_out.value:
++        return FLAG_out.value
++    try_paths = ["pkgs/by-name/nd/ndi-6/version.json", "version.json"]
++    for path in try_paths:
++        if os.path.exists(path):
++            return path
++    raise Exception(
++        "Couldn't figure out where to write version.json; try specifying --out"
++    )
++
++
++def fetch_tarball() -> bytes:
++    r = requests.get(NDI_SDK_URL)
++    r.raise_for_status()
++    return r.content
++
++
++def read_version(tarball: bytes) -> str:
++    # Find the inner script.
++    outer_tarfile = tarfile.open(fileobj=io.BytesIO(tarball), mode="r:gz")
++    eula_script = outer_tarfile.extractfile(NDI_EXEC).read()
++
++    # Now find the archive embedded within the script.
++    archive_start = eula_script.find(NDI_ARCHIVE_MAGIC) + len(NDI_ARCHIVE_MAGIC)
++    inner_tarfile = tarfile.open(
++        fileobj=io.BytesIO(eula_script[archive_start:]), mode="r:gz"
++    )
++
++    # Now find Version.txt...
++    version_txt = (
++        inner_tarfile.extractfile("NDI SDK for Linux/Version.txt")
++        .read()
++        .decode("utf-8")
++    )
++    _, _, version = version_txt.strip().partition(" v")
++    return version
++
++
++def main(argv):
++    tarball = fetch_tarball()
++
++    sha256 = hashlib.sha256(tarball).hexdigest()
++    version = {
++        "hash": f"sha256:{sha256}",
++        "version": read_version(tarball),
++    }
++
++    out_path = find_version_json()
++    with open(out_path, "w") as f:
++        json.dump(version, f)
++        f.write("\n")
++
++
++if __name__ == "__main__":
++    app.run(main)
+diff --git a/pkgs/by-name/nd/ndi-6/version.json b/pkgs/by-name/nd/ndi-6/version.json
+new file mode 100644
+index 000000000000..c4142f42d71f
+--- /dev/null
++++ b/pkgs/by-name/nd/ndi-6/version.json
+@@ -0,0 +1 @@
++{"hash": "sha256-6iqjexwILth2muLpXWQjDVTvOuMq4jM8KBYnpPmViU8=", "version": "6.1.1"}

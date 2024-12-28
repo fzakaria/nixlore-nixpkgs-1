@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-show-asm: 0.2.43 -> 0.2.45
-Date: Sat, 28 Dec 2024 15:11:28 +0000
-Message-ID: <368839.patch.d1437e561b30@nixpkgs.nixlore.dev>
-In-Reply-To: <368839@nixpkgs.nixlore.dev>
-References: <368839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
+Date: Sat, 28 Dec 2024 15:14:49 +0000
+Message-ID: <368726.rc1898940768@nixpkgs.nixlore.dev>
+In-Reply-To: <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
+References: <368726@nixpkgs.nixlore.dev> <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368839/commits/d1437e561b30d6679e76ba23221e523872592c12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1898940768
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-show-asm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -1,40 +1,45 @@
+> [...]
+> +
+> +  # https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/apprt.zig#L72-L76
+> +  appRuntime = if stdenv.hostPlatform.isLinux then "gtk" else "none";
+> +  # https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/font/main.zig#L94
+> +  fontBackend = if stdenv.hostPlatform.isDarwin then "coretext" else "fontconfig_freetype";
+> +  # https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/renderer.zig#L51-L52
+> +  renderer = if stdenv.hostPlatform.isDarwin then "metal" else "opengl";
+>  in
 
-diff --git a/pkgs/by-name/ca/cargo-show-asm/package.nix b/pkgs/by-name/ca/cargo-show-asm/package.nix
-index e2b48a286d7e..ffd9d59faa06 100644
---- a/pkgs/by-name/ca/cargo-show-asm/package.nix
-+++ b/pkgs/by-name/ca/cargo-show-asm/package.nix
-@@ -10,14 +10,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.43";
-+  version = "0.2.45";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-qjAoD4vPZPjl1MuasHDZpQEYFkHk6jI3ftV2O1DQXlQ=";
-+    hash = "sha256-0EH5/ENDKtRK7a3Vq3W6Z/X5ZvrLQWRBxsDv4lABWZI=";
-   };
- 
--  cargoHash = "sha256-/jPkZJC4dGBaOLFARFq567dWznYVl0yvwF/mbZrRIMQ=";
-+  cargoHash = "sha256-q+ipoYtoIWKw11gIS7pV2TYSbyOTZ95YrV53tXqzT5A=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+I don't think that letting the user modify these options really adds anything but more work for us (or the Ghostty developers) when people inevitably choose incompatible or non-functional combinations and then report bugs. Ghostty will automatically choose the right runtimes, backends, and renderers depending on the platform. These should be removed.

@@ -1,46 +1,46 @@
 From: "The Artifex (4r7if3x)" <the.artifex@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] treegen: init at 1.1.0
-Date: Sat, 28 Dec 2024 02:38:54 +0000
-Message-ID: <368704.patch.8b4146d9857e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] godini: init at 1.0.0
+Date: Sat, 28 Dec 2024 02:38:55 +0000
+Message-ID: <368704.patch.e2ff22d3d71b@nixpkgs.nixlore.dev>
 In-Reply-To: <368704@nixpkgs.nixlore.dev>
 References: <368704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368704/commits/8b4146d9857ec9b9e92d7f39643c651aefc86eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368704/commits/e2ff22d3d71b21ccf5bf4d24d9b6ac0f9dc87eab
 X-GitHub-Login: 4r7if3x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/treegen/package.nix | 49 +++++++++++++++++++++++++++++
+ pkgs/by-name/go/godini/package.nix | 49 ++++++++++++++++++++++++++++++
  1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/tr/treegen/package.nix
+ create mode 100644 pkgs/by-name/go/godini/package.nix
 
-diff --git a/pkgs/by-name/tr/treegen/package.nix b/pkgs/by-name/tr/treegen/package.nix
+diff --git a/pkgs/by-name/go/godini/package.nix b/pkgs/by-name/go/godini/package.nix
 new file mode 100644
-index 000000000000..040fa27fec16
+index 000000000000..5c09478a26b3
 --- /dev/null
-+++ b/pkgs/by-name/tr/treegen/package.nix
++++ b/pkgs/by-name/go/godini/package.nix
 @@ -0,0 +1,49 @@
 +{
 +  buildGoModule,
 +  fetchFromGitHub,
++  godini,
 +  lib,
 +  nix-update-script,
 +  testers,
-+  treegen,
 +}:
 +
 +buildGoModule rec {
-+  pname = "treegen";
-+  version = "1.1.0";
++  pname = "godini";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "bilbilak";
-+    repo = "treegen";
++    repo = "godini";
 +    tag = "v${version}";
-+    hash = "sha256-PPWUEfX7OXKZnghiVXU+eCjveA1VszA3uS8C3uI3pFM=";
++    hash = "sha256-83OAddIoJzAUXPZKGnAx8XPKrdSmtc1EIJUDmRHTU/U=";
 +  };
 +
 +  vendorHash = "sha256-hocnLCzWN8srQcO3BMNkd2lt0m54Qe7sqAhUxVZlz1k=";
@@ -48,14 +48,14 @@ index 000000000000..040fa27fec16
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X github.com/bilbilak/treegen/config.Version=${version}"
++    "-X github.com/bilbilak/godini/config.Version=${version}"
 +  ];
 +
 +  passthru = {
 +    tests = {
 +      version = testers.testVersion {
-+        package = treegen;
-+        command = "treegen --version";
++        package = godini;
++        command = "godini --version";
 +      };
 +    };
 +
@@ -63,11 +63,11 @@ index 000000000000..040fa27fec16
 +  };
 +
 +  meta = {
-+    changelog = "https://github.com/bilbilak/treegen/blob/main/CHANGELOG.md";
-+    description = "ASCII Tree Directory and File Structure Generator";
-+    homepage = "https://github.com/bilbilak/treegen";
++    changelog = "https://github.com/bilbilak/godini/blob/main/CHANGELOG.md";
++    description = "INI Configuration Management Tool";
++    homepage = "https://github.com/bilbilak/godini";
 +    license = lib.licenses.gpl3Only;
-+    mainProgram = "treegen";
++    mainProgram = "godini";
 +    maintainers = with lib.maintainers; [ _4r7if3x ];
 +    platforms = with lib.platforms; unix ++ windows;
 +  };

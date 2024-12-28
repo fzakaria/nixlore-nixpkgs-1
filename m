@@ -1,37 +1,49 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "youwen5" <youwen5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sofia-sip: fix build with gcc-14
-Date: Sat, 28 Dec 2024 12:06:30 +0000
-Message-ID: <368610.rc1898897873@nixpkgs.nixlore.dev>
-In-Reply-To: <368610.patch.4ec084e858be@nixpkgs.nixlore.dev>
-References: <368610@nixpkgs.nixlore.dev> <368610.patch.4ec084e858be@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rdrview: unstable-2021-05-30 -> 0.1.3
+Date: Sat, 28 Dec 2024 12:14:20 +0000
+Message-ID: <368800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368610#discussion_r1898897873
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368800
+X-GitHub-Login: youwen5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
-> @@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  patches = [
-> +    # Fix build with gcc 14 from https://github.com/freeswitch/sofia-sip/pull/249
-> +    (fetchpatch {
-> +      url = "https://github.com/freeswitch/sofia-sip/pull/249/commits/46b02f0655af0a9594e805f09a8ee99278f84777.patch";
-> +      hash = "sha256-duvkBocn2otG84kC3E7V1ikl4uj4G+iB/dnAELzGFbI=";
-> +    })
+## Things done
 
-You should use the commit URL instead of the PR's commit URL.
+Updated rdrview which was broken and very outdated. It now has tagged releases so the version is no longer unstable.
 
-Also, GitHub's .patch can not always be reproduced. `.diff` can and is also smaller in size. See https://github.com/NixOS/nixpkgs/issues/257446
+Also added passthru.updateScript.
 
-```suggestion
-    (fetchpatch2 {
-      name = "sofia-sip-fix-incomatible-pointer-type.patch";
-      url = "https://github.com/freeswitch/sofia-sip/commit/46b02f0655af0a9594e805f09a8ee99278f84777.diff";
-      hash = "sha256-4uZVtKnXG+BPW8byjd7tu4uEZo9SYq9EzTEvMwG0Bak=";
-    })
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368800
+base-commit: ccd96f469743dfe4cbacac7552886636e534bb94

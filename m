@@ -1,49 +1,118 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-compute-runtime-legacy1: init at 24.35.30872.32
-Date: Sat, 28 Dec 2024 15:56:15 +0000
-Message-ID: <368848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-compute-runtime-legacy1: init at 24.35.30872.32
+Date: Sat, 28 Dec 2024 15:56:16 +0000
+Message-ID: <368848.patch.264fe7518c75@nixpkgs.nixlore.dev>
+In-Reply-To: <368848@nixpkgs.nixlore.dev>
+References: <368848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368848/commits/264fe7518c75b6c98b069d530c2eaa636aafe546
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the latest release track  of the compute runtime that supports Gen8, Gen9 and Gen11 GPUs.
-
-cc @fleaz
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is the latest release track  of the compute runtime that supports
+Gen8, Gen9 and Gen11 GPUs.
 ---
+ .../intel-compute-runtime-legacy1/package.nix | 91 +++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368848
-base-commit: da6c52244fa8bb13863fb167b8a12fe45314fb2e
+diff --git a/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix b/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
+new file mode 100644
+index 000000000000..d72718ba79df
+--- /dev/null
++++ b/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
+@@ -0,0 +1,91 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  intel-gmmlib,
++  intel-graphics-compiler,
++  level-zero,
++  libva,
++  gitUpdater,
++}:
++
++let
++  inherit (lib) cmakeBool;
++in
++stdenv.mkDerivation rec {
++  # https://github.com/intel/compute-runtime/blob/master/LEGACY_PLATFORMS.md
++  pname = "intel-compute-runtime-legacy1";
++  version = "24.35.30872.32"; # 24.35.30872.x is the last series to support Gen8, Gen9 and Gen11 GPU support
++
++  src = fetchFromGitHub {
++    owner = "intel";
++    repo = "compute-runtime";
++    rev = version;
++    hash = "sha256-POImMopbrhVXuSx2MQ9mwPNKQx7BljyikKhu6M4hZME=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    intel-gmmlib
++    intel-graphics-compiler
++    libva
++    level-zero
++  ];
++
++  cmakeFlags = [
++    "-DSKIP_UNIT_TESTS=1"
++    "-DIGC_DIR=${intel-graphics-compiler}"
++    "-DOCL_ICD_VENDORDIR=${placeholder "out"}/etc/OpenCL/vendors"
++    # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    (cmakeBool "NEO_LEGACY_PLATFORMS_SUPPORT" true)
++  ];
++
++  outputs = [
++    "out"
++    "drivers"
++  ];
++
++  # causes redefinition of _FORTIFY_SOURCE
++  hardeningDisable = [ "fortify3" ];
++
++  postInstall = ''
++    # Avoid clash with intel-ocl
++    mv $out/etc/OpenCL/vendors/intel.icd $out/etc/OpenCL/vendors/intel-neo.icd
++
++    mkdir -p $drivers/lib
++    mv -t $drivers/lib $out/lib/libze_intel*
++  '';
++
++  postFixup = ''
++    patchelf --set-rpath ${
++      lib.makeLibraryPath [
++        intel-gmmlib
++        intel-graphics-compiler
++        libva
++        stdenv.cc.cc
++      ]
++    } \
++      $out/lib/intel-opencl/libigdrcl.so
++  '';
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "24.35.30872.";
++  };
++
++  meta = with lib; {
++    description = "Intel Graphics Compute Runtime for OpenCL with support for Gen8, Gen9 and Gen11 GPUs.d";
++    mainProgram = "ocloc";
++    homepage = "https://github.com/intel/compute-runtime";
++    changelog = "https://github.com/intel/compute-runtime/releases/tag/${version}";
++    license = licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ fleaz ];
++  };
++}

@@ -1,17 +1,31 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add adrian-gierakowski
-Date: Sat, 28 Dec 2024 13:31:21 +0000
-Message-ID: <368646.r2524715079@nixpkgs.nixlore.dev>
-In-Reply-To: <368646@nixpkgs.nixlore.dev>
-References: <368646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mupen64plus: add patches for GCC14
+Date: Sat, 28 Dec 2024 13:32:12 +0000
+Message-ID: <368796.c2564326795@nixpkgs.nixlore.dev>
+In-Reply-To: <368796@nixpkgs.nixlore.dev>
+References: <368796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368646#pullrequestreview-2524715079
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368796#issuecomment-2564326795
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368796`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- retroarch-free
+- retroarch-full
+
+  :white_check_mark: 1 package built:
+
+- libretro.mupen64plus

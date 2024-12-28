@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: fix build
-Date: Sat, 28 Dec 2024 10:24:44 +0000
-Message-ID: <368507.c2564290093@nixpkgs.nixlore.dev>
-In-Reply-To: <368507@nixpkgs.nixlore.dev>
-References: <368507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_devcontainer:_0.71.0_=E2=86=92_0.72.0,_fix_buil?= =?utf-8?q?d?=
+Date: Sat, 28 Dec 2024 10:40:43 +0000
+Message-ID: <368516.r2524696332@nixpkgs.nixlore.dev>
+In-Reply-To: <368516@nixpkgs.nixlore.dev>
+References: <368516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368507#issuecomment-2564290093
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368516#pullrequestreview-2524696332
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2170
+Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>

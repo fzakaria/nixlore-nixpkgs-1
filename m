@@ -1,46 +1,36 @@
-From: "toinux" <26522723+itzwam@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/g810-led: support earlySetup in initrd
-Date: Sat, 28 Dec 2024 16:00:22 +0000
-Message-ID: <368849.patch.dc56ffef5519@nixpkgs.nixlore.dev>
-In-Reply-To: <368849@nixpkgs.nixlore.dev>
-References: <368849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireguard-networkd: fix loading pre shared keys for peers without a custom name
+Date: Sat, 28 Dec 2024 16:01:27 +0000
+Message-ID: <368684.rc1898946235@nixpkgs.nixlore.dev>
+In-Reply-To: <368684.patch.c1eb3b68f8fd@nixpkgs.nixlore.dev>
+References: <368684@nixpkgs.nixlore.dev> <368684.patch.c1eb3b68f8fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368849/commits/dc56ffef551900b5c13b11cc63b4af69dfb92b09
-X-GitHub-Login: itzwam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368684#discussion_r1898946235
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/g810-led.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/nixos/modules/services/networking/wireguard-networkd.nix b/nixos/modules/services/networking/wireguard-networkd.nix
+> @@ -22,14 +22,16 @@ let
+> [...]
+> -  inherit (lib.strings) hasInfix;
+> +  inherit (lib.strings) hasInfix replaceStrings;
+>    inherit (lib.trivial) flip pipe;
+>  
+>    removeNulls = filterAttrs (_: v: v != null);
+>  
+> -  privateKeyCredential = interfaceName: "wireguard-${interfaceName}-private-key";
+> +  escapeCredentialName = input: replaceStrings [ "\\" ] [ "_" ] input;
 
-diff --git a/nixos/modules/services/hardware/g810-led.nix b/nixos/modules/services/hardware/g810-led.nix
-index d8918b64a6f0..730620054dbd 100644
---- a/nixos/modules/services/hardware/g810-led.nix
-+++ b/nixos/modules/services/hardware/g810-led.nix
-@@ -11,6 +11,7 @@ in
-   options = {
-     services.g810-led = {
-       enable = lib.mkEnableOption "g810-led, a Linux LED controller for some Logitech G Keyboards";
-+      earlySetup = lib.mkEnableOption "g810-led in early stage initrd";
- 
-       package = lib.mkPackageOption pkgs "g810-led" { };
- 
-@@ -38,6 +39,15 @@ in
-   config = lib.mkIf cfg.enable {
-     environment.etc."g810-led/profile".text = lib.mkIf (cfg.profile != null) cfg.profile;
- 
-+    boot.initrd = lib.mkIf (cfg.earlySetup && cfg.profile != null) {
-+      services.udev.packages = [ cfg.package ];
-+      services.udev.binPackages = [ cfg.package ];
-+
-+      systemd.contents = {
-+        "/etc/g810-led/profile".text = cfg.profile;
-+      };
-+    };
-+
-     services.udev.packages = [ cfg.package ];
-   };
- 
+I was curious about the escaping requirements for credentials. `systemd.exec(5)` says:
+
+> The ID must be a short ASCII string suitable as filename in the filesystem
+
+A filename can contain a backslash `\` so it's not clear to me why this escaping is required. I ask for two reasons:
+
+1. I'm wondering if this points to an upstream systemd bug handling the credential names.
+2. It would be nice (if possible) to use functions like `escapeSystemdPath` instead of the custom replacement in `wireguard.nix` (but we need some sense of what escaping is required).
+
+I don't think tracking this down is a blocker for merging, but maybe we should add a comment that this is a workaround for a bug elsewhere.

@@ -1,17 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gconf-3.2.6 and ORBit2-2.14.19 after staging-next 2024-12-04 #361878
-Date: Sat, 28 Dec 2024 12:44:35 +0000
-Message-ID: <367694.c2564316729@nixpkgs.nixlore.dev>
-In-Reply-To: <367694@nixpkgs.nixlore.dev>
-References: <367694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.keymap: 1.2.1 -> 1.3.0
+Date: Sat, 28 Dec 2024 13:02:51 +0000
+Message-ID: <367616.merged.1735390971@nixpkgs.nixlore.dev>
+In-Reply-To: <367616@nixpkgs.nixlore.dev>
+References: <367616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367694#issuecomment-2564316729
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367616
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin @trofi 
-Hi, can you help with this issue, please?
-As I can see, @lovek323 have no activity since mid September
+Merged into master as 60a5248571b6182760672812589ecf88c8f1cc06.

@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: pin llvmPackages 18
-Date: Sat, 28 Dec 2024 07:37:39 +0000
-Message-ID: <368736.c2564247715@nixpkgs.nixlore.dev>
-In-Reply-To: <368736@nixpkgs.nixlore.dev>
-References: <368736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
+Date: Sat, 28 Dec 2024 07:40:04 +0000
+Message-ID: <368726.rc1898864021@nixpkgs.nixlore.dev>
+In-Reply-To: <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
+References: <368726@nixpkgs.nixlore.dev> <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368736#issuecomment-2564247715
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1898864021
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qtcreator
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -1,153 +1,226 @@
+> [...]
+>  
+>    zigCheckFlags = finalAttrs.zigBuildFlags;
+>  
+> -  outputs = [
+> -    "out"
+> -    "terminfo"
+> -    "shell_integration"
+> -    "vim"
+
+This supports `programs.vim.plugins = [ ghostty.vim ]`. What would you suggest is the alternative? (neovim is just fine with `programs.nvim.plugins = [ ghostty ]`)

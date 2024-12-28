@@ -1,25 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
-Date: Sat, 28 Dec 2024 18:26:56 +0000
-Message-ID: <368843.c2564397055@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 18:27:06 +0000
+Message-ID: <368843.c2564397082@nixpkgs.nixlore.dev>
 In-Reply-To: <368843@nixpkgs.nixlore.dev>
 References: <368843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564397055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564397082
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368843`
-
----
-### `x86_64-linux`
+### `aarch64-linux`
 
   :fast_forward: 13 packages marked as broken and skipped:
 
@@ -37,7 +30,7 @@ Command: `nixpkgs-review pr 368843`
 - luajitPackages.neotest
 - vimPlugins.one-nvim
 
-  :white_check_mark: 2080 packages built:
+  :white_check_mark: 2078 packages built:
 
 - corsix-th
 - gnvim
@@ -341,7 +334,6 @@ Command: `nixpkgs-review pr 368843`
 - vimPlugins.cmp-snippy
 - vimPlugins.cmp-spell
 - vimPlugins.cmp-tabby
-- vimPlugins.cmp-tabnine
 - vimPlugins.cmp-tmux
 - vimPlugins.cmp-treesitter
 - vimPlugins.cmp-under-comparator
@@ -426,7 +418,6 @@ Command: `nixpkgs-review pr 368843`
 - vimPlugins.compiler-nvim
 - vimPlugins.completion-buffers
 - vimPlugins.completion-nvim
-- vimPlugins.completion-tabnine
 - vimPlugins.completion-treesitter
 - vimPlugins.concealedyank-vim
 - vimPlugins.conflict-marker-vim

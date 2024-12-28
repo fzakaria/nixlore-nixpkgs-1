@@ -1,15 +1,21 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: 0.3.22 -> 0.4.7
-Date: Sat, 28 Dec 2024 10:59:06 +0000
-Message-ID: <360911.c2564296056@nixpkgs.nixlore.dev>
-In-Reply-To: <360911@nixpkgs.nixlore.dev>
-References: <360911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] icu: make darwin.ICU the default on Darwin
+Date: Sat, 28 Dec 2024 20:36:25 +0000
+Message-ID: <360922.r2524803566@nixpkgs.nixlore.dev>
+In-Reply-To: <360922@nixpkgs.nixlore.dev>
+References: <360922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360911#issuecomment-2564296056
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360922#pullrequestreview-2524803566
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the tests that require network access can be disabled, so the remaining tests can be run: https://github.com/NixOS/nixpkgs/pull/368568/files#diff-7c03a2bf3c01ca165a76a40fe13b7f06de321f90fbb4725bfe52d5a6f07a52feR40
+Approved.
+
+LGTM
+
+EDIT: I've been away for a bit are the failing jobs spurious or relevant?
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

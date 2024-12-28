@@ -1,47 +1,58 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "Ryan Cao" <70191398+ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-cache: fix compilation on darwin
-Date: Sat, 28 Dec 2024 04:32:47 +0000
-Message-ID: <368717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-cache: fix compilation on darwin
+Date: Sat, 28 Dec 2024 04:32:48 +0000
+Message-ID: <368717.patch.68526a61402e@nixpkgs.nixlore.dev>
+In-Reply-To: <368717@nixpkgs.nixlore.dev>
+References: <368717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368717/commits/68526a61402e31d4764fbe3a3f38c09bb3fc2ef8
 X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes compilation of `cargo-cache` on darwin by adding `zlib` in `buildInputs`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-cache/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368717
-base-commit: a2a62f58e3704a165b49ff51ea27b2ac4e66d28d
+diff --git a/pkgs/development/tools/rust/cargo-cache/default.nix b/pkgs/development/tools/rust/cargo-cache/default.nix
+index 7b8b60ad4125..2021101430d8 100644
+--- a/pkgs/development/tools/rust/cargo-cache/default.nix
++++ b/pkgs/development/tools/rust/cargo-cache/default.nix
+@@ -3,8 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+-  libiconv,
+-  Security,
++  zlib,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -21,8 +20,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-275QREIcncgBk4ah/CivSz5N2m6s/XPCfp6JGChpr38=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    libiconv
+-    Security
++    zlib
+   ];
+ 
+   checkFlags = [ "offline_tests" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 040035177ea0..be8f29cb7d80 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6822,9 +6822,7 @@ with pkgs;
+   cargo-bazel = callPackage ../development/tools/rust/cargo-bazel {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  cargo-cache = callPackage ../development/tools/rust/cargo-cache {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  cargo-cache = callPackage ../development/tools/rust/cargo-cache { };
+   cargo-crev = callPackage ../development/tools/rust/cargo-crev {
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration CoreFoundation;
+   };

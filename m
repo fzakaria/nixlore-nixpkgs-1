@@ -1,15 +1,17 @@
-From: "lunaticare" <lunaticare@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unionfs-fuse: 2.2 -> 3.5
-Date: Sat, 28 Dec 2024 01:52:55 +0000
-Message-ID: <368439.reopened.1735350775@nixpkgs.nixlore.dev>
-In-Reply-To: <368439@nixpkgs.nixlore.dev>
-References: <368439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raycast: add `archBuild`, refactor `passthru.updateScript`, 1.88.3 -> 1.88.4
+Date: Sat, 28 Dec 2024 01:56:00 +0000
+Message-ID: <368171.r2524461442@nixpkgs.nixlore.dev>
+In-Reply-To: <368171@nixpkgs.nixlore.dev>
+References: <368171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368439
-X-GitHub-Login: lunaticare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368171#pullrequestreview-2524461442
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

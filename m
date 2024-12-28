@@ -1,37 +1,74 @@
 From: "The Artifex (4r7if3x)" <the.artifex@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add 4r7if3x
-Date: Sat, 28 Dec 2024 02:38:53 +0000
-Message-ID: <368704.patch.4ed258f195b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] treegen: init at 1.1.0
+Date: Sat, 28 Dec 2024 02:38:54 +0000
+Message-ID: <368704.patch.8b4146d9857e@nixpkgs.nixlore.dev>
 In-Reply-To: <368704@nixpkgs.nixlore.dev>
 References: <368704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368704/commits/4ed258f195b9eb8f31bc921655ba15f2edf6de68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368704/commits/8b4146d9857ec9b9e92d7f39643c651aefc86eb1
 X-GitHub-Login: 4r7if3x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/tr/treegen/package.nix | 49 +++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/tr/treegen/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 73c6ad194cb5..d75c33d5cb92 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -254,6 +254,14 @@
-     githubId = 3417013;
-     name = "Eske Nielsen";
-   };
-+  _4r7if3x = {
-+    email = "the.artifex@proton.me";
-+    matrix = "@4r7if3x:matrix.org";
-+    github = "4r7if3x";
-+    githubId = 8606282;
-+    name = "4r7if3x";
-+    keys = [ { fingerprint = "013C ED4B E769 745A CFC3  0F3C F23C 2613 2266 7A12"; } ];
+diff --git a/pkgs/by-name/tr/treegen/package.nix b/pkgs/by-name/tr/treegen/package.nix
+new file mode 100644
+index 000000000000..040fa27fec16
+--- /dev/null
++++ b/pkgs/by-name/tr/treegen/package.nix
+@@ -0,0 +1,49 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  testers,
++  treegen,
++}:
++
++buildGoModule rec {
++  pname = "treegen";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "bilbilak";
++    repo = "treegen";
++    tag = "v${version}";
++    hash = "sha256-PPWUEfX7OXKZnghiVXU+eCjveA1VszA3uS8C3uI3pFM=";
 +  };
-   _6543 = {
-     email = "6543@obermui.de";
-     github = "6543";
++
++  vendorHash = "sha256-hocnLCzWN8srQcO3BMNkd2lt0m54Qe7sqAhUxVZlz1k=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/bilbilak/treegen/config.Version=${version}"
++  ];
++
++  passthru = {
++    tests = {
++      version = testers.testVersion {
++        package = treegen;
++        command = "treegen --version";
++      };
++    };
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    changelog = "https://github.com/bilbilak/treegen/blob/main/CHANGELOG.md";
++    description = "ASCII Tree Directory and File Structure Generator";
++    homepage = "https://github.com/bilbilak/treegen";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "treegen";
++    maintainers = with lib.maintainers; [ _4r7if3x ];
++    platforms = with lib.platforms; unix ++ windows;
++  };
++}

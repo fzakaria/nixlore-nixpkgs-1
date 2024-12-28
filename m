@@ -1,37 +1,33 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty-theme: use `sparseCheckout`
-Date: Sat, 28 Dec 2024 20:48:17 +0000
-Message-ID: <368922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty-themes: use `sparseCheckout`
+Date: Sat, 28 Dec 2024 20:48:18 +0000
+Message-ID: <368922.patch.e0f4986b3467@nixpkgs.nixlore.dev>
+In-Reply-To: <368922@nixpkgs.nixlore.dev>
+References: <368922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368922/commits/e0f4986b3467bd32ea0a08a08fb44ca2e0fe6901
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alacritty-themes: use `sparseCheckout`
-
-This saves downloading (and storing) 37 MiB of images, and more in the future (as more images are added for new themes)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Avoids fetching 37 MiB (and counting) of images.
 ---
+ pkgs/by-name/al/alacritty-theme/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368922
-base-commit: 7a1b49fc0a7cfa38c1186e87f709153035f82b2c
+diff --git a/pkgs/by-name/al/alacritty-theme/package.nix b/pkgs/by-name/al/alacritty-theme/package.nix
+index de636003d877..ce19ef025fff 100644
+--- a/pkgs/by-name/al/alacritty-theme/package.nix
++++ b/pkgs/by-name/al/alacritty-theme/package.nix
+@@ -14,7 +14,8 @@ stdenvNoCC.mkDerivation (self: {
+     owner = "alacritty";
+     repo = "alacritty-theme";
+     rev = "95a7d695605863ede5b7430eb80d9e80f5f504bc";
+-    hash = "sha256-D37MQtNS20ESny5UhW1u6ELo9czP4l+q0S8neH7Wdbc=";
++    hash = "sha256-IsUIfoacXJYilTPQBKXnDEuyQCt9ofBMJ8UZ1McFwXM=";
++    sparseCheckout = [ "themes" ];
+   };
+ 
+   dontConfigure = true;

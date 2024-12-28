@@ -1,28 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: 17.37.2 -> 17.38.0
-Date: Sat, 28 Dec 2024 07:48:00 +0000
-Message-ID: <364953.c2564252594@nixpkgs.nixlore.dev>
-In-Reply-To: <364953@nixpkgs.nixlore.dev>
-References: <364953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost187: init at 1.87.0
+Date: Sat, 28 Dec 2024 13:01:04 +0000
+Message-ID: <365042.c2564319879@nixpkgs.nixlore.dev>
+In-Reply-To: <365042@nixpkgs.nixlore.dev>
+References: <365042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364953#issuecomment-2564252594
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365042#issuecomment-2564319879
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364953`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- netlify-cli
-
-Doesn't build for me, probably a nodejs22 error?
+Thanks for the review, @tobim, and thanks for merging @emilazy, much appreciated.

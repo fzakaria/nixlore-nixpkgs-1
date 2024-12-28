@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.brian2: 2.7.1 -> 2.8.0
-Date: Sat, 28 Dec 2024 12:52:37 +0000
-Message-ID: <368550.c2564318149@nixpkgs.nixlore.dev>
-In-Reply-To: <368550@nixpkgs.nixlore.dev>
-References: <368550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.74.6 -> 2.77.3
+Date: Sat, 28 Dec 2024 15:33:23 +0000
+Message-ID: <368503.c2564363268@nixpkgs.nixlore.dev>
+In-Reply-To: <368503@nixpkgs.nixlore.dev>
+References: <368503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368550#issuecomment-2564318149
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368503#issuecomment-2564363268
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I tried to review these right away, but my nixpkgs-review is acting up:
+```
+$ git worktree remove -f /home/bart/.cache/nixpkgs-review/pr-368503-5/nixpkgs
+fatal: '/home/bart/.cache/nixpkgs-review/pr-368503-5/nixpkgs' is not a working tree
+Failed to remove worktree at /home/bart/.cache/nixpkgs-review/pr-368503-5/nixpkgs. Please remove it manually. Git failed with: 128
+```
+I tried ``rm -rf /home/bart/.cache/nixpkgs-review``, but that doesn't help.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5020
+On each subsequent run the number of the worktree it tries to remove increases:
+```
+$ git worktree remove -f /home/bart/.cache/nixpkgs-review/pr-368503-6/nixpkgs
+fatal: '/home/bart/.cache/nixpkgs-review/pr-368503-6/nixpkgs' is not a working tree
+Failed to remove worktree at /home/bart/.cache/nixpkgs-review/pr-368503-6/nixpkgs. Please remove it manually. Git failed with: 128
+```

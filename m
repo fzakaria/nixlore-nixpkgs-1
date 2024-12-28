@@ -1,27 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "4r7if3x" <4r7if3x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
-Date: Sat, 28 Dec 2024 03:48:42 +0000
-Message-ID: <368656.rc1898785498@nixpkgs.nixlore.dev>
-In-Reply-To: <368656.r2524469756@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev> <368656.r2524469756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godini: init at 1.0.0, treegen: init at 1.1.0
+Date: Sat, 28 Dec 2024 03:49:12 +0000
+Message-ID: <368704.rc1898785579@nixpkgs.nixlore.dev>
+In-Reply-To: <368704.rc1898781621@nixpkgs.nixlore.dev>
+References: <368704@nixpkgs.nixlore.dev> <368704.rc1898781621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898785498
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368704#discussion_r1898785579
+X-GitHub-Login: 4r7if3x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/bug_report.yml b/.github/ISSUE_TEMPLATE/bug_report.yml
-> @@ -0,0 +1,165 @@
+> diff --git a/pkgs/by-name/go/godini/package.nix b/pkgs/by-name/go/godini/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  - type: "textarea"
-> +    id: "metadata"
-> +    attributes:
-> +      label: "System Metadata"
-> +      description: "Please run `nix-shell -p nix-info --run \"nix-info -m\"` on a terminal and paste the output of that command here."
-> +      placeholder: |
-> +        - system: `"aarch64-linux"`
-> +        - host os: `Linux 1.0.0, NixOS, 17.09 (Hummingbird), a31ce27`
+> +  };
+> +
+> +  vendorHash = "sha256-hocnLCzWN8srQcO3BMNkd2lt0m54Qe7sqAhUxVZlz1k=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/bilbilak/${pname}/config.Version=${version}"
 
-We could probably use a more modern example... 😅
+Some other packages had used in-string variables as such, so I thought it's alright to do! For the sake of consistency, I replaced this variable with plain text everywhere...

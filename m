@@ -1,26 +1,23 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-compat: fix build by patching tests
-Date: Sat, 28 Dec 2024 11:10:23 +0000
-Message-ID: <368789.rc1898891550@nixpkgs.nixlore.dev>
-In-Reply-To: <368789.patch.b46391419521@nixpkgs.nixlore.dev>
-References: <368789@nixpkgs.nixlore.dev> <368789.patch.b46391419521@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kitty
+Date: Sat, 28 Dec 2024 11:19:14 +0000
+Message-ID: <368765.c2564300126@nixpkgs.nixlore.dev>
+In-Reply-To: <368765@nixpkgs.nixlore.dev>
+References: <368765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368789#discussion_r1898891550
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368765#issuecomment-2564300126
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-> @@ -27,6 +28,15 @@ buildPythonPackage rec {
->      hash = "sha256-n/ICReG9nemyOjZ5AlJKsOEfvPt0GDGZbaXaW2Crld8=";
->    };
->  
-> +  patches = [
-> +    # Patch incompatibility between tests and ansible-core
-> +    # TODO: remove when new release is out
-> +    (fetchpatch2 {
-> +      url = "https://github.com/ansible/ansible-compat/commit/39729217f41282884414c4b19f3c5156383fedc5.patch";
+You can use this tool to check a PR’s progress to the various branches: https://nixpk.gs/pr-tracker.html
 
-I think with fetchatch2 you need to add `?full_index=1` to the end of the url. https://github.com/NixOS/nixpkgs/issues/266556#issuecomment-1837651068 or this one https://github.com/NixOS/nixpkgs/issues/257446
+On Sat, Dec 28, 2024 at 11:08, Lalit Yalamanchili ***@***.***(mailto:On Sat, Dec 28, 2024 at 11:08, Lalit Yalamanchili <<a href=)> wrote:
+
+> Hey ***@***.***(https://github.com/donovanglover) I still seem to be getting kitty 0.38.0 and not 0.38.1 in nixpkgs-unstable
+>
+> —
+> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/issues/368765#issuecomment-2564298145), or [unsubscribe](https://github.com/notifications/unsubscribe-auth/AABCTJMIYKW5BLJZYCQ6L3T2H2BD5AVCNFSM6AAAAABUJU2UYGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDKNRUGI4TQMJUGU).
+> You are receiving this because you were mentioned.Message ID: ***@***.***>

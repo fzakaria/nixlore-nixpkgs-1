@@ -1,65 +1,61 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "einetuer" <einetuer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.blink-cmp: fix runtime version detection error
-Date: Sat, 28 Dec 2024 00:11:56 +0000
-Message-ID: <368677.patch.8fd65e57f1d1@nixpkgs.nixlore.dev>
-In-Reply-To: <368677@nixpkgs.nixlore.dev>
-References: <368677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.trivial: add neq function
+Date: Sat, 28 Dec 2024 00:16:03 +0000
+Message-ID: <368678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368677/commits/8fd65e57f1d1fdbe5151d23a972b00c632d33162
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368678
+X-GitHub-Login: einetuer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The plugin fails to load in neovim because it cannot detect the git tag
-used during build time. Add patch to force using src.tag instead of
-runtime detection, preventing the error:
-"Detected an out of date or missing fuzzy matching library. Can't
-download from github due to not being on a git tag..."
----
- .../vim/plugins/non-generated/blink-cmp/default.nix   |  5 +++++
- .../non-generated/blink-cmp/force-version.patch       | 11 +++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch
+## Things done
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
-index 7980b3e78838..fe4243cef6a3 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
-@@ -6,6 +6,7 @@
-   vimUtils,
-   nix-update-script,
-   git,
-+  replaceVars,
- }:
- let
-   version = "0.8.2";
-@@ -39,6 +40,10 @@ vimUtils.buildVimPlugin {
-     ln -s ${blink-fuzzy-lib}/lib/libblink_cmp_fuzzy.${libExt} target/release/libblink_cmp_fuzzy.${libExt}
-   '';
- 
-+  patches = [
-+    (replaceVars ./force-version.patch { inherit (src) tag; })
-+  ];
-+
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = "vimPlugins.blink-cmp.blink-fuzzy-lib";
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch
-new file mode 100644
-index 000000000000..3a32ac09ef30
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch
-@@ -0,0 +1,11 @@
-+--- a/lua/blink/cmp/fuzzy/download/init.lua
-++++ b/lua/blink/cmp/fuzzy/download/init.lua
-+@@ -21,7 +21,7 @@ function download.ensure_downloaded(callback)
-+       }
-+     end)
-+     :map(function(version)
-+-      local target_git_tag = download_config.force_version or version.git.tag
-++      local target_git_tag = download_config.force_version or '@tag@'
-+
-+       -- not built locally, not on a git tag, error
-+       assert(
+I've added the `neq` function to `lib.trivial`, a higher order function for the `!=` operator.
+
+Its quite useful for constructing simple predicates, e.g. for `filter`
+```nix
+lib.filter (lib.neq "") ["a" "" "b"]
+=> ["a" "b"]
+```
+In comparison, the same line without `neq`:
+```nix
+lib.filter (x: x != "") ["a" "" "b"]
+=> ["a" "b"]
+```
+I personally prefer the first variant, though I can understand if this addition is seen as unnecessary. (I'm also just a huge fan of partially applied functions, so I might be biased here)
+
+In general I feel like `lib.trivial` is missing a few functions for operators, though I think this is one of the more useful ones.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368678
+base-commit: c9f456aaad5888b0e7745f0bbe91ab1b73fb838f

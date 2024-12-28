@@ -1,57 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] triton-llvm: skip failing tests
-Date: Sat, 28 Dec 2024 11:00:48 +0000
-Message-ID: <368790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] triton-llvm: minor refactoring
+Date: Sat, 28 Dec 2024 11:00:49 +0000
+Message-ID: <368790.patch.dcb0e3b3307c@nixpkgs.nixlore.dev>
+In-Reply-To: <368790@nixpkgs.nixlore.dev>
+References: <368790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368790/commits/dcb0e3b3307c576df828088cf5c23b83228aca16
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Remove the two tests currently failing:
-```
-Failed Tests (2):
-  MLIR :: Dialect/SPIRV/IR/availability.mlir
-  MLIR :: Dialect/SPIRV/IR/target-env.mlir
-```
-Full logs: https://paste.glepage.com/raw/mouse-mouse-bat
-
-Fixes https://github.com/NixOS/nixpkgs/issues/363965
-
-cc @SomeoneSerge @Madouura
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tr/triton-llvm/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368790
-base-commit: 9640018b2247891251565852d6218d57c135a495
+diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
+index 3d0e1661763e..982bb12f4bc4 100644
+--- a/pkgs/by-name/tr/triton-llvm/package.nix
++++ b/pkgs/by-name/tr/triton-llvm/package.nix
+@@ -189,20 +189,21 @@ stdenv.mkDerivation (finalAttrs: {
+     );
+ 
+   postPatch =
++    # `CMake Error: cannot write to file "/build/source/llvm/build/lib/cmake/mlir/MLIRTargets.cmake": Permission denied`
+     ''
+-      # `CMake Error: cannot write to file "/build/source/llvm/build/lib/cmake/mlir/MLIRTargets.cmake": Permission denied`
+       chmod +w -R ./mlir
+       patchShebangs ./mlir/test/mlir-reduce
+-
+-      # FileSystem permissions tests fail with various special bits
++    ''
++    # FileSystem permissions tests fail with various special bits
++    + ''
+       rm llvm/test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
+       rm llvm/unittests/Support/Path.cpp
+ 
+       substituteInPlace llvm/unittests/Support/CMakeLists.txt \
+-        --replace "Path.cpp" ""
++        --replace-fail "Path.cpp" ""
+     ''
++    # Not sure why this fails
+     + lib.optionalString stdenv.hostPlatform.isAarch64 ''
+-      # Not sure why this fails
+       rm llvm/test/tools/llvm-exegesis/AArch64/latency-by-opcode-name.s
+     '';
+ 
+@@ -221,14 +222,15 @@ stdenv.mkDerivation (finalAttrs: {
+   checkTarget = "check-all";
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Collection of modular and reusable compiler and toolchain technologies";
+     homepage = "https://github.com/llvm/llvm-project";
+-    license = with licenses; [ ncsa ];
+-    maintainers = with maintainers; [
++    changelog = "https://github.com/llvm/llvm-project/releases/tag/llvmorg-${finalAttrs.version}";
++    license = with lib.licenses; [ ncsa ];
++    maintainers = with lib.maintainers; [
+       SomeoneSerge
+       Madouura
+     ];
+-    platforms = with platforms; aarch64 ++ x86;
++    platforms = with lib.platforms; aarch64 ++ x86;
+   };
+ })

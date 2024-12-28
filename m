@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boxbuddy: 2.5.0 -> 2.5.1
-Date: Sat, 28 Dec 2024 01:16:41 +0000
-Message-ID: <368693.patch.cac60a1e1f68@nixpkgs.nixlore.dev>
-In-Reply-To: <368693@nixpkgs.nixlore.dev>
-References: <368693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zenohd: add module and test
+Date: Sat, 28 Dec 2024 01:16:58 +0000
+Message-ID: <368613.c2564127301@nixpkgs.nixlore.dev>
+In-Reply-To: <368613@nixpkgs.nixlore.dev>
+References: <368613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368693/commits/cac60a1e1f68a48dde61b055fe37a3fd24bd2a52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368613#issuecomment-2564127301
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boxbuddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bo/boxbuddy/package.nix b/pkgs/by-name/bo/boxbuddy/package.nix
-index 724f45587f78..b9c38cb12037 100644
---- a/pkgs/by-name/bo/boxbuddy/package.nix
-+++ b/pkgs/by-name/bo/boxbuddy/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "boxbuddy";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "Dvlv";
-     repo = "BoxBuddyRS";
-     rev = version;
--    hash = "sha256-SI/Yxk3bJayXPIWlJLG/je7NBG0I+49cIIlfBeMhTBk=";
-+    hash = "sha256-W+SeleZsQbHw0sS7du8AylERt1FBxxLUvnxfvS9YQGM=";
-   };
- 
--  cargoHash = "sha256-5R+PWV34Ob9y/EtO+46kI/fzqYw6QI86bRVpvMznw9Y=";
-+  cargoHash = "sha256-nFBLhCxHmdF7WvYcmt5aLVhCO/q1LLgMldc7nofX+CU=";
- 
-   # The software assumes it is installed either in flatpak or in the home directory
-   # so the xdg data path needs to be patched here
+Fixed the manual build failure.

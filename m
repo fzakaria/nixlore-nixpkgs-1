@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] orbiton: 2.68.5 -> 2.68.6
-Date: Sat, 28 Dec 2024 13:37:37 +0000
-Message-ID: <368817.patch.bd0c705c62c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] orbiton: modernize
+Date: Sat, 28 Dec 2024 13:37:38 +0000
+Message-ID: <368817.patch.75a7c8507ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <368817@nixpkgs.nixlore.dev>
 References: <368817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368817/commits/bd0c705c62c3df2091ff8d229446570099939ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368817/commits/75a7c8507ad53484a1dfff8582a7b72f56a8ce0c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orbiton/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/or/orbiton/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/or/orbiton/package.nix b/pkgs/by-name/or/orbiton/package.nix
-index 727cc67f5118..e4db79057663 100644
+index e4db79057663..cf7e21798000 100644
 --- a/pkgs/by-name/or/orbiton/package.nix
 +++ b/pkgs/by-name/or/orbiton/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "orbiton";
--  version = "2.68.5";
-+  version = "2.68.6";
- 
+@@ -17,7 +17,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "xyproto";
      repo = "orbiton";
-     rev = "v${version}";
--    hash = "sha256-d3+EsyIl1pa2itEPhEqJqBKBWaov8ZkSvCYZnBVfSSg=";
-+    hash = "sha256-7h8U6Ye5Jyf0UmV/+6yHv9QBEtxYHlDBq+T09tmywnM=";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-7h8U6Ye5Jyf0UmV/+6yHv9QBEtxYHlDBq+T09tmywnM=";
    };
  
-   vendorHash = null;
+@@ -48,11 +48,11 @@ buildGoModule rec {
+       wrapProgram $out/bin/og --prefix PATH : $out/bin
+     '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Config-free text editor and IDE limited to VT100";
+     homepage = "https://orbiton.zip";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ sikmir ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ sikmir ];
+     mainProgram = "o";
+   };
+ }

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.13_=E2=86=92_1.8.13.1?=
-Date: Sat, 28 Dec 2024 09:08:43 +0000
-Message-ID: <368005.c2564275942@nixpkgs.nixlore.dev>
-In-Reply-To: <368005@nixpkgs.nixlore.dev>
-References: <368005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nbmake: 1.5.4 -> 1.5.5
+Date: Sat, 28 Dec 2024 10:09:02 +0000
+Message-ID: <367720.r2524693163@nixpkgs.nixlore.dev>
+In-Reply-To: <367720@nixpkgs.nixlore.dev>
+References: <367720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368005#issuecomment-2564275942
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367720#pullrequestreview-2524693163
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5019
+Reviewed-by: drupol <drupol@users.noreply.github.com>

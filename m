@@ -1,15 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bambu-studio: add patches for Boost 1.86
-Date: Sat, 28 Dec 2024 18:17:08 +0000
-Message-ID: <359120.c2564395187@nixpkgs.nixlore.dev>
-In-Reply-To: <359120@nixpkgs.nixlore.dev>
-References: <359120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/azure: move image-specific configs from azure-common to azure-image, fix console output
+Date: Sat, 28 Dec 2024 19:29:18 +0000
+Message-ID: <359365.rc1898977211@nixpkgs.nixlore.dev>
+In-Reply-To: <359365.patch.b5592e116529@nixpkgs.nixlore.dev>
+References: <359365@nixpkgs.nixlore.dev> <359365.patch.b5592e116529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359120#issuecomment-2564395187
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359365#discussion_r1898977211
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are almost all from the [linked upstream PR](https://github.com/bambulab/BambuStudio/pull/3968) that has sadly stalled. Migrating packages to newer versions of Boost helps us cut down on the very large number of Boost versions we currently ship. It would be ideal if they were merged upstream, though, yes, but unfortunately it seems like a lot of PRs aren’t getting upstream attention.
+> diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
+> @@ -55,31 +72,19 @@ in
+> [...]
+> -    '';
+> +    services.udev.extraRules =
+> +      with builtins;
+> +      concatStringsSep "\n" (
+> +        map (i: ''
+> +          ENV{DEVTYPE}=="disk", KERNEL!="sda" SUBSYSTEM=="block", SUBSYSTEMS=="scsi", KERNELS=="?:0:0:${toString i}", ATTR{removable}=="0", SYMLINK+="disk/by-lun/${toString i}"
+> +        '') (lib.range 1 15)
+> +      );
+
+```suggestion
+    services.udev.extraRules = lib.concatMapStrings (i: ''
+      ENV{DEVTYPE}=="disk", KERNEL!="sda" SUBSYSTEM=="block", SUBSYSTEMS=="scsi", KERNELS=="?:0:0:${toString i}", ATTR{removable}=="0", SYMLINK+="disk/by-lun/${toString i}"
+    '') (lib.range 1 15);
+```

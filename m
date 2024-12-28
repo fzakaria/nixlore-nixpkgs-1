@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] phpunit: 11.5.1 -> 11.5.2
-Date: Sat, 28 Dec 2024 17:05:11 +0000
-Message-ID: <368864.patch.7f6c88d5ad77@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] cargo-semver-checks: 0.34.0 -> 0.38.0
+Date: Sat, 28 Dec 2024 17:05:12 +0000
+Message-ID: <368864.patch.64674918d88d@nixpkgs.nixlore.dev>
 In-Reply-To: <368864@nixpkgs.nixlore.dev>
 References: <368864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/7f6c88d5ad777bbcd501e9283f0e6711382dc7bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/64674918d88d19783d820674681c03f8ad846daf
 X-GitHub-Login: IliyanKostov9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ca/cargo-semver-checks/package.nix        | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index e5c39f2a05a2..46853a0a73bb 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
+index b01afc4e4bd3..5b6c36a5ec8b 100644
+--- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
++++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
+@@ -11,16 +11,16 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "11.5.1";
-+  version = "11.5.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-semver-checks";
+-  version = "0.34.0";
++  version = "0.38.0";
  
    src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     rev = finalAttrs.version;
--    hash = "sha256-2qcW1MFV23Hp5uKZ+0oKyVPf4Bd0EDeSxpUsVUNO9sI=";
-+    hash = "sha256-0NVoaUFmmV4EtaErhaqLxJzCbD2WuMaVZC2OHG9+gSA=";
+     owner = "obi1kenobi";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-U7ykTLEuREe2GTVswcAw3R3h4zbkWxuI2dt/2689xSA=";
++    hash = "sha256-IcKjiKFvkFvu8+LFCAmm39AGUaUdK8zhtNzzSb8VPE0=";
    };
  
--  vendorHash = "sha256-bv0XuwIvb/gbVECImIb4U0zidv9c/jxMv7PXezjlF4A=";
-+  vendorHash = "sha256-EkTERk8jJWxCZCJnSHfg3Tnn//Ny2985qXJNX/gad58=";
+-  cargoHash = "sha256-NoxYHwY5XpRiqrOjQsaSWQCXFalNAS9SchaKwHbB2uU=";
++  cargoHash = "sha256-QfJ7QnGKmbrGDwYtVyAJNNGoAukD97/tmCwAROvWBIg=";
  
-   passthru = {
-     updateScript = nix-update-script { };
+   nativeBuildInputs = [
+     cmake
+@@ -37,15 +37,20 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     # requires internet access
+     "--skip=detects_target_dependencies"
++    "--skip=query::tests_lints::feature_missing"
+   ];
+ 
+   preCheck = ''
++    # requires internet access
++    rm -r test_crates/feature_missing
++
+     patchShebangs scripts/regenerate_test_rustdocs.sh
+-    substituteInPlace scripts/regenerate_test_rustdocs.sh \
+-      --replace-fail \
+-        'TOPLEVEL="$(git rev-parse --show-toplevel)"' \
+-        "TOPLEVEL=$PWD"
+     scripts/regenerate_test_rustdocs.sh
++
++    substituteInPlace test_outputs/integration_snapshots__bugreport.snap \
++      --replace-fail \
++        'cargo-semver-checks [VERSION] ([HASH])' \
++        'cargo-semver-checks ${version}'
+   '';
+ 
+   meta = with lib; {

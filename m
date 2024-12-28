@@ -1,26 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stylelint-lsp: 2.0.0 -> 2.0.1, package improvements
-Date: Sat, 28 Dec 2024 19:16:59 +0000
-Message-ID: <368883.c2564410503@nixpkgs.nixlore.dev>
-In-Reply-To: <368883@nixpkgs.nixlore.dev>
-References: <368883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockcraft: 1.6.0 -> 1.7.0
+Date: Sat, 28 Dec 2024 19:17:06 +0000
+Message-ID: <368735.merged.1735413426@nixpkgs.nixlore.dev>
+In-Reply-To: <368735@nixpkgs.nixlore.dev>
+References: <368735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368883#issuecomment-2564410503
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368735
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368883`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stylelint-lsp
+Merged into master as c2649d123239bc3943b0c639e100735382c1ad63.

@@ -1,44 +1,27 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernelshark: fix build
-Date: Sat, 28 Dec 2024 22:34:19 +0000
-Message-ID: <368940.patch.caab23e84594@nixpkgs.nixlore.dev>
-In-Reply-To: <368940@nixpkgs.nixlore.dev>
-References: <368940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
+Date: Sat, 28 Dec 2024 22:34:38 +0000
+Message-ID: <368726.rc1899023696@nixpkgs.nixlore.dev>
+In-Reply-To: <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
+References: <368726@nixpkgs.nixlore.dev> <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368940/commits/caab23e84594ba7ff791194605f57d0a8c5fdf9c
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1899023696
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/trace-cmd/kernelshark.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -1,153 +1,205 @@
+> [...]
+> +  optimizeLevel ? "ReleaseFast",
+> +  # https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/build.zig#L106
+> +  withAdwaita ? true,
+>  }:
+> +
+>  let
+>    # Ghostty needs to be built with --release=fast, --release=debug and
+>    # --release=safe enable too many runtime safety checks.
 
-diff --git a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-index 9c1ba81d8d07..f9e00616f0b1 100644
---- a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-+++ b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-@@ -17,6 +17,7 @@
-   freefont_ttf,
-   wrapQtAppsHook,
-   qtwayland,
-+  fetchpatch,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-KV8ahV2koX7OL1C42H5If14e7m54jv0DlZ1dNsVRUWE=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/patch/?id=9e33324644fff49b7aa15d34f836e72af8b32c78";
-+      hash = "sha256-2XtEQ4WscLlUiEQYG2HiHuysMzVzlG05PVreLRVM8Lc=";
-+    })
-+  ];
-+
-   outputs = [ "out" ];
- 
-   nativeBuildInputs = [
+Comment is kind of outdated if `optimizeLevel`is overridable.

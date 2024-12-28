@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nalzok" <nalzok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kando: 1.6.0 -> 1.7.0
-Date: Sat, 28 Dec 2024 01:25:03 +0000
-Message-ID: <368696.patch.e09bceac9d44@nixpkgs.nixlore.dev>
-In-Reply-To: <368696@nixpkgs.nixlore.dev>
-References: <368696@nixpkgs.nixlore.dev>
+Subject: Package request: rime/squirrel
+Date: Sat, 28 Dec 2024 01:33:58 +0000
+Message-ID: <368697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368696/commits/e09bceac9d444e61661bde6dac958bc2c033df92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368697
+X-GitHub-Login: nalzok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kando/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/ka/kando/package.nix b/pkgs/by-name/ka/kando/package.nix
-index 725f32b1b264..5becb3694d3c 100644
---- a/pkgs/by-name/ka/kando/package.nix
-+++ b/pkgs/by-name/ka/kando/package.nix
-@@ -23,16 +23,16 @@
- 
- buildNpmPackage rec {
-   pname = "kando";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "kando-menu";
-     repo = "kando";
-     tag = "v${version}";
--    hash = "sha256-OTNxK2D7lM8IluZa6Rydd3WSP3hPNcT9nkQm1smq4ms=";
-+    hash = "sha256-ihWHyafDU/B2Xb3ezNlC7hB8EhBCQOSuW+ki/V2SIPs=";
-   };
- 
--  npmDepsHash = "sha256-1LIfYwhLL8M2A4C6u9l5YUe7Y6xJeir8A5HQ7QghvhA=";
-+  npmDepsHash = "sha256-PnKrTHAo3mKcVBhJQf/273k91UZxlDb3+2iXWGIfPs0=";
- 
-   npmFlags = [ "--ignore-scripts" ];
- 
+Rime for macOS, a Chinese input method
+
+## Metadata
+
+* homepage URL: https://rime.im/
+* source URL: https://github.com/rime/squirrel
+* license: GPL-3.0
+* platforms: macOS 13.0+
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368697

@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] webkitgtk: 2.46.4 -> 2.46.5
-Date: Fri, 27 Dec 2024 23:27:28 +0000
-Message-ID: <367382.merged.1735342048@nixpkgs.nixlore.dev>
-In-Reply-To: <367382@nixpkgs.nixlore.dev>
-References: <367382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.virtual-glob: init at 0.2.0
+Date: Sat, 28 Dec 2024 05:40:33 +0000
+Message-ID: <367475.rc1898824412@nixpkgs.nixlore.dev>
+In-Reply-To: <367475.patch.ccc74115160d@nixpkgs.nixlore.dev>
+References: <367475@nixpkgs.nixlore.dev> <367475.patch.ccc74115160d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367382
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367475#discussion_r1898824412
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4c4fe2e87000d5838b71531023019d4663898812.
+> diff --git a/pkgs/development/python-modules/virtual-glob/default.nix b/pkgs/development/python-modules/virtual-glob/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    testing = [
+> +      pytest
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [
+> +    "virtual_glob"
+> +  ];
+
+```suggestion
+  ];
+
+  nativeCheckInputs = [ pytestCheckHook ];
+```

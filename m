@@ -1,27 +1,34 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
-Date: Sat, 28 Dec 2024 07:42:26 +0000
-Message-ID: <368726.rc1898864897@nixpkgs.nixlore.dev>
-In-Reply-To: <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
-References: <368726@nixpkgs.nixlore.dev> <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Sat, 28 Dec 2024 07:46:48 +0000
+Message-ID: <368739.c2564252057@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1898864897
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2564252057
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -1,153 +1,226 @@
-> [...]
-> +assert lib.assertOneOf "appRuntime" appRuntime [
-> +  "glfw"
-> +  "gtk"
-> +  "none"
-> +];
-> +
-> +# https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/font/main.zig#L51-L76
-> +# TODO: Support `web_canvas` for WASM?
+I also ran these
 
-Wasm PR https://github.com/ghostty-org/ghostty/pull/3619
+```
+sudo btrfs filesystem df /home
+Data, single: total=56.01GiB, used=53.21GiB
+System, DUP: total=8.00MiB, used=16.00KiB
+Metadata, DUP: total=1.56GiB, used=620.66MiB
+GlobalReserve, single: total=92.19MiB, used=0.00B
+```
+
+```
+sudo btrfs device stats /home
+[/dev/nvme0n1p10].write_io_errs    0
+[/dev/nvme0n1p10].read_io_errs     0
+[/dev/nvme0n1p10].flush_io_errs    0
+[/dev/nvme0n1p10].corruption_errs  0
+[/dev/nvme0n1p10].generation_errs  0
+```
+
+But no error seems to appear

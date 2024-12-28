@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargoCheckHook: proof of concept of fix for the test-threads issue
-Date: Sat, 28 Dec 2024 00:57:47 +0000
-Message-ID: <368593.c2564122941@nixpkgs.nixlore.dev>
-In-Reply-To: <368593@nixpkgs.nixlore.dev>
-References: <368593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qt-jdenticon: 0.3.0 -> 0.3.1
+Date: Sat, 28 Dec 2024 01:01:26 +0000
+Message-ID: <368687.c2564123794@nixpkgs.nixlore.dev>
+In-Reply-To: <368687@nixpkgs.nixlore.dev>
+References: <368687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368593#issuecomment-2564122941
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368687#issuecomment-2564123794
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PoC works, but there are failing tests not related to the issue being fixed in this PR.
+I must’ve missed that 0.3.1 release. It’s not on [“releases” page](https://github.com/Nheko-Reborn/qt-jdenticon/releases), only in [tags](https://github.com/Nheko-Reborn/qt-jdenticon/tags).

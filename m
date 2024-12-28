@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: Build as a standalone without Python
-Date: Sat, 28 Dec 2024 10:27:00 +0000
-Message-ID: <358029.merged.1735381620@nixpkgs.nixlore.dev>
-In-Reply-To: <358029@nixpkgs.nixlore.dev>
-References: <358029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] redisTestHook,memcachedTestHook: init; prevent hanging Darwin build after test failures
+Date: Sat, 28 Dec 2024 20:42:37 +0000
+Message-ID: <357879.c2564440241@nixpkgs.nixlore.dev>
+In-Reply-To: <357879@nixpkgs.nixlore.dev>
+References: <357879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358029
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879#issuecomment-2564440241
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4feb3fb7aabd16476418baf3302799da5a34b64.
+I asked in the NixOS dev room and emily suggested a hook indeed. And in addition to mark the failing packages as broken or badPlatforms.

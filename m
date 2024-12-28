@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
-Date: Sat, 28 Dec 2024 17:31:07 +0000
-Message-ID: <368656.c2564386586@nixpkgs.nixlore.dev>
-In-Reply-To: <368656@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mozart-api: 4.1.1.116.3 -> 4.1.1.116.4
+Date: Sat, 28 Dec 2024 17:32:03 +0000
+Message-ID: <368716.c2564386798@nixpkgs.nixlore.dev>
+In-Reply-To: <368716@nixpkgs.nixlore.dev>
+References: <368716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#issuecomment-2564386586
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368716#issuecomment-2564386798
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a tracking issue template in order to help to create them in a more consistent way :sweat_smile: 
-If people think this is unnecessary, and it causes new user to be lost due to the amount of template, I guess you may remove it
+Seems fine, though may need to wait for next HASS release, there are code changes in home-assistant/core#132859 (the PR which updates this to the same version in HASS)

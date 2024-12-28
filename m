@@ -1,19 +1,35 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: fix build with gcc14
-Date: Sat, 28 Dec 2024 01:56:01 +0000
-Message-ID: <368612.r2524461445@nixpkgs.nixlore.dev>
-In-Reply-To: <368612@nixpkgs.nixlore.dev>
-References: <368612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: fix runtime version detection error
+Date: Sat, 28 Dec 2024 01:56:51 +0000
+Message-ID: <368677.c2564135782@nixpkgs.nixlore.dev>
+In-Reply-To: <368677@nixpkgs.nixlore.dev>
+References: <368677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368612#pullrequestreview-2524461445
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368677#issuecomment-2564135782
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jchv <jchv@users.noreply.github.com>
+Command: `nixpkgs-review pr 368677`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater

@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diskus: 0.7.0 -> 0.8.0
-Date: Sat, 28 Dec 2024 01:02:43 +0000
-Message-ID: <368688.patch.d2b1dd87d5c3@nixpkgs.nixlore.dev>
-In-Reply-To: <368688@nixpkgs.nixlore.dev>
-References: <368688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.3.0 -> 18.4.0
+Date: Sat, 28 Dec 2024 01:03:03 +0000
+Message-ID: <368682.c2564124218@nixpkgs.nixlore.dev>
+In-Reply-To: <368682@nixpkgs.nixlore.dev>
+References: <368682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368688/commits/d2b1dd87d5c3cabd0393fb18cbd07df58436e165
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368682#issuecomment-2564124218
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diskus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+don't think protoc is needed anymore because of atuinsh/atuin#2122
 
-diff --git a/pkgs/tools/misc/diskus/default.nix b/pkgs/tools/misc/diskus/default.nix
-index 7063c11e409d..415781981086 100644
---- a/pkgs/tools/misc/diskus/default.nix
-+++ b/pkgs/tools/misc/diskus/default.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "diskus";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "sharkdp";
-     repo = "diskus";
-     rev = "v${version}";
--    sha256 = "sha256-SKd2CU0F2iR4bSHntu2VKvZyjjf2XJeXJG6XS/fIBMU=";
-+    sha256 = "sha256-88+U5Y2CC0PhikRO3VqoUwZEYZjwln+61OPWbLLb8T0=";
-   };
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
- 
--  cargoHash = "sha256-qNXv6Z9sKl7rol78UTOSRFML/JCGfOJMGOdt49KHD50=";
-+  cargoHash = "sha256-7xGt+HDX20Bxwdff0Ca/D6lcT3baumeiUmIPXSh5NYM=";
- 
-   meta = with lib; {
-     description = "Minimal, fast alternative to 'du -sh'";
+https://github.com/NixOS/nixpkgs/blob/c9f456aaad5888b0e7745f0bbe91ab1b73fb838f/pkgs/by-name/at/atuin/package.nix#L47-L50
+
+(sorry, this is my first time trying to update something here, i made a fork and was trying to figure out how to get macOS' cargoHash but then the bot opened this...not sure if i'm supposed to comment...)

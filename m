@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diredocks" <diredocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ananicy-rules-cachyos: 0-unstable-2024-12-17 -> 0-unstable-2024-12-27
-Date: Sat, 28 Dec 2024 08:51:32 +0000
-Message-ID: <368756.patch.8dadf0616b00@nixpkgs.nixlore.dev>
-In-Reply-To: <368756@nixpkgs.nixlore.dev>
-References: <368756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf-tab-zsh: fix build with gcc14
+Date: Sat, 28 Dec 2024 09:02:54 +0000
+Message-ID: <368738.rc1898877464@nixpkgs.nixlore.dev>
+In-Reply-To: <368738.rc1898875622@nixpkgs.nixlore.dev>
+References: <368738@nixpkgs.nixlore.dev> <368738.rc1898875622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368756/commits/8dadf0616b00a78245fb62761f98a44698be8a27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368738#discussion_r1898877464
+X-GitHub-Login: diredocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/zs/zsh-fzf-tab/package.nix b/pkgs/by-name/zs/zsh-fzf-tab/package.nix
+> @@ -93,7 +97,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://github.com/Aloxaf/fzf-tab";
+>      description = "Replace zsh's default completion selection menu with fzf!";
+>      license = lib.licenses.mit;
+> -    maintainers = with lib.maintainers; [ vonfry ];
 
-diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-index 6b6d43f5233b..8479675f0be1 100644
---- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-+++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "ananicy-rules-cachyos";
--  version = "0-unstable-2024-12-17";
-+  version = "0-unstable-2024-12-27";
- 
-   src = fetchFromGitHub {
-     owner = "CachyOS";
-     repo = "ananicy-rules";
--    rev = "c942e9a4a606a27fda4aff5754dd2e397ea5d310";
--    hash = "sha256-4qbvXaGh6zcTwn2dKbVZSfbroBQ9xh02FCq/0t/8sjY=";
-+    rev = "8e8452c210f005e409f6b1eddbb2907e8db0a6d3";
-+    hash = "sha256-73MltJrKlTvj+ijjhbNQsxGl05KGx+jioSrFGA6IdxE=";
-   };
- 
-   dontConfigure = true;
+We got in touch in a Telegram group, he told me he'll no longer use this package after switching to fish, and asked me to remove him from maintainers.

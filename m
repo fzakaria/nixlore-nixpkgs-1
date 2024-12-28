@@ -1,47 +1,47 @@
-From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
+From: "scarlet-storm" <12461256+scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] input-leap: Backport fix for crash on qt6.8
-Date: Sat, 28 Dec 2024 15:25:42 +0000
-Message-ID: <368841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] input-leap: Backport fix for crash on qt6.8
+Date: Sat, 28 Dec 2024 15:25:43 +0000
+Message-ID: <368841.patch.9ce020936f21@nixpkgs.nixlore.dev>
+In-Reply-To: <368841@nixpkgs.nixlore.dev>
+References: <368841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368841/commits/9ce020936f2188a29ea470786d1494623a943b0a
 X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add upstream commit as patch to fix crash on qt6.8 https://github.com/input-leap/input-leap/issues/2067
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add upstream commit as patch to fix crash on qt6.8
+https://github.com/input-leap/input-leap/issues/2067
 ---
+ pkgs/applications/misc/input-leap/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368841
-base-commit: 7673e4ffcb7db7a4d8c72917d39d6a267215b98e
+diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
+index fc43fe749fea..68287ee614a3 100644
+--- a/pkgs/applications/misc/input-leap/default.nix
++++ b/pkgs/applications/misc/input-leap/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+ 
+   withLibei ? true,
+@@ -64,6 +65,14 @@ stdenv.mkDerivation rec {
+       libportal
+     ];
+ 
++  patches = [
++    (fetchpatch2 {
++      # Upstream fix for crash on qt6.8 https://github.com/input-leap/input-leap/issues/2067
++      url = "https://github.com/input-leap/input-leap/commit/2641bc502e16b1fb7372b43e94d4b894cbc71279.patch?full_index=1";
++      hash = "sha256-LV09ITcE0ihKMByM5wiRetGwKbPrJbVY6HjZLqa8Dcs=";
++    })
++  ];
++
+   cmakeFlags = [
+     "-DINPUTLEAP_REVISION=${builtins.substring 0 8 src.rev}"
+   ] ++ lib.optional withLibei "-DINPUTLEAP_BUILD_LIBEI=ON";

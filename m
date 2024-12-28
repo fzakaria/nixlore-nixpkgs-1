@@ -1,15 +1,20 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: add aarch64-darwin/x68_64-darwin support.
-Date: Sat, 28 Dec 2024 19:14:38 +0000
-Message-ID: <368638.r2524786612@nixpkgs.nixlore.dev>
-In-Reply-To: <368638@nixpkgs.nixlore.dev>
-References: <368638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] virtualboxKvm: 20240828 -> 20241220
+Date: Sat, 28 Dec 2024 19:16:22 +0000
+Message-ID: <368897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368638#pullrequestreview-2524786612
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-24.11`, triggered by a label in #366924.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368897
+base-commit: 9f94733f93e4fe6e82f516efae007096e4ab5a21

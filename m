@@ -1,35 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] triton-llvm: skip failing tests
-Date: Sat, 28 Dec 2024 11:00:50 +0000
-Message-ID: <368790.patch.f660e222c694@nixpkgs.nixlore.dev>
-In-Reply-To: <368790@nixpkgs.nixlore.dev>
-References: <368790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/networkmanager: match upstream units Install sections
+Date: Sat, 28 Dec 2024 11:05:04 +0000
+Message-ID: <368791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368790/commits/f660e222c6946cc576725915ca71e9db0012eaf3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368791
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/363965
----
- pkgs/by-name/tr/triton-llvm/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Match how upstream starts NetworkManager.server at boot. See issue #368262
 
-diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
-index 982bb12f4bc4..c57a075e432f 100644
---- a/pkgs/by-name/tr/triton-llvm/package.nix
-+++ b/pkgs/by-name/tr/triton-llvm/package.nix
-@@ -203,6 +203,11 @@ stdenv.mkDerivation (finalAttrs: {
-         --replace-fail "Path.cpp" ""
-     ''
-     # Not sure why this fails
-+    + ''
-+      rm mlir/test/Dialect/SPIRV/IR/availability.mlir
-+      rm mlir/test/Dialect/SPIRV/IR/target-env.mlir
-+    ''
-+    # Not sure why this fails
-     + lib.optionalString stdenv.hostPlatform.isAarch64 ''
-       rm llvm/test/tools/llvm-exegesis/AArch64/latency-by-opcode-name.s
-     '';
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested via `nixosTests.networking.networkmanager`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368791
+base-commit: 1b4a15a91f55a87de7bd6eccd705051df905d15c

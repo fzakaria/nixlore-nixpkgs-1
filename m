@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "IliyanKostov9" <IliyanKostov9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: initrd.systemd FIDO2 support broken
+Subject: [PATCH 010/100] nixos/sane: ensure saned can access usb scanners (#367198)
 Date: Sat, 28 Dec 2024 17:04:00 +0000
-Message-ID: <368856.c2564381383@nixpkgs.nixlore.dev>
-In-Reply-To: <368856@nixpkgs.nixlore.dev>
-References: <368856@nixpkgs.nixlore.dev>
+Message-ID: <368864.patch.ba00c2961992@nixpkgs.nixlore.dev>
+In-Reply-To: <368864@nixpkgs.nixlore.dev>
+References: <368864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368856#issuecomment-2564381383
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/ba00c2961992d8101d3ee771dc3eca0084b8ce51
+X-GitHub-Login: IliyanKostov9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, looks like that works because `systemd-cryptsetup` will just [wait for a `security-device`](https://github.com/systemd/systemd/blob/80797bbb919b3ccde4e51b349f3ca70c1157053e/src/cryptsetup/cryptsetup.c#L1542-L1544) automatically via udev. So of course the udev parts to implement that are necessary. Fix looks good to me. PR welcome :)
+[nixlore: commit ba00c2961992d8101d3ee771dc3eca0084b8ce51 is a merge and has no patch of its own.]

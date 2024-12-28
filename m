@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.hourly-weather: 6.4.0 -> 6.5.0
-Date: Sat, 28 Dec 2024 13:43:56 +0000
-Message-ID: <368818.patch.0bfb93d2c17a@nixpkgs.nixlore.dev>
-In-Reply-To: <368818@nixpkgs.nixlore.dev>
-References: <368818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: revert e62a47c `add (darwinMinVersionHook "10.15")`, 1.80.1 -> 1.80.3
+Date: Sat, 28 Dec 2024 13:44:28 +0000
+Message-ID: <368702.c2564329073@nixpkgs.nixlore.dev>
+In-Reply-To: <368702@nixpkgs.nixlore.dev>
+References: <368702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368818/commits/0bfb93d2c17a9fea260c1360c497543d5435f623
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368702#issuecomment-2564329073
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/hourly-weather/package.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-index 0595fa25ed88..6fa7612fa6b0 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "hourly-weather";
--  version = "6.4.0";
-+  version = "6.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "decompil3d";
-     repo = "lovelace-hourly-weather";
-     rev = version;
--    hash = "sha256-Aaeo3dL7N2vRTQU6bEj+jfxUAclI+8ROAUuF0PeOdw8=";
-+    hash = "sha256-cXAZ+cSTZd7NbnL7FKbkbRvrCStvzsurCOo8YvGwyDo=";
-   };
- 
--  npmDepsHash = "sha256-unTZvllmfEBXWgEbObJWMPpEJzgrihKKK1eMREWpbVE=";
-+  npmDepsHash = "sha256-sChIXVP9yWUJjd2dzvw4GCvYJ2P+VAJGpydzT5mHqfI=";
- 
-   env.CYPRESS_INSTALL_BINARY = "0";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368702 --extra-nixpkgs-config '{ allowAliases = false; allowBroken = false; allowUnfree = true; checkMeta = true; cudaSupport = true; cudaCapabilities = [ "7.5" ]; cudaArches = [ "sm_75" ]; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp

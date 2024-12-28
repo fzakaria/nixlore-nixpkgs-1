@@ -1,15 +1,15 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-common: remove azure-agent.nix import
-Date: Sat, 28 Dec 2024 08:36:33 +0000
-Message-ID: <368640.c2564269688@nixpkgs.nixlore.dev>
-In-Reply-To: <368640@nixpkgs.nixlore.dev>
-References: <368640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gegl:_0.4.50_=E2=86=92_0.4.52?=
+Date: Sat, 28 Dec 2024 08:38:56 +0000
+Message-ID: <368691.merged.1735375136@nixpkgs.nixlore.dev>
+In-Reply-To: <368691@nixpkgs.nixlore.dev>
+References: <368691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368640#issuecomment-2564269688
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368691
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow I didn't notice the ongoing development over there. Thank you for your work on azure! I think it's fine to not merge this in if the other is merged, but I will leave this up.
+Merged into master as 3f4d0743199e0b31dbf65ee840377e9fc7428399.

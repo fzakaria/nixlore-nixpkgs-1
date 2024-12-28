@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_devcontainer:_0.71.0_=E2=86=92_0.72.0,_fix_buil?= =?utf-8?q?d?=
-Date: Sat, 28 Dec 2024 11:06:45 +0000
-Message-ID: <368516.merged.1735384005@nixpkgs.nixlore.dev>
-In-Reply-To: <368516@nixpkgs.nixlore.dev>
-References: <368516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schedtool: fix build with gcc 13
+Date: Sat, 28 Dec 2024 11:48:10 +0000
+Message-ID: <368504.c2564305229@nixpkgs.nixlore.dev>
+In-Reply-To: <368504@nixpkgs.nixlore.dev>
+References: <368504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368516
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368504#issuecomment-2564305229
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75badf05e31dfd042b13a5b0f4a2cd54c578e591.
+> I might just split it into two function calls and just not have to think about it
+
+That's actually a better approach, but I thought I should make this change as minimal as possible, to avoid vendoring patches for an outdated software.
+
+Ideally we should remove this along with ananicy (not cpp) at some point.

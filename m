@@ -1,15 +1,39 @@
-From: "4r7if3x" <4r7if3x@users.noreply.github.com>
+From: "ytubs" <ytubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godini: init at 1.0.0, treegen: init at 1.1.0
-Date: Sat, 28 Dec 2024 10:53:00 +0000
-Message-ID: <368704.c2564295051@nixpkgs.nixlore.dev>
-In-Reply-To: <368704@nixpkgs.nixlore.dev>
-References: <368704@nixpkgs.nixlore.dev>
+Subject: Package request: Vibe
+Date: Sat, 28 Dec 2024 10:54:54 +0000
+Message-ID: <368788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368704#issuecomment-2564295051
-X-GitHub-Login: 4r7if3x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368788
+X-GitHub-Login: ytubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev Everything is accounted for in my last update. Thanks for the feedback!
+## Project description
+
+Vibe is a privacy oriented, local, AI transcription app utilizing OpenAI's Whisper model.
+I'll also mention it's already available on AUR, but I am not sure if that's helpful at all.
+
+Their description: "Transcribe audio / video offline using OpenAI Whisper"
+
+## Metadata
+
+* homepage URL: https://thewh1teagle.github.io/vibe/
+* source URL: https://github.com/thewh1teagle/vibe
+* license: mit
+* platforms: linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368788

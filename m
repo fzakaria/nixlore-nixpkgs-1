@@ -1,31 +1,40 @@
-From: "Lin Jian" <me@linj.tech>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] rl-2411: add an entry for the new kmonad module
-Date: Sat, 28 Dec 2024 17:05:07 +0000
-Message-ID: <368864.patch.37302163ed73@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] cargo-show-asm: 0.2.43 -> 0.2.45
+Date: Sat, 28 Dec 2024 17:05:08 +0000
+Message-ID: <368864.patch.d1437e561b30@nixpkgs.nixlore.dev>
 In-Reply-To: <368864@nixpkgs.nixlore.dev>
 References: <368864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/37302163ed7384d444053e30cfd2650b9bc1e07f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/d1437e561b30d6679e76ba23221e523872592c12
 X-GitHub-Login: IliyanKostov9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ca/cargo-show-asm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 209655cc9925..295d3f100b03 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -87,6 +87,8 @@
+diff --git a/pkgs/by-name/ca/cargo-show-asm/package.nix b/pkgs/by-name/ca/cargo-show-asm/package.nix
+index e2b48a286d7e..ffd9d59faa06 100644
+--- a/pkgs/by-name/ca/cargo-show-asm/package.nix
++++ b/pkgs/by-name/ca/cargo-show-asm/package.nix
+@@ -10,14 +10,14 @@
  
- ## New Modules {#sec-release-24.11-new-modules}
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-show-asm";
+-  version = "0.2.43";
++  version = "0.2.45";
  
-+- [KMonad](https://github.com/kmonad/kmonad), an advanced keyboard remapping utility. Available as [services.kmonad](#opt-services.kmonad.enable).
-+
- - [Coral](https://coral.ai/), hardware support for Coral.ai Edge TPU devices. Available as [hardware.coral.usb.enable](#opt-hardware.coral.usb.enable) and [hardware.coral.pcie.enable](#opt-hardware.coral.pcie.enable).
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-qjAoD4vPZPjl1MuasHDZpQEYFkHk6jI3ftV2O1DQXlQ=";
++    hash = "sha256-0EH5/ENDKtRK7a3Vq3W6Z/X5ZvrLQWRBxsDv4lABWZI=";
+   };
  
- - [Cyrus IMAP](https://github.com/cyrusimap/cyrus-imapd), an email, contacts and calendar server. Available as [services.cyrus-imap](#opt-services.cyrus-imap.enable) service.
+-  cargoHash = "sha256-/jPkZJC4dGBaOLFARFq567dWznYVl0yvwF/mbZrRIMQ=";
++  cargoHash = "sha256-q+ipoYtoIWKw11gIS7pV2TYSbyOTZ95YrV53tXqzT5A=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

@@ -1,15 +1,15 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "renpenguin" <renpenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: allegro5 on x86_64-darwin (upstream; fix submitted)
-Date: Sat, 28 Dec 2024 19:14:24 +0000
-Message-ID: <365936.closed.1735413264@nixpkgs.nixlore.dev>
-In-Reply-To: <365936@nixpkgs.nixlore.dev>
-References: <365936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] display3d: init at 0.2.1
+Date: Sat, 28 Dec 2024 19:43:19 +0000
+Message-ID: <365657.c2564416126@nixpkgs.nixlore.dev>
+In-Reply-To: <365657@nixpkgs.nixlore.dev>
+References: <365657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365936
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365657#issuecomment-2564416126
+X-GitHub-Login: renpenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi @getchoo, are you able to review this? Thank you.

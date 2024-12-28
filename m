@@ -1,15 +1,27 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Sat, 28 Dec 2024 22:36:16 +0000
-Message-ID: <367998.c2564522118@nixpkgs.nixlore.dev>
-In-Reply-To: <367998@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opengamepadui: init at 0.35.7
+Date: Sat, 28 Dec 2024 22:45:57 +0000
+Message-ID: <368017.rc1899027716@nixpkgs.nixlore.dev>
+In-Reply-To: <368017.rc1897056329@nixpkgs.nixlore.dev>
+References: <368017@nixpkgs.nixlore.dev> <368017.rc1897056329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#issuecomment-2564522118
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017#discussion_r1899027716
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It removed the versions of hasktorch and libtorch-ffi.
+> diff --git a/nixos/modules/programs/opengamepadui.nix b/nixos/modules/programs/opengamepadui.nix
+> @@ -0,0 +1,295 @@
+> [...]
+> +
+> +  gamescopeSessionFile =
+> +    (pkgs.writeTextDir "share/wayland-sessions/opengamepadui.desktop" ''
+> +      [Desktop Entry]
+> +      Name=opengamepadui
+> +      Comment=OpenGamepadUI Session
+> +      Exec=${opengamepadui-gamescope}/bin/opengamepadui-gamescope
+> +      Type=Application
+
+I see what the issue is now. I'll put together a PR to add that functionality to `makeDesktopItem`. For the time being, what you have is fine.

@@ -1,28 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.74.6 -> 2.77.3
-Date: Sat, 28 Dec 2024 15:33:23 +0000
-Message-ID: <368503.c2564363268@nixpkgs.nixlore.dev>
-In-Reply-To: <368503@nixpkgs.nixlore.dev>
-References: <368503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 2.9.3 -> 2.9.4
+Date: Sat, 28 Dec 2024 15:44:17 +0000
+Message-ID: <368527.merged.1735400657@nixpkgs.nixlore.dev>
+In-Reply-To: <368527@nixpkgs.nixlore.dev>
+References: <368527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368503#issuecomment-2564363268
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368527
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to review these right away, but my nixpkgs-review is acting up:
-```
-$ git worktree remove -f /home/bart/.cache/nixpkgs-review/pr-368503-5/nixpkgs
-fatal: '/home/bart/.cache/nixpkgs-review/pr-368503-5/nixpkgs' is not a working tree
-Failed to remove worktree at /home/bart/.cache/nixpkgs-review/pr-368503-5/nixpkgs. Please remove it manually. Git failed with: 128
-```
-I tried ``rm -rf /home/bart/.cache/nixpkgs-review``, but that doesn't help.
-
-On each subsequent run the number of the worktree it tries to remove increases:
-```
-$ git worktree remove -f /home/bart/.cache/nixpkgs-review/pr-368503-6/nixpkgs
-fatal: '/home/bart/.cache/nixpkgs-review/pr-368503-6/nixpkgs' is not a working tree
-Failed to remove worktree at /home/bart/.cache/nixpkgs-review/pr-368503-6/nixpkgs. Please remove it manually. Git failed with: 128
-```
+Merged into master as 9eb5f9fc58c39cc59b43fc273ff7626f1ba8d5bb.

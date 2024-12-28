@@ -1,19 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flake8-class-newline, flake8-deprecated: init
-Date: Sat, 28 Dec 2024 12:01:54 +0000
-Message-ID: <359892.r2524705216@nixpkgs.nixlore.dev>
-In-Reply-To: <359892@nixpkgs.nixlore.dev>
-References: <359892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/freshrss: fix empty extensions
+Date: Sat, 28 Dec 2024 14:23:12 +0000
+Message-ID: <359991.c2564336843@nixpkgs.nixlore.dev>
+In-Reply-To: <359991@nixpkgs.nixlore.dev>
+References: <359991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359892#pullrequestreview-2524705216
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359991#issuecomment-2564336843
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Elinvention please check again. sorry for the delay.
 
-LGTM. Package tests pass, license matches.
-
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+I get your idea for the solution, but this would create an empty derivation. Not something that should be encouraged. (yes it fixes your problem)

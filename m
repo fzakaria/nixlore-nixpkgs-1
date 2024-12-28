@@ -1,15 +1,20 @@
-From: "renpenguin" <renpenguin@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] display3d: init at 0.2.1
-Date: Sat, 28 Dec 2024 19:43:19 +0000
-Message-ID: <365657.c2564416126@nixpkgs.nixlore.dev>
-In-Reply-To: <365657@nixpkgs.nixlore.dev>
-References: <365657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lib4sbom: 0.7.5 -> 0.8.1
+Date: Sat, 28 Dec 2024 20:27:51 +0000
+Message-ID: <365565.r2524799955@nixpkgs.nixlore.dev>
+In-Reply-To: <365565@nixpkgs.nixlore.dev>
+References: <365565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365657#issuecomment-2564416126
-X-GitHub-Login: renpenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365565#pullrequestreview-2524799955
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @getchoo, are you able to review this? Thank you.
+Approved.
+
+Looks good!
+Tested this with the new version of cve-bin-tool and will add the PR for that once this has been merged.
+
+Reviewed-by: teatwig <teatwig@users.noreply.github.com>

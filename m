@@ -1,30 +1,29 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
-Date: Sat, 28 Dec 2024 03:24:42 +0000
-Message-ID: <368656.r2524469219@nixpkgs.nixlore.dev>
-In-Reply-To: <368656@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 03:31:22 +0000
+Message-ID: <368656.rc1898783690@nixpkgs.nixlore.dev>
+In-Reply-To: <368656.r2524469756@nixpkgs.nixlore.dev>
+References: <368656@nixpkgs.nixlore.dev> <368656.r2524469756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#pullrequestreview-2524469219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898783690
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/.github/ISSUE_TEMPLATE/backport_request.yml b/.github/ISSUE_TEMPLATE/backport_request.yml
+> @@ -0,0 +1,111 @@
+> [...]
+> +    attributes:
+> +      label: "Notify Maintainers"
+> +      description: |
+> +        Please mention the people who are in the `meta.maintainers` list of the offending package. This is done by prefixing the person's username with an '@' character. You can quickly go to the `meta` attribute set of a package by searching for it on the [NixOS Package Search](https://search.nixos.org/packages) and clicking the "📦 Source" button.
+> +
+> +        Please note that the maintainer attribute name does not always match the maintainer's GitHub username. If that occurs, try looking in [`maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) for the maintainer attribute name, and checking if the maintainer has a listed GitHub username.
+> +
+> +        If in doubt, check `git blame` for whoever last touched the package. Please add the mentions above the `---` characters.
 
-Personally, just from a glance, the amount of issue templates seem a bit excessive (ten in total) — so much so that it struggles to fit on my screen. The more templates we have, the more users have to *think* before choosing a category which adds a considerable barrier to entry.
+This is *really, really* technical. I think it'd be better if we just tell people to consult the "Maintainers" section on `search.nixos.org` (perhaps we should add a button to copy all maintainers' GitHub IDs for a package?)
 
-The order in which these are laid out are also quite strange. Backport requests, then bug reports, build failures, requests for docs/modules/packages, *tracking* issues (which only existing contributors should make, honestly), and update requests. I suspect the reason is that it's laid out in lexicographic order by default, but that's plainly unintuitive. Based on the frequency of these issue types in my experience, IMO the order should be more:
-
-- Bug report (unify all different categories too ­— we can't expect people to know the difference between a NixOS module bug and a package bug all the time, and Darwin should ideally just be a checkbox)
-- Build failure
-- Request: *new* package
-- Request: package *update* — note: we should tell people that *diverging* forks should count as new packages, while a non-diverging one should be a package update (we should define what does mean, too); they should also check any recent merged PR against `master` as sometimes people make package update requests only to realize that it's in master but not unstable
-- Request: new NixOS module
-- Request: backport to stable
-- Request: documentation
-- ~~Tracking issue~~ (remove: contributors should make those manually)
-
-I haven't read each template thoroughly yet, but I think I'll have something to say about that too
+https://github.com/user-attachments/assets/c93241bc-46d6-4650-b56b-fd1d8bf574a6

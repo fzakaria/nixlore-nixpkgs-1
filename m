@@ -1,15 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jxrlib: 1.1 -> 1.2~git20170615.f752187-5.2, fix warning flags for GCC 14; colmap: unpin Boost
-Date: Sat, 28 Dec 2024 15:08:12 +0000
-Message-ID: <359356.merged.1735398492@nixpkgs.nixlore.dev>
-In-Reply-To: <359356@nixpkgs.nixlore.dev>
-References: <359356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bambu-studio: add patches for Boost 1.86
+Date: Sat, 28 Dec 2024 15:11:54 +0000
+Message-ID: <359120.c2564358888@nixpkgs.nixlore.dev>
+In-Reply-To: <359120@nixpkgs.nixlore.dev>
+References: <359120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359120#issuecomment-2564358888
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f56cbb9a85e5f5a6d41f25cfc0286fc8eba54a2a.
+@ofborg eval

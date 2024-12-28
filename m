@@ -1,18 +1,18 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos 24.11: services.zfs.autoReplication broken due to incompatible zfs-replicate
-Date: Sat, 28 Dec 2024 08:48:35 +0000
-Message-ID: <368276.c2564271745@nixpkgs.nixlore.dev>
-In-Reply-To: <368276@nixpkgs.nixlore.dev>
-References: <368276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] highscore: init at 0-unstable-2026-01-01
+Date: Sat, 28 Dec 2024 09:31:09 +0000
+Message-ID: <368431.c2564280219@nixpkgs.nixlore.dev>
+In-Reply-To: <368431@nixpkgs.nixlore.dev>
+References: <368431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368276#issuecomment-2564271745
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368431#issuecomment-2564280219
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This works great:
+![image](https://github.com/user-attachments/assets/74e6930f-f12c-4e23-806f-5b0730f5836e)
 
-> What is the process of that, should I mark the PR with label "backport release 24.11" ?
-
-That is enough to trigger the bot. If that is failing it has to be done manually
+very good job!

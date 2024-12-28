@@ -1,157 +1,103 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cockpit: iteration from reviews
-Date: Sat, 28 Dec 2024 18:49:24 +0000
-Message-ID: <368886.patch.af9751f3fcdc@nixpkgs.nixlore.dev>
-In-Reply-To: <368886@nixpkgs.nixlore.dev>
-References: <368886@nixpkgs.nixlore.dev>
+Subject: Build failure: tome4
+Date: Sat, 28 Dec 2024 18:52:35 +0000
+Message-ID: <368887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368886/commits/af9751f3fcdca851d822f5ca0c8a725fe98d4cb7
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368887
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/co/cockpit/package.nix | 43 ++++++++++++++---------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index f8b44d3efbef..c7932f23e6c8 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -14,7 +14,6 @@
-   git,
-   glib,
-   glib-networking,
--  gnused,
-   gnutls,
-   json-glib,
-   krb5,
-@@ -31,20 +30,19 @@
-   pkg-config,
-   polkit,
-   python3Packages,
--  runtimeShell,
-   systemd,
-   udev,
-   xmlto,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit";
-   version = "331";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit";
--    rev = "refs/tags/${version}";
-+    tag = finalAttrs.version;
-     hash = "sha256-G0L1ZcvjUCSNkDvYoyConymZ4bsEye03t5K15EyI008=";
-     fetchSubmodules = true;
-   };
-@@ -87,17 +85,17 @@ stdenv.mkDerivation rec {
-     echo "#!/bin/sh" > test/node_modules
- 
-     substituteInPlace src/tls/cockpit-certificate-helper.in \
--      --replace 'COCKPIT_CONFIG="@sysconfdir@/cockpit"' 'COCKPIT_CONFIG=/etc/cockpit'
-+      --replace-fail 'COCKPIT_CONFIG="@sysconfdir@/cockpit"' 'COCKPIT_CONFIG=/etc/cockpit'
- 
-     substituteInPlace src/tls/cockpit-certificate-ensure.c \
--      --replace '#define COCKPIT_SELFSIGNED_PATH      PACKAGE_SYSCONF_DIR COCKPIT_SELFSIGNED_FILENAME' '#define COCKPIT_SELFSIGNED_PATH      "/etc" COCKPIT_SELFSIGNED_FILENAME'
-+      --replace-fail '#define COCKPIT_SELFSIGNED_PATH      PACKAGE_SYSCONF_DIR COCKPIT_SELFSIGNED_FILENAME' '#define COCKPIT_SELFSIGNED_PATH      "/etc" COCKPIT_SELFSIGNED_FILENAME'
- 
-     substituteInPlace src/common/cockpitconf.c \
--      --replace 'const char *cockpit_config_dirs[] = { PACKAGE_SYSCONF_DIR' 'const char *cockpit_config_dirs[] = { "/etc"'
-+      --replace-fail 'const char *cockpit_config_dirs[] = { PACKAGE_SYSCONF_DIR' 'const char *cockpit_config_dirs[] = { "/etc"'
- 
-     # instruct users with problems to create a nixpkgs issue instead of nagging upstream directly
-     substituteInPlace configure.ac \
--      --replace 'devel@lists.cockpit-project.org' 'https://github.com/NixOS/nixpkgs/issues/new?assignees=&labels=0.kind%3A+bug&template=bug_report.md&title=cockpit%25'
-+      --replace-fail 'devel@lists.cockpit-project.org' 'https://github.com/NixOS/nixpkgs/issues/new?assignees=&labels=0.kind%3A+bug&template=bug_report.md&title=cockpit%25'
- 
-     patchShebangs \
-       build.js \
-@@ -123,20 +121,20 @@ stdenv.mkDerivation rec {
-     for f in pkg/**/*.js pkg/**/*.jsx test/**/* src/**/*; do
-       # some files substituteInPlace report as missing and it's safe to ignore them
-       substituteInPlace "$(realpath "$f")" \
--        --replace '"/usr/bin/' '"' \
--        --replace '"/bin/' '"' || true
-+        --replace-quiet '"/usr/bin/' '"' \
-+        --replace-quiet '"/bin/' '"' || true
-     done
- 
-     substituteInPlace src/common/Makefile-common.am \
--      --replace 'TEST_PROGRAM += test-pipe' "" # skip test-pipe because it hangs the build
-+      --replace-warn 'TEST_PROGRAM += test-pipe' "" # skip test-pipe because it hangs the build
- 
-     substituteInPlace src/ws/Makefile-ws.am \
--      --replace 'TEST_PROGRAM += test-compat' ""
-+      --replace-warn 'TEST_PROGRAM += test-compat' ""
- 
-     substituteInPlace test/pytest/*.py \
--      --replace "'bash" "'${bashInteractive}/bin/bash"
-+      --replace-quiet "'bash" "'${bashInteractive}/bin/bash"
- 
--    echo "m4_define(VERSION_NUMBER, [${version}])" > version.m4
-+    echo "m4_define(VERSION_NUMBER, [${finalAttrs.version}])" > version.m4
- 
-     # hardcode libexecdir, I am assuming that cockpit only use it to find it's binaries
-     printf 'def get_libexecdir() -> str:\n\treturn "%s"' "$out/libexec" >> src/cockpit/packages.py
-@@ -169,24 +167,25 @@ stdenv.mkDerivation rec {
-       --prefix PYTHONPATH : $out/${python3Packages.python.sitePackages}
- 
-     substituteInPlace $out/${python3Packages.python.sitePackages}/cockpit/_vendor/systemd_ctypes/libsystemd.py \
--      --replace-fail libsystemd.so.0 ${systemd}/lib/libsystemd.so.0
-+      --replace-warn libsystemd.so.0 ${systemd}/lib/libsystemd.so.0
- 
-     substituteInPlace $out/share/polkit-1/actions/org.cockpit-project.cockpit-bridge.policy \
-       --replace-fail /usr $out
- 
-     substituteInPlace $out/lib/systemd/*/* \
--      --replace /bin /run/current-system/sw/bin
-+      --replace-warn /bin /run/current-system/sw/bin
- 
-     runHook postFixup
-   '';
- 
-+  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
-+
-   checkInputs = [
-     bashInteractive
-     cacert
-     dbus
-     glib-networking
-     openssh
--    python3Packages.pytestCheckHook
-   ];
- 
-   preCheck = ''
-@@ -195,7 +194,6 @@ stdenv.mkDerivation rec {
-     export G_MESSAGES_DEBUG=cockpit-ws,cockpit-wrapper,cockpit-bridge
-     export PATH=$PATH:$(pwd)
- 
--    # make pytest -j$NIX_BUILD_CORES || true
-     make check  -j$NIX_BUILD_CORES || true
-     npm run eslint
-     npm run stylelint
-@@ -206,11 +204,12 @@ stdenv.mkDerivation rec {
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Web-based graphical interface for servers";
-     mainProgram = "cockpit-bridge";
-     homepage = "https://cockpit-project.org/";
--    license = licenses.lgpl21;
--    maintainers = with maintainers; [ lucasew ];
-+    changelog = "https://cockpit-project.org/blog/cockpit-${finalAttrs.version}.html";
-+    license = lib.licenses.lgpl21;
-+    maintainers = [ lib.maintainers.lucasew ];
-   };
--}
-+})
+Steps to reproduce the behavior:
+
+1. build `tome4`
+
+## Build log
+
+Build Log
+```
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/1cjwkjbbs1wbrpdj1n2bmi19dkfkrim6-t-engine4-src-1.7.6.tar.bz2
+source root is t-engine4-src-1.7.6
+setting SOURCE_DATE_EPOCH to timestamp 1688047838 of file t-engine4-src-1.7.6/game/modules/tome-1.7.6-gfx.team
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configure flags: gmake
+Building configurations...
+Running action 'gmake'...
+Generating Makefile...
+Generating build/TEngine.make...
+Generating build/physfs.make...
+Generating build/minilua.make...
+Generating build/buildvm.make...
+Generating build/luajit2.make...
+Generating build/luasocket.make...
+Generating build/fov.make...
+Generating build/lpeg.make...
+Generating build/luaprofiler.make...
+Generating build/tcodimport.make...
+Generating build/expatstatic.make...
+Generating build/lxp.make...
+Generating build/luamd5.make...
+Generating build/luazlib.make...
+Generating build/luabitop.make...
+Generating build/te4-bzip.make...
+Generating build/te4-wfc.make...
+Generating build/utf8proc.make...
+Done.
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+build flags: SHELL=/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash config=release
+==== Building physfs (release) ====
+Creating ../bin/Release
+Creating ../obj/Release/physfs
+physfsrwops.c
+physfs_byteorder.c
+physfs_unicode.c
+physfs.c
+../src/physfs/physfs.c:76:5: error: initialization of 'const PHYSFS_ArchiveInfo *' from incompatible pointer type 'const PHYSFS_Archiver *' [-Wincompati>
+   76 |     &__PHYSFS_Archiver_BIND_PHYSFS,
+      |     ^
+../src/physfs/physfs.c:76:5: note: (near initialization for 'supported_types[0]')
+make[1]: *** [physfs.make:165: ../obj/Release/physfs/physfs.o] Error 1
+make: *** [Makefile:21: physfs] Error 2
+```
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.6, NixOS, 25.05 (Warbler), 25.05.20241227.634fd46`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos, sops-nix"`
+ - channels(x): `""`
+ - nixpkgs: `/nix/store/zgzjib5vbxl9l2ridhjfvs1ll6lil8s6-source`
+ -
+## Notify maintainers
+
+@peterhoeg
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368887

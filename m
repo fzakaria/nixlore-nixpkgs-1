@@ -1,18 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocmPackages.llvm.libc
-Date: Sat, 28 Dec 2024 12:16:53 +0000
-Message-ID: <368672.c2564311172@nixpkgs.nixlore.dev>
-In-Reply-To: <368672@nixpkgs.nixlore.dev>
-References: <368672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mupen64plus: add patches for GCC14
+Date: Sat, 28 Dec 2024 12:18:36 +0000
+Message-ID: <368796.rc1898899134@nixpkgs.nixlore.dev>
+In-Reply-To: <368796.rc1898897240@nixpkgs.nixlore.dev>
+References: <368796@nixpkgs.nixlore.dev> <368796.rc1898897240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672#issuecomment-2564311172
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368796#discussion_r1898899134
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi: be aware that the merged staging next bumped gcc13 to gcc14. If i saw it correctly when trying to address it at https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-2558746557 the failure was then building the stage1 compiler (which is compiled by gcc).
+> diff --git a/pkgs/applications/emulators/libretro/cores/mupen64plus.nix b/pkgs/applications/emulators/libretro/cores/mupen64plus.nix
+> @@ -20,6 +21,26 @@ mkLibretroCore {
+> [...]
+>    };
+>  
+> +  # Fix for GCC 14
+> +  # https://github.com/libretro/mupen64plus-libretro-nx/pull/526
+> +  patches = [
+> +    (fetchpatch2 {
+> +      name = "minizip-avoid_trying_to_compile_problematic_code.patch";
+> +      url = "https://github.com/libretro/mupen64plus-libretro-nx/commit/2b05477dd9cd99e7f9425f58cb544f454fc0d813.patch";
 
-https://github.com/NixOS/nixpkgs/pull/367695 does an overall bump and with that the observed error was not existing for me.
-So possibly a good invest is to work on those improvements if there is none super into the old version
+Done.

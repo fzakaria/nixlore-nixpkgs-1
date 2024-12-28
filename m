@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taschenrechner: 1.4.0 -> 1.5.0
-Date: Sat, 28 Dec 2024 01:03:25 +0000
-Message-ID: <368689.patch.33de8dc7bf6e@nixpkgs.nixlore.dev>
-In-Reply-To: <368689@nixpkgs.nixlore.dev>
-References: <368689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wipe: fix build
+Date: Sat, 28 Dec 2024 01:03:30 +0000
+Message-ID: <368686.c2564124324@nixpkgs.nixlore.dev>
+In-Reply-To: <368686@nixpkgs.nixlore.dev>
+References: <368686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368689/commits/33de8dc7bf6e415074103433b61a3283c477000f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368686#issuecomment-2564124324
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taschenrechner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+tho if you could remove `@paparodeo` from the commit that would be great -- otherwise I'll get lots of pings.
 
-diff --git a/pkgs/by-name/ta/taschenrechner/package.nix b/pkgs/by-name/ta/taschenrechner/package.nix
-index fa8d7170dd6f..48e8c181afaf 100644
---- a/pkgs/by-name/ta/taschenrechner/package.nix
-+++ b/pkgs/by-name/ta/taschenrechner/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "taschenrechner";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.fem-net.de";
-     owner = "mabl";
-     repo = "taschenrechner";
-     rev = version;
--    hash = "sha256-5Vml6UeiWz7fNA+vEQ/Ita2YI8dGgDclqkzQ848AwVk=";
-+    hash = "sha256-ZZVghL0R3p5sE8V9Z0MsmTiCacuE2RXohQQEYJYgp/o=";
-   };
- 
--  cargoHash = "sha256-BZGkdHR66O3GjKl9yM/bKxdGdvWFB/YO2Egg6V/wuB8=";
-+  cargoHash = "sha256-xZ3Ki1HLzF7A1+83GQNTBgRjn802Z9ZAKENKB5CykCc=";
- 
-   meta = with lib; {
-     description = "Cli-calculator written in Rust";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368686`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wipe

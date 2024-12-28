@@ -1,83 +1,56 @@
 From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.yoto-api: init at 1.24.2
-Date: Sat, 28 Dec 2024 15:01:38 +0000
-Message-ID: <368833.patch.4efb59aa6e42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.yoto_ha: init at 1.22.0
+Date: Sat, 28 Dec 2024 15:01:39 +0000
+Message-ID: <368833.patch.eb75913a1a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <368833@nixpkgs.nixlore.dev>
 References: <368833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368833/commits/4efb59aa6e420ff6d2ad574f8141c93dfe9c9294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368833/commits/eb75913a1a6ce877effe6a4c70eb43e5c898ea94
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yoto-api/default.nix       | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/yoto-api/default.nix
+ .../custom-components/yoto_ha/package.nix     | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
 
-diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
 new file mode 100644
-index 000000000000..85bc4e936ba1
+index 000000000000..f005c0ecc365
 --- /dev/null
-+++ b/pkgs/development/python-modules/yoto-api/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  pytz,
-+  requests,
-+  paho-mqtt,
++  buildHomeAssistantComponent,
++  yoto-api,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "yoto-api";
-+  version = "1.24.2";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "cdnninja";
++  domain = "yoto";
++  version = "1.22.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "cdnninja";
-+    repo = "yoto_api";
++    repo = "yoto_ha";
 +    tag = "v${version}";
-+    hash = "sha256-wbqeRTYHDpxKqOwTRkkYGtgYOmnyNQY50dnvI0WprwA=";
++    hash = "sha256-uaakUxuPxYqLnE2UK6ept91Lycvvhr0r9vZw44y1W4g=";
 +  };
-+
-+  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    pytz
-+    requests
-+    paho-mqtt
++    yoto-api
 +  ];
 +
-+  # All tests require access to and authentication with the Yoto API (api.yotoplay.com).
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "yoto_api" ];
-+
 +  meta = with lib; {
-+    changelog = "https://github.com/cdnninja/yoto_api/releases/tag/${src.tag}";
-+    homepage = "https://github.com/cdnninja/yoto_api";
-+    platforms = platforms.unix;
++    changelog = "https://github.com/cdnninja/yoto_ha/releases/tag/${src.tag}";
++    description = "Home Assistant Integration for Yoto.";
++    homepage = "https://github.com/cdnninja/yoto_ha";
 +    maintainers = with maintainers; [ seberm ];
 +    license = licenses.mit;
-+    description = "A python package that makes it a bit easier to work with the yoto play API.";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b75afca63448..f115ab7e682b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18313,6 +18313,8 @@ self: super: with self; {
-     python3 = python;
-   });
- 
-+  yoto-api = callPackage ../development/python-modules/yoto-api { };
-+
-   youless-api = callPackage ../development/python-modules/youless-api { };
- 
-   youseedee = callPackage ../development/python-modules/youseedee { };

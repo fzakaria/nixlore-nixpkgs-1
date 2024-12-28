@@ -1,47 +1,208 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cuneiform: add patch for gcc 14
-Date: Sat, 28 Dec 2024 17:13:53 +0000
-Message-ID: <368870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cuneiform: add patch for gcc 14
+Date: Sat, 28 Dec 2024 17:13:54 +0000
+Message-ID: <368870.patch.3d3b0cfb5549@nixpkgs.nixlore.dev>
+In-Reply-To: <368870@nixpkgs.nixlore.dev>
+References: <368870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368870/commits/3d3b0cfb5549ff66c4c27677c80cde92c3d81e1f
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a patch for cuneiform to fix build errors reported by GCC 14.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cu/cuneiform/gcc14-fix.patch | 170 ++++++++++++++++++++++
+ pkgs/by-name/cu/cuneiform/package.nix     |   1 +
+ 2 files changed, 171 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cuneiform/gcc14-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368870
-base-commit: 8430af3db8250215f23c0c41f2aeed3891b12dbe
+diff --git a/pkgs/by-name/cu/cuneiform/gcc14-fix.patch b/pkgs/by-name/cu/cuneiform/gcc14-fix.patch
+new file mode 100644
+index 000000000000..027d028f36bc
+--- /dev/null
++++ b/pkgs/by-name/cu/cuneiform/gcc14-fix.patch
+@@ -0,0 +1,170 @@
++diff --git a/cuneiform_src/Kern/ctb/src/ctb_oper.c b/cuneiform_src/Kern/ctb/src/ctb_oper.c
++index 2aedd58..3d7ec65 100644
++--- a/cuneiform_src/Kern/ctb/src/ctb_oper.c
+++++ b/cuneiform_src/Kern/ctb/src/ctb_oper.c
++@@ -61,6 +61,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ #define MAXPATH 256
++ #include<string.h>
++ #include<sys/stat.h>
+++#include<ctype.h>
++ #include "ctb.h"
++ 
++ /// extern fuxntions and data
++diff --git a/cuneiform_src/Kern/dif/src/diffr.c b/cuneiform_src/Kern/dif/src/diffr.c
++index f0d89db..7d0d898 100644
++--- a/cuneiform_src/Kern/dif/src/diffr.c
+++++ b/cuneiform_src/Kern/dif/src/diffr.c
++@@ -105,7 +105,7 @@ extern uchar BUFFER[256];        /* 
++ extern uchar LOCAL[50];          /* координаты     ног             */
++ extern uchar LOCAL_W[50];        /* ширины         ног             */
++ extern uchar end1,beg2;          /* конец 1 и начало 2-ой ног инп  */
++-extern broken_ii;		/* флаг двух палок			*/
+++extern uchar broken_ii;		/* флаг двух палок			*/
++ extern int16_t dnri_hook; // bottom right hook in small russian italic II,III
++ extern int16_t uple_hook; // bottom left  hook in small russian italic II,III
++ extern int16_t up_jack  ; // upper jack
++diff --git a/cuneiform_src/Kern/hdebug/__snp.c b/cuneiform_src/Kern/hdebug/__snp.c
++index cbf3353..8682cb1 100644
++--- a/cuneiform_src/Kern/hdebug/__snp.c
+++++ b/cuneiform_src/Kern/hdebug/__snp.c
++@@ -986,11 +986,11 @@ extern "C" {
++ 	void SnpDrawLine(Point16* start, Point16* end, int32_t skew,
++ 			uint32_t rgb_color, int16_t pen_width, Handle key )
++ 	{
++-		LDPUMA_DrawLine(NULL,start,end,skew,rgb_color,pen_width,key );
+++		LDPUMA_DrawLine(NULL,start,end,skew,rgb_color,pen_width,(long int)key );
++ 	};
++ 	void SnpHideLines(Handle key)
++ 	{
++-		LDPUMA_DeleteLines(NULL,key);
+++		LDPUMA_DeleteLines(NULL,(long int)key);
++ 	};
++ 	void SnpUpdateViews(void)
++ 	{
++diff --git a/cuneiform_src/Kern/leo/src/leo_dll.c b/cuneiform_src/Kern/leo/src/leo_dll.c
++index da09092..25bc167 100644
++--- a/cuneiform_src/Kern/leo/src/leo_dll.c
+++++ b/cuneiform_src/Kern/leo/src/leo_dll.c
++@@ -60,6 +60,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ #include <ctype.h>
++ /*#include <io.h>*/
++ 
+++#include "cfcompat.h"
++ #include "leo_tune.h"
++ #include "cpu.h"
++ #define PC_TYPE 0
++diff --git a/cuneiform_src/Kern/loc/src/loc.c b/cuneiform_src/Kern/loc/src/loc.c
++index e416b33..4b817ad 100644
++--- a/cuneiform_src/Kern/loc/src/loc.c
+++++ b/cuneiform_src/Kern/loc/src/loc.c
++@@ -63,6 +63,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ #include <unistd.h>
++ #endif
++ #include "loc.h"
+++#include "cfcompat.h"
++ #include "struct.h"
++ #include <sys/stat.h>
++ 
++diff --git a/cuneiform_src/Kern/rbal/src/linbam.c b/cuneiform_src/Kern/rbal/src/linbam.c
++index cd34fab..a0a93d6 100644
++--- a/cuneiform_src/Kern/rbal/src/linbam.c
+++++ b/cuneiform_src/Kern/rbal/src/linbam.c
++@@ -65,7 +65,7 @@
++ #include "lang_def.h"	// 08.09.2000 E.P.
++ #include "minmax.h"
++ 
++-extern line_BL;
+++extern Bool line_BL;
++ extern CSTR_line lin_str;
++ 
++ static void set_basint(void);
++diff --git a/cuneiform_src/Kern/rblock/sources/c/ltmain.c b/cuneiform_src/Kern/rblock/sources/c/ltmain.c
++index 0653b6b..1c99b28 100644
++--- a/cuneiform_src/Kern/rblock/sources/c/ltmain.c
+++++ b/cuneiform_src/Kern/rblock/sources/c/ltmain.c
++@@ -583,7 +583,7 @@ void PageStrings2 (void)
++ 
++ void LayoutPart1 (void)
++ {
++-extern SheetsCorrectRoots();
+++// extern SheetsCorrectRoots();
++ # ifdef LT_DEBUG
++     switch (layout)
++     {
++diff --git a/cuneiform_src/Kern/rblock/sources/c/ltroots.c b/cuneiform_src/Kern/rblock/sources/c/ltroots.c
++index e68abd5..7efee82 100644
++--- a/cuneiform_src/Kern/rblock/sources/c/ltroots.c
+++++ b/cuneiform_src/Kern/rblock/sources/c/ltroots.c
++@@ -69,6 +69,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ 
++ # include <fcntl.h>
++ # include <stdio.h>
+++# include <unistd.h>
++ /*# include <crtdbg.h>*/
++ #include <assert.h>
++ 
++@@ -126,7 +127,7 @@ Bool RootsLoadFile (char * pFilename)
++         return (FALSE);
++     }
++ 
++-    while (read (hFile, &RootRecord, sizeof (ROOT)) == sizeof (ROOT))
+++    while (read ((int)hFile, &RootRecord, sizeof (ROOT)) == sizeof (ROOT))
++     {
++         RootRecord.bReached   = FALSE;
++ 
++@@ -143,14 +144,14 @@ Bool RootsLoadFile (char * pFilename)
++         {
++             ErrorNoEnoughMemory ("in LTROOTS.C,RootsLoadFile,part 1");
++             nRoots = 0;
++-            close (hFile);
+++            close ((int)hFile);
++             return (FALSE);
++         }
++ 
++         pRoots [nRoots - 1] = RootRecord;
++     }
++ 
++-    close (hFile);
+++    close ((int)hFile);
++     return (TRUE);
++ }
++ # endif
++diff --git a/cuneiform_src/Kern/rstr/src/diffr.c b/cuneiform_src/Kern/rstr/src/diffr.c
++index 3427806..c4ad6aa 100644
++--- a/cuneiform_src/Kern/rstr/src/diffr.c
+++++ b/cuneiform_src/Kern/rstr/src/diffr.c
++@@ -168,7 +168,7 @@ extern uchar BUFFER[256];        /* 
++ extern uchar LOCAL[50];        	/* координаты     ног          		*/
++ extern uchar LOCAL_W[50];      	/* ширины         ног          		*/
++ extern uchar end1,beg2;        	/* конец 1 и начало 2-ой ног инп	*/
++-extern broken_ii;		/* флаг двух палок			*/
+++extern uchar broken_ii;		/* флаг двух палок			*/
++ extern int16_t dnri_hook; // bottom right hook in small russian italic II,III
++ extern int16_t uple_hook; // bottom left  hook in small russian italic II,III
++ extern int16_t up_jack  ; // upper jack
++diff --git a/cuneiform_src/Kern/rstr/src/match_wd.c b/cuneiform_src/Kern/rstr/src/match_wd.c
++index 7a8c7f5..ca5f933 100644
++--- a/cuneiform_src/Kern/rstr/src/match_wd.c
+++++ b/cuneiform_src/Kern/rstr/src/match_wd.c
++@@ -341,7 +341,7 @@ param.monitors=*((uint32_t*)points);
++ param.p2_active=1;  //call while p2 pass
++ param.language=3;	// LANG_RUSSIAN
++ 
++-if((rc=setjmp(Control_Point())) != 0)
+++if((rc=setjmp(*Control_Point())) != 0)
++   return FALSE;
++ 
++ w=match_string(ln, word, &param);
++diff --git a/cuneiform_src/Kern/rstr/src/rcm.c b/cuneiform_src/Kern/rstr/src/rcm.c
++index 0659b69..45cf362 100644
++--- a/cuneiform_src/Kern/rstr/src/rcm.c
+++++ b/cuneiform_src/Kern/rstr/src/rcm.c
++@@ -2648,7 +2648,7 @@ int16_t text_findstat_agressive(char * w) {
++ }
++ 
++ jmp_buf * Control_Point() {
++-	return jumper;
+++	return &jumper;
++ }
++ 
++ /////////////
+diff --git a/pkgs/by-name/cu/cuneiform/package.nix b/pkgs/by-name/cu/cuneiform/package.nix
+index f6d977297f90..2a677a51923b 100644
+--- a/pkgs/by-name/cu/cuneiform/package.nix
++++ b/pkgs/by-name/cu/cuneiform/package.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-text/cuneiform/files/cuneiform-1.1.0-gcc11.patch?id=fd8e596c6a5eab634656e265c3da5241f5ceee8c";
+       sha256 = "14bp2f4dvlgxnpdza1rgszhkbxhp6p7lhgnb1s7c1x7vwdrx0ri7";
+     })
++    ./gcc14-fix.patch
+   ];
+ 
+   # Workaround build failure on -fno-common toolchains like upstream

@@ -1,21 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
-Date: Sat, 28 Dec 2024 11:42:14 +0000
-Message-ID: <344875.c2564303999@nixpkgs.nixlore.dev>
-In-Reply-To: <344875@nixpkgs.nixlore.dev>
-References: <344875@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_lsp-plugins_1.2.16_=E2=86=92_1.2.20?=
+Date: Sat, 28 Dec 2024 14:43:05 +0000
+Message-ID: <344972.c2564340695@nixpkgs.nixlore.dev>
+In-Reply-To: <344972@nixpkgs.nixlore.dev>
+References: <344972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2564303999
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344972#issuecomment-2564340695
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:nixos/nixpkgs/38e0b3dd71910df448ba128fbe5b41fc8fba9627#aws-workspaces`
-
-I get no font rendering now and a bunch of these errors:
-
-`Fontconfig error: Cannot load default config file: No such file: (null)`
-
-I think `dcv` needs to go in PATH and not LD_LIBRARY_PATH ?
+1.2.20 has been released https://github.com/lsp-plugins/lsp-plugins/releases/tag/1.2.20

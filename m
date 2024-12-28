@@ -1,37 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "r6t" <r6t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grayjay: init at 5
-Date: Sat, 28 Dec 2024 18:34:15 +0000
-Message-ID: <368427.c2564398506@nixpkgs.nixlore.dev>
-In-Reply-To: <368427@nixpkgs.nixlore.dev>
-References: <368427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cht-sh: add fish shell support with completions
+Date: Sat, 28 Dec 2024 19:30:50 +0000
+Message-ID: <368406.rc1898977388@nixpkgs.nixlore.dev>
+In-Reply-To: <368406.rc1898529866@nixpkgs.nixlore.dev>
+References: <368406@nixpkgs.nixlore.dev> <368406.rc1898529866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427#issuecomment-2564398506
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368406#discussion_r1898977388
+X-GitHub-Login: r6t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the fetcher is currently failing due to an issue with one of the submodules. I'm bumping into https://github.com/git-lfs/git-lfs/issues/5511: https://gitlab.futo.org/videostreaming/JustCef/-/tree/master/prebuilt?ref_type=heads
+> diff --git a/pkgs/by-name/ch/cht-sh/package.nix b/pkgs/by-name/ch/cht-sh/package.nix
+> @@ -30,9 +30,11 @@ stdenv.mkDerivation {
+> [...]
+>  
+>      # install shell completion files
+> -    mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions
+> +    mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions $out/share/fish/{vendor_completions.d,vendor_functions.d}
+>      mv share/bash_completion.txt $out/share/bash-completion/completions/cht.sh
+>      cp share/zsh.txt $out/share/zsh/site-functions/_cht
+> +    sed 's/function cheat.sh/function cht.sh/' share/fish.txt > $out/share/fish/vendor_functions.d/cht.sh.fish
+> +    echo "complete -c cht.sh -xa '(curl -s cheat.sh/:list)'" > $out/share/fish/vendor_completions.d/cht.sh.fish
 
-```log
-Grayjay.Desktop> remote: Enumerating objects: 38, done.
-Grayjay.Desktop> remote: Counting objects: 100% (38/38), done.
-Grayjay.Desktop> remote: Compressing objects: 100% (20/20), done.
-Grayjay.Desktop> remote: Total 20 (delta 15), reused 5 (delta 0), pack-reused 0 (from 0)
-Grayjay.Desktop> Unpacking objects: 100% (20/20), 1.99 KiB | 290.00 KiB/s, done.
-Grayjay.Desktop> From https://gitlab.futo.org/videostreaming/JustCef
-Grayjay.Desktop>  * branch            56f844fee7b8d26becbf94d4701e40ba7cd280d5 -> FETCH_HEAD
-Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
-Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
-Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
-Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
-Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
-Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
-Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
-Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
-Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
-Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
-```
-
-I've contacted upstream; I'll keep you posted on any responses I might get.
+I've reworked this to no longer modify the upstream file being pulled in.

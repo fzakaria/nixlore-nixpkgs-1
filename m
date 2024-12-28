@@ -1,21 +1,15 @@
-From: "reinthal" <reinthal@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix read out of range on aarch64 16k pages builds
-Date: Sat, 28 Dec 2024 10:13:45 +0000
-Message-ID: <365364.c2564288160@nixpkgs.nixlore.dev>
-In-Reply-To: <365364@nixpkgs.nixlore.dev>
-References: <365364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glances: fix traceback on startup, fix test_105_network_plugin_method failing on aarch64-linux
+Date: Sat, 28 Dec 2024 16:07:21 +0000
+Message-ID: <365414.c2564370134@nixpkgs.nixlore.dev>
+In-Reply-To: <365414@nixpkgs.nixlore.dev>
+References: <365414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365364#issuecomment-2564288160
-X-GitHub-Login: reinthal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365414#issuecomment-2564370134
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sayidabyan For brave (and any other chromium based browser) you can still bypass this option using the following command when launching the app from commandline
-
-```bash
-brave --js-flags=--no-decommit-pooled-pages
-```
-
-see this discussion https://github.com/tpwrules/nixos-apple-silicon/pull/259
+Upstreamed in v4.3.0+

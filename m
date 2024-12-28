@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixi: 0.38.0 -> 0.39.4
-Date: Sat, 28 Dec 2024 04:29:18 +0000
-Message-ID: <366788.c2564171029@nixpkgs.nixlore.dev>
-In-Reply-To: <366788@nixpkgs.nixlore.dev>
-References: <366788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] thorium: init at 126.0.6478.231
+Date: Sat, 28 Dec 2024 06:23:30 +0000
+Message-ID: <366956.rc1898841678@nixpkgs.nixlore.dev>
+In-Reply-To: <366956.rc1896904414@nixpkgs.nixlore.dev>
+References: <366956@nixpkgs.nixlore.dev> <366956.rc1896904414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366788#issuecomment-2564171029
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366956#discussion_r1898841678
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/th/thorium/package.nix b/pkgs/by-name/th/thorium/package.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  stdenv,
+> +  fetchurl,
+> +  undmg,
+> +  lib,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5017
+@quinneden Is this marked as resolved by accident? There seems no further changes uploaded nor comments explaining the decision.

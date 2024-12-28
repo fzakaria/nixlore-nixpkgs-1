@@ -1,37 +1,18 @@
-From: "Youwen Wu" <youwenw@gmail.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rdrview: add update script
-Date: Sat, 28 Dec 2024 12:14:22 +0000
-Message-ID: <368800.patch.2b7e55c396ee@nixpkgs.nixlore.dev>
-In-Reply-To: <368800@nixpkgs.nixlore.dev>
-References: <368800@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.llvm.libc
+Date: Sat, 28 Dec 2024 12:16:53 +0000
+Message-ID: <368672.c2564311172@nixpkgs.nixlore.dev>
+In-Reply-To: <368672@nixpkgs.nixlore.dev>
+References: <368672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368800/commits/2b7e55c396ee90cb4e8a46dfa9111b21c2fabd2e
-X-GitHub-Login: youwen5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672#issuecomment-2564311172
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rd/rdrview/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+fyi: be aware that the merged staging next bumped gcc13 to gcc14. If i saw it correctly when trying to address it at https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-2558746557 the failure was then building the stage1 compiler (which is compiled by gcc).
 
-diff --git a/pkgs/by-name/rd/rdrview/package.nix b/pkgs/by-name/rd/rdrview/package.nix
-index 5a45d695d60e..ad50b473490a 100644
---- a/pkgs/by-name/rd/rdrview/package.nix
-+++ b/pkgs/by-name/rd/rdrview/package.nix
-@@ -6,6 +6,7 @@
-   curl,
-   libseccomp,
-   installShellFiles,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -42,4 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with maintainers; [ djanatyn ];
-     mainProgram = "rdrview";
-   };
-+
-+  passthru.updateScript = nix-update-script { };
- })
+https://github.com/NixOS/nixpkgs/pull/367695 does an overall bump and with that the observed error was not existing for me.
+So possibly a good invest is to work on those improvements if there is none super into the old version

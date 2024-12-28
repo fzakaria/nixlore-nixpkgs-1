@@ -1,12 +1,12 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
-Date: Sat, 28 Dec 2024 06:56:37 +0000
-Message-ID: <368656.rc1898852399@nixpkgs.nixlore.dev>
-In-Reply-To: <368656.rc1898783690@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev> <368656.rc1898783690@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 06:57:52 +0000
+Message-ID: <368656.rc1898852819@nixpkgs.nixlore.dev>
+In-Reply-To: <368656.rc1898784256@nixpkgs.nixlore.dev>
+References: <368656@nixpkgs.nixlore.dev> <368656.rc1898784256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898852399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898852819
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/.github/ISSUE_TEMPLATE/backport_request.yml b/.github/ISSUE_TEMPLATE/backport_request.yml
 > @@ -0,0 +1,111 @@
 > [...]
+> +  - type: "checkboxes"
+> +    id: "sanity-check"
 > +    attributes:
-> +      label: "Notify Maintainers"
+> +      label: "I assert that this issue is relevant for Nixpkgs"
 > +      description: |
-> +        Please mention the people who are in the `meta.maintainers` list of the offending package. This is done by prefixing the person's username with an '@' character. You can quickly go to the `meta` attribute set of a package by searching for it on the [NixOS Package Search](https://search.nixos.org/packages) and clicking the "📦 Source" button.
-> +
-> +        Please note that the maintainer attribute name does not always match the maintainer's GitHub username. If that occurs, try looking in [`maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) for the maintainer attribute name, and checking if the maintainer has a listed GitHub username.
-> +
-> +        If in doubt, check `git blame` for whoever last touched the package. Please add the mentions above the `---` characters.
+> +        This bug tracker is for actionable issues that have not [already been resolved](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport). Please ensure that this bug report is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+backport), and that you have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it while communicating in any NixOS space.
+> +      options:
+> +        - label: "I assert that this backport does not yet exist in an open pull request."
 
-Wow. Yes, I'm not sure why I didn't think of that. When I was copying that over I assumed someone would have have already thought about s.n.o to add it to the markdown template before, but didn't for a good reason. This is much better.
+I'll check again. Markdown is prohibited on drop-down labels, so I assumed the same was true for checkboxes.

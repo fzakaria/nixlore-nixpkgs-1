@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arpack: use openblas on darwin; fix build; enable eigen
-Date: Sat, 28 Dec 2024 07:11:26 +0000
-Message-ID: <367594.c2564239549@nixpkgs.nixlore.dev>
-In-Reply-To: <367594@nixpkgs.nixlore.dev>
-References: <367594@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dmraid
+Date: Sat, 28 Dec 2024 08:18:04 +0000
+Message-ID: <367926.closed.1735373884@nixpkgs.nixlore.dev>
+In-Reply-To: <367926@nixpkgs.nixlore.dev>
+References: <367926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367594#issuecomment-2564239549
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367926
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build arpack.passthru.tests arpack
+Closed.

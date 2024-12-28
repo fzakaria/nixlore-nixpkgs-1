@@ -1,15 +1,16 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_lsp-plugins_1.2.16_=E2=86=92_1.2.20?=
-Date: Sat, 28 Dec 2024 14:43:05 +0000
-Message-ID: <344972.c2564340695@nixpkgs.nixlore.dev>
-In-Reply-To: <344972@nixpkgs.nixlore.dev>
-References: <344972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beef: init at 0.43.5
+Date: Sat, 28 Dec 2024 19:34:50 +0000
+Message-ID: <344933.c2564414367@nixpkgs.nixlore.dev>
+In-Reply-To: <344933@nixpkgs.nixlore.dev>
+References: <344933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344972#issuecomment-2564340695
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344933#issuecomment-2564414367
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.2.20 has been released https://github.com/lsp-plugins/lsp-plugins/releases/tag/1.2.20
+Rebased and bumped to latest revision
+(haven't disabled the other platforms: the OfBorg logs expired, so I'll wait for the new build to see what went wrong)

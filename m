@@ -1,41 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_006/100]_gegl:_0.4.50_=E2=86=92_0.4.52?=
-Date: Sat, 28 Dec 2024 17:03:56 +0000
-Message-ID: <368864.patch.3f4d0743199e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ananicy-rules-cachyos: 0-unstable-2024-12-17 -> 0-unstable-2024-12-27
+Date: Sat, 28 Dec 2024 17:03:57 +0000
+Message-ID: <368864.patch.8dadf0616b00@nixpkgs.nixlore.dev>
 In-Reply-To: <368864@nixpkgs.nixlore.dev>
 References: <368864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/3f4d0743199e0b31dbf65ee840377e9fc7428399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/8dadf0616b00a78245fb62761f98a44698be8a27
 X-GitHub-Login: IliyanKostov9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gegl/-/compare/GEGL_0_4_50...GEGL_0_4_52
 ---
- pkgs/development/libraries/gegl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
-index dc061e0da1ef..b81cbf65263a 100644
---- a/pkgs/development/libraries/gegl/default.nix
-+++ b/pkgs/development/libraries/gegl/default.nix
-@@ -38,7 +38,7 @@
+diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
+index 6b6d43f5233b..8479675f0be1 100644
+--- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
++++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gegl";
--  version = "0.4.50";
-+  version = "0.4.52";
+ stdenvNoCC.mkDerivation {
+   pname = "ananicy-rules-cachyos";
+-  version = "0-unstable-2024-12-17";
++  version = "0-unstable-2024-12-27";
  
-   outputs = [
-     "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor finalAttrs.version}/gegl-${finalAttrs.version}.tar.xz";
--    hash = "sha256-YISWmwbuhspxFCEzdz8n4T8C5aaiLCz85FLsqt23kME=";
-+    hash = "sha256-yiEqD8PgRIxQWMUcpqDTD9+wKXHyHyiCDaK0kBOWAAo=";
+   src = fetchFromGitHub {
+     owner = "CachyOS";
+     repo = "ananicy-rules";
+-    rev = "c942e9a4a606a27fda4aff5754dd2e397ea5d310";
+-    hash = "sha256-4qbvXaGh6zcTwn2dKbVZSfbroBQ9xh02FCq/0t/8sjY=";
++    rev = "8e8452c210f005e409f6b1eddbb2907e8db0a6d3";
++    hash = "sha256-73MltJrKlTvj+ijjhbNQsxGl05KGx+jioSrFGA6IdxE=";
    };
  
-   nativeBuildInputs = [
+   dontConfigure = true;

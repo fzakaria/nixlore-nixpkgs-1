@@ -1,8 +1,8 @@
 From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuild: support `doas`
-Date: Sat, 28 Dec 2024 10:26:58 +0000
-Message-ID: <366527.closed.1735381618@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 10:27:18 +0000
+Message-ID: <366527.closed.1735381638@nixpkgs.nixlore.dev>
 In-Reply-To: <366527@nixpkgs.nixlore.dev>
 References: <366527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

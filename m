@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: fix build
-Date: Sat, 28 Dec 2024 12:42:19 +0000
-Message-ID: <368507.merged.1735389739@nixpkgs.nixlore.dev>
-In-Reply-To: <368507@nixpkgs.nixlore.dev>
-References: <368507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libskk: fix build
+Date: Sat, 28 Dec 2024 12:52:35 +0000
+Message-ID: <368546.c2564318140@nixpkgs.nixlore.dev>
+In-Reply-To: <368546@nixpkgs.nixlore.dev>
+References: <368546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368507
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368546#issuecomment-2564318140
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e10a1750ee6eb15824d199cc22acb6a03f6173d6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5020

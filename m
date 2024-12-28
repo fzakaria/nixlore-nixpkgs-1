@@ -1,45 +1,29 @@
-From: "Saturn745" <gitcommits.8lvon@passinbox.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.34.1 -> 0.35.1
-Date: Sat, 28 Dec 2024 23:08:08 +0000
-Message-ID: <368945.patch.15d38c4c5fc2@nixpkgs.nixlore.dev>
-In-Reply-To: <368945@nixpkgs.nixlore.dev>
-References: <368945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireguard-networkd: fix loading pre shared keys for peers without a custom name
+Date: Sat, 28 Dec 2024 23:09:43 +0000
+Message-ID: <368684.rc1899033291@nixpkgs.nixlore.dev>
+In-Reply-To: <368684.rc1898946235@nixpkgs.nixlore.dev>
+References: <368684@nixpkgs.nixlore.dev> <368684.rc1898946235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368945/commits/15d38c4c5fc2ea9af0228b6bd32543e786fb3dba
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368684#discussion_r1899033291
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.34.1...0.35.1
+> diff --git a/nixos/modules/services/networking/wireguard-networkd.nix b/nixos/modules/services/networking/wireguard-networkd.nix
+> @@ -22,14 +22,16 @@ let
+> [...]
+> -  inherit (lib.strings) hasInfix;
+> +  inherit (lib.strings) hasInfix replaceStrings;
+>    inherit (lib.trivial) flip pipe;
+>  
+>    removeNulls = filterAttrs (_: v: v != null);
+>  
+> -  privateKeyCredential = interfaceName: "wireguard-${interfaceName}-private-key";
+> +  escapeCredentialName = input: replaceStrings [ "\\" ] [ "_" ] input;
 
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.35.1
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've spent a few hours debugging systemd, there are two sites ([in `config_parse_load_credential`](https://github.com/systemd/systemd/blob/80797bbb919b3ccde4e51b349f3ca70c1157053e/src/core/load-fragment.c#L4883) and [in `exec_context_deserialize`](https://github.com/systemd/systemd/blob/80797bbb919b3ccde4e51b349f3ca70c1157053e/src/core/execute-serialize.c#L3769), which get invoked in that order) that would need an additional flag (probably [`EXTRACT_RETAIN_ESCAPE`](https://github.com/systemd/systemd/blob/80797bbb919b3ccde4e51b349f3ca70c1157053e/src/basic/extract-word.h#L14)) to not treat substrings starting with a `\` in credential names as escape sequences. With this modification c1eb3b68f8fdbc5e5f17fe9ef069206d4d5ad422 could be dropped.
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index b2bb6c396000..f414b1a3f8d9 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.34.1";
-+  version = "0.35.1";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     rev = "v${version}";
--    hash = "sha256-UQ91Xjw7RTtTMCrCKyv8tk08hhgyXbjG+QKuVjNk4kM=";
-+    hash = "sha256-PgJm0+HqJMdDjbX+9a86BmicArJCiegf4n7A1sHNQ0Y=";
-   };
- 
--  vendorHash = "sha256-8ML6s+XPhciYHhWfUOQqgN2XSSqgZ9ULZ6+arWgQjMY=";
-+  vendorHash = "sha256-CgfZZOiFDLf6vCbzovpwzt7FlO9BnzNSdR8e5U+xCDQ=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+I'm planning to submit a patch, it is not clear if supporting this is even wanted however.

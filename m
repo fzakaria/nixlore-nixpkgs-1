@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
-Date: Sat, 28 Dec 2024 18:27:18 +0000
-Message-ID: <368843.c2564397109@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 18:27:27 +0000
+Message-ID: <368843.c2564397140@nixpkgs.nixlore.dev>
 In-Reply-To: <368843@nixpkgs.nixlore.dev>
 References: <368843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564397109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564397140
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `x86_64-darwin`
+### `aarch64-darwin`
 
   :fast_forward: 16 packages marked as broken and skipped:
 

@@ -1,19 +1,16 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gqlgenc: 0.27.4 -> 0.30.2
-Date: Sat, 28 Dec 2024 18:46:52 +0000
-Message-ID: <368844.r2524782470@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 18:46:56 +0000
+Message-ID: <368844.c2564401475@nixpkgs.nixlore.dev>
 In-Reply-To: <368844@nixpkgs.nixlore.dev>
 References: <368844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368844#pullrequestreview-2524782470
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368844#issuecomment-2564401475
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Scriptkiddi <Scriptkiddi@users.noreply.github.com>
+@Scriptkiddi merge not permitted (#305350): 
+github id: 3598650 is not a package maintainer, valid maintainers are: wattmto

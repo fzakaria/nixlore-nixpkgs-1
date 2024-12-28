@@ -1,10 +1,10 @@
 From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: libdbiDrivers
-Date: Sat, 28 Dec 2024 00:25:16 +0000
-Message-ID: <368679@nixpkgs.nixlore.dev>
+Subject: Build failure: zsync
+Date: Sat, 28 Dec 2024 00:37:26 +0000
+Message-ID: <368680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368680
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Steps to reproduce the behavior:
 
-1. build *libdbiDrivers*
+1. build *zsync*
 
 ## Build log
 
 Build Log
 ```
-error: builder for '/nix/store/0wga4r6v1h5ykciq8ldl3g8w1n26dvw0-libdbi-drivers-0.9.0.drv' failed with exit code 2;
+error: builder for '/nix/store/rsvzh1sz4ln7j4jvj0p2g04kh8xmv384-zsync-0.6.2.drv' failed with exit code 2;
        last 25 log lines:
-       > Making all in db2
-       > make[3]: Entering directory '/build/libdbi-drivers-0.9.0/drivers/db2'
-       > make[3]: Nothing to be done for 'all'.
-       > make[3]: Leaving directory '/build/libdbi-drivers-0.9.0/drivers/db2'
-       > make[3]: Entering directory '/build/libdbi-drivers-0.9.0/drivers'
-       > make[3]: Nothing to be done for 'all-am'.
-       > make[3]: Leaving directory '/build/libdbi-drivers-0.9.0/drivers'
-       > make[2]: Leaving directory '/build/libdbi-drivers-0.9.0/drivers'
-       > Making all in tests
-       > make[2]: Entering directory '/build/libdbi-drivers-0.9.0/tests'
-       > Making all in cgreen
-       > make[3]: Entering directory '/build/libdbi-drivers-0.9.0/tests/cgreen'
-       > gcc -DHAVE_CONFIG_H -I. -I../.. -Iinclude    -std=gnu99  -c -o unit.o `test -f 'src/unit.c' || echo './'`src/unit.c
-       > src/unit.c: In function 'wait_for_child_process':
-       > src/unit.c:229:5: error: implicit declaration of function 'wait'; did you mean 'want'? [-Wimplicit-function-declaration]
-       >   229 |     wait(&status);
-       >       |     ^~~~
-       >       |     want
-       > make[3]: *** [Makefile:360: unit.o] Error 1
-       > make[3]: Leaving directory '/build/libdbi-drivers-0.9.0/tests/cgreen'
-       > make[2]: *** [Makefile:443: all-recursive] Error 1
-       > make[2]: Leaving directory '/build/libdbi-drivers-0.9.0/tests'
-       > make[1]: *** [Makefile:380: all-recursive] Error 1
-       > make[1]: Leaving directory '/build/libdbi-drivers-0.9.0'
-       > make: *** [Makefile:309: all] Error 2
-       For full logs, run 'nix log /nix/store/0wga4r6v1h5ykciq8ldl3g8w1n26dvw0-libdbi-drivers-0.9.0.drv'.
+       > zsync.c:928:42: warning: comparison of integer expressions of different signedness: 'off_t' {aka 'long int'} and 'uLong' {aka 'long unsigned int'} [-Wsign-compare]
+       >   928 |     if (zr->strm.total_in == 0 || offset != zr->strm.total_in) {
+       >       |                                          ^~
+       > zsync.c:930:43: error: passing argument 4 of 'zsync_configure_zstream_for_zdata' from incompatible pointer type [-Wincompatible-pointer-types]
+       >   930 |                                           &(zr->outoffset));
+       >       |                                           ^~~~~~~~~~~~~~~~
+       >       |                                           |
+       >       |                                           off_t * {aka long int *}
+       > zsync.c:771:65: note: expected 'long long int *' but argument is of type 'off_t *' {aka 'long int *'}
+       >   771 |                                        long zoffset, long long *poutoffset) {
+       >       |                                                      ~~~~~~~~~~~^~~~~~~~~~
+       > zsync.c:942:26: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+       >   942 |         zr->strm.next_in = buf;
+       >       |                          ^
+       > zsync.c:954:17: warning: this statement may fall through [-Wimplicit-fallthrough=]
+       >   954 |             eoz = 1;
+       >       |             ~~~~^~~
+       > zsync.c:955:9: note: here
+       >   955 |         case Z_BUF_ERROR:
+       >       |         ^~~~
+       > make[2]: *** [Makefile:244: zsync.o] Error 1
+       > make[2]: Leaving directory '/build/zsync-0.6.2/libzsync'
+       > make[1]: *** [Makefile:434: all-recursive] Error 1
+       > make[1]: Leaving directory '/build/zsync-0.6.2'
+       > make: *** [Makefile:279: all] Error 2
+       For full logs, run 'nix log /nix/store/rsvzh1sz4ln7j4jvj0p2g04kh8xmv384-zsync-0.6.2.drv'.
 ```
 ## Additional context
 
-Found while compiling gnucash.
+Found while compiling quickemu.
 
 ## Metadata
 
@@ -63,7 +63,8 @@ Found while compiling gnucash.
 
 ## Notify maintainers
 
-@nevivurn (Pinging from gnucash maintainers)
+@viric
+@FedX-sudo @flexiondotorg (From quickemu maintainers)
 
 ---
 
@@ -77,4 +78,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/368679
+GitHub: https://github.com/NixOS/nixpkgs/issues/368680

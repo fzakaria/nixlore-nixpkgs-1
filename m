@@ -1,68 +1,42 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/65] uasm: 2.56.2 -> 2.57
-Date: Sat, 28 Dec 2024 23:19:00 +0000
-Message-ID: <368949.patch.64543f6931c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/65] home-assistant-custom-lovelace-modules.hourly-weather: 6.4.0 -> 6.5.0
+Date: Sat, 28 Dec 2024 23:19:01 +0000
+Message-ID: <368949.patch.0bfb93d2c17a@nixpkgs.nixlore.dev>
 In-Reply-To: <368949@nixpkgs.nixlore.dev>
 References: <368949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/64543f6931c72d967bff3de3596d76992fc35e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/0bfb93d2c17a9fea260c1360c497543d5435f623
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ua/uasm/package.nix | 26 +++++++++-----------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+ .../custom-lovelace-modules/hourly-weather/package.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ua/uasm/package.nix b/pkgs/by-name/ua/uasm/package.nix
-index 2477abf981cc..70fff1e01afb 100644
---- a/pkgs/by-name/ua/uasm/package.nix
-+++ b/pkgs/by-name/ua/uasm/package.nix
-@@ -2,36 +2,28 @@
-   lib,
-   gcc13Stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   testers,
-   uasm,
- }:
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
+index 0595fa25ed88..6fa7612fa6b0 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
+@@ -6,16 +6,16 @@
  
- gcc13Stdenv.mkDerivation rec {
-   pname = "uasm";
--  version = "2.56.2";
-+  version = "2.57";
+ buildNpmPackage rec {
+   pname = "hourly-weather";
+-  version = "6.4.0";
++  version = "6.5.0";
  
    src = fetchFromGitHub {
-     owner = "Terraspace";
--    repo = pname;
--    # Specifying only the tag results in the following error during download:
--    # the given path has multiple possibilities: #<Git::Ref:0x00007f618689c378>, #<Git::Ref:0x00007f618689c1e8>
--    # Probably because upstream has both a tag and a branch with the same name
--    rev = "refs/tags/v${version}";
--    hash = "sha256-QiRBscY6zefeLDDVhS/+j9yIJ+5QhgkDQh1CLl/CslM=";
-+    repo = "uasm";
-+    tag = "v${version}r";
-+    hash = "sha256-HaiK2ogE71zwgfhWL7fesMrNZYnh8TV/kE3ZIS0l85w=";
+     owner = "decompil3d";
+     repo = "lovelace-hourly-weather";
+     rev = version;
+-    hash = "sha256-Aaeo3dL7N2vRTQU6bEj+jfxUAclI+8ROAUuF0PeOdw8=";
++    hash = "sha256-cXAZ+cSTZd7NbnL7FKbkbRvrCStvzsurCOo8YvGwyDo=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "fix-v2_55-compilation-on-macos.patch";
--      url = "https://github.com/Terraspace/UASM/commit/b50c430cc3083c7f32e288a9f64fe1cafb03091d.patch";
--      sha256 = "sha256-FGFB282LSEKtGD1cIRH+Qi5bye5Gx4xb0Ty4J03xjCU";
--    })
--  ];
--
-   enableParallelBuilding = true;
+-  npmDepsHash = "sha256-unTZvllmfEBXWgEbObJWMPpEJzgrihKKK1eMREWpbVE=";
++  npmDepsHash = "sha256-sChIXVP9yWUJjd2dzvw4GCvYJ2P+VAJGpydzT5mHqfI=";
  
--  makefile = if gcc13Stdenv.hostPlatform.isDarwin then "ClangOSX64.mak" else "gccLinux64.mak";
-+  makefile =
-+    if gcc13Stdenv.hostPlatform.isDarwin then
-+      "Makefile-OSX-Clang-64.mak"
-+    else
-+      "Makefile-Linux-GCC-64.mak";
- 
-   makeFlags = [ "CC=${gcc13Stdenv.cc.targetPrefix}cc" ];
+   env.CYPRESS_INSTALL_BINARY = "0";
  

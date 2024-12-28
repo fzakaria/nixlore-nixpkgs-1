@@ -1,35 +1,51 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift: source darwin-sdk-setup.bash
-Date: Sat, 28 Dec 2024 22:14:10 +0000
-Message-ID: <368937.patch.0d30c0a2e5fb@nixpkgs.nixlore.dev>
-In-Reply-To: <368937@nixpkgs.nixlore.dev>
-References: <368937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ecm: 7.0.4 -> 7.0.6
+Date: Sat, 28 Dec 2024 22:22:31 +0000
+Message-ID: <368938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368937/commits/0d30c0a2e5fbdc2f59d580f5964f112248898098
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368938
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes builds using xcbuild that redefine SDKROOT in the xcbuild wrapper.
-SDKROOT will be set using the same logic that other wrappers use.
+INRIA seems to have moved from gforge to gitlab, so sources have been updated.
 
-(cherry picked from commit c578c48b7f0bdecaf6c6eb6cef4678f2223b29a9)
+I also updated the license which was changed to gpl3 sometime ago.
+
+Fixes #368655.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/swift/wrapper/wrapper.sh | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-index 3079bb182b1a..bb9c07a5b444 100644
---- a/pkgs/development/compilers/swift/wrapper/wrapper.sh
-+++ b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-@@ -12,6 +12,8 @@ cc_wrapper="${NIX_CC:-@default_cc_wrapper@}"
- 
- source $cc_wrapper/nix-support/utils.bash
- 
-+source $cc_wrapper/nix-support/darwin-sdk-setup.bash
-+
- expandResponseParams "$@"
- 
- # Check if we should wrap this Swift invocation at all, and how. Specifically,
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368938
+base-commit: 3be90b9f3ac249c7fad58d9a6c89eff708223394

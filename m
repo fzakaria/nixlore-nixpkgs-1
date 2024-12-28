@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ligolo-ng: 0.7.3 -> 0.7.4
-Date: Sat, 28 Dec 2024 01:42:37 +0000
-Message-ID: <368700.patch.8572ab808f05@nixpkgs.nixlore.dev>
-In-Reply-To: <368700@nixpkgs.nixlore.dev>
-References: <368700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: fix runtime version detection error
+Date: Sat, 28 Dec 2024 01:43:32 +0000
+Message-ID: <368677.rc1898772896@nixpkgs.nixlore.dev>
+In-Reply-To: <368677.rc1898772649@nixpkgs.nixlore.dev>
+References: <368677@nixpkgs.nixlore.dev> <368677.rc1898772649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368700/commits/8572ab808f05ebdb0cfed1766f4475fbd9f27f49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368677#discussion_r1898772896
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/ligolo-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+> @@ -39,6 +39,14 @@ vimUtils.buildVimPlugin {
+> [...]
+> +  patches = [
+> +    (builtins.toFile "force-version.patch" (
+> +      builtins.replaceStrings [ "@tag@" ] [ "${src.tag}" ] (
+> +        builtins.readFile ./force-version.patch.template
+> +      )
+> +    ))
+> +  ];
+> +
 
-diff --git a/pkgs/by-name/li/ligolo-ng/package.nix b/pkgs/by-name/li/ligolo-ng/package.nix
-index 70e132b2915e..53c3d5383de8 100644
---- a/pkgs/by-name/li/ligolo-ng/package.nix
-+++ b/pkgs/by-name/li/ligolo-ng/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "ligolo-ng";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "tnpitsecurity";
-     repo = "ligolo-ng";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rngV3/fziDaJoe5WJFR8gOVBhf6emAJL+UFRWKdOfh8=";
-+    hash = "sha256-Qsz7eRy+gkmw+ORNlrtstiKjH6Cj6v76GDH3cQ/HoiU=";
-   };
- 
-   vendorHash = "sha256-v6lHY3s1TJh8u4JaTa9kcCj+1pl01zckvTVeLk8TZ+w=";
+Neat, didn't knew that function

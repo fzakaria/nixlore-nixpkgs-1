@@ -1,34 +1,23 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lucenepp: fix build with boost 1.85.0
-Date: Sat, 28 Dec 2024 07:11:54 +0000
-Message-ID: <368744.patch.1e6e7d9ff66c@nixpkgs.nixlore.dev>
-In-Reply-To: <368744@nixpkgs.nixlore.dev>
-References: <368744@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ruby-grpc:_Only_apply_the_GCC_14_patch_if_it?= =?utf-8?q?=E2=80=99s_not_upstream?=
+Date: Sat, 28 Dec 2024 07:12:33 +0000
+Message-ID: <368732.rc1898854662@nixpkgs.nixlore.dev>
+In-Reply-To: <368732.rc1898842434@nixpkgs.nixlore.dev>
+References: <368732@nixpkgs.nixlore.dev> <368732.rc1898842434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368744/commits/1e6e7d9ff66ce5b4781178e7bd8fa44434716e47
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368732#discussion_r1898854662
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lucenepp/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -409,14 +409,14 @@ in
+>      hardeningDisable = [ "format" ];
+>      env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+>      patches = [
+> -      (fetchpatch {
+> +      (lib.optional (lib.versionOlder attrs.version "1.65.0") (fetchpatch {
 
-diff --git a/pkgs/by-name/lu/lucenepp/package.nix b/pkgs/by-name/lu/lucenepp/package.nix
-index 59e8a2828c35..5e9688571ce7 100644
---- a/pkgs/by-name/lu/lucenepp/package.nix
-+++ b/pkgs/by-name/lu/lucenepp/package.nix
-@@ -40,6 +40,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/luceneplusplus/LucenePlusPlus/commit/bc436842227aea561b68c6ae89fbd1fdefcac7b3.patch";
-       sha256 = "sha256-/S7tFZ4ht5p0cv036xF2NKZQwExbPaGINyWZiUg/lS4=";
-     })
-+    (fetchpatch {
-+      name = "fix-build-with-boost-1_85_0.patch";
-+      url = "https://github.com/luceneplusplus/LucenePlusPlus/commit/76dc90f2b65d81be018c499714ff11e121ba5585.patch";
-+      sha256 = "sha256-SNAngHwy7yxvly8d6u1LcPsM6NYVx3FrFiSHLmkqY6Q=";
-+    })
-   ];
- 
-   # Don't use the built in gtest - but the nixpkgs one requires C++14.
+No, it isn’t, but I don’t know which version cutoff to use for that one. BoringSSL was updated four times in the relevant range (v1.64.0-pre1\~41, v1.65.0-pre1\~90, v1.66.0-pre1\~18, v1.67.0-pre1\~7).

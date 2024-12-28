@@ -1,61 +1,27 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.96.0 -> 1.96.2
-Date: Sat, 28 Dec 2024 19:12:37 +0000
-Message-ID: <368895.patch.6d7746e3f0e0@nixpkgs.nixlore.dev>
-In-Reply-To: <368895@nixpkgs.nixlore.dev>
-References: <368895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] justbuild: 1.3.2 -> 1.4.1
+Date: Sat, 28 Dec 2024 19:12:43 +0000
+Message-ID: <368892.rc1898975026@nixpkgs.nixlore.dev>
+In-Reply-To: <368892.patch.574fc453f287@nixpkgs.nixlore.dev>
+References: <368892@nixpkgs.nixlore.dev> <368892.patch.574fc453f287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368895/commits/6d7746e3f0e04adfdbdd5d8788ec475236d88af7
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368892#discussion_r1898975026
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
+> @@ -33,23 +33,23 @@ let
+> [...]
+>    pname = "justbuild";
+> -  version = "1.3.2";
+> +  version = "1.4.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "just-buildsystem";
+>      repo = "justbuild";
+>      rev = "refs/tags/v${version}";
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index f8a526927186..704039d7769b 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -36,22 +36,22 @@ let
- 
-   sha256 =
-     {
--      x86_64-linux = "07bnp0ywrpcpfqmr6h3adsv1gwng4fiyf2dqpj8g4dbwkgakalzk";
--      x86_64-darwin = "1k5wmhnr8dr3f76f65agkn2igzbi40qqz3df7fai1gk1ichsw0s2";
--      aarch64-linux = "0s8s5x3vhs3rv4kj86irprzp1pprx1npyv0sbgvd821h3bh6s6k9";
--      aarch64-darwin = "1li4s74lqj5qr4w2biz29r88dx741a85v5s3mfxxqvnlhi7rkmx5";
--      armv7l-linux = "028g7f7fhvni7kn2kvpn7q1n66r03jr8maxkxihwsxr0xh6srca0";
-+      x86_64-linux = "12606f4b6drp9gnb2y6q8b9zd1q7pjqg4ikjsfz47wgsi4009096";
-+      x86_64-darwin = "18hj3n81ja0kj4l4l1v2s3ahgagl9p7bv0zzmj710vqpr3k3h2p8";
-+      aarch64-linux = "03k92827lvb7rnavpii1kx0z3rpxsmbv21rdi06w5agpk4l3xs9k";
-+      aarch64-darwin = "08x5gv338yf1by04djvykjwnlifffb1bfbqr6vnxshcy9r30n925";
-+      armv7l-linux = "05cchap0r3vxfa32i3di838kj6wyrsm2qcga0gcl2aa27c86cn3c";
-     }
-     .${system} or throwSystem;
- in
- callPackage ./generic.nix rec {
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.96.0";
-+  version = "1.96.2";
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "138f619c86f1199955d53b4166bef66ef252935c";
-+  rev = "fabdb6a30b49f79a7aba0f2ad9df9b399473380f";
- 
-   executableName = "code" + lib.optionalString isInsiders "-insiders";
-   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
-@@ -75,7 +75,7 @@ callPackage ./generic.nix rec {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      sha256 = "1kjivqnc0abrnqjn9dw2l612z7qra7y2fvxxrallsrqmqiibzcdk";
-+      sha256 = "1gbjxmmi800mdslr7yys04fw160crjg0v8bjhcshk6w6fdz39wp1";
-     };
-     stdenv = stdenvNoCC;
-   };
+`tag = "v${version}";`

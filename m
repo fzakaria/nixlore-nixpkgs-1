@@ -1,37 +1,46 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fcitx5: fix quickphrase
-Date: Sat, 28 Dec 2024 07:11:16 +0000
-Message-ID: <368743.patch.6975dea4d3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <368743@nixpkgs.nixlore.dev>
-References: <368743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lucenepp: fix build with boost 1.85.0
+Date: Sat, 28 Dec 2024 07:11:53 +0000
+Message-ID: <368744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368743/commits/6975dea4d3c862cf71f61eed9ef8d1e126b8db61
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368744
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/input-method/fcitx5.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Things done
+https://github.com/luceneplusplus/LucenePlusPlus/pull/203
 
-diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
-index 06b1000c9959..5488b4fa89c6 100644
---- a/nixos/modules/i18n/input-method/fcitx5.nix
-+++ b/nixos/modules/i18n/input-method/fcitx5.nix
-@@ -117,9 +117,11 @@ in
-     i18n.inputMethod.fcitx5.addons =
-       lib.optionals (cfg.quickPhrase != { }) [
-         (pkgs.writeTextDir "share/fcitx5/data/QuickPhrase.mb" (
--          lib.mapAttrsToList (
--            name: value: "${name} ${builtins.replaceStrings [ "\\" "\n" ] [ "\\\\" "\\n" ] value}"
--          ) cfg.quickPhrase
-+          lib.concatStringsSep "\n" (
-+            lib.mapAttrsToList (
-+              name: value: "${name} ${builtins.replaceStrings [ "\\" "\n" ] [ "\\\\" "\\n" ] value}"
-+            ) cfg.quickPhrase
-+          )
-         ))
-       ]
-       ++ lib.optionals (cfg.quickPhraseFiles != { }) [
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368744
+base-commit: 9e09ce2d47c7700b877becef99ce7e27f15604dc

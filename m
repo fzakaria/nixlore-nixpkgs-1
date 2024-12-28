@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrPlugins.markad: 4.2.7 -> 4.2.8
-Date: Sat, 28 Dec 2024 12:50:33 +0000
-Message-ID: <368801.merged.1735390233@nixpkgs.nixlore.dev>
-In-Reply-To: <368801@nixpkgs.nixlore.dev>
-References: <368801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: fix wrong patch for lib/; add missing patch for kde
+Date: Sat, 28 Dec 2024 12:52:34 +0000
+Message-ID: <368754.c2564318139@nixpkgs.nixlore.dev>
+In-Reply-To: <368754@nixpkgs.nixlore.dev>
+References: <368754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368801
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368754#issuecomment-2564318139
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b555eb8d7e7ee090bbfa193371d71629649d9111.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5020

@@ -1,47 +1,108 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doxygen: 1.12.0 -> 1.13.0
-Date: Sat, 28 Dec 2024 16:44:03 +0000
-Message-ID: <368859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doxygen: format
+Date: Sat, 28 Dec 2024 16:44:04 +0000
+Message-ID: <368859.patch.98245d66c0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <368859@nixpkgs.nixlore.dev>
+References: <368859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368859/commits/98245d66c0fc6ee25ad2b58ff3d08a1468f4992a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #368854
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/documentation/doxygen/default.nix   | 52 ++++++++++++-------
+ 1 file changed, 33 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368859
-base-commit: fa31fe175b599fbb328e5b3b78e73bbddabf7d92
+diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+index e3a0f9609c0e..92a81056f32d 100644
+--- a/pkgs/development/tools/documentation/doxygen/default.nix
++++ b/pkgs/development/tools/documentation/doxygen/default.nix
+@@ -1,16 +1,17 @@
+-{ lib
+-, stdenv
+-, cmake
+-, fetchFromGitHub
+-, fetchpatch
+-, python3
+-, flex
+-, bison
+-, qt5
+-, CoreServices
+-, libiconv
+-, spdlog
+-, sqlite
++{
++  lib,
++  stdenv,
++  cmake,
++  fetchFromGitHub,
++  fetchpatch,
++  python3,
++  flex,
++  bison,
++  qt5,
++  CoreServices,
++  libiconv,
++  spdlog,
++  sqlite,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -49,8 +50,19 @@ stdenv.mkDerivation rec {
+     bison
+   ];
+ 
+-  buildInputs = [ libiconv spdlog sqlite ]
+-    ++ lib.optionals (qt5 != null) (with qt5; [ qtbase wrapQtAppsHook ])
++  buildInputs =
++    [
++      libiconv
++      spdlog
++      sqlite
++    ]
++    ++ lib.optionals (qt5 != null) (
++      with qt5;
++      [
++        qtbase
++        wrapQtAppsHook
++      ]
++    )
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ];
+ 
+   cmakeFlags = [
+@@ -60,18 +72,21 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optional (qt5 != null) "-Dbuild_wizard=YES";
+ 
+   # put examples in an output so people/tools can test against them
+-  outputs = [ "out" "examples" ];
++  outputs = [
++    "out"
++    "examples"
++  ];
++
+   postInstall = ''
+     cp -r ../examples $examples
+   '';
+ 
+   meta = {
+     license = lib.licenses.gpl2Plus;
+-    homepage = "https://www.doxygen.nl/";
++    homepage = "https://www.doxygen.nl";
+     changelog = "https://www.doxygen.nl/manual/changelog.html";
+     description = "Source code documentation generator tool";
+     mainProgram = "doxygen";
+-
+     longDescription = ''
+       Doxygen is the de facto standard tool for generating documentation from
+       annotated C++ sources, but it also supports other popular programming
+@@ -81,7 +96,6 @@ stdenv.mkDerivation rec {
+       off-line reference manual (in LaTeX) from a set of documented source
+       files.
+     '';
+-
+     platforms = if qt5 != null then lib.platforms.linux else lib.platforms.unix;
+   };
+ }

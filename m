@@ -1,118 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-compute-runtime-legacy1: init at 24.35.30872.32
-Date: Sat, 28 Dec 2024 15:56:16 +0000
-Message-ID: <368848.patch.264fe7518c75@nixpkgs.nixlore.dev>
-In-Reply-To: <368848@nixpkgs.nixlore.dev>
-References: <368848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.47.0 -> 0.52.0
+Date: Sat, 28 Dec 2024 15:56:41 +0000
+Message-ID: <368604.r2524760179@nixpkgs.nixlore.dev>
+In-Reply-To: <368604@nixpkgs.nixlore.dev>
+References: <368604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368848/commits/264fe7518c75b6c98b069d530c2eaa636aafe546
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368604#pullrequestreview-2524760179
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the latest release track  of the compute runtime that supports
-Gen8, Gen9 and Gen11 GPUs.
----
- .../intel-compute-runtime-legacy1/package.nix | 91 +++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix b/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
-new file mode 100644
-index 000000000000..d72718ba79df
---- /dev/null
-+++ b/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
-@@ -0,0 +1,91 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  intel-gmmlib,
-+  intel-graphics-compiler,
-+  level-zero,
-+  libva,
-+  gitUpdater,
-+}:
-+
-+let
-+  inherit (lib) cmakeBool;
-+in
-+stdenv.mkDerivation rec {
-+  # https://github.com/intel/compute-runtime/blob/master/LEGACY_PLATFORMS.md
-+  pname = "intel-compute-runtime-legacy1";
-+  version = "24.35.30872.32"; # 24.35.30872.x is the last series to support Gen8, Gen9 and Gen11 GPU support
-+
-+  src = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "compute-runtime";
-+    rev = version;
-+    hash = "sha256-POImMopbrhVXuSx2MQ9mwPNKQx7BljyikKhu6M4hZME=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    intel-gmmlib
-+    intel-graphics-compiler
-+    libva
-+    level-zero
-+  ];
-+
-+  cmakeFlags = [
-+    "-DSKIP_UNIT_TESTS=1"
-+    "-DIGC_DIR=${intel-graphics-compiler}"
-+    "-DOCL_ICD_VENDORDIR=${placeholder "out"}/etc/OpenCL/vendors"
-+    # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    (cmakeBool "NEO_LEGACY_PLATFORMS_SUPPORT" true)
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "drivers"
-+  ];
-+
-+  # causes redefinition of _FORTIFY_SOURCE
-+  hardeningDisable = [ "fortify3" ];
-+
-+  postInstall = ''
-+    # Avoid clash with intel-ocl
-+    mv $out/etc/OpenCL/vendors/intel.icd $out/etc/OpenCL/vendors/intel-neo.icd
-+
-+    mkdir -p $drivers/lib
-+    mv -t $drivers/lib $out/lib/libze_intel*
-+  '';
-+
-+  postFixup = ''
-+    patchelf --set-rpath ${
-+      lib.makeLibraryPath [
-+        intel-gmmlib
-+        intel-graphics-compiler
-+        libva
-+        stdenv.cc.cc
-+      ]
-+    } \
-+      $out/lib/intel-opencl/libigdrcl.so
-+  '';
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "24.35.30872.";
-+  };
-+
-+  meta = with lib; {
-+    description = "Intel Graphics Compute Runtime for OpenCL with support for Gen8, Gen9 and Gen11 GPUs.d";
-+    mainProgram = "ocloc";
-+    homepage = "https://github.com/intel/compute-runtime";
-+    changelog = "https://github.com/intel/compute-runtime/releases/tag/${version}";
-+    license = licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ fleaz ];
-+  };
-+}
+LGTM
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>

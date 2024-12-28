@@ -1,41 +1,27 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] threema-desktop: fix build
-Date: Sat, 28 Dec 2024 13:18:34 +0000
-Message-ID: <368813.patch.6e2b069f95de@nixpkgs.nixlore.dev>
-In-Reply-To: <368813@nixpkgs.nixlore.dev>
-References: <368813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
+Date: Sat, 28 Dec 2024 13:22:00 +0000
+Message-ID: <368656.rc1898906388@nixpkgs.nixlore.dev>
+In-Reply-To: <368656.r2524714062@nixpkgs.nixlore.dev>
+References: <368656@nixpkgs.nixlore.dev> <368656.r2524714062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368813/commits/6e2b069f95de7292886d6000db72c9c04ef086b9
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898906388
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The threema-web build fails with nodejs_22, setting it back to
-20 fixes the build.
----
- pkgs/by-name/th/threema-desktop/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/.github/ISSUE_TEMPLATE/01 bug_report.yml b/.github/ISSUE_TEMPLATE/01 bug_report.yml
+> @@ -0,0 +1,159 @@
+> [...]
+> +  - type: "textarea"
+> +    id: "how-to-reproduce"
+> +    attributes:
+> +      label: "Steps to Reproduce"
+> +      description: "Please include a step-by-step guide for reproducing this issue."
+> +      placeholder: |
+> +        1. Ensure you are running Nix on Linux in an ARM machine.
+> +        2. Launch `hello` using the terminal with `nix run nixpkgs#hello`.
 
-diff --git a/pkgs/by-name/th/threema-desktop/package.nix b/pkgs/by-name/th/threema-desktop/package.nix
-index 8125a18a2ae7..a33f60a790c5 100644
---- a/pkgs/by-name/th/threema-desktop/package.nix
-+++ b/pkgs/by-name/th/threema-desktop/package.nix
-@@ -6,6 +6,7 @@
-   copyDesktopItems,
-   makeWrapper,
-   electron,
-+  nodejs_20,
-   python3,
- }:
- 
-@@ -36,6 +37,8 @@ let
-       (python3.withPackages (ps: [ ps.setuptools ])) # Used by gyp
-     ];
- 
-+    nodejs = nodejs_20;
-+
-     patches = [
-       "${electronSrc}/tools/patches/patch-user-agent.patch"
-       "${electronSrc}/tools/patches/patch-looks.patch"
+The placeholder isn't shown unless the textarea is empty, however it's pre-populated with a value already.

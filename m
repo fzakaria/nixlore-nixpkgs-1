@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] zapret: 69.8 -> 69.9
-Date: Sat, 28 Dec 2024 17:03:58 +0000
-Message-ID: <368864.patch.c2aecc842cdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] msgpack-cxx: fix build
+Date: Sat, 28 Dec 2024 17:03:59 +0000
+Message-ID: <368864.patch.e09a0a829e19@nixpkgs.nixlore.dev>
 In-Reply-To: <368864@nixpkgs.nixlore.dev>
 References: <368864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/c2aecc842cdb3d5deb3444dd2f31e9573ac79435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/e09a0a829e195c3e81bad8b3443fd211b87fbabe
 X-GitHub-Login: IliyanKostov9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/za/zapret/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ms/msgpack-cxx/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
-index faa83fd66712..15e48676997f 100644
---- a/pkgs/by-name/za/zapret/package.nix
-+++ b/pkgs/by-name/za/zapret/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/ms/msgpack-cxx/package.nix b/pkgs/by-name/ms/msgpack-cxx/package.nix
+index 73664813612d..2a10fd5de150 100644
+--- a/pkgs/by-name/ms/msgpack-cxx/package.nix
++++ b/pkgs/by-name/ms/msgpack-cxx/package.nix
+@@ -1,9 +1,10 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, boost
+-, zlib
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  boost,
++  zlib,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "zapret";
--  version = "69.8";
-+  version = "69.9";
+@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "bol-van";
-     repo = "zapret";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-5wylVEE1kqZdUxntRvXdLdnRMoZ1QhmdSJaLm5IVHLU=";
-+    hash = "sha256-rpm9v/7twsrImeipz3I7fHUrk98qzkLQ2b4Kz3Rc+GI=";
-   };
+   cmakeFlags = [
+     "-DMSGPACK_BUILD_DOCS=OFF" # docs are not installed even if built
++    "-DMSGPACK_CXX20=ON"
+   ] ++ lib.optional finalAttrs.finalPackage.doCheck "-DMSGPACK_BUILD_TESTS=ON";
  
-   buildInputs = [
+   checkInputs = [

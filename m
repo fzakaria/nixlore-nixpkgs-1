@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-cursor: 0.44.5 -> 0.44.9
-Date: Sat, 28 Dec 2024 09:56:44 +0000
-Message-ID: <368768.patch.de2f15759fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <368768@nixpkgs.nixlore.dev>
-References: <368768@nixpkgs.nixlore.dev>
+Subject: Package request: hashcrack
+Date: Sat, 28 Dec 2024 09:58:37 +0000
+Message-ID: <368769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368768/commits/de2f15759fe59b6583ac20c18ed61d06a11b4c8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368769
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index 339f8ac909ef..9b6aa5918785 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -8,11 +8,11 @@
- }:
- let
-   pname = "cursor";
--  version = "0.44.5";
-+  version = "0.44.9";
-   appKey = "230313mzl4w4u92";
-   src = fetchurl {
--    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.5-build-241220s3ux0e1tv-x86_64.AppImage";
--    hash = "sha256-5IbIsOyJdIzDpxOd+CLe8UdxaocJFJckiZvNSuGXtys=";
-+    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.44.9-build-2412268nc6pfzgo-x86_64.AppImage";
-+    hash = "sha256-DV4Om5eAt7hDDPsyCwhALGhH36YAfvDk5u8Mnlhalsw=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit version pname src; };
- in
+A Python-based wrapper for [Hashcat](https://hashcat.net/hashcat/), offering a simplified menu interface for password cracking tasks. This tool enables users to conduct various attack types through an intuitive, menu-driven interface.
+
+## Metadata
+
+* homepage URL: https://github.com/ente0/hashCrack
+* source URL: https://github.com/ente0/hashCrack
+* license: gpl-3.0
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368769

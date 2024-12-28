@@ -1,45 +1,141 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Xfce updates 2024-12-28
-Date: Sat, 28 Dec 2024 09:53:08 +0000
-Message-ID: <368767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] xfce.catfish: 4.18.0 -> 4.20.0
+Date: Sat, 28 Dec 2024 09:53:09 +0000
+Message-ID: <368767.patch.fd78de769a60@nixpkgs.nixlore.dev>
+In-Reply-To: <368767@nixpkgs.nixlore.dev>
+References: <368767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368767/commits/fd78de769a608aaadea5fce8f02aef8901457c3b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous:
+https://gitlab.xfce.org/apps/catfish/-/compare/catfish-4.18.0...catfish-4.20.0
 
-- #368555
-- #368351
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @NixOS/xfce
-
+* Ported to meson.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368767
-base-commit: c3845606305b0d37a9ead95c702633febb161ede
+ .../xfce/applications/catfish/default.nix     | 78 ++++++++-----------
+ 1 file changed, 33 insertions(+), 45 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/catfish/default.nix b/pkgs/desktops/xfce/applications/catfish/default.nix
+index 5eeec6ccfa1e..4c3bd14bc2a9 100644
+--- a/pkgs/desktops/xfce/applications/catfish/default.nix
++++ b/pkgs/desktops/xfce/applications/catfish/default.nix
+@@ -1,77 +1,65 @@
+ {
++  stdenv,
+   lib,
+   fetchFromGitLab,
+-  gitUpdater,
+-  file,
+-  which,
+-  intltool,
++  desktop-file-utils,
+   gobject-introspection,
+-  findutils,
+-  xdg-utils,
+-  dconf,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook3,
++  glib,
+   gtk3,
+-  python3Packages,
++  python3,
+   xfconf,
+-  wrapGAppsHook3,
++  shared-mime-info,
++  xdg-utils,
++  gitUpdater,
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "catfish";
+-  version = "4.18.0";
++  version = "4.20.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.xfce.org";
+     owner = "apps";
+-    repo = pname;
+-    rev = "${pname}-${version}";
+-    sha256 = "sha256-hfbIgSFn48++eGrJXzhXRxhWkrjgTYsr7BX/n0EXhGo=";
++    repo = "catfish";
++    rev = "catfish-${finalAttrs.version}";
++    hash = "sha256-7ERE6R714OuqTjeNZw3K6HvQTA8OIglG6+8Kiawwzu8=";
+   };
+ 
+   nativeBuildInputs = [
+-    python3Packages.distutils-extra
+-    file
+-    which
+-    intltool
+-    gobject-introspection # for setup hook populating GI_TYPELIB_PATH
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
+     wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
++    glib
+     gtk3
+-    dconf
+-    python3Packages.pyxdg
+-    python3Packages.ptyprocess
+-    python3Packages.pycairo
+-  ];
+-
+-  propagatedBuildInputs = [
+-    python3Packages.dbus-python
+-    python3Packages.pygobject3
+-    python3Packages.pexpect
+-    xdg-utils
+-    findutils
++    (python3.withPackages (p: [
++      p.dbus-python
++      p.pygobject3
++      p.pexpect
++    ]))
+     xfconf
+   ];
+ 
+-  # Explicitly set the prefix dir in "setup.py" because setuptools is
+-  # not using "$out" as the prefix when installing catfish data. In
+-  # particular the variable "__catfish_data_directory__" in
+-  # "catfishconfig.py" is being set to a subdirectory in the python
+-  # path in the store.
+   postPatch = ''
+-    sed -i "/^        if self.root/i\\        self.prefix = \"$out\"" setup.py
++    substituteInPlace catfish/CatfishWindow.py \
++      --replace-fail "/usr/share/mime" "${shared-mime-info}/share/mime"
+   '';
+ 
+-  # Disable check because there is no test in the source distribution
+-  doCheck = false;
+-
+-  dontWrapGApps = true;
+-
+   preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++    # For xdg-mime and xdg-open.
++    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ xdg-utils ]}")
+   '';
+ 
+-  passthru.updateScript = gitUpdater { rev-prefix = "${pname}-"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "catfish-"; };
+ 
+   meta = with lib; {
+     homepage = "https://docs.xfce.org/apps/catfish/start";
+@@ -87,4 +75,4 @@ python3Packages.buildPythonApplication rec {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ ] ++ teams.xfce.members;
+   };
+-}
++})

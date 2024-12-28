@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-cursor: 0.44.5 -> 0.44.9
-Date: Sat, 28 Dec 2024 18:56:04 +0000
-Message-ID: <368768.c2564403528@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 18:56:12 +0000
+Message-ID: <368768.merged.1735412172@nixpkgs.nixlore.dev>
 In-Reply-To: <368768@nixpkgs.nixlore.dev>
 References: <368768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368768#issuecomment-2564403528
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368768
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0913cc6075750c28fcedf4215268e3b508d2add2.

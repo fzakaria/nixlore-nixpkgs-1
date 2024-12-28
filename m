@@ -1,18 +1,14 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.pastedeploy: fix hash
-Date: Sat, 28 Dec 2024 20:15:49 +0000
-Message-ID: <368915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libretro.{mame2016,mupen64plus,np2kai}: fix build on GCC14
+Date: Sat, 28 Dec 2024 20:16:28 +0000
+Message-ID: <368916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368915
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368916
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Fix bad hash I introduced with PR #341434
-
-See https://github.com/NixOS/nixpkgs/pull/341434#pullrequestreview-2508656142
 
 ## Things done
 
@@ -30,7 +26,7 @@ See https://github.com/NixOS/nixpkgs/pull/341434#pullrequestreview-2508656142
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
@@ -45,5 +41,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368915
-base-commit: c5cc311133c2e87cbf776df8b5297022c3c42e08
+GitHub: https://github.com/NixOS/nixpkgs/pull/368916
+base-commit: e965ea329a165ca739403f3c95151f48a002d65f

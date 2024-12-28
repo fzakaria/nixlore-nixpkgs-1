@@ -1,68 +1,58 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] uasm: 2.56.2 -> 2.57
-Date: Sat, 28 Dec 2024 17:04:42 +0000
-Message-ID: <368864.patch.64543f6931c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] ledger: fix build with boost 1.86
+Date: Sat, 28 Dec 2024 17:04:43 +0000
+Message-ID: <368864.patch.a4cfa02a4031@nixpkgs.nixlore.dev>
 In-Reply-To: <368864@nixpkgs.nixlore.dev>
 References: <368864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/64543f6931c72d967bff3de3596d76992fc35e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/a4cfa02a403129dca848684c7f087bf128efe068
 X-GitHub-Login: IliyanKostov9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ua/uasm/package.nix | 26 +++++++++-----------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+ pkgs/by-name/le/ledger/package.nix | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ua/uasm/package.nix b/pkgs/by-name/ua/uasm/package.nix
-index 2477abf981cc..70fff1e01afb 100644
---- a/pkgs/by-name/ua/uasm/package.nix
-+++ b/pkgs/by-name/ua/uasm/package.nix
-@@ -2,36 +2,28 @@
-   lib,
-   gcc13Stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   testers,
-   uasm,
- }:
+diff --git a/pkgs/by-name/le/ledger/package.nix b/pkgs/by-name/le/ledger/package.nix
+index ab98965cae80..447aa17509f3 100644
+--- a/pkgs/by-name/le/ledger/package.nix
++++ b/pkgs/by-name/le/ledger/package.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, boost, gmp, mpfr, libedit, python3, gpgme
++{ stdenv, lib, fetchFromGitHub, fetchpatch2, cmake, boost, gmp, mpfr, libedit, python3, gpgme
+ , installShellFiles, texinfo, gnused, usePython ? false, gpgmeSupport ? false }:
  
- gcc13Stdenv.mkDerivation rec {
-   pname = "uasm";
--  version = "2.56.2";
-+  version = "2.57";
- 
-   src = fetchFromGitHub {
-     owner = "Terraspace";
--    repo = pname;
--    # Specifying only the tag results in the following error during download:
--    # the given path has multiple possibilities: #<Git::Ref:0x00007f618689c378>, #<Git::Ref:0x00007f618689c1e8>
--    # Probably because upstream has both a tag and a branch with the same name
--    rev = "refs/tags/v${version}";
--    hash = "sha256-QiRBscY6zefeLDDVhS/+j9yIJ+5QhgkDQh1CLl/CslM=";
-+    repo = "uasm";
-+    tag = "v${version}r";
-+    hash = "sha256-HaiK2ogE71zwgfhWL7fesMrNZYnh8TV/kE3ZIS0l85w=";
+ stdenv.mkDerivation rec {
+@@ -12,6 +12,29 @@ stdenv.mkDerivation rec {
+     hash   = "sha256-Uym4s8EyzXHlISZqThcb6P1H5bdgD9vmdIOLkk5ikG0=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "fix-v2_55-compilation-on-macos.patch";
--      url = "https://github.com/Terraspace/UASM/commit/b50c430cc3083c7f32e288a9f64fe1cafb03091d.patch";
--      sha256 = "sha256-FGFB282LSEKtGD1cIRH+Qi5bye5Gx4xb0Ty4J03xjCU";
--    })
--  ];
--
-   enableParallelBuilding = true;
++  patches = [
++    (fetchpatch2 {
++      name = "ledger-boost-1.85-compat.patch";
++      url = "https://github.com/ledger/ledger/commit/46207852174feb5c76c7ab894bc13b4f388bf501.patch";
++      hash = "sha256-X0NSN60sEFLvcfMmtVoxC7fidcr5tJUlFVQ/E8qfLss=";
++    })
++    (fetchpatch2 {
++      name = "ledger-boost-1.86-compat-1.patch";
++      url = "https://github.com/ledger/ledger/commit/f6750ed89b46926d1f0859f3b25d18ed62ac219e.patch";
++      hash = "sha256-pktwotuMbZcR2DpZccMqV13524avKvazDX/+Ki6h69g=";
++    })
++    (fetchpatch2 {
++      name = "ledger-boost-1.86-compat-2.patch";
++      url = "https://github.com/ledger/ledger/commit/62f626fa73bd6832028f43c204c43cf15bd5f409.patch";
++      hash = "sha256-cazhSxadNpiA6ofZxS8JALOPy88cNPM/jKHaUYk8pBw=";
++    })
++    (fetchpatch2 {
++      name = "ledger-boost-1.86-compat-3.patch";
++      url = "https://github.com/ledger/ledger/commit/124398c35be573324cf2384c08b99b4476f29e2b.patch";
++      hash = "sha256-N3dUrqNsOiVgedoYmyfYllK+4lvKdMxc8iq0+DgEbxc=";
++    })
++  ];
++
+   outputs = [ "out" "dev" ] ++ lib.optionals usePython [ "py" ];
  
--  makefile = if gcc13Stdenv.hostPlatform.isDarwin then "ClangOSX64.mak" else "gccLinux64.mak";
-+  makefile =
-+    if gcc13Stdenv.hostPlatform.isDarwin then
-+      "Makefile-OSX-Clang-64.mak"
-+    else
-+      "Makefile-Linux-GCC-64.mak";
- 
-   makeFlags = [ "CC=${gcc13Stdenv.cc.targetPrefix}cc" ];
- 
+   buildInputs = [

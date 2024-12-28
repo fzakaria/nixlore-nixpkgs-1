@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildDotnetModule: cannot set argument `installPath` relative to `$out`
-Date: Sat, 28 Dec 2024 22:35:18 +0000
-Message-ID: <368936.c2564521955@nixpkgs.nixlore.dev>
-In-Reply-To: <368936@nixpkgs.nixlore.dev>
-References: <368936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] daemontools: fix build with gcc14
+Date: Sat, 28 Dec 2024 22:35:42 +0000
+Message-ID: <368939.c2564522009@nixpkgs.nixlore.dev>
+In-Reply-To: <368939@nixpkgs.nixlore.dev>
+References: <368939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368936#issuecomment-2564521955
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368939#issuecomment-2564522009
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mean have a placeholder in the script that gets replaced with a string passed as an argument to `buildDotnetModule`? I think that would work. Would this raise security concerns as script injection is possible?
+Looks good except `fetchDebianPatch` is a bit of a footgun (the patches inevitably get removed over time); can you instead use `fetchurl` with `https://salsa.debian.org/debian/daemontools/-/raw/1844f0e704ab66844da14354a16ea068eba0403f/debian/patches/0005-fix-ftbfs.patch`?

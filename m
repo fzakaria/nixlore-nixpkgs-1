@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.87.0 -> 3.88.0
-Date: Sat, 28 Dec 2024 19:16:27 +0000
-Message-ID: <368898.patch.ce305adae501@nixpkgs.nixlore.dev>
-In-Reply-To: <368898@nixpkgs.nixlore.dev>
-References: <368898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stylelint-lsp: 2.0.0 -> 2.0.1, package improvements
+Date: Sat, 28 Dec 2024 19:16:59 +0000
+Message-ID: <368883.c2564410503@nixpkgs.nixlore.dev>
+In-Reply-To: <368883@nixpkgs.nixlore.dev>
+References: <368883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368898/commits/ce305adae501a27be8c2d28a4c588b57b5643f8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368883#issuecomment-2564410503
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/trufflehog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 9f92da1b2755..0a9f52ae6ef2 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.87.0";
-+  version = "3.88.0";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xdRd2k8yZUVnAoQ2MjrbeP5RqLIu27+A0bXOIR6zZtQ=";
-+    hash = "sha256-IAvVdq59epg/zQ8lLHlewIDBxZD5FmAYCt1xrJlghzM=";
-   };
- 
--  vendorHash = "sha256-M8qasSqn0NdQOk7/Sq0NhK/YFMjJSrPRF61h5k3MPB0=";
-+  vendorHash = "sha256-/wuv72PZGdEiTFuurBQJ+K4lunnkR51CrkyHaVb+/kY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368883`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stylelint-lsp

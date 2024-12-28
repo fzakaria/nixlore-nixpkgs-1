@@ -1,47 +1,50 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] uasm: 2.56.2 -> 2.57
-Date: Sat, 28 Dec 2024 12:33:07 +0000
-Message-ID: <368803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] uasm: switch to gcc13Stdenv
+Date: Sat, 28 Dec 2024 12:33:08 +0000
+Message-ID: <368803.patch.69c42fccc0f3@nixpkgs.nixlore.dev>
+In-Reply-To: <368803@nixpkgs.nixlore.dev>
+References: <368803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368803/commits/69c42fccc0f388effc7f7e3483b51ea4e6302f93
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix: https://github.com/NixOS/nixpkgs/issues/368633.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ua/uasm/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368803
-base-commit: 7ce186c2bd89982034264e343c1da614a9ee92d1
+diff --git a/pkgs/by-name/ua/uasm/package.nix b/pkgs/by-name/ua/uasm/package.nix
+index 3dc47e5ccbc0..2477abf981cc 100644
+--- a/pkgs/by-name/ua/uasm/package.nix
++++ b/pkgs/by-name/ua/uasm/package.nix
+@@ -1,13 +1,13 @@
+ {
+   lib,
+-  stdenv,
++  gcc13Stdenv,
+   fetchFromGitHub,
+   fetchpatch,
+   testers,
+   uasm,
+ }:
+ 
+-stdenv.mkDerivation rec {
++gcc13Stdenv.mkDerivation rec {
+   pname = "uasm";
+   version = "2.56.2";
+ 
+@@ -31,9 +31,9 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  makefile = if stdenv.hostPlatform.isDarwin then "ClangOSX64.mak" else "gccLinux64.mak";
++  makefile = if gcc13Stdenv.hostPlatform.isDarwin then "ClangOSX64.mak" else "gccLinux64.mak";
+ 
+-  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++  makeFlags = [ "CC=${gcc13Stdenv.cc.targetPrefix}cc" ];
+ 
+   installPhase = ''
+     runHook preInstall

@@ -1,8 +1,8 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: libfm
-Date: Sat, 28 Dec 2024 09:38:24 +0000
-Message-ID: <368573.closed.1735378704@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 09:38:25 +0000
+Message-ID: <368573.closed.1735378705@nixpkgs.nixlore.dev>
 In-Reply-To: <368573@nixpkgs.nixlore.dev>
 References: <368573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

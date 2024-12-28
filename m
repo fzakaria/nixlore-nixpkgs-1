@@ -1,12 +1,12 @@
 From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/65] tree-sitter: 0.24.4 -> 0.24.6
-Date: Sat, 28 Dec 2024 23:19:54 +0000
-Message-ID: <368949.c2564554716@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 23:20:02 +0000
+Message-ID: <368949.c2564554735@nixpkgs.nixlore.dev>
 In-Reply-To: <368949@nixpkgs.nixlore.dev>
 References: <368949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949#issuecomment-2564554716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949#issuecomment-2564554735
 X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,48 +1,35 @@
-From: "globule655" <globule655@users.noreply.github.com>
+From: "globule" <globule655@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] NDI6 SDK + DistroAV obs-studio plugin
-Date: Sat, 28 Dec 2024 21:26:24 +0000
-Message-ID: <368924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add globule655
+Date: Sat, 28 Dec 2024 21:26:25 +0000
+Message-ID: <368924.patch.eba050bcee71@nixpkgs.nixlore.dev>
+In-Reply-To: <368924@nixpkgs.nixlore.dev>
+References: <368924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924/commits/eba050bcee71dab0b604890682b710442f97b90f
 X-GitHub-Login: globule655
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ndi-6: https://ndi.video/tech/ndi6/
-DistroAV: https://github.com/DistroAV/DistroAV
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368924
-base-commit: 72bf900cbb64d166c4a93ad756f11a78eb9d1600
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 77493c7f1090..8ac4c94d3d44 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8450,6 +8450,12 @@
+     githubId = 1447245;
+     name = "Robin Gloster";
+   };
++  globule655 = {
++    email = "globule655@gmail.com";
++    github = "globule655";
++    githubId = 47015416;
++    name = "globule655";
++  };
+   gm6k = {
+     email = "nix@quidecco.pl";
+     name = "Isidor Zeuner";

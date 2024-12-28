@@ -1,45 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayfreeze: 0-unstable-2024-09-20 -> 0-unstable-2024-12-26
-Date: Sat, 28 Dec 2024 06:55:33 +0000
-Message-ID: <368740.patch.0cfe542fa7ff@nixpkgs.nixlore.dev>
-In-Reply-To: <368740@nixpkgs.nixlore.dev>
-References: <368740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
+Date: Sat, 28 Dec 2024 06:56:37 +0000
+Message-ID: <368656.rc1898852399@nixpkgs.nixlore.dev>
+In-Reply-To: <368656.rc1898783690@nixpkgs.nixlore.dev>
+References: <368656@nixpkgs.nixlore.dev> <368656.rc1898783690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368740/commits/0cfe542fa7ff667469afa8d25eb78b93bec14f69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898852399
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayfreeze/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/.github/ISSUE_TEMPLATE/backport_request.yml b/.github/ISSUE_TEMPLATE/backport_request.yml
+> @@ -0,0 +1,111 @@
+> [...]
+> +    attributes:
+> +      label: "Notify Maintainers"
+> +      description: |
+> +        Please mention the people who are in the `meta.maintainers` list of the offending package. This is done by prefixing the person's username with an '@' character. You can quickly go to the `meta` attribute set of a package by searching for it on the [NixOS Package Search](https://search.nixos.org/packages) and clicking the "📦 Source" button.
+> +
+> +        Please note that the maintainer attribute name does not always match the maintainer's GitHub username. If that occurs, try looking in [`maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) for the maintainer attribute name, and checking if the maintainer has a listed GitHub username.
+> +
+> +        If in doubt, check `git blame` for whoever last touched the package. Please add the mentions above the `---` characters.
 
-diff --git a/pkgs/by-name/wa/wayfreeze/package.nix b/pkgs/by-name/wa/wayfreeze/package.nix
-index 8766250eb1dd..a9df0cb2c318 100644
---- a/pkgs/by-name/wa/wayfreeze/package.nix
-+++ b/pkgs/by-name/wa/wayfreeze/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "wayfreeze";
--  version = "0-unstable-2024-09-20";
-+  version = "0-unstable-2024-12-26";
- 
-   src = fetchFromGitHub {
-     owner = "Jappie3";
-     repo = "wayfreeze";
--    rev = "dcbe2690ce41a286ef1eed54747bac47cee6dc2c";
--    hash = "sha256-XlZSVN/kTSA5X/kTpD/Hr5YBXdfh8gJPq5Da4tL0Gpk=";
-+    rev = "5f7b7f50b69962b41a685c82fc9e82370d02275a";
-+    hash = "sha256-ARnA0R5wZqHDIY+0le0F9okpJS4OI9XpLjN3vsmqUkY=";
-   };
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
--  cargoHash = "sha256-DOG/IMtHYjdzfPVyFDN20+VB4oEzdSle28F07DydETc=";
-+  cargoHash = "sha256-khbayCb0M3vOx00a7M0tOTQ+AKumioCBtoJs2/Ca0+g=";
- 
-   buildInputs = [
-     libxkbcommon
+Wow. Yes, I'm not sure why I didn't think of that. When I was copying that over I assumed someone would have have already thought about s.n.o to add it to the markdown template before, but didn't for a good reason. This is much better.

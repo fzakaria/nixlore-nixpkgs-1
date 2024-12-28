@@ -1,27 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
-Date: Sat, 28 Dec 2024 15:48:51 +0000
-Message-ID: <368726.rc1898944683@nixpkgs.nixlore.dev>
-In-Reply-To: <368726.rc1898916954@nixpkgs.nixlore.dev>
-References: <368726@nixpkgs.nixlore.dev> <368726.rc1898916954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pamtester: add autoreconfHook
+Date: Sat, 28 Dec 2024 15:49:16 +0000
+Message-ID: <368792.c2564366449@nixpkgs.nixlore.dev>
+In-Reply-To: <368792@nixpkgs.nixlore.dev>
+References: <368792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1898944683
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368792#issuecomment-2564366449
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -109,27 +111,25 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  #
-> +  # Make a `vim` plugin output, and link it back at `$out/share/vim-plugins`
-> +  # for the `programs.vim` module
->    postInstall = ''
-> -    mkdir -p "$terminfo/share"
-> -    mv "$out/share/terminfo" "$terminfo/share/terminfo"
-> -    ln -sf "$terminfo/share/terminfo" "$out/share/terminfo"
-> +    moveToOutput share/terminfo $terminfo
-
-Ahh now I see. Could you explain why that'd be important? We already have the terminfo output and it's declared to be installed in any buildEnv.
+Built on aarch64-linux
+/nix/store/xciq02q63lh31653w3rpyi8ksipax0yy-pamtester-0.1.2

@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: fix runtime version detection error
-Date: Sat, 28 Dec 2024 01:14:40 +0000
-Message-ID: <368677.c2564126775@nixpkgs.nixlore.dev>
-In-Reply-To: <368677@nixpkgs.nixlore.dev>
-References: <368677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taschenrechner: 1.4.0 -> 1.5.0
+Date: Sat, 28 Dec 2024 01:15:03 +0000
+Message-ID: <368689.r2524456842@nixpkgs.nixlore.dev>
+In-Reply-To: <368689@nixpkgs.nixlore.dev>
+References: <368689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368677#issuecomment-2564126775
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368689#pullrequestreview-2524456842
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, could you make it a real patch file beside the derivation that gets referenced, instead of inline.
+Approved.
+
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>

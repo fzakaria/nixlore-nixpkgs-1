@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon-settings-daemon: 6.4.2 -> 6.4.3
-Date: Sat, 28 Dec 2024 01:40:23 +0000
-Message-ID: <368698.patch.f96d4559af25@nixpkgs.nixlore.dev>
-In-Reply-To: <368698@nixpkgs.nixlore.dev>
-References: <368698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: fix runtime version detection error
+Date: Sat, 28 Dec 2024 01:41:04 +0000
+Message-ID: <368677.rc1898772649@nixpkgs.nixlore.dev>
+In-Reply-To: <368677.patch.8fd65e57f1d1@nixpkgs.nixlore.dev>
+References: <368677@nixpkgs.nixlore.dev> <368677.patch.8fd65e57f1d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368698/commits/f96d4559af25a461330b92277a29fb9e009cdd1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368677#discussion_r1898772649
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinnamon-settings-daemon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+> @@ -39,6 +39,14 @@ vimUtils.buildVimPlugin {
+> [...]
+> +  patches = [
+> +    (builtins.toFile "force-version.patch" (
+> +      builtins.replaceStrings [ "@tag@" ] [ "${src.tag}" ] (
+> +        builtins.readFile ./force-version.patch.template
+> +      )
+> +    ))
+> +  ];
+> +
 
-diff --git a/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix b/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
-index 5d7046b657e5..f74b0f8f4086 100644
---- a/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
-@@ -33,13 +33,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cinnamon-settings-daemon";
--  version = "6.4.2";
-+  version = "6.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-VnplZ9HDmrBuDybV5YJBbqaETdUQHdUfgsTZ+Zj1/4c=";
-+    hash = "sha256-L7+OgymYoYBdprw66RW8tiGA7XGWjTBpDpXhli8Fjoo=";
-   };
- 
-   patches = [
+```suggestion
+  patches = [
+    (replaceVars ./force-version.patch {
+      tag = src.tag;
+    })
+  ];
+
+```

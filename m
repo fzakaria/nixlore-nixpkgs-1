@@ -1,39 +1,20 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "kleifgch" <kleifgch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nextcloud-client: add libsysprof-capture to dependencies as asked by the build system
-Date: Sat, 28 Dec 2024 20:09:29 +0000
-Message-ID: <368914.patch.45326182fd9e@nixpkgs.nixlore.dev>
-In-Reply-To: <368914@nixpkgs.nixlore.dev>
-References: <368914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: fix dbus service location
+Date: Sat, 28 Dec 2024 20:09:58 +0000
+Message-ID: <368873.c2564426386@nixpkgs.nixlore.dev>
+In-Reply-To: <368873@nixpkgs.nixlore.dev>
+References: <368873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368914/commits/45326182fd9ee391fc470474340b5dd1c01894cf
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368873#issuecomment-2564426386
+X-GitHub-Login: kleifgch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/ne/nextcloud-client/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ne/nextcloud-client/package.nix b/pkgs/by-name/ne/nextcloud-client/package.nix
-index 3e68ff0a8cd1..58b8c585037c 100644
---- a/pkgs/by-name/ne/nextcloud-client/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-client/package.nix
-@@ -15,6 +15,7 @@
- , sphinx
- , sqlite
- , xdg-utils
-+, libsysprof-capture
- }:
- 
- qt6Packages.stdenv.mkDerivation rec {
-@@ -66,6 +67,7 @@ qt6Packages.stdenv.mkDerivation rec {
-     qt6Packages.qtwebsockets
-     qt6Packages.qtwayland
-     sqlite
-+    libsysprof-capture
-   ];
- 
-   qtWrapperArgs = [
+Thanks for your comments!
+I did not previously think about that change in upstream, but you're right that it is relevant.
+That change is 8 months old and has landed well before the 3.14.3 that is currently in nixpkgs.
+That has not fixed the problem yet, because the applied path explicitly overrides that again.
+I just tried removing the patch entirely and the service indeed gets installed correctly now,
+so this is probably the best solution.

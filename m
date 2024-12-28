@@ -1,75 +1,47 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libdwg: remove
-Date: Sat, 28 Dec 2024 16:43:49 +0000
-Message-ID: <368858.patch.b0cfb8abd8cb@nixpkgs.nixlore.dev>
-In-Reply-To: <368858@nixpkgs.nixlore.dev>
-References: <368858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doxygen: 1.12.0 -> 1.13.0
+Date: Sat, 28 Dec 2024 16:44:03 +0000
+Message-ID: <368859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368858/commits/b0cfb8abd8cb59704439255f4c1d127f2d511e0f
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368859
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdwg/package.nix | 37 ------------------------------
- pkgs/top-level/aliases.nix         |  1 +
- 2 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/by-name/li/libdwg/package.nix
+Fixes #368854
 
-diff --git a/pkgs/by-name/li/libdwg/package.nix b/pkgs/by-name/li/libdwg/package.nix
-deleted file mode 100644
-index 38b4492a8867..000000000000
---- a/pkgs/by-name/li/libdwg/package.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  indent,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "libdwg";
--  version = "0.6";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/libdwg/libdwg-${version}.tar.bz2";
--    sha256 = "0l8ks1x70mkna1q7mzy1fxplinz141bd24qhrm1zkdil74mcsryc";
--  };
--
--  nativeBuildInputs = [ indent ];
--
--  hardeningDisable = [ "format" ];
--
--  # remove forbidden references to $TMPDIR
--  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
--    for f in "$out"/bin/*; do
--      if isELF "$f"; then
--        patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" "$f"
--      fi
--    done
--  '';
--
--  meta = {
--    description = "Library reading dwg files";
--    homepage = "http://libdwg.sourceforge.net/en/";
--    license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.marcweber ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 39f79cb6efe0..9c4e4a2f9569 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -663,6 +663,7 @@ mapAliases {
-   libbitcoin-explorer = throw "libbitcoin-explorer has been removed as it required an obsolete version of Boost and had no maintainer in Nixpkgs"; # Added 2024-11-24
-   libbitcoin-network = throw "libbitcoin-network has been removed as it required an obsolete version of Boost and had no maintainer in Nixpkgs"; # Added 2024-11-24
-   libbitcoin-protocol = throw "libbitcoin-protocol has been removed as it required an obsolete version of Boost and had no maintainer in Nixpkgs"; # Added 2024-11-24
-+  libdwg = throw "libdwg has been removed as upstream is unmaintained, the code doesn't build without significant patches, and the package had no reverse dependencies"; # Added 2024-12-28
-   libgme = game-music-emu; # Added 2022-07-20
-   libgnome-keyring3 = libgnome-keyring; # Added 2024-06-22
-   libgpgerror = throw "'libgpgerror' has been renamed to/replaced by 'libgpg-error'"; # Converted to throw 2024-10-17
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/368859
+base-commit: fa31fe175b599fbb328e5b3b78e73bbddabf7d92

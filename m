@@ -1,100 +1,42 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/65] swiftformat: 0.47.10 -> 0.55.4
-Date: Sat, 28 Dec 2024 23:19:19 +0000
-Message-ID: <368949.patch.4bb7bc77c98e@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/65] srtrelay: 1.1.0 -> 1.3.0
+Date: Sat, 28 Dec 2024 23:19:20 +0000
+Message-ID: <368949.patch.4650173a18cd@nixpkgs.nixlore.dev>
 In-Reply-To: <368949@nixpkgs.nixlore.dev>
 References: <368949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/4bb7bc77c98e4ddd355785b4875e4ac484383e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/4650173a18cdaf55abb02bcab9d96cba734f4b75
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swiftformat/package.nix | 55 +++++++++++++------------
- 1 file changed, 29 insertions(+), 26 deletions(-)
+ pkgs/by-name/sr/srtrelay/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sw/swiftformat/package.nix b/pkgs/by-name/sw/swiftformat/package.nix
-index 3ff1ce98ffc8..fa4c303ae66a 100644
---- a/pkgs/by-name/sw/swiftformat/package.nix
-+++ b/pkgs/by-name/sw/swiftformat/package.nix
-@@ -2,48 +2,51 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  swift,
-+  swiftformat,
-+  swiftpm,
-+  testers,
-+  versionCheckHook,
-+  nix-update-script,
- }:
+diff --git a/pkgs/by-name/sr/srtrelay/package.nix b/pkgs/by-name/sr/srtrelay/package.nix
+index da9c9e83c527..975a38408c37 100644
+--- a/pkgs/by-name/sr/srtrelay/package.nix
++++ b/pkgs/by-name/sr/srtrelay/package.nix
+@@ -8,16 +8,16 @@
  
--# This derivation is impure: it relies on an Xcode toolchain being installed
--# and available in the expected place. The values of sandboxProfile and
--# hydraPlatforms are copied pretty directly from the MacVim derivation, which
--# is also impure.
--
--stdenv.mkDerivation rec {
-+swift.stdenv.mkDerivation rec {
-   pname = "swiftformat";
--  version = "0.47.10";
-+  version = "0.55.4";
+ buildGoModule rec {
+   pname = "srtrelay";
+-  version = "1.1.0";
++  version = "1.3.0";
  
    src = fetchFromGitHub {
-     owner = "nicklockwood";
-     repo = "SwiftFormat";
-     rev = version;
--    sha256 = "1gqxpymbhpmap0i2blg9akarlql4mkzv45l4i212gsxcs991b939";
-+    sha256 = "sha256-0Dk2SgfPozgbdhyQa74NZkd/kA6JleSfpHDn4NuQdEo=";
+     owner = "voc";
+     repo = "srtrelay";
+     rev = "v${version}";
+-    sha256 = "sha256-CA+UuFOWjZjSBDWM62rda3IKO1fwC3X52mP4tg1uoO4=";
++    sha256 = "sha256-llBPlfvW9Bvm9nL8w4BTOgccsQNAAb3omRBXBISNBcc=";
    };
  
--  preConfigure = "LD=$CC";
--
--  buildPhase = ''
--    /usr/bin/xcodebuild -project SwiftFormat.xcodeproj \
--      -scheme "SwiftFormat (Command Line Tool)" \
--      CODE_SIGN_IDENTITY= SYMROOT=build OBJROOT=build
--  '';
-+  nativeBuildInputs = [
-+    swift
-+    swiftpm
-+  ];
+-  vendorHash = "sha256-xTYlfdijSo99ei+ZMX6N9gl+yw0DrPQ2wOhn6SS9S/E=";
++  vendorHash = "sha256-z9sBrSGEHPLdC79hsNKZiI9+w8t0JrVQ8pRdBykaI5Q=";
  
-   installPhase = ''
--    install -D -m 0555 build/Release/swiftformat $out/bin/swiftformat
-+    install -D "$(swiftpmBinPath)/swiftformat" $out/bin/swiftformat
-   '';
- 
--  sandboxProfile = ''
--    (allow file-read* file-write* process-exec mach-lookup)
--    ; block homebrew dependencies
--    (deny file-read* file-write* process-exec mach-lookup (subpath "/usr/local") (with no-log))
--  '';
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Code formatting and linting tool for Swift";
-     homepage = "https://github.com/nicklockwood/SwiftFormat";
--    license = licenses.mit;
--    maintainers = [ maintainers.bdesham ];
--    platforms = platforms.darwin;
--    hydraPlatforms = [ ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      bdesham
-+      DimitarNestorov
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
+   buildInputs = [ srt ];
+   nativeCheckInputs = [ ffmpeg ];

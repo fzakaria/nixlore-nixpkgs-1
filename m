@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] descent3-unwrapped: 1.5.0-beta-unstable-2024-12-14 -> 1.5.0-beta-unstable-2024-12-20
-Date: Sat, 28 Dec 2024 02:07:46 +0000
-Message-ID: <368549.c2564140466@nixpkgs.nixlore.dev>
-In-Reply-To: <368549@nixpkgs.nixlore.dev>
-References: <368549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.7.134 -> 0.7.135
+Date: Sat, 28 Dec 2024 02:43:38 +0000
+Message-ID: <368535.c2564147855@nixpkgs.nixlore.dev>
+In-Reply-To: <368535@nixpkgs.nixlore.dev>
+References: <368535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368549#issuecomment-2564140466
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368535#issuecomment-2564147855
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

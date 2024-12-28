@@ -1,17 +1,15 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfreeze: 0-unstable-2024-09-20 -> 0-unstable-2024-12-26
-Date: Sat, 28 Dec 2024 09:24:56 +0000
-Message-ID: <368740.r2524688554@nixpkgs.nixlore.dev>
-In-Reply-To: <368740@nixpkgs.nixlore.dev>
-References: <368740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.49 -> 0.1.51
+Date: Sat, 28 Dec 2024 09:32:46 +0000
+Message-ID: <368737.c2564280576@nixpkgs.nixlore.dev>
+In-Reply-To: <368737@nixpkgs.nixlore.dev>
+References: <368737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368740#pullrequestreview-2524688554
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368737#issuecomment-2564280576
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

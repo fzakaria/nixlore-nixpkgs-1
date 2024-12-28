@@ -1,15 +1,19 @@
-From: "dezren39" <dezren39@users.noreply.github.com>
+From: "bhootd" <bhootd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ghostty
-Date: Sat, 28 Dec 2024 05:00:19 +0000
-Message-ID: <368414.closed.1735362019@nixpkgs.nixlore.dev>
-In-Reply-To: <368414@nixpkgs.nixlore.dev>
-References: <368414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.chenglou92.rescript-vscode: 1.58.0 -> 1.60.0
+Date: Sat, 28 Dec 2024 07:14:57 +0000
+Message-ID: <368253.r2524635796@nixpkgs.nixlore.dev>
+In-Reply-To: <368253@nixpkgs.nixlore.dev>
+References: <368253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368414
-X-GitHub-Login: dezren39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368253#pullrequestreview-2524635796
+X-GitHub-Login: bhootd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Looks good.
+
+Reviewed-by: bhootd <bhootd@users.noreply.github.com>

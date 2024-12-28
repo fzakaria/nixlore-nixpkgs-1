@@ -1,17 +1,17 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monica: fix email configuration bug
-Date: Sat, 28 Dec 2024 18:29:22 +0000
-Message-ID: <366946.r2524774792@nixpkgs.nixlore.dev>
-In-Reply-To: <366946@nixpkgs.nixlore.dev>
-References: <366946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetDNS: 1.44 -> 1.48
+Date: Sat, 28 Dec 2024 18:36:18 +0000
+Message-ID: <366937.c2564398922@nixpkgs.nixlore.dev>
+In-Reply-To: <366937@nixpkgs.nixlore.dev>
+References: <366937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366946#pullrequestreview-2524774792
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366937#issuecomment-2564398922
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not sure if those were failing before or not :D 
 
-Reviewed-by: Guekka <Guekka@users.noreply.github.com>
+Otherwise seems OK to me (zonemaster-cli still works)

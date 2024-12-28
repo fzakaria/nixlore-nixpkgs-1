@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipmiutil: 3.1.6 -> 3.2.0
-Date: Sat, 28 Dec 2024 22:47:44 +0000
-Message-ID: <368583.merged.1735426064@nixpkgs.nixlore.dev>
-In-Reply-To: <368583@nixpkgs.nixlore.dev>
-References: <368583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
+Date: Sat, 28 Dec 2024 22:49:54 +0000
+Message-ID: <368843.c2564531191@nixpkgs.nixlore.dev>
+In-Reply-To: <368843@nixpkgs.nixlore.dev>
+References: <368843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368583
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564531191
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e8de0aded9ca19a9f93ed06bf2305f39df539d6.
+I agree with you. I'm not saying that we should target staging, I'm saying that @r-ryantm would target staging automatically. And we would probably end up rebasing it to master.

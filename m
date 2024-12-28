@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: 1.9.2 -> 1.10.1
-Date: Sat, 28 Dec 2024 15:48:30 +0000
-Message-ID: <368845.patch.f17d2ac74979@nixpkgs.nixlore.dev>
-In-Reply-To: <368845@nixpkgs.nixlore.dev>
-References: <368845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
+Date: Sat, 28 Dec 2024 15:48:51 +0000
+Message-ID: <368726.rc1898944683@nixpkgs.nixlore.dev>
+In-Reply-To: <368726.rc1898916954@nixpkgs.nixlore.dev>
+References: <368726@nixpkgs.nixlore.dev> <368726.rc1898916954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368845/commits/f17d2ac74979f146fcaa101ccdefe332c56ab47d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1898944683
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lefthook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -109,27 +111,25 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  #
+> +  # Make a `vim` plugin output, and link it back at `$out/share/vim-plugins`
+> +  # for the `programs.vim` module
+>    postInstall = ''
+> -    mkdir -p "$terminfo/share"
+> -    mv "$out/share/terminfo" "$terminfo/share/terminfo"
+> -    ln -sf "$terminfo/share/terminfo" "$out/share/terminfo"
+> +    moveToOutput share/terminfo $terminfo
 
-diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
-index e302feaefc9f..2207b1f83431 100644
---- a/pkgs/by-name/le/lefthook/package.nix
-+++ b/pkgs/by-name/le/lefthook/package.nix
-@@ -7,7 +7,7 @@
- 
- let
-   pname = "lefthook";
--  version = "1.9.2";
-+  version = "1.10.1";
- in
- buildGoModule {
-   inherit pname version;
-@@ -16,10 +16,10 @@ buildGoModule {
-     owner = "evilmartians";
-     repo = "lefthook";
-     rev = "v${version}";
--    hash = "sha256-Q1MGE6GQRz+X2LAd4+CN16peI7dR27vbbrBW3uAIIu8=";
-+    hash = "sha256-M+JbbrHmN+ayLKXostvsVdSueXG7CHJXPRyOjWoabpI=";
-   };
- 
--  vendorHash = "sha256-zzIdqEmKlkauJSAtow/+NWK+Cxy3WQdgr/IGkiArbis=";
-+  vendorHash = "sha256-phXZUKmadtWmevSXGOxu3NRIdAYCALiD3yepvMTLmT4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Ahh now I see. Could you explain why that'd be important? We already have the terminfo output and it's declared to be installed in any buildEnv.

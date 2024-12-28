@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole: fix test for twisted 24.10.0
-Date: Sat, 28 Dec 2024 13:56:00 +0000
-Message-ID: <367669.merged.1735394160@nixpkgs.nixlore.dev>
-In-Reply-To: <367669@nixpkgs.nixlore.dev>
-References: <367669@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.patool
+Date: Sat, 28 Dec 2024 14:50:39 +0000
+Message-ID: <367772.c2564342060@nixpkgs.nixlore.dev>
+In-Reply-To: <367772@nixpkgs.nixlore.dev>
+References: <367772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367669
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367772#issuecomment-2564342060
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beaf6891cef594887d0417f41b2086d6d9908c2d.
+I am having the same issue on aarch64-darwin on a fresh installation of nix.

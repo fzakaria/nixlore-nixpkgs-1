@@ -1,74 +1,36 @@
-From: "The Artifex (4r7if3x)" <the.artifex@proton.me>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] godini: init at 1.0.0
-Date: Sat, 28 Dec 2024 17:04:20 +0000
-Message-ID: <368864.patch.e2ff22d3d71b@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] proton-ge-bin: GE-Proton9-21 -> GE-Proton9-22
+Date: Sat, 28 Dec 2024 17:04:21 +0000
+Message-ID: <368864.patch.7ddc93760db9@nixpkgs.nixlore.dev>
 In-Reply-To: <368864@nixpkgs.nixlore.dev>
 References: <368864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/e2ff22d3d71b21ccf5bf4d24d9b6ac0f9dc87eab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368864/commits/7ddc93760db96b435279060b253ba45932257c57
 X-GitHub-Login: IliyanKostov9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/godini/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/go/godini/package.nix
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/godini/package.nix b/pkgs/by-name/go/godini/package.nix
-new file mode 100644
-index 000000000000..5c09478a26b3
---- /dev/null
-+++ b/pkgs/by-name/go/godini/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  godini,
-+  lib,
-+  nix-update-script,
-+  testers,
-+}:
-+
-+buildGoModule rec {
-+  pname = "godini";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "bilbilak";
-+    repo = "godini";
-+    tag = "v${version}";
-+    hash = "sha256-83OAddIoJzAUXPZKGnAx8XPKrdSmtc1EIJUDmRHTU/U=";
-+  };
-+
-+  vendorHash = "sha256-hocnLCzWN8srQcO3BMNkd2lt0m54Qe7sqAhUxVZlz1k=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/bilbilak/godini/config.Version=${version}"
-+  ];
-+
-+  passthru = {
-+    tests = {
-+      version = testers.testVersion {
-+        package = godini;
-+        command = "godini --version";
-+      };
-+    };
-+
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/bilbilak/godini/blob/main/CHANGELOG.md";
-+    description = "INI Configuration Management Tool";
-+    homepage = "https://github.com/bilbilak/godini";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "godini";
-+    maintainers = with lib.maintainers; [ _4r7if3x ];
-+    platforms = with lib.platforms; unix ++ windows;
-+  };
-+}
+diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+index b00826741426..9dbfbcb81b18 100644
+--- a/pkgs/by-name/pr/proton-ge-bin/package.nix
++++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
+@@ -6,11 +6,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "proton-ge-bin";
+-  version = "GE-Proton9-21";
++  version = "GE-Proton9-22";
+ 
+   src = fetchzip {
+     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
+-    hash = "sha256-WNOl0pu3xcEObxSK054u4e3hTWtA/51mH25uQih0+a0=";
++    hash = "sha256-mPoKv3mvazqiVCLEKS3LXAl2s4EYy7FPoSPexCvMawQ=";
+   };
+ 
+   outputs = [

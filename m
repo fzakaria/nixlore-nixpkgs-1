@@ -1,27 +1,27 @@
-From: "4r7if3x" <4r7if3x@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godini: init at 1.0.0, treegen: init at 1.1.0
-Date: Sat, 28 Dec 2024 03:49:12 +0000
-Message-ID: <368704.rc1898785579@nixpkgs.nixlore.dev>
-In-Reply-To: <368704.rc1898781621@nixpkgs.nixlore.dev>
-References: <368704@nixpkgs.nixlore.dev> <368704.rc1898781621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
+Date: Sat, 28 Dec 2024 03:49:29 +0000
+Message-ID: <368656.rc1898785590@nixpkgs.nixlore.dev>
+In-Reply-To: <368656.r2524469756@nixpkgs.nixlore.dev>
+References: <368656@nixpkgs.nixlore.dev> <368656.r2524469756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368704#discussion_r1898785579
-X-GitHub-Login: 4r7if3x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898785590
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/godini/package.nix b/pkgs/by-name/go/godini/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/.github/ISSUE_TEMPLATE/bug_report.yml b/.github/ISSUE_TEMPLATE/bug_report.yml
+> @@ -0,0 +1,165 @@
 > [...]
-> +  };
-> +
-> +  vendorHash = "sha256-hocnLCzWN8srQcO3BMNkd2lt0m54Qe7sqAhUxVZlz1k=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/bilbilak/${pname}/config.Version=${version}"
+> +        > [!IMPORTANT]
+> +        > If you are using an older version, please update to the latest stable version and check if the issue persists before continuing this bug report.
+> +      options:
+> +        - "Please select a version."
+> +        - "- Unstable (25.05)"
+> +        - "- Stable (24.11)"
+> +        - "- Oldstable (24.05)"
+> +      default: 0
 
-Some other packages had used in-string variables as such, so I thought it's alright to do! For the sake of consistency, I replaced this variable with plain text everywhere...
+Should we really default to unstable...? Feels a bit wrong.

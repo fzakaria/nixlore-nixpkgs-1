@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
-Date: Sat, 28 Dec 2024 18:27:06 +0000
-Message-ID: <368843.c2564397082@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 18:27:18 +0000
+Message-ID: <368843.c2564397109@nixpkgs.nixlore.dev>
 In-Reply-To: <368843@nixpkgs.nixlore.dev>
 References: <368843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564397082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564397109
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `aarch64-linux`
+### `x86_64-darwin`
 
-  :fast_forward: 13 packages marked as broken and skipped:
+  :fast_forward: 16 packages marked as broken and skipped:
 
 - lua51Packages.digestif
 - lua52Packages.digestif
@@ -23,19 +23,27 @@ Content-Transfer-Encoding: 8bit
 - lua54Packages.http
 - lua54Packages.neotest
 - lua54Packages.nvim-cmp
-- lua54Packages.sqlite
 - luaPackages.digestif
 - luaPackages.neotest
 - luajitPackages.digestif
 - luajitPackages.neotest
+- sile
+- sile.dev
+- sile.doc
+- sile.man
 - vimPlugins.one-nvim
 
-  :white_check_mark: 2078 packages built:
+  :x: 4 packages failed to build:
+
+- knot-resolver
+- knot-resolver.dev
+- vimPlugins.openscad-nvim
+- vimacs
+
+  :white_check_mark: 2061 packages built:
 
 - corsix-th
 - gnvim
-- knot-resolver
-- knot-resolver.dev
 - lua51Packages.cosmo
 - lua51Packages.fluent
 - lua51Packages.fzf-lua
@@ -57,7 +65,6 @@ Content-Transfer-Encoding: 8bit
 - lua51Packages.rocks-nvim
 - lua51Packages.rtp-nvim
 - lua51Packages.rustaceanvim
-- lua51Packages.sqlite
 - luaPackages.cosmo (lua52Packages.cosmo)
 - luaPackages.fluent (lua52Packages.fluent)
 - luaPackages.fzf-lua (lua52Packages.fzf-lua)
@@ -73,7 +80,6 @@ Content-Transfer-Encoding: 8bit
 - luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
 - luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
 - luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
-- luaPackages.sqlite (lua52Packages.sqlite)
 - lua53Packages.cosmo
 - lua53Packages.digestif
 - lua53Packages.fluent
@@ -90,7 +96,6 @@ Content-Transfer-Encoding: 8bit
 - lua53Packages.rocks-git-nvim
 - lua53Packages.rocks-nvim
 - lua53Packages.rustaceanvim
-- lua53Packages.sqlite
 - lua54Packages.cosmo
 - lua54Packages.digestif
 - lua54Packages.fluent
@@ -125,22 +130,14 @@ Content-Transfer-Encoding: 8bit
 - luajitPackages.rocks-nvim
 - luajitPackages.rtp-nvim
 - luajitPackages.rustaceanvim
-- luajitPackages.sqlite
 - lunarvim
 - mpvScripts.mpv-webm
 - neovide
 - neovim-qt
 - neovim-qt-unwrapped
-- neovim-remote
-- neovim-remote.dist
 - neovim-unwrapped
-- neovim-unwrapped.debug
 - nvimpager
 - panvimdoc
-- sile
-- sile.dev
-- sile.doc
-- sile.man
 - spacevim
 - tests.vim.test_vim_with_vim_nix
 - tests.vim.test_vim_with_vim_nix_using_plug
@@ -334,6 +331,7 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.cmp-snippy
 - vimPlugins.cmp-spell
 - vimPlugins.cmp-tabby
+- vimPlugins.cmp-tabnine
 - vimPlugins.cmp-tmux
 - vimPlugins.cmp-treesitter
 - vimPlugins.cmp-under-comparator
@@ -418,6 +416,7 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.compiler-nvim
 - vimPlugins.completion-buffers
 - vimPlugins.completion-nvim
+- vimPlugins.completion-tabnine
 - vimPlugins.completion-treesitter
 - vimPlugins.concealedyank-vim
 - vimPlugins.conflict-marker-vim
@@ -813,7 +812,6 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.molten-nvim
 - vimPlugins.monokai-pro-nvim
 - vimPlugins.moonscript-vim
-- vimPlugins.moveline-nvim
 - vimPlugins.mru
 - vimPlugins.multicursors-nvim
 - vimPlugins.muren-nvim
@@ -944,7 +942,6 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.nvim-dap-rr
 - vimPlugins.nvim-dap-ui
 - vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-dbee
 - vimPlugins.nvim-docs-view
 - vimPlugins.nvim-expand-expr
 - vimPlugins.nvim-fzf
@@ -1354,7 +1351,6 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.open-browser-github-vim
 - vimPlugins.open-browser-vim
 - vimPlugins.openingh-nvim
-- vimPlugins.openscad-nvim
 - vimPlugins.orgmode
 - vimPlugins.other-nvim
 - vimPlugins.otter-nvim
@@ -1500,7 +1496,6 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.statuscol-nvim
 - vimPlugins.stay-centered-nvim
 - vimPlugins.styler-nvim
-- vimPlugins.stylish-nvim
 - vimPlugins.substitute-nvim
 - vimPlugins.substrata-nvim
 - vimPlugins.supertab
@@ -2039,7 +2034,6 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.vim-wordmotion
 - vimPlugins.vim-wordy
 - vimPlugins.vim-xdebug
-- vimPlugins.vim-xkbswitch
 - vimPlugins.vim-xtabline
 - vimPlugins.vim-yaml
 - vimPlugins.vim-yapf
@@ -2108,5 +2102,4 @@ Content-Transfer-Encoding: 8bit
 - vimPlugins.zoomwintab-vim
 - vimPlugins.zoxide-vim
 - vimPluginsUpdater
-- vimacs
 - vis

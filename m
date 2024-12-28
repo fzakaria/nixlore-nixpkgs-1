@@ -1,50 +1,141 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] exiftool: add missing dependencies
-Date: Sat, 28 Dec 2024 19:55:26 +0000
-Message-ID: <368911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.IOCompressBrotli: init at 0.019
+Date: Sat, 28 Dec 2024 19:55:27 +0000
+Message-ID: <368911.patch.698994055936@nixpkgs.nixlore.dev>
+In-Reply-To: <368911@nixpkgs.nixlore.dev>
+References: <368911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368911/commits/698994055936f36e0da1ec73714fd51e2d5e41dd
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #367350
-
-* Add perlPackages.IOCompressBrotli package to nixpkgs
-* Fix missing Brotli support and add missing ArchiveZip, CompressRawLzma, IOCompress, IOCompressBrotli required dependencies
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/timlegge/perl-IO-Compress-Brotli
 ---
+ .../perl-modules/IOCompressBrotli/default.nix | 53 +++++++++++++++++++
+ .../IOCompressBrotli/use-system-brotli.patch  | 40 ++++++++++++++
+ pkgs/top-level/perl-packages.nix              |  2 +
+ 3 files changed, 95 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/IOCompressBrotli/default.nix
+ create mode 100644 pkgs/development/perl-modules/IOCompressBrotli/use-system-brotli.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368911
-base-commit: 755c8049ffb9a5e77f49191b6ef137978040d56f
+diff --git a/pkgs/development/perl-modules/IOCompressBrotli/default.nix b/pkgs/development/perl-modules/IOCompressBrotli/default.nix
+new file mode 100644
+index 000000000000..28d15d81e9d1
+--- /dev/null
++++ b/pkgs/development/perl-modules/IOCompressBrotli/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  brotli,
++  buildPerlPackage,
++  fetchurl,
++  perlPackages,
++  pkg-config,
++}:
++
++buildPerlPackage {
++  pname = "IO-Compress-Brotli";
++  version = "0.019";
++
++  src = fetchurl {
++    url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/IO-Compress-Brotli-0.019.tar.gz";
++    hash = "sha256-N/QN187kSs6iby92Onc+YdTsIjMF3e7KRhJEPL8oj78=";
++  };
++
++  patches = [
++    # Use system brotli in Makefile.PL
++    ./use-system-brotli.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace Makefile.PL \
++      --replace-fail "@LIBS@" "-L${lib.getLib brotli}/lib -lbrotlienc -lbrotlidec -lbrotlicommon"
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    brotli
++    perlPackages.FileSlurper
++  ];
++
++  propagatedBuildInputs = with perlPackages; [
++    FileSlurper
++    GetoptLong
++  ];
++
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev brotli}/include";
++
++  meta = {
++    description = "Write Brotli buffers/streams";
++    homepage = "https://github.com/timlegge/perl-IO-Compress-Brotli";
++    changelog = "https://github.com/timlegge/perl-IO-Compress-Brotli/blob/main/Changes";
++    license = with lib.licenses; [
++      artistic1
++      gpl1Plus
++    ];
++    maintainers = [ lib.maintainers.anthonyroussel ];
++  };
++}
+diff --git a/pkgs/development/perl-modules/IOCompressBrotli/use-system-brotli.patch b/pkgs/development/perl-modules/IOCompressBrotli/use-system-brotli.patch
+new file mode 100644
+index 000000000000..fd26111e1615
+--- /dev/null
++++ b/pkgs/development/perl-modules/IOCompressBrotli/use-system-brotli.patch
+@@ -0,0 +1,40 @@
++--- a/Makefile.PL
+++++ b/Makefile.PL
++@@ -1,6 +1,5 @@
++ use 5.014000;
++ use ExtUtils::MakeMaker;
++-use Alien::cmake3;
++ use File::Spec::Functions qw/catfile/;
++
++ WriteMakefile(
++@@ -17,16 +16,7 @@
++ 		'Getopt::Long'  => '0',
++ 		'Time::HiRes'   => '0',
++ 	},
++-	CONFIGURE_REQUIRES   => {
++-		'Alien::cmake3' => '0',
++-	},
++-	BUILD_REQUIRES   => {
++-		'Alien::cmake3' => '0',
++-	},
++-	INC              => '-Ibrotli/c/include',
++-	MYEXTLIB         => $myextlib,
++-	EXTRALIBS        => ' brotli/libbrotlienc$(LIB_EXT) brotli/libbrotlidec$(LIB_EXT) brotli/libbrotlicommon$(LIB_EXT) ',
++-	clean            => { FILES => "brotli/Makefile $myextlib brotli/CMakeCache.txt brotli/CMakeFiles/* brotli/CTestTestfile.cmake brotli/DartConfiguration.tcl brotli/brotli* brotli/cmake_install.cmake brotli/libbrotlicommon.pc brotli/libbrotlidec.pc brotli/libbrotlienc.pc" },
+++	LIBS             => "@LIBS@",
++ 	META_ADD         => {
++ 		dynamic_config => 0,
++ 		resources      => {
++@@ -33,12 +24,3 @@
++ 		},
++ 	}
++ );
++-
++-sub MY::postamble {
++-    my @dirs = Alien::cmake3->bin_dir;
++-    my $cmake = defined $dirs[0] ? catfile($dirs[0] , Alien::cmake3->exe) : Alien::cmake3->exe;
++-'
++-$(MYEXTLIB): brotli/CMakeLists.txt
++-	cd brotli && "' . $cmake . '"' . $cmake_options . ' -DCMAKE_MAKE_PROGRAM=$(MAKE) -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=./installed . && $(MAKE)
++-'
++-}
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4c712e9d854e..c80d092e4ec0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -17446,6 +17446,8 @@ with self;
+     };
+   };
+ 
++  IOCompressBrotli = callPackage ../development/perl-modules/IOCompressBrotli { };
++
+   IODigest = buildPerlPackage {
+     pname = "IO-Digest";
+     version = "0.11";

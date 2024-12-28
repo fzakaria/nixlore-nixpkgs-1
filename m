@@ -1,27 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-firewall-tool: misc improvements
-Date: Sat, 28 Dec 2024 17:34:37 +0000
-Message-ID: <365207.rc1898956857@nixpkgs.nixlore.dev>
-In-Reply-To: <365207.rc1896963198@nixpkgs.nixlore.dev>
-References: <365207@nixpkgs.nixlore.dev> <365207.rc1896963198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: init at 0.9.15
+Date: Sat, 28 Dec 2024 18:52:34 +0000
+Message-ID: <365059.c2564402694@nixpkgs.nixlore.dev>
+In-Reply-To: <365059@nixpkgs.nixlore.dev>
+References: <365059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365207#discussion_r1898956857
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365059#issuecomment-2564402694
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
-> @@ -1,17 +1,49 @@
-> [...]
->  
-> -  text = builtins.readFile ./nixos-firewall-tool.sh;
-> +  src = lib.fileset.toSource {
-> +    root = ./.;
-> +    fileset = lib.fileset.fileFilter (file: !file.hasExt "nix") ./.;
-> +  };
-> +
-> +  buildInputs = [ bash ];
-
-Done
+👋 @Aleksanaa, if you have some time could you see if we can merge this?

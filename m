@@ -1,46 +1,40 @@
 From: "moni-dz" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] elf2uf2-rs: format with nixfmt-rfc-style
-Date: Sat, 28 Dec 2024 12:44:38 +0000
-Message-ID: <368805.patch.51f29e767105@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] elf2uf2-rs: 2.0.0 -> 2.1.1
+Date: Sat, 28 Dec 2024 12:44:39 +0000
+Message-ID: <368805.patch.963ab09401a2@nixpkgs.nixlore.dev>
 In-Reply-To: <368805@nixpkgs.nixlore.dev>
 References: <368805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368805/commits/51f29e76710539ee6184a974d017032e901f98ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368805/commits/963ab09401a2fad58135813283659147ef1da1c2
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/elf2uf2-rs/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/el/elf2uf2-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/el/elf2uf2-rs/package.nix b/pkgs/by-name/el/elf2uf2-rs/package.nix
-index 1191c68c9fd7..5d455519c208 100644
+index 5d455519c208..b10158311d34 100644
 --- a/pkgs/by-name/el/elf2uf2-rs/package.nix
 +++ b/pkgs/by-name/el/elf2uf2-rs/package.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, rustPlatform, fetchCrate, pkg-config, udev }:
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchCrate,
-+  pkg-config,
-+  udev,
-+}:
+@@ -9,14 +9,14 @@
  
  rustPlatform.buildRustPackage rec {
    pname = "elf2uf2-rs";
-@@ -23,6 +30,9 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/JoNil/elf2uf2-rs";
-     license = with licenses; [ bsd0 ];
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ polygon moni ];
-+    maintainers = with maintainers; [
-+      polygon
-+      moni
-+    ];
+-  version = "2.0.0";
++  version = "2.1.1";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-cmiCOykORue0Cg2uUUWa/nXviX1ddbGNC5gRKe+1kYs=";
++    hash = "sha256-7RS2OC00tjsSBYFvg0/FQf1HN515FdrmCoKhJBu4fvI=";
    };
- }
+ 
+-  cargoHash = "sha256-TBH3pLB6vQVGnfShLtFPNKjciuUIuTkvp3Gayzo+X9E=";
++  cargoHash = "sha256-oz2XVqDWmv/8HLrIFL+xJinZNUdoWk4KVHDPZr2v+Ls=";
+ 
+   nativeBuildInputs = [
+     pkg-config

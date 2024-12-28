@@ -1,24 +1,17 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `clang -nostdinc` generates spurious unuused command line argument warnings
-Date: Sat, 28 Dec 2024 16:04:26 +0000
-Message-ID: <368850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: 5.3.5 -> 5.4.2
+Date: Sat, 28 Dec 2024 16:05:15 +0000
+Message-ID: <368821.r2524760974@nixpkgs.nixlore.dev>
+In-Reply-To: <368821@nixpkgs.nixlore.dev>
+References: <368821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368850
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368821#pullrequestreview-2524760974
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit 7047ba9ccbdf730d726c44de5e9182b4689b3f32 removed a clang patch and uses the `-nostdlibinc` command line flag instead. this is mostly fine, and unnoticeable from the user's perspective. 
+Approved.
 
-except when the user passes `-nostdinc` also. without this change, `clang` won't complain; but now `clang` prints:
-
-```
-clang: warning: argument unused during compilation: '-nostdlibinc' [-Wunused-command-line-argument]
-```
-
-this breaks packages that are built with `-Werror`, such as the linux kernel.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368850
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

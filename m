@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/zfs-replication: fix typo
-Date: Sat, 28 Dec 2024 09:52:56 +0000
-Message-ID: <368766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs-replication: fix typo
+Date: Sat, 28 Dec 2024 09:52:57 +0000
+Message-ID: <368766.patch.72c678b748d8@nixpkgs.nixlore.dev>
+In-Reply-To: <368766@nixpkgs.nixlore.dev>
+References: <368766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368766/commits/72c678b748d8bcafcdac856926df994ded2cca2c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #368764.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4b5bbe915e35867f863637ece936e5823851fc9e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368766
-base-commit: 4c4fe2e87000d5838b71531023019d4663898812
+ nixos/modules/services/backup/zfs-replication.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/backup/zfs-replication.nix b/nixos/modules/services/backup/zfs-replication.nix
+index f6dc40171d1b..ed635a35617b 100644
+--- a/nixos/modules/services/backup/zfs-replication.nix
++++ b/nixos/modules/services/backup/zfs-replication.nix
+@@ -92,7 +92,7 @@ in
+             ++ (lib.optional cfg.followDelete "--follow-delete")
+           );
+         in
+-        "${lib.getExe cfg.package} ${lib.concatStringSep " " args}";
++        "${lib.getExe cfg.package} ${lib.concatStringsSep " " args}";
+       wantedBy = [
+         "zfs-snapshot-daily.service"
+         "zfs-snapshot-frequent.service"

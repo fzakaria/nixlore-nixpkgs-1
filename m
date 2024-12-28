@@ -1,33 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcodegen: init at 2.42.0
-Date: Sat, 28 Dec 2024 19:07:51 +0000
-Message-ID: <367199.c2564406601@nixpkgs.nixlore.dev>
-In-Reply-To: <367199@nixpkgs.nixlore.dev>
-References: <367199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] restate: init at 1.1.6
+Date: Sat, 28 Dec 2024 19:41:34 +0000
+Message-ID: <367466.rc1898979355@nixpkgs.nixlore.dev>
+In-Reply-To: <367466.rc1895074386@nixpkgs.nixlore.dev>
+References: <367466@nixpkgs.nixlore.dev> <367466.rc1895074386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367199#issuecomment-2564406601
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367466#discussion_r1898979355
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  perl,
+> +  rocksdb,
+> +  protobuf,
+> +  cmake,
+> +  restate,
+> +}:
+> +let
+> +  # Have to link against this fork until this PR is merged
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367199`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xcodegen
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xcodegen
+On testing I have realized that it needs more than a single PR I have mentioned to build. A diff against their fork generates 12 patches, so I have removed the nixpkgs input altogether, now `rustPlatform.buildRustPackage` builds it instead. I think, that a benefit of this approach, is that rocksdb is linked statically then.

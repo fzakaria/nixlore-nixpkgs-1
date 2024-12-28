@@ -1,47 +1,17 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msgpack-cxx: fix build
-Date: Sat, 28 Dec 2024 09:06:48 +0000
-Message-ID: <368758.patch.e09a0a829e19@nixpkgs.nixlore.dev>
-In-Reply-To: <368758@nixpkgs.nixlore.dev>
-References: <368758@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ruby-grpc:_Only_apply_the_GCC_14_patch_if_it?= =?utf-8?q?=E2=80=99s_not_upstream?=
+Date: Sat, 28 Dec 2024 09:08:43 +0000
+Message-ID: <368732.c2564275948@nixpkgs.nixlore.dev>
+In-Reply-To: <368732@nixpkgs.nixlore.dev>
+References: <368732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368758/commits/e09a0a829e195c3e81bad8b3443fd211b87fbabe
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368732#issuecomment-2564275948
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/msgpack-cxx/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ms/msgpack-cxx/package.nix b/pkgs/by-name/ms/msgpack-cxx/package.nix
-index 73664813612d..2a10fd5de150 100644
---- a/pkgs/by-name/ms/msgpack-cxx/package.nix
-+++ b/pkgs/by-name/ms/msgpack-cxx/package.nix
-@@ -1,9 +1,10 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, boost
--, zlib
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  boost,
-+  zlib,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     "-DMSGPACK_BUILD_DOCS=OFF" # docs are not installed even if built
-+    "-DMSGPACK_CXX20=ON"
-   ] ++ lib.optional finalAttrs.finalPackage.doCheck "-DMSGPACK_BUILD_TESTS=ON";
- 
-   checkInputs = [
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5019

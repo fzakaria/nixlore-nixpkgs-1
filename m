@@ -1,50 +1,94 @@
-From: "r17x" <r17x@users.noreply.github.com>
+From: "r17x" <ri7nz@evilfactory.id>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.h2: init h2-lwt, h2-lwt-unix at 0.13.0
-Date: Sat, 28 Dec 2024 17:10:37 +0000
-Message-ID: <368869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.h2: init h2-lwt, h2-lwt-unix at 0.13.0
+Date: Sat, 28 Dec 2024 17:10:38 +0000
+Message-ID: <368869.patch.d4f571575a16@nixpkgs.nixlore.dev>
+In-Reply-To: <368869@nixpkgs.nixlore.dev>
+References: <368869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368869/commits/d4f571575a160ff45662b4e2ce5cd09eaefa0efd
 X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## New packages based on `ocamlPackages.h2`
-
-* Init `ocamlPackages.h2-lwt`
-* Init `ocamlPackages.h2-lwt-unix`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/ocaml-modules/h2/lwt-unix.nix | 23 +++++++++++++++++++
+ pkgs/development/ocaml-modules/h2/lwt.nix     | 22 ++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 ++++
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/h2/lwt-unix.nix
+ create mode 100644 pkgs/development/ocaml-modules/h2/lwt.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368869
-base-commit: 8430af3db8250215f23c0c41f2aeed3891b12dbe
+diff --git a/pkgs/development/ocaml-modules/h2/lwt-unix.nix b/pkgs/development/ocaml-modules/h2/lwt-unix.nix
+new file mode 100644
+index 000000000000..fa335e71e1e6
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/h2/lwt-unix.nix
+@@ -0,0 +1,23 @@
++{
++  buildDunePackage,
++  h2,
++  h2-lwt,
++  gluten-lwt-unix,
++  faraday-lwt-unix,
++}:
++
++buildDunePackage {
++  pname = "h2-lwt-unix";
++
++  inherit (h2) src version;
++
++  propagatedBuildInputs = [
++    gluten-lwt-unix
++    faraday-lwt-unix
++    h2-lwt
++  ];
++
++  meta = h2.meta // {
++    description = "Lwt Unix support for h2";
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/h2/lwt.nix b/pkgs/development/ocaml-modules/h2/lwt.nix
+new file mode 100644
+index 000000000000..ea755bae592b
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/h2/lwt.nix
+@@ -0,0 +1,22 @@
++{
++  buildDunePackage,
++  h2,
++  lwt,
++  gluten-lwt,
++}:
++
++buildDunePackage {
++  pname = "h2-lwt";
++
++  inherit (h2) src version;
++
++  propagatedBuildInputs = [
++    lwt
++    gluten-lwt
++    h2
++  ];
++
++  meta = h2.meta // {
++    description = "Lwt support for h2";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index f4a2e36d3668..b48159bcc67d 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -668,6 +668,10 @@ let
+ 
+     h2-eio = callPackage ../development/ocaml-modules/h2/eio.nix { };
+ 
++    h2-lwt = callPackage ../development/ocaml-modules/h2/lwt.nix { };
++
++    h2-lwt-unix = callPackage ../development/ocaml-modules/h2/lwt-unix.nix { };
++
+     hack_parallel = callPackage ../development/ocaml-modules/hack_parallel { };
+ 
+     hacl-star = callPackage ../development/ocaml-modules/hacl-star { };

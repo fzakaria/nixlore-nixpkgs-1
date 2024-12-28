@@ -1,17 +1,15 @@
-From: "Detegr" <Detegr@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: 2.72.2 -> 2.72.5
-Date: Sat, 28 Dec 2024 10:16:45 +0000
-Message-ID: <368733.r2524693884@nixpkgs.nixlore.dev>
-In-Reply-To: <368733@nixpkgs.nixlore.dev>
-References: <368733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taschenrechner: 1.4.0 -> 1.5.0
+Date: Sat, 28 Dec 2024 10:18:08 +0000
+Message-ID: <368689.merged.1735381088@nixpkgs.nixlore.dev>
+In-Reply-To: <368689@nixpkgs.nixlore.dev>
+References: <368689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368733#pullrequestreview-2524693884
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368689
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Detegr <Detegr@users.noreply.github.com>
+Merged into master as 4fd5f92835f8fe42298736f8ccbf5b4b4b6f6958.

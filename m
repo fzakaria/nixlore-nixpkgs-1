@@ -1,26 +1,17 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pcmanfm: fixup build with gcc14
-Date: Sat, 28 Dec 2024 15:38:11 +0000
-Message-ID: <368828.c2564364159@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 15:38:50 +0000
+Message-ID: <368828.r2524758273@nixpkgs.nixlore.dev>
 In-Reply-To: <368828@nixpkgs.nixlore.dev>
 References: <368828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368828#issuecomment-2564364159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368828#pullrequestreview-2524758273
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368828`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pcmanfm
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

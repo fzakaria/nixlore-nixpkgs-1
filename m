@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] raycast: add `archBuild`, refactor `passthru.updateScript`, 1.88.3 -> 1.88.4
-Date: Sat, 28 Dec 2024 01:29:52 +0000
-Message-ID: <368171.rc1898771374@nixpkgs.nixlore.dev>
-In-Reply-To: <368171.patch.625e9b07d80a@nixpkgs.nixlore.dev>
-References: <368171@nixpkgs.nixlore.dev> <368171.patch.625e9b07d80a@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 01:32:03 +0000
+Message-ID: <368171.rc1898771537@nixpkgs.nixlore.dev>
+In-Reply-To: <368171.rc1898771374@nixpkgs.nixlore.dev>
+References: <368171@nixpkgs.nixlore.dev> <368171.rc1898771374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368171#discussion_r1898771374
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368171#discussion_r1898771537
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      arm_hash="sha256-$(curl -sL "$arm_url" | openssl dgst -sha256 -binary | openssl base64)"
 > +      x86_hash="sha256-$(curl -sL "$x86_url" | openssl dgst -sha256 -binary | openssl base64)"
 
-could you tell me the command (how you would usually run the update script) you ran to test this? i've been relying on the ryan update bot too much these days
+I would usually run `APP=raycast; nix-shell --pure ./maintainers/scripts/update.nix --argstr package "$APP"`

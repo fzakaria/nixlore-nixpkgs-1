@@ -1,32 +1,53 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ISSUE_TEMPLATE: convert into YAML forms
+Subject: [PATCH 1/1] gnome2.ORBit2: fix the build against `gcc-14`
 Date: Sat, 28 Dec 2024 16:09:16 +0000
-Message-ID: <368656.rc1898947080@nixpkgs.nixlore.dev>
-In-Reply-To: <368656.rc1898906388@nixpkgs.nixlore.dev>
-References: <368656@nixpkgs.nixlore.dev> <368656.rc1898906388@nixpkgs.nixlore.dev>
+Message-ID: <368851.patch.84f94cd186ed@nixpkgs.nixlore.dev>
+In-Reply-To: <368851@nixpkgs.nixlore.dev>
+References: <368851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368656#discussion_r1898947080
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368851/commits/84f94cd186ed27912534845b8a0142e576a679ab
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/01 bug_report.yml b/.github/ISSUE_TEMPLATE/01 bug_report.yml
-> @@ -0,0 +1,159 @@
-> [...]
-> +  - type: "textarea"
-> +    id: "how-to-reproduce"
-> +    attributes:
-> +      label: "Steps to Reproduce"
-> +      description: "Please include a step-by-step guide for reproducing this issue."
-> +      placeholder: |
-> +        1. Ensure you are running Nix on Linux in an ARM machine.
-> +        2. Launch `hello` using the terminal with `nix run nixpkgs#hello`.
+Without the change the build fails as
+https://hydra.nixos.org/build/282732612:
 
-Due to Point 5 in that essay, I'm inclined to agree with you and delete all of the placeholders. I guess we can use GitHub notes to explain how we want the fields to be filled?
+    configure: error:
+    Linking is badly borked on your system. Please ensure your library path is correct
+    Check config.log for details - check near the end of the log above 'failed program was'
 
-For instance:
+It happens because `gcc-14` defaults to `-Werror=implicit-int`. There is
+no easy way to jst regenerate `./configure` as it is not compatible with
+`automake-1.13` or above.
 
-> [!IMPORTANT]
-> Please write the steps to reproduce this issue in numbered bullet points, as concisely as possible.
+Let' flip the `-Werror=` switches back before `gnome2.ORBit2` gets
+removed from `nixpkgs`.
+
+Closes: https://github.com/NixOS/nixpkgs/issues/367694
+---
+ pkgs/desktops/gnome-2/platform/ORBit2/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/desktops/gnome-2/platform/ORBit2/default.nix b/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
+index 566767d2fc40..6c769138a1f6 100644
+--- a/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
++++ b/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
+@@ -38,6 +38,15 @@ stdenv.mkDerivation rec {
+     "dev"
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals (stdenv.cc.isGNU && (lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "14")) [
++      # the ./configure script is not compatible with gcc-14, not easy to
++      # regenerate without porting: https://github.com/NixOS/nixpkgs/issues/367694
++      "-Wno-error=implicit-int"
++      "-Wno-error=incompatible-pointer-types"
++    ]
++  );
++
+   configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "--with-idl-compiler=${lib.getExe' buildPackages.gnome2.ORBit2 "orbit-idl-2"}"
+     # https://github.com/void-linux/void-packages/blob/e5856e02aa6ef7e4f2725afbff2915f89d39024b/srcpkgs/ORBit2/template#L17-L35

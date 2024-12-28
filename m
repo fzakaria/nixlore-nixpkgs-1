@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/65] pik: 0.12.0 -> 0.13.0
-Date: Sat, 28 Dec 2024 23:19:02 +0000
-Message-ID: <368949.patch.13f1e8df945e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/65] pcmanfm: fixup build with gcc14
+Date: Sat, 28 Dec 2024 23:19:03 +0000
+Message-ID: <368949.patch.4557afb6895f@nixpkgs.nixlore.dev>
 In-Reply-To: <368949@nixpkgs.nixlore.dev>
 References: <368949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/13f1e8df945ea243e972cd95779271dc27ee5778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/4557afb6895fd97e56be14f79ba25cc070ddfd12
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pc/pcmanfm/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/pi/pik/package.nix b/pkgs/by-name/pi/pik/package.nix
-index 96ddb50ce432..ee88376d6a3c 100644
---- a/pkgs/by-name/pi/pik/package.nix
-+++ b/pkgs/by-name/pi/pik/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pik";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "jacek-kurlit";
-     repo = "pik";
-     rev = version;
--    hash = "sha256-h+mkO4LSsbo/wKY/TUt1yH06ZeeLBiI7C1eN07Y+LfI=";
-+    hash = "sha256-u9zgwjzEfUwPqZDipke+MB2kbNR/PEkGKCdtEYBYQeE=";
+diff --git a/pkgs/by-name/pc/pcmanfm/package.nix b/pkgs/by-name/pc/pcmanfm/package.nix
+index 9761a3867810..b8e8dcda4fc2 100644
+--- a/pkgs/by-name/pc/pcmanfm/package.nix
++++ b/pkgs/by-name/pc/pcmanfm/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   glib,
+   intltool,
+   libfm,
+@@ -29,6 +30,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-FMt7JHSTxMzmX7tZAmEeOtAKeocPvB5QrcUEKMUUDPc=";
    };
  
--  cargoHash = "sha256-iCEjVz5hM4N+6w4qwW/c15fQtXRr8Hqu7taebuBmfH8=";
-+  cargoHash = "sha256-Slxk6netGiw3vNGoJMf9i1tO0z/njgpxX7s7S1ydFsw=";
- 
-   passthru.tests.version = testers.testVersion { package = pik; };
- 
++  patches = [
++    # Fix build with gcc14 -Werror=incompatible-pointer-types
++    (fetchpatch {
++      url = "https://github.com/lxde/pcmanfm/commit/12abd7e179adb9e31d999824048a5f40f90218fd.patch";
++      hash = "sha256-iuNejg211VOiaIVSNkIV64VIrs6oOp+qwjqz3JFxOTI=";
++    })
++  ];
++
+   buildInputs = [
+     glib
+     gtk

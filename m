@@ -1,17 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: include nixdoc for `lib.fetchers`
-Date: Sat, 28 Dec 2024 20:58:17 +0000
-Message-ID: <362453.c2564459342@nixpkgs.nixlore.dev>
-In-Reply-To: <362453@nixpkgs.nixlore.dev>
-References: <362453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-optimise: add randomizedDelaySec and persistent options
+Date: Sat, 28 Dec 2024 21:01:32 +0000
+Message-ID: <362366.c2564465130@nixpkgs.nixlore.dev>
+In-Reply-To: <362366@nixpkgs.nixlore.dev>
+References: <362366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362453#issuecomment-2564459342
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362366#issuecomment-2564465130
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for debugging this, @hsjobeki !
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I applied the suggested fix, and can confirm everything now renders as expected.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5022

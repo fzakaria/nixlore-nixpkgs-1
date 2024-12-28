@@ -1,38 +1,27 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixman: fix build on armv7
-Date: Sat, 28 Dec 2024 11:53:23 +0000
-Message-ID: <368798.patch.af2be6465f77@nixpkgs.nixlore.dev>
-In-Reply-To: <368798@nixpkgs.nixlore.dev>
-References: <368798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] flet-client-flutter: 0.24.1 -> 0.25.2
+Date: Sat, 28 Dec 2024 11:57:44 +0000
+Message-ID: <368599.rc1898897037@nixpkgs.nixlore.dev>
+In-Reply-To: <368599.patch.ef7ee8f3b354@nixpkgs.nixlore.dev>
+References: <368599@nixpkgs.nixlore.dev> <368599.patch.ef7ee8f3b354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368798/commits/af2be6465f77b12ccc6d828dfb348ac766fc8b6b
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599#discussion_r1898897037
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes:
-../pixman/pixman-arm-simd-asm.h:849: error: garbage following instruction -- `bne 03f'
+> diff --git a/pkgs/by-name/fl/flet-client-flutter/package.nix b/pkgs/by-name/fl/flet-client-flutter/package.nix
+> @@ -14,17 +14,18 @@
+>  , libplacebo
+>  , _experimental-update-script-combinators
+>  , flet-client-flutter
+> +, fletTarget ? "linux"
+>  }:
+>  
+>  flutter.buildFlutterApplication rec {
 
-	man.txt
----
- pkgs/by-name/pi/pixman/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/pi/pixman/package.nix b/pkgs/by-name/pi/pixman/package.nix
-index a78fafad9275..dcf1fad292eb 100644
---- a/pkgs/by-name/pi/pixman/package.nix
-+++ b/pkgs/by-name/pi/pixman/package.nix
-@@ -56,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # architectures and requires used to disable them:
-   #   https://gitlab.freedesktop.org/pixman/pixman/-/issues/88
-   mesonAutoFeatures = "auto";
-+  # fix armv7 build
-+  mesonFlags = lib.optionals stdenv.hostPlatform.isAarch32 [
-+    "-Darm-simd=disabled"
-+    "-Dneon=disabled"
-+  ];
- 
-   preConfigure = ''
-     # https://gitlab.freedesktop.org/pixman/pixman/-/issues/62
+```suggestion
+flutter324.buildFlutterApplication rec {
+```

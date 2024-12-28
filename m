@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "youwen5" <youwen5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20240921 -> 20241124
-Date: Sat, 28 Dec 2024 12:23:21 +0000
-Message-ID: <368705.c2564312530@nixpkgs.nixlore.dev>
-In-Reply-To: <368705@nixpkgs.nixlore.dev>
-References: <368705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdrview: unstable-2021-05-30 -> 0.1.3
+Date: Sat, 28 Dec 2024 12:24:07 +0000
+Message-ID: <368800.c2564312692@nixpkgs.nixlore.dev>
+In-Reply-To: <368800@nixpkgs.nixlore.dev>
+References: <368800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368705#issuecomment-2564312530
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368800#issuecomment-2564312692
+X-GitHub-Login: youwen5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+```
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+rdrview
+```

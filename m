@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vedantmgoyal9" <vedantmgoyal9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rockcraft: 1.6.0 -> 1.7.0
-Date: Sat, 28 Dec 2024 06:33:26 +0000
-Message-ID: <368735.patch.6c9146038147@nixpkgs.nixlore.dev>
-In-Reply-To: <368735@nixpkgs.nixlore.dev>
-References: <368735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliae: 0.23.0 -> 0.24.1
+Date: Sat, 28 Dec 2024 06:34:47 +0000
+Message-ID: <368681.r2524610201@nixpkgs.nixlore.dev>
+In-Reply-To: <368681@nixpkgs.nixlore.dev>
+References: <368681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368735/commits/6c914603814752832fc198d44432aa6bbe3a1090
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368681#pullrequestreview-2524610201
+X-GitHub-Login: vedantmgoyal9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rockcraft/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
-index 4b544879a611..6b1d272edaa2 100644
---- a/pkgs/by-name/ro/rockcraft/package.nix
-+++ b/pkgs/by-name/ro/rockcraft/package.nix
-@@ -8,7 +8,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "rockcraft";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
+@NixOS/nixpkgs-merge-bot merge

@@ -1,57 +1,19 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nifty8: 8.5.2 -> 8.5.4
-Date: Sat, 28 Dec 2024 19:45:28 +0000
-Message-ID: <368906.patch.8c98f9da9ef7@nixpkgs.nixlore.dev>
-In-Reply-To: <368906@nixpkgs.nixlore.dev>
-References: <368906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: fix dbus service location
+Date: Sat, 28 Dec 2024 19:45:43 +0000
+Message-ID: <368873.c2564416608@nixpkgs.nixlore.dev>
+In-Reply-To: <368873@nixpkgs.nixlore.dev>
+References: <368873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368906/commits/8c98f9da9ef797694c6dc1cc800c9a34c7e048dc
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368873#issuecomment-2564416608
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nifty8/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Upstream changed a little this logic. Probably it will be solved in the next bump.
 
-diff --git a/pkgs/development/python-modules/nifty8/default.nix b/pkgs/development/python-modules/nifty8/default.nix
-index 70e9140123db..9e816b01b7fb 100644
---- a/pkgs/development/python-modules/nifty8/default.nix
-+++ b/pkgs/development/python-modules/nifty8/default.nix
-@@ -27,15 +27,15 @@
- 
- buildPythonPackage rec {
-   pname = "nifty8";
--  version = "8.5.2";
-+  version = "8.5.4";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.mpcdf.mpg.de";
-     owner = "ift";
-     repo = "nifty";
--    rev = "v${version}";
--    hash = "sha256-EWsJX+iqKOhQXEWlQfYUiPYqyfOfrwLtbI+DVn7vCQI=";
-+    tag = "v${version}";
-+    hash = "sha256-Q42ZhQ/T8JmkG75BexevbvVKQqfDmMG6+oTYR0Ze718=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -76,7 +76,15 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://gitlab.mpcdf.mpg.de/ift/nifty";
-+    changelog = "https://gitlab.mpcdf.mpg.de/ift/nifty/-/blob/${src.tag}/ChangeLog.md";
-     description = "Bayesian Imaging library for high-dimensional posteriors";
-+    longDescription = ''
-+      NIFTy, "Numerical Information Field Theory", is a Bayesian imaging library.
-+      It is designed to infer the million to billion dimensional posterior
-+      distribution in the image space from noisy input data.  At the core of
-+      NIFTy lies a set of powerful Gaussian Process (GP) models and accurate
-+      Variational Inference (VI) algorithms.
-+    '';
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ parras ];
-   };
+I didn't know one could pass a variable to override a value in pkg-config tho
+
+https://github.com/nextcloud/desktop/blob/ef1d2a34cc0bbc6e5c7631648c89c6665c9e6fc0/shell_integration/libcloudproviders/CMakeLists.txt#L3

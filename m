@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] z3: 4.8.17 -> 4.13.4; z3_4_12: 4.12.5 -> 4.12.6
-Date: Fri, 27 Dec 2024 20:59:52 +0000
-Message-ID: <327052.c2564028378@nixpkgs.nixlore.dev>
-In-Reply-To: <327052@nixpkgs.nixlore.dev>
-References: <327052@nixpkgs.nixlore.dev>
+Subject: Re: openmw: custom build of OpenSceneGraph is missing `osgdb_dae.so`
+Date: Sat, 28 Dec 2024 05:08:51 +0000
+Message-ID: <326874.c2564185233@nixpkgs.nixlore.dev>
+In-Reply-To: <326874@nixpkgs.nixlore.dev>
+References: <326874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327052#issuecomment-2564028378
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326874#issuecomment-2564185233
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I'll just PR it separately.~~ It's worth doing here. Since this is going to be backported to 24.11 to fix broken builds there, the release notes needed to change too.
+@marius851000 heads up that you're going to need to patch collada-dom when you update OpenMW: https://github.com/rdiankov/collada-dom/issues/42

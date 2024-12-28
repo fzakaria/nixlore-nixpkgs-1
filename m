@@ -1,15 +1,17 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dxvk_1: fix build compatibility with GCC 14
-Date: Sat, 28 Dec 2024 00:52:47 +0000
-Message-ID: <360918.c2564121926@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 02:36:25 +0000
+Message-ID: <360918.r2524465256@nixpkgs.nixlore.dev>
 In-Reply-To: <360918@nixpkgs.nixlore.dev>
 References: <360918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360918#issuecomment-2564121926
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360918#pullrequestreview-2524465256
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, it's already broken for the same reason on `nixos-unstable` and `24.11` with `gcc-13.3.0`.
+Approved.
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

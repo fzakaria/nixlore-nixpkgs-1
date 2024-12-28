@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srtrelay: 1.1.0 -> 1.3.0
-Date: Sat, 28 Dec 2024 22:53:07 +0000
-Message-ID: <368912.r2524856085@nixpkgs.nixlore.dev>
-In-Reply-To: <368912@nixpkgs.nixlore.dev>
-References: <368912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
+Date: Sat, 28 Dec 2024 22:53:09 +0000
+Message-ID: <368843.c2564539406@nixpkgs.nixlore.dev>
+In-Reply-To: <368843@nixpkgs.nixlore.dev>
+References: <368843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368912#pullrequestreview-2524856085
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564539406
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I agree with you. I'm not saying that we should target staging, I'm saying that @r-ryantm would target staging automatically. And we would probably end up rebasing it to master.
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Oh sorry I misread you then. Yes the bot would have targeted `staging` for sure.

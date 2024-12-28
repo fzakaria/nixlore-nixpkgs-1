@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DrTeagle" <DrTeagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k0sctl: 0.20.0 -> 0.21.0
-Date: Sat, 28 Dec 2024 05:59:19 +0000
-Message-ID: <368728.patch.e27b9b3a5720@nixpkgs.nixlore.dev>
-In-Reply-To: <368728@nixpkgs.nixlore.dev>
-References: <368728@nixpkgs.nixlore.dev>
+Subject: Newest nixos-unstable commit slows down steam and proton on home-manager
+Date: Sat, 28 Dec 2024 06:05:41 +0000
+Message-ID: <368729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368728/commits/e27b9b3a57204355e1410fb66a573373154f397a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368729
+X-GitHub-Login: DrTeagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k0/k0sctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/k0/k0sctl/package.nix b/pkgs/by-name/k0/k0sctl/package.nix
-index 24a61d04053a..5a78fccf95f5 100644
---- a/pkgs/by-name/k0/k0sctl/package.nix
-+++ b/pkgs/by-name/k0/k0sctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "k0sctl";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "k0sproject";
-     repo = "k0sctl";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HZVD7+EO1TvOSo4WV5BQxg+Cp2DnWeHcmBY/CXce/Ac=";
-+    hash = "sha256-hArlgDBfqsnla55cctIMQjzY6GJJNLaFXC9EVyzrNms=";
-   };
- 
--  vendorHash = "sha256-MNYiAUCLZmT2PHUCzy+v/nXA0PsPk0olqLeRY4Cr92A=";
-+  vendorHash = "sha256-fwE7eZrqWnlHO7vtBZOxqzCJvyguKX7Pt9KL0yjfCUA=";
- 
-   ldflags = [
-     "-s"
+the newest commit causes a massive slowdown on steam
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. use flake.nix with this nixos-unstable as input and home-manager as an input
+2. install any steam game(in this case deep rock galactic)
+3. play and notice an extreme slowdown
+4. ...
+
+## Expected behavior
+for the slowdown to not occur
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+
+## Notify maintainers
+
+@rycee (I am fairly certain it is a home-manager issue as it is only present on home-manager switch, also this only occurs when updating the nixpkgs input weird I know)
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368729

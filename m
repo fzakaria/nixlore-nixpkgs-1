@@ -1,13 +1,13 @@
-From: "vkleen" <vkleen@users.noreply.github.com>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: Unconditionally include error.h in system.h on musl
-Date: Wed, 25 Dec 2024 16:33:31 +0000
-Message-ID: <309305.closed.1735144411@nixpkgs.nixlore.dev>
-In-Reply-To: <309305@nixpkgs.nixlore.dev>
-References: <309305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
+Date: Sat, 28 Dec 2024 15:00:12 +0000
+Message-ID: <309327.closed.1735398012@nixpkgs.nixlore.dev>
+In-Reply-To: <309327@nixpkgs.nixlore.dev>
+References: <309327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309305
-X-GitHub-Login: vkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

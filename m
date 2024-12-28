@@ -1,27 +1,32 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mupen64plus: add patches for GCC14
-Date: Sat, 28 Dec 2024 12:18:36 +0000
-Message-ID: <368796.rc1898899134@nixpkgs.nixlore.dev>
-In-Reply-To: <368796.rc1898897240@nixpkgs.nixlore.dev>
-References: <368796@nixpkgs.nixlore.dev> <368796.rc1898897240@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: autofs5
+Date: Sat, 28 Dec 2024 12:21:53 +0000
+Message-ID: <368669.c2564312218@nixpkgs.nixlore.dev>
+In-Reply-To: <368669@nixpkgs.nixlore.dev>
+References: <368669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368796#discussion_r1898899134
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368669#issuecomment-2564312218
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/libretro/cores/mupen64plus.nix b/pkgs/applications/emulators/libretro/cores/mupen64plus.nix
-> @@ -20,6 +21,26 @@ mkLibretroCore {
-> [...]
->    };
->  
-> +  # Fix for GCC 14
-> +  # https://github.com/libretro/mupen64plus-libretro-nx/pull/526
-> +  patches = [
-> +    (fetchpatch2 {
-> +      name = "minizip-avoid_trying_to_compile_problematic_code.patch";
-> +      url = "https://github.com/libretro/mupen64plus-libretro-nx/commit/2b05477dd9cd99e7f9425f58cb544f454fc0d813.patch";
+It appears there's an upstream patch for that that's missing from the nixpkg. This overlay works:
 
-Done.
+```nix
+_: prev: {
+  autofs5 = prev.autofs5.overrideAttrs (_: pattr: {
+    patches =
+      pattr.patches
+      ++ [
+        (prev.fetchpatch {
+          url = "mirror://kernel/linux/daemons/autofs/v5/patches-5.2.0/autofs-5.1.9-Fix-incompatible-function-pointer-types-in-cyrus-sasl-module.patch";
+          hash = "sha256-erLlqZtVmYqUOsk3S7S50yA0VB8Gzibsv+X50+gcA58=";
+        })
+      ];
+  });
+}
+```
+
+Maybe you could add to the package and PR? (I'm currently very short on time)

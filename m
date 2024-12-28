@@ -1,19 +1,20 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfreeze: 0-unstable-2024-09-20 -> 0-unstable-2024-12-26
-Date: Sat, 28 Dec 2024 16:40:11 +0000
-Message-ID: <368740.r2524764416@nixpkgs.nixlore.dev>
-In-Reply-To: <368740@nixpkgs.nixlore.dev>
-References: <368740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 11.5.1 -> 11.5.2
+Date: Sat, 28 Dec 2024 16:40:35 +0000
+Message-ID: <368840.c2564376645@nixpkgs.nixlore.dev>
+In-Reply-To: <368840@nixpkgs.nixlore.dev>
+References: <368840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368740#pullrequestreview-2524764416
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368840#issuecomment-2564376645
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Built locally:
+```
+/nix/store/6izh0m0jn5613k5zcw6qq4gc7gbhva4r-phpunit-11.5.2/bin/phpunit --version
+PHPUnit 11.5.2 by Sebastian Bergmann and contributors.
 
-works for me on x86_64-linux
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+```

@@ -1,42 +1,29 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: use stdenv from cudaPackages when building with CUDA
-Date: Sat, 28 Dec 2024 19:13:23 +0000
-Message-ID: <368896.patch.c3cfbd523eba@nixpkgs.nixlore.dev>
-In-Reply-To: <368896@nixpkgs.nixlore.dev>
-References: <368896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] justbuild: 1.3.2 -> 1.4.1
+Date: Sat, 28 Dec 2024 19:13:30 +0000
+Message-ID: <368892.rc1898975106@nixpkgs.nixlore.dev>
+In-Reply-To: <368892.patch.574fc453f287@nixpkgs.nixlore.dev>
+References: <368892@nixpkgs.nixlore.dev> <368892.patch.574fc453f287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368896/commits/c3cfbd523eba63a6d9aa5b5b0f9652b938b1fc33
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368892#discussion_r1898975106
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise stdenv may have an incompatible compiler, as is currently the
-case, so this fixes the build with cudaSupport.
----
- pkgs/applications/misc/blender/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
+> @@ -33,23 +33,23 @@ let
+> [...]
+>      repo = "justbuild";
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-N9K1n2ttxhD0q2BXprt/nQdQseUtpaFmEZUcxRJV5C8=";
+> +    hash = "sha256-asbJdm50srMinr8sguGR3rWT7YXm75Zjm2Dvj53PpMc=";
+>    };
+>  
+>    bazelapi = fetchurl {
+>      url = "https://github.com/bazelbuild/remote-apis/archive/e1fe21be4c9ae76269a5a63215bb3c72ed9ab3f0.tar.gz";
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index f486a8e6dcff..2df2e3a08805 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -88,6 +88,8 @@
- }:
- 
- let
-+  stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-+
-   embreeSupport =
-     (!stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) || stdenv.hostPlatform.isDarwin;
-   openImageDenoiseSupport =
-@@ -110,7 +112,7 @@ let
-   };
- in
- 
--stdenv.mkDerivation (finalAttrs: {
-+stdenv'.mkDerivation (finalAttrs: {
-   pname = "blender";
-   version = "4.3.2";
- 
+this shouldn't be a problem
+
+same url should become the same hash

@@ -1,106 +1,80 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distant: init at 0.20.0
-Date: Sat, 28 Dec 2024 17:07:14 +0000
-Message-ID: <368866.patch.4579f217834b@nixpkgs.nixlore.dev>
-In-Reply-To: <368866@nixpkgs.nixlore.dev>
-References: <368866@nixpkgs.nixlore.dev>
+Subject: Build failure: lrzsz
+Date: Sat, 28 Dec 2024 17:07:26 +0000
+Message-ID: <368867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368866/commits/4579f217834b2e5d67595f187506f3e4b4e7f3a0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368867
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/distant/package.nix | 81 +++++++++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/di/distant/package.nix
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/di/distant/package.nix b/pkgs/by-name/di/distant/package.nix
-new file mode 100644
-index 000000000000..f9e1f8947b03
---- /dev/null
-+++ b/pkgs/by-name/di/distant/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  zlib,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "distant";
-+  version = "0.20.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "chipsenkbeil";
-+    repo = "distant";
-+    tag = "v${version}";
-+    hash = "sha256-DcnleJUAeYg3GSLZljC3gO9ihiFz04dzT/ddMnypr48=";
-+  };
-+
-+  cargoHash = "sha256-7MNNdm4b9u5YNX04nBtKcrw+phUlpzIXo0tJVfcgb40=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    zlib
-+  ];
-+
-+  env = {
-+    OPENSSL_NO_VENDOR = true;
-+  };
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  checkFlags =
-+    [
-+      # Requires network access:
-+      # failed to lookup address information: Temporary failure in name resolution
-+      "--skip=options::common::address::tests::resolve_should_properly_resolve_bind_address"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Timeout on darwin
-+      # Custom { kind: TimedOut, error: "" }
-+      "--skip=cli::api::watch::should_support_json_reporting_changes_using_correct_request_id"
-+      "--skip=cli::api::watch::should_support_json_watching_directory_recursively"
-+      "--skip=cli::api::watch::should_support_json_watching_single_file"
-+      "--skip=cli::client::fs_watch::should_support_watching_a_directory_recursively"
-+      "--skip=cli::client::fs_watch::should_support_watching_a_single_file"
-+    ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Library and tooling that supports remote filesystem and process operations";
-+    homepage = "https://github.com/chipsenkbeil/distant";
-+    changelog = "https://github.com/chipsenkbeil/distant/blob/${version}/CHANGELOG.md";
-+    # From the README:
-+    # "This project is licensed under either of Apache License, Version 2.0, MIT license at your option."
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    mainProgram = "distant";
-+  };
-+}
+Steps to reproduce the behavior:
+
+1. build lrzsz (dependec of picocom)
+
+Build Log
+```
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/0xzh3875siglmyng1sy5agknh2v6c31v-lrzsz-0.12.20.tar.gz
+source root is lrzsz-0.12.20
+setting SOURCE_DATE_EPOCH to timestamp 915035510 of file lrzsz-0.12.20/testsuite/Makefile.in
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/rl3m66mamw4ixbdqlknw33c6fki8abbk-CVE-2018-10195.patch
+patching file src/zm.c
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Updating Autotools / GNU config script to a newer upstream version: ./config.sub
+Updating Autotools / GNU config script to a newer upstream version: ./config.guess
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+patching script interpreter paths in ./configure
+./configure: interpreter directive changed from "#! /bin/sh" to "/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/sh"
+configure flags: --prefix=/nix/store/3prskcbs6nrd4czq5sgzf0jbn6khwyb4-lrzsz-0.12.20 --program-transform-name=s/\^l//
+creating cache ./config.cache
+checking for a BSD compatible install... /nix/store/4s9rah4cwaxflicsk5cndnknqlk9n4p3-coreutils-9.5/bin/install -c
+checking whether build environment is sane... yes
+checking whether make sets ${MAKE}... yes
+checking for working aclocal... missing
+checking for working autoconf... missing
+checking for working automake... missing
+checking for working autoheader... missing
+checking for working makeinfo... missing
+checking for gcc... gcc
+checking whether the C compiler (gcc  ) works... no
+configure: error: installation or configuration problem: C compiler cannot create executables.
+```
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5-cachyos, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.3`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+
+## Notify maintainers
+
+Orphaned
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/368867

@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: 2024.12.14 -> 2024.12.27
-Date: Sat, 28 Dec 2024 21:54:42 +0000
-Message-ID: <368932.patch.3a7463628dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <368932@nixpkgs.nixlore.dev>
-References: <368932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
+Date: Sat, 28 Dec 2024 21:57:56 +0000
+Message-ID: <368843.r2524837298@nixpkgs.nixlore.dev>
+In-Reply-To: <368843@nixpkgs.nixlore.dev>
+References: <368843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368932/commits/3a7463628dc6b7b6efd69f7fda47a22975041326
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#pullrequestreview-2524837298
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index 68e8bc01a211..001ec595929d 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -6,13 +6,13 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2024.12.14";
-+  version = "2024.12.27";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "ytdl_sub";
--    hash = "sha256-kCx/PlCmJesbsMv3bQ0BaTDfskP7XYE69VXdjPNfln4=";
-+    hash = "sha256-7XZlKGzDLG/MVw198Ii+l29F+Lt53MY5QtHU8k9xJWA=";
-   };
- 
-   pythonRelaxDeps = [
+LGTM, though @r-ryanth would run the update in ~two days
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

@@ -1,23 +1,17 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager doesn't start on boot
-Date: Sat, 28 Dec 2024 15:40:27 +0000
-Message-ID: <368262.c2564364596@nixpkgs.nixlore.dev>
-In-Reply-To: <368262@nixpkgs.nixlore.dev>
-References: <368262@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: electron 31
+Date: Sat, 28 Dec 2024 16:02:26 +0000
+Message-ID: <368172.c2564369056@nixpkgs.nixlore.dev>
+In-Reply-To: <368172@nixpkgs.nixlore.dev>
+References: <368172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368262#issuecomment-2564364596
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368172#issuecomment-2564369056
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you test #368791?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done :slightly_smiling_face: 
-
-> For me, Network Manager is something that should be started regardless of any other services.
-
-I agree, NetworkManager should definitely be started regardless. This is what #368791 does.
-
-@rnhmjoj when should a unit specify `wants` and `after` `network-online.target`? Should this be done for all services that require networking (e.g., sshd)?
+https://discourse.nixos.org/t/after-the-upgrade-the-electron-build-gives-an-error/57945/3

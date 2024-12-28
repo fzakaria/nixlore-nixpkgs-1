@@ -1,43 +1,60 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clash-verge-rev: fix wrong patch for lib/
-Date: Sat, 28 Dec 2024 08:28:19 +0000
-Message-ID: <368754.patch.dae5df7bdcae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clash-verge-rev: add missing patch for kde
+Date: Sat, 28 Dec 2024 08:28:20 +0000
+Message-ID: <368754.patch.061e93f35743@nixpkgs.nixlore.dev>
 In-Reply-To: <368754@nixpkgs.nixlore.dev>
 References: <368754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368754/commits/dae5df7bdcaed5aa8f1a96f9d5adff029cdb4be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368754/commits/061e93f3574377ccc7ad0d6289486c6bd9ff9264
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clash-verge-rev/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/cl/clash-verge-rev/package.nix   | 4 ++++
+ pkgs/by-name/cl/clash-verge-rev/unwrapped.nix | 8 +++++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-index bfa128cf7728..1990b67ac865 100644
+index 1990b67ac865..c90218f2f36c 100644
 --- a/pkgs/by-name/cl/clash-verge-rev/package.nix
 +++ b/pkgs/by-name/cl/clash-verge-rev/package.nix
-@@ -108,16 +108,16 @@ stdenv.mkDerivation {
-   installPhase = ''
-     runHook preInstall
+@@ -70,6 +70,10 @@ let
+   meta = {
+     description = "Clash GUI based on tauri";
+     homepage = "https://github.com/clash-verge-rev/clash-verge-rev";
++    longDescription = ''
++      Clash GUI based on tauri
++      Setting NixOS option `programs.clash-verge.enable = true` is recommended.
++    '';
+     license = lib.licenses.gpl3Only;
+     mainProgram = "clash-verge";
+     maintainers = with lib.maintainers; [
+diff --git a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
+index 644a5f2871a9..181ddafafd5c 100644
+--- a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
++++ b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
+@@ -10,6 +10,8 @@
+   libsoup,
+   rustPlatform,
+   makeDesktopItem,
++  libsForQt5,
++  kdePackages,
+   meta,
+   webkitgtk_4_1,
+   openssl,
+@@ -32,7 +34,11 @@ rustPlatform.buildRustPackage {
+         --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
  
--    mkdir -p $out/{bin,share,lib/clash-verge/resources}
-+    mkdir -p $out/{bin,share,lib/Clash\ Verge/resources}
-     cp -r ${unwrapped}/share/* $out/share
-     cp -r ${unwrapped}/bin/clash-verge $out/bin/clash-verge
-     # This can't be symbol linked. It will find mihomo in its runtime path
-     ln -s ${service}/bin/clash-verge-service $out/bin/clash-verge-service
-     ln -s ${mihomo}/bin/mihomo $out/bin/verge-mihomo
-     # people who want to use alpha build show override mihomo themselves. The alpha core entry was removed in clash-verge.
--    ln -s ${v2ray-geoip}/share/v2ray/geoip.dat $out/lib/clash-verge/resources/geoip.dat
--    ln -s ${v2ray-domain-list-community}/share/v2ray/geosite.dat $out/lib/clash-verge/resources/geosite.dat
--    ln -s ${dbip-country-lite.mmdb} $out/lib/clash-verge/resources/Country.mmdb
-+    ln -s ${v2ray-geoip}/share/v2ray/geoip.dat $out/lib/Clash\ Verge/resources/geoip.dat
-+    ln -s ${v2ray-domain-list-community}/share/v2ray/geosite.dat $out/lib/Clash\ Verge/resources/geosite.dat
-+    ln -s ${dbip-country-lite.mmdb} $out/lib/Clash\ Verge/resources/Country.mmdb
-     runHook postInstall
-   '';
- }
+       substituteInPlace $cargoDepsCopy/sysproxy-*/src/linux.rs \
+-        --replace-fail '"gsettings"' '"${glib.bin}/bin/gsettings"'
++        --replace-fail '"gsettings"' '"${glib.bin}/bin/gsettings"' \
++        --replace-fail '"kreadconfig5"' '"${libsForQt5.kconfig}/bin/kreadconfig5"' \
++        --replace-fail '"kreadconfig6"' '"${kdePackages.kconfig}/bin/kreadconfig6"' \
++        --replace-fail '"kwriteconfig5"' '"${libsForQt5.kconfig}/bin/kwriteconfig5"' \
++        --replace-fail '"kwriteconfig6"' '"${kdePackages.kconfig}/bin/kwriteconfig6"'
+ 
+       substituteInPlace ./tauri.conf.json \
+         --replace-fail '"frontendDist": "../dist",' '"frontendDist": "${webui}",' \

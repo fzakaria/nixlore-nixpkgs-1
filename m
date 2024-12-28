@@ -1,15 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/65] Merge #361424: refactor lib.packagesFromDirectoryRecursive (v2)
-Date: Sat, 28 Dec 2024 23:19:30 +0000
-Message-ID: <368949.patch.f91fbd162481@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/65] pcmanfm: fixup build with gcc14 (#368828)
+Date: Sat, 28 Dec 2024 23:19:31 +0000
+Message-ID: <368949.patch.8fb763e05c82@nixpkgs.nixlore.dev>
 In-Reply-To: <368949@nixpkgs.nixlore.dev>
 References: <368949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/f91fbd1624814dd032f7978f4df8f7fc0d9ed803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/8fb763e05c822cb5b180cbe072ff7971da8097e7
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f91fbd1624814dd032f7978f4df8f7fc0d9ed803 is a merge and has no patch of its own.]
+[nixlore: commit 8fb763e05c822cb5b180cbe072ff7971da8097e7 is a merge and has no patch of its own.]

@@ -1,21 +1,26 @@
-From: "davisrichard437" <davisrichard437@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `ledger`
-Date: Sat, 28 Dec 2024 20:32:02 +0000
-Message-ID: <368785.c2564431295@nixpkgs.nixlore.dev>
-In-Reply-To: <368785@nixpkgs.nixlore.dev>
-References: <368785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lubelogger: 1.3.8 -> 1.4.1
+Date: Sat, 28 Dec 2024 20:32:52 +0000
+Message-ID: <368868.c2564431475@nixpkgs.nixlore.dev>
+In-Reply-To: <368868@nixpkgs.nixlore.dev>
+References: <368868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368785#issuecomment-2564431295
-X-GitHub-Login: davisrichard437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368868#issuecomment-2564431475
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can likewise confirm on nixos-unstable. It does seem though that this was fixed in #359441, so it should land in unstable in a few days.
+## `nixpkgs-review` result
 
-In the meantime, if you need ledger, you can run the following:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-    $ nix shell github:nixos/nixpkgs/master#ledger
+Command: `nixpkgs-review pr 368868`
 
-It will have to compile once but then it should be cached and run just fine.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lubelogger

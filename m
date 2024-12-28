@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/65] home-assistant-custom-lovelace-modules.hourly-weather: 6.4.0 -> 6.5.0
-Date: Sat, 28 Dec 2024 23:19:01 +0000
-Message-ID: <368949.patch.0bfb93d2c17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/65] pik: 0.12.0 -> 0.13.0
+Date: Sat, 28 Dec 2024 23:19:02 +0000
+Message-ID: <368949.patch.13f1e8df945e@nixpkgs.nixlore.dev>
 In-Reply-To: <368949@nixpkgs.nixlore.dev>
 References: <368949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/0bfb93d2c17a9fea260c1360c497543d5435f623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368949/commits/13f1e8df945ea243e972cd95779271dc27ee5778
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../custom-lovelace-modules/hourly-weather/package.nix      | 6 +++---
+ pkgs/by-name/pi/pik/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-index 0595fa25ed88..6fa7612fa6b0 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/pi/pik/package.nix b/pkgs/by-name/pi/pik/package.nix
+index 96ddb50ce432..ee88376d6a3c 100644
+--- a/pkgs/by-name/pi/pik/package.nix
++++ b/pkgs/by-name/pi/pik/package.nix
+@@ -8,16 +8,16 @@
  
- buildNpmPackage rec {
-   pname = "hourly-weather";
--  version = "6.4.0";
-+  version = "6.5.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "pik";
+-  version = "0.12.0";
++  version = "0.13.0";
  
    src = fetchFromGitHub {
-     owner = "decompil3d";
-     repo = "lovelace-hourly-weather";
+     owner = "jacek-kurlit";
+     repo = "pik";
      rev = version;
--    hash = "sha256-Aaeo3dL7N2vRTQU6bEj+jfxUAclI+8ROAUuF0PeOdw8=";
-+    hash = "sha256-cXAZ+cSTZd7NbnL7FKbkbRvrCStvzsurCOo8YvGwyDo=";
+-    hash = "sha256-h+mkO4LSsbo/wKY/TUt1yH06ZeeLBiI7C1eN07Y+LfI=";
++    hash = "sha256-u9zgwjzEfUwPqZDipke+MB2kbNR/PEkGKCdtEYBYQeE=";
    };
  
--  npmDepsHash = "sha256-unTZvllmfEBXWgEbObJWMPpEJzgrihKKK1eMREWpbVE=";
-+  npmDepsHash = "sha256-sChIXVP9yWUJjd2dzvw4GCvYJ2P+VAJGpydzT5mHqfI=";
+-  cargoHash = "sha256-iCEjVz5hM4N+6w4qwW/c15fQtXRr8Hqu7taebuBmfH8=";
++  cargoHash = "sha256-Slxk6netGiw3vNGoJMf9i1tO0z/njgpxX7s7S1ydFsw=";
  
-   env.CYPRESS_INSTALL_BINARY = "0";
+   passthru.tests.version = testers.testVersion { package = pik; };
  

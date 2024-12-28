@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
-Date: Sat, 28 Dec 2024 18:16:54 +0000
-Message-ID: <368726.rc1898961141@nixpkgs.nixlore.dev>
-In-Reply-To: <368726.rc1898940768@nixpkgs.nixlore.dev>
-References: <368726@nixpkgs.nixlore.dev> <368726.rc1898940768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.h2: init h2-lwt, h2-lwt-unix at 0.13.0
+Date: Sat, 28 Dec 2024 18:17:14 +0000
+Message-ID: <368869.merged.1735409834@nixpkgs.nixlore.dev>
+In-Reply-To: <368869@nixpkgs.nixlore.dev>
+References: <368869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1898961141
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368869
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -1,40 +1,45 @@
-> [...]
-> +
-> +  # https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/apprt.zig#L72-L76
-> +  appRuntime = if stdenv.hostPlatform.isLinux then "gtk" else "none";
-> +  # https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/font/main.zig#L94
-> +  fontBackend = if stdenv.hostPlatform.isDarwin then "coretext" else "fontconfig_freetype";
-> +  # https://github.com/ghostty-org/ghostty/blob/4b4d4062dfed7b37424c7210d1230242c709e990/src/renderer.zig#L51-L52
-> +  renderer = if stdenv.hostPlatform.isDarwin then "metal" else "opengl";
->  in
-
-If the goal is only platform support, you should simply make the deps optional depending on platform.
+Merged into master as 87f28863841c9b7145c22846e5247b3085d797b7.

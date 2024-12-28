@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: fix runtime version detection error
-Date: Sat, 28 Dec 2024 02:03:34 +0000
-Message-ID: <368677.merged.1735351414@nixpkgs.nixlore.dev>
-In-Reply-To: <368677@nixpkgs.nixlore.dev>
-References: <368677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfm: fix build
+Date: Sat, 28 Dec 2024 02:21:24 +0000
+Message-ID: <368590.c2564143369@nixpkgs.nixlore.dev>
+In-Reply-To: <368590@nixpkgs.nixlore.dev>
+References: <368590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368677
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368590#issuecomment-2564143369
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 668e30af6f9daa29efaf5f68d12ec267498ed03a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5016

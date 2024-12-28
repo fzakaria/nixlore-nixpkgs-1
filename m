@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atf: 0.21-unstable-2021-09-01 -> 0.22
-Date: Sat, 28 Dec 2024 12:52:36 +0000
-Message-ID: <368294.c2564318143@nixpkgs.nixlore.dev>
-In-Reply-To: <368294@nixpkgs.nixlore.dev>
-References: <368294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glance: 0.6.3 -> 0.6.4
+Date: Sat, 28 Dec 2024 13:28:38 +0000
+Message-ID: <368444.c2564325929@nixpkgs.nixlore.dev>
+In-Reply-To: <368444@nixpkgs.nixlore.dev>
+References: <368444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368294#issuecomment-2564318143
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368444#issuecomment-2564325929
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Note: Darwin build is failing
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5020
+can you give log?

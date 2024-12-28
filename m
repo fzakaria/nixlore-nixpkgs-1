@@ -1,33 +1,23 @@
-From: "willifan" <willifan@pm.me>
+From: "anatawa12" <anatawa12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autofs: patch cryus_sals function pointer types
-Date: Sat, 28 Dec 2024 15:05:04 +0000
-Message-ID: <368836.patch.aa103048c0bb@nixpkgs.nixlore.dev>
-In-Reply-To: <368836@nixpkgs.nixlore.dev>
-References: <368836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
+Date: Sat, 28 Dec 2024 15:05:49 +0000
+Message-ID: <368786.c2564354064@nixpkgs.nixlore.dev>
+In-Reply-To: <368786@nixpkgs.nixlore.dev>
+References: <368786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368836/commits/aa103048c0bb17dbea901a0b4b767865e72d58c0
-X-GitHub-Login: willifan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786#issuecomment-2564354064
+X-GitHub-Login: anatawa12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autofs5/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+>  have opted to hijack git rev-parse HEAD to print nixpkgs-<GIT_TAG> instead.
 
-diff --git a/pkgs/by-name/au/autofs5/package.nix b/pkgs/by-name/au/autofs5/package.nix
-index f570fcdb32f3..3b053f0d0165 100644
---- a/pkgs/by-name/au/autofs5/package.nix
-+++ b/pkgs/by-name/au/autofs5/package.nix
-@@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
-       url = "mirror://kernel/linux/daemons/autofs/v5/patches-5.2.0/autofs-5.1.9-fix-crash-in-make_options_string.patch";
-       hash = "sha256-YjTdJ50iNhJ2UjFdrKYEFNt04z0PfmElbFa4GuSskLA=";
-     })
-+    (fetchpatch {
-+      url = "mirror://kernel/linux/daemons/autofs/v5/patches-5.2.0/autofs-5.1.9-Fix-incompatible-function-pointer-types-in-cyrus-sasl-module.patch";
-+      hash = "sha256-erLlqZtVmYqUOsk3S7S50yA0VB8Gzibsv+X50+gcA58=";
-+    })
-   ];
- 
-   preConfigure = ''
+Can you hijack to print actual commit hash used when download instead? the purpose of the commit hash is to determine which version actually user is using.
+Version name is shared between multiple commits and if some builds between tag and tag.
+If it's not possible it's OK.
+
+----
+
+I will add support for non-git environment build in the future version. I was intended to support such cases in application code but I forgot to support in build script.

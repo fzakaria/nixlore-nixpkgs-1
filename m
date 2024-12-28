@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryninja: init at 4.0.0
-Date: Fri, 27 Dec 2024 07:59:24 +0000
-Message-ID: <322496.r2523795028@nixpkgs.nixlore.dev>
-In-Reply-To: <322496@nixpkgs.nixlore.dev>
-References: <322496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soapyplutosdr: init at 0.2.2
+Date: Sat, 28 Dec 2024 01:31:03 +0000
+Message-ID: <322280.rc1898771455@nixpkgs.nixlore.dev>
+In-Reply-To: <322280.rc1864976080@nixpkgs.nixlore.dev>
+References: <322280@nixpkgs.nixlore.dev> <322280.rc1864976080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322496#pullrequestreview-2523795028
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322280#discussion_r1898771455
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nit
+> diff --git a/pkgs/by-name/so/soapyplutosdr/package.nix b/pkgs/by-name/so/soapyplutosdr/package.nix
+> @@ -0,0 +1,47 @@
+> +{ lib
+> +, stdenv
+
+Done :)

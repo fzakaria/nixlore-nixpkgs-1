@@ -1,20 +1,19 @@
-From: "perstarkse" <perstarkse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: looking-glass-client
-Date: Sat, 28 Dec 2024 22:58:22 +0000
-Message-ID: <368827.c2564548312@nixpkgs.nixlore.dev>
-In-Reply-To: <368827@nixpkgs.nixlore.dev>
-References: <368827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] virtualboxKvm: 20240828 -> 20241220
+Date: Sat, 28 Dec 2024 22:58:33 +0000
+Message-ID: <368897.r2524859608@nixpkgs.nixlore.dev>
+In-Reply-To: <368897@nixpkgs.nixlore.dev>
+References: <368897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368827#issuecomment-2564548312
-X-GitHub-Login: perstarkse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368897#pullrequestreview-2524859608
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also seeing the same error message.
+Approved.
 
-system: "x86_64-linux"
-host os: NixOS 24.11.20241111.dc460ec
-multi-user?: yes
-version: nix-env (Nix) 2.24.10
+Fixes building virtualboxKvm.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

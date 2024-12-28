@@ -1,61 +1,64 @@
-From: "einetuer" <einetuer@users.noreply.github.com>
+From: "0x5a4" <54070204+0x5a4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.trivial: add neq function
-Date: Sat, 28 Dec 2024 00:16:03 +0000
-Message-ID: <368678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.trivial: add neq function
+Date: Sat, 28 Dec 2024 00:16:04 +0000
+Message-ID: <368678.patch.892ab8ee3ccd@nixpkgs.nixlore.dev>
+In-Reply-To: <368678@nixpkgs.nixlore.dev>
+References: <368678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368678/commits/892ab8ee3ccdf9983c3d6a7d5ad81134a207c087
 X-GitHub-Login: einetuer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I've added the `neq` function to `lib.trivial`, a higher order function for the `!=` operator.
-
-Its quite useful for constructing simple predicates, e.g. for `filter`
-```nix
-lib.filter (lib.neq "") ["a" "" "b"]
-=> ["a" "b"]
-```
-In comparison, the same line without `neq`:
-```nix
-lib.filter (x: x != "") ["a" "" "b"]
-=> ["a" "b"]
-```
-I personally prefer the first variant, though I can understand if this addition is seen as unnecessary. (I'm also just a huge fan of partially applied functions, so I might be biased here)
-
-In general I feel like `lib.trivial` is missing a few functions for operators, though I think this is one of the more useful ones.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/default.nix |  2 +-
+ lib/trivial.nix | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368678
-base-commit: c9f456aaad5888b0e7745f0bbe91ab1b73fb838f
+diff --git a/lib/default.nix b/lib/default.nix
+index 4345c48f3bc4..abd853a0c83a 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -77,7 +77,7 @@ let
+       mod compare splitByAndCompare seq deepSeq lessThan add sub
+       functionArgs setFunctionArgs isFunction toFunction mirrorFunctionArgs
+       fromHexString toHexString toBaseDigits inPureEvalMode isBool isInt pathExists
+-      genericClosure readFile;
++      genericClosure readFile neq;
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName
+       toExtension;
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index 0e196018961c..f9c3ac02a835 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -382,6 +382,27 @@ in {
+     f:
+     a: if a == null then a else f a;
+ 
++  /**
++    Equivalent to the "!=" operator, useful for constructing simple predicates.
++
++    # Inputs
++
++    `x`
++
++    : Left-Hand side
++
++    `y`
++
++    : Left-Hand side
++
++    # Type
++
++    ```
++    neq :: x -> b -> bool
++    ```
++  */
++  neq = x: y: x != y;
++
+   # Pull in some builtins not included elsewhere.
+   inherit (builtins)
+     pathExists readFile isBool

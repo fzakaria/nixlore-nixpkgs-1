@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Sat, 28 Dec 2024 12:24:02 +0000
-Message-ID: <367998.c2564312674@nixpkgs.nixlore.dev>
-In-Reply-To: <367998@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.5.0 -> 3.6.0
+Date: Sat, 28 Dec 2024 12:29:37 +0000
+Message-ID: <367637.merged.1735388977@nixpkgs.nixlore.dev>
+In-Reply-To: <367637@nixpkgs.nixlore.dev>
+References: <367637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#issuecomment-2564312674
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367637
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume 0.2.1.1 fixes some issue 0.2.0.1 still exhibits? I think the manual upgrades will be obsolete soon, we'll have to bump hackage again soon for unrelated reasons.
+Merged into master as bc9cb18b9937c672a9a83ec21d9f9c65502123d7.

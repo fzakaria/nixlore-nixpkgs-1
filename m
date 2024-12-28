@@ -1,33 +1,17 @@
-From: "cy" <hi@cything.io>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/borgbackup: support specific warning codes when failOnWarnings=false
-Date: Sat, 28 Dec 2024 01:57:01 +0000
-Message-ID: <368701.patch.53add6c0c302@nixpkgs.nixlore.dev>
-In-Reply-To: <368701@nixpkgs.nixlore.dev>
-References: <368701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: fix build with gcc14
+Date: Sat, 28 Dec 2024 02:00:03 +0000
+Message-ID: <368612.c2564137913@nixpkgs.nixlore.dev>
+In-Reply-To: <368612@nixpkgs.nixlore.dev>
+References: <368612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368701/commits/53add6c0c30200663cd21beb06672ec2c8afc176
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368612#issuecomment-2564137913
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/borgbackup.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index a9a4564ad86b..c1594ff2086a 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -44,8 +44,8 @@ let
-     borgWrapper () {
-       local result
-       borg "$@" && result=$? || result=$?
--      if [[ -z "${toString cfg.failOnWarnings}" ]] && [[ "$result" == 1 ]]; then
--        echo "ignoring warning return value 1"
-+      if [[ -z "${toString cfg.failOnWarnings}" ]] && [[ "$result" == 1 || ("$result" -ge 100 && "$result" -le 127) ]]; then
-+        echo "ignoring warning return value $result"
-         return 0
-       else
-         return "$result"
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2168

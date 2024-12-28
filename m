@@ -1,19 +1,37 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] Virtualbox: 7.0.22 -> 7.1.4 (Qt6 support)
-Date: Sat, 28 Dec 2024 18:33:20 +0000
-Message-ID: <368266.c2564398323@nixpkgs.nixlore.dev>
-In-Reply-To: <368266@nixpkgs.nixlore.dev>
-References: <368266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grayjay: init at 5
+Date: Sat, 28 Dec 2024 18:34:15 +0000
+Message-ID: <368427.c2564398506@nixpkgs.nixlore.dev>
+In-Reply-To: <368427@nixpkgs.nixlore.dev>
+References: <368427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368266#issuecomment-2564398323
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427#issuecomment-2564398506
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It breaks virtualboxKvm, but I guess we [don't care](https://github.com/NixOS/nixpkgs/pull/351261#issuecomment-2441332445)?
+Looks like the fetcher is currently failing due to an issue with one of the submodules. I'm bumping into https://github.com/git-lfs/git-lfs/issues/5511: https://gitlab.futo.org/videostreaming/JustCef/-/tree/master/prebuilt?ref_type=heads
 
-virtualbox-kvm's developers have released a 7.1-compatible patchset recently so backporting https://github.com/NixOS/nixpkgs/pull/366924 as well would be nice :slightly_smiling_face:
+```log
+Grayjay.Desktop> remote: Enumerating objects: 38, done.
+Grayjay.Desktop> remote: Counting objects: 100% (38/38), done.
+Grayjay.Desktop> remote: Compressing objects: 100% (20/20), done.
+Grayjay.Desktop> remote: Total 20 (delta 15), reused 5 (delta 0), pack-reused 0 (from 0)
+Grayjay.Desktop> Unpacking objects: 100% (20/20), 1.99 KiB | 290.00 KiB/s, done.
+Grayjay.Desktop> From https://gitlab.futo.org/videostreaming/JustCef
+Grayjay.Desktop>  * branch            56f844fee7b8d26becbf94d4701e40ba7cd280d5 -> FETCH_HEAD
+Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
+Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
+Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
+Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
+Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
+Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
+Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
+Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
+Grayjay.Desktop> https://git-lfs.github.com/spec/v1 is not a valid attribute name: prebuilt/.gitattributes:1
+Grayjay.Desktop> sha256:c1053553fbff49e3bc136efcf3612ab3639baec7914fa407472a8e74b440ff4d is not a valid attribute name: prebuilt/.gitattributes:2
+```
 
-Thanks!
+I've contacted upstream; I'll keep you posted on any responses I might get.

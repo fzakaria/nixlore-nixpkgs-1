@@ -1,38 +1,17 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Sat, 28 Dec 2024 08:53:50 +0000
-Message-ID: <367998.c2564272635@nixpkgs.nixlore.dev>
-In-Reply-To: <367998@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.13_=E2=86=92_1.8.13.1?=
+Date: Sat, 28 Dec 2024 09:08:43 +0000
+Message-ID: <368005.c2564275942@nixpkgs.nixlore.dev>
+In-Reply-To: <368005@nixpkgs.nixlore.dev>
+References: <368005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#issuecomment-2564272635
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368005#issuecomment-2564275942
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge @sternenseemann Thank you for great help!
-It moved to `configuration-nix.nix`.
-For now, hasktorch in the hackage is `0.2.0.1` not `0.2.1.1`, so I updated the version in `configuration-nix.nix`.
-In my environment, it works on both macos and linux with CUDA.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-[junji-hashimoto@nixos:~/git/nixpkgs]$ nix repl
-Welcome to Nix 2.18.2. Type :? for help.
-
-nix-repl> :l .
-Added 23376 variables.
-
-nix-repl> :u haskellPackages.ghcWithPackages (pkgs: with pkgs; [hasktorch])
-
-[nix-shell:~/git/nixpkgs]$ ghci
-GHCi, version 9.6.6: https://www.haskell.org/ghc/  :? for help
-ghci> import Torch
-ghci> a0 = toCUDA $ ones' [3,3]
-ghci> a0 * a0
-Tensor Float [3,3] [[ 1.0000   ,  1.0000   ,  1.0000   ],
-                    [ 1.0000   ,  1.0000   ,  1.0000   ],
-                    [ 1.0000   ,  1.0000   ,  1.0000   ]]
-
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5019

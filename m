@@ -1,27 +1,15 @@
 From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Sat, 28 Dec 2024 22:31:58 +0000
-Message-ID: <367998.rc1899023249@nixpkgs.nixlore.dev>
-In-Reply-To: <367998.rc1898899601@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev> <367998.rc1898899601@nixpkgs.nixlore.dev>
+Date: Sat, 28 Dec 2024 22:36:16 +0000
+Message-ID: <367998.c2564522118@nixpkgs.nixlore.dev>
+In-Reply-To: <367998@nixpkgs.nixlore.dev>
+References: <367998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#discussion_r1899023249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#issuecomment-2564522118
 X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1521,4 +1521,27 @@ self: super: builtins.intersectAttrs super {
-> [...]
-> +          torch_cpu = pkgs.libtorch-bin;
-> +        }));
-> +    in overrideCabal (drv: {
-> +      version = "2.0.1.1";
-> +      sha256 = "0m6gg0z6dc67rxijqycyza197365xf1p71s74a8p4pkc2m2yl6p3";
-> +    }) libtorch-ffi-with-dirs;
-> +
-> +  sysinfo = overrideCabal (orig: {
-
-It moved to `configuration-darwin.nix`. Thx!
+It removed the versions of hasktorch and libtorch-ffi.

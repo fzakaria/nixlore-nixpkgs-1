@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.sentry: 0.14.2 -> 0.14.3
-Date: Sat, 28 Dec 2024 22:45:03 +0000
-Message-ID: <368943.patch.37105962df47@nixpkgs.nixlore.dev>
-In-Reply-To: <368943@nixpkgs.nixlore.dev>
-References: <368943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djlint: 1.35.2 -> 1.36.4
+Date: Sat, 28 Dec 2024 22:45:08 +0000
+Message-ID: <368925.r2524852283@nixpkgs.nixlore.dev>
+In-Reply-To: <368925@nixpkgs.nixlore.dev>
+References: <368925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368943/commits/37105962df4788a5348de4e91cbd7e5639a81d3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368925#pullrequestreview-2524852283
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ffa094489850..33e5a9167703 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1120,11 +1120,11 @@
-     "vendorHash": "sha256-JytWDb7d2RW/fp5rptAzmfTTuytZ+lp6cB05ol9mhhM="
-   },
-   "sentry": {
--    "hash": "sha256-+Cmlkxr9wHHZ8wbohkxisqvf/JxpOBFAk/0MU+Xh0ho=",
-+    "hash": "sha256-2JfzteVripOz96bAtQXC32wi8dWUQw8bry0HllNRQRA=",
-     "homepage": "https://registry.terraform.io/providers/jianyuan/sentry",
-     "owner": "jianyuan",
-     "repo": "terraform-provider-sentry",
--    "rev": "v0.14.2",
-+    "rev": "v0.14.3",
-     "spdx": "MIT",
-     "vendorHash": "sha256-RbUBHX0/nUihgiK6ibbkR/2DKJOdJt9VYyCJgWsj2zo="
-   },
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
-Date: Sat, 28 Dec 2024 08:44:23 +0000
-Message-ID: <354936.c2564271016@nixpkgs.nixlore.dev>
-In-Reply-To: <354936@nixpkgs.nixlore.dev>
-References: <354936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: set XDG_DATA_DIRS so imhex is able to find pattern files
+Date: Sun, 29 Dec 2024 12:58:12 +0000
+Message-ID: <354906.r2524942399@nixpkgs.nixlore.dev>
+In-Reply-To: <354906@nixpkgs.nixlore.dev>
+References: <354906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2564271016
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354906#pullrequestreview-2524942399
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'd like to refine the barebones flavour a little as to enable everything that ffmpeg would enable by default when no deps are provided such as ffprope.
+Changes requested.
+
+please address comments by mrmaxmeier before merge

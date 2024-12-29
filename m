@@ -1,22 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron_31: fix build after llvm bump
-Date: Sun, 29 Dec 2024 00:54:43 +0000
-Message-ID: <368966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron_31: fix build after llvm bump
+Date: Sun, 29 Dec 2024 00:54:44 +0000
+Message-ID: <368966.patch.0e3cc1632971@nixpkgs.nixlore.dev>
+In-Reply-To: <368966@nixpkgs.nixlore.dev>
+References: <368966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368966/commits/0e3cc1632971746c4b28db40697471b2d30f1dc2
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #368172
-
 This fixes the following build errors:
 
 ~~~
-[2607/50420] CXX obj/third_party/perfetto/src/tracing/client_api_without_backends/track_event_legacy.o FAILED: obj/third_party/perfetto/src/tracing/client_api_without_backends/track_event_legacy.o clang++ -MD -MF [...]
-In file included from ../../third_party/perfetto/src/tracing/track_event_legacy.cc:17: In file included from ../../third_party/perfetto/include/perfetto/tracing/track_event_legacy.h:26: In file included from ../../third_party/perfetto/include/perfetto/tracing/track_event.h:20: ../../third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h:331:20: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+[2607/50420] CXX obj/third_party/perfetto/src/tracing/client_api_without_backends/track_event_legacy.o
+FAILED: obj/third_party/perfetto/src/tracing/client_api_without_backends/track_event_legacy.o
+clang++ -MD -MF [...]
+In file included from ../../third_party/perfetto/src/tracing/track_event_legacy.cc:17:
+In file included from ../../third_party/perfetto/include/perfetto/tracing/track_event_legacy.h:26:
+In file included from ../../third_party/perfetto/include/perfetto/tracing/track_event.h:20:
+../../third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h:331:20: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
   331 |     Base::template Trace([](typename Base::TraceContext ctx) { ctx.Flush(); });
       |                    ^
 [...]
@@ -40,37 +45,88 @@ clang++ -MD -MF [...]
 1 error generated.
 ~~~
 
-This is happening since staging has been merged into master, which included both a rustc and llvm bump.
+This is happening since staging has been merged into master, which
+included both a rustc and llvm bump.
 
 Note that we inherit the llvm that rustc exposes.
 
-This is not happening on release-24.11.
-
-Will probably go to bed now and check the then hopefully successful build result tomorrow.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: K900 <me@0upti.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/368966
-base-commit: 1aa276314e16197ec3333fda8f41edf977f3901e
+ pkgs/development/tools/electron/common.nix    | 36 ++++++++++++++++++-
+ ...1-perfetto-missing-template-arg-list.patch | 13 +++++++
+ 2 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/electron/electron-31-perfetto-missing-template-arg-list.patch
+
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index daae413dc088..24b5bfa0f0e8 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -4,6 +4,7 @@
+   chromium,
+   nodejs,
+   python3,
++  fetchpatch,
+   fetchYarnDeps,
+   fetchNpmDeps,
+   fixup-yarn-lock,
+@@ -59,7 +60,40 @@ in
+ 
+   src = null;
+ 
+-  patches = base.patches;
++  patches =
++    base.patches
++    ++ lib.optionals (lib.versionOlder info.version "32") [
++      # Backport a few fixes for -Wmissing-template-arg-list-after-template-kw
++      # which only effects the soon-to-be-EOLed electron 31 (chromium M126).
++      # https://issues.chromium.org/issues/344680447
++
++      # https://chromium-review.googlesource.com/c/chromium/src/+/5604664
++      (fetchpatch {
++        url = "https://github.com/chromium/chromium/commit/b0088fa60970412160535c367e2ff53b25b8538e.patch";
++        hash = "sha256-eEYO+IN1062iCqVr6eO3UZlGLN376lMXc6UQunJGpdQ=";
++      })
++
++      # https://android-review.googlesource.com/c/platform/external/perfetto/+/3114454
++      (fetchpatch {
++        name = "perfetto-e2f661907a717551235563389977b7468da6d45e.patch";
++        url = "https://android.googlesource.com/platform/external/perfetto/+/e2f661907a717551235563389977b7468da6d45e^!?format=TEXT";
++        decode = "base64 -d";
++        stripLen = 1;
++        extraPrefix = "third_party/perfetto/";
++        hash = "sha256-5zSAZZI1tR7O4Aui22T/6uyk0RpuIy7XqDD0nwlDySQ=";
++      })
++
++      ./electron-31-perfetto-missing-template-arg-list.patch
++
++      # And a finally fix for -Winvalid-constexpr that is happening within the electron patchset.
++      # https://github.com/electron/electron/pull/42413/commits/394a26f94a3fbce91e15e80e8e73b9a3ec1f04d1
++      (fetchpatch {
++        url = "https://github.com/electron/electron/commit/394a26f94a3fbce91e15e80e8e73b9a3ec1f04d1.patch";
++        stripLen = 1;
++        extraPrefix = "electron/";
++        hash = "sha256-lllUUDm1thnC+rH8hBtPBVLRx6Pis5TPEUeQli9z1Mk=";
++      })
++    ];
+ 
+   unpackPhase =
+     ''
+diff --git a/pkgs/development/tools/electron/electron-31-perfetto-missing-template-arg-list.patch b/pkgs/development/tools/electron/electron-31-perfetto-missing-template-arg-list.patch
+new file mode 100644
+index 000000000000..3a75e608cadc
+--- /dev/null
++++ b/pkgs/development/tools/electron/electron-31-perfetto-missing-template-arg-list.patch
+@@ -0,0 +1,13 @@
++diff --git a/include/perfetto/tracing/internal/track_event_data_source.h b/include/perfetto/tracing/internal/track_event_data_source.h
++index 1d924b271..dba896262 100644
++--- a/third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h
+++++ b/third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h
++@@ -1061,7 +1061,7 @@ class TrackEventDataSource
++       const TrackType& track,
++       std::function<void(protos::pbzero::TrackDescriptor*)> callback) {
++     TrackRegistry::Get()->UpdateTrack(track, std::move(callback));
++-    Base::template Trace([&](typename Base::TraceContext ctx) {
+++    Base::Trace([&](typename Base::TraceContext ctx) {
++       TrackEventInternal::WriteTrackDescriptor(
++           track, ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
++           *ctx.GetCustomTlsState(), TrackEventInternal::GetTraceTime());

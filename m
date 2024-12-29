@@ -1,17 +1,26 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peakperf: init at 1.17-unstable-2024-10-07
-Date: Sun, 29 Dec 2024 08:36:49 +0000
-Message-ID: <366989.r2524902417@nixpkgs.nixlore.dev>
-In-Reply-To: <366989@nixpkgs.nixlore.dev>
-References: <366989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpufetch: init at 0.25
+Date: Sun, 29 Dec 2024 08:37:14 +0000
+Message-ID: <366983.c2564653579@nixpkgs.nixlore.dev>
+In-Reply-To: <366983@nixpkgs.nixlore.dev>
+References: <366983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366989#pullrequestreview-2524902417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366983#issuecomment-2564653579
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Would adding `versionCheckHook` be possible here ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366983`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpufetch

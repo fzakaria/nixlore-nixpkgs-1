@@ -1,108 +1,74 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/52] nixos/services.physlock: fmt
+Subject: [PATCH 20/47] nixos/services.fluidd: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:33 +0000
-Message-ID: <369233.patch.c75c02d0eca2@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.d8546613cfab@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/c75c02d0eca26efe9afc1dca08c56e632a1c6386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/d8546613cfaba3fd048e277d63559ab34660f981
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/physlock.nix | 74 +++++++++++---------
- 1 file changed, 39 insertions(+), 35 deletions(-)
+ nixos/modules/services/web-apps/fluidd.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/security/physlock.nix b/nixos/modules/services/security/physlock.nix
-index 0c004c340df8..32167b624f7f 100644
---- a/nixos/modules/services/security/physlock.nix
-+++ b/nixos/modules/services/security/physlock.nix
-@@ -107,46 +107,50 @@ in
+diff --git a/nixos/modules/services/web-apps/fluidd.nix b/nixos/modules/services/web-apps/fluidd.nix
+index f30127dd17ad..5b0f4b74c152 100644
+--- a/nixos/modules/services/web-apps/fluidd.nix
++++ b/nixos/modules/services/web-apps/fluidd.nix
+@@ -1,26 +1,25 @@
+ { config, lib, pkgs, ... }:
+-with lib;
+ let
+   cfg = config.services.fluidd;
+   moonraker = config.services.moonraker;
+ in
+ {
+   options.services.fluidd = {
+-    enable = mkEnableOption "Fluidd, a Klipper web interface for managing your 3d printer";
++    enable = lib.mkEnableOption "Fluidd, a Klipper web interface for managing your 3d printer";
  
-   ###### implementation
+-    package = mkPackageOption pkgs "fluidd" { };
++    package = lib.mkPackageOption pkgs "fluidd" { };
  
--  config = lib.mkIf cfg.enable (lib.mkMerge [
--    {
--
--      # for physlock -l and physlock -L
--      environment.systemPackages = [ pkgs.physlock ];
--
--      systemd.services.physlock = {
--        enable = true;
--        description = "Physlock";
--        wantedBy =
--          lib.optional cfg.lockOn.suspend "suspend.target"
--          ++ lib.optional cfg.lockOn.hibernate "hibernate.target"
--          ++ cfg.lockOn.extraTargets;
--        before =
--          lib.optional cfg.lockOn.suspend "systemd-suspend.service"
--          ++ lib.optional cfg.lockOn.hibernate "systemd-hibernate.service"
--          ++ lib.optional (cfg.lockOn.hibernate || cfg.lockOn.suspend) "systemd-suspend-then-hibernate.service"
--          ++ cfg.lockOn.extraTargets;
--        serviceConfig = {
--          Type = "forking";
--          ExecStart = "${pkgs.physlock}/bin/physlock -d${lib.optionalString cfg.muteKernelMessages "m"}${lib.optionalString cfg.disableSysRq "s"}${
--            lib.optionalString (cfg.lockMessage != "") " -p \"${cfg.lockMessage}\""
--          }";
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+
-+        # for physlock -l and physlock -L
-+        environment.systemPackages = [ pkgs.physlock ];
-+
-+        systemd.services.physlock = {
-+          enable = true;
-+          description = "Physlock";
-+          wantedBy =
-+            lib.optional cfg.lockOn.suspend "suspend.target"
-+            ++ lib.optional cfg.lockOn.hibernate "hibernate.target"
-+            ++ cfg.lockOn.extraTargets;
-+          before =
-+            lib.optional cfg.lockOn.suspend "systemd-suspend.service"
-+            ++ lib.optional cfg.lockOn.hibernate "systemd-hibernate.service"
-+            ++ lib.optional (
-+              cfg.lockOn.hibernate || cfg.lockOn.suspend
-+            ) "systemd-suspend-then-hibernate.service"
-+            ++ cfg.lockOn.extraTargets;
-+          serviceConfig = {
-+            Type = "forking";
-+            ExecStart = "${pkgs.physlock}/bin/physlock -d${lib.optionalString cfg.muteKernelMessages "m"}${lib.optionalString cfg.disableSysRq "s"}${
-+              lib.optionalString (cfg.lockMessage != "") " -p \"${cfg.lockMessage}\""
-+            }";
-+          };
-         };
--      };
+-    hostName = mkOption {
+-      type = types.str;
++    hostName = lib.mkOption {
++      type = lib.types.str;
+       default = "localhost";
+       description = "Hostname to serve fluidd on";
+     };
  
--      security.pam.services.physlock = { };
-+        security.pam.services.physlock = { };
+-    nginx = mkOption {
+-      type = types.submodule
++    nginx = lib.mkOption {
++      type = lib.types.submodule
+         (import ../web-servers/nginx/vhost-options.nix { inherit config lib; });
+       default = { };
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           serverAliases = [ "fluidd.''${config.networking.domain}" ];
+         }
+@@ -29,14 +28,14 @@ in
+     };
+   };
  
--    }
-+      }
- 
--    (lib.mkIf cfg.allowAnyUser {
-+      (lib.mkIf cfg.allowAnyUser {
- 
--      security.wrappers.physlock = {
--        setuid = true;
--        owner = "root";
--        group = "root";
--        source = "${pkgs.physlock}/bin/physlock";
--      };
-+        security.wrappers.physlock = {
-+          setuid = true;
-+          owner = "root";
-+          group = "root";
-+          source = "${pkgs.physlock}/bin/physlock";
-+        };
- 
--    })
--  ]);
-+      })
-+    ]
-+  );
- 
- }
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     services.nginx = {
+       enable = true;
+       upstreams.fluidd-apiserver.servers."${moonraker.address}:${toString moonraker.port}" = { };
+-      virtualHosts."${cfg.hostName}" = mkMerge [
++      virtualHosts."${cfg.hostName}" = lib.mkMerge [
+         cfg.nginx
+         {
+-          root = mkForce "${cfg.package}/share/fluidd/htdocs";
++          root = lib.mkForce "${cfg.package}/share/fluidd/htdocs";
+           locations = {
+             "/" = {
+               index = "index.html";

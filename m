@@ -1,56 +1,94 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blink-cmp: match fuzzy finder with correct version
-Date: Sun, 29 Dec 2024 19:33:10 +0000
-Message-ID: <369219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tandoor-recipes: fix build, 1.5.19 -> 1.5.25, add jvanbruegge as maintainer
+Date: Sun, 29 Dec 2024 19:48:01 +0000
+Message-ID: <369173.c2564823251@nixpkgs.nixlore.dev>
+In-Reply-To: <369173@nixpkgs.nixlore.dev>
+References: <369173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369219
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369173#issuecomment-2564823251
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Thanks for working on this! I can confirm that the frontend build is now fixed, but the main (python) package still fails to build
 
-blink-cmp is a plugin that builds a rust package `blink-fuzzy-lib` is an input derivation.
-When the versions are missmatched neovim throws an error like this:
+Tested with: `nix-build ./nixos/tests/tandoor-recipes.nix`
+
+The following patch _does_ fix the python package for me though:
+
+```diff
+diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
+index b6d99325f120..73bea7e03a3a 100644
+--- a/pkgs/applications/misc/tandoor-recipes/default.nix
++++ b/pkgs/applications/misc/tandoor-recipes/default.nix
+@@ -1,52 +1,15 @@
+ { callPackage
+ , nixosTests
+-, python311
+-, fetchFromGitHub
++, python3
+ }:
+ let
+-  # python-ldap-3.4.4 does not work with python3(12)
+-  python = python311.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      validators = super.validators.overridePythonAttrs (_: rec {
+-        version = "0.20.0";
+-        src = fetchFromGitHub {
+-          owner = "python-validators";
+-          repo = "validators";
+-          rev = version;
+-          hash = "sha256-ZnLyTHlsrXthGnaPzlV2ga/UTm5SSEHLTwC/tobiPak=";
+-        };
+-        propagatedBuildInputs = [ super.decorator super.six ];
+-      });
+-
+-      djangorestframework = super.djangorestframework.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.14.0";
+-        src = oldAttrs.src.override {
+-          rev = version;
+-          hash = "sha256-Fnj0n3NS3SetOlwSmGkLE979vNJnYE6i6xwVBslpNz4=";
+-        };
+-        nativeCheckInputs = with super; [
+-          pytest7CheckHook
+-          pytest-django
+-        ];
+-      });
+-
+-      # python3.11-extruct-0.16.0 doesn't work with lxml-5.2.2
+-      lxml = super.lxml.overridePythonAttrs (oldAttrs: rec {
+-        version = "5.1.0";
+-        src = oldAttrs.src.override {
+-          rev = version;
+-          hash = "sha256-eWLYzZWatYDmhuBTZynsdytlNFKKmtWQ1XIyzVD8sDY=";
+-        };
+-      });
+-    };
+-  };
++  python = python3;
+ 
+   common = callPackage ./common.nix { };
+ 
+   frontend = callPackage ./frontend.nix { };
+ in
+-python.pkgs.pythonPackages.buildPythonPackage rec {
++python.pkgs.pythonPackages.buildPythonPackage {
+   pname = "tandoor-recipes";
+ 
+   inherit (common) version src;
+@@ -97,9 +60,10 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
+     psycopg2
+     pyppeteer
+     python-dotenv
+-    pytube
++    pytubefix
+     pyyaml
+     recipe-scrapers
++    redis
+     requests
+     six
+     uritemplate
 ```
-...es/start/blink.cmp/lua/blink/cmp/fuzzy/download/init.lua:27: 
-Detected an out of date or missing fuzzy matching library. Can't download from github due to not being on a git tag and no `fuzzy.prebuilt_binaries.force_version` is set.
-Either run `cargo build --release` via your package manager, switch to a git tag, or set `fuzzy.prebuilt_binaries.force_version` in config. See the docs for more info.
-```
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Install the plugin in any way. I am willing to provide a nixvim configuration if it helps.
-
-## Expected behavior
-
-no errors
-
-## Screenshots
-
-## Additional context
-
-blink-cmp does actually have a flake. maybe it's possible to pull hashes from there?
-
-## Metadata
-
-## Notify maintainers
-
- - @balssh
- - @redxtech
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369219

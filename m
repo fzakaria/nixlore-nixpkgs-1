@@ -1,145 +1,80 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/47] nixos/services.hledger-web: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:39 +0000
-Message-ID: <369234.patch.da12e61b418c@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/52] nixos/services.tor.tsocks: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:40 +0000
+Message-ID: <369233.patch.edf46e766885@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/da12e61b418cfc8559e1d563838767e572c0573c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/edf46e7668859cb071f4c9b12c4c6edc73118a0b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/hledger-web.nix | 41 +++++++++----------
- 1 file changed, 20 insertions(+), 21 deletions(-)
+ nixos/modules/services/security/torify.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/hledger-web.nix b/nixos/modules/services/web-apps/hledger-web.nix
-index bf7c525ba799..0a23fa1f9848 100644
---- a/nixos/modules/services/web-apps/hledger-web.nix
-+++ b/nixos/modules/services/web-apps/hledger-web.nix
-@@ -4,27 +4,26 @@
-   config,
+diff --git a/nixos/modules/services/security/torify.nix b/nixos/modules/services/security/torify.nix
+index aa60618b4299..dec02ee33ff5 100644
+--- a/nixos/modules/services/security/torify.nix
++++ b/nixos/modules/services/security/torify.nix
+@@ -4,7 +4,6 @@
+   pkgs,
    ...
  }:
 -with lib;
  let
-   cfg = config.services.hledger-web;
- in
- {
-   options.services.hledger-web = {
  
--    enable = mkEnableOption "hledger-web service";
-+    enable = lib.mkEnableOption "hledger-web service";
+   cfg = config.services.tor;
+@@ -29,8 +28,8 @@ in
  
--    serveApi = mkEnableOption "serving only the JSON web API, without the web UI";
-+    serveApi = lib.mkEnableOption "serving only the JSON web API, without the web UI";
+     services.tor.tsocks = {
  
--    host = mkOption {
--      type = types.str;
-+    host = lib.mkOption {
-+      type = lib.types.str;
-       default = "127.0.0.1";
-       description = ''
-         Address to listen on.
-       '';
-     };
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to build tsocks wrapper script to relay application traffic via Tor.
+@@ -45,8 +44,8 @@ in
+         '';
+       };
  
--    port = mkOption {
--      type = types.port;
-+    port = lib.mkOption {
-+      type = lib.types.port;
-       default = 5000;
-       example = 80;
-       description = ''
-@@ -32,8 +31,8 @@ in
-       '';
-     };
+-      server = mkOption {
+-        type = types.str;
++      server = lib.mkOption {
++        type = lib.types.str;
+         default = "localhost:9050";
+         example = "192.168.0.20";
+         description = ''
+@@ -54,8 +53,8 @@ in
+         '';
+       };
  
--    allow = mkOption {
--      type = types.enum [
-+    allow = lib.mkOption {
-+      type = lib.types.enum [
-         "view"
-         "add"
-         "edit"
-@@ -50,8 +49,8 @@ in
-       '';
-     };
+-      config = mkOption {
+-        type = types.lines;
++      config = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = ''
+           Extra configuration. Contents will be added verbatim to TSocks
+@@ -69,13 +68,13 @@ in
  
--    stateDir = mkOption {
--      type = types.path;
-+    stateDir = lib.mkOption {
-+      type = lib.types.path;
-       default = "/var/lib/hledger-web";
-       description = ''
-         Path the service has access to. If left as the default value this
-@@ -61,16 +60,16 @@ in
-       '';
-     };
+   ###### implementation
  
--    journalFiles = mkOption {
--      type = types.listOf types.str;
-+    journalFiles = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ".hledger.journal" ];
-       description = ''
-         Paths to journal files relative to {option}`services.hledger-web.stateDir`.
-       '';
-     };
+-  config = mkIf cfg.tsocks.enable {
++  config = lib.mkIf cfg.tsocks.enable {
  
--    baseUrl = mkOption {
--      type = with types; nullOr str;
-+    baseUrl = lib.mkOption {
-+      type = with lib.types; nullOr str;
-       default = null;
-       example = "https://example.org";
-       description = ''
-@@ -78,8 +77,8 @@ in
-       '';
-     };
+     environment.systemPackages = [ torify ]; # expose it to the users
  
--    extraOptions = mkOption {
--      type = types.listOf types.str;
-+    extraOptions = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [ "--forecast" ];
-       description = ''
-@@ -90,14 +89,14 @@ in
-   };
+     services.tor.tsocks.config = ''
+-      server = ${toString (head (splitString ":" cfg.tsocks.server))}
+-      server_port = ${toString (tail (splitString ":" cfg.tsocks.server))}
++      server = ${toString (lib.head (lib.splitString ":" cfg.tsocks.server))}
++      server_port = ${toString (lib.tail (lib.splitString ":" cfg.tsocks.server))}
  
-   imports = [
--    (mkRemovedOptionModule [
-+    (lib.mkRemovedOptionModule [
-       "services"
-       "hledger-web"
-       "capabilities"
-     ] "This option has been replaced by new option `services.hledger-web.allow`.")
-   ];
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
- 
-     users.users.hledger = {
-       name = "hledger";
-@@ -131,7 +130,7 @@ in
-         documentation = [ "https://hledger.org/hledger-web.html" ];
-         wantedBy = [ "multi-user.target" ];
-         after = [ "networking.target" ];
--        serviceConfig = mkMerge [
-+        serviceConfig = lib.mkMerge [
-           {
-             ExecStart = "${pkgs.hledger-web}/bin/hledger-web ${serverArgs}";
-             Restart = "always";
-@@ -140,7 +139,7 @@ in
-             Group = "hledger";
-             PrivateTmp = true;
-           }
--          (mkIf (cfg.stateDir == "/var/lib/hledger-web") {
-+          (lib.mkIf (cfg.stateDir == "/var/lib/hledger-web") {
-             StateDirectory = "hledger-web";
-           })
-         ];
+       local = 127.0.0.0/255.128.0.0
+       local = 127.128.0.0/255.192.0.0

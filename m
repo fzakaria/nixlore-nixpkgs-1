@@ -1,125 +1,49 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/52] nixos/services.qdrant: remove `with lib;`
+Subject: [PATCH 00/47] treewide/nixos: remove `with lib;` part 11
 Date: Sun, 29 Dec 2024 20:55:13 +0000
-Message-ID: <369233.patch.0c00abec8339@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/0c00abec83397b854556ba8193875344b6472e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/search/qdrant.nix | 70 ++++++++++++------------
- 1 file changed, 34 insertions(+), 36 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/search/qdrant.nix b/nixos/modules/services/search/qdrant.nix
-index 3b2ce4f6fd5c..665dad648a69 100644
---- a/nixos/modules/services/search/qdrant.nix
-+++ b/nixos/modules/services/search/qdrant.nix
-@@ -4,8 +4,6 @@
-   pkgs,
-   ...
- }:
--
--with lib;
- let
- 
-   cfg = config.services.qdrant;
-@@ -17,9 +15,9 @@ in
- 
-   options = {
-     services.qdrant = {
--      enable = mkEnableOption "Vector Search Engine for the next generation of AI applications";
-+      enable = lib.mkEnableOption "Vector Search Engine for the next generation of AI applications";
- 
--      settings = mkOption {
-+      settings = lib.mkOption {
-         description = ''
-           Configuration for Qdrant
-           Refer to <https://github.com/qdrant/qdrant/blob/master/config/config.yaml> for details on supported values.
-@@ -43,7 +41,7 @@ in
-           telemetry_disabled = true;
-         };
- 
--        defaultText = literalExpression ''
-+        defaultText = lib.literalExpression ''
-           {
-             storage = {
-               storage_path = "/var/lib/qdrant/storage";
-@@ -64,41 +62,41 @@ in
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     services.qdrant.settings = {
--      service.static_content_dir = mkDefault pkgs.qdrant-web-ui;
--      storage.storage_path = mkDefault "/var/lib/qdrant/storage";
--      storage.snapshots_path = mkDefault "/var/lib/qdrant/snapshots";
-+      service.static_content_dir = lib.mkDefault pkgs.qdrant-web-ui;
-+      storage.storage_path = lib.mkDefault "/var/lib/qdrant/storage";
-+      storage.snapshots_path = lib.mkDefault "/var/lib/qdrant/snapshots";
-       # The following default values are the same as in the default config,
-       # they are just written here for convenience.
--      storage.on_disk_payload = mkDefault true;
--      storage.wal.wal_capacity_mb = mkDefault 32;
--      storage.wal.wal_segments_ahead = mkDefault 0;
--      storage.performance.max_search_threads = mkDefault 0;
--      storage.performance.max_optimization_threads = mkDefault 1;
--      storage.optimizers.deleted_threshold = mkDefault 0.2;
--      storage.optimizers.vacuum_min_vector_number = mkDefault 1000;
--      storage.optimizers.default_segment_number = mkDefault 0;
--      storage.optimizers.max_segment_size_kb = mkDefault null;
--      storage.optimizers.memmap_threshold_kb = mkDefault null;
--      storage.optimizers.indexing_threshold_kb = mkDefault 20000;
--      storage.optimizers.flush_interval_sec = mkDefault 5;
--      storage.optimizers.max_optimization_threads = mkDefault 1;
--      storage.hnsw_index.m = mkDefault 16;
--      storage.hnsw_index.ef_construct = mkDefault 100;
--      storage.hnsw_index.full_scan_threshold_kb = mkDefault 10000;
--      storage.hnsw_index.max_indexing_threads = mkDefault 0;
--      storage.hnsw_index.on_disk = mkDefault false;
--      storage.hnsw_index.payload_m = mkDefault null;
--      service.max_request_size_mb = mkDefault 32;
--      service.max_workers = mkDefault 0;
--      service.http_port = mkDefault 6333;
--      service.grpc_port = mkDefault 6334;
--      service.enable_cors = mkDefault true;
--      cluster.enabled = mkDefault false;
-+      storage.on_disk_payload = lib.mkDefault true;
-+      storage.wal.wal_capacity_mb = lib.mkDefault 32;
-+      storage.wal.wal_segments_ahead = lib.mkDefault 0;
-+      storage.performance.max_search_threads = lib.mkDefault 0;
-+      storage.performance.max_optimization_threads = lib.mkDefault 1;
-+      storage.optimizers.deleted_threshold = lib.mkDefault 0.2;
-+      storage.optimizers.vacuum_min_vector_number = lib.mkDefault 1000;
-+      storage.optimizers.default_segment_number = lib.mkDefault 0;
-+      storage.optimizers.max_segment_size_kb = lib.mkDefault null;
-+      storage.optimizers.memmap_threshold_kb = lib.mkDefault null;
-+      storage.optimizers.indexing_threshold_kb = lib.mkDefault 20000;
-+      storage.optimizers.flush_interval_sec = lib.mkDefault 5;
-+      storage.optimizers.max_optimization_threads = lib.mkDefault 1;
-+      storage.hnsw_index.m = lib.mkDefault 16;
-+      storage.hnsw_index.ef_construct = lib.mkDefault 100;
-+      storage.hnsw_index.full_scan_threshold_kb = lib.mkDefault 10000;
-+      storage.hnsw_index.max_indexing_threads = lib.mkDefault 0;
-+      storage.hnsw_index.on_disk = lib.mkDefault false;
-+      storage.hnsw_index.payload_m = lib.mkDefault null;
-+      service.max_request_size_mb = lib.mkDefault 32;
-+      service.max_workers = lib.mkDefault 0;
-+      service.http_port = lib.mkDefault 6333;
-+      service.grpc_port = lib.mkDefault 6334;
-+      service.enable_cors = lib.mkDefault true;
-+      cluster.enabled = lib.mkDefault false;
-       # the following have been altered for security
--      service.host = mkDefault "127.0.0.1";
--      telemetry_disabled = mkDefault true;
-+      service.host = lib.mkDefault "127.0.0.1";
-+      telemetry_disabled = lib.mkDefault true;
-     };
- 
-     systemd.services.qdrant = {
+part of #208242
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369234
+base-commit: 8ac73f923acc91bc2a73cc82e2c15b7317adb6b4

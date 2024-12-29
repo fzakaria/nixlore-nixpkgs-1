@@ -1,160 +1,181 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/52] nixos/services.physlock: remove `with lib;`
+Subject: [PATCH 19/47] nixos/services.flarum: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:32 +0000
-Message-ID: <369233.patch.ace688110ef7@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.9d5d69bc4f8a@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/ace688110ef763e4b798a9d1c7c5f117bf2c098f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/9d5d69bc4f8a3a797796e8ef615099e3489af3fd
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/physlock.nix | 53 +++++++++-----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ nixos/modules/services/web-apps/flarum.nix | 69 +++++++++++-----------
+ 1 file changed, 33 insertions(+), 36 deletions(-)
 
-diff --git a/nixos/modules/services/security/physlock.nix b/nixos/modules/services/security/physlock.nix
-index 0a6536f4dc6b..0c004c340df8 100644
---- a/nixos/modules/services/security/physlock.nix
-+++ b/nixos/modules/services/security/physlock.nix
+diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
+index d7f558c73d07..691be6e8b0dc 100644
+--- a/nixos/modules/services/web-apps/flarum.nix
++++ b/nixos/modules/services/web-apps/flarum.nix
 @@ -4,9 +4,6 @@
-   pkgs,
+   config,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.physlock;
+   cfg = config.services.flarum;
+ 
+@@ -30,69 +27,69 @@ let
  in
-@@ -19,8 +16,8 @@ in
+ {
+   options.services.flarum = {
+-    enable = mkEnableOption "Flarum discussion platform";
++    enable = lib.mkEnableOption "Flarum discussion platform";
  
-     services.physlock = {
+-    package = mkPackageOption pkgs "flarum" { };
++    package = lib.mkPackageOption pkgs "flarum" { };
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to enable the {command}`physlock` screen locking mechanism.
-@@ -35,8 +32,8 @@ in
-         '';
+-    forumTitle = mkOption {
+-      type = types.str;
++    forumTitle = lib.mkOption {
++      type = lib.types.str;
+       default = "A Flarum Forum on NixOS";
+       description = "Title of the forum.";
+     };
+ 
+-    domain = mkOption {
+-      type = types.str;
++    domain = lib.mkOption {
++      type = lib.types.str;
+       default = "localhost";
+       example = "forum.example.com";
+       description = "Domain to serve on.";
+     };
+ 
+-    baseUrl = mkOption {
+-      type = types.str;
++    baseUrl = lib.mkOption {
++      type = lib.types.str;
+       default = "http://localhost";
+       example = "https://forum.example.com";
+       description = "Change `domain` instead.";
+     };
+ 
+-    adminUser = mkOption {
+-      type = types.str;
++    adminUser = lib.mkOption {
++      type = lib.types.str;
+       default = "flarum";
+       description = "Username for first web application administrator";
+     };
+ 
+-    adminEmail = mkOption {
+-      type = types.str;
++    adminEmail = lib.mkOption {
++      type = lib.types.str;
+       default = "admin@example.com";
+       description = "Email for first web application administrator";
+     };
+ 
+-    initialAdminPassword = mkOption {
+-      type = types.str;
++    initialAdminPassword = lib.mkOption {
++      type = lib.types.str;
+       default = "flarum";
+       description = "Initial password for the adminUser";
+     };
+ 
+-    user = mkOption {
+-      type = types.str;
++    user = lib.mkOption {
++      type = lib.types.str;
+       default = "flarum";
+       description = "System user to run Flarum";
+     };
+ 
+-    group = mkOption {
+-      type = types.str;
++    group = lib.mkOption {
++      type = lib.types.str;
+       default = "flarum";
+       description = "System group to run Flarum";
+     };
+ 
+-    stateDir = mkOption {
+-      type = types.path;
++    stateDir = lib.mkOption {
++      type = lib.types.path;
+       default = "/var/lib/flarum";
+       description = "Home directory for writable storage";
+     };
+ 
+-    database = mkOption rec {
++    database = lib.mkOption rec {
+       type =
+-        with types;
++        with lib.types;
+         attrsOf (oneOf [
+           str
+           bool
+@@ -118,8 +115,8 @@ in
        };
+     };
  
--      allowAnyUser = mkOption {
--        type = types.bool;
-+      allowAnyUser = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to allow any user to lock the screen. This will install a
-@@ -46,24 +43,24 @@ in
-         '';
+-    createDatabaseLocally = mkOption {
+-      type = types.bool;
++    createDatabaseLocally = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Create the database and database user locally, and run installation.
+@@ -131,7 +128,7 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     users.users.${cfg.user} = {
+       isSystemUser = true;
+       home = cfg.stateDir;
+@@ -147,12 +144,12 @@ in
+         "listen.owner" = config.services.nginx.user;
+         "listen.group" = config.services.nginx.group;
+         "listen.mode" = "0600";
+-        "pm" = mkDefault "dynamic";
+-        "pm.max_children" = mkDefault 10;
+-        "pm.max_requests" = mkDefault 500;
+-        "pm.start_servers" = mkDefault 2;
+-        "pm.min_spare_servers" = mkDefault 1;
+-        "pm.max_spare_servers" = mkDefault 3;
++        "pm" = lib.mkDefault "dynamic";
++        "pm.max_children" = lib.mkDefault 10;
++        "pm.max_requests" = lib.mkDefault 500;
++        "pm.start_servers" = lib.mkDefault 2;
++        "pm.min_spare_servers" = lib.mkDefault 1;
++        "pm.max_spare_servers" = lib.mkDefault 3;
        };
- 
--      disableSysRq = mkOption {
--        type = types.bool;
-+      disableSysRq = lib.mkOption {
-+        type = lib.types.bool;
-         default = true;
-         description = ''
-           Whether to disable SysRq when locked with physlock.
-         '';
+       phpOptions = ''
+         error_log = syslog
+@@ -175,7 +172,7 @@ in
        };
+     };
  
--      lockMessage = mkOption {
--        type = types.str;
-+      lockMessage = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         description = ''
-           Message to show on physlock login terminal.
-         '';
-       };
- 
--      muteKernelMessages = mkOption {
--        type = types.bool;
-+      muteKernelMessages = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Disable kernel messages on console while physlock is running.
-@@ -72,24 +69,24 @@ in
- 
-       lockOn = {
- 
--        suspend = mkOption {
--          type = types.bool;
-+        suspend = lib.mkOption {
-+          type = lib.types.bool;
-           default = true;
-           description = ''
-             Whether to lock screen with physlock just before suspend.
-           '';
-         };
- 
--        hibernate = mkOption {
--          type = types.bool;
-+        hibernate = lib.mkOption {
-+          type = lib.types.bool;
-           default = true;
-           description = ''
-             Whether to lock screen with physlock just before hibernate.
-           '';
-         };
- 
--        extraTargets = mkOption {
--          type = types.listOf types.str;
-+        extraTargets = lib.mkOption {
-+          type = lib.types.listOf lib.types.str;
-           default = [ ];
-           example = [ "display-manager.service" ];
-           description = ''
-@@ -110,7 +107,7 @@ in
- 
-   ###### implementation
- 
--  config = mkIf cfg.enable (mkMerge [
-+  config = lib.mkIf cfg.enable (lib.mkMerge [
-     {
- 
-       # for physlock -l and physlock -L
-@@ -120,18 +117,18 @@ in
-         enable = true;
-         description = "Physlock";
-         wantedBy =
--          optional cfg.lockOn.suspend "suspend.target"
--          ++ optional cfg.lockOn.hibernate "hibernate.target"
-+          lib.optional cfg.lockOn.suspend "suspend.target"
-+          ++ lib.optional cfg.lockOn.hibernate "hibernate.target"
-           ++ cfg.lockOn.extraTargets;
-         before =
--          optional cfg.lockOn.suspend "systemd-suspend.service"
--          ++ optional cfg.lockOn.hibernate "systemd-hibernate.service"
--          ++ optional (cfg.lockOn.hibernate || cfg.lockOn.suspend) "systemd-suspend-then-hibernate.service"
-+          lib.optional cfg.lockOn.suspend "systemd-suspend.service"
-+          ++ lib.optional cfg.lockOn.hibernate "systemd-hibernate.service"
-+          ++ lib.optional (cfg.lockOn.hibernate || cfg.lockOn.suspend) "systemd-suspend-then-hibernate.service"
-           ++ cfg.lockOn.extraTargets;
-         serviceConfig = {
-           Type = "forking";
--          ExecStart = "${pkgs.physlock}/bin/physlock -d${optionalString cfg.muteKernelMessages "m"}${optionalString cfg.disableSysRq "s"}${
--            optionalString (cfg.lockMessage != "") " -p \"${cfg.lockMessage}\""
-+          ExecStart = "${pkgs.physlock}/bin/physlock -d${lib.optionalString cfg.muteKernelMessages "m"}${lib.optionalString cfg.disableSysRq "s"}${
-+            lib.optionalString (cfg.lockMessage != "") " -p \"${cfg.lockMessage}\""
-           }";
-         };
-       };
-@@ -140,7 +137,7 @@ in
- 
-     }
- 
--    (mkIf cfg.allowAnyUser {
-+    (lib.mkIf cfg.allowAnyUser {
- 
-       security.wrappers.physlock = {
-         setuid = true;
+-    services.mysql = mkIf cfg.enable {
++    services.mysql = lib.mkIf cfg.enable {
+       enable = true;
+       package = pkgs.mariadb;
+       ensureDatabases = [ cfg.database.database ];
+@@ -217,7 +214,7 @@ in
+           ln -sf ${cfg.package}/share/php/flarum/vendor .
+           ln -sf ${cfg.package}/share/php/flarum/public/index.php public/
+         ''
+-        + optionalString (cfg.createDatabaseLocally && cfg.database.driver == "mysql") ''
++        + lib.optionalString (cfg.createDatabaseLocally && cfg.database.driver == "mysql") ''
+           if [ ! -f config.php ]; then
+             php flarum install --file=${flarumInstallConfig}
+           fi

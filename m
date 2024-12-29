@@ -1,123 +1,57 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/47] nixos/services.dex: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:27 +0000
-Message-ID: <369234.patch.1aa3b358c569@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/52] nixos/services.nginx.sso: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:28 +0000
+Message-ID: <369233.patch.fe23e335d553@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/1aa3b358c569bfadbc739aa0ed8b98496c31d49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/fe23e335d553104211719cb40a65387b7fa65478
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/dex.nix | 33 +++++++++++--------------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ nixos/modules/services/security/nginx-sso.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/dex.nix b/nixos/modules/services/web-apps/dex.nix
-index f23e07a168cc..6beabc41e76d 100644
---- a/nixos/modules/services/web-apps/dex.nix
-+++ b/nixos/modules/services/web-apps/dex.nix
-@@ -4,9 +4,6 @@
-   pkgs,
-   ...
- }:
+diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
+index 7afa0054c9d5..548a44e83ee2 100644
+--- a/nixos/modules/services/security/nginx-sso.nix
++++ b/nixos/modules/services/security/nginx-sso.nix
+@@ -1,21 +1,18 @@
+ { config, lib, pkgs, utils, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.dex;
-   fixClient =
-@@ -20,18 +17,18 @@ let
-       )
-     else
-       client;
--  filteredSettings = mapAttrs (
-+  filteredSettings = lib.mapAttrs (
-     n: v: if n == "staticClients" then (builtins.map fixClient v) else v
-   ) cfg.settings;
--  secretFiles = flatten (
--    builtins.map (c: optional (c ? secretFile) c.secretFile) (cfg.settings.staticClients or [ ])
-+  secretFiles = lib.flatten (
-+    builtins.map (c: lib.optional (c ? secretFile) c.secretFile) (cfg.settings.staticClients or [ ])
-   );
+   cfg = config.services.nginx.sso;
+   format = pkgs.formats.yaml { };
+   configPath = "/var/lib/nginx-sso/config.yaml";
+ in {
+   options.services.nginx.sso = {
+-    enable = mkEnableOption "nginx-sso service";
++    enable = lib.mkEnableOption "nginx-sso service";
  
-   settingsFormat = pkgs.formats.yaml { };
-   configFile = settingsFormat.generate "config.yaml" filteredSettings;
+-    package = mkPackageOption pkgs "nginx-sso" { };
++    package = lib.mkPackageOption pkgs "nginx-sso" { };
  
-   startPreScript = pkgs.writeShellScript "dex-start-pre" (
--    concatStringsSep "\n" (
-+    lib.concatStringsSep "\n" (
-       map (file: ''
-         replace-secret '${file}' '${file}' /run/dex/config.yaml
-       '') secretFiles
-@@ -40,15 +37,15 @@ let
- 
-   restartTriggers =
-     [ ]
--    ++ (optionals (cfg.environmentFile != null) [ cfg.environmentFile ])
--    ++ (filter (file: builtins.typeOf file == "path") secretFiles);
-+    ++ (lib.optionals (cfg.environmentFile != null) [ cfg.environmentFile ])
-+    ++ (lib.filter (file: builtins.typeOf file == "path") secretFiles);
- in
- {
-   options.services.dex = {
--    enable = mkEnableOption "the OpenID Connect and OAuth2 identity provider";
-+    enable = lib.mkEnableOption "the OpenID Connect and OAuth2 identity provider";
- 
--    environmentFile = mkOption {
--      type = types.nullOr types.path;
-+    environmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = ''
-         Environment file (see `systemd.exec(5)`
-@@ -57,10 +54,10 @@ in
-       '';
-     };
- 
--    settings = mkOption {
-+    settings = lib.mkOption {
-       type = settingsFormat.type;
-       default = { };
+-    configuration = mkOption {
++    configuration = lib.mkOption {
+       type = format.type;
+       default = {};
 -      example = literalExpression ''
 +      example = lib.literalExpression ''
          {
-           # External url
-           issuer = "http://127.0.0.1:5556/dex";
-@@ -92,13 +89,13 @@ in
+           listen = { addr = "127.0.0.1"; port = 8080; };
+ 
+@@ -48,7 +45,7 @@ in {
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.dex = {
-       description = "dex identity provider";
-       wantedBy = [ "multi-user.target" ];
-       after = [
-         "networking.target"
--      ] ++ (optional (cfg.settings.storage.type == "postgres") "postgresql.service");
-+      ] ++ (lib.optional (cfg.settings.storage.type == "postgres") "postgresql.service");
-       path = with pkgs; [ replace-secret ];
-       restartTriggers = restartTriggers;
-       serviceConfig =
-@@ -119,7 +116,7 @@ in
-             "-/etc/resolv.conf"
-             "-/etc/ssl/certs/ca-certificates.crt"
-           ];
--          BindPaths = optional (cfg.settings.storage.type == "postgres") "/var/run/postgresql";
-+          BindPaths = lib.optional (cfg.settings.storage.type == "postgres") "/var/run/postgresql";
-           # ProtectClock= adds DeviceAllow=char-rtc r
-           DeviceAllow = "";
-           DynamicUser = true;
-@@ -157,7 +154,7 @@ in
-           ];
-           UMask = "0066";
-         }
--        // optionalAttrs (cfg.environmentFile != null) {
-+        // lib.optionalAttrs (cfg.environmentFile != null) {
-           EnvironmentFile = cfg.environmentFile;
-         };
-     };
+     systemd.services.nginx-sso = {
+       description = "Nginx SSO Backend";
+       after = [ "network.target" ];

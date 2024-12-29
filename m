@@ -1,47 +1,32 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "gilice" <104317939+gilice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hardinfo2: fix meta.mainProgram
-Date: Sun, 29 Dec 2024 10:56:13 +0000
-Message-ID: <369075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hardinfo2: fix meta.mainProgram
+Date: Sun, 29 Dec 2024 10:56:14 +0000
+Message-ID: <369075.patch.2826388e547d@nixpkgs.nixlore.dev>
+In-Reply-To: <369075@nixpkgs.nixlore.dev>
+References: <369075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369075/commits/2826388e547dbf9fba98c51a4f05ae288101d3d5
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hardinfo2 had meta.mainProgram errorneously set to "hardinfo" instead of "hardinfo2", which is the actual executable.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+hardinfo2 had meta.mainProgram errorneously set to "hardinfo" instead of
+"hardinfo2", which is the actual executable.
 ---
+ pkgs/by-name/ha/hardinfo2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369075
-base-commit: e0cb1ceb4149adfaa0fa254f591337536b733ad5
+diff --git a/pkgs/by-name/ha/hardinfo2/package.nix b/pkgs/by-name/ha/hardinfo2/package.nix
+index 205894201b05..57640b3a6a73 100644
+--- a/pkgs/by-name/ha/hardinfo2/package.nix
++++ b/pkgs/by-name/ha/hardinfo2/package.nix
+@@ -90,6 +90,6 @@ stdenv.mkDerivation (finalAtrs: {
+     ];
+     maintainers = with lib.maintainers; [ sigmanificient ];
+     platforms = lib.platforms.linux;
+-    mainProgram = "hardinfo";
++    mainProgram = "hardinfo2";
+   };
+ })

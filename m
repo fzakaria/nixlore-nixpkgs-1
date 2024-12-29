@@ -1,47 +1,35 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "quartz" <weirdrock@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ficsit-cli: init at 0.6.0, maintainers: add weirdrock
-Date: Sun, 29 Dec 2024 02:33:22 +0000
-Message-ID: <368980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add weirdrock
+Date: Sun, 29 Dec 2024 02:33:23 +0000
+Message-ID: <368980.patch.8fc18f2f36df@nixpkgs.nixlore.dev>
+In-Reply-To: <368980@nixpkgs.nixlore.dev>
+References: <368980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368980/commits/8fc18f2f36dfc8919b8372239ac6bae81212cb7e
 X-GitHub-Login: weirdrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://github.com/satisfactorymodding/ficsit-cli, a mod manager for Satisfactory. Also adds me as a maintainer. @Vilsol is a project developer and requested to be added.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368980
-base-commit: 521ddca6084dd8e203f68dbd36b392d890e2a85a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5a4cdf6d0a39..7c7cafe70974 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24176,6 +24176,12 @@
+     github = "wegank";
+     githubId = 9713184;
+   };
++  weirdrock = {
++    name = "weirdrock";
++    email = "weirdrock@riseup.net";
++    github = "weirdrock";
++    githubId = 142561048;
++  };
+   weitzj = {
+     name = "Jan Weitz";
+     email = "nixpkgs@janweitz.de";

@@ -1,51 +1,99 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "tea" <tea@teatwig.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cve-bin-tool: 3.3 -> 3.4
-Date: Sun, 29 Dec 2024 17:17:24 +0000
-Message-ID: <369188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.csaf-tool: init at 0.3.2
+Date: Sun, 29 Dec 2024 17:17:25 +0000
+Message-ID: <369188.patch.32e1dc9b4562@nixpkgs.nixlore.dev>
+In-Reply-To: <369188@nixpkgs.nixlore.dev>
+References: <369188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369188/commits/32e1dc9b4562af808e4a158197cb295e994e24f2
 X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates cve-bin-tool to the latest version.
-
-It also adds the python package for the new dependency `lib4vex` (and its dependency `csaf-tool`).
-
-I tested the new VEX generation feature and the basic CLI of `csaf-tool`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cs/csaf-tool/package.nix         |  5 ++
+ .../python-modules/csaf-tool/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/cs/csaf-tool/package.nix
+ create mode 100644 pkgs/development/python-modules/csaf-tool/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369188
-base-commit: 8852da7e72ef9f41684d83925c2f428b06587a29
+diff --git a/pkgs/by-name/cs/csaf-tool/package.nix b/pkgs/by-name/cs/csaf-tool/package.nix
+new file mode 100644
+index 000000000000..7bf230eb5a7a
+--- /dev/null
++++ b/pkgs/by-name/cs/csaf-tool/package.nix
+@@ -0,0 +1,5 @@
++{
++  python3Packages,
++}:
++
++python3Packages.toPythonApplication python3Packages.csaf-tool
+diff --git a/pkgs/development/python-modules/csaf-tool/default.nix b/pkgs/development/python-modules/csaf-tool/default.nix
+new file mode 100644
+index 000000000000..bfb547ea5e8f
+--- /dev/null
++++ b/pkgs/development/python-modules/csaf-tool/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  packageurl-python,
++  pythonOlder,
++  rich,
++  setuptools,
++  versionCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "csaf-tool";
++  version = "0.3.2";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "anthonyharrison";
++    repo = "csaf";
++    tag = "${version}";
++    hash = "sha256-LR6r03z0nvvAQgFHaTWfukoJmLZ6SLPXfbp/G8N/HtM=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    packageurl-python
++    rich
++  ];
++
++  # has not tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "csaf" ];
++
++  nativeCheckInputs = [ versionCheckHook ];
++
++  meta = with lib; {
++    description = "CSAF generator and validator";
++    homepage = "https://github.com/anthonyharrison/csaf";
++    changelog = "https://github.com/anthonyharrison/csaf/releases/tag/${src.tag}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ teatwig ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5b9247f789bb..f4f1c9e53ab6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2946,6 +2946,8 @@ self: super: with self; {
+ 
+   crytic-compile = callPackage ../development/python-modules/crytic-compile { };
+ 
++  csaf-tool = callPackage ../development/python-modules/csaf-tool { };
++
+   cson = callPackage ../development/python-modules/cson { };
+ 
+   csrmesh = callPackage ../development/python-modules/csrmesh { };

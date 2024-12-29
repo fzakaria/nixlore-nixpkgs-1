@@ -1,28 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catimg: fix compilation with gcc-14
-Date: Sun, 29 Dec 2024 08:49:04 +0000
-Message-ID: <369024.rc1899089097@nixpkgs.nixlore.dev>
-In-Reply-To: <369024.patch.961b9e65e632@nixpkgs.nixlore.dev>
-References: <369024@nixpkgs.nixlore.dev> <369024.patch.961b9e65e632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] triton-llvm: skip failing tests
+Date: Sun, 29 Dec 2024 08:49:13 +0000
+Message-ID: <368790.r2524904958@nixpkgs.nixlore.dev>
+In-Reply-To: <368790@nixpkgs.nixlore.dev>
+References: <368790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369024#discussion_r1899089097
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368790#pullrequestreview-2524904958
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catimg/package.nix b/pkgs/by-name/ca/catimg/package.nix
-> @@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ cmake ];
-> +  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+Approved.
 
-```suggestion
-  env = lib.optionalAttrs (stdenv.hostPlatform.libc == "glibc") {
-    CFLAGS = "-D_DEFAULT_SOURCE";
-  };
-```
+Changes LGTM. Maybe you could split the little refactoring you did into a separate commit.
 
-https://github.com/posva/catimg/pull/71
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

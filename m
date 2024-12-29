@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Envision fails to build profile for WiVRn with missing dependencies message
-Date: Sun, 29 Dec 2024 15:41:00 +0000
-Message-ID: <365870.closed.1735486860@nixpkgs.nixlore.dev>
-In-Reply-To: <365870@nixpkgs.nixlore.dev>
-References: <365870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: don't require network-online.target for multi-user.taget v2
+Date: Sun, 29 Dec 2024 18:05:00 +0000
+Message-ID: <365809.c2564801117@nixpkgs.nixlore.dev>
+In-Reply-To: <365809@nixpkgs.nixlore.dev>
+References: <365809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365870
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365809#issuecomment-2564801117
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+- [x] `nixosTests.kea`

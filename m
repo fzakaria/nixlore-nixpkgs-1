@@ -1,17 +1,310 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dekko: init at 0.4.1
-Date: Sun, 29 Dec 2024 22:59:04 +0000
-Message-ID: <369062.c2564859784@nixpkgs.nixlore.dev>
-In-Reply-To: <369062@nixpkgs.nixlore.dev>
-References: <369062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tint2: fix build with gcc14
+Date: Sun, 29 Dec 2024 23:19:35 +0000
+Message-ID: <369100.c2564864212@nixpkgs.nixlore.dev>
+In-Reply-To: <369100@nixpkgs.nixlore.dev>
+References: <369100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369062#issuecomment-2564859784
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369100#issuecomment-2564864212
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay it builds and runs now :partying_face: 
+## `nixpkgs-review` result
 
-As you said it fails to connect to mail accounts. But in the log I see it wants to connect to a "qcop server" which is probably run by background daemon dekkod. The binary for dekkod seems to be missing :eyes:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369100`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 80 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.grep-ast
+- python312Packages.grep-ast.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.tree-sitter-languages
+- python312Packages.tree-sitter-languages.dist
+- python313Packages.grep-ast
+- python313Packages.grep-ast.dist
+- python313Packages.tree-sitter-languages
+- python313Packages.tree-sitter-languages.dist
+- zeekscript
+- zeekscript.dist
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :x: 38 packages failed to build:
+
+- flacon
+- gdome2
+- glibcInfo
+- goldendict-ng
+- harlequin
+- harlequin.dist
+- kakasi
+- libeb
+- memray
+- memray.dist
+- python313Packages.brian2
+- python313Packages.brian2.dist
+- python313Packages.lsp-tree-sitter
+- python313Packages.lsp-tree-sitter.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- rofi-file-browser
+- workrave
+
+  :white_check_mark: 157 packages built:
+
+- browsr
+- browsr.dist
+- clerk
+- codecov-cli
+- codecov-cli.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- exercism
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- freeorion
+- frogmouth
+- frogmouth.dist
+- gollama
+- home-assistant-component-tests.ollama
+- home-assistant-custom-lovelace-modules.universal-remote-card
+- i3-layout-manager
+- isponsorblocktv
+- isponsorblocktv.dist
+- jcli
+- knot-dns
+- knot-dns.bin
+- knot-dns.dev
+- knot-resolver
+- knot-resolver.dev
+- monkeysAudio
+- mutmut
+- mutmut.dist
+- n8n
+- namespace-cli
+- ngtcp2-gnutls
+- ngtcp2-gnutls.dev
+- oterm
+- oterm.dist
+- pinentry-rofi
+- plasma-hud
+- plemoljp
+- plemoljp-nf
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- python312Packages.brian2
+- python312Packages.brian2.dist
+- python312Packages.flet
+- python312Packages.flet-core
+- python312Packages.flet-core.dist
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.libknot
+- python312Packages.libknot.dist
+- python312Packages.lsp-tree-sitter
+- python312Packages.lsp-tree-sitter.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.ollama
+- python312Packages.ollama.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tree-sitter
+- python312Packages.tree-sitter-html
+- python312Packages.tree-sitter-html.dist
+- python312Packages.tree-sitter-json
+- python312Packages.tree-sitter-json.dist
+- python312Packages.tree-sitter-python
+- python312Packages.tree-sitter-python.dist
+- python312Packages.tree-sitter-rust
+- python312Packages.tree-sitter-rust.dist
+- python312Packages.tree-sitter.dist
+- python313Packages.flet
+- python313Packages.flet-core
+- python313Packages.flet-core.dist
+- python313Packages.flet-runtime
+- python313Packages.flet-runtime.dist
+- python313Packages.flet.dist
+- python313Packages.libknot
+- python313Packages.libknot.dist
+- python313Packages.ollama
+- python313Packages.ollama.dist
+- python313Packages.tree-sitter
+- python313Packages.tree-sitter-html
+- python313Packages.tree-sitter-html.dist
+- python313Packages.tree-sitter-json
+- python313Packages.tree-sitter-json.dist
+- python313Packages.tree-sitter-python
+- python313Packages.tree-sitter-python.dist
+- python313Packages.tree-sitter-rust
+- python313Packages.tree-sitter-rust.dist
+- python313Packages.tree-sitter.dist
+- ra-multiplex
+- rich-cli
+- rich-cli.dist
+- rofi
+- rofi-blezz
+- rofi-calc
+- rofi-emoji
+- rofi-emoji-wayland
+- rofi-games
+- rofi-menugen
+- rofi-pass
+- rofi-pass-wayland
+- rofi-pulse-select
+- rofi-screenshot
+- rofi-systemd
+- rofi-top
+- rofi-unwrapped
+- rofi-vpn
+- rofi-wayland
+- rofi-wayland-unwrapped
+- rofimoji
+- rofimoji.dist
+- rpcs3
+- rust-analyzer
+- rust-analyzer-unwrapped
+- ryzenadj
+- slimserver
+- smassh
+- smassh.dist
+- streamcontroller
+- subxt
+- super-slicer (super-slicer-latest)
+- super-slicer-beta
+- super-slicer-beta.debug
+- super-slicer.debug (super-slicer-latest.debug)
+- tftui
+- tftui.dist
+- tint2
+- todofi-sh
+- toolong
+- toolong.dist
+- tpnote
+- upiano
+- upiano.dist
+- url-parser
+- vimPlugins.YouCompleteMe
+- vimPluginsUpdater
+- vscode-extensions.rust-lang.rust-analyzer
+- wl-mirror
+- wsrepl
+- wsrepl.dist
+- ycmd

@@ -1,90 +1,40 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] obs-studio: 30.2.3 -> 31.0.1
-Date: Sun, 29 Dec 2024 17:40:59 +0000
-Message-ID: <369193.patch.1f6fe98d1e54@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] obs-studio-plugins.wlrobs: 2023-08-23 -> 2024-12-24
+Date: Sun, 29 Dec 2024 17:41:00 +0000
+Message-ID: <369193.patch.a99cff7ebab5@nixpkgs.nixlore.dev>
 In-Reply-To: <369193@nixpkgs.nixlore.dev>
 References: <369193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193/commits/1f6fe98d1e545861c178475b7ad91d69757c49a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193/commits/a99cff7ebab55d7ea2547e59350c0c6312d4c6fa
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/video/obs-studio/default.nix | 27 ++-----------------
- .../obs-studio/fix-nix-plugin-path.patch      | 13 ---------
- 2 files changed, 2 insertions(+), 38 deletions(-)
+ pkgs/applications/video/obs-studio/plugins/wlrobs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 447af0b9b803..02ebf38f611f 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -65,13 +65,13 @@ in
+diff --git a/pkgs/applications/video/obs-studio/plugins/wlrobs.nix b/pkgs/applications/video/obs-studio/plugins/wlrobs.nix
+index 37950307d9e8..48c6f588308b 100644
+--- a/pkgs/applications/video/obs-studio/plugins/wlrobs.nix
++++ b/pkgs/applications/video/obs-studio/plugins/wlrobs.nix
+@@ -12,14 +12,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-studio";
--  version = "30.2.3";
-+  version = "31.0.1";
+ stdenv.mkDerivation {
+   pname = "wlrobs";
+-  version = "unstable-2023-08-23";
++  version = "unstable-2024-12-24";
  
-   src = fetchFromGitHub {
-     owner = "obsproject";
-     repo = "obs-studio";
-     rev = finalAttrs.version;
--    hash = "sha256-4bAzW62xX9apKOAJyn3iys1bFdHj4re2reMZtlGsn5s=";
-+    hash = "sha256-dwS/90j4WfcneAsGFwuABM7xqvq1+VSD2uDVdU/GgQo=";
-     fetchSubmodules = true;
+   src = fetchFromSourcehut {
+     vc = "hg";
+     owner = "~scoopta";
+     repo = "wlrobs";
+-    rev = "f72d5cb3cbbd3983ae6cfd86cb1940be7372681c";
+-    hash = "sha256-hiM0d38SSUqbyisP3fAtKRLBDjVKZdU2U1xyXci7yNk=";
++    rev = "b8668b4d6d6d33e3de86ce3fa4331249bc0abc8b";
++    hash = "sha256-gqGnDrfID5hTcpX3EkSGg4yDwa/ZKCQCqJ3feq44I1I=";
    };
  
-@@ -81,29 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # Lets obs-browser build against CEF 90.1.0+
-     ./Enable-file-access-and-universal-access-for-file-URL.patch
-     ./fix-nix-plugin-path.patch
--
--    # Fix libobs.pc for plugins on non-x86 systems
--    (fetchpatch {
--      name = "fix-arm64-cmake.patch";
--      url = "https://git.alpinelinux.org/aports/plain/community/obs-studio/broken-config.patch?id=a92887564dcc65e07b6be8a6224fda730259ae2b";
--      hash = "sha256-yRSw4VWDwMwysDB3Hw/tsmTjEQUhipvrVRQcZkbtuoI=";
--      includes = [ "*/CompilerConfig.cmake" ];
--    })
--
--    (fetchpatch {
--      name = "qt-6.8.patch";
--      url = "https://github.com/obsproject/obs-websocket/commit/d9befb9e0a4898695eef5ccbc91a4fac02027854.patch";
--      extraPrefix = "plugins/obs-websocket/";
--      stripLen = 1;
--      hash = "sha256-7SDBRr9G40b9DfbgdaYJxTeiDSLUfVixtMtM3cLTVZs=";
--    })
--
--    # Fix lossless audio, ffmpeg 7,1 compatibility issue
--    (fetchpatch {
--      name = "fix-lossless-audio.patch";
--      url = "https://github.com/obsproject/obs-studio/commit/dfc3a69c5276edf84c933035ff2a7e278fa13c9a.patch";
--      hash = "sha256-wiF3nolBpZKp7LR7NloNfJ+v4Uq/nBgwCVoKZX+VEMA=";
--    })
-   ];
- 
    nativeBuildInputs = [
-diff --git a/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch b/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch
-index 13569e8499b5..68d030fe5108 100644
---- a/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch
-+++ b/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch
-@@ -1,16 +1,3 @@
--diff --git a/cmake/Modules/ObsDefaults_Linux.cmake b/cmake/Modules/ObsDefaults_Linux.cmake
--index fe8d72364..1c590fcdb 100644
----- a/cmake/Modules/ObsDefaults_Linux.cmake
--+++ b/cmake/Modules/ObsDefaults_Linux.cmake
--@@ -76,7 +76,7 @@ macro(setup_obs_project)
--     set(OBS_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
--     set(OBS_DATA_PATH "${OBS_DATA_DESTINATION}")
-- 
---    set(OBS_SCRIPT_PLUGIN_PATH "${CMAKE_INSTALL_PREFIX}/${OBS_SCRIPT_PLUGIN_DESTINATION}")
--+    set(OBS_SCRIPT_PLUGIN_PATH "${OBS_SCRIPT_PLUGIN_DESTINATION}")
--     set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/${OBS_LIBRARY_DESTINATION}")
--   else()
--     set(OBS_EXECUTABLE_DESTINATION "bin/${_ARCH_SUFFIX}bit")
- diff --git a/libobs/obs-nix.c b/libobs/obs-nix.c
- index 77c36be5e..fe8a04813 100644
- --- a/libobs/obs-nix.c

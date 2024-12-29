@@ -1,21 +1,36 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Sun, 29 Dec 2024 19:36:20 +0000
-Message-ID: <367229.c2564820841@nixpkgs.nixlore.dev>
-In-Reply-To: <367229@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
+Date: Sun, 29 Dec 2024 21:31:47 +0000
+Message-ID: <367433.rc1899195920@nixpkgs.nixlore.dev>
+In-Reply-To: <367433.rc1899163644@nixpkgs.nixlore.dev>
+References: <367433@nixpkgs.nixlore.dev> <367433.rc1899163644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2564820841
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1899195920
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Considering the scope of 3.7.1 -> 4, would it make sense to keep 3.7.1 around until a (couple?) 4.x.x fixing possible regressions?
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1064,6 +1111,21 @@ in {
+> [...]
+> +          # FIXME: We use a hack to make the credential files readable by the nextcloud
+> +          #        user by copying them somewhere else and overriding CREDENTIALS_DIRECTORY
+> +          #        for php. This is currently necessary as the unit runs as root.
+> +          preStart = ''
+> +            umask 0077
+> +            # NOTE: The phpfpm runtime directory is currently preserved
+> +            #       between restarts.
+> +            rm -rf /run/phpfpm/nextcloud-credentials/
 
-I'm personally opposed to maintaining two versions. It requires extra effort that I'm not convinced is worth it in this case. I've been using fish from git for many months, including now this PR. Besides a few intended behavior changes by upstream it's a drop in replacement.
+> I don't think this currently applies here but $RUNTIME_DIRECTORY has the pesky detail that you can technically specify multiple directories which will end up as /run/a:/run/b in the variable
 
-If you're concerned about issues, I'd encourage trying this version and providing feedback upstream.
+Meh, makes perfect sense for a variable name in signular :/ 
+but good point, I'll retract that.
 
-When 4.0 final is released I'd like to move it into unstable. We clearly won't backport this to stable.
+> Yes sadly thats the case, briefly as root and then as nextcloud. I don't know phpfpm good enough to know what would happen if the service were rootless, but that would be much cleaner here
+
+My main problem is that the runtime directory is used for each phpfpm service, i.e. each PHP application on the same host will have this in its runtime directory (sure, different user then, but this smells like a disaster waiting to happen).
+
+But given that we can specify multiple runtime directories, wouldn't it be an option to add another directory to the phpfpm-nextcloud service and place the secrets into that dir?

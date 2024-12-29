@@ -1,17 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "TotalTaxAmount" <TotalTaxAmount@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Evolution and perl-5.40.0
-Date: Sun, 29 Dec 2024 16:14:07 +0000
-Message-ID: <369015.c2564770900@nixpkgs.nixlore.dev>
-In-Reply-To: <369015@nixpkgs.nixlore.dev>
-References: <369015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noita_entangled_worlds: init at 0.32.8
+Date: Sun, 29 Dec 2024 16:17:01 +0000
+Message-ID: <368989.c2564771639@nixpkgs.nixlore.dev>
+In-Reply-To: <368989@nixpkgs.nixlore.dev>
+References: <368989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369015#issuecomment-2564770900
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368989#issuecomment-2564771639
+X-GitHub-Login: TotalTaxAmount
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unable to reproduce on master a526aec15e8a75468e970efb7adbcdd681d5cc99
+> Instead of making a new PR can you review the existing one? Would reduce duplicate work.
 
-What nixpkgs commit are you seeing this on? And do you have a build log?
+Sure, so should I just review the other pr and suggest the changes needed to build it from source?

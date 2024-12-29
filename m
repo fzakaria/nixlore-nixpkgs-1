@@ -1,45 +1,270 @@
-From: "magistau" <magistau@users.noreply.github.com>
+From: "Alice Carroll" <git@alice-carroll.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tree-sitter: install shell completions
-Date: Sun, 29 Dec 2024 01:53:35 +0000
-Message-ID: <368976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tree-sitter: format with nixfmt-rfc-style
+Date: Sun, 29 Dec 2024 01:53:36 +0000
+Message-ID: <368976.patch.9899af479969@nixpkgs.nixlore.dev>
+In-Reply-To: <368976@nixpkgs.nixlore.dev>
+References: <368976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368976/commits/9899af479969b209bed8afae0a4c1ec5fcd01ef4
 X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/parsing/tree-sitter/default.nix     | 195 ++++++++++++------
+ 1 file changed, 132 insertions(+), 63 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368976
-base-commit: 464605bc90d1f7642edfe60ef4ffba86cf2a07b6
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index aa876a4d29dd..e267b578ac7f 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -1,24 +1,25 @@
+-{ lib
+-, stdenv
+-, fetchgit
+-, fetchFromGitHub
+-, nix-update-script
+-, runCommand
+-, which
+-, rustPlatform
+-, emscripten
+-, Security
+-, callPackage
+-, linkFarm
+-, substitute
+-, CoreServices
+-, enableShared ? !stdenv.hostPlatform.isStatic
+-, enableStatic ? stdenv.hostPlatform.isStatic
+-, webUISupport ? false
+-, extraGrammars ? { }
+-
+-# tests
+-, lunarvim
++{
++  lib,
++  stdenv,
++  fetchgit,
++  fetchFromGitHub,
++  nix-update-script,
++  runCommand,
++  which,
++  rustPlatform,
++  emscripten,
++  Security,
++  callPackage,
++  linkFarm,
++  substitute,
++  CoreServices,
++  enableShared ? !stdenv.hostPlatform.isStatic,
++  enableStatic ? stdenv.hostPlatform.isStatic,
++  webUISupport ? false,
++  extraGrammars ? { },
++
++  # tests
++  lunarvim,
+ }:
+ 
+ let
+@@ -40,20 +41,35 @@ let
+ 
+   update-all-grammars = callPackage ./update.nix { };
+ 
+-  fetchGrammar = (v: fetchgit { inherit (v) url rev sha256 fetchSubmodules; });
++  fetchGrammar = (
++    v:
++    fetchgit {
++      inherit (v)
++        url
++        rev
++        sha256
++        fetchSubmodules
++        ;
++    }
++  );
+ 
+-  grammars =
+-    runCommand "grammars" { } (''
++  grammars = runCommand "grammars" { } (
++    ''
+       mkdir $out
+-    '' + (lib.concatStrings (lib.mapAttrsToList
+-      (name: grammar: "ln -s ${if grammar ? src then grammar.src else fetchGrammar grammar} $out/${name}\n")
+-      (import ./grammars { inherit lib; }))));
++    ''
++    + (lib.concatStrings (
++      lib.mapAttrsToList (
++        name: grammar: "ln -s ${if grammar ? src then grammar.src else fetchGrammar grammar} $out/${name}\n"
++      ) (import ./grammars { inherit lib; })
++    ))
++  );
+ 
+   buildGrammar = callPackage ./grammar.nix { };
+ 
+   builtGrammars =
+     let
+-      build = name: grammar:
++      build =
++        name: grammar:
+         buildGrammar {
+           language = grammar.language or name;
+           inherit version;
+@@ -62,17 +78,59 @@ let
+           generate = grammar.generate or false;
+         };
+       grammars' = import ./grammars { inherit lib; } // extraGrammars;
+-      grammars = grammars' //
+-        { tree-sitter-latex = grammars'.tree-sitter-latex // { generate = true; }; } //
+-        { tree-sitter-ocaml = grammars'.tree-sitter-ocaml // { location = "grammars/ocaml"; }; } //
+-        { tree-sitter-ocaml-interface = grammars'.tree-sitter-ocaml // { location = "grammars/interface"; }; } //
+-        { tree-sitter-org-nvim = grammars'.tree-sitter-org-nvim // { language = "tree-sitter-org"; }; } //
+-        { tree-sitter-typescript = grammars'.tree-sitter-typescript // { location = "typescript"; }; } //
+-        { tree-sitter-tsx = grammars'.tree-sitter-typescript // { location = "tsx"; }; } //
+-        { tree-sitter-markdown = grammars'.tree-sitter-markdown // { location = "tree-sitter-markdown"; }; } //
+-        { tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // { language = "tree-sitter-markdown_inline"; location = "tree-sitter-markdown-inline"; }; } //
+-        { tree-sitter-php = grammars'.tree-sitter-php // { location = "php"; }; } //
+-        { tree-sitter-sql = grammars'.tree-sitter-sql // { generate = true; }; };
++      grammars =
++        grammars'
++        // {
++          tree-sitter-latex = grammars'.tree-sitter-latex // {
++            generate = true;
++          };
++        }
++        // {
++          tree-sitter-ocaml = grammars'.tree-sitter-ocaml // {
++            location = "grammars/ocaml";
++          };
++        }
++        // {
++          tree-sitter-ocaml-interface = grammars'.tree-sitter-ocaml // {
++            location = "grammars/interface";
++          };
++        }
++        // {
++          tree-sitter-org-nvim = grammars'.tree-sitter-org-nvim // {
++            language = "tree-sitter-org";
++          };
++        }
++        // {
++          tree-sitter-typescript = grammars'.tree-sitter-typescript // {
++            location = "typescript";
++          };
++        }
++        // {
++          tree-sitter-tsx = grammars'.tree-sitter-typescript // {
++            location = "tsx";
++          };
++        }
++        // {
++          tree-sitter-markdown = grammars'.tree-sitter-markdown // {
++            location = "tree-sitter-markdown";
++          };
++        }
++        // {
++          tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // {
++            language = "tree-sitter-markdown_inline";
++            location = "tree-sitter-markdown-inline";
++          };
++        }
++        // {
++          tree-sitter-php = grammars'.tree-sitter-php // {
++            location = "php";
++          };
++        }
++        // {
++          tree-sitter-sql = grammars'.tree-sitter-sql // {
++            generate = true;
++          };
++        };
+     in
+     lib.mapAttrs build (grammars);
+ 
+@@ -83,26 +141,27 @@ let
+   # pkgs.tree-sitter.withPlugins (_: allGrammars)
+   # which is equivalent to
+   # pkgs.tree-sitter.withPlugins (p: builtins.attrValues p)
+-  withPlugins = grammarFn:
++  withPlugins =
++    grammarFn:
+     let
+       grammars = grammarFn builtGrammars;
+     in
+-    linkFarm "grammars"
+-      (map
+-        (drv:
+-          let
+-            name = lib.strings.getName drv;
+-          in
+-          {
+-            name =
+-              (lib.strings.replaceStrings [ "-" ] [ "_" ]
+-                (lib.strings.removePrefix "tree-sitter-"
+-                  (lib.strings.removeSuffix "-grammar" name)))
+-              + ".so";
+-            path = "${drv}/parser";
+-          }
+-        )
+-        grammars);
++    linkFarm "grammars" (
++      map (
++        drv:
++        let
++          name = lib.strings.getName drv;
++        in
++        {
++          name =
++            (lib.strings.replaceStrings [ "-" ] [ "_" ] (
++              lib.strings.removePrefix "tree-sitter-" (lib.strings.removeSuffix "-grammar" name)
++            ))
++            + ".so";
++          path = "${drv}/parser";
++        }
++      ) grammars
++    );
+ 
+   allGrammars = builtins.attrValues builtGrammars;
+ 
+@@ -113,16 +172,20 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-32CcOb5op+7QOgLSw+8rvMW3GjJ0jaQsryX5DiW+bIk=";
+ 
+-  buildInputs =
+-    lib.optionals stdenv.hostPlatform.isDarwin [ Security CoreServices ];
+-  nativeBuildInputs =
+-    [ which ]
+-    ++ lib.optionals webUISupport [ emscripten ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    Security
++    CoreServices
++  ];
++  nativeBuildInputs = [ which ] ++ lib.optionals webUISupport [ emscripten ];
+ 
+   patches = lib.optionals webUISupport [
+     (substitute {
+       src = ./fix-paths.patch;
+-      substitutions = [ "--subst-var-by" "emcc" "${emscripten}/bin/emcc" ];
++      substitutions = [
++        "--subst-var-by"
++        "emcc"
++        "${emscripten}/bin/emcc"
++      ];
+     })
+   ];
+ 
+@@ -159,7 +222,13 @@ rustPlatform.buildRustPackage {
+     updater = {
+       inherit update-all-grammars;
+     };
+-    inherit grammars buildGrammar builtGrammars withPlugins allGrammars;
++    inherit
++      grammars
++      buildGrammar
++      builtGrammars
++      withPlugins
++      allGrammars
++      ;
+ 
+     updateScript = nix-update-script { };
+ 

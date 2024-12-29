@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fs: re-add setuptools
-Date: Sun, 29 Dec 2024 00:38:58 +0000
-Message-ID: <368857.r2524866851@nixpkgs.nixlore.dev>
-In-Reply-To: <368857@nixpkgs.nixlore.dev>
-References: <368857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: expose runtimeDeps
+Date: Sun, 29 Dec 2024 00:42:24 +0000
+Message-ID: <368950.rc1899042095@nixpkgs.nixlore.dev>
+In-Reply-To: <368950.patch.3da0a55c9ffc@nixpkgs.nixlore.dev>
+References: <368950@nixpkgs.nixlore.dev> <368950.patch.3da0a55c9ffc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368857#pullrequestreview-2524866851
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368950#discussion_r1899042095
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -124,31 +124,23 @@ let
+> [...]
+> -          ++ lib.optionals finalAttrs.withRuby [
+> -            "--set" "GEM_HOME" "${rubyEnv}/${rubyEnv.ruby.gemPath}"
+> -          ] ++ lib.optionals (binPath != "") [
+> -            "--suffix" "PATH" ":" binPath
+> -          ]
+> -          ;
+> +
+> +        binPath = lib.makeBinPath finalAttrs.runtimeDeps;
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Maybe just inline it now that it's only referenced once and it's short enough?

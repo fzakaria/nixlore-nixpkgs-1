@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ranger: 1.9.3-unstable-2023-08-23 -> 1.9.4, update script, tag in src, rm with lib
-Date: Sun, 29 Dec 2024 12:57:31 +0000
-Message-ID: <368588.merged.1735477051@nixpkgs.nixlore.dev>
-In-Reply-To: <368588@nixpkgs.nixlore.dev>
-References: <368588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c64-debugger: fix build
+Date: Sun, 29 Dec 2024 12:58:12 +0000
+Message-ID: <369021.r2524942400@nixpkgs.nixlore.dev>
+In-Reply-To: <369021@nixpkgs.nixlore.dev>
+References: <369021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369021#pullrequestreview-2524942400
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 411d145d68fa65b9f0e18999ffe9a6ba8f3c6811.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

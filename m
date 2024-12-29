@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/47] nixos/services.jitsi-meet: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:43 +0000
-Message-ID: <369234.patch.591f54b58f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/52] nixos/services.vault: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:44 +0000
+Message-ID: <369233.patch.c24987c6ade7@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/591f54b58f6b5f85071c5a049dd3736c36c9a170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/c24987c6ade7ef9a1d46261bf754005e5f496fcb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/jitsi-meet.nix  | 145 +++++++++---------
- 1 file changed, 71 insertions(+), 74 deletions(-)
+ nixos/modules/services/security/vault.nix | 75 +++++++++++------------
+ 1 file changed, 36 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-index aecddd814d9a..16e177575957 100644
---- a/nixos/modules/services/web-apps/jitsi-meet.nix
-+++ b/nixos/modules/services/web-apps/jitsi-meet.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
+index cab8937a8615..46a915b92a86 100644
+--- a/nixos/modules/services/security/vault.nix
++++ b/nixos/modules/services/security/vault.nix
+@@ -5,9 +5,6 @@
    pkgs,
    ...
  }:
@@ -28,430 +28,194 @@ index aecddd814d9a..16e177575957 100644
 -with lib;
 -
  let
-   cfg = config.services.jitsi-meet;
+   cfg = config.services.vault;
+   opt = options.services.vault;
+@@ -32,10 +29,10 @@ let
+       }
+     ''}
+     storage "${cfg.storageBackend}" {
+-      ${optionalString (cfg.storagePath != null) ''path = "${cfg.storagePath}"''}
+-      ${optionalString (cfg.storageConfig != null) cfg.storageConfig}
++      ${lib.optionalString (cfg.storagePath != null) ''path = "${cfg.storagePath}"''}
++      ${lib.optionalString (cfg.storageConfig != null) cfg.storageConfig}
+     }
+-    ${optionalString (cfg.telemetryConfig != "") ''
++    ${lib.optionalString (cfg.telemetryConfig != "") ''
+       telemetry {
+         ${cfg.telemetryConfig}
+       }
+@@ -44,10 +41,10 @@ let
+   '';
  
-@@ -29,7 +26,7 @@ let
-         echo "var ${varName} = "
-         ${pkgs.jq}/bin/jq -s '.[0] * .[1]' default.json ${userJson}
-         echo ";"
--        echo ${escapeShellArg appendExtra}
-+        echo ${lib.escapeShellArg appendExtra}
-       ) > $out
-     '');
- 
-@@ -52,10 +49,10 @@ let
-   };
- in
+   allConfigPaths = [ configFile ] ++ cfg.extraSettingsPaths;
+-  configOptions = escapeShellArgs (
++  configOptions = lib.escapeShellArgs (
+     lib.optional cfg.dev "-dev"
+     ++ lib.optional (cfg.dev && cfg.devRootTokenID != null) "-dev-root-token-id=${cfg.devRootTokenID}"
+-    ++ (concatMap (p: [
++    ++ (lib.concatMap (p: [
+       "-config"
+       p
+     ]) allConfigPaths)
+@@ -58,56 +55,56 @@ in
  {
--  options.services.jitsi-meet = with types; {
--    enable = mkEnableOption "Jitsi Meet - Secure, Simple and Scalable Video Conferences";
-+  options.services.jitsi-meet = with lib.types; {
-+    enable = lib.mkEnableOption "Jitsi Meet - Secure, Simple and Scalable Video Conferences";
+   options = {
+     services.vault = {
+-      enable = mkEnableOption "Vault daemon";
++      enable = lib.mkEnableOption "Vault daemon";
  
--    hostName = mkOption {
-+    hostName = lib.mkOption {
-       type = str;
-       example = "meet.example.org";
-       description = ''
-@@ -63,10 +60,10 @@ in
-       '';
-     };
+-      package = mkPackageOption pkgs "vault" { };
++      package = lib.mkPackageOption pkgs "vault" { };
  
--    config = mkOption {
-+    config = lib.mkOption {
-       type = attrs;
-       default = { };
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           enableWelcomePage = false;
-           defaultLang = "fi";
-@@ -80,7 +77,7 @@ in
-       '';
-     };
- 
--    extraConfig = mkOption {
-+    extraConfig = lib.mkOption {
-       type = lines;
-       default = "";
-       description = ''
-@@ -90,10 +87,10 @@ in
-       '';
-     };
- 
--    interfaceConfig = mkOption {
-+    interfaceConfig = lib.mkOption {
-       type = attrs;
-       default = { };
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           SHOW_JITSI_WATERMARK = false;
-           SHOW_WATERMARK_FOR_GUESTS = false;
-@@ -108,7 +105,7 @@ in
-     };
- 
-     videobridge = {
--      enable = mkOption {
-+      enable = lib.mkOption {
-         type = bool;
-         default = true;
+-      dev = mkOption {
+-        type = types.bool;
++      dev = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
          description = ''
-@@ -118,7 +115,7 @@ in
+           In this mode, Vault runs in-memory and starts unsealed. This option is not meant production but for development and testing i.e. for nixos tests.
          '';
        };
  
--      passwordFile = mkOption {
-+      passwordFile = lib.mkOption {
-         type = nullOr str;
+-      devRootTokenID = mkOption {
+-        type = types.nullOr types.str;
++      devRootTokenID = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
          default = null;
-         example = "/run/keys/videobridge";
-@@ -131,7 +128,7 @@ in
+         description = ''
+           Initial root token. This only applies when {option}`services.vault.dev` is true
+         '';
        };
-     };
  
--    jicofo.enable = mkOption {
-+    jicofo.enable = lib.mkOption {
-       type = bool;
-       default = true;
-       description = ''
-@@ -141,7 +138,7 @@ in
-       '';
-     };
+-      address = mkOption {
+-        type = types.str;
++      address = lib.mkOption {
++        type = lib.types.str;
+         default = "127.0.0.1:8200";
+         description = "The name of the ip interface to listen to";
+       };
  
--    jibri.enable = mkOption {
-+    jibri.enable = lib.mkOption {
-       type = bool;
-       default = false;
-       description = ''
-@@ -152,7 +149,7 @@ in
-       '';
-     };
+-      tlsCertFile = mkOption {
+-        type = types.nullOr types.str;
++      tlsCertFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
+         example = "/path/to/your/cert.pem";
+         description = "TLS certificate file. TLS will be disabled unless this option is set";
+       };
  
--    jigasi.enable = mkOption {
-+    jigasi.enable = lib.mkOption {
-       type = bool;
-       default = false;
-       description = ''
-@@ -162,7 +159,7 @@ in
-       '';
-     };
+-      tlsKeyFile = mkOption {
+-        type = types.nullOr types.str;
++      tlsKeyFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
+         example = "/path/to/your/key.pem";
+         description = "TLS private key file. TLS will be disabled unless this option is set";
+       };
  
--    nginx.enable = mkOption {
-+    nginx.enable = lib.mkOption {
-       type = bool;
-       default = true;
-       description = ''
-@@ -176,9 +173,9 @@ in
-       '';
-     };
+-      listenerExtraConfig = mkOption {
+-        type = types.lines;
++      listenerExtraConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = ''
+           tls_min_version = "tls12"
+         '';
+         description = "Extra text appended to the listener section.";
+       };
  
--    caddy.enable = mkEnableOption "caddy reverse proxy to expose jitsi-meet";
-+    caddy.enable = lib.mkEnableOption "caddy reverse proxy to expose jitsi-meet";
+-      storageBackend = mkOption {
+-        type = types.enum [
++      storageBackend = lib.mkOption {
++        type = lib.types.enum [
+           "inmem"
+           "file"
+           "consul"
+@@ -127,11 +124,11 @@ in
+         description = "The name of the type of storage backend";
+       };
  
--    prosody.enable = mkOption {
-+    prosody.enable = lib.mkOption {
-       type = bool;
-       default = true;
-       example = false;
-@@ -187,7 +184,7 @@ in
-         off if you want to configure it manually.
-       '';
-     };
--    prosody.lockdown = mkOption {
-+    prosody.lockdown = lib.mkOption {
-       type = bool;
-       default = false;
-       example = true;
-@@ -202,16 +199,16 @@ in
-       '';
-     };
+-      storagePath = mkOption {
+-        type = types.nullOr types.path;
++      storagePath = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
+         default =
+           if cfg.storageBackend == "file" || cfg.storageBackend == "raft" then "/var/lib/vault" else null;
+-        defaultText = literalExpression ''
++        defaultText = lib.literalExpression ''
+           if config.${opt.storageBackend} == "file" || cfg.storageBackend == "raft"
+           then "/var/lib/vault"
+           else null
+@@ -139,8 +136,8 @@ in
+         description = "Data directory for file backend";
+       };
  
--    excalidraw.enable = mkEnableOption "Excalidraw collaboration backend for Jitsi";
--    excalidraw.port = mkOption {
-+    excalidraw.enable = lib.mkEnableOption "Excalidraw collaboration backend for Jitsi";
-+    excalidraw.port = lib.mkOption {
-       type = types.port;
-       default = 3002;
-       description = ''The port which the Excalidraw backend for Jitsi should listen to.'';
-     };
+-      storageConfig = mkOption {
+-        type = types.nullOr types.lines;
++      storageConfig = lib.mkOption {
++        type = lib.types.nullOr lib.types.lines;
+         default = null;
+         description = ''
+           HCL configuration to insert in the storageBackend section.
+@@ -152,20 +149,20 @@ in
+         '';
+       };
  
-     secureDomain = {
--      enable = mkEnableOption "Authenticated room creation";
--      authentication = mkOption {
-+      enable = lib.mkEnableOption "Authenticated room creation";
-+      authentication = lib.mkOption {
-         type = types.str;
-         default = "internal_hashed";
-         description = ''The authentication type to be used by jitsi'';
-@@ -219,23 +216,23 @@ in
+-      telemetryConfig = mkOption {
+-        type = types.lines;
++      telemetryConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = "Telemetry configuration";
+       };
+ 
+-      extraConfig = mkOption {
+-        type = types.lines;
++      extraConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = "Extra text appended to {file}`vault.hcl`.";
+       };
+ 
+-      extraSettingsPaths = mkOption {
+-        type = types.listOf types.path;
++      extraSettingsPaths = lib.mkOption {
++        type = lib.types.listOf lib.types.path;
+         default = [ ];
+         description = ''
+           Configuration files to load besides the immutable one defined by the NixOS module.
+@@ -196,7 +193,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
--    services.prosody = mkIf cfg.prosody.enable {
--      enable = mkDefault true;
--      xmppComplianceSuite = mkDefault false;
 +  config = lib.mkIf cfg.enable {
-+    services.prosody = lib.mkIf cfg.prosody.enable {
-+      enable = lib.mkDefault true;
-+      xmppComplianceSuite = lib.mkDefault false;
-       modules = {
--        admin_adhoc = mkDefault false;
--        bosh = mkDefault true;
--        ping = mkDefault true;
--        roster = mkDefault true;
--        saslauth = mkDefault true;
--        smacks = mkDefault true;
--        tls = mkDefault true;
--        websocket = mkDefault true;
--        proxy65 = mkIf cfg.prosody.lockdown (mkDefault false);
-+        admin_adhoc = lib.mkDefault false;
-+        bosh = lib.mkDefault true;
-+        ping = lib.mkDefault true;
-+        roster = lib.mkDefault true;
-+        saslauth = lib.mkDefault true;
-+        smacks = lib.mkDefault true;
-+        tls = lib.mkDefault true;
-+        websocket = lib.mkDefault true;
-+        proxy65 = lib.mkIf cfg.prosody.lockdown (lib.mkDefault false);
-       };
--      httpInterfaces = mkIf cfg.prosody.lockdown (mkDefault [ "127.0.0.1" ]);
--      httpsPorts = mkIf cfg.prosody.lockdown (mkDefault [ ]);
-+      httpInterfaces = lib.mkIf cfg.prosody.lockdown (lib.mkDefault [ "127.0.0.1" ]);
-+      httpsPorts = lib.mkIf cfg.prosody.lockdown (lib.mkDefault [ ]);
-       muc = [
-         {
-           domain = "conference.${cfg.hostName}";
-@@ -301,7 +298,7 @@ in
-       ];
-       extraPluginPaths = [ "${pkgs.jitsi-meet-prosody}/share/prosody-plugins" ];
-       extraConfig = lib.mkMerge [
--        (mkAfter ''
-+        (lib.mkAfter ''
-           Component "focus.${cfg.hostName}" "client_proxy"
-             target_address = "focus@auth.${cfg.hostName}"
- 
-@@ -324,7 +321,7 @@ in
-             muc_component = "conference.${cfg.hostName}"
-             breakout_rooms_component = "breakout.${cfg.hostName}"
-         '')
--        (mkBefore (
-+        (lib.mkBefore (
-           ''
-             muc_mapper_domain_base = "${cfg.hostName}"
- 
-@@ -336,7 +333,7 @@ in
-               "jvb@auth.${cfg.hostName}"
-             }
-           ''
--          + optionalString cfg.prosody.lockdown ''
-+          + lib.optionalString cfg.prosody.lockdown ''
-             c2s_interfaces = { "127.0.0.1" };
-             modules_disabled = { "s2s" };
-           ''
-@@ -400,7 +397,7 @@ in
-         '';
-       };
+     assertions = [
+       {
+         assertion = cfg.storageBackend == "inmem" -> (cfg.storagePath == null && cfg.storageConfig == null);
+@@ -219,7 +216,7 @@ in
      };
--    systemd.services.prosody = mkIf cfg.prosody.enable {
-+    systemd.services.prosody = lib.mkIf cfg.prosody.enable {
-       preStart =
-         let
-           videobridgeSecret =
-@@ -416,7 +413,7 @@ in
-           ${config.services.prosody.package}/bin/prosodyctl register jibri auth.${cfg.hostName} "$(cat /var/lib/jitsi-meet/jibri-auth-secret)"
-           ${config.services.prosody.package}/bin/prosodyctl register recorder recorder.${cfg.hostName} "$(cat /var/lib/jitsi-meet/jibri-recorder-secret)"
-         ''
--        + optionalString cfg.jigasi.enable ''
-+        + lib.optionalString cfg.jigasi.enable ''
-           ${config.services.prosody.package}/bin/prosodyctl register jigasi auth.${cfg.hostName} "$(cat /var/lib/jitsi-meet/jigasi-user-secret)"
-         '';
+     users.groups.vault.gid = config.ids.gids.vault;
  
-@@ -439,8 +436,8 @@ in
-           "jicofo.service"
-           "jitsi-videobridge2.service"
-         ]
--        ++ (optional cfg.prosody.enable "prosody.service")
--        ++ (optional cfg.jigasi.enable "jigasi.service");
-+        ++ (lib.optional cfg.prosody.enable "prosody.service")
-+        ++ (lib.optional cfg.jigasi.enable "jigasi.service");
-       serviceConfig = {
-         Type = "oneshot";
-         UMask = "027";
-@@ -458,14 +455,14 @@ in
-               "jibri-auth-secret"
-               "jibri-recorder-secret"
-             ]
--            ++ (optionals cfg.jigasi.enable [
-+            ++ (lib.optionals cfg.jigasi.enable [
-               "jigasi-user-secret"
-               "jigasi-component-secret"
-             ])
--            ++ (optional (cfg.videobridge.passwordFile == null) "videobridge-secret");
-+            ++ (lib.optional (cfg.videobridge.passwordFile == null) "videobridge-secret");
-         in
-         ''
--          ${concatMapStringsSep "\n" (s: ''
-+          ${lib.concatMapStringsSep "\n" (s: ''
-             if [ ! -f ${s} ]; then
-               tr -dc a-zA-Z0-9 </dev/urandom | head -c 64 > ${s}
-             fi
-@@ -475,10 +472,10 @@ in
-           echo "JICOFO_COMPONENT_SECRET=$(cat jicofo-component-secret)" > secrets-env
-           echo "JIGASI_COMPONENT_SECRET=$(cat jigasi-component-secret)" >> secrets-env
-         ''
--        + optionalString cfg.prosody.enable ''
-+        + lib.optionalString cfg.prosody.enable ''
-           # generate self-signed certificates
-           if [ ! -f /var/lib/jitsi-meet/jitsi-meet.crt ]; then
--            ${getBin pkgs.openssl}/bin/openssl req \
-+            ${lib.getBin pkgs.openssl}/bin/openssl req \
-               -x509 \
-               -newkey rsa:4096 \
-               -keyout /var/lib/jitsi-meet/jitsi-meet.key \
-@@ -491,7 +488,7 @@ in
-         '';
-     };
+-    systemd.tmpfiles.rules = optional (
++    systemd.tmpfiles.rules = lib.optional (
+       cfg.storagePath != null
+     ) "d '${cfg.storagePath}' 0700 vault vault - -";
  
--    systemd.services.jitsi-excalidraw = mkIf cfg.excalidraw.enable {
-+    systemd.services.jitsi-excalidraw = lib.mkIf cfg.excalidraw.enable {
-       description = "Excalidraw collaboration backend for Jitsi";
-       after = [ "network.target" ];
+@@ -229,7 +226,7 @@ in
        wantedBy = [ "multi-user.target" ];
-@@ -533,11 +530,11 @@ in
+       after = [
+         "network.target"
+-      ] ++ optional (config.services.consul.enable && cfg.storageBackend == "consul") "consul.service";
++      ] ++ lib.optional (config.services.consul.enable && cfg.storageBackend == "consul") "consul.service";
+ 
+       restartIfChanged = false; # do not restart on "nixos-rebuild switch". It would seal the storage and disrupt the clients.
+ 
+@@ -255,7 +252,7 @@ in
+         Restart = "on-failure";
        };
+ 
+-      unitConfig.RequiresMountsFor = optional (cfg.storagePath != null) cfg.storagePath;
++      unitConfig.RequiresMountsFor = lib.optional (cfg.storagePath != null) cfg.storagePath;
      };
+   };
  
--    services.nginx = mkIf cfg.nginx.enable {
--      enable = mkDefault true;
-+    services.nginx = lib.mkIf cfg.nginx.enable {
-+      enable = lib.mkDefault true;
-       virtualHosts.${cfg.hostName} = {
--        enableACME = mkDefault true;
--        forceSSL = mkDefault true;
-+        enableACME = lib.mkDefault true;
-+        forceSSL = lib.mkDefault true;
-         root = pkgs.jitsi-meet;
-         extraConfig = ''
-           ssi on;
-@@ -558,7 +555,7 @@ in
-             proxy_set_header Host $host;
-           '';
-         };
--        locations."=/external_api.js" = mkDefault {
-+        locations."=/external_api.js" = lib.mkDefault {
-           alias = "${pkgs.jitsi-meet}/libs/external_api.min.js";
-         };
-         locations."=/_api/room-info" = {
-@@ -568,25 +565,25 @@ in
-             proxy_set_header Host $host;
-           '';
-         };
--        locations."=/config.js" = mkDefault {
-+        locations."=/config.js" = lib.mkDefault {
-           alias =
--            overrideJs "${pkgs.jitsi-meet}/config.js" "config" (recursiveUpdate defaultCfg cfg.config)
-+            overrideJs "${pkgs.jitsi-meet}/config.js" "config" (lib.recursiveUpdate defaultCfg cfg.config)
-               cfg.extraConfig;
-         };
--        locations."=/interface_config.js" = mkDefault {
-+        locations."=/interface_config.js" = lib.mkDefault {
-           alias =
-             overrideJs "${pkgs.jitsi-meet}/interface_config.js" "interfaceConfig" cfg.interfaceConfig
-               "";
-         };
--        locations."/socket.io/" = mkIf cfg.excalidraw.enable {
-+        locations."/socket.io/" = lib.mkIf cfg.excalidraw.enable {
-           proxyPass = "http://127.0.0.1:${toString cfg.excalidraw.port}";
-           proxyWebsockets = true;
-         };
-       };
-     };
- 
--    services.caddy = mkIf cfg.caddy.enable {
--      enable = mkDefault true;
-+    services.caddy = lib.mkIf cfg.caddy.enable {
-+      enable = lib.mkDefault true;
-       virtualHosts.${cfg.hostName} = {
-         extraConfig =
-           let
-@@ -599,7 +596,7 @@ in
-               rm interface_config.js
-               cp -R . $out
-               cp ${
--                overrideJs "${pkgs.jitsi-meet}/config.js" "config" (recursiveUpdate defaultCfg cfg.config)
-+                overrideJs "${pkgs.jitsi-meet}/config.js" "config" (lib.recursiveUpdate defaultCfg cfg.config)
-                   cfg.extraConfig
-               } $out/config.js
-               cp ${
-@@ -608,7 +605,7 @@ in
-               cp ./libs/external_api.min.js $out/external_api.js
-             '';
-           in
--          (optionalString cfg.excalidraw.enable ''
-+          (lib.optionalString cfg.excalidraw.enable ''
-             handle /socket.io/ {
-               reverse_proxy 127.0.0.1:${toString cfg.excalidraw.port}
-             }
-@@ -633,20 +630,20 @@ in
-     };
- 
-     services.jitsi-meet.config =
--      recursiveUpdate
--        (mkIf cfg.excalidraw.enable {
-+      lib.recursiveUpdate
-+        (lib.mkIf cfg.excalidraw.enable {
-           whiteboard = {
-             enabled = true;
-             collabServerBaseUrl = "https://${cfg.hostName}";
-           };
-         })
-         (
--          mkIf cfg.secureDomain.enable {
-+          lib.mkIf cfg.secureDomain.enable {
-             hosts.anonymousdomain = "guest.${cfg.hostName}";
-           }
-         );
- 
--    services.jitsi-videobridge = mkIf cfg.videobridge.enable {
-+    services.jitsi-videobridge = lib.mkIf cfg.videobridge.enable {
-       enable = true;
-       xmppConfigs."localhost" = {
-         userName = "jvb";
-@@ -657,7 +654,7 @@ in
-       };
-     };
- 
--    services.jicofo = mkIf cfg.jicofo.enable {
-+    services.jicofo = lib.mkIf cfg.jicofo.enable {
-       enable = true;
-       xmppHost = "localhost";
-       xmppDomain = cfg.hostName;
-@@ -666,7 +663,7 @@ in
-       userPasswordFile = "/var/lib/jitsi-meet/jicofo-user-secret";
-       componentPasswordFile = "/var/lib/jitsi-meet/jicofo-component-secret";
-       bridgeMuc = "jvbbrewery@internal.auth.${cfg.hostName}";
--      config = mkMerge [
-+      config = lib.mkMerge [
-         {
-           jicofo.xmpp.service.disable-certificate-verification = true;
-           jicofo.xmpp.client.disable-certificate-verification = true;
-@@ -690,7 +687,7 @@ in
-       ];
-     };
- 
--    services.jibri = mkIf cfg.jibri.enable {
-+    services.jibri = lib.mkIf cfg.jibri.enable {
-       enable = true;
- 
-       xmppEnvironments."jitsi-meet" = {
-@@ -721,7 +718,7 @@ in
-       };
-     };
- 
--    services.jigasi = mkIf cfg.jigasi.enable {
-+    services.jigasi = lib.mkIf cfg.jigasi.enable {
-       enable = true;
-       xmppHost = "localhost";
-       xmppDomain = cfg.hostName;

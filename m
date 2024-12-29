@@ -1,131 +1,31 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos-option: update manpage
-Date: Sun, 29 Dec 2024 15:14:59 +0000
-Message-ID: <369151.patch.2ceb1dbe60cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] nixos/doc/rl-2505: mention nixos-option rewrite
+Date: Sun, 29 Dec 2024 15:15:00 +0000
+Message-ID: <369151.patch.b8842b8bea55@nixpkgs.nixlore.dev>
 In-Reply-To: <369151@nixpkgs.nixlore.dev>
 References: <369151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369151/commits/2ceb1dbe60cbc3d0edb23358e3e85a0f7f6fdd7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369151/commits/b8842b8bea555ad1d8ceaf36be528922ebf31636
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/nix/nixos-option/nixos-option.8 | 66 ++++++++++++++++++----
- 1 file changed, 55 insertions(+), 11 deletions(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/nix/nixos-option/nixos-option.8 b/pkgs/tools/nix/nixos-option/nixos-option.8
-index 28438b03580b..58d51c6a4c75 100644
---- a/pkgs/tools/nix/nixos-option/nixos-option.8
-+++ b/pkgs/tools/nix/nixos-option/nixos-option.8
-@@ -11,18 +11,35 @@
- .Nm
- .Op Fl r | -recursive
- .Op Fl I Ar path
-+.Op Fl F | -flake Ar flake-uri
-+.br
-+.Op Fl -no-flake
-+.Op Fl -show-trace
- .Ar option.name
- .
- .
- .
- .Sh DESCRIPTION
- This command evaluates the configuration specified in
--.Pa /etc/nixos/configuration.nix
--and returns the properties of the option name given as argument.
-+.Ev NIXOS_CONFIG Ns
-+,
-+.Pa nixos-config
-+in
-+.Ev NIX_PATH
-+(which by default is
-+.Pa /etc/nixos/configuration.nix Ns
-+),
-+.Pa /etc/nixos/flake.nix
-+or the file and attribute specified by the
-+.Fl I
-+or
-+.Fl -flake
-+parameter, and returns the properties of the option name given as argument.
- .
- .Pp
--When the option name is not an option, the command prints the list of attributes
--contained in the attribute set.
-+When the option name is not an option but an attribute set, the command prints
-+the list of attributes contained in it. When no option name is given, the
-+command prints all top-level attributes in given NixOS configuration.
- .
- .
- .
-@@ -32,14 +49,38 @@ contained in the attribute set.
- Print all the values at or below the specified path recursively.
- .
- .It Fl I Ar path
--This option is passed to the underlying
-+Add an entry to the Nix expression search path. This option is passed to the
-+underlying
-+.Xr nix-instantiate 1
-+invocation.
-+.
-+.It Fl -show-trace
-+Print eval trace. This option is passed to the underlying
- .Xr nix-instantiate 1
- invocation.
-+.
-+.It Fl F , -flake Ar flake-uri
-+Specify the flake containing NixOS configuration. It defaults to
-+.Pa /etc/nixos/flake.nix Ns
-+, if the flake exists, it must contain an output named
-+.Ql nixosConfigurations. Ns Va name Ns
-+\&. If
-+.Va name
-+is omitted, it defaults to the current host name.
-+.
-+.It Fl -no-flake
-+Do not imply
-+.Fl -flake
-+if
-+.Pa /etc/nixos/flake.nix
-+exists. With this option, it is possible to show options in non-flake NixOS
-+configurations even if the current NixOS systems uses flakes.
-+.
- .El
- .
- .
- .
--.Sh ENVIRONMENT
-+.Sh Ev ENVIRONMENT
- .Bl -tag -width indent
- .It Ev NIXOS_CONFIG
- Path to the main NixOS configuration module. Defaults to
-@@ -60,19 +101,22 @@ initScript
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index ba8317e9c660..e46ffd15b7b7 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -27,6 +27,8 @@
+ - `nixos-rebuild-ng`, a full rewrite of `nixos-rebuild` in Python, is available for testing. You can enable it by setting [system.rebuild.enableNg](options.html#opt-system.rebuild.enableNg) in your configuration (this will replace the old `nixos-rebuild`), or by adding `nixos-rebuild-ng` to your `environment.systemPackages` (in this case, it will live side-by-side with `nixos-rebuild` as `nixos-rebuild-ng`). It is expected that the next major version of NixOS (25.11) will enable `system.rebuild.enableNg` by default.
+ - A `nixos-rebuild build-image` sub-command has been added.
  
- $ nixos-option boot.loader.grub.enable
- Value:
--true
-+  true
- 
- Default:
--true
-+  true
++- `nixos-option` has been rewritten to a Nix expression called by a simple bash script. This lowers our maintenance threshold, makes eval errors less verbose, adds support for flake-based configurations, descending into `attrsOf` and `listOf` submodule options, and `--show-trace`.
 +
-+Type:
-+  boolean
+   It allows users to build platform-specific (disk) images from their NixOS configurations. `nixos-rebuild build-image` works similar to the popular [nix-community/nixos-generators](https://github.com/nix-community/nixos-generators) project. See new [section on image building in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#sec-image-nixos-rebuild-build-image).
  
- Description:
--Whether to enable the GNU GRUB boot loader.
-+  Whether to enable the GNU GRUB boot loader.
- 
- Declared by:
--  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/boot/loader/grub/grub.nix"
-+  /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/boot/loader/grub/grub.nix
- 
- Defined by:
--  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/boot/loader/grub/grub.nix"
-+  /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/boot/loader/grub/grub.nix
- .Ed
- .
- .
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

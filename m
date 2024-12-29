@@ -1,15 +1,17 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsnow: 3.4.4 -> 3.7.9, use wrapGAppsHook3
-Date: Sun, 29 Dec 2024 01:27:32 +0000
-Message-ID: <360760.c2564577533@nixpkgs.nixlore.dev>
-In-Reply-To: <360760@nixpkgs.nixlore.dev>
-References: <360760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
+Date: Sun, 29 Dec 2024 02:57:00 +0000
+Message-ID: <360844.r2524874792@nixpkgs.nixlore.dev>
+In-Reply-To: <360844@nixpkgs.nixlore.dev>
+References: <360844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360760#issuecomment-2564577533
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#pullrequestreview-2524874792
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using this pull request in my flake for about a week without any problems. It seems ready!
+Approved.
+
+Reviewed-by: camillemndn <camillemndn@users.noreply.github.com>

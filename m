@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-12-16 -> 2024-12-23
-Date: Sun, 29 Dec 2024 22:18:39 +0000
-Message-ID: <369232.c2564852354@nixpkgs.nixlore.dev>
-In-Reply-To: <369232@nixpkgs.nixlore.dev>
-References: <369232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: remove unnecessary libpromhttp dependency, fix build
+Date: Sun, 29 Dec 2024 22:19:11 +0000
+Message-ID: <369142.c2564852436@nixpkgs.nixlore.dev>
+In-Reply-To: <369142@nixpkgs.nixlore.dev>
+References: <369142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369232#issuecomment-2564852354
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369142#issuecomment-2564852436
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+The ofborg failure is unrelated to this build

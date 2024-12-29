@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
-Date: Sat, 28 Dec 2024 16:56:41 +0000
-Message-ID: <357053.c2564379788@nixpkgs.nixlore.dev>
-In-Reply-To: <357053@nixpkgs.nixlore.dev>
-References: <357053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chrony: fix memory locking issue with graphene-hardened-light
+Date: Sun, 29 Dec 2024 14:07:44 +0000
+Message-ID: <356837.c2564736604@nixpkgs.nixlore.dev>
+In-Reply-To: <356837@nixpkgs.nixlore.dev>
+References: <356837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#issuecomment-2564379788
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356837#issuecomment-2564736604
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meh this now needs a rebase @wolfgangwalther. Feel free to merge after that.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2172

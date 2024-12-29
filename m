@@ -1,104 +1,72 @@
-From: "wxt" <3264117476@qq.com>
+From: "deng232" <deng232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apt-dater: 1.0.4 -> 1.0.4-unstable-2024-10-04
-Date: Sun, 29 Dec 2024 06:02:17 +0000
-Message-ID: <369008.patch.efefa80f4922@nixpkgs.nixlore.dev>
-In-Reply-To: <369008@nixpkgs.nixlore.dev>
-References: <369008@nixpkgs.nixlore.dev>
+Subject: fetchpypi fail with curl 404
+Date: Sun, 29 Dec 2024 06:12:14 +0000
+Message-ID: <369009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369008/commits/efefa80f492207f1e8eb1e291b88fb2cf57e8f72
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369009
+X-GitHub-Login: deng232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apt-dater/package.nix | 29 +++++++++++++++++++--------
- pkgs/top-level/all-packages.nix       |  4 ----
- 2 files changed, 21 insertions(+), 12 deletions(-)
+## Describe the bug
+```
+trying https://files.pythonhosted.org/packages/source/t/tortoise-orm/tortoise-orm-0.23.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
 
-diff --git a/pkgs/by-name/ap/apt-dater/package.nix b/pkgs/by-name/ap/apt-dater/package.nix
-index 0d01319ea762..658d955b9ad2 100644
---- a/pkgs/by-name/ap/apt-dater/package.nix
-+++ b/pkgs/by-name/ap/apt-dater/package.nix
-@@ -10,18 +10,19 @@
-   libxml2,
-   ncurses,
-   popt,
-+  libxslt,
-   screen,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "apt-dater";
--  version = "1.0.4";
-+  version = "1.0.4-unstable-2024-10-04";
- 
-   src = fetchFromGitHub {
-     owner = "DE-IBH";
-     repo = "apt-dater";
--    rev = "v${version}";
--    sha256 = "1r6gz9jkh1wxi11mcq5p9mqg0szclsaq8ic79vnfnbjdrmmdfi4y";
-+    rev = "113ea9b72d318f316ea7cac8ddad5be004787a22";
-+    hash = "sha256-/Ufa/pEbqD25kp+k0zm9MuLS1zG+xWqhpBkL7ng2+Bo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,17 +44,28 @@ stdenv.mkDerivation rec {
- 
-   prePatch = ''
-     substituteInPlace etc/Makefile.am \
--      --replace 02770 0770
-+      --replace-fail 02770 0770
-   '';
- 
-   postPatch = ''
-     substituteInPlace configure.ac \
--      --replace "/usr/bin/screen" "${screen}/bin/screen"
-+      --replace-fail "/usr/bin/screen" "${screen}/bin/screen" \
-+      --replace-fail "/usr/bin/xsltproc" "${libxslt}/bin/xsltproc" \
-+      --replace-fail "man/Makefile" "" # Need /usr/share/xml/docbook/stylesheet/nwalsh can't find in nixpkgs
-+    substituteInPlace Makefile.am \
-+      --replace-fail "man" ""
-+    substituteInPlace build/screen_sockpath \
-+      --replace-fail "/usr/bin/screen" "${screen}/bin/screen"
-+  '';
-+
-+  postInstall = ''
-+    substituteInPlace $out/bin/adsh \
-+      --replace-fail "apt-dater" "$out/bin/apt-dater"
-   '';
- 
-   doCheck = true;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/DE-IBH/apt-dater";
-     description = "Terminal-based remote package update manager";
-     longDescription = ''
-@@ -61,7 +73,8 @@ stdenv.mkDerivation rec {
-       number of remote hosts using SSH. It supports Debian-based managed hosts
-       as well as rug (e.g. openSUSE) and yum (e.g. CentOS) based systems.
-     '';
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ c0bw3b ];
-+    license = lib.licenses.gpl2Plus;
-+    mainProgram = "apt-dater";
-+    maintainers = with lib.maintainers; [ c0bw3b ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74dc255ca3dd..366feeca3439 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1727,10 +1727,6 @@ with pkgs;
-     httpServer = true;
-   };
- 
--  apt-dater = callPackage ../by-name/ap/apt-dater {
--    autoreconfHook = buildPackages.autoreconfHook269;
--  };
--
-   bashate = python3Packages.callPackage ../development/tools/bashate {
-     python3Packages = python311Packages;
-   };
+trying https://pypi.io/packages/source/t/tortoise-orm/tortoise-orm-0.23.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M100   122  100   122    0     0   1956      0 --:--:-- --:--:-- --:--:--  1967
+^M100   285  100   285    0     0   1667      0 --:--:-- --:--:-- --:--:--  1667
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download tortoise-orm-0.23.0.tar.gz from any mirror
+```
+I have tested that both of the pypi source links will just return 404 in nix-pre-fetch
+the source llink hosted in pypi webiste is ```https://files.pythonhosted.org/packages/1b/6e/c23d788524750d84c75864eac0176f57c07a5316b36cc467d2914a109bef/tortoise_orm-0.23.0.tar.gz```
+instead.
+
+## Steps To Reproduce
+```
+pname = "tortoise-orm";
+  version = "0.23.0";
+  tortoise-orm = ppkgs.buildPythonPackage {
+    inherit pname version;
+    src = ppkgs.fetchPypi {
+      inherit pname version;
+      sha256 = ""; # unknow 
+    };
+  };
+```
+## Expected behavior
+resolve correct link
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.67, NixOS, 25.05 (Warbler), 25.05.20241227.634fd46`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/zgzjib5vbxl9l2ridhjfvs1ll6lil8s6-source`
+ -
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369009

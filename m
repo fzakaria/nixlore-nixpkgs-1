@@ -1,15 +1,37 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libeb: fix the build against gcc-14
-Date: Sun, 29 Dec 2024 19:00:52 +0000
-Message-ID: <369191.c2564813635@nixpkgs.nixlore.dev>
-In-Reply-To: <369191@nixpkgs.nixlore.dev>
-References: <369191@nixpkgs.nixlore.dev>
+Subject: Build failure: gimpPlugins.bimp
+Date: Sun, 29 Dec 2024 19:05:10 +0000
+Message-ID: <369212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369191#issuecomment-2564813635
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369212
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried a bit harder and now the patch is fetched from salsa.debian.org.
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. build `gimpPlugins.bimp` on unstable.
+
+## Build log
+
+See the [Hydra build logs](https://hydra.nixos.org/build/283264387/log).
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369212

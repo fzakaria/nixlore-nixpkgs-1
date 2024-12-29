@@ -1,64 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] limesctl: drop
-Date: Sun, 29 Dec 2024 19:11:54 +0000
-Message-ID: <369214.patch.ba8cafc1d020@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_006/100]_ocamlPackages.findlib:_1.9.7_=E2=86=92_1.9.8?=
+Date: Sun, 29 Dec 2024 19:11:55 +0000
+Message-ID: <369214.patch.397e5167bd8d@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/ba8cafc1d02024ec337dafe644a0bf4af1cc48f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/397e5167bd8df73841f3b5c886a693ef7b275b91
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dee1b880431deadf01bfa1354b3c00846b514437)
+(cherry picked from commit 3d20b485d9acfe4290c0296f0d75d7d8d2c2520a)
 ---
- pkgs/by-name/li/limesctl/package.nix | 25 -------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 25 deletions(-)
- delete mode 100644 pkgs/by-name/li/limesctl/package.nix
+ pkgs/development/tools/ocaml/findlib/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/limesctl/package.nix b/pkgs/by-name/li/limesctl/package.nix
-deleted file mode 100644
-index 00323a259db2..000000000000
---- a/pkgs/by-name/li/limesctl/package.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
+index 283d6a4deb7a..e8a821fcd59a 100644
+--- a/pkgs/development/tools/ocaml/findlib/default.nix
++++ b/pkgs/development/tools/ocaml/findlib/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-findlib";
+-  version = "1.9.7";
++  version = "1.9.8";
+ 
+   src = fetchurl {
+     url = "http://download.camlcity.org/download/findlib-${version}.tar.gz";
+-    hash = "sha256-zNgiAI8bh6vVahL/f0rxlaDNouO8AROSF3miBcl5Hik=";
++    hash = "sha256-ZiyRD3dOn+46GcTgV/OAWBqy/E7lLaR2EwSsnDG4hp0=";
+   };
+ 
+   nativeBuildInputs = [ ocaml ];
+@@ -14,10 +14,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./ldconf.patch ./install_topfind.patch ];
+ 
+-  postPatch = ''
+-    substituteInPlace src/bytes/Makefile --replace-warn OCAMLOPT_SHARED OCAMLOPT
+-  '';
 -
--buildGoModule rec {
--  pname = "limesctl";
--  version = "3.3.2";
--
--  src = fetchFromGitHub {
--    owner = "sapcc";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-UYQe2C50tB1uc5ij8oh+RBaFg9UYWwPmJ77LCJ11Ml4=";
--  };
--
--  vendorHash = null;
--
--  subPackages = [ "." ];
--
--  meta = with lib; {
--    description = "CLI for Limes";
--    homepage = "https://github.com/sapcc/limesctl";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ SuperSandro2000 ];
--    mainProgram = "limesctl";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b84f7cfaf129..2dfd205d3f76 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -646,6 +646,7 @@ mapAliases {
-   libyamlcpp_0_3 = yaml-cpp_0_3; # Added 2023-01-29
-   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
-   lightstep-tracer-cpp = throw "lightstep-tracer-cpp is deprecated since 2022-08-29; the upstream recommends migration to opentelemetry projects.";
-+  limesctl = throw "limesctl has been removed because it is insignificant."; # Added 2024-11-25
-   linux_wallpaperengine = throw "linux_wallpaperengine was removed due to freeimage dependency"; # Added 2024-07-19
-   lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   dontAddPrefix=true;
+   dontAddStaticConfigureFlags = true;
+   configurePlatforms = [];

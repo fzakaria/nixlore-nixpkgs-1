@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hackgen-font: 2.9.1 -> 2.10.0
-Date: Sun, 29 Dec 2024 15:18:15 +0000
-Message-ID: <369088.c2564755937@nixpkgs.nixlore.dev>
-In-Reply-To: <369088@nixpkgs.nixlore.dev>
-References: <369088@nixpkgs.nixlore.dev>
+Subject: Re: Unstable fixed derviation in bazel projects (w/ bzlmod)
+Date: Sun, 29 Dec 2024 15:23:48 +0000
+Message-ID: <369091.c2564757798@nixpkgs.nixlore.dev>
+In-Reply-To: <369091@nixpkgs.nixlore.dev>
+References: <369091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369088#issuecomment-2564755937
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369091#issuecomment-2564757798
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build hackgen-font hackgen-nf-font
+Case in point: `nix-build -A bant` is broken in current nixpkgs head again...
+
+I am also at #38c3 if someone can help figuring out how to get this resolved.

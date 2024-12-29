@@ -1,47 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Sun, 29 Dec 2024 10:01:58 +0000
-Message-ID: <369032.c2564672966@nixpkgs.nixlore.dev>
-In-Reply-To: <369032@nixpkgs.nixlore.dev>
-References: <369032@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Sun, 29 Dec 2024 10:02:46 +0000
+Message-ID: <368739.c2564673200@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369032#issuecomment-2564672966
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2564673200
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hmm, pity. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369032`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.mypy-boto3-ecr
-- python312Packages.mypy-boto3-ecr-public
-- python312Packages.mypy-boto3-ecr-public.dist
-- python312Packages.mypy-boto3-ecr.dist
-- python312Packages.mypy-boto3-network-firewall
-- python312Packages.mypy-boto3-network-firewall.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
-- python312Packages.mypy-boto3-securityhub
-- python312Packages.mypy-boto3-securityhub.dist
-- python313Packages.mypy-boto3-ecr
-- python313Packages.mypy-boto3-ecr-public
-- python313Packages.mypy-boto3-ecr-public.dist
-- python313Packages.mypy-boto3-ecr.dist
-- python313Packages.mypy-boto3-network-firewall
-- python313Packages.mypy-boto3-network-firewall.dist
-- python313Packages.mypy-boto3-rds
-- python313Packages.mypy-boto3-rds.dist
-- python313Packages.mypy-boto3-securityhub
-- python313Packages.mypy-boto3-securityhub.dist
+The thing people recommend for a stuck BtrFS like that, is to add an extra device to the filesystem (a 8GB USB drive lying around would be fine), clean up some stuff on the FS, then do balance, then ask BtrFS to remove the extra device.

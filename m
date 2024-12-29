@@ -1,49 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "yadokani389" <yadokani389@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-signal: 0.7.3 -> 0.7.4
-Date: Sun, 29 Dec 2024 15:58:01 +0000
-Message-ID: <369165.patch.703ccc5be31c@nixpkgs.nixlore.dev>
-In-Reply-To: <369165@nixpkgs.nixlore.dev>
-References: <369165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weylus: fix build on gcc14
+Date: Sun, 29 Dec 2024 16:01:47 +0000
+Message-ID: <369166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369165/commits/703ccc5be31c585ccd82a7fc2177ae4165046a06
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369166
+X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/signal/releases/tag/v0.7.4
-(cherry picked from commit 70952477bf555847126f3e0bfe7027eaaf19f813)
----
- pkgs/servers/mautrix-signal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index e42f6f7fed65..15951a628b39 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "mautrix-signal";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     rev = "v${version}";
--    hash = "sha256-VU0VZkh1sjOuSI+/JXZKWQF5pZ3NebBFbDdsOgaocg4=";
-+    hash = "sha256-1UI2oYDnmwy9+URBMA2yTBMEoFsE8qnkhn7E0l/lOTs=";
-   };
- 
-   buildInputs =
-@@ -38,7 +38,7 @@ buildGoModule rec {
- 
-   CGO_LDFLAGS = lib.optional withGoolm [ "-lstdc++" ];
- 
--  vendorHash = "sha256-fERAigormEy6+240AOkMyrjMDj5/eU0Lo4wD0AuAn+4=";
-+  vendorHash = "sha256-ADuW6KMNUwJeGqFlQsJ8qSI0alPQpSAFx1zrhwsAmsI=";
- 
-   doCheck = true;
-   preCheck =
+I added FLAG to suppress errors caused by gcc14.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369166
+base-commit: adaa9f280329b5f814e8dc83eceddd42b20f72f4

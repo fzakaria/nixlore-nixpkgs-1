@@ -1,27 +1,47 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
-Date: Sat, 28 Dec 2024 20:04:55 +0000
-Message-ID: <353086.rc1898983266@nixpkgs.nixlore.dev>
-In-Reply-To: <353086.rc1832646222@nixpkgs.nixlore.dev>
-References: <353086@nixpkgs.nixlore.dev> <353086.rc1832646222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.19.3 -> 2.22.1
+Date: Sun, 29 Dec 2024 15:06:06 +0000
+Message-ID: <353056.c2564752382@nixpkgs.nixlore.dev>
+In-Reply-To: <353056@nixpkgs.nixlore.dev>
+References: <353056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#discussion_r1898983266
-X-GitHub-Login: belamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353056#issuecomment-2564752382
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    setuptools
-> +  ];
-> +
-> +  buildInputs = [
-> +    sqlcipher
-> +    openssl
-> +  ];
-> +
+## `nixpkgs-review` result
 
-see below: pythonImportCheck done. pytestCheckHook not really feasible.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353056`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pdm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pdm

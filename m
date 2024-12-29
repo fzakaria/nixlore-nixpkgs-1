@@ -1,106 +1,91 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/47] nixos/services.cage: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:18 +0000
-Message-ID: <369234.patch.8d3f01e8f765@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/52] nixos/services.endlessh: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:19 +0000
+Message-ID: <369233.patch.57fa81efce06@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/8d3f01e8f765c721d335c5b6286a81f2f9a361cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/57fa81efce06f607aaa0c234714b9ba080eaf49e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/wayland/cage.nix | 33 +++++++++++--------------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ nixos/modules/services/security/endlessh.nix | 23 +++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
-index 954cfd8faaa8..438f706e0717 100644
---- a/nixos/modules/services/wayland/cage.nix
-+++ b/nixos/modules/services/wayland/cage.nix
-@@ -4,33 +4,30 @@
-   lib,
+diff --git a/nixos/modules/services/security/endlessh.nix b/nixos/modules/services/security/endlessh.nix
+index 479e27d18ccd..cac6de5c3cf3 100644
+--- a/nixos/modules/services/security/endlessh.nix
++++ b/nixos/modules/services/security/endlessh.nix
+@@ -4,18 +4,15 @@
+   pkgs,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.cage;
+   cfg = config.services.endlessh;
  in
  {
--  options.services.cage.enable = mkEnableOption "cage kiosk service";
-+  options.services.cage.enable = lib.mkEnableOption "cage kiosk service";
+   options.services.endlessh = {
+-    enable = mkEnableOption "endlessh service";
++    enable = lib.mkEnableOption "endlessh service";
  
--  options.services.cage.user = mkOption {
--    type = types.str;
-+  options.services.cage.user = lib.mkOption {
-+    type = lib.types.str;
-     default = "demo";
-     description = ''
-       User to log-in as.
-     '';
+-    port = mkOption {
+-      type = types.port;
++    port = lib.mkOption {
++      type = lib.types.port;
+       default = 2222;
+       example = 22;
+       description = ''
+@@ -26,8 +23,8 @@ in
+       '';
+     };
+ 
+-    extraOptions = mkOption {
+-      type = with types; listOf str;
++    extraOptions = lib.mkOption {
++      type = with lib.types; listOf str;
+       default = [ ];
+       example = [
+         "-6"
+@@ -39,8 +36,8 @@ in
+       '';
+     };
+ 
+-    openFirewall = mkOption {
+-      type = types.bool;
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Whether to open a firewall port for the SSH listener.
+@@ -48,7 +45,7 @@ in
+     };
    };
- 
--  options.services.cage.extraArguments = mkOption {
--    type = types.listOf types.str;
-+  options.services.cage.extraArguments = lib.mkOption {
-+    type = lib.types.listOf lib.types.str;
-     default = [ ];
--    defaultText = literalExpression "[]";
-+    defaultText = lib.literalExpression "[]";
-     description = "Additional command line arguments to pass to Cage.";
-     example = [ "-d" ];
-   };
- 
--  options.services.cage.environment = mkOption {
--    type = types.attrsOf types.str;
-+  options.services.cage.environment = lib.mkOption {
-+    type = lib.types.attrsOf lib.types.str;
-     default = { };
-     example = {
-       WLR_LIBINPUT_NO_DEVICES = "1";
-@@ -38,18 +35,18 @@ in
-     description = "Additional environment variables to pass to Cage.";
-   };
- 
--  options.services.cage.program = mkOption {
--    type = types.path;
-+  options.services.cage.program = lib.mkOption {
-+    type = lib.types.path;
-     default = "${pkgs.xterm}/bin/xterm";
--    defaultText = literalExpression ''"''${pkgs.xterm}/bin/xterm"'';
-+    defaultText = lib.literalExpression ''"''${pkgs.xterm}/bin/xterm"'';
-     description = ''
-       Program to run in cage.
-     '';
-   };
- 
--  options.services.cage.package = mkPackageOption pkgs "cage" { };
-+  options.services.cage.package = lib.mkPackageOption pkgs "cage" { };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     systemd.services.endlessh = {
+       description = "SSH tarpit";
+       requires = [ "network.target" ];
+@@ -56,7 +53,7 @@ in
+       serviceConfig =
+         let
+           needsPrivileges = cfg.port < 1024;
+-          capabilities = [ "" ] ++ optionals needsPrivileges [ "CAP_NET_BIND_SERVICE" ];
++          capabilities = [ "" ] ++ lib.optionals needsPrivileges [ "CAP_NET_BIND_SERVICE" ];
+           rootDirectory = "/run/endlessh";
+         in
+         {
+@@ -115,5 +112,5 @@ in
+     networking.firewall.allowedTCPPorts = with cfg; optionals openFirewall [ port ];
+   };
  
-     # The service is partially based off of the one provided in the
-     # cage wiki at
-@@ -77,7 +74,7 @@ in
-       serviceConfig = {
-         ExecStart = ''
-           ${cfg.package}/bin/cage \
--            ${escapeShellArgs cfg.extraArguments} \
-+            ${lib.escapeShellArgs cfg.extraArguments} \
-             -- ${cfg.program}
-         '';
-         User = cfg.user;
-@@ -113,7 +110,7 @@ in
-       session required ${config.systemd.package}/lib/security/pam_systemd.so
-     '';
- 
--    hardware.graphics.enable = mkDefault true;
-+    hardware.graphics.enable = lib.mkDefault true;
- 
-     systemd.targets.graphical.wants = [ "cage-tty1.service" ];
- 
+-  meta.maintainers = with maintainers; [ azahi ];
++  meta.maintainers = with lib.maintainers; [ azahi ];
+ }

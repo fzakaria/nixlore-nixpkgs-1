@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (Flake) Build failure: edencommon (and therefore watchman) on arm64-darwin intermittently fails to build on master
-Date: Sun, 29 Dec 2024 20:39:12 +0000
-Message-ID: <368745.c2564833515@nixpkgs.nixlore.dev>
-In-Reply-To: <368745@nixpkgs.nixlore.dev>
-References: <368745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] duplicati: 2.0.8.1 -> 2.1.0.2
+Date: Sun, 29 Dec 2024 20:50:41 +0000
+Message-ID: <369028.c2564835468@nixpkgs.nixlore.dev>
+In-Reply-To: <369028@nixpkgs.nixlore.dev>
+References: <369028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368745#issuecomment-2564833515
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369028#issuecomment-2564835468
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already skip some tests in other Facebook packages so you can copy my code for that. (Sadly our default CMake/Ninja hooks don’t offer any convenient way to skip tests; I should fix that…)
+> I believe this blocked the 24.11 channels via https://hydra.nixos.org/job/nixos/release-24.11-small/nixpkgs.release-checks
+> 
+> > evaluation warning: getExe: Package "mono-6.12.0.182" does not have the meta.mainProgram attribute.  [...]
+
+Oops. Opened https://github.com/NixOS/nixpkgs/pull/369229

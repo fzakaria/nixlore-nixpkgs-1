@@ -1,17 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ficsit-cli: init at 0.6.0, maintainers: add weirdrock
-Date: Sun, 29 Dec 2024 03:50:42 +0000
-Message-ID: <368980.r2524877637@nixpkgs.nixlore.dev>
-In-Reply-To: <368980@nixpkgs.nixlore.dev>
-References: <368980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.16.1-1 -> 1.16.1-2
+Date: Sun, 29 Dec 2024 03:51:05 +0000
+Message-ID: <368956.r2524877749@nixpkgs.nixlore.dev>
+In-Reply-To: <368956@nixpkgs.nixlore.dev>
+References: <368956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368980#pullrequestreview-2524877637
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368956#pullrequestreview-2524877749
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Welcome to Nixpkgs 💜 Some suggestions:
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

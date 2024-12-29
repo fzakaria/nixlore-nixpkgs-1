@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperrogue: 13.0v -> 13.0w
-Date: Sun, 29 Dec 2024 20:44:14 +0000
-Message-ID: <367624.c2564834360@nixpkgs.nixlore.dev>
-In-Reply-To: <367624@nixpkgs.nixlore.dev>
-References: <367624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opengamepadui: init at 0.35.7
+Date: Sun, 29 Dec 2024 21:50:32 +0000
+Message-ID: <368017.rc1899198003@nixpkgs.nixlore.dev>
+In-Reply-To: <368017.rc1897456707@nixpkgs.nixlore.dev>
+References: <368017@nixpkgs.nixlore.dev> <368017.rc1897456707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367624#issuecomment-2564834360
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017#discussion_r1899198003
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Builds and plays for me on my mac. Might just be a sandbox issue.
+> diff --git a/pkgs/by-name/op/opengamepadui/package.nix b/pkgs/by-name/op/opengamepadui/package.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +
+> +    # The Godot binary looks in "../lib" for gdextensions
+> +    mkdir -p $out/share/lib
+> +    mv $out/share/opengamepadui/*.so $out/share/lib
+> +
+> +    runHook postInstall
+> +  '';
+> +
 
-Thanks a lot for testing :)
+Are you sure the gitUpdater will take care of `cargoDeps`?

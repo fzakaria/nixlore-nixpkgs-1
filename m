@@ -1,15 +1,30 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "FMGordillo" <FMGordillo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phosh: 0.41.1 -> 0.44.0, phoc: 0.41.0 -> 0.44.0, squeekboard: 1.41.0 -> 1.43.1
-Date: Sun, 29 Dec 2024 00:32:24 +0000
-Message-ID: <347307.c2564568994@nixpkgs.nixlore.dev>
-In-Reply-To: <347307@nixpkgs.nixlore.dev>
-References: <347307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
+Date: Sun, 29 Dec 2024 10:03:35 +0000
+Message-ID: <347353.rc1899100415@nixpkgs.nixlore.dev>
+In-Reply-To: <347353.patch.0bf693cb0fb9@nixpkgs.nixlore.dev>
+References: <347353@nixpkgs.nixlore.dev> <347353.patch.0bf693cb0fb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307#issuecomment-2564568994
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r1899100415
+X-GitHub-Login: FMGordillo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-phosh is now completely broken since 9673dfc9770257cc8b48fed660fda689fd7c1bd2 (first noticed on my PinePhone). This can also be seen in the NixOS test. I should probably bisect seatd now.
+> diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
+> @@ -0,0 +1,224 @@
+> [...]
+> +        "network-online.target"
+> +      ] ++ lib.optionals cfg.database.enable [ "postgresql.service" ];
+> +      after = [
+> +        "network-online.target"
+> +      ] ++ lib.optionals cfg.database.enable [ "postgresql.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      environment = cfg.environment // {
+> +        # Required, otherwise chome dumps core
+
+(nitpicky)
+```suggestion
+        # Required, otherwise chrome dumps core
+```

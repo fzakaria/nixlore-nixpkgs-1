@@ -1,19 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whoogle-search: 0.9.0 -> 0.9.1
-Date: Sun, 29 Dec 2024 10:30:43 +0000
-Message-ID: <369013.r2524920163@nixpkgs.nixlore.dev>
-In-Reply-To: <369013@nixpkgs.nixlore.dev>
-References: <369013@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Sun, 29 Dec 2024 10:31:03 +0000
+Message-ID: <368739.c2564680658@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369013#pullrequestreview-2524920163
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2564680658
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Most Member of GH/NixOS org do not indeed have the specific experience that makes the responses possible to write almost without thinking!
 
-works for me on x86_64-linux
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Yeah, I close the issue as not actionable on our side / answered as a question.

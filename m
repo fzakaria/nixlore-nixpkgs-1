@@ -1,218 +1,121 @@
-From: "wxt" <3264117476@qq.com>
+From: "theorangepotato" <theorangepotato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arj: fix build
-Date: Sun, 29 Dec 2024 07:08:18 +0000
-Message-ID: <369014.patch.60f796c8b086@nixpkgs.nixlore.dev>
-In-Reply-To: <369014@nixpkgs.nixlore.dev>
-References: <369014@nixpkgs.nixlore.dev>
+Subject: Build failure: Evolution and perl-5.40.0
+Date: Sun, 29 Dec 2024 07:10:14 +0000
+Message-ID: <369015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369014/commits/60f796c8b0864da9bb871b0ac6fc565091d63186
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369015
+X-GitHub-Login: theorangepotato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arj/package.nix | 165 +++++++-------------------------
- 1 file changed, 36 insertions(+), 129 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/ar/arj/package.nix b/pkgs/by-name/ar/arj/package.nix
-index ad512f5834b5..55a1dfdc3a2a 100644
---- a/pkgs/by-name/ar/arj/package.nix
-+++ b/pkgs/by-name/ar/arj/package.nix
-@@ -1,143 +1,50 @@
- {
--  stdenv,
-+  gccStdenv,
-   lib,
-   fetchurl,
-+  fetchzip,
-   fetchpatch,
-   autoreconfHook,
- }:
- 
--stdenv.mkDerivation rec {
-+gccStdenv.mkDerivation (finalAttrs: {
-   pname = "arj";
-   version = "3.10.22";
-+  debianrev = "28";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1nx7jqxwqkihhdmdbahhzqhjqshzw1jcsvwddmxrwrn8rjdlr7jq";
-+    url = "http://deb.debian.org/debian/pool/main/a/arj/arj_${finalAttrs.version}.orig.tar.gz";
-+    hash = "sha256-WJ5Mm8zIZp57bY1vzWTgH2osIf4QqtVqgzBOzDuWp9s=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/001_arches_align.patch";
--      sha256 = "0i3qclm2mh98c04rqpx1r4qagd3wpxlkj7lvq0ddpkmr8bm0fh0m";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/002_no_remove_static_const.patch";
--      sha256 = "0zfjqmjsj0y1kfzxbp29v6nxq5qwgazhb9clqc544sm5zn0bdp8n";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/003_64_bit_clean.patch";
--      sha256 = "0mda9fkaqf2s1xl6vlbkbq20362h3is9dpml9kfmacpbifl4dx3n";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/004_parallel_build.patch";
--      sha256 = "0gam6k7jknzmbjlf1r6c9kjh5s5h76pd31v59cnaqiycwiy8z6q9";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/005_use_system_strnlen.patch";
--      sha256 = "0q0ypm8mdsxd0rl1k0id6fdx5m7mvqgwcla4r250cmc6zqzpib6d";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/006_use_safe_strcpy.patch";
--      sha256 = "1garad95s34cix3kd77lz37andrcnz19glzkfdnkjaq7ldvzwikc";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/hurd_no_fcntl_getlk.patch";
--      sha256 = "0b3hpn4qypimrw9ar2n4h24886sl6pmim4lb4ly1wqcq0f73arva";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/security_format.patch";
--      sha256 = "0q67cvln55p38bm0xwd2cgppqmkp2nfar2pg1zj78f7ncn35lbvf";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/doc_refer_robert_k_jung.patch";
--      sha256 = "1wxdx0m6a9vdvjlaycwsissn75l1ni7grg8n6qmkynz2vrcvgzb1";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/gnu_build_fix.patch";
--      sha256 = "19ycp1rak7l6ql28m50v95ls621w3sl8agw5r5va73svkgh8hc3g";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/gnu_build_flags.patch";
--      sha256 = "1jw1y9i9lw1idgi4l9cycwsql1hcz1m4f3k2iybwsgx0acaw695q";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/gnu_build_strip.patch";
--      sha256 = "1b18khj6cxnjyqk2ycygwqlcs20hrsbf4h6bckl99dxnpbq5blxi";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/gnu_build_pie.patch";
--      sha256 = "1jqswxgc1plipblf055n9175fbanfi6fb67lnzk8dcvxjn227fs3";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/self_integrity_64bit.patch";
--      sha256 = "0s5zdq81a0f83hdg9hy6lqn3xvckx9y9r20awczm9mbf11vi01cb";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/security-afl.patch";
--      sha256 = "0yajcwpghij8wg21a0kkp3f9x7anz5m121jx2vnkyn04bvi9541a";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/security-traversal-dir.patch";
--      sha256 = "10lv3867k0wm2s0cyf40hkxfqbjaxm4aph5ivk2q2rjkracrn2y4";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/security-traversal-symlink.patch";
--      sha256 = "095pdfskxwh0jnyy31dpz10s2ppv8n7lvvn4q722y3g71d0c79qq";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/out-of-bounds-read.patch";
--      sha256 = "0ps9lqkbqzlhzr2bnr47sir431z1nywr7nagkmk42iki4d96v0jq";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/remove_build_date.patch";
--      sha256 = "1vjlfq6firxpj068l9acyqs77mfydn1rwgr2jmxgsy9mq0fw1dsc";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/reproducible_help_archive.patch";
--      sha256 = "0l3qi9f140pwc6fk8qdbxx4g9d8zlf45asimmr8wfpbi4pf59n8i";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/gnu_build_cross.patch";
--      sha256 = "1vb0vbh3jbxj192q47vg3f41l343ghcz2ypbrrm2bkbpwm5cl8qr";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/fix-time_t-usage.patch";
--      sha256 = "012c6pnf5y4jwn715kxn3vjy088rm905959j6yh8bslyx84qaijv";
--    })
--
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/a/arj/3.10.22-24/debian/patches/gnu_build_fix_autoreconf.patch";
--      sha256 = "0yhxbdasnbqcg1nyx2379fpbr7fmdlv4n2nlxrv1z1vbc7rlvw9d";
--    })
--  ];
-+  versionPatch = fetchzip {
-+    url = "http://deb.debian.org/debian/pool/main/a/arj/arj_${finalAttrs.version}-${finalAttrs.debianrev}.debian.tar.xz";
-+    hash = "sha256-rmu5RSZ6OHGT093PShzkvC3ktm/U6smta6pmn9D7Jfw=";
-+  };
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace environ.c \
--        --replace "  #include <sys/statfs.h>" "  #include <sys/mount.h>"
--  '';
-+  postPatch =
-+    lib.optionalString gccStdenv.hostPlatform.isDarwin ''
-+      substituteInPlace environ.c \
-+          --replace-fail "  #include <sys/statfs.h>" "  #include <sys/mount.h>"
-+    ''
-+    + ''
-+      cp -r ${finalAttrs.versionPatch} ./debian
-+      chmod +w debian/patches/gnu_build_cross.patch
-+      chmod +w debian/patches
-+      mv debian/patches/gnu_build_cross.patch debian/patches/zz_for_last_gnu_build_cross.patch # This patch should be applied at last
-+      for fname in debian/patches/*.patch
-+        do
-+          patch -p1 < "$fname"
-+        done
-+    '';
-+
-+  env = {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=implicit-function-declaration"
-+    ];
-+  };
- 
-   preAutoreconf = ''
-     cd gnu
-@@ -147,15 +54,15 @@ stdenv.mkDerivation rec {
-     cd ..
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Open-source implementation of the world-famous ARJ archiver";
-     longDescription = ''
-       This version of ARJ has been created with an intent to preserve maximum
-       compatibility and retain the feature set of the original ARJ archiver as
-       provided by ARJ Software, Inc.
-     '';
--    license = licenses.gpl2Plus;
--    maintainers = [ maintainers.sander ];
--    platforms = platforms.unix;
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.sander ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+Steps to reproduce the behavior:
+
+1. build *evolution* (e.g. `nix-build '<nixpkgs>' --attr evolution`)
+
+## Build log
+
+Build Log
+```
+these 4 derivations will be built:
+  /nix/store/k44kb3si4widx2m7df2s8s0qbhxhgan6-perl5.40.0-Net-IDN-Encode-2.500.drv
+  /nix/store/9afl1j8jldimg96qw5g6q37n88va3vb7-perl5.40.0-Mail-DMARC-1.20230215.drv
+  /nix/store/if5420w99gq5jx9g03nmw6ni0v4rc04f-perl5.40.0-SpamAssassin-4.0.1.drv
+  /nix/store/kpzygnx4b6ys9cwbans0wzjdnpk66pff-evolution-3.54.2.drv
+building '/nix/store/k44kb3si4widx2m7df2s8s0qbhxhgan6-perl5.40.0-Net-IDN-Encode-2.500.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/1j5xcpb25i1i7hc60gccimnfr72b5z3p-Net-IDN-Encode-2.500.tar.gz
+source root is Net-IDN-Encode-2.500
+setting SOURCE_DATE_EPOCH to timestamp 1538785687 of file Net-IDN-Encode-2.500/t/xtra_pp.t
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+patching ./eg/hello_idn_email.pl...
+patching ./eg/hello_idn.pl...
+Checking if your kit is complete...
+Looks good
+Generating a Unix-style Makefile
+Writing Makefile for Net::IDN::Encode
+Writing MYMETA.yml and MYMETA.json
+no configure script, doing nothing
+Running phase: buildPhase
+Created MYMETA.yml and MYMETA.json
+Creating new 'Build' script for 'Net-IDN-Encode' version '2.500'
+Building Net-IDN-Encode
+gcc -I/nix/store/1i003ijlh9i0mzp6alqby5hg3090pjdx-perl-5.40.0/lib/perl5/5.40.0/x86_64-linux-thread-multi/CORE '-DVERSION="2.500"' '-DXS_VERSION="2.500"' -fPIC -c -D_REENTRANT -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -pipe -fstack-protector-strong -I/no-such-path/include -D_LARGEFILE_SOURCE '-D_FILE_OFFSET_BITS=64' -O2 -o lib/Net/IDN/Punycode.o lib/Net/IDN/Punycode.c
+lib/Net/IDN/Punycode.xs: In function 'XS_Net__IDN__Punycode_decode_punycode':
+lib/Net/IDN/Punycode.xs:256:19: error: implicit declaration of function 'uvuni_to_utf8_flags'; did you mean 'uvchr_to_utf8_flags'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+  256 |                   uvuni_to_utf8_flags((U8*)skip_p, n, UNICODE_ALLOW_ANY);
+      |                   ^~~~~~~~~~~~~~~~~~~
+      |                   uvchr_to_utf8_flags
+error building lib/Net/IDN/Punycode.o from 'lib/Net/IDN/Punycode.c' at /nix/store/1i003ijlh9i0mzp6alqby5hg3090pjdx-perl-5.40.0/lib/perl5/5.40.0/ExtUtils/CBuilder/Base.pm line 185.
+error: builder for '/nix/store/k44kb3si4widx2m7df2s8s0qbhxhgan6-perl5.40.0-Net-IDN-Encode-2.500.drv' failed with exit code 2;
+       last 25 log lines:
+       > unpacking source archive /nix/store/1j5xcpb25i1i7hc60gccimnfr72b5z3p-Net-IDN-Encode-2.500.tar.gz
+       > source root is Net-IDN-Encode-2.500
+       > setting SOURCE_DATE_EPOCH to timestamp 1538785687 of file Net-IDN-Encode-2.500/t/xtra_pp.t
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > patching ./eg/hello_idn_email.pl...
+       > patching ./eg/hello_idn.pl...
+       > Checking if your kit is complete...
+       > Looks good
+       > Generating a Unix-style Makefile
+       > Writing Makefile for Net::IDN::Encode
+       > Writing MYMETA.yml and MYMETA.json
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Created MYMETA.yml and MYMETA.json
+       > Creating new 'Build' script for 'Net-IDN-Encode' version '2.500'
+       > Building Net-IDN-Encode
+       > gcc -I/nix/store/1i003ijlh9i0mzp6alqby5hg3090pjdx-perl-5.40.0/lib/perl5/5.40.0/x86_64-linux-thread-multi/CORE '-DVERSION="2.500"' '-DXS_VERSION="2.500"' -fPIC -c -D_REENTRANT -D_GNU_SOURCE -fwrapv -fno-strict-aliasing -pipe -fstack-protector-strong -I/no-such-path/include -D_LARGEFILE_SOURCE '-D_FILE_OFFSET_BITS=64' -O2 -o lib/Net/IDN/Punycode.o lib/Net/IDN/Punycode.c
+       > lib/Net/IDN/Punycode.xs: In function 'XS_Net__IDN__Punycode_decode_punycode':
+       > lib/Net/IDN/Punycode.xs:256:19: error: implicit declaration of function 'uvuni_to_utf8_flags'; did you mean 'uvchr_to_utf8_flags'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+       >   256 |                   uvuni_to_utf8_flags((U8*)skip_p, n, UNICODE_ALLOW_ANY);
+       >       |                   ^~~~~~~~~~~~~~~~~~~
+       >       |                   uvchr_to_utf8_flags
+       > error building lib/Net/IDN/Punycode.o from 'lib/Net/IDN/Punycode.c' at /nix/store/1i003ijlh9i0mzp6alqby5hg3090pjdx-perl-5.40.0/lib/perl5/5.40.0/ExtUtils/CBuilder/Base.pm line 185.
+       For full logs, run 'nix log /nix/store/k44kb3si4widx2m7df2s8s0qbhxhgan6-perl5.40.0-Net-IDN-Encode-2.500.drv'.
+error: 1 dependencies of derivation '/nix/store/9afl1j8jldimg96qw5g6q37n88va3vb7-perl5.40.0-Mail-DMARC-1.20230215.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/if5420w99gq5jx9g03nmw6ni0v4rc04f-perl5.40.0-SpamAssassin-4.0.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kpzygnx4b6ys9cwbans0wzjdnpk66pff-evolution-3.54.2.drv' failed to build
+```
+## Additional context
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.05 (Warbler), 25.05beta716003.55d15ad12a74`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+## Notify maintainers
+
+**Perl:**
+
+[None officially](https://github.com/NixOS/nixpkgs/blob/a85a18b19437349584168f31c482f4bac416776b/pkgs/development/interpreters/perl/interpreter.nix#L262), but @stigtsp seems to have last touched it
+
+**Evolution:**
+
+[Gnome Maintainers](https://github.com/NixOS/nixpkgs/blob/8d57281b97765966cf88103af5150f84561d510d/maintainers/team-list.nix#L456): @bobby285271, @hedning, @jtojnar, @dasj19
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369015

@@ -1,27 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Sun, 29 Dec 2024 18:37:05 +0000
-Message-ID: <367433.rc1899175989@nixpkgs.nixlore.dev>
-In-Reply-To: <367433.patch.2ce1e841032e@nixpkgs.nixlore.dev>
-References: <367433@nixpkgs.nixlore.dev> <367433.patch.2ce1e841032e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bmputil: init at 0.1.3
+Date: Sun, 29 Dec 2024 18:46:25 +0000
+Message-ID: <367176.rc1899177076@nixpkgs.nixlore.dev>
+In-Reply-To: <367176.patch.cbcd3121c93c@nixpkgs.nixlore.dev>
+References: <367176@nixpkgs.nixlore.dev> <367176.patch.cbcd3121c93c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1899175989
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#discussion_r1899177076
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -1009,57 +1039,94 @@ in {
+> diff --git a/pkgs/by-name/bm/bmputil/package.nix b/pkgs/by-name/bm/bmputil/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +          # FIXME: In contrast to the occ wrapper script running phpCli directly will not
-> +          #        set NEXTCLOUD_CONFIG_DIR correctly currently.
->            environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
-> +          script = ''
-> +            # NOTE: This early returns the script when nextcloud is in maintenance mode
-> +            #       or needs `occ upgrade`. Using ExecCondition= is not possible here
-> +            #       because it doesn't work with systemd credentials.
-> +            ${lib.getExe occ} status -e; [ $? -ne 0 ] && exit 0
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "bmputil";
+> +  version = "0.1.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "blackmagic-debug";
+> +    repo = "bmputil";
+> +    rev = "v${version}";
 
-Hmm, doesn't this fail the service since `script` adds a `set -e`?
+```suggestion
+    tag = "v${version}";
+```

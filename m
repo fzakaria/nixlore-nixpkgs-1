@@ -1,19 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libretro: fix build with GCC 14
-Date: Sun, 29 Dec 2024 10:14:37 +0000
-Message-ID: <368955.c2564676612@nixpkgs.nixlore.dev>
-In-Reply-To: <368955@nixpkgs.nixlore.dev>
-References: <368955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple64: 2024.11.1 -> 2024.12.1; simple64-netplay-server: 2024.10.1 -> 2024.12.2
+Date: Sun, 29 Dec 2024 10:14:53 +0000
+Message-ID: <368988.c2564676670@nixpkgs.nixlore.dev>
+In-Reply-To: <368988@nixpkgs.nixlore.dev>
+References: <368988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368955#issuecomment-2564676612
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368988#issuecomment-2564676670
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it looks like, at least for the 2 I tried, that rather than pinning to gcc13 can add `env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";` instead. still not great but slightly better than pinning to an old compiler / toolchain.
+## `nixpkgs-review` result
 
-Done, now `np2kai` and `mame2003` are building with GCC 14.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The only one that is kept in GCC 13 is `mame2016`, that build failures are not related to compilation but link failures.
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- simple64
+- simple64-netplay-server

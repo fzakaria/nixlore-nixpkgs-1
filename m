@@ -1,160 +1,51 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] adminer-pematon: init at 4.12
-Date: Sun, 29 Dec 2024 19:13:25 +0000
-Message-ID: <369214.patch.d48f9063d004@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] tor-browser: 14.0.2 -> 14.0.3
+Date: Sun, 29 Dec 2024 19:13:26 +0000
+Message-ID: <369214.patch.744a43afc795@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/d48f9063d0041b66e839316a554bbc1aeccdec92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/744a43afc795466e17e432b664cbe7aafbca0958
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an active fork of adminer by pematon. Seems to be in rapid development.
-The index.php is required for plugins to work, and the upstream provides an example, but not a ".php" file.
-We need to modify it for NixOS use anyway.
-
-Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit 33f90436f53627299d550fc1df4a71742d6d5ca1)
+https://blog.torproject.org/new-release-tor-browser-1403/
+(cherry picked from commit 16ab44ae2f6cfdceec9dd00138ca0cca46280f3c)
 ---
- pkgs/by-name/ad/adminer-pematon/index.php   | 45 +++++++++++++
- pkgs/by-name/ad/adminer-pematon/package.nix | 75 +++++++++++++++++++++
- 2 files changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/ad/adminer-pematon/index.php
- create mode 100644 pkgs/by-name/ad/adminer-pematon/package.nix
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ad/adminer-pematon/index.php b/pkgs/by-name/ad/adminer-pematon/index.php
-new file mode 100644
-index 000000000000..ea45735f92fc
---- /dev/null
-+++ b/pkgs/by-name/ad/adminer-pematon/index.php
-@@ -0,0 +1,45 @@
-+<?php
-+
-+declare(strict_types=1);
-+
-+namespace nixos {
-+    use AdminerPlugin;
-+
-+    use function sprintf;
-+
-+    function adminer_object(): object
-+    {
-+        require_once __DIR__ . '/plugins/plugin.php';
-+
-+        if (!file_exists(__DIR__ . '/plugins.json')) {
-+            return new AdminerPlugin();
-+        }
-+
-+        $plugins = array_map(
-+            static function (string $name): ?object {
-+                $plugin = sprintf('%s/plugins/%s.php', __DIR__, $name);
-+
-+                if (!is_readable($plugin)) {
-+                    return null;
-+                }
-+
-+                require $plugin;
-+
-+                preg_match_all('/(\w+)/', $name, $matches);
-+
-+                return new sprintf('Adminer%s', implode('', array_map('ucfirst', $matches[1])));
-+            },
-+            json_decode(file_get_contents(sprintf('%s/plugins.json', __DIR__), true))
-+        );
-+
-+        return new AdminerPlugin(array_filter($plugins));
-+    }
-+}
-+
-+namespace {
-+	function adminer_object() {
-+		return \nixos\adminer_object();
-+	}
-+
-+	require(__DIR__ . '/adminer.php');
-+}
-diff --git a/pkgs/by-name/ad/adminer-pematon/package.nix b/pkgs/by-name/ad/adminer-pematon/package.nix
-new file mode 100644
-index 000000000000..cc9936831ce2
---- /dev/null
-+++ b/pkgs/by-name/ad/adminer-pematon/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  php,
-+  writeText,
-+  nix-update-script,
-+  theme ? null,
-+  plugins ? [ ],
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "adminer-pematon";
-+  version = "4.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "pematon";
-+    repo = "adminer";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-ExCHEsZ+VFmrom3632/1OOjb3zbZgiaZJDapBkBGUnQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    php
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    php compile.php
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp temp/adminer-${finalAttrs.version}.php $out/adminer.php
-+    cp ${./index.php} $out/index.php
-+
-+    ${lib.optionalString (theme != null) ''
-+      cp designs/${theme}/adminer.css $out/adminer.css
-+    ''}
-+
-+    # Copy base plugin
-+    mkdir -p $out/plugins
-+    cp plugins/plugin.php $out/plugins/plugin.php
-+
-+    ${lib.optionalString (plugins != [ ]) ''
-+      cp plugins/*.php $out/plugins/
-+      cp ${writeText "$out/plugins.json" ''
-+        ${toString (builtins.toJSON plugins)}
-+      ''} $out/plugins.json
-+    ''}
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Database management in a single PHP file (Pematon fork)";
-+    homepage = "https://github.com/pematon/adminer";
-+    license = with lib.licenses; [
-+      asl20
-+      gpl2Only
-+    ];
-+    maintainers = with lib.maintainers; [
-+      johnrtitor
-+    ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index bff9d6133ece..6c4c6470865b 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -102,7 +102,7 @@ lib.warnIf (useHardenedMalloc != null)
+       ++ lib.optionals mediaSupport [ ffmpeg ]
+   );
+ 
+-  version = "14.0.2";
++  version = "14.0.3";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -112,7 +112,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-dHyCHIM5obNH4evDP2yekFfhJ8J0OGSnCEOlV3ldC5o=";
++      hash = "sha256-WddDs5lQFZde8Qy/7nQhGTrrT9BiVswriqOpPVpgvwY=";
+     };
+ 
+     i686-linux = fetchurl {
+@@ -122,7 +122,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+       ];
+-      hash = "sha256-iXrQniSu+eJ5Uyb85qeO7gqa+Qg2cM2Dj1ur8YIBzCc=";
++      hash = "sha256-DsTJiZkw0g4ip/yAwQ9IomZHQ6RP0hFNEzVJ8/fEbyQ=";
+     };
+   };
+ 

@@ -1,71 +1,55 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gimpPlugins.bimp
-Date: Sun, 29 Dec 2024 20:59:28 +0000
-Message-ID: <369212.c2564836940@nixpkgs.nixlore.dev>
-In-Reply-To: <369212@nixpkgs.nixlore.dev>
-References: <369212@nixpkgs.nixlore.dev>
+Subject: Build failure: notify-osd
+Date: Sun, 29 Dec 2024 21:03:42 +0000
+Message-ID: <369235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369212#issuecomment-2564836940
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369235
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream issue: https://github.com/alessandrofrancesconi/gimp-plugin-bimp/issues/411
+## Steps To Reproduce
 
-a couple of ways to fix the build:
+Steps to reproduce the behavior:
 
-void casts
-```diff
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index bf30838cc12b..aa20f129019e 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -115,16 +115,14 @@ lib.makeScope pkgs.newScope (
-       postPatch = ''
-         substituteInPlace Makefile \
-           --replace-fail "gcc" "${stdenv.cc.targetPrefix}cc"
-+
-+        # https://github.com/alessandrofrancesconi/gimp-plugin-bimp/issues/411
-+        substituteInPlace src/bimp-manipulations-gui.c \
-+          --replace-fail "save = &" "save = (void (*)(void*))"
-       '';
- 
-       nativeBuildInputs = with pkgs; [ which ];
- 
--      env.NIX_CFLAGS_COMPILE = toString (
--        lib.optionals stdenv.cc.isClang [
--          "-Wno-error=incompatible-function-pointer-types"
--        ]
--      );
--
-       installFlags = [
-         "SYSTEM_INSTALL_DIR=${placeholder "out"}/${gimp.targetPluginDir}/bimp"
-       ];
+1. build *notify-osd*
 
+## Build log
+
+https://paste.sr.ht/~toastal/4e4e9a4f8a6b949324ccf5e63369bf72e35e4209
+
+## Additional context
+
+## Metadata
+```console
+$ nix shell nixpkgs#nix-info --command nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.11, NixOS, 25.05 (Warbler), 25.05.20241229.adaa9f2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/h2gvpq6mdqqbmzdpm9labcbyfns5ryjc-source`
 ```
-or
+## Notify maintainers
 
-disable error
-```diff
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index bf30838cc12b..f1cbac4d0242 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -119,11 +119,7 @@ lib.makeScope pkgs.newScope (
- 
-       nativeBuildInputs = with pkgs; [ which ];
- 
--      env.NIX_CFLAGS_COMPILE = toString (
--        lib.optionals stdenv.cc.isClang [
--          "-Wno-error=incompatible-function-pointer-types"
--        ]
--      );
-+      env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
- 
-       installFlags = [
-         "SYSTEM_INSTALL_DIR=${placeholder "out"}/${gimp.targetPluginDir}/bimp"
+@bodil
 
-```
-feel free to open a PR
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369235

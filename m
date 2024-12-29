@@ -1,29 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jotapesse" <jotapesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.brian2: 2.7.1 -> 2.8.0
-Date: Sun, 29 Dec 2024 19:21:07 +0000
-Message-ID: <368550.c2564817856@nixpkgs.nixlore.dev>
-In-Reply-To: <368550@nixpkgs.nixlore.dev>
-References: <368550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: fix build
+Date: Sun, 29 Dec 2024 19:31:20 +0000
+Message-ID: <368507.c2564819778@nixpkgs.nixlore.dev>
+In-Reply-To: <368507@nixpkgs.nixlore.dev>
+References: <368507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368550#issuecomment-2564817856
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368507#issuecomment-2564819778
+X-GitHub-Login: jotapesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Bot-wxt1221 Here is my `nixos-rebuild.log` file attached.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm guessing that because the package `hplip` holds the exact same version number `3.24.4` on both [`nixos-unstable`](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=hplip) and on [`nixos-unstable-small`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable-small/pkgs/by-name/hp/hplip/package.nix) it will default to the [`nixos-unstable`](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=hplip) package instead?
 
-Command: `nixpkgs-review pr 368550`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.brian2
-- python312Packages.brian2.dist
-- python313Packages.brian2
-- python313Packages.brian2.dist
+[nixos-rebuild.log](https://github.com/user-attachments/files/18270673/nixos-rebuild.log)

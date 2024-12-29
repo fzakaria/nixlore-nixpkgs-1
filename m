@@ -1,51 +1,72 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: feishin/electron
-Date: Sun, 29 Dec 2024 22:14:04 +0000
-Message-ID: <369247@nixpkgs.nixlore.dev>
+Subject: Build failure: bsdgames
+Date: Sun, 29 Dec 2024 22:17:03 +0000
+Message-ID: <369248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369247
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369248
+X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Steps To Reproduce
 
-Steps to reproduce the behavior:
+1. Install bsdgames via whichever mechanism.
 
-1. build *feishin* (which will build electron)
+Looks like more gcc 14 fallout.
 
 ## Build log
 
-Build Log
-[https://gist.github.com/NovaViper/f8d5e6f50bbc5acaa80b67957d4b983b](https://gist.github.com/NovaViper/f8d5e6f50bbc5acaa80b67957d4b983b)
+```
+error: builder for '/nix/store/mnykjlmw8wmdxrgksck247crhxp13l6f-bsd-games-2.17.drv' failed with exit code 2;
+       last 25 log lines:
+       > hunt/hunt/otto.c:179:9: warning: 'sigblock' is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+       >   179 |         old_mask = sigblock(sigmask(SIGALRM));
+       >       |         ^~~~~~~~
+       > In file included from include/signal.h:40,
+       >                  from hunt/hunt/otto.c:54:
+       > /nix/store/kj8hbqx4ds9qm9mq7hyikxyfwwg13kzj-glibc-2.40-36-dev/include/signal.h:173:12: note: declared here
+       >   173 | extern int sigblock (int __mask) __THROW __attribute_deprecated__;
+       >       |            ^~~~~~~~
+       > hunt/hunt/otto.c:179:20: warning: sigmask is deprecated
+       >   179 |         old_mask = sigblock(sigmask(SIGALRM));
+       >       |                    ^~~~~~~~~~~~~~~~~~~~~~~
+       > hunt/hunt/otto.c:181:9: error: implicit declaration of function 'sigpause'; did you mean 'pause'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+       >   181 |         sigpause(old_mask);
+       >       |         ^~~~~~~~
+       >       |         pause
+       > hunt/hunt/otto.c:182:9: warning: 'sigsetmask' is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+       >   182 |         sigsetmask(old_mask);
+       >       |         ^~~~~~~~~~
+       > /nix/store/kj8hbqx4ds9qm9mq7hyikxyfwwg13kzj-glibc-2.40-36-dev/include/signal.h:176:12: note: declared here
+       >   176 | extern int sigsetmask (int __mask) __THROW __attribute_deprecated__;
+       >       |            ^~~~~~~~~~
+       > hunt/hunt/otto.c:225:16: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wno-unused-result-Wunused-result8;;]
+       >   225 |         (void) write(Socket, command, comlen);
+       >       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > make: *** [GNUmakefile:466: hunt/hunt/otto.o] Error 1
+       For full logs, run 'nix log /nix/store/mnykjlmw8wmdxrgksck247crhxp13l6f-bsd-games-2.17.drv'.
+```
 
-## Additional context
-
-It seems like any electron app could also be affected by this vuild failure since it's electron-unwrapped-31.7.6 that is failing to build
+Full build failure log at https://gist.github.com/nipsy/091b29eb8e128de645ad81443d720920.
 
 ## Metadata
-```❯ nix-shell -p nix-info --run "nix-info -m"
+
+```
+# nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.4, NixOS, 25.05 (Warbler), 25.05.20241213.3566ab7`
+ - host os: `Linux 6.12.6, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.2`
- - nixpkgs: `/nix/store/22r7q7s9552gn1vpjigkbhfgcvhsrz68-source`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
 ```
-Trying to update my nixpkgs
-```
-• Updated input 'nixpkgs':
-    'github:nixos/nixpkgs/3566ab7246670a43abd2ffa913cc62dad9cdf7d5?narHash=sha256-AKU6qqskl0yf2%2BJdRdD0cfxX4b9x3KKV5RqA6wijmPM%3D' (2024-12-13)
-  → 'github:nixos/nixpkgs/adaa9f280329b5f814e8dc83eceddd42b20f72f4?narHash=sha256-EYaJtjLImMXzYEf9h52hkuPolXqKG/cAJlCOba6emL0%3D' (2024-12-29)
-```
+
 ## Notify maintainers
 
-@onny
-@jlbribeiro
-@Yaya
-@teutat3s
+@viric 
 
 ---
 
@@ -59,4 +80,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369247
+GitHub: https://github.com/NixOS/nixpkgs/issues/369248

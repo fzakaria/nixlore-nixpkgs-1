@@ -1,53 +1,64 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_playwright:_refer_to_the_core_project_instead_of_th?= =?utf-8?q?e_python_test_laun=E2=80=A6?=
-Date: Sun, 29 Dec 2024 10:06:30 +0000
-Message-ID: <369056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playwright: refer to the core project instead of the python test launcher
+Date: Sun, 29 Dec 2024 10:06:31 +0000
+Message-ID: <369056.patch.d074ab0429aa@nixpkgs.nixlore.dev>
+In-Reply-To: <369056@nixpkgs.nixlore.dev>
+References: <369056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369056/commits/d074ab0429aa386b463b7702972a57b630cfb940
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- top-level `playwright` now refers to the github Microsoft/playwright package
+  instead of the python tester launcher. It made no sense to use the top level name for a subproject.
 
-## Things done
-…cher
-
-- top-level `playwright` now refers to the github Microsoft/playwright package instead of the python tester launcher. It made no sense to use the top level name for a subproject.
-
-You can still refer to the python launcher via `python3Packages.toPythonApplication python3Packages.playwright` Updated release notes.
-
-follow up of https://github.com/NixOS/nixpkgs/pull/346269
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+You can still refer to the python launcher via `python3Packages.toPythonApplication python3Packages.playwright`
+Updated release notes.
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 4 ++++
+ pkgs/top-level/aliases.nix                        | 1 -
+ pkgs/top-level/all-packages.nix                   | 1 +
+ 3 files changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369056
-base-commit: 2e30bda3fb7aa8e4472290c62e529a9189f60896
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 5079ca741469..7dcbc148183e 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -102,6 +102,10 @@
+ 
+ - `buildGoPackage` has been removed. Use `buildGoModule` instead. See the [Go section in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#sec-language-go) for details.
+ 
++- top-level `playwright` now refers to the github Microsoft/playwright package
++  instead of the python tester launcher. You can still refer to the python
++  launcher via `python3Packages.toPythonApplication python3Packages.playwright`
++
+ - `strawberry` has been updated to 1.2, which drops support for the VLC backend and Qt 5. The `strawberry-qt5` package
+   and `withGstreamer`/`withVlc` override options have been removed due to this.
+ 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a368b2933e36..099a07597037 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1042,7 +1042,6 @@ mapAliases {
+ 
+   pipewire_0_2 = throw "pipewire_0_2 has been removed as it is outdated and no longer used"; # Added 2024-07-28
+   pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
+-  playwright = lib.warnOnInstantiate "'playwright' will reference playwright-driver in 25.05. Reference 'python3Packages.playwright' for the python test launcher" (python3Packages.toPythonApplication python3Packages.playwright); # Added 2024-10-04
+   pleroma-otp = throw "'pleroma-otp' has been renamed to/replaced by 'pleroma'"; # Converted to throw 2024-10-17
+   pltScheme = racket; # just to be sure
+   poretools = throw "poretools has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-06-03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a459d34c15bc..a801af1efb60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4818,6 +4818,7 @@ with pkgs;
+ 
+   playbar2 = libsForQt5.callPackage ../applications/audio/playbar2 { };
+ 
++  playwright = playwright-driver;
+   playwright-driver = (callPackage ../development/web/playwright/driver.nix { }).playwright-core;
+   playwright-test = (callPackage ../development/web/playwright/driver.nix { }).playwright-test;
+ 

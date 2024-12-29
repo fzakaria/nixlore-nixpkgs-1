@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] centrifugo: 5.4.8 -> 5.4.9
-Date: Sun, 29 Dec 2024 19:27:52 +0000
-Message-ID: <369218.patch.ca4aa773aeaf@nixpkgs.nixlore.dev>
-In-Reply-To: <369218@nixpkgs.nixlore.dev>
-References: <369218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add data dir config for meilisearch
+Date: Sun, 29 Dec 2024 19:28:04 +0000
+Message-ID: <369216.c2564819078@nixpkgs.nixlore.dev>
+In-Reply-To: <369216@nixpkgs.nixlore.dev>
+References: <369216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369218/commits/ca4aa773aeaf6b94cf530629a8f804e9eabf6d45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369216#issuecomment-2564819078
+X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/centrifugo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ce/centrifugo/package.nix b/pkgs/by-name/ce/centrifugo/package.nix
-index f16f3f2970fb..4dc4c2319c27 100644
---- a/pkgs/by-name/ce/centrifugo/package.nix
-+++ b/pkgs/by-name/ce/centrifugo/package.nix
-@@ -14,16 +14,16 @@ let
- in
- buildGoModule rec {
-   pname = "centrifugo";
--  version = "5.4.8";
-+  version = "5.4.9";
- 
-   src = fetchFromGitHub {
-     owner = "centrifugal";
-     repo = "centrifugo";
-     rev = "v${version}";
--    hash = "sha256-B6V4Apnwcb/G//PYa/kHRcgRkYSM+fQmoRimNoe6yhY=";
-+    hash = "sha256-FDtAkoN1bdqVUEP0obbXBfQfVRpZN5YXbU1KT1yXWuI=";
-   };
- 
--  vendorHash = "sha256-n+5EsSA984VXd8G1eXlzBPjIlSQeL5fRcGIFIKZGQ4o=";
-+  vendorHash = "sha256-WfYN7bhtOPDp2UeB/WqtN3dD3+WO9lIxnXe2iTqn000=";
- 
-   ldflags = [
-     "-s"
+This PR fails according to formatting. I'm using Alejandra. Apparently, that's not good enough. How should I format the code?

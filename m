@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "weirdrock" <weirdrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kakasi: avoid an implicit declaration of `exit`
-Date: Sun, 29 Dec 2024 18:05:07 +0000
-Message-ID: <368909.merged.1735495507@nixpkgs.nixlore.dev>
-In-Reply-To: <368909@nixpkgs.nixlore.dev>
-References: <368909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ficsit-cli: init at 0.6.0, maintainers: add weirdrock
+Date: Sun, 29 Dec 2024 18:11:26 +0000
+Message-ID: <368980.rc1899172944@nixpkgs.nixlore.dev>
+In-Reply-To: <368980.rc1899056868@nixpkgs.nixlore.dev>
+References: <368980@nixpkgs.nixlore.dev> <368980.rc1899056868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368909
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368980#discussion_r1899172944
+X-GitHub-Login: weirdrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea53d98cee1a6baaed5b848b00c41e4d135cad1.
+> diff --git a/pkgs/by-name/fi/ficsit-cli/package.nix b/pkgs/by-name/fi/ficsit-cli/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  vendorHash = "sha256-vmA3jvxOLRYj5BmvWMhSEnCTEoe8BLm8lpm2kruIEv4=";
+> +
+> +  meta = {
+> +    description = "A CLI tool for managing mods for the game Satisfactory ";
+> +    homepage = "https://github.com/satisfactorymodding/ficsit-cli";
+> +    license = lib.licenses.gpl3;
+
+gpl3Only I believe https://github.com/satisfactorymodding/ficsit-cli/blob/master/LICENSE

@@ -1,48 +1,35 @@
-From: "elijahimmer" <elijahimmer@users.noreply.github.com>
+From: "Elijah M. Immer" <me@eimmer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrutiny: fix collector endpoint to include basepath
-Date: Sun, 29 Dec 2024 20:06:08 +0000
-Message-ID: <369221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrutiny.collector: fix endpoint to include basepath
+Date: Sun, 29 Dec 2024 20:06:09 +0000
+Message-ID: <369221.patch.c1f2face8f06@nixpkgs.nixlore.dev>
+In-Reply-To: <369221@nixpkgs.nixlore.dev>
+References: <369221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369221/commits/c1f2face8f069559028864007a2e378812612d19
 X-GitHub-Login: elijahimmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the base path to the endpoint used be scrutiny collector.
-Without this change, when there scrutiny has a base path, the scrutiny collector will not be able to connect to scrutiny, and thus it will not work.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When the base path is specified, yet not added to the endpoint scrutiny
+will not be able to collect any data, and will thus not work properly.
 ---
+ nixos/modules/services/monitoring/scrutiny.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369221
-base-commit: e8fed40058ab776e76e9c01f89fad8ed2c55947e
+diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
+index 37a991674dae..f496c61ee96a 100644
+--- a/nixos/modules/services/monitoring/scrutiny.nix
++++ b/nixos/modules/services/monitoring/scrutiny.nix
+@@ -143,8 +143,8 @@ in
+ 
+             options.api.endpoint = mkOption {
+               type = str;
+-              default = "http://${cfg.settings.web.listen.host}:${toString cfg.settings.web.listen.port}";
+-              defaultText = literalExpression ''"http://''${config.services.scrutiny.settings.web.listen.host}:''${config.services.scrutiny.settings.web.listen.port}"'';
++              default = "http://${cfg.settings.web.listen.host}:${toString cfg.settings.web.listen.port}${cfg.settings.web.listen.basepath}";
++              defaultText = literalExpression ''"http://''${config.services.scrutiny.settings.web.listen.host}:''${config.services.scrutiny.settings.web.listen.port}''${config.services.scrutiny.settings.web.listen.basepath}"'';
+               description = "Scrutiny app API endpoint for sending metrics to.";
+             };
+ 

@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tarantoj" <tarantoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskell.packages.ghc912.jailbreak-cabal
-Date: Sun, 29 Dec 2024 16:52:28 +0000
-Message-ID: <369161.c2564780282@nixpkgs.nixlore.dev>
-In-Reply-To: <369161@nixpkgs.nixlore.dev>
-References: <369161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos-lsp: 0.1.31 -> 0.1.32
+Date: Sun, 29 Dec 2024 16:57:52 +0000
+Message-ID: <369181.c2564781643@nixpkgs.nixlore.dev>
+In-Reply-To: <369181@nixpkgs.nixlore.dev>
+References: <369181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369161#issuecomment-2564780282
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369181#issuecomment-2564781643
+X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/jailbreak-cabal/pull/25. Fix will be included in the next haskell-updates rotation.
+@NixOS/nixpkgs-merge-bot merge

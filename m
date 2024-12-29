@@ -1,47 +1,83 @@
-From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
+From: "Matthias vom Bruch" <matthias.vombruch@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add data dir config for meilisearch
-Date: Sun, 29 Dec 2024 19:20:34 +0000
-Message-ID: <369216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: allow configuring datadir
+Date: Sun, 29 Dec 2024 19:20:35 +0000
+Message-ID: <369216.patch.d07257638e51@nixpkgs.nixlore.dev>
+In-Reply-To: <369216@nixpkgs.nixlore.dev>
+References: <369216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369216/commits/d07257638e513e02147d21dbae55bbb8e167cb67
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extend the config of the meilisearch module to allow setting a custom location for meilisearch to store its data. This is non-trivial due to the dynamic user that's used here. Fixes https://github.com/NixOS/nixpkgs/issues/368611
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/search/meilisearch.nix | 35 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369216
-base-commit: 3de5b09d3e654dbf78606e4883c4f031f14417fd
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+index 0194a658c0d3..33c054955b49 100644
+--- a/nixos/modules/services/search/meilisearch.nix
++++ b/nixos/modules/services/search/meilisearch.nix
+@@ -61,6 +61,15 @@ in
+       type = with lib.types; nullOr path;
+     };
+ 
++    dataDir = lib.mkOption {
++      description = ''
++        Location where meilisearch should persist its data. If not set, systemd's "dynamic user
++        defaults" will be used, which means /var/lib/meilisearch
++      '';
++      default = "/var/lib/meilisearch";
++      type = lib.types.path;
++    };
++
+     noAnalytics = lib.mkOption {
+       description = ''
+         Deactivates analytics.
+@@ -148,26 +157,36 @@ in
+     # used to restore dumps
+     environment.systemPackages = [ cfg.package ];
+ 
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' - meilisearch meilisearch - -"
++    ];
++
+     systemd.services.meilisearch = {
+       description = "MeiliSearch daemon";
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
++
+       environment = {
+-        MEILI_DB_PATH = "/var/lib/meilisearch";
++        MEILI_DB_PATH = cfg.dataDir;
+         MEILI_HTTP_ADDR = "${cfg.listenAddress}:${toString cfg.listenPort}";
+         MEILI_NO_ANALYTICS = lib.boolToString cfg.noAnalytics;
+         MEILI_ENV = cfg.environment;
+-        MEILI_DUMP_DIR = "/var/lib/meilisearch/dumps";
++        MEILI_DUMP_DIR = "${cfg.dataDir}/dumps";
+         MEILI_LOG_LEVEL = cfg.logLevel;
+         MEILI_MAX_INDEX_SIZE = cfg.maxIndexSize;
+         MEILI_EXPERIMENTAL_DUMPLESS_UPGRADE = lib.boolToString cfg.dumplessUpgrade;
+       };
+-      serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/meilisearch";
+-        DynamicUser = true;
+-        StateDirectory = "meilisearch";
+-        EnvironmentFile = lib.mkIf (cfg.masterKeyEnvironmentFile != null) cfg.masterKeyEnvironmentFile;
+-      };
++      serviceConfig =
++        {
++          ExecStart = "${cfg.package}/bin/meilisearch";
++          DynamicUser = true;
++          EnvironmentFile = lib.mkIf (cfg.masterKeyEnvironmentFile != null) cfg.masterKeyEnvironmentFile;
++        }
++        // {
++          ReadWritePaths = lib.mkIf (cfg.dataDir != null) [
++            cfg.dataDir
++          ];
++        };
+     };
+   };
+ }

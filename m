@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gzdoom: 4.13.2 -> 4.14.0
-Date: Sun, 29 Dec 2024 09:44:04 +0000
-Message-ID: <368993.rc1899097578@nixpkgs.nixlore.dev>
-In-Reply-To: <368993.patch.af5356b74c2e@nixpkgs.nixlore.dev>
-References: <368993@nixpkgs.nixlore.dev> <368993.patch.af5356b74c2e@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 09:45:46 +0000
+Message-ID: <368993.rc1899097779@nixpkgs.nixlore.dev>
+In-Reply-To: <368993.rc1899097578@nixpkgs.nixlore.dev>
+References: <368993@nixpkgs.nixlore.dev> <368993.rc1899097578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368993#discussion_r1899097578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368993#discussion_r1899097779
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [ ./string_format.patch ];
 
-It would be nice if you could add a comment with what exactly this does and why it's needed.
+nvm, I completely missed that in the PR description.

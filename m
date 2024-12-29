@@ -1,15 +1,32 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipit: fix build on gcc14
-Date: Sun, 29 Dec 2024 11:30:38 +0000
-Message-ID: <369068.c2564694295@nixpkgs.nixlore.dev>
-In-Reply-To: <369068@nixpkgs.nixlore.dev>
-References: <369068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 0.9.2 -> 0.10.0
+Date: Sun, 29 Dec 2024 11:37:17 +0000
+Message-ID: <369079.r2524929482@nixpkgs.nixlore.dev>
+In-Reply-To: <369079@nixpkgs.nixlore.dev>
+References: <369079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369068#issuecomment-2564694295
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369079#pullrequestreview-2524929482
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion, I like this a lot better as well! I was actually looking for Debian's build scripts / patches, but apparently I was looking in the wrong place. Bookmarking the correct place now :)
+Approved.
+
+Change looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369079`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zizmor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

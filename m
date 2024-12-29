@@ -1,106 +1,54 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/52] nixos/services.cachix-watch-store: remove `with lib;`
+Subject: [PATCH 37/47] nixos/services.xfs: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:50 +0000
-Message-ID: <369233.patch.354e3ac4e2ce@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.cac14b639daa@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/354e3ac4e2ce8279488668d1d06dc95cdc145262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/cac14b639daaf9bb04c892a25d4a14e05a434b2f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/system/cachix-watch-store.nix    | 37 +++++++++----------
- 1 file changed, 17 insertions(+), 20 deletions(-)
+ nixos/modules/services/x11/xfs.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/system/cachix-watch-store.nix b/nixos/modules/services/system/cachix-watch-store.nix
-index 3505fe3a9a09..32fc5eec3964 100644
---- a/nixos/modules/services/system/cachix-watch-store.nix
-+++ b/nixos/modules/services/system/cachix-watch-store.nix
+diff --git a/nixos/modules/services/x11/xfs.nix b/nixos/modules/services/x11/xfs.nix
+index 9214f176c10b..29029cc6aa4f 100644
+--- a/nixos/modules/services/x11/xfs.nix
++++ b/nixos/modules/services/x11/xfs.nix
 @@ -4,9 +4,6 @@
-   lib,
+   pkgs,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.cachix-watch-store;
- in
-@@ -17,56 +14,56 @@ in
-   ];
  
-   options.services.cachix-watch-store = {
--    enable = mkEnableOption "Cachix Watch Store: https://docs.cachix.org";
-+    enable = lib.mkEnableOption "Cachix Watch Store: https://docs.cachix.org";
+   configFile = ./xfs.conf;
+@@ -21,8 +18,8 @@ in
  
--    cacheName = mkOption {
--      type = types.str;
-+    cacheName = lib.mkOption {
-+      type = lib.types.str;
-       description = "Cachix binary cache name";
+     services.xfs = {
+ 
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = "Whether to enable the X Font Server.";
+       };
+@@ -33,8 +30,8 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.xfs.enable {
+-    assertions = singleton {
++  config = lib.mkIf config.services.xfs.enable {
++    assertions = lib.singleton {
+       assertion = config.fonts.enableFontDir;
+       message = "Please enable fonts.enableFontDir to use the X Font Server.";
      };
- 
--    cachixTokenFile = mkOption {
--      type = types.path;
-+    cachixTokenFile = lib.mkOption {
-+      type = lib.types.path;
-       description = ''
-         Required file that needs to contain the cachix auth token.
-       '';
-     };
- 
--    signingKeyFile = mkOption {
--      type = types.nullOr types.path;
-+    signingKeyFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       description = ''
-         Optional file containing a self-managed signing key to sign uploaded store paths.
-       '';
-       default = null;
-     };
- 
--    compressionLevel = mkOption {
--      type = types.nullOr types.int;
-+    compressionLevel = lib.mkOption {
-+      type = lib.types.nullOr lib.types.int;
-       description = "The compression level for ZSTD compression (between 0 and 16)";
-       default = null;
-     };
- 
--    jobs = mkOption {
--      type = types.nullOr types.int;
-+    jobs = lib.mkOption {
-+      type = lib.types.nullOr lib.types.int;
-       description = "Number of threads used for pushing store paths";
-       default = null;
-     };
- 
--    host = mkOption {
--      type = types.nullOr types.str;
-+    host = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       description = "Cachix host to connect to";
-     };
- 
--    verbose = mkOption {
--      type = types.bool;
-+    verbose = lib.mkOption {
-+      type = lib.types.bool;
-       description = "Enable verbose output";
-       default = false;
-     };
- 
--    package = mkPackageOption pkgs "cachix" { };
-+    package = lib.mkPackageOption pkgs "cachix" { };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.cachix-watch-store-agent = {
-       description = "Cachix watch store Agent";
-       wants = [ "network-online.target" ];

@@ -1,19 +1,47 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: fix dbus service location
-Date: Sun, 29 Dec 2024 13:30:07 +0000
-Message-ID: <368873.c2564726354@nixpkgs.nixlore.dev>
-In-Reply-To: <368873@nixpkgs.nixlore.dev>
-References: <368873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-theme-admin: 1.2.0 -> 1.4.4
+Date: Sun, 29 Dec 2024 13:39:31 +0000
+Message-ID: <368563.c2564729083@nixpkgs.nixlore.dev>
+In-Reply-To: <368563@nixpkgs.nixlore.dev>
+References: <368563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368873#issuecomment-2564726354
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368563#issuecomment-2564729083
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Ma27 you seem to have written the original patch.
-> Maybe you can tell me if I missed something.
+## `nixpkgs-review` result
 
-FTR I don't even remember that I wrote this patch, so I assume it was a mistake on my end.
-Thank you for cleaning this up.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368563`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nezha-theme-admin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nezha-theme-admin
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nezha-theme-admin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nezha-theme-admin

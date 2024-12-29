@@ -1,135 +1,90 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] obs-studio: port to new build system
-Date: Sun, 29 Dec 2024 17:40:58 +0000
-Message-ID: <369193.patch.48947b5d96c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] obs-studio: 30.2.3 -> 31.0.1
+Date: Sun, 29 Dec 2024 17:40:59 +0000
+Message-ID: <369193.patch.1f6fe98d1e54@nixpkgs.nixlore.dev>
 In-Reply-To: <369193@nixpkgs.nixlore.dev>
 References: <369193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193/commits/48947b5d96c9f440bd0ea95baa7fd48bfa55ff16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193/commits/1f6fe98d1e545861c178475b7ad91d69757c49a1
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They would like builders to use CMake presets now; we inherit from their
-Ubuntu and macOS presets respectively.
 ---
- .../video/obs-studio/CMakeUserPresets.json    | 17 +++++++++++++
- .../applications/video/obs-studio/default.nix | 25 ++++++++++++++++---
- 2 files changed, 38 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/video/obs-studio/CMakeUserPresets.json
+ .../applications/video/obs-studio/default.nix | 27 ++-----------------
+ .../obs-studio/fix-nix-plugin-path.patch      | 13 ---------
+ 2 files changed, 2 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/CMakeUserPresets.json b/pkgs/applications/video/obs-studio/CMakeUserPresets.json
-new file mode 100644
-index 000000000000..932ca674c09e
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/CMakeUserPresets.json
-@@ -0,0 +1,17 @@
-+{
-+  "version": 3,
-+  "configurePresets": [
-+    {
-+      "name": "nixpkgs-linux",
-+      "displayName": "Nixpkgs (Linux)",
-+      "inherits": ["ubuntu"],
-+      "binaryDir": "${sourceDir}/build"
-+    },
-+    {
-+      "name": "nixpkgs-darwin",
-+      "displayName": "Nixpkgs (Darwin)",
-+      "inherits": ["macos"],
-+      "binaryDir": "${sourceDir}/build"
-+    }
-+  ]
-+}
 diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 5dff164084de..447af0b9b803 100644
+index 447af0b9b803..02ebf38f611f 100644
 --- a/pkgs/applications/video/obs-studio/default.nix
 +++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -2,6 +2,7 @@
- , uthash
- , lib
- , stdenv
-+, ninja
- , nv-codec-headers-12
- , fetchFromGitHub
- , fetchpatch
-@@ -42,6 +43,7 @@
- , pipewire
- , libdrm
- , librist
-+, cjson
- , libva
- , srt
- , qtwayland
-@@ -107,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -65,13 +65,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-studio";
+-  version = "30.2.3";
++  version = "31.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "obsproject";
+     repo = "obs-studio";
+     rev = finalAttrs.version;
+-    hash = "sha256-4bAzW62xX9apKOAJyn3iys1bFdHj4re2reMZtlGsn5s=";
++    hash = "sha256-dwS/90j4WfcneAsGFwuABM7xqvq1+VSD2uDVdU/GgQo=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -81,29 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # Lets obs-browser build against CEF 90.1.0+
+     ./Enable-file-access-and-universal-access-for-file-URL.patch
+     ./fix-nix-plugin-path.patch
+-
+-    # Fix libobs.pc for plugins on non-x86 systems
+-    (fetchpatch {
+-      name = "fix-arm64-cmake.patch";
+-      url = "https://git.alpinelinux.org/aports/plain/community/obs-studio/broken-config.patch?id=a92887564dcc65e07b6be8a6224fda730259ae2b";
+-      hash = "sha256-yRSw4VWDwMwysDB3Hw/tsmTjEQUhipvrVRQcZkbtuoI=";
+-      includes = [ "*/CompilerConfig.cmake" ];
+-    })
+-
+-    (fetchpatch {
+-      name = "qt-6.8.patch";
+-      url = "https://github.com/obsproject/obs-websocket/commit/d9befb9e0a4898695eef5ccbc91a4fac02027854.patch";
+-      extraPrefix = "plugins/obs-websocket/";
+-      stripLen = 1;
+-      hash = "sha256-7SDBRr9G40b9DfbgdaYJxTeiDSLUfVixtMtM3cLTVZs=";
+-    })
+-
+-    # Fix lossless audio, ffmpeg 7,1 compatibility issue
+-    (fetchpatch {
+-      name = "fix-lossless-audio.patch";
+-      url = "https://github.com/obsproject/obs-studio/commit/dfc3a69c5276edf84c933035ff2a7e278fa13c9a.patch";
+-      hash = "sha256-wiF3nolBpZKp7LR7NloNfJ+v4Uq/nBgwCVoKZX+VEMA=";
+-    })
+   ];
+ 
    nativeBuildInputs = [
-     addDriverRunpath
-     cmake
-+    ninja
-     pkg-config
-     wrapGAppsHook3
-     wrapQtAppsHook
-@@ -132,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mbedtls
-     pciutils
-     librist
-+    cjson
-     libva
-     srt
-     qtwayland
-@@ -157,18 +161,25 @@ stdenv.mkDerivation (finalAttrs: {
-       ln -s $i cef/Release/
-       ln -s $i cef/Resources/
-     done
--    ln -s ${libcef}/lib/libcef.so cef/Release/
-+    ln -s ${libcef}/lib/*.so* cef/Release/
-+    ln -s ${libcef}/libexec/cef/chrome-sandbox cef/Release/
-     ln -s ${libcef}/lib/libcef_dll_wrapper.a cef/libcef_dll_wrapper/
-     ln -s ${libcef}/include cef/
-   '';
- 
-+  postPatch = ''
-+    cp ${./CMakeUserPresets.json} ./CMakeUserPresets.json
-+  '';
-+
-   cmakeFlags = [
-+    "--preset" "nixpkgs-${if stdenv.hostPlatform.isDarwin then "darwin" else "linux"}"
-     "-DOBS_VERSION_OVERRIDE=${finalAttrs.version}"
-     "-Wno-dev" # kill dev warnings that are useless for packaging
-     # Add support for browser source
--    "-DBUILD_BROWSER=ON"
-+    "-DENABLE_BROWSER=ON"
-     "-DCEF_ROOT_DIR=../../cef"
-     "-DENABLE_JACK=ON"
-+    "-DENABLE_WEBRTC=ON"
-     (lib.cmakeBool "ENABLE_QSV11" stdenv.hostPlatform.isx86_64)
-     (lib.cmakeBool "ENABLE_LIBFDK" withFdk)
-     (lib.cmakeBool "ENABLE_ALSA" alsaSupport)
-@@ -193,8 +204,13 @@ stdenv.mkDerivation (finalAttrs: {
-       blackmagic-desktop-video
-     ];
-   in ''
--    # Remove libcef before patchelf, otherwise it will fail
-+    # Remove cef components before patchelf, otherwise it will fail
-     rm $out/lib/obs-plugins/libcef.so
-+    rm $out/lib/obs-plugins/libEGL.so
-+    rm $out/lib/obs-plugins/libGLESv2.so
-+    rm $out/lib/obs-plugins/libvk_swiftshader.so
-+    rm $out/lib/obs-plugins/libvulkan.so.1
-+    rm $out/lib/obs-plugins/chrome-sandbox
- 
-     qtWrapperArgs+=(
-       --prefix LD_LIBRARY_PATH : "$out/lib:${lib.makeLibraryPath wrapperLibraries}"
-@@ -206,8 +222,9 @@ stdenv.mkDerivation (finalAttrs: {
-     addDriverRunpath $out/lib/lib*.so
-     addDriverRunpath $out/lib/obs-plugins/*.so
- 
--    # Link libcef again after patchelfing other libs
-+    # Link cef components again after patchelfing other libs
-     ln -s ${libcef}/lib/* $out/lib/obs-plugins/
-+    ln -s ${libcef}/libexec/cef/* $out/lib/obs-plugins/
-   '';
- 
-   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch b/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch
+index 13569e8499b5..68d030fe5108 100644
+--- a/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch
++++ b/pkgs/applications/video/obs-studio/fix-nix-plugin-path.patch
+@@ -1,16 +1,3 @@
+-diff --git a/cmake/Modules/ObsDefaults_Linux.cmake b/cmake/Modules/ObsDefaults_Linux.cmake
+-index fe8d72364..1c590fcdb 100644
+---- a/cmake/Modules/ObsDefaults_Linux.cmake
+-+++ b/cmake/Modules/ObsDefaults_Linux.cmake
+-@@ -76,7 +76,7 @@ macro(setup_obs_project)
+-     set(OBS_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
+-     set(OBS_DATA_PATH "${OBS_DATA_DESTINATION}")
+- 
+--    set(OBS_SCRIPT_PLUGIN_PATH "${CMAKE_INSTALL_PREFIX}/${OBS_SCRIPT_PLUGIN_DESTINATION}")
+-+    set(OBS_SCRIPT_PLUGIN_PATH "${OBS_SCRIPT_PLUGIN_DESTINATION}")
+-     set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/${OBS_LIBRARY_DESTINATION}")
+-   else()
+-     set(OBS_EXECUTABLE_DESTINATION "bin/${_ARCH_SUFFIX}bit")
+ diff --git a/libobs/obs-nix.c b/libobs/obs-nix.c
+ index 77c36be5e..fe8a04813 100644
+ --- a/libobs/obs-nix.c

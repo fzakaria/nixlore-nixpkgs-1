@@ -1,38 +1,42 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] simple64: 2024.11.1 -> 2024.12.1
-Date: Sun, 29 Dec 2024 03:53:40 +0000
-Message-ID: <368988.patch.4d4744639fa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] simple64-netplay-server: 2024.10.1 -> 2024.12.2
+Date: Sun, 29 Dec 2024 03:53:41 +0000
+Message-ID: <368988.patch.0ca77fdadf35@nixpkgs.nixlore.dev>
 In-Reply-To: <368988@nixpkgs.nixlore.dev>
 References: <368988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368988/commits/4d4744639fa3f48b54d5ef22bb56a0efdfd6ca16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368988/commits/0ca77fdadf357739b53f4ccba52a80057a7cca52
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simple64/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/simple64-netplay-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/simple64/package.nix b/pkgs/by-name/si/simple64/package.nix
-index c430277fbfb5..a844560167bb 100644
---- a/pkgs/by-name/si/simple64/package.nix
-+++ b/pkgs/by-name/si/simple64/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simple64";
--  version = "2024.11.1";
-+  version = "2024.12.1";
+diff --git a/pkgs/by-name/si/simple64-netplay-server/package.nix b/pkgs/by-name/si/simple64-netplay-server/package.nix
+index 079997fca19b..2e11c69e54a7 100644
+--- a/pkgs/by-name/si/simple64-netplay-server/package.nix
++++ b/pkgs/by-name/si/simple64-netplay-server/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "simple64-netplay-server";
+-  version = "2024.10.1";
++  version = "2024.12.2";
  
    src = fetchFromGitHub {
      owner = "simple64";
-     repo = "simple64";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-wWBW+iYPY+5C3pvyyFYb4iIK8GlAyCbaAzr2Q5RL+n8=";
-+    hash = "sha256-rvoUyvhpbibXbAreu6twTeeVRTCbhJiJuyKaJz0uT5k=";
+     repo = "simple64-netplay-server";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-p9hHVf1LD95w280ScUkxHKmBJLJ9eiH3WEYV+kaALgQ=";
++    hash = "sha256-B0elTjklyXGpBAoqPN1HHeC9FIXsggKNKiDVvl8xgeU=";
    };
  
-   patches = [
+-  vendorHash = "sha256-HeYA/nR0NuP/fPMJXGGuN2eP6vB4yj1yWFfFDyp34QE=";
++  vendorHash = "sha256-1gySXbp1N0lnWToVQU3N9zQxl9Z0e9ICCeAIKwSoxaY=";
+ 
+   meta = {
+     description = "Dedicated server for simple64 netplay";

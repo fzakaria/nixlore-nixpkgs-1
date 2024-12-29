@@ -1,162 +1,210 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/47] nixos/services.rtorrent: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:14 +0000
-Message-ID: <369234.patch.033b472fb394@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/52] nixos/services.certmgr: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:15 +0000
+Message-ID: <369233.patch.e89c367895ae@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/033b472fb3942ece68ac380409226301b9575c15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/e89c367895ae22e06e1c4a85638b5577a84c7b71
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/torrent/rtorrent.nix | 55 ++++++++++-----------
- 1 file changed, 26 insertions(+), 29 deletions(-)
+ nixos/modules/services/security/certmgr.nix | 71 ++++++++++-----------
+ 1 file changed, 34 insertions(+), 37 deletions(-)
 
-diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-index 822e1ab1c3c5..bda4f2594aa7 100644
---- a/nixos/modules/services/torrent/rtorrent.nix
-+++ b/nixos/modules/services/torrent/rtorrent.nix
-@@ -5,9 +5,6 @@
-   lib,
+diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
+index f3164072b6b5..4a156539b438 100644
+--- a/nixos/modules/services/security/certmgr.nix
++++ b/nixos/modules/services/security/certmgr.nix
+@@ -4,15 +4,12 @@
+   pkgs,
    ...
  }:
 -
 -with lib;
 -
  let
+   cfg = config.services.certmgr;
  
-   cfg = config.services.rtorrent;
-@@ -18,18 +15,18 @@ in
-   meta.maintainers = with lib.maintainers; [ thiagokokada ];
+-  specs = mapAttrsToList (n: v: rec {
++  specs = lib.mapAttrsToList (n: v: rec {
+     name = n + ".json";
+-    path = if isAttrs v then pkgs.writeText name (builtins.toJSON v) else v;
++    path = if lib.isAttrs v then pkgs.writeText name (builtins.toJSON v) else v;
+   }) cfg.specs;
  
-   options.services.rtorrent = {
--    enable = mkEnableOption "rtorrent";
-+    enable = lib.mkEnableOption "rtorrent";
+   allSpecs = pkgs.linkFarm "certmgr.d" specs;
+@@ -29,59 +26,59 @@ let
+   );
  
--    dataDir = mkOption {
+   specPaths = map dirOf (
+-    concatMap (
++    lib.concatMap (
+       spec:
+-      if isAttrs spec then
+-        collect isString (filterAttrsRecursive (n: v: isAttrs v || n == "path") spec)
++      if lib.isAttrs spec then
++        lib.collect lib.isString (lib.filterAttrsRecursive (n: v: lib.isAttrs v || n == "path") spec)
+       else
+         [ spec ]
+-    ) (attrValues cfg.specs)
++    ) (lib.attrValues cfg.specs)
+   );
+ 
+   preStart = ''
+-    ${concatStringsSep " \\\n" ([ "mkdir -p" ] ++ map escapeShellArg specPaths)}
++    ${lib.concatStringsSep " \\\n" ([ "mkdir -p" ] ++ map lib.escapeShellArg specPaths)}
+     ${cfg.package}/bin/certmgr -f ${certmgrYaml} check
+   '';
+ in
+ {
+   options.services.certmgr = {
+-    enable = mkEnableOption "certmgr";
++    enable = lib.mkEnableOption "certmgr";
+ 
+-    package = mkPackageOption pkgs "certmgr" { };
++    package = lib.mkPackageOption pkgs "certmgr" { };
+ 
+-    defaultRemote = mkOption {
 -      type = types.str;
-+    dataDir = lib.mkOption {
++    defaultRemote = lib.mkOption {
 +      type = lib.types.str;
-       default = "/var/lib/rtorrent";
-       description = ''
-         The directory where rtorrent stores its data files.
-       '';
+       default = "127.0.0.1:8888";
+       description = "The default CA host:port to use.";
      };
  
--    dataPermissions = mkOption {
+-    validMin = mkOption {
++    validMin = lib.mkOption {
+       default = "72h";
 -      type = types.str;
-+    dataPermissions = lib.mkOption {
 +      type = lib.types.str;
-       default = "0750";
-       example = "0755";
-       description = ''
-@@ -37,51 +34,51 @@ in
-       '';
+       description = "The interval before a certificate expires to start attempting to renew it.";
      };
  
--    downloadDir = mkOption {
+-    renewInterval = mkOption {
++    renewInterval = lib.mkOption {
+       default = "30m";
 -      type = types.str;
-+    downloadDir = lib.mkOption {
 +      type = lib.types.str;
-       default = "${cfg.dataDir}/download";
--      defaultText = literalExpression ''"''${config.${opt.dataDir}}/download"'';
-+      defaultText = lib.literalExpression ''"''${config.${opt.dataDir}}/download"'';
-       description = ''
-         Where to put downloaded files.
-       '';
+       description = "How often to check certificate expirations and how often to update the cert_next_expires metric.";
      };
  
--    user = mkOption {
+-    metricsAddress = mkOption {
++    metricsAddress = lib.mkOption {
+       default = "127.0.0.1";
 -      type = types.str;
-+    user = lib.mkOption {
 +      type = lib.types.str;
-       default = "rtorrent";
-       description = ''
-         User account under which rtorrent runs.
+       description = "The address for the Prometheus HTTP endpoint.";
+     };
+ 
+-    metricsPort = mkOption {
++    metricsPort = lib.mkOption {
+       default = 9488;
+-      type = types.ints.u16;
++      type = lib.types.ints.u16;
+       description = "The port for the Prometheus HTTP endpoint.";
+     };
+ 
+-    specs = mkOption {
++    specs = lib.mkOption {
+       default = { };
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           exampleCert =
+           let
+@@ -119,17 +116,17 @@ in
+         }
+       '';
+       type =
+-        with types;
++        with lib.types;
+         attrsOf (
+           either path (submodule {
+             options = {
+-              service = mkOption {
++              service = lib.mkOption {
+                 type = nullOr str;
+                 default = null;
+                 description = "The service on which to perform \<action\> after fetching.";
+               };
+ 
+-              action = mkOption {
++              action = lib.mkOption {
+                 type = addCheck str (
+                   x:
+                   cfg.svcManager == "command"
+@@ -144,22 +141,22 @@ in
+               };
+ 
+               # These ought all to be specified according to certmgr spec def.
+-              authority = mkOption {
++              authority = lib.mkOption {
+                 type = attrs;
+                 description = "certmgr spec authority object.";
+               };
+ 
+-              certificate = mkOption {
++              certificate = lib.mkOption {
+                 type = nullOr attrs;
+                 description = "certmgr spec certificate object.";
+               };
+ 
+-              private_key = mkOption {
++              private_key = lib.mkOption {
+                 type = nullOr attrs;
+                 description = "certmgr spec private_key object.";
+               };
+ 
+-              request = mkOption {
++              request = lib.mkOption {
+                 type = nullOr attrs;
+                 description = "certmgr spec request object.";
+               };
+@@ -173,9 +170,9 @@ in
        '';
      };
  
--    group = mkOption {
--      type = types.str;
-+    group = lib.mkOption {
-+      type = lib.types.str;
-       default = "rtorrent";
-       description = ''
-         Group under which rtorrent runs.
-       '';
-     };
+-    svcManager = mkOption {
++    svcManager = lib.mkOption {
+       default = "systemd";
+-      type = types.enum [
++      type = lib.types.enum [
+         "circus"
+         "command"
+         "dummy"
+@@ -193,7 +190,7 @@ in
  
--    package = mkPackageOption pkgs "rtorrent" { };
-+    package = lib.mkPackageOption pkgs "rtorrent" { };
- 
--    port = mkOption {
--      type = types.port;
-+    port = lib.mkOption {
-+      type = lib.types.port;
-       default = 50000;
-       description = ''
-         The rtorrent port.
-       '';
-     };
- 
--    openFirewall = mkOption {
--      type = types.bool;
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to open the firewall for the port in {option}`services.rtorrent.port`.
-       '';
-     };
- 
--    rpcSocket = mkOption {
--      type = types.str;
-+    rpcSocket = lib.mkOption {
-+      type = lib.types.str;
-       readOnly = true;
-       default = "/run/rtorrent/rpc.sock";
-       description = ''
-@@ -89,8 +86,8 @@ in
-       '';
-     };
- 
--    configText = mkOption {
--      type = types.lines;
-+    configText = lib.mkOption {
-+      type = lib.types.lines;
-       default = "";
-       description = ''
-         The content of {file}`rtorrent.rc`. The [modernized configuration template](https://rtorrent-docs.readthedocs.io/en/latest/cookbook.html#modernized-configuration-template) with the values specified in this module will be prepended using mkBefore. You can use mkForce to overwrite the config completely.
-@@ -98,13 +95,13 @@ in
-     };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+         assertion = cfg.specs != { };
+@@ -201,10 +198,10 @@ in
+       }
+       {
+         assertion =
+-          !any (hasAttrByPath [
++          !lib.any (lib.hasAttrByPath [
+             "authority"
+             "auth_key"
+-          ]) (attrValues cfg.specs);
++          ]) (lib.attrValues cfg.specs);
+         message = ''
+           Inline services.certmgr.specs are added to the Nix store rendering them world readable.
+           Specify paths as specs, if you want to use include auth_key - or use the auth_key_file option."
+@@ -214,7 +211,7 @@ in
  
--    users.groups = mkIf (cfg.group == "rtorrent") {
-+    users.groups = lib.mkIf (cfg.group == "rtorrent") {
-       rtorrent = { };
-     };
- 
--    users.users = mkIf (cfg.user == "rtorrent") {
-+    users.users = lib.mkIf (cfg.user == "rtorrent") {
-       rtorrent = {
-         group = cfg.group;
-         shell = pkgs.bashInteractive;
-@@ -114,9 +111,9 @@ in
-       };
-     };
- 
--    networking.firewall.allowedTCPPorts = mkIf (cfg.openFirewall) [ cfg.port ];
-+    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall) [ cfg.port ];
- 
--    services.rtorrent.configText = mkBefore ''
-+    services.rtorrent.configText = lib.mkBefore ''
-       # Instance layout (base paths)
-       method.insert = cfg.basedir, private|const|string, (cat,"${cfg.dataDir}/")
-       method.insert = cfg.watch,   private|const|string, (cat,(cfg.basedir),"watch/")
+     systemd.services.certmgr = {
+       description = "certmgr";
+-      path = mkIf (cfg.svcManager == "command") [ pkgs.bash ];
++      path = lib.mkIf (cfg.svcManager == "command") [ pkgs.bash ];
+       wants = [ "network-online.target" ];
+       after = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];

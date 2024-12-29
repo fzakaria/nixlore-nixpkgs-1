@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foundationdb: 7.1.32 -> 7.3.42
-Date: Sun, 29 Dec 2024 15:37:33 +0000
-Message-ID: <369145.r2524969367@nixpkgs.nixlore.dev>
-In-Reply-To: <369145@nixpkgs.nixlore.dev>
-References: <369145@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sane-frontends
+Date: Sun, 29 Dec 2024 15:40:23 +0000
+Message-ID: <369155.c2564762223@nixpkgs.nixlore.dev>
+In-Reply-To: <369155@nixpkgs.nixlore.dev>
+References: <369155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369145#pullrequestreview-2524969367
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369155#issuecomment-2564762223
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Other than the one not, diff LGTM.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+It does build when including the linked patch and setting `  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";` but I think this should be fixed upstream ideally..

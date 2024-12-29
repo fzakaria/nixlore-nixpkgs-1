@@ -1,39 +1,39 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] moarvm: 2024.06 -> 2024.12
-Date: Sun, 29 Dec 2024 23:01:15 +0000
-Message-ID: <369254.patch.ea2265ca1daf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rakudo: 2024.06 -> 2024.12
+Date: Sun, 29 Dec 2024 23:01:16 +0000
+Message-ID: <369254.patch.9cd7d43ece38@nixpkgs.nixlore.dev>
 In-Reply-To: <369254@nixpkgs.nixlore.dev>
 References: <369254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369254/commits/ea2265ca1daff73201b93f0bef0066242e7ac694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369254/commits/9cd7d43ece38fef21916d7e104b2465d22835b44
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/moarvm.nix | 4 ++--
+ pkgs/development/interpreters/rakudo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
-index 9a09ff248395..227bee72df3d 100644
---- a/pkgs/development/interpreters/rakudo/moarvm.nix
-+++ b/pkgs/development/interpreters/rakudo/moarvm.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
+index fcd29b19d91d..30bd2df22fee 100644
+--- a/pkgs/development/interpreters/rakudo/default.nix
++++ b/pkgs/development/interpreters/rakudo/default.nix
+@@ -12,14 +12,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "moarvm";
+   pname = "rakudo";
 -  version = "2024.06";
 +  version = "2024.12";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "moarvm";
-     repo = "moarvm";
+     owner = "rakudo";
+     repo = "rakudo";
      rev = version;
--    hash = "sha256-y+xtJ4YbzPr1168tu+148Co7Ke/iC68aOQBwTINlp2Y=";
-+    hash = "sha256-CP8zYs4y2pT2keIxqE7yFy+N9aR3fidkwRXAe5blWAo=";
+-    hash = "sha256-6XWfM7KJB+lMf/YFLaQ71DMa8owZtjjuMEyWY++CJnM=";
++    hash = "sha256-R4D+Hh3M1373MQBLX2TY8nq+so4S6DP5RM5XR+Zr95Y=";
      fetchSubmodules = true;
    };
  

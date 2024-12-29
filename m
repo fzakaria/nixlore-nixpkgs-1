@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkit: 0.18.1 -> 0.18.2
-Date: Sun, 29 Dec 2024 05:31:47 +0000
-Message-ID: <369005.patch.0eb9940f4889@nixpkgs.nixlore.dev>
-In-Reply-To: <369005@nixpkgs.nixlore.dev>
-References: <369005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add damidoug
+Date: Sun, 29 Dec 2024 05:39:33 +0000
+Message-ID: <368618.c2564620146@nixpkgs.nixlore.dev>
+In-Reply-To: <368618@nixpkgs.nixlore.dev>
+References: <368618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369005/commits/0eb9940f488930fc4805a642e072415311a07c57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368618#issuecomment-2564620146
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello,
 
-diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
-index bd8770577e7d..57226fa3b297 100644
---- a/pkgs/by-name/bu/buildkit/package.nix
-+++ b/pkgs/by-name/bu/buildkit/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "buildkit";
--  version = "0.18.1";
-+  version = "0.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${version}";
--    hash = "sha256-Rz360/cq2orr3L1hvvtftJkRqPAg1ACthU4HHiPF9PU=";
-+    hash = "sha256-VjyrW2PwJ8/36V9PnLoMzAhJW9rKyg12V2KChD10XEw=";
-   };
- 
-   vendorHash = null;
+Thank you for your request.
+
+Could you please provide some context or motivation behind your request to be added to the maintainer list? It would be helpful for us to understand how this aligns with your intentions or contributions to the project.
+
+In my opinion, it might be more effective to create a PR that demonstrates why being included in the maintainer list is relevant. For instance:
+
+- Are you planning to contribute to nixpkgs?
+- Do you intend to adopt and maintain specific packages?
+
+If your goal is to adopt packages, there's no need for a separate PR for this request. Instead, you can include a commit in a PR where it's clear which packages you'd like to maintain.
+
+Please note that this is not about discouraging new contributors, on the contrary! We value new maintainers, and some contextual information will help us streamline the process and support your contributions effectively.
+
+Thank you.

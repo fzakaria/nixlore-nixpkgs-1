@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicati: 2.0.8.1 -> 2.1.0.2
-Date: Sun, 29 Dec 2024 08:29:04 +0000
-Message-ID: <367283.c2564651822@nixpkgs.nixlore.dev>
-In-Reply-To: <367283@nixpkgs.nixlore.dev>
-References: <367283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2024-12-16 -> 0.4.0-unstable-2024-12-17
+Date: Sun, 29 Dec 2024 09:22:52 +0000
+Message-ID: <367477.merged.1735464172@nixpkgs.nixlore.dev>
+In-Reply-To: <367477@nixpkgs.nixlore.dev>
+References: <367477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283#issuecomment-2564651822
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367477
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Merged into master as 5b99f0b70026e8956bd814137030d4edb0596523.

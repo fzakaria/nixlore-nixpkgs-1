@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanosvg: 0-unstable-2023-12-30 -> 0-unstable-2024-12-19
-Date: Sun, 29 Dec 2024 20:18:43 +0000
-Message-ID: <369223.patch.642e1256a399@nixpkgs.nixlore.dev>
-In-Reply-To: <369223@nixpkgs.nixlore.dev>
-References: <369223@nixpkgs.nixlore.dev>
+Subject: Re: blink-cmp: match fuzzy finder with correct version
+Date: Sun, 29 Dec 2024 20:21:52 +0000
+Message-ID: <369219.c2564830108@nixpkgs.nixlore.dev>
+In-Reply-To: <369219@nixpkgs.nixlore.dev>
+References: <369219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369223/commits/642e1256a399acf30dbc15cbce5006f4f2d73d1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369219#issuecomment-2564830108
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nanosvg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/na/nanosvg/package.nix b/pkgs/by-name/na/nanosvg/package.nix
-index 2c0f4bbc0a66..64a6ccd0f888 100644
---- a/pkgs/by-name/na/nanosvg/package.nix
-+++ b/pkgs/by-name/na/nanosvg/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation {
-   pname = "nanosvg";
--  version = "0-unstable-2023-12-30";
-+  version = "0-unstable-2024-12-19";
- 
-   src = fetchFromGitHub {
-     owner = "memononen";
-     repo = "nanosvg";
--    rev = "93ce879dc4c04a3ef1758428ec80083c38610b1f";
--    hash = "sha256-ZtenaXJqMZr2+BxYENG1zUoQ+Qoxlxy0m/1YfJBKAFk=";
-+    rev = "ea6a6aca009422bba0dbad4c80df6e6ba0c82183";
-+    hash = "sha256-QCjfaSm1/hstVGzkJc0gFnYhnU5I3oHSCTkAVG5gTt8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This feels like it might be related to a recent update that changed how this plugin was built in nixpkgs. I can look into this later if no one gets to it soon.

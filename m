@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/52] nixos/services.flexget: remove `with lib;`
+Subject: [PATCH 45/47] nixos/boot.initrd.supportedFilesystems.xfs: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:58 +0000
-Message-ID: <369233.patch.2718eb3e96af@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.b31d79b01111@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/2718eb3e96af4c5d3895a978b0b94e2af9fb8997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/b31d79b011114570c38a63aac5517eda290e7ca9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/torrent/flexget.nix | 35 ++++++++++------------
- 1 file changed, 16 insertions(+), 19 deletions(-)
+ nixos/modules/tasks/filesystems/xfs.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/torrent/flexget.nix b/nixos/modules/services/torrent/flexget.nix
-index 35ade70d8b63..0e5d8d667676 100644
---- a/nixos/modules/services/torrent/flexget.nix
-+++ b/nixos/modules/services/torrent/flexget.nix
-@@ -4,63 +4,60 @@
+diff --git a/nixos/modules/tasks/filesystems/xfs.nix b/nixos/modules/tasks/filesystems/xfs.nix
+index 0938f677b915..f1c2971faff5 100644
+--- a/nixos/modules/tasks/filesystems/xfs.nix
++++ b/nixos/modules/tasks/filesystems/xfs.nix
+@@ -4,9 +4,6 @@
    pkgs,
    ...
  }:
@@ -28,91 +28,36 @@ index 35ade70d8b63..0e5d8d667676 100644
 -with lib;
 -
  let
-   cfg = config.services.flexget;
-   pkg = cfg.package;
-   ymlFile = pkgs.writeText "flexget.yml" ''
-     ${cfg.config}
  
--    ${optionalString cfg.systemScheduler "schedules: no"}
-+    ${lib.optionalString cfg.systemScheduler "schedules: no"}
-   '';
-   configFile = "${toString cfg.homeDir}/flexget.yml";
+   inInitrd = config.boot.initrd.supportedFilesystems.xfs or false;
+@@ -14,25 +11,25 @@ let
  in
+ 
  {
-   options = {
-     services.flexget = {
--      enable = mkEnableOption "FlexGet daemon";
-+      enable = lib.mkEnableOption "FlexGet daemon";
+-  config = mkIf (config.boot.supportedFilesystems.xfs or false) {
++  config = lib.mkIf (config.boot.supportedFilesystems.xfs or false) {
  
--      package = mkPackageOption pkgs "flexget" { };
-+      package = lib.mkPackageOption pkgs "flexget" { };
+     system.fsPackages = [ pkgs.xfsprogs.bin ];
  
--      user = mkOption {
-+      user = lib.mkOption {
-         default = "deluge";
-         example = "some_user";
--        type = types.str;
-+        type = lib.types.str;
-         description = "The user under which to run flexget.";
-       };
+-    boot.initrd.availableKernelModules = mkIf inInitrd [
++    boot.initrd.availableKernelModules = lib.mkIf inInitrd [
+       "xfs"
+       "crc32c"
+     ];
  
--      homeDir = mkOption {
-+      homeDir = lib.mkOption {
-         default = "/var/lib/deluge";
-         example = "/home/flexget";
--        type = types.path;
-+        type = lib.types.path;
-         description = "Where files live.";
-       };
+-    boot.initrd.extraUtilsCommands = mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
++    boot.initrd.extraUtilsCommands = lib.mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
+       copy_bin_and_libs ${pkgs.xfsprogs.bin}/bin/fsck.xfs
+       copy_bin_and_libs ${pkgs.xfsprogs.bin}/bin/xfs_repair
+     '';
  
--      interval = mkOption {
-+      interval = lib.mkOption {
-         default = "10m";
-         example = "1h";
--        type = types.str;
-+        type = lib.types.str;
-         description = "When to perform a {command}`flexget` run. See {command}`man 7 systemd.time` for the format.";
-       };
+     # Trick just to set 'sh' after the extraUtils nuke-refs.
+-    boot.initrd.extraUtilsCommandsTest = mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
++    boot.initrd.extraUtilsCommandsTest = lib.mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
+       sed -i -e 's,^#!.*,#!'$out/bin/sh, $out/bin/fsck.xfs
+     '';
  
--      systemScheduler = mkOption {
-+      systemScheduler = lib.mkOption {
-         default = true;
-         example = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = "When true, execute the runs via the flexget-runner.timer. If false, you have to specify the settings yourself in the YML file.";
-       };
- 
--      config = mkOption {
-+      config = lib.mkOption {
-         default = "";
--        type = types.lines;
-+        type = lib.types.lines;
-         description = "The YAML configuration for FlexGet.";
-       };
-     };
+-    boot.initrd.systemd.initrdBin = mkIf inInitrd [ pkgs.xfsprogs.bin ];
++    boot.initrd.systemd.initrdBin = lib.mkIf inInitrd [ pkgs.xfsprogs.bin ];
    };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
- 
-     environment.systemPackages = [ pkg ];
- 
-@@ -81,7 +78,7 @@ in
-         wantedBy = [ "multi-user.target" ];
-       };
- 
--      flexget-runner = mkIf cfg.systemScheduler {
-+      flexget-runner = lib.mkIf cfg.systemScheduler {
-         description = "FlexGet Runner";
-         after = [ "flexget.service" ];
-         wants = [ "flexget.service" ];
-@@ -94,7 +91,7 @@ in
-       };
-     };
- 
--    systemd.timers.flexget-runner = mkIf cfg.systemScheduler {
-+    systemd.timers.flexget-runner = lib.mkIf cfg.systemScheduler {
-       description = "Run FlexGet every ${cfg.interval}";
-       wantedBy = [ "timers.target" ];
-       timerConfig = {
+ }

@@ -1,29 +1,507 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NDI6 SDK + DistroAV obs-studio plugin
-Date: Sun, 29 Dec 2024 12:58:54 +0000
-Message-ID: <368924.rc1899126846@nixpkgs.nixlore.dev>
-In-Reply-To: <368924.patch.92c9f252eb49@nixpkgs.nixlore.dev>
-References: <368924@nixpkgs.nixlore.dev> <368924.patch.92c9f252eb49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.loguru: 0.7.2 -> 0.7.3 & cleanups
+Date: Sun, 29 Dec 2024 12:59:11 +0000
+Message-ID: <368660.c2564717273@nixpkgs.nixlore.dev>
+In-Reply-To: <368660@nixpkgs.nixlore.dev>
+References: <368660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924#discussion_r1899126846
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368660#issuecomment-2564717273
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nd/ndi-6/package.nix b/pkgs/by-name/nd/ndi-6/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "ndi-6";
-> +  version = versionJSON.version;
-> +  majorVersion = builtins.head (builtins.splitVersion version);
-> +  installerName = "Install_NDI_SDK_v${majorVersion}_Linux";
-> +
-> +  src = fetchurl {
-> +    name = "${pname}-${version}.tar.gz";
+## `nixpkgs-review` result
 
-```suggestion
-```
-The name attribute is unnecessary. If you insist on using a custom name, do not interpolate `pname` for it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368660`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 11 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- cura
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- syncall
+- syncall.dist
+
+  :x: 40 packages failed to build:
+
+- flexget
+- flexget.dist
+- mokuro
+- mokuro.dist
+- portmod
+- portmod.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.niaaml
+- python312Packages.niaaml.dist
+- python312Packages.numpy-stl
+- python312Packages.numpy-stl.dist
+- python312Packages.xnatpy
+- python312Packages.xnatpy.dist
+- python313Packages.awswrangler
+- python313Packages.awswrangler.dist
+- python313Packages.ciscoconfparse
+- python313Packages.ciscoconfparse.dist
+- python313Packages.fastembed
+- python313Packages.fastembed.dist
+- python313Packages.mobi
+- python313Packages.mobi.dist
+- python313Packages.niaaml
+- python313Packages.niaaml.dist
+- python313Packages.numpy-stl
+- python313Packages.numpy-stl.dist
+- python313Packages.pytablewriter
+- python313Packages.pytablewriter.dist
+- python313Packages.pytest-md-report
+- python313Packages.pytest-md-report.dist
+- python313Packages.riscof
+- python313Packages.riscof.dist
+- python313Packages.riscv-isac
+- python313Packages.riscv-isac.dist
+- python313Packages.xnatpy
+- python313Packages.xnatpy.dist
+
+  :white_check_mark: 113 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- conjure
+- conkeyscan
+- conkeyscan.dist
+- datatrove
+- datatrove.dist
+- dnsrecon
+- dnsrecon.dist
+- fichub-cli
+- fichub-cli.dist
+- gnome-frog
+- home-assistant-component-tests.aussie_broadband
+- home-assistant-component-tests.hive
+- instawow
+- instawow.dist
+- ki
+- ki.dist
+- patray
+- patray.dist
+- pentestgpt
+- pentestgpt.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- prometheus-deluge-exporter
+- prometheus-deluge-exporter.dist
+- python312Packages.aria2p
+- python312Packages.aria2p.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bubop
+- python312Packages.bubop.dist
+- python312Packages.busylight-for-humans
+- python312Packages.busylight-for-humans.dist
+- python312Packages.ciscoconfparse
+- python312Packages.ciscoconfparse.dist
+- python312Packages.gradient
+- python312Packages.gradient.dist
+- python312Packages.item-synchronizer
+- python312Packages.item-synchronizer.dist
+- python312Packages.loguru
+- python312Packages.loguru-logging-intercept
+- python312Packages.loguru-logging-intercept.dist
+- python312Packages.loguru.dist
+- python312Packages.mobi
+- python312Packages.mobi.dist
+- python312Packages.notify-py
+- python312Packages.notify-py.dist
+- python312Packages.pinecone-client
+- python312Packages.pinecone-client.dist
+- python312Packages.progressbar2
+- python312Packages.progressbar2.dist
+- python312Packages.pyaussiebb
+- python312Packages.pyaussiebb.dist
+- python312Packages.pyhiveapi
+- python312Packages.pyhiveapi.dist
+- python312Packages.pyosohotwaterapi
+- python312Packages.pyosohotwaterapi.dist
+- python312Packages.pytablewriter
+- python312Packages.pytablewriter.dist
+- python312Packages.pytest-md-report
+- python312Packages.pytest-md-report.dist
+- python312Packages.python-fx
+- python312Packages.python-fx.dist
+- python312Packages.python-utils
+- python312Packages.python-utils.dist
+- python312Packages.qiling
+- python312Packages.qiling.dist
+- python312Packages.riscof
+- python312Packages.riscof.dist
+- python312Packages.riscv-isac
+- python312Packages.riscv-isac.dist
+- python312Packages.streamcontroller-plugin-tools
+- python312Packages.streamcontroller-plugin-tools.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python313Packages.aria2p
+- python313Packages.aria2p.dist
+- python313Packages.bubop
+- python313Packages.bubop.dist
+- python313Packages.item-synchronizer
+- python313Packages.item-synchronizer.dist
+- python313Packages.loguru
+- python313Packages.loguru-logging-intercept
+- python313Packages.loguru-logging-intercept.dist
+- python313Packages.loguru.dist
+- python313Packages.notify-py
+- python313Packages.notify-py.dist
+- python313Packages.pinecone-client
+- python313Packages.pinecone-client.dist
+- python313Packages.progressbar2
+- python313Packages.progressbar2.dist
+- python313Packages.pyaussiebb
+- python313Packages.pyaussiebb.dist
+- python313Packages.pyhiveapi
+- python313Packages.pyhiveapi.dist
+- python313Packages.pyosohotwaterapi
+- python313Packages.pyosohotwaterapi.dist
+- python313Packages.python-utils
+- python313Packages.python-utils.dist
+- python313Packages.streamcontroller-plugin-tools
+- python313Packages.streamcontroller-plugin-tools.dist
+- python313Packages.toggl-cli
+- python313Packages.toggl-cli.dist
+- resonance
+- streamcontroller
+- trueseeing
+- trueseeing.dist
+- twitch-chat-downloader
+- twitch-chat-downloader.dist
+- varia
+- wapiti
+- wapiti.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- ki
+- ki.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- syncall
+- syncall.dist
+
+  :x: 46 packages failed to build:
+
+- flexget
+- flexget.dist
+- mokuro
+- mokuro.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.niaaml
+- python312Packages.niaaml.dist
+- python312Packages.numpy-stl
+- python312Packages.numpy-stl.dist
+- python312Packages.xnatpy
+- python312Packages.xnatpy.dist
+- python313Packages.awswrangler
+- python313Packages.awswrangler.dist
+- python313Packages.ciscoconfparse
+- python313Packages.ciscoconfparse.dist
+- python313Packages.fastembed
+- python313Packages.fastembed.dist
+- python313Packages.mobi
+- python313Packages.mobi.dist
+- python313Packages.niaaml
+- python313Packages.niaaml.dist
+- python313Packages.numpy-stl
+- python313Packages.numpy-stl.dist
+- python313Packages.progressbar2
+- python313Packages.progressbar2.dist
+- python313Packages.pytablewriter
+- python313Packages.pytablewriter.dist
+- python313Packages.pytest-md-report
+- python313Packages.pytest-md-report.dist
+- python313Packages.python-utils
+- python313Packages.python-utils.dist
+- python313Packages.riscof
+- python313Packages.riscof.dist
+- python313Packages.riscv-isac
+- python313Packages.riscv-isac.dist
+- python313Packages.xnatpy
+- python313Packages.xnatpy.dist
+- wapiti
+- wapiti.dist
+
+  :white_check_mark: 85 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- conjure
+- conkeyscan
+- conkeyscan.dist
+- datatrove
+- datatrove.dist
+- dnsrecon
+- dnsrecon.dist
+- fichub-cli
+- fichub-cli.dist
+- instawow
+- instawow.dist
+- pentestgpt
+- pentestgpt.dist
+- prometheus-deluge-exporter
+- prometheus-deluge-exporter.dist
+- python312Packages.bubop
+- python312Packages.bubop.dist
+- python312Packages.busylight-for-humans
+- python312Packages.busylight-for-humans.dist
+- python312Packages.ciscoconfparse
+- python312Packages.ciscoconfparse.dist
+- python312Packages.gradient
+- python312Packages.gradient.dist
+- python312Packages.item-synchronizer
+- python312Packages.item-synchronizer.dist
+- python312Packages.loguru
+- python312Packages.loguru-logging-intercept
+- python312Packages.loguru-logging-intercept.dist
+- python312Packages.loguru.dist
+- python312Packages.mobi
+- python312Packages.mobi.dist
+- python312Packages.notify-py
+- python312Packages.notify-py.dist
+- python312Packages.pinecone-client
+- python312Packages.pinecone-client.dist
+- python312Packages.progressbar2
+- python312Packages.progressbar2.dist
+- python312Packages.pyaussiebb
+- python312Packages.pyaussiebb.dist
+- python312Packages.pyhiveapi
+- python312Packages.pyhiveapi.dist
+- python312Packages.pyosohotwaterapi
+- python312Packages.pyosohotwaterapi.dist
+- python312Packages.pytablewriter
+- python312Packages.pytablewriter.dist
+- python312Packages.pytest-md-report
+- python312Packages.pytest-md-report.dist
+- python312Packages.python-fx
+- python312Packages.python-fx.dist
+- python312Packages.python-utils
+- python312Packages.python-utils.dist
+- python312Packages.qiling
+- python312Packages.qiling.dist
+- python312Packages.riscof
+- python312Packages.riscof.dist
+- python312Packages.riscv-isac
+- python312Packages.riscv-isac.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python313Packages.bubop
+- python313Packages.bubop.dist
+- python313Packages.item-synchronizer
+- python313Packages.item-synchronizer.dist
+- python313Packages.loguru
+- python313Packages.loguru-logging-intercept
+- python313Packages.loguru-logging-intercept.dist
+- python313Packages.loguru.dist
+- python313Packages.notify-py
+- python313Packages.notify-py.dist
+- python313Packages.pinecone-client
+- python313Packages.pinecone-client.dist
+- python313Packages.pyaussiebb
+- python313Packages.pyaussiebb.dist
+- python313Packages.pyhiveapi
+- python313Packages.pyhiveapi.dist
+- python313Packages.pyosohotwaterapi
+- python313Packages.pyosohotwaterapi.dist
+- python313Packages.toggl-cli
+- python313Packages.toggl-cli.dist
+- trueseeing
+- trueseeing.dist
+- twitch-chat-downloader
+- twitch-chat-downloader.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- ki
+- ki.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- syncall
+- syncall.dist
+
+  :x: 44 packages failed to build:
+
+- flexget
+- flexget.dist
+- mokuro
+- mokuro.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.niaaml
+- python312Packages.niaaml.dist
+- python312Packages.numpy-stl
+- python312Packages.numpy-stl.dist
+- python312Packages.xnatpy
+- python312Packages.xnatpy.dist
+- python313Packages.awswrangler
+- python313Packages.awswrangler.dist
+- python313Packages.ciscoconfparse
+- python313Packages.ciscoconfparse.dist
+- python313Packages.fastembed
+- python313Packages.fastembed.dist
+- python313Packages.mobi
+- python313Packages.mobi.dist
+- python313Packages.niaaml
+- python313Packages.niaaml.dist
+- python313Packages.numpy-stl
+- python313Packages.numpy-stl.dist
+- python313Packages.progressbar2
+- python313Packages.progressbar2.dist
+- python313Packages.pytablewriter
+- python313Packages.pytablewriter.dist
+- python313Packages.pytest-md-report
+- python313Packages.pytest-md-report.dist
+- python313Packages.python-utils
+- python313Packages.python-utils.dist
+- python313Packages.riscof
+- python313Packages.riscof.dist
+- python313Packages.riscv-isac
+- python313Packages.riscv-isac.dist
+- python313Packages.xnatpy
+- python313Packages.xnatpy.dist
+
+  :white_check_mark: 89 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- conjure
+- conkeyscan
+- conkeyscan.dist
+- datatrove
+- datatrove.dist
+- dnsrecon
+- dnsrecon.dist
+- fichub-cli
+- fichub-cli.dist
+- instawow
+- instawow.dist
+- pentestgpt
+- pentestgpt.dist
+- prometheus-deluge-exporter
+- prometheus-deluge-exporter.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bubop
+- python312Packages.bubop.dist
+- python312Packages.busylight-for-humans
+- python312Packages.busylight-for-humans.dist
+- python312Packages.ciscoconfparse
+- python312Packages.ciscoconfparse.dist
+- python312Packages.gradient
+- python312Packages.gradient.dist
+- python312Packages.item-synchronizer
+- python312Packages.item-synchronizer.dist
+- python312Packages.loguru
+- python312Packages.loguru-logging-intercept
+- python312Packages.loguru-logging-intercept.dist
+- python312Packages.loguru.dist
+- python312Packages.mobi
+- python312Packages.mobi.dist
+- python312Packages.notify-py
+- python312Packages.notify-py.dist
+- python312Packages.pinecone-client
+- python312Packages.pinecone-client.dist
+- python312Packages.progressbar2
+- python312Packages.progressbar2.dist
+- python312Packages.pyaussiebb
+- python312Packages.pyaussiebb.dist
+- python312Packages.pyhiveapi
+- python312Packages.pyhiveapi.dist
+- python312Packages.pyosohotwaterapi
+- python312Packages.pyosohotwaterapi.dist
+- python312Packages.pytablewriter
+- python312Packages.pytablewriter.dist
+- python312Packages.pytest-md-report
+- python312Packages.pytest-md-report.dist
+- python312Packages.python-fx
+- python312Packages.python-fx.dist
+- python312Packages.python-utils
+- python312Packages.python-utils.dist
+- python312Packages.qiling
+- python312Packages.qiling.dist
+- python312Packages.riscof
+- python312Packages.riscof.dist
+- python312Packages.riscv-isac
+- python312Packages.riscv-isac.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python313Packages.bubop
+- python313Packages.bubop.dist
+- python313Packages.item-synchronizer
+- python313Packages.item-synchronizer.dist
+- python313Packages.loguru
+- python313Packages.loguru-logging-intercept
+- python313Packages.loguru-logging-intercept.dist
+- python313Packages.loguru.dist
+- python313Packages.notify-py
+- python313Packages.notify-py.dist
+- python313Packages.pinecone-client
+- python313Packages.pinecone-client.dist
+- python313Packages.pyaussiebb
+- python313Packages.pyaussiebb.dist
+- python313Packages.pyhiveapi
+- python313Packages.pyhiveapi.dist
+- python313Packages.pyosohotwaterapi
+- python313Packages.pyosohotwaterapi.dist
+- python313Packages.toggl-cli
+- python313Packages.toggl-cli.dist
+- trueseeing
+- trueseeing.dist
+- twitch-chat-downloader
+- twitch-chat-downloader.dist
+- wapiti
+- wapiti.dist

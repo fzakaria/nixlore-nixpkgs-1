@@ -1,22 +1,19 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] foundationdb: 7.1.32 -> 7.3.42
-Date: Sun, 29 Dec 2024 15:37:04 +0000
-Message-ID: <369145.rc1899152332@nixpkgs.nixlore.dev>
-In-Reply-To: <369145.patch.c1f8b214cc4a@nixpkgs.nixlore.dev>
-References: <369145@nixpkgs.nixlore.dev> <369145.patch.c1f8b214cc4a@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 15:37:33 +0000
+Message-ID: <369145.r2524969367@nixpkgs.nixlore.dev>
+In-Reply-To: <369145@nixpkgs.nixlore.dev>
+References: <369145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369145#discussion_r1899152332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369145#pullrequestreview-2524969367
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4903,7 +4903,7 @@ self: super: with self; {
->  
->    formulaic = callPackage ../development/python-modules/formulaic { };
->  
-> -  foundationdb71 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb71; };
+Approved.
 
-This seems to be missing a throw alias?
+Other than the one not, diff LGTM.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

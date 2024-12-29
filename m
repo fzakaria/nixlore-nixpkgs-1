@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-theme-admin: 1.2.0 -> 1.4.4
-Date: Sun, 29 Dec 2024 13:39:31 +0000
-Message-ID: <368563.c2564729083@nixpkgs.nixlore.dev>
-In-Reply-To: <368563@nixpkgs.nixlore.dev>
-References: <368563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: 7.12.0 -> 7.14.1
+Date: Sun, 29 Dec 2024 13:39:37 +0000
+Message-ID: <368999.c2564729107@nixpkgs.nixlore.dev>
+In-Reply-To: <368999@nixpkgs.nixlore.dev>
+References: <368999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368563#issuecomment-2564729083
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368999#issuecomment-2564729107
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 368563`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nezha-theme-admin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nezha-theme-admin
+Command: `nixpkgs-review pr 368999`
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- nezha-theme-admin
+- alt-tab-macos
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- nezha-theme-admin
+- alt-tab-macos

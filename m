@@ -1,35 +1,65 @@
-From: "yadokani389" <yadokani389@gmail.com>
+From: "Gashmob" <Gashmob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weylus: fix build on gcc14
-Date: Sun, 29 Dec 2024 16:01:48 +0000
-Message-ID: <369166.patch.910e728fb859@nixpkgs.nixlore.dev>
-In-Reply-To: <369166@nixpkgs.nixlore.dev>
-References: <369166@nixpkgs.nixlore.dev>
+Subject: `rpmbuild` executable from `rpm` package has insuficient permissions
+Date: Sun, 29 Dec 2024 16:02:04 +0000
+Message-ID: <369167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369166/commits/910e728fb859f782c7d0a32d436861b0d3510228
-X-GitHub-Login: yadokani389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369167
+X-GitHub-Login: Gashmob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/weylus/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Describe the bug
 
-diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
-index 264f34a8fe42..3aa61ec06d30 100644
---- a/pkgs/applications/graphics/weylus/default.nix
-+++ b/pkgs/applications/graphics/weylus/default.nix
-@@ -104,6 +104,12 @@ rustPlatform.buildRustPackage rec {
-     install -vDm755 weylus.desktop $out/share/applications/weylus.desktop
-   '';
- 
-+  env = {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-incompatible-pointer-types"
-+    ];
-+  };
-+
-   meta = with lib; {
-     broken = stdenv.hostPlatform.isDarwin;
-     description = "Use your tablet as graphic tablet/touch screen on your computer";
+In a C++ project with dependencies managed with nix, I use CPack to generate a rpm package. I recently updated the pin and it seems that `rpmbuild` can no longer generate the package due to denied permission:
+```
+error: cannot open Packages database in /nix/store/3vnbv7x3prznh4k61lq2vdnsyfyrncq4-rpm-4.20.0/var/lib/rpm
+error: Unable to open temp file: Permission denied
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Clone the repository https://github.com/Fil-Language/filc and checkout on branch `54-update-dependencies`
+2. run `nix-shell --run 'build_rpm_package'`
+
+## Expected behavior
+
+On branch master (old pin) it works when running `nix-shell --run 'bin/build_rpm_package.sh'`
+
+## Screenshots
+
+## Additional context
+
+I fixed the problem by using the pin I used before, details in this commit https://github.com/Fil-Language/filc/commit/cb51bf03a0d9ce56d548e4969f1c314b572c0e04
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-51-generic, Linux Mint, 22 (Wilma), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+## Notify maintainers
+
+@copumpkin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+Edit: add details in additional context
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369167

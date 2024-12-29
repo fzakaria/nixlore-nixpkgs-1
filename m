@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfreeze: 0-unstable-2024-09-20 -> 0-unstable-2024-12-26
-Date: Sun, 29 Dec 2024 15:20:17 +0000
-Message-ID: <368740.merged.1735485617@nixpkgs.nixlore.dev>
-In-Reply-To: <368740@nixpkgs.nixlore.dev>
-References: <368740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.38.0 -> 0.38.1
+Date: Sun, 29 Dec 2024 15:20:41 +0000
+Message-ID: <368580.c2564756642@nixpkgs.nixlore.dev>
+In-Reply-To: <368580@nixpkgs.nixlore.dev>
+References: <368580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368740
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368580#issuecomment-2564756642
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a00a8bcb7b9b9e3b31e5d9281af1853547e0116.
+@Lalit64 due to an extensive suite of tests etc., it takes PRs about 3 days to get to nixpkgs-unstable. The latest commit on that branch is 3 days old: https://github.com/NixOS/nixpkgs/tree/nixpkgs-unstable

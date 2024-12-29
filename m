@@ -1,47 +1,41 @@
-From: "tleydxdy" <tleydxdy@users.noreply.github.com>
+From: "tleydxdy" <shironeko.github@tesaguri.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootRock64: ship SPI binary
-Date: Sun, 29 Dec 2024 21:59:47 +0000
-Message-ID: <369243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootRock64: ship SPI binary
+Date: Sun, 29 Dec 2024 21:59:48 +0000
+Message-ID: <369243.patch.051c83b7b783@nixpkgs.nixlore.dev>
+In-Reply-To: <369243@nixpkgs.nixlore.dev>
+References: <369243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369243/commits/051c83b7b783abfba3738fb7b4dd2f20a2e47939
 X-GitHub-Login: tleydxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rock64 comes with on-board SPI flash that can be used to set up EFI boot. Upstream u-boot support this config, just need to ship the spi binary.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Rock64 comes with on-board SPI flash that can be used to set up EFI
+boot. Upstream u-boot support this config, just need to ship the spi
+binary.
 ---
+ pkgs/misc/uboot/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369243
-base-commit: 2935230aa7f64b8d4e87d7738ddaa4e0eee171b7
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 65ba960a2089..afdc662ad05e 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -735,6 +735,7 @@ in
+       "u-boot.itb"
+       "idbloader.img"
+       "u-boot-rockchip.bin"
++      "u-boot-rockchip-spi.bin"
+     ];
+   };
+ 
+@@ -756,6 +757,7 @@ in
+       "u-boot.itb"
+       "idbloader.img"
+       "u-boot-rockchip.bin"
++      "u-boot-rockchip-spi.bin"
+     ];
+   };
+ 

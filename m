@@ -1,17 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable fixed derviation in bazel projects (w/ bzlmod)
-Date: Sun, 29 Dec 2024 15:23:48 +0000
-Message-ID: <369091.c2564757798@nixpkgs.nixlore.dev>
-In-Reply-To: <369091@nixpkgs.nixlore.dev>
-References: <369091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.11.3 -> 5.13.4
+Date: Sun, 29 Dec 2024 16:05:05 +0000
+Message-ID: <369066.r2524973401@nixpkgs.nixlore.dev>
+In-Reply-To: <369066@nixpkgs.nixlore.dev>
+References: <369066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369091#issuecomment-2564757798
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369066#pullrequestreview-2524973401
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Case in point: `nix-build -A bant` is broken in current nixpkgs head again...
+Approved.
 
-I am also at #38c3 if someone can help figuring out how to get this resolved.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

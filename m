@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {luaPackages,vimPlugins}: update on 2024-12-28
-Date: Sun, 29 Dec 2024 21:43:42 +0000
-Message-ID: <368843.c2564845635@nixpkgs.nixlore.dev>
-In-Reply-To: <368843@nixpkgs.nixlore.dev>
-References: <368843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] flet-client-flutter: 0.24.1 -> 0.25.2
+Date: Sun, 29 Dec 2024 21:50:39 +0000
+Message-ID: <368599.rc1899198009@nixpkgs.nixlore.dev>
+In-Reply-To: <368599.rc1899189316@nixpkgs.nixlore.dev>
+References: <368599@nixpkgs.nixlore.dev> <368599.rc1899189316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368843#issuecomment-2564845635
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599#discussion_r1899198009
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need to split it out of nixpkgs.  But a possible thing to consider is that not everything would get built by Hydra.  (or the majority would go through staging)
+> diff --git a/pkgs/by-name/fl/flet-client-flutter/package.nix b/pkgs/by-name/fl/flet-client-flutter/package.nix
+> @@ -14,17 +14,18 @@
+> [...]
+>    pname = "flet-client-flutter";
+> -  version = "0.24.1";
+> +  version = "0.25.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "flet-dev";
+>      repo = "flet";
+>      rev = "v${version}";
+
+Done

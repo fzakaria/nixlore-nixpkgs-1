@@ -1,16 +1,15 @@
-From: "globule655" <globule655@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NDI6 SDK + DistroAV obs-studio plugin
-Date: Sun, 29 Dec 2024 16:09:54 +0000
-Message-ID: <368924.c2564769910@nixpkgs.nixlore.dev>
-In-Reply-To: <368924@nixpkgs.nixlore.dev>
-References: <368924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] aw-qt: fix build
+Date: Sun, 29 Dec 2024 16:10:34 +0000
+Message-ID: <368560.merged.1735488634@nixpkgs.nixlore.dev>
+In-Reply-To: <368560@nixpkgs.nixlore.dev>
+References: <368560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924#issuecomment-2564769910
-X-GitHub-Login: globule655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368560
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just changed a little thing with the substitueInPlace command.
-After thinking about it I thought it best to use --replace-fail as the plugin won't work if no changes are made by the command
+Merged into release-24.11 as fc5e37350f0cabbbd71c996717e9e5805a954bb3.

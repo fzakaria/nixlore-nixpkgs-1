@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jzacsh" <jzacsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] complgen: 0.1.8 -> 0.3.0
-Date: Sun, 29 Dec 2024 04:50:36 +0000
-Message-ID: <369000.patch.a919ba877b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <369000@nixpkgs.nixlore.dev>
-References: <369000@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: breakpad: src/common/module.cc:194:52: error: 'find_if' is not a member of 'std'
+Date: Sun, 29 Dec 2024 04:51:11 +0000
+Message-ID: <368994.c2564612566@nixpkgs.nixlore.dev>
+In-Reply-To: <368994@nixpkgs.nixlore.dev>
+References: <368994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369000/commits/a919ba877b8c2a7edb51c8042e6a76ac32d1f79c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368994#issuecomment-2564612566
+X-GitHub-Login: jzacsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/complgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> [edit] or not. it is at the latest tag: https://chromium.googlesource.com/breakpad/breakpad
 
-diff --git a/pkgs/by-name/co/complgen/package.nix b/pkgs/by-name/co/complgen/package.nix
-index aab5659855a1..04a46666ea69 100644
---- a/pkgs/by-name/co/complgen/package.nix
-+++ b/pkgs/by-name/co/complgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "complgen";
--  version = "0.1.8";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "adaszko";
-     repo = "complgen";
-     rev = "v${version}";
--    hash = "sha256-pcMyI9jK5yyqZ7OlzDuG+9bK9QdZvXAxm4QS9awyqXk=";
-+    hash = "sha256-spyRH3zzuuGZeQ8iFTa+hc/b4nYSiNIMOEWmc8+jJO0=";
-   };
- 
--  cargoHash = "sha256-gZoK0EuULoZ5D6YPrjmn0Cv1Wu9t9xzJhP6/3OrBHeY=";
-+  cargoHash = "sha256-ru6rqHqKXFMQUrYmxNHfobLRgx5ij7UvHzXwsaqciZU=";
- 
-   meta = with lib; {
-     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
+oy, good catch. Yeah... if I'm understanding that page right then `v2023.06.01` is the  latest tag (which [indeed nixpackage seems to be at too](https://github.com/NixOS/nixpkgs/blob/cf802984d6b41ea45044455724d5835a4f5fcf81/pkgs/by-name/br/breakpad/package.nix#L17)), which I think just means the breakpad team's tagging-process stopped/broke 18 months ago.

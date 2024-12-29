@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperrogue: 13.0v -> 13.0w
-Date: Sun, 29 Dec 2024 15:57:02 +0000
-Message-ID: <367624.c2564766365@nixpkgs.nixlore.dev>
-In-Reply-To: <367624@nixpkgs.nixlore.dev>
-References: <367624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] xpra: fix xpraWithNvenc build
+Date: Sun, 29 Dec 2024 15:57:19 +0000
+Message-ID: <367573.c2564766427@nixpkgs.nixlore.dev>
+In-Reply-To: <367573@nixpkgs.nixlore.dev>
+References: <367573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367624#issuecomment-2564766365
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367573#issuecomment-2564766427
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 367624`
+Command: `nixpkgs-review pr 367573`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- hyperrogue
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hyperrogue
+- run-scaled
+- xpra
+- xpra.dist
+- xpraWithNvenc
+- xpraWithNvenc.dist

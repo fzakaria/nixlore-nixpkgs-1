@@ -1,15 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: saned network daemon non-functional with USB scanner
-Date: Sat, 28 Dec 2024 09:08:00 +0000
-Message-ID: <361981.closed.1735376880@nixpkgs.nixlore.dev>
-In-Reply-To: <361981@nixpkgs.nixlore.dev>
-References: <361981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] houdini: 20.5.370 -> 20.5.445
+Date: Sun, 29 Dec 2024 16:48:10 +0000
+Message-ID: <361799.c2564779101@nixpkgs.nixlore.dev>
+In-Reply-To: <361799@nixpkgs.nixlore.dev>
+References: <361799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361981
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361799#issuecomment-2564779101
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361799`

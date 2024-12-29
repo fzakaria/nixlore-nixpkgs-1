@@ -1,40 +1,31 @@
-From: "pfassina" <pfassina@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.patool
-Date: Sun, 29 Dec 2024 02:20:19 +0000
-Message-ID: <367772.c2564588478@nixpkgs.nixlore.dev>
-In-Reply-To: <367772@nixpkgs.nixlore.dev>
-References: <367772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsjtz: init at 2.7.0-rc7-1.43
+Date: Sun, 29 Dec 2024 06:06:25 +0000
+Message-ID: <367971.rc1899068813@nixpkgs.nixlore.dev>
+In-Reply-To: <367971.patch.b3a9b074bd7d@nixpkgs.nixlore.dev>
+References: <367971@nixpkgs.nixlore.dev> <367971.patch.b3a9b074bd7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367772#issuecomment-2564588478
-X-GitHub-Login: pfassina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367971#discussion_r1899068813
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same here:
+> diff --git a/pkgs/by-name/ws/wsjtz/package.nix b/pkgs/by-name/ws/wsjtz/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +}:
+> +
+> +wsjtx.overrideAttrs (old: rec {
+> +  pname = "wsjtz";
+> +  version = "2.7.0-rc7-1.43";
+> +
+> +  src = fetchzip {
+> +    url = "https://psychz.dl.sourceforge.net/project/wsjt-z/Source/${pname}-${version}.zip";
 
-```
-nix on  master [⇡] 
-➜ fastfetch
-          ▗▄▄▄       ▗▄▄▄▄    ▄▄▄▖             OS: NixOS 25.05.20241219.d70bd19 (Warbler) x86_64
-          ▜███▙       ▜███▙  ▟███▛             Kernel: Linux 6.12.2-zen1
-           ▜███▙       ▜███▙▟███▛              Bios (UEFI): 3.06 (5.35)
-            ▜███▙       ▜██████▛               Uptime: 4 days, 9 hours, 1 min
-     ▟█████████████████▙ ▜████▛     ▟▙
-    ▟███████████████████▙ ▜███▙    ▟██▙        CPU: AMD Ryzen 7 7800X3D (16) @ 5.05 GHz
-           ▄▄▄▄▖           ▜███▙  ▟███▛        GPU 1: AMD Radeon RX 7900 XT [Discrete]
-          ▟███▛             ▜██▛ ▟███▛         GPU 2: AMD Raphael [Integrated]
-         ▟███▛               ▜▛ ▟███▛          Memory: 4.96 GiB / 30.44 GiB (16%)
-▟███████████▛                  ▟██████████▙    Disk (/): 294.85 GiB / 882.32 GiB (33%) - ext4
-▜██████████▛                  ▟███████████▛    Swap: 1.25 MiB / 33.53 GiB (0%)
-      ▟███▛ ▟▙               ▟███▛             Display (DELL U3223QE): 3840x2160 @ 60 Hz in 32" [External]
-     ▟███▛ ▟██▙             ▟███▛
-    ▟███▛  ▜███▙           ▝▀▀▀▀               WM: Hyprland (Wayland)
-    ▜██▛    ▜███▙ ▜██████████████████▛         Shell: nushell 0.100.0
-     ▜▛     ▟████▙ ▜████████████████▛          Packages: 1543 (nix-system), 1561 (nix-user)
-           ▟██████▙       ▜███▙
-          ▟███▛▜███▙       ▜███▙                                       
-         ▟███▛  ▜███▙       ▜███▙                                      
-         ▝▀▀▀    ▀▀▀▀▘       ▀▀▀▘
-```
+Please don't use this.
+
+Using `pname` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21

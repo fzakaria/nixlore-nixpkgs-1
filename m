@@ -1,52 +1,49 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unstable fixed derviation in bazel projects (w/ bzlmod)
-Date: Sun, 29 Dec 2024 11:53:08 +0000
-Message-ID: <369091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport 368702 to release 24.11] koboldcpp: 1.79.1 -> 1.81
+Date: Sun, 29 Dec 2024 11:55:30 +0000
+Message-ID: <369092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369091
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369092
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/bazel 
+Backports:
+#366837
+#368702
 
-I am maintaining a few projects that whose fixed derivation hashes
-sometimes change and have to be adapted; here a few recent PRs to fix these:
+## Things done
 
-For [bant](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ba/bant/package.nix), PR's that were fixing the hash 
-https://github.com/NixOS/nixpkgs/pull/364432
-https://github.com/NixOS/nixpkgs/pull/356601
-https://github.com/NixOS/nixpkgs/pull/350381
-https://github.com/NixOS/nixpkgs/pull/341609
-
-for [Perf data converter](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pe/perf_data_converter/package.nix) PRs
-https://github.com/NixOS/nixpkgs/pull/367215
-https://github.com/NixOS/nixpkgs/pull/356599
-
-The problem seems to arise due to bazel baking in some system-specfic paths
-into the derivation; typically I see references to openjdk inclues, such as the
-following error:
-
-```
-ERROR: /build/output/external/googletest~1.14.0.bcr.1/BUILD.bazel:80:11: Compiling googlemock/src/gmock.cc failed: The include path '/nix/store/f042x32jfm94d3cgaga8d6xl8vy6sg46-openjdk-21.0.5+11/include' references a path outside of the execution root.
-```
-
-.. or
-
-```
-> ERROR: /build/output/external/abseil-cpp~20240116.1/absl/flags/BUILD.bazel:116:11: Compiling absl/flags/internal/commandlineflag.cc failed: The include path '/nix/store/f042x32jfm94d3cgaga8d6xl8vy6sg46-openjdk-21.0.5+11/include' references a path outside of the execution root.
-> ERROR: /build/output/external/abseil-cpp~20240116.1/absl/base/BUILD.bazel:60:11: Compiling absl/base/log_severity.cc [for tool] failed: The include path '/nix/store/f042x32jfm94d3cgaga8d6xl8vy6sg46-openjdk-21.0.5+11/include' references a path outside of the execution root.
-> ERROR: /build/source/src/quipper/BUILD:243:11: Compiling src/quipper/address_mapper.cc failed: The include path '/nix/store/f042x32jfm94d3cgaga8d6xl8vy6sg46-openjdk-21.0.5+11/include' references a path outside of the execution root.
-> ERROR: /build/source/src/quipper/BUILD:98:11: Compiling src/quipper/base/logging.cc failed: The include path '/nix/store/f042x32jfm94d3cgaga8d6xl8vy6sg46-openjdk-21.0.5+11/include' references a path outside of the execution root.
-```
-
-The packages in question use bzlmod exclucisvely (so they also use a [central registry as input](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ba/bant/package.nix#L13). So maybe it is only happening with derviations coming out of bzlmod ?
-
-I suspect whenever the JDK changes, a fixed derivation picking up the new environment changes; maybe paths that refer to `/nix/store/..`. paths have to be patched out of that fixed derivation ?
-
-I noticed https://github.com/NixOS/nixpkgs/pull/362195 - is this maybe solving a releated issue @boltzmannrain ?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369091
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369092
+base-commit: 73970c9a59c3033bb4d33f01acf4575dabd91142

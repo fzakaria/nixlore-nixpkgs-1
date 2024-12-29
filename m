@@ -1,15 +1,28 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ord: 0.22.0 -> 0.22.1
-Date: Sun, 29 Dec 2024 14:51:25 +0000
-Message-ID: <369057.c2564748145@nixpkgs.nixlore.dev>
-In-Reply-To: <369057@nixpkgs.nixlore.dev>
-References: <369057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geographiclib: 2.4 -> 2.5
+Date: Sun, 29 Dec 2024 14:59:36 +0000
+Message-ID: <369112.c2564750339@nixpkgs.nixlore.dev>
+In-Reply-To: <369112@nixpkgs.nixlore.dev>
+References: <369112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369057#issuecomment-2564748145
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369112#issuecomment-2564750339
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369112`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- geographiclib
+- geographiclib.dev
+- geographiclib.doc

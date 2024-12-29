@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.equinox: 0.11.10 -> 0.11.11
-Date: Sun, 29 Dec 2024 15:12:06 +0000
-Message-ID: <367895.c2564754059@nixpkgs.nixlore.dev>
-In-Reply-To: <367895@nixpkgs.nixlore.dev>
-References: <367895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] zabbix60: 6.0.26 -> 6.0.36, zabbix64: 6.4.15 -> 6.4.20
+Date: Sun, 29 Dec 2024 15:39:50 +0000
+Message-ID: <367600.c2564762098@nixpkgs.nixlore.dev>
+In-Reply-To: <367600@nixpkgs.nixlore.dev>
+References: <367600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367895#issuecomment-2564754059
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367600#issuecomment-2564762098
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,76 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 367895`
+Command: `nixpkgs-review pr 367600`
 
 ---
 ### `x86_64-linux`
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 16 packages built:
 
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python313Packages.equinox
-- python313Packages.equinox.dist
-- python313Packages.lineax
-- python313Packages.lineax.dist
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-
----
-### `aarch64-linux`
-
-  :x: 8 packages failed to build:
-
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python313Packages.equinox
-- python313Packages.equinox.dist
-- python313Packages.lineax
-- python313Packages.lineax.dist
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
+- zabbix.agent (zabbix60.agent)
+- zabbix.agent2 (zabbix60.agent2)
+- zabbix.proxy-mysql (zabbix60.proxy-mysql)
+- zabbix.proxy-pgsql (zabbix60.proxy-pgsql)
+- zabbix.proxy-sqlite (zabbix60.proxy-sqlite)
+- zabbix.server (zabbix.server-pgsql ,zabbix60.server ,zabbix60.server-pgsql)
+- zabbix.server-mysql (zabbix60.server-mysql)
+- zabbix.web (zabbix60.web)
+- zabbix64.agent
+- zabbix64.agent2
+- zabbix64.proxy-mysql
+- zabbix64.proxy-pgsql
+- zabbix64.proxy-sqlite
+- zabbix64.server (zabbix64.server-pgsql)
+- zabbix64.server-mysql
+- zabbix64.web

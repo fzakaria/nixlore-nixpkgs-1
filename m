@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: fix STEP importer library not found
-Date: Sun, 29 Dec 2024 17:44:22 +0000
-Message-ID: <366654.merged.1735494262@nixpkgs.nixlore.dev>
-In-Reply-To: <366654@nixpkgs.nixlore.dev>
-References: <366654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.9.1 -> 1.10.0
+Date: Sun, 29 Dec 2024 18:07:47 +0000
+Message-ID: <366596.merged.1735495667@nixpkgs.nixlore.dev>
+In-Reply-To: <366596@nixpkgs.nixlore.dev>
+References: <366596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366654
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366596
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e008392768d48bd41d7818d6bdc8ec66e469f536.
+Merged into master as 5a7b53326e0177c189f4f496c705038c4c3da2f9.

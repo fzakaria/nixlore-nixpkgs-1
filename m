@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gconf-3.2.6 and ORBit2-2.14.19 after staging-next 2024-12-04 #361878
-Date: Sun, 29 Dec 2024 13:09:01 +0000
-Message-ID: <367694.closed.1735477741@nixpkgs.nixlore.dev>
-In-Reply-To: <367694@nixpkgs.nixlore.dev>
-References: <367694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gltron: fix cross build
+Date: Sun, 29 Dec 2024 13:10:11 +0000
+Message-ID: <367717.r2524944307@nixpkgs.nixlore.dev>
+In-Reply-To: <367717@nixpkgs.nixlore.dev>
+References: <367717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367694
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367717#pullrequestreview-2524944307
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

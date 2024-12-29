@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: expose runtimeDeps
-Date: Sun, 29 Dec 2024 09:41:40 +0000
-Message-ID: <368950.rc1899097307@nixpkgs.nixlore.dev>
-In-Reply-To: <368950.rc1899042095@nixpkgs.nixlore.dev>
-References: <368950@nixpkgs.nixlore.dev> <368950.rc1899042095@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Sun, 29 Dec 2024 09:41:52 +0000
+Message-ID: <368739.c2564668092@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368950#discussion_r1899097307
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2564668092
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -124,31 +124,23 @@ let
-> [...]
-> -          ++ lib.optionals finalAttrs.withRuby [
-> -            "--set" "GEM_HOME" "${rubyEnv}/${rubyEnv.ruby.gemPath}"
-> -          ] ++ lib.optionals (binPath != "") [
-> -            "--suffix" "PATH" ":" binPath
-> -          ]
-> -          ;
-> +
-> +        binPath = lib.makeBinPath finalAttrs.runtimeDeps;
-
-done
+A priori, you could try setting all three to 0 (this should succeed but do nothing), then try one to 1 and two to 0 and see if any of the attempts succeeds while doing anything at all

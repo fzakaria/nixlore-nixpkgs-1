@@ -1,31 +1,20 @@
-From: "Emily" <vcs@emily.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost: boost186 -> boost187
-Date: Sun, 29 Dec 2024 13:21:09 +0000
-Message-ID: <369118.patch.8a80b63a7147@nixpkgs.nixlore.dev>
-In-Reply-To: <369118@nixpkgs.nixlore.dev>
-References: <369118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] xcb-imdkit: Enforce & fix under strictDeps
+Date: Sun, 29 Dec 2024 13:23:04 +0000
+Message-ID: <369119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369118/commits/8a80b63a714777da7c6f2949b3601c9d834ee6e1
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369119
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #364712.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4df720d47206..5463b015809a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8683,7 +8683,7 @@ with pkgs;
-     boost187
-   ;
- 
--  boost = boost186;
-+  boost = boost187;
- 
-   inherit (callPackages ../development/libraries/botan { })
-     botan2
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369119
+base-commit: 147f4a205340ec33f4fc497e5281f345f3677abc

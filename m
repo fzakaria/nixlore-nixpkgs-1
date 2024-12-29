@@ -1,15 +1,15 @@
 From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] [Backport release-24.11] vivaldi: 7.0.3495.6 -> 7.0.3495.18 (#359005)
-Date: Sun, 29 Dec 2024 19:12:38 +0000
-Message-ID: <369214.patch.d4946edeb60d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_050/100]_[Backport_release-24.11]_rmapi:_0.25_->_0.0.27.?= =?utf-8?q?1_and_switching_to_a_m=E2=80=A6?=
+Date: Sun, 29 Dec 2024 19:12:39 +0000
+Message-ID: <369214.patch.75a5b923cc4a@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/d4946edeb60d4ec06369f4fa2024f9666fdfe14d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/75a5b923cc4af6551fc13d75c218d21625180997
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d4946edeb60d4ec06369f4fa2024f9666fdfe14d is a merge and has no patch of its own.]
+[nixlore: commit 75a5b923cc4af6551fc13d75c218d21625180997 is a merge and has no patch of its own.]

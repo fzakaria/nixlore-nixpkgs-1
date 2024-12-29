@@ -1,15 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: feishin/electron
-Date: Sun, 29 Dec 2024 23:35:53 +0000
-Message-ID: <369247.closed.1735515353@nixpkgs.nixlore.dev>
-In-Reply-To: <369247@nixpkgs.nixlore.dev>
-References: <369247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprnome: fix build
+Date: Sun, 29 Dec 2024 23:39:21 +0000
+Message-ID: <369239.r2525030693@nixpkgs.nixlore.dev>
+In-Reply-To: <369239@nixpkgs.nixlore.dev>
+References: <369239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369247
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369239#pullrequestreview-2525030693
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Thank you!
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

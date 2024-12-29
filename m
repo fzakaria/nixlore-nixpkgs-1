@@ -1,15 +1,23 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: 7.12.0 -> 7.14.1
-Date: Sun, 29 Dec 2024 15:25:11 +0000
-Message-ID: <368999.merged.1735485911@nixpkgs.nixlore.dev>
-In-Reply-To: <368999@nixpkgs.nixlore.dev>
-References: <368999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_31: fix build after llvm bump
+Date: Sun, 29 Dec 2024 15:30:59 +0000
+Message-ID: <368966.c2564759692@nixpkgs.nixlore.dev>
+In-Reply-To: <368966@nixpkgs.nixlore.dev>
+References: <368966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368999
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368966#issuecomment-2564759692
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aa276314e16197ec3333fda8f41edf977f3901e.
+@K900 looked into this when I was asleep and noticed another build error at the very end
+
+```
+[50281/50420] CXX obj/electron/electron_lib/keyboard_util.o
+```
+
+and fixed that as well :)
+
+Thanks!

@@ -1,25 +1,25 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/47] nixos/boot.initrd.supportedFilesystems.xfs: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:58 +0000
-Message-ID: <369234.patch.b31d79b01111@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/52] nixos/services.magnetico: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:59 +0000
+Message-ID: <369233.patch.fd713acb0a5f@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/b31d79b011114570c38a63aac5517eda290e7ca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/fd713acb0a5fa68a25e7d31ec7bf5c1f14e04c4f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/filesystems/xfs.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ nixos/modules/services/torrent/magnetico.nix | 49 +++++++++-----------
+ 1 file changed, 23 insertions(+), 26 deletions(-)
 
-diff --git a/nixos/modules/tasks/filesystems/xfs.nix b/nixos/modules/tasks/filesystems/xfs.nix
-index 0938f677b915..f1c2971faff5 100644
---- a/nixos/modules/tasks/filesystems/xfs.nix
-+++ b/nixos/modules/tasks/filesystems/xfs.nix
+diff --git a/nixos/modules/services/torrent/magnetico.nix b/nixos/modules/services/torrent/magnetico.nix
+index fda552aff8fd..51a4dc4c715f 100644
+--- a/nixos/modules/services/torrent/magnetico.nix
++++ b/nixos/modules/services/torrent/magnetico.nix
 @@ -4,9 +4,6 @@
    pkgs,
    ...
@@ -28,36 +28,133 @@ index 0938f677b915..f1c2971faff5 100644
 -with lib;
 -
  let
+   cfg = config.services.magnetico;
  
-   inInitrd = config.boot.initrd.supportedFilesystems.xfs or false;
-@@ -14,25 +11,25 @@ let
- in
+@@ -22,7 +19,7 @@ let
+       );
  
- {
--  config = mkIf (config.boot.supportedFilesystems.xfs or false) {
-+  config = lib.mkIf (config.boot.supportedFilesystems.xfs or false) {
+   # default options in magneticod/main.go
+-  dbURI = concatStrings [
++  dbURI = lib.concatStrings [
+     "sqlite3://${dataDir}/database.sqlite3"
+     "?_journal_mode=WAL"
+     "&_busy_timeout=3000"
+@@ -63,10 +60,10 @@ in
+   ###### interface
  
-     system.fsPackages = [ pkgs.xfsprogs.bin ];
+   options.services.magnetico = {
+-    enable = mkEnableOption "Magnetico, Bittorrent DHT crawler";
++    enable = lib.mkEnableOption "Magnetico, Bittorrent DHT crawler";
  
--    boot.initrd.availableKernelModules = mkIf inInitrd [
-+    boot.initrd.availableKernelModules = lib.mkIf inInitrd [
-       "xfs"
-       "crc32c"
-     ];
+-    crawler.address = mkOption {
+-      type = types.str;
++    crawler.address = lib.mkOption {
++      type = lib.types.str;
+       default = "0.0.0.0";
+       example = "1.2.3.4";
+       description = ''
+@@ -74,8 +71,8 @@ in
+       '';
+     };
  
--    boot.initrd.extraUtilsCommands = mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
-+    boot.initrd.extraUtilsCommands = lib.mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
-       copy_bin_and_libs ${pkgs.xfsprogs.bin}/bin/fsck.xfs
-       copy_bin_and_libs ${pkgs.xfsprogs.bin}/bin/xfs_repair
-     '';
+-    crawler.port = mkOption {
+-      type = types.port;
++    crawler.port = lib.mkOption {
++      type = lib.types.port;
+       default = 0;
+       description = ''
+         Port to be used for indexing DHT nodes.
+@@ -84,8 +81,8 @@ in
+       '';
+     };
  
-     # Trick just to set 'sh' after the extraUtils nuke-refs.
--    boot.initrd.extraUtilsCommandsTest = mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
-+    boot.initrd.extraUtilsCommandsTest = lib.mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
-       sed -i -e 's,^#!.*,#!'$out/bin/sh, $out/bin/fsck.xfs
-     '';
+-    crawler.maxNeighbors = mkOption {
+-      type = types.ints.positive;
++    crawler.maxNeighbors = lib.mkOption {
++      type = lib.types.ints.positive;
+       default = 1000;
+       description = ''
+         Maximum number of simultaneous neighbors of an indexer.
+@@ -95,24 +92,24 @@ in
+       '';
+     };
  
--    boot.initrd.systemd.initrdBin = mkIf inInitrd [ pkgs.xfsprogs.bin ];
-+    boot.initrd.systemd.initrdBin = lib.mkIf inInitrd [ pkgs.xfsprogs.bin ];
-   };
- }
+-    crawler.maxLeeches = mkOption {
+-      type = types.ints.positive;
++    crawler.maxLeeches = lib.mkOption {
++      type = lib.types.ints.positive;
+       default = 200;
+       description = ''
+         Maximum number of simultaneous leeches.
+       '';
+     };
+ 
+-    crawler.extraOptions = mkOption {
+-      type = types.listOf types.str;
++    crawler.extraOptions = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       description = ''
+         Extra command line arguments to pass to magneticod.
+       '';
+     };
+ 
+-    web.address = mkOption {
+-      type = types.str;
++    web.address = lib.mkOption {
++      type = lib.types.str;
+       default = "localhost";
+       example = "1.2.3.4";
+       description = ''
+@@ -120,16 +117,16 @@ in
+       '';
+     };
+ 
+-    web.port = mkOption {
+-      type = types.port;
++    web.port = lib.mkOption {
++      type = lib.types.port;
+       default = 8080;
+       description = ''
+         Port the web interface will listen to.
+       '';
+     };
+ 
+-    web.credentials = mkOption {
+-      type = types.attrsOf types.str;
++    web.credentials = lib.mkOption {
++      type = lib.types.attrsOf lib.types.str;
+       default = { };
+       example = lib.literalExpression ''
+         {
+@@ -156,8 +153,8 @@ in
+       '';
+     };
+ 
+-    web.credentialsFile = mkOption {
+-      type = types.nullOr types.path;
++    web.credentialsFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       default = null;
+       description = ''
+         The path to the file holding the credentials to access the web
+@@ -174,8 +171,8 @@ in
+       '';
+     };
+ 
+-    web.extraOptions = mkOption {
+-      type = types.listOf types.str;
++    web.extraOptions = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       description = ''
+         Extra command line arguments to pass to magneticow.
+@@ -186,7 +183,7 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+ 
+     users.users.magnetico = {
+       description = "Magnetico daemons user";

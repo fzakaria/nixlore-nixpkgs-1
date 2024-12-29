@@ -1,19 +1,24 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bmputil: init at 0.1.3
-Date: Sun, 29 Dec 2024 18:47:23 +0000
-Message-ID: <367176.r2524992463@nixpkgs.nixlore.dev>
-In-Reply-To: <367176@nixpkgs.nixlore.dev>
-References: <367176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
+Date: Sun, 29 Dec 2024 19:05:36 +0000
+Message-ID: <367229.c2564814618@nixpkgs.nixlore.dev>
+In-Reply-To: <367229@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#pullrequestreview-2524992463
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2564814618
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for putting in the work. I was looking into this myself and got stuck on how CMake and cargo interact. It was surprisingly elegant.
 
-LGTM except for small nit (the PR title and the main commit should be retitled to `bmputil: init at 0.1.3`, and the maintainer commit should say `maintainers: add shimun`)
+Considering the scope of 3.7.1 -> 4, would it make sense to keep 3.7.1 around until a (couple?) 4.x.x fixing possible regressions? I think we could get 4 merged sooner if it doesn't replace 3.7.1?
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+```
+[lillecarl@hetzner1] in [☸ default (valkey)]~/C/nixos [🎋 master][!][🐍 v3.12.8][🗀 loaded/allowed][🐚fish]
+[20:01:25]❯ echo $FISH_VERSION
+4.0b1
+```
+😄

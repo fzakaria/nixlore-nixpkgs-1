@@ -1,153 +1,49 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mpack
-Date: Sun, 29 Dec 2024 12:06:08 +0000
-Message-ID: <369083.c2564703385@nixpkgs.nixlore.dev>
-In-Reply-To: <369083@nixpkgs.nixlore.dev>
-References: <369083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desktopToDarwinBundle: Avoid relying on PATH
+Date: Sun, 29 Dec 2024 12:09:25 +0000
+Message-ID: <369095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369083#issuecomment-2564703385
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369095
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this diff should fix it -- add `autoreconfHook` and then pull in most of Debian's patches:
+Use a substitution to ensure the correct icnsutil is used no matter the presence of buildInputs like libicns.
 
-https://salsa.debian.org/debian/mpack/-/tree/debian/main/debian/patches
+Fixes #358719
 
-and fixed a buffer overflow warning with an additional substitute in `postPatch`
+## Things done
 
-feel free to open a PR
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-fixes.diff
-```diff
-diff --git a/pkgs/by-name/mp/mpack/CVE-2011-4919.patch b/pkgs/by-name/mp/mpack/CVE-2011-4919.patch
-deleted file mode 100644
-index 10b9a1116ef3..000000000000
---- a/pkgs/by-name/mp/mpack/CVE-2011-4919.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
--commit 0c87201f64491575350b18d04c62ec142e119d1f
--Author: Sebastian Pipping <sebastian@pipping.org>
--Date:   Sat, 31 Dec 2011 19:17:20 +0000 (20:17 +0100)
--Source: https://web.archive.org/web/20120128080247/http://git.goodpoint.de/?p=mpack.git;a=commitdiff;h=0c87201f64491575350b18d04c62ec142e119d1f
--
--    Fix permissions
--
--diff --git a/unixos.c b/unixos.c
--index fa6d0a7..0e2f469 100644 (file)
----- a/unixos.c
--+++ b/unixos.c
--@@ -134,9 +134,9 @@ FILE *os_createnewfile(char *fname)
--     FILE *ret;
--      
-- #ifdef O_EXCL
---    fd=open(fname, O_RDWR|O_CREAT|O_EXCL, 0644);
--+    fd=open(fname, O_RDWR|O_CREAT|O_EXCL, 0600);
-- #else
---    fd=open(fname, O_RDWR|O_CREAT|O_TRUNC, 0644);
--+    fd=open(fname, O_RDWR|O_CREAT|O_TRUNC, 0600);
-- #endif
-- 
--     if (fd == -1)
-diff --git a/pkgs/by-name/mp/mpack/build-fix.patch b/pkgs/by-name/mp/mpack/build-fix.patch
-deleted file mode 100644
-index 0329bedd07f3..000000000000
---- a/pkgs/by-name/mp/mpack/build-fix.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--diff -ubr mpack-1.6-orig/unixos.c mpack-1.6/unixos.c
----- mpack-1.6-orig/unixos.c	2013-08-17 14:32:38.102772775 +0200
--+++ mpack-1.6/unixos.c	2013-08-17 14:32:43.180792505 +0200
--@@ -38,10 +38,6 @@
-- #define MAXHOSTNAMELEN 64
-- #endif
-- 
---extern int errno;
---extern char *malloc();
---extern char *getenv();
---
-- int overwrite_files = 0;
-- int didchat;
-- 
--Only in mpack-1.6: unixos.o
--Only in mpack-1.6: unixunpk.o
--Only in mpack-1.6: uudecode.o
--diff -ubr mpack-1.6-orig/xmalloc.c mpack-1.6/xmalloc.c
----- mpack-1.6-orig/xmalloc.c	2013-08-17 14:32:38.102772775 +0200
--+++ mpack-1.6/xmalloc.c	2013-08-17 14:33:08.900892319 +0200
--@@ -24,7 +24,6 @@
--  */
-- #include <stdio.h>
-- #include <string.h>
---extern char *malloc(), *realloc();
-- 
-- char *xmalloc (int size)
-- {
--Only in mpack-1.6: xmalloc.o
-diff --git a/pkgs/by-name/mp/mpack/package.nix b/pkgs/by-name/mp/mpack/package.nix
-index 5f2fa1124dee..9b5226ad1ace 100644
---- a/pkgs/by-name/mp/mpack/package.nix
-+++ b/pkgs/by-name/mp/mpack/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-+  autoreconfHook,
-   testers,
-   mpack,
- }:
-@@ -15,23 +17,37 @@ stdenv.mkDerivation rec {
-     hash = "sha256-J0EIuzo5mCpO/BT7OmUpjmbI5xNnw9q/STOBYtIHqUw=";
-   };
- 
--  patches = [
--    ./build-fix.patch
-+  patches = let
-+    # https://salsa.debian.org/debian/mpack/-/tree/debian/main/debian/patches
-+    fetchDebPatch = { name, hash }:
-+      fetchpatch {
-+        inherit name  hash;
-+        url = "https://salsa.debian.org/debian/mpack/-/raw/7d6514b314a7341614ec8275b03acfcb6a854a6f/debian/patches/${name}";
-+      };
-+  in
-+  [
-     ./sendmail-via-execvp.diff
--    ./CVE-2011-4919.patch
--  ];
-+  ] ++ (map fetchDebPatch [
-+    { name = "01_legacy.patch"; hash = "sha256-v2pZUXecgxJqoHadBhpAAoferQNSeYE+m7qzEiggeO4="; }
-+    { name = "02_fix-permissions.patch"; hash = "sha256-sltnIqgv7+pwwSFQRCDeCwnjoo2OrvmGFm+SM9U/HB4="; }
-+    { name = "03_specify-filename-replacement-character.patch"; hash = "sha256-vmLIGFSqKK/qSsltzhdLQGoekew3r25EwAu56umeXlU="; }
-+    { name = "04_fix-return-error-code.patch"; hash = "sha256-l23D6xhkgtkEsErzUy/q6U3aPf5N7YUw2PEToU1YXKI="; }
-+    { name = "06_fix-makefile.patch"; hash = "sha256-69plDqy2sLzO1O4mqjJIlTRCw5ZeVySiqwo93ZkX3Ho="; }
-+    { name = "07_fix-decode-base64-attachment.patch"; hash = "sha256-hzSCrEg0j6dJNLbfwRNn+rWGRnyUBLjJUlORJS9aDD4="; }
-+    { name = "08_fix-mime-version.patch"; hash = "sha256-l2rBqbyKmnz5tEPeuX6HCqw7rSV8pDb7ijpCHsdh57g="; }
-+    { name = "09_remove-debugging-message.patch"; hash = "sha256-dtq6BHgH4ciho0+TNW/rU3KWoeKs/1jwJafnHTr9ebI="; }
-+  ]);
- 
-   postPatch = ''
--    for f in *.{c,man,pl,unix} ; do
--      substituteInPlace $f --replace /usr/tmp /tmp
--    done
--
--    # this just shuts up some warnings
--    for f in {decode,encode,part,unixos,unixpk,unixunpk,xmalloc}.c ; do
--      sed -i 'i#include <stdlib.h>' $f
--    done
-+    substituteInPlace *.{c,man,pl,unix} --replace-quiet /usr/tmp /tmp
-+
-+    # silence a buffer overflow warning
-+    substituteInPlace uudecode.c \
-+      --replace-fail "char buf[1024], buf2[1024];" "char buf[1024], buf2[1066];"
-   '';
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-   postInstall = ''
-     install -Dm644 -t $out/share/doc/mpack INSTALL README.*
-   '';
+---
 
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369095
+base-commit: 3e5bb71d1ab409b4110a66b8aa340d664892579a

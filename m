@@ -1,29 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mono: add mainProgram
+Subject: [PATCH 1/2] hwdata: 0.388 -> 0.389
 Date: Sun, 29 Dec 2024 20:50:27 +0000
-Message-ID: <369229.patch.49f357445251@nixpkgs.nixlore.dev>
-In-Reply-To: <369229@nixpkgs.nixlore.dev>
-References: <369229@nixpkgs.nixlore.dev>
+Message-ID: <369230.patch.c9ac79b71454@nixpkgs.nixlore.dev>
+In-Reply-To: <369230@nixpkgs.nixlore.dev>
+References: <369230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369229/commits/49f357445251a44c7e3b0e831d10c3c91f60f927
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369230/commits/c9ac79b71454cd7c1b592d9f7814aadb394f18a3
+X-GitHub-Login: dyfrgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/vcrhonek/hwdata/compare/v0.388...v0.389
 ---
- pkgs/development/compilers/mono/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/hw/hwdata/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
-index 34d484830959..d9e34223771c 100644
---- a/pkgs/development/compilers/mono/generic.nix
-+++ b/pkgs/development/compilers/mono/generic.nix
-@@ -157,5 +157,6 @@ stdenv.mkDerivation rec {
-       # https://www.mono-project.com/docs/faq/licensing/
-       # https://github.com/mono/mono/blob/main/LICENSE
-     ];
-+    mainProgram = "mono";
+diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
+index 2eefae34d4fc..9631f2f2900a 100644
+--- a/pkgs/by-name/hw/hwdata/package.nix
++++ b/pkgs/by-name/hw/hwdata/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hwdata";
+-  version = "0.388";
++  version = "0.389";
+ 
+   src = fetchFromGitHub {
+     owner = "vcrhonek";
+     repo = "hwdata";
+     rev = "v${version}";
+-    hash = "sha256-MTXRvqhzNI4afOWLWY6bvv84Q/MXVTsn0w9awRIDAEU=";
++    hash = "sha256-w8rN9T0GwElkLmNLzROQtd7CdY0DcuCRUWxFtA2ekJc=";
    };
- }
+ 
+   configureFlags = [ "--datadir=${placeholder "out"}/share" ];

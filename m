@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-downloader: 0.12.20 -> 0.12.21
-Date: Sun, 29 Dec 2024 12:56:42 +0000
-Message-ID: <368478.merged.1735477002@nixpkgs.nixlore.dev>
-In-Reply-To: <368478@nixpkgs.nixlore.dev>
-References: <368478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: 10.9.0 -> 10.10
+Date: Sun, 29 Dec 2024 15:19:45 +0000
+Message-ID: <368502.merged.1735485585@nixpkgs.nixlore.dev>
+In-Reply-To: <368502@nixpkgs.nixlore.dev>
+References: <368502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368478
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368502
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82d82c9c9ca2a75ca01f779a97efc7130ecce8a0.
+Merged into master as ff1dcb3ce42734f731b1a0784f63fcedd34265d1.

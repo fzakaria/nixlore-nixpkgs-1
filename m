@@ -1,64 +1,45 @@
-From: "Wlnfr" <Wlnfr@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OBS Studio crash at launch
-Date: Sun, 29 Dec 2024 10:25:32 +0000
-Message-ID: <369061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dekko: init at 0.4.1
+Date: Sun, 29 Dec 2024 10:25:44 +0000
+Message-ID: <369062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369061
-X-GitHub-Login: Wlnfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369062
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-Running `obs` crashes at launch with `Illegal instruction (core dumped)`
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Run `obs`
-
-## Expected behavior
-OBS launches
-
-## Screenshots
-![2024-12-29_11-49](https://github.com/user-attachments/assets/5b61e800-3e2a-4be6-8c52-876b6d240bdc)
-
-## Additional context
-Nix config for obs:
-![2024-12-29_11-53](https://github.com/user-attachments/assets/b7499c5f-1e55-4c47-8bd2-6fd8eaf7c0a8)
-[Backtrace](https://gist.github.com/Wlnfr/3c709f3cf665ae75b93cab2dcc9720aa)
-OBS installed via official flatpak works as intended. OBS worked as intended with the config above on 24.05
-Considering that it's `Illegal instruction` here's some basic information about PC and Desktop:
- - CPU: Core Quad Q9650
- - GPU: GT 1030, driver 565.77
- - RAM: 16 GB DDR2 800 mhz
- - DE: Plasma 6, X11
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.64, NixOS, 24.11 (Vicuna), 24.11.711615.1c6e20d41d6a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-@fpletz @materusPL @jb55
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369061
+GitHub: https://github.com/NixOS/nixpkgs/pull/369062
+base-commit: 494689f482973b801f502c4b981e88a6c3006c33

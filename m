@@ -1,48 +1,36 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_006/100]_ocamlPackages.findlib:_1.9.7_=E2=86=92_1.9.8?=
-Date: Sun, 29 Dec 2024 19:11:55 +0000
-Message-ID: <369214.patch.397e5167bd8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] xfce.xfce4-settings: Fix screen locked but lockscreen invisible after suspend
+Date: Sun, 29 Dec 2024 19:11:56 +0000
+Message-ID: <369214.patch.4507801b845a@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/397e5167bd8df73841f3b5c886a693ef7b275b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/4507801b845aa407d4ea525c8f07fd13f0d3c740
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d20b485d9acfe4290c0296f0d75d7d8d2c2520a)
----
- pkgs/development/tools/ocaml/findlib/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+See https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1077277.
 
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 283d6a4deb7a..e8a821fcd59a 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-findlib";
--  version = "1.9.7";
-+  version = "1.9.8";
- 
-   src = fetchurl {
-     url = "http://download.camlcity.org/download/findlib-${version}.tar.gz";
--    hash = "sha256-zNgiAI8bh6vVahL/f0rxlaDNouO8AROSF3miBcl5Hik=";
-+    hash = "sha256-ZiyRD3dOn+46GcTgV/OAWBqy/E7lLaR2EwSsnDG4hp0=";
-   };
- 
-   nativeBuildInputs = [ ocaml ];
-@@ -14,10 +14,6 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./ldconf.patch ./install_topfind.patch ];
- 
--  postPatch = ''
--    substituteInPlace src/bytes/Makefile --replace-warn OCAMLOPT_SHARED OCAMLOPT
--  '';
--
-   dontAddPrefix=true;
-   dontAddStaticConfigureFlags = true;
-   configurePlatforms = [];
+(cherry picked from commit f19e0f76f469784ce8800898327799abd183c3cc)
+---
+ pkgs/desktops/xfce/core/xfce4-settings/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+index 05923da38aeb..73f22d35f0fd 100644
+--- a/pkgs/desktops/xfce/core/xfce4-settings/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+@@ -9,7 +9,9 @@
+ , libxfce4util
+ , libxklavier
+ , upower
+-, withUpower ? true
++# Disabled by default on upstream and actually causes issues:
++# https://gitlab.xfce.org/xfce/xfce4-settings/-/issues/222
++, withUpower ? false
+ , xfconf
+ , xf86inputlibinput
+ , colord

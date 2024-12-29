@@ -1,45 +1,76 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] obconf: fix build with gcc14
-Date: Sun, 29 Dec 2024 11:44:10 +0000
-Message-ID: <369085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] obconf: fix build
+Date: Sun, 29 Dec 2024 11:44:11 +0000
+Message-ID: <369085.patch.223b74afe767@nixpkgs.nixlore.dev>
+In-Reply-To: <369085@nixpkgs.nixlore.dev>
+References: <369085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369085/commits/223b74afe76755f8fec6fb8926bf67779c130b67
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ob/obconf/fix-implicit-declarations.patch | 37 +++++++++++++++++++
+ pkgs/by-name/ob/obconf/package.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ob/obconf/fix-implicit-declarations.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369085
-base-commit: fd90f5c2114cf3d6e562ba1fbe3e80b1b74ae6a9
+diff --git a/pkgs/by-name/ob/obconf/fix-implicit-declarations.patch b/pkgs/by-name/ob/obconf/fix-implicit-declarations.patch
+new file mode 100644
+index 000000000000..8db96f379034
+--- /dev/null
++++ b/pkgs/by-name/ob/obconf/fix-implicit-declarations.patch
+@@ -0,0 +1,37 @@
++diff --git a/src/appearance.c b/src/appearance.c
++index 4fb3f0c..7ae9cab 100644
++--- a/src/appearance.c
+++++ b/src/appearance.c
++@@ -20,6 +20,7 @@
++ #include "main.h"
++ #include "tree.h"
++ #include "preview_update.h"
+++#include <ctype.h>
++ 
++ static gboolean mapping = FALSE;
++ 
++diff --git a/src/desktops.h b/src/desktops.h
++index 1ba3e36..968595e 100644
++--- a/src/desktops.h
+++++ b/src/desktops.h
++@@ -22,6 +22,7 @@
++ 
++ #include <gtk/gtk.h>
++ 
+++void desktops_setup_tab();
++ void desktops_setup_num(GtkWidget *w);
++ void desktops_setup_names(GtkWidget *w);
++ 
++diff --git a/src/main.c b/src/main.c
++index d7e3446..fdfae54 100644
++--- a/src/main.c
+++++ b/src/main.c
++@@ -28,6 +28,8 @@
++ #include "dock.h"
++ #include "preview_update.h"
++ #include "gettext.h"
+++#include "desktops.h"
+++#include "moveresize.h"
++ 
++ #include <gdk/gdkx.h>
++ #define SN_API_NOT_YET_FROZEN
+diff --git a/pkgs/by-name/ob/obconf/package.nix b/pkgs/by-name/ob/obconf/package.nix
+index 9b233017b4ea..603879bfbe85 100644
+--- a/pkgs/by-name/ob/obconf/package.nix
++++ b/pkgs/by-name/ob/obconf/package.nix
+@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-qwm66VA/ueRMFtSUcrmuObNkz+KYgWRnmR7TnQwpxiE=";
+   };
+ 
++  patches = [ ./fix-implicit-declarations.patch ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config

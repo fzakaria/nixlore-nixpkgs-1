@@ -1,44 +1,181 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tandoor-recipes: add jvanbruegge as maintainer
-Date: Sun, 29 Dec 2024 16:16:11 +0000
-Message-ID: <369173.patch.5037a45d4113@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tandoor-recipes: fix build
+Date: Sun, 29 Dec 2024 16:16:12 +0000
+Message-ID: <369173.patch.afc8eddc2547@nixpkgs.nixlore.dev>
 In-Reply-To: <369173@nixpkgs.nixlore.dev>
 References: <369173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369173/commits/5037a45d4113d8b8022a1f85e3bb75243efe1a64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369173/commits/afc8eddc2547a9a5525421e37a814b83cac33b2d
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/tandoor-recipes.nix   | 2 +-
- pkgs/applications/misc/tandoor-recipes/common.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../misc/tandoor-recipes/default.nix          | 96 ++++++-------------
+ .../misc/tandoor-recipes/frontend.nix         |  6 +-
+ 2 files changed, 33 insertions(+), 69 deletions(-)
 
-diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
-index 1baa60f9f9cd..3355e4ab98e0 100644
---- a/nixos/modules/services/misc/tandoor-recipes.nix
-+++ b/nixos/modules/services/misc/tandoor-recipes.nix
-@@ -31,7 +31,7 @@ let
-   '';
- in
- {
--  meta.maintainers = with lib.maintainers; [ ];
-+  meta.maintainers = with lib.maintainers; [ jvanbruegge ];
+diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
+index b6d99325f120..be9e72dd8a57 100644
+--- a/pkgs/applications/misc/tandoor-recipes/default.nix
++++ b/pkgs/applications/misc/tandoor-recipes/default.nix
+@@ -1,52 +1,15 @@
+ { callPackage
+ , nixosTests
+-, python311
+-, fetchFromGitHub
++, python3
+ }:
+ let
+-  # python-ldap-3.4.4 does not work with python3(12)
+-  python = python311.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      validators = super.validators.overridePythonAttrs (_: rec {
+-        version = "0.20.0";
+-        src = fetchFromGitHub {
+-          owner = "python-validators";
+-          repo = "validators";
+-          rev = version;
+-          hash = "sha256-ZnLyTHlsrXthGnaPzlV2ga/UTm5SSEHLTwC/tobiPak=";
+-        };
+-        propagatedBuildInputs = [ super.decorator super.six ];
+-      });
+-
+-      djangorestframework = super.djangorestframework.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.14.0";
+-        src = oldAttrs.src.override {
+-          rev = version;
+-          hash = "sha256-Fnj0n3NS3SetOlwSmGkLE979vNJnYE6i6xwVBslpNz4=";
+-        };
+-        nativeCheckInputs = with super; [
+-          pytest7CheckHook
+-          pytest-django
+-        ];
+-      });
+-
+-      # python3.11-extruct-0.16.0 doesn't work with lxml-5.2.2
+-      lxml = super.lxml.overridePythonAttrs (oldAttrs: rec {
+-        version = "5.1.0";
+-        src = oldAttrs.src.override {
+-          rev = version;
+-          hash = "sha256-eWLYzZWatYDmhuBTZynsdytlNFKKmtWQ1XIyzVD8sDY=";
+-        };
+-      });
+-    };
+-  };
++  python = python3;
  
-   options.services.tandoor-recipes = {
-     enable = lib.mkOption {
-diff --git a/pkgs/applications/misc/tandoor-recipes/common.nix b/pkgs/applications/misc/tandoor-recipes/common.nix
-index 57f687d522e6..75109f6bef59 100644
---- a/pkgs/applications/misc/tandoor-recipes/common.nix
-+++ b/pkgs/applications/misc/tandoor-recipes/common.nix
-@@ -14,6 +14,6 @@ rec {
-   meta = with lib; {
-     homepage = "https://tandoor.dev/";
-     license = licenses.agpl3Only;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ jvanbruegge ];
-   };
- }
+   common = callPackage ./common.nix { };
+ 
+   frontend = callPackage ./frontend.nix { };
+ in
+-python.pkgs.pythonPackages.buildPythonPackage rec {
++python.pkgs.pythonPackages.buildPythonPackage {
+   pname = "tandoor-recipes";
+ 
+   inherit (common) version src;
+@@ -62,50 +25,51 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = with python.pkgs; [
+-    aiohttp
+-    beautifulsoup4
+-    bleach
+-    bleach-allowlist
+-    boto3
+-    cryptography
+     django
+-    django-allauth
++    cryptography
+     django-annoying
+-    django-auth-ldap
+     django-cleanup
+-    django-cors-headers
+     django-crispy-forms
+     django-crispy-bootstrap4
+-    django-hcaptcha
+-    django-js-reverse
+-    django-oauth-toolkit
+-    django-prometheus
+-    django-scopes
+-    django-storages
+     django-tables2
+-    django-webpack-loader
+-    django-treebeard
+     djangorestframework
+     drf-writable-nested
++    django-oauth-toolkit
++    bleach
+     gunicorn
+-    icalendar
+-    jinja2
+     lxml
+     markdown
+-    microdata
+     pillow
+     psycopg2
+-    pyppeteer
+     python-dotenv
+-    pytube
+-    pyyaml
+-    recipe-scrapers
+     requests
+     six
+-    uritemplate
+-    validators
+     webdavclient3
+     whitenoise
++    icalendar
++    pyyaml
++    uritemplate
++    beautifulsoup4
++    microdata
++    jinja2
++    django-webpack-loader
++    django-js-reverse
++    django-allauth
++    recipe-scrapers
++    django-scopes
++    django-treebeard
++    django-cors-headers
++    django-storages
++    boto3
++    django-prometheus
++    django-hcaptcha
++    python-ldap
++    django-auth-ldap
++    pyppeteer
++    pytubefix
++    aiohttp
++    inflection
++    redis
+   ];
+ 
+   configurePhase = ''
+diff --git a/pkgs/applications/misc/tandoor-recipes/frontend.nix b/pkgs/applications/misc/tandoor-recipes/frontend.nix
+index 0248e5ffbae0..1e0735d15fe7 100644
+--- a/pkgs/applications/misc/tandoor-recipes/frontend.nix
++++ b/pkgs/applications/misc/tandoor-recipes/frontend.nix
+@@ -3,7 +3,7 @@
+   fetchYarnDeps,
+   fixup-yarn-lock,
+   callPackage,
+-  nodejs,
++  nodejs_20,
+   yarn,
+ }:
+ let
+@@ -22,8 +22,8 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [
+     fixup-yarn-lock
+-    nodejs
+-    yarn
++    nodejs_20
++    (yarn.override { nodejs = nodejs_20; })
+   ];
+ 
+   configurePhase = ''

@@ -1,23 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dekko: init at 0.4.1
-Date: Sun, 29 Dec 2024 17:37:41 +0000
-Message-ID: <369062.c2564793207@nixpkgs.nixlore.dev>
-In-Reply-To: <369062@nixpkgs.nixlore.dev>
-References: <369062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-features-manager: 0.9.0 -> 0.10.0
+Date: Sun, 29 Dec 2024 17:52:29 +0000
+Message-ID: <369084.r2524986678@nixpkgs.nixlore.dev>
+In-Reply-To: <369084@nixpkgs.nixlore.dev>
+References: <369084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369062#issuecomment-2564793207
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369084#pullrequestreview-2524986678
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got a bit further i guess :) fails now with
+Approved.
 
-```
-dekko> In file included from /build/source/build/upstream/quick-flux/quickfluxplugin_autogen/FFZO2OMKRL/moc_qfappscriptdispatcherwrapper.cpp:10:
-dekko> /build/source/build/upstream/quick-flux/quickfluxplugin_autogen/FFZO2OMKRL/../../../../../upstream/quick-flux/quickflux/src/priv/qfappscriptdispatcherwrapper.h:6:10: fatal error: qfdispatcher.h: No such file or directory
-dekko>     6 | #include "qfdispatcher.h"
-dekko>       |          ^~~~~~~~~~~~~~~~
-dekko> compilation terminated.
-```
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

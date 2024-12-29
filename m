@@ -1,227 +1,122 @@
-From: "mark-wiemer" <mark-wiemer@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-shell-extension-clipboard-history / gnomeExtensions.clipboard-history does not work
-Date: Sun, 29 Dec 2024 04:44:52 +0000
-Message-ID: <368998@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Sun, 29 Dec 2024 04:45:27 +0000
+Message-ID: <368739.c2564611668@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368998
-X-GitHub-Login: mark-wiemer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2564611668
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Also 
+I do have found this Reddit post with exactly similar issue (except in his case is for /home and mine is probably /)
+[Here](https://www.reddit.com/r/btrfs/comments/k17v4z/no_space_left_during_rebalance/).
+The user here states that its a bug for the kernel version
+which is 5.4.0-54 (mine is 6.6.67)
 
-I've added `gnomeExtensions.clipboard-history` to my configuration.nix and validated it appears in `nixos-option environment.systemPackages` as `«derivation  /nix/store/zl6c3jqz4rxq1i8cl311wyh767mgc49y-gnome-shell-extension-clipboard-history-45.drv»`. My GNOME version is 47.
-
-However the advertised "Super+Shift+V" command does not work and there is no clipboard history icon in the system tray on the top right (using GNOME, of course). I can't figure out how to "activate" this extension at all when installed via configuration.nix
-
-Note that installing from [Clipboard History - GNOME Shell Extensions](https://extensions.gnome.org/extension/4839/clipboard-history/) works as expected, but configuration.nix is not updated, and the goal is to install this in a reproducible way for future machines.
-
-I'm very new to NixOS and Linux but I am a professional software dev, happy to provide additional details as needed.
-
-## Steps To Reproduce
-
-1. Add to configuration.nix:
-    ```
-    environment.systemPackages = with pkgs; [
-      vim # Do not forget to add an editor to edit configuration.nix!
-      gnomeExtensions.clipboard-history
-    ];
-    ```
-1. `sudo nixos-rebuild switch`
-
-    > Optionally, confirm the install via `nixos-option environment.systemPackages`
-
-1. Try to run via the instructions from [clipboard history project readme](https://github.com/SUPERCILEX/gnome-clipboard-history?tab=readme-ov-file#tips)
-
-## Expected behavior
-
-1. Super+Shift+V does something and/or clipboard history icon appears in the "toolbar" near the top right
-
-## Screenshots
-
-![image](https://github.com/user-attachments/assets/b78aa207-7612-48ab-9c5c-1634c5704687)
-
-## Additional context
-
-n/a
-
-## Metadata
-```log
-[markw@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.67, NixOS, 24.11 (Vicuna), 24.11.712007.d49da4c08359`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"home-manager-24.11.tar.gz, nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
-configuration.nix
-```nix
-# configuration.nix
-
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
-# To apply changes, run `sudo nixos-rebuild switch`
-
-{ config, pkgs, ... }:
-
-{
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      <home-manager/nixos>
-    ];
-
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
-  networking.networkmanager.enable = true;
-
-  # Set your time zone.
-  time.timeZone = "America/Los_Angeles";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
-
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
-  # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
-  # Enable CUPS to print documents.
-  # services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  hardware.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.markw = {
-    isNormalUser = true;
-    description = "Mark Wiemer";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-    #  thunderbird
-    ];
-  };
-
-  # Install firefox.
-  programs.firefox.enable = true;
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  services.xserver.excludePackages = with pkgs; [
-    xterm
-  ];
-  environment.gnome.excludePackages = with pkgs; [
-    epiphany # web browser named "web"
-  ];
-  environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
-    discord
-    protonvpn-gui
-    vscodium
-    git
-    gnomeExtensions.clipboard-history
-    obsidian
-  ];
-  home-manager.users.markw = { pkgs, ... }: {  
-      # The state version is required and should stay at the version you
-      # originally installed.
-      home.stateVersion = "24.11";
-      dconf.settings = {
-        "org/gnome/desktop/peripherals/mouse" = { natural-scroll = true; };
-        "org/gnome/desktop/interface" = {
-          color-scheme = "prefer-dark";
-      };
-    };
-  };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "24.11"; # Did you read the comment?
-
-}
+Also i think i should post additional info here as well
 ```
-## Notify maintainers
+btrfs version
+btrfs-progs v6.11
+-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=builtin
+```
 
-@honnip
+```
+sudo btrfs filesystem usage /
+[sudo] password for Kihsir: 
+Overall:
+    Device size:		 22.00GiB
+    Device allocated:		 22.00GiB
+    Device unallocated:		  1.00MiB
+    Device missing:		    0.00B
+    Device slack:		    0.00B
+    Used:			 17.77GiB
+    Free (estimated):		  4.10GiB	(min: 4.10GiB)
+    Free (statfs, df):		  4.10GiB
+    Data ratio:			     1.00
+    Metadata ratio:		     2.00
+    Global reserve:		 54.12MiB	(used: 0.00B)
+    Multiple profiles:		       no
 
----
+Data,single: Size:19.47GiB, Used:15.37GiB (78.93%)
+   /dev/nvme0n1p9	 19.47GiB
 
-Note for maintainers: Please tag this issue in your PR.
+Metadata,DUP: Size:1.26GiB, Used:1.20GiB (95.74%)
+   /dev/nvme0n1p9	  2.51GiB
 
----
+System,DUP: Size:8.00MiB, Used:16.00KiB (0.20%)
+   /dev/nvme0n1p9	 16.00MiB
 
-Add a :+1: [reaction] to [issues you find important].
+Unallocated:
+   /dev/nvme0n1p9	  1.00MiB
+```
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+```
+[Kihsir@NixOS:~]$ cd /sys/fs/btrfs/
+06e8130c-9c10-448e-9482-7f62643cf21a/ a39b159a-bdf1-48f6-81da-852ffe58b818/
+6f4aa860-6dfe-4fb6-9d62-729f4ce7ec95/ features/
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/368998
+[Kihsir@NixOS:~]$ cd /sys/fs/btrfs/a39b159a-bdf1-48f6-81da-852ffe58b818/
+
+[Kihsir@NixOS:/sys/fs/btrfs/a39b159a-bdf1-48f6-81da-852ffe58b818]$ grep -R . allocation/
+allocation/metadata/disk_used:2581954560
+allocation/metadata/bytes_pinned:0
+allocation/metadata/chunk_size:268435456
+allocation/metadata/bytes_used:1290977280
+allocation/metadata/bg_reclaim_threshold:0
+allocation/metadata/size_classes:none 0
+allocation/metadata/size_classes:small 0
+allocation/metadata/size_classes:medium 0
+allocation/metadata/size_classes:large 0
+allocation/metadata/dup/used_bytes:1290977280
+allocation/metadata/dup/total_bytes:1348468736
+allocation/metadata/disk_total:2696937472
+allocation/metadata/total_bytes:1348468736
+allocation/metadata/bytes_reserved:0
+allocation/metadata/bytes_readonly:65536
+allocation/metadata/bytes_zone_unusable:0
+allocation/metadata/bytes_may_use:57278464
+allocation/metadata/flags:4
+allocation/system/disk_used:32768
+allocation/system/bytes_pinned:0
+allocation/system/chunk_size:33554432
+allocation/system/bytes_used:16384
+allocation/system/bg_reclaim_threshold:0
+allocation/system/size_classes:none 0
+allocation/system/size_classes:small 0
+allocation/system/size_classes:medium 0
+allocation/system/size_classes:large 0
+allocation/system/dup/used_bytes:16384
+allocation/system/dup/total_bytes:8388608
+allocation/system/disk_total:16777216
+allocation/system/total_bytes:8388608
+allocation/system/bytes_reserved:0
+allocation/system/bytes_readonly:0
+allocation/system/bytes_zone_unusable:0
+allocation/system/bytes_may_use:0
+allocation/system/flags:2
+allocation/global_rsv_reserved:56754176
+allocation/data/disk_used:16500699136
+allocation/data/bytes_pinned:0
+allocation/data/chunk_size:10737418240
+allocation/data/bytes_used:16500699136
+allocation/data/bg_reclaim_threshold:0
+allocation/data/size_classes:none 3
+allocation/data/size_classes:small 9
+allocation/data/size_classes:medium 5
+allocation/data/size_classes:large 4
+allocation/data/single/used_bytes:16500699136
+allocation/data/single/total_bytes:20906508288
+allocation/data/disk_total:20906508288
+allocation/data/total_bytes:20906508288
+allocation/data/bytes_reserved:0
+allocation/data/bytes_readonly:0
+allocation/data/bytes_zone_unusable:0
+allocation/data/bytes_may_use:0
+allocation/data/flags:1
+allocation/global_rsv_size:56754176
+```

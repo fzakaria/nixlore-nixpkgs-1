@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.patchpy: init at 2.0.4
-Date: Sun, 29 Dec 2024 22:19:57 +0000
-Message-ID: <317377.rc1899201012@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 22:20:33 +0000
+Message-ID: <317377.rc1899201054@nixpkgs.nixlore.dev>
 In-Reply-To: <317377.patch.0c3b0a27b911@nixpkgs.nixlore.dev>
 References: <317377@nixpkgs.nixlore.dev> <317377.patch.0c3b0a27b911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317377#discussion_r1899201012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317377#discussion_r1899201054
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/patchpy/default.nix b/pkgs/development/python-modules/patchpy/default.nix
 > @@ -0,0 +1,35 @@
 > [...]
+> +  };
 > +
 > +  build-system = [ hatchling ];
 > +
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pythonImportsCheck = [ "patchpy" ];
 > +  nativeCheckInputs = [ pytestCheckHook ];
-> +
 
-Might be worth adding `nix-update-script`?
+Might be worth using `versionCheckHook` too for the outputted binary?

@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2024-12-03 -> 1.21.1-unstable-2024-12-18
-Date: Sun, 29 Dec 2024 13:08:30 +0000
-Message-ID: <367155.c2564720285@nixpkgs.nixlore.dev>
-In-Reply-To: <367155@nixpkgs.nixlore.dev>
-References: <367155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gallery-dl: move to by-name, tweak, 1.28.1 -> 1.28.2
+Date: Sun, 29 Dec 2024 14:09:00 +0000
+Message-ID: <367218.c2564736968@nixpkgs.nixlore.dev>
+In-Reply-To: <367218@nixpkgs.nixlore.dev>
+References: <367218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367155#issuecomment-2564720285
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367218#issuecomment-2564736968
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367218`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist

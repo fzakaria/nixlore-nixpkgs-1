@@ -1,61 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.mim_solvers: fix build
-Date: Sun, 29 Dec 2024 09:52:38 +0000
-Message-ID: <365910.c2564670657@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 10:14:57 +0000
+Message-ID: <365910.r2524917834@nixpkgs.nixlore.dev>
 In-Reply-To: <365910@nixpkgs.nixlore.dev>
 References: <365910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365910#issuecomment-2564670657
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365910#pullrequestreview-2524917834
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In the current state of this PR, we have:
+```diff
+- assert ddp1.qp_iters == ddp2.qp_iters
++ assert pytest.approx(ddp1.qp_iters) == ddp2.qp_iters
+```
 
-Command: `nixpkgs-review pr 365910`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mim-solvers
-- python312Packages.mim-solvers
-- python313Packages.mim-solvers
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- mim-solvers
-- python312Packages.mim-solvers
-- python313Packages.mim-solvers
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.mim-solvers
-- python313Packages.mim-solvers
-
-  :white_check_mark: 1 package built:
-
-- mim-solvers
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.mim-solvers
-- python313Packages.mim-solvers
-
-  :white_check_mark: 1 package built:
-
-- mim-solvers
+This is wrong: it won't fix anything.

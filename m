@@ -1,31 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/52] nixos/services.yubikey-agent: remove `with lib;`
+Subject: [PATCH 33/47] nixos/services.xserver.windowManager.tinywm: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:46 +0000
-Message-ID: <369233.patch.1f4bd3abb746@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.c4beb1f09f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/1f4bd3abb7469d1a601173f24fff535075540b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/c4beb1f09f1dda3ec87d268fc5d7a1b56e73508d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/security/yubikey-agent.nix  | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ nixos/modules/services/x11/window-managers/tinywm.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
-index c746730ca51d..872e605f6881 100644
---- a/nixos/modules/services/security/yubikey-agent.nix
-+++ b/nixos/modules/services/security/yubikey-agent.nix
-@@ -1,21 +1,17 @@
- # Global configuration for yubikey-agent.
--
- {
-   config,
-   lib,
+diff --git a/nixos/modules/services/x11/window-managers/tinywm.nix b/nixos/modules/services/x11/window-managers/tinywm.nix
+index 9508f5757f44..4d9f076da08a 100644
+--- a/nixos/modules/services/x11/window-managers/tinywm.nix
++++ b/nixos/modules/services/x11/window-managers/tinywm.nix
+@@ -4,21 +4,18 @@
    pkgs,
    ...
  }:
@@ -33,45 +28,20 @@ index c746730ca51d..872e605f6881 100644
 -with lib;
 -
  let
-   cfg = config.services.yubikey-agent;
+   cfg = config.services.xserver.windowManager.tinywm;
  in
  {
    ###### interface
- 
--  meta.maintainers = with maintainers; [
-+  meta.maintainers = with lib.maintainers; [
-     philandstuff
-     rawkode
-   ];
-@@ -23,8 +19,8 @@ in
    options = {
- 
-     services.yubikey-agent = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to start yubikey-agent when you log in.  Also sets
-@@ -35,17 +31,17 @@ in
-         '';
-       };
- 
--      package = mkPackageOption pkgs "yubikey-agent" { };
-+      package = lib.mkPackageOption pkgs "yubikey-agent" { };
-     };
+-    services.xserver.windowManager.tinywm.enable = mkEnableOption "tinywm";
++    services.xserver.windowManager.tinywm.enable = lib.mkEnableOption "tinywm";
    };
  
+   ###### implementation
 -  config = mkIf cfg.enable {
+-    services.xserver.windowManager.session = singleton {
 +  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
-     systemd.packages = [ cfg.package ];
- 
-     # This overrides the systemd user unit shipped with the
-     # yubikey-agent package
--    systemd.user.services.yubikey-agent = mkIf (config.programs.gnupg.agent.pinentryPackage != null) {
-+    systemd.user.services.yubikey-agent = lib.mkIf (config.programs.gnupg.agent.pinentryPackage != null) {
-       path = [ config.programs.gnupg.agent.pinentryPackage ];
-       wantedBy = [ "default.target" ];
-     };
++    services.xserver.windowManager.session = lib.singleton {
+       name = "tinywm";
+       start = ''
+         ${pkgs.tinywm}/bin/tinywm &

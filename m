@@ -1,42 +1,27 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simple64-netplay-server: 2024.10.1 -> 2024.12.2
-Date: Sun, 29 Dec 2024 03:53:41 +0000
-Message-ID: <368988.patch.0ca77fdadf35@nixpkgs.nixlore.dev>
-In-Reply-To: <368988@nixpkgs.nixlore.dev>
-References: <368988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
+Date: Sun, 29 Dec 2024 03:53:50 +0000
+Message-ID: <368726.rc1899057116@nixpkgs.nixlore.dev>
+In-Reply-To: <368726.rc1898864021@nixpkgs.nixlore.dev>
+References: <368726@nixpkgs.nixlore.dev> <368726.rc1898864021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368988/commits/0ca77fdadf357739b53f4ccba52a80057a7cca52
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1899057116
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simple64-netplay-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -1,153 +1,226 @@
+> [...]
+>  
+>    zigCheckFlags = finalAttrs.zigBuildFlags;
+>  
+> -  outputs = [
+> -    "out"
+> -    "terminfo"
+> -    "shell_integration"
+> -    "vim"
 
-diff --git a/pkgs/by-name/si/simple64-netplay-server/package.nix b/pkgs/by-name/si/simple64-netplay-server/package.nix
-index 079997fca19b..2e11c69e54a7 100644
---- a/pkgs/by-name/si/simple64-netplay-server/package.nix
-+++ b/pkgs/by-name/si/simple64-netplay-server/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "simple64-netplay-server";
--  version = "2024.10.1";
-+  version = "2024.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "simple64";
-     repo = "simple64-netplay-server";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p9hHVf1LD95w280ScUkxHKmBJLJ9eiH3WEYV+kaALgQ=";
-+    hash = "sha256-B0elTjklyXGpBAoqPN1HHeC9FIXsggKNKiDVvl8xgeU=";
-   };
- 
--  vendorHash = "sha256-HeYA/nR0NuP/fPMJXGGuN2eP6vB4yj1yWFfFDyp34QE=";
-+  vendorHash = "sha256-1gySXbp1N0lnWToVQU3N9zQxl9Z0e9ICCeAIKwSoxaY=";
- 
-   meta = {
-     description = "Dedicated server for simple64 netplay";
+I would say a separate package that handles the vim integration would be better in my opinion as ghostty can be installed on headless systems, then if you need the vim support then you install the vim support separately if you need the vim support.

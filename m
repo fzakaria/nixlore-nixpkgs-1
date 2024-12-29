@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.talos: 0.6.0 -> 0.7.0
-Date: Sun, 29 Dec 2024 23:13:53 +0000
-Message-ID: <369255.patch.fdb5910adf78@nixpkgs.nixlore.dev>
-In-Reply-To: <369255@nixpkgs.nixlore.dev>
-References: <369255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.28.0 -> 1.32.0
+Date: Sun, 29 Dec 2024 23:15:22 +0000
+Message-ID: <369175.r2525017963@nixpkgs.nixlore.dev>
+In-Reply-To: <369175@nixpkgs.nixlore.dev>
+References: <369175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369255/commits/fdb5910adf78e670a575e5df95e523e813a61ddc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369175#pullrequestreview-2525017963
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ffa094489850..fbe02f7de69b 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1246,13 +1246,13 @@
-     "vendorHash": "sha256-Q/fFd3ahIY1L2s8vE8KY/DtahS948qnoaFLQBQfyNH4="
-   },
-   "talos": {
--    "hash": "sha256-bOwvTIXYQwsyKPx6aMY+VzyVuCQimPK8UrPkeWpU48c=",
-+    "hash": "sha256-7VBoihwejNDRnIYsFS/dAiCE+JaMALkuVVqHaKQYUGU=",
-     "homepage": "https://registry.terraform.io/providers/siderolabs/talos",
-     "owner": "siderolabs",
-     "repo": "terraform-provider-talos",
--    "rev": "v0.6.0",
-+    "rev": "v0.7.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-tb9raTGqEuvqfMO/5s4Oc7x/EAk4qBWWDiOgRMB3uAU="
-+    "vendorHash": "sha256-4jsFsHuKMujOkBMA/+rGcYmHinWLuhon10CoO01DZsY="
-   },
-   "temporalcloud": {
-     "hash": "sha256-nAOHdok/nK33zyEYmyB2nA+y2/mpkigZk4WTyl2F7XA=",
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

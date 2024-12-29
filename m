@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Sun, 29 Dec 2024 10:31:03 +0000
-Message-ID: <368739.closed.1735468263@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] zfs-replicate: 3.2.13 -> 4.0.0
+Date: Sun, 29 Dec 2024 10:32:14 +0000
+Message-ID: <369002.r2524920386@nixpkgs.nixlore.dev>
+In-Reply-To: <369002@nixpkgs.nixlore.dev>
+References: <369002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369002#pullrequestreview-2524920386
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: alunduil <alunduil@users.noreply.github.com>

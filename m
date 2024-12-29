@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperrogue: 13.0v -> 13.0w
-Date: Sun, 29 Dec 2024 08:32:52 +0000
-Message-ID: <367624.c2564652675@nixpkgs.nixlore.dev>
-In-Reply-To: <367624@nixpkgs.nixlore.dev>
-References: <367624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.drumstick: 2.9.1 -> 2.10.0
+Date: Sun, 29 Dec 2024 08:38:51 +0000
+Message-ID: <367632.merged.1735461531@nixpkgs.nixlore.dev>
+In-Reply-To: <367632@nixpkgs.nixlore.dev>
+References: <367632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367624#issuecomment-2564652675
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367632
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does have a binary for macos on https://zenorogue.itch.io/hyperrogue so I thought darwin is supported. But I don't have a mac to fix it. :shrug:
+Merged into master as f7b810fb38599200d90fb8ff1b84148b28e17e40.

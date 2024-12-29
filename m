@@ -1,272 +1,39 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] makeDesktopItem: nixfmt
-Date: Sun, 29 Dec 2024 02:56:22 +0000
-Message-ID: <368983.patch.6d9244a526ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] makeDesktopItem: allow configuring output directory
+Date: Sun, 29 Dec 2024 02:56:23 +0000
+Message-ID: <368983.patch.318278aaa4c1@nixpkgs.nixlore.dev>
 In-Reply-To: <368983@nixpkgs.nixlore.dev>
 References: <368983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368983/commits/6d9244a526ad673435e3bf0b6d95c1fb3af9991e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368983/commits/318278aaa4c14976766ba3ad2b7fa6c9dbde655b
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../make-desktopitem/default.nix              | 237 ++++++++++--------
- 1 file changed, 130 insertions(+), 107 deletions(-)
+ pkgs/build-support/make-desktopitem/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/make-desktopitem/default.nix b/pkgs/build-support/make-desktopitem/default.nix
-index 10caac3a935a..0176a3b76990 100644
+index 0176a3b76990..ed98e084189c 100644
 --- a/pkgs/build-support/make-desktopitem/default.nix
 +++ b/pkgs/build-support/make-desktopitem/default.nix
-@@ -1,119 +1,142 @@
--{ lib, writeTextFile, buildPackages }:
-+{
-+  lib,
-+  writeTextFile,
-+  buildPackages,
-+}:
- 
- # All possible values as defined by the spec, version 1.4.
- # Please keep in spec order for easier maintenance.
- # When adding a new value, don't forget to update the Version field below!
- # See https://specifications.freedesktop.org/desktop-entry-spec/latest
--lib.makeOverridable ({ name # The name of the desktop file
--, type ? "Application"
--# version is hardcoded
--, desktopName # The name of the application
--, genericName ? null
--, noDisplay ? null
--, comment ? null
--, icon ? null
--# we don't support the Hidden key - if you don't need something, just don't install it
--, onlyShowIn ? []
--, notShowIn ? []
--, dbusActivatable ? null
--, tryExec ? null
--, exec ? null
--, path ? null
--, terminal ? null
--, actions ? {} # An attrset of [internal name] -> { name, exec?, icon? }
--, mimeTypes ? [] # The spec uses "MimeType" as singular, use plural here to signify list-ness
--, categories ? []
--, implements ? []
--, keywords ? []
--, startupNotify ? null
--, startupWMClass ? null
--, url ? null
--, prefersNonDefaultGPU ? null
--# not supported until version 1.5, which is not supported by our desktop-file-utils as of 2022-02-23
--# , singleMainWindow ? null
--, extraConfig ? {} # Additional values to be added literally to the final item, e.g. vendor extensions
--}:
--let
--  # There are multiple places in the FDO spec that make "boolean" values actually tristate,
--  # e.g. StartupNotify, where "unset" is literally defined as "do something reasonable".
--  # So, handle null values separately.
--  boolOrNullToString = value:
--    if value == null then null
--    else if builtins.isBool value then lib.boolToString value
--    else throw "makeDesktopItem: value must be a boolean or null!";
-+lib.makeOverridable (
-+  {
-+    name, # The name of the desktop file
-+    type ? "Application",
-+    # version is hardcoded
-+    desktopName, # The name of the application
-+    genericName ? null,
-+    noDisplay ? null,
-+    comment ? null,
-+    icon ? null,
-+    # we don't support the Hidden key - if you don't need something, just don't install it
-+    onlyShowIn ? [ ],
-+    notShowIn ? [ ],
-+    dbusActivatable ? null,
-+    tryExec ? null,
-+    exec ? null,
-+    path ? null,
-+    terminal ? null,
-+    actions ? { }, # An attrset of [internal name] -> { name, exec?, icon? }
-+    mimeTypes ? [ ], # The spec uses "MimeType" as singular, use plural here to signify list-ness
-+    categories ? [ ],
-+    implements ? [ ],
-+    keywords ? [ ],
-+    startupNotify ? null,
-+    startupWMClass ? null,
-+    url ? null,
-+    prefersNonDefaultGPU ? null,
-+    # not supported until version 1.5, which is not supported by our desktop-file-utils as of 2022-02-23
-+    # singleMainWindow ? null,
-+    extraConfig ? { }, # Additional values to be added literally to the final item, e.g. vendor extensions
-+  }:
-+  let
-+    # There are multiple places in the FDO spec that make "boolean" values actually tristate,
-+    # e.g. StartupNotify, where "unset" is literally defined as "do something reasonable".
-+    # So, handle null values separately.
-+    boolOrNullToString =
-+      value:
-+      if value == null then
-+        null
-+      else if builtins.isBool value then
-+        lib.boolToString value
-+      else
-+        throw "makeDesktopItem: value must be a boolean or null!";
- 
--  # Multiple values are represented as one string, joined by semicolons.
--  # Technically, it's possible to escape semicolons in values with \;, but this is currently not implemented.
--  renderList = key: value:
--    if !builtins.isList value then throw "makeDesktopItem: value for ${key} must be a list!"
--    else if builtins.any (item: lib.hasInfix ";" item) value then throw "makeDesktopItem: values in ${key} list must not contain semicolons!"
--    else if value == [] then null
--    else builtins.concatStringsSep ";" value;
-+    # Multiple values are represented as one string, joined by semicolons.
-+    # Technically, it's possible to escape semicolons in values with \;, but this is currently not implemented.
-+    renderList =
-+      key: value:
-+      if !builtins.isList value then
-+        throw "makeDesktopItem: value for ${key} must be a list!"
-+      else if builtins.any (item: lib.hasInfix ";" item) value then
-+        throw "makeDesktopItem: values in ${key} list must not contain semicolons!"
-+      else if value == [ ] then
-+        null
-+      else
-+        builtins.concatStringsSep ";" value;
- 
--  # The [Desktop Entry] section of the desktop file, as an attribute set.
--  # Please keep in spec order.
--  mainSection = {
--    "Type" = type;
--    "Version" = "1.4";
--    "Name" = desktopName;
--    "GenericName" = genericName;
--    "NoDisplay" = boolOrNullToString noDisplay;
--    "Comment" = comment;
--    "Icon" = icon;
--    "OnlyShowIn" = renderList "onlyShowIn" onlyShowIn;
--    "NotShowIn" = renderList "notShowIn" notShowIn;
--    "DBusActivatable" = boolOrNullToString dbusActivatable;
--    "TryExec" = tryExec;
--    "Exec" = exec;
--    "Path" = path;
--    "Terminal" = boolOrNullToString terminal;
--    "Actions" = renderList "actions" (builtins.attrNames actions);
--    "MimeType" = renderList "mimeTypes" mimeTypes;
--    "Categories" = renderList "categories" categories;
--    "Implements" = renderList "implements" implements;
--    "Keywords" = renderList "keywords" keywords;
--    "StartupNotify" = boolOrNullToString startupNotify;
--    "StartupWMClass" = startupWMClass;
--    "URL" = url;
--    "PrefersNonDefaultGPU" = boolOrNullToString prefersNonDefaultGPU;
--    # "SingleMainWindow" = boolOrNullToString singleMainWindow;
--  } // extraConfig;
-+    # The [Desktop Entry] section of the desktop file, as an attribute set.
-+    # Please keep in spec order.
-+    mainSection = {
-+      "Type" = type;
-+      "Version" = "1.4";
-+      "Name" = desktopName;
-+      "GenericName" = genericName;
-+      "NoDisplay" = boolOrNullToString noDisplay;
-+      "Comment" = comment;
-+      "Icon" = icon;
-+      "OnlyShowIn" = renderList "onlyShowIn" onlyShowIn;
-+      "NotShowIn" = renderList "notShowIn" notShowIn;
-+      "DBusActivatable" = boolOrNullToString dbusActivatable;
-+      "TryExec" = tryExec;
-+      "Exec" = exec;
-+      "Path" = path;
-+      "Terminal" = boolOrNullToString terminal;
-+      "Actions" = renderList "actions" (builtins.attrNames actions);
-+      "MimeType" = renderList "mimeTypes" mimeTypes;
-+      "Categories" = renderList "categories" categories;
-+      "Implements" = renderList "implements" implements;
-+      "Keywords" = renderList "keywords" keywords;
-+      "StartupNotify" = boolOrNullToString startupNotify;
-+      "StartupWMClass" = startupWMClass;
-+      "URL" = url;
-+      "PrefersNonDefaultGPU" = boolOrNullToString prefersNonDefaultGPU;
-+      # "SingleMainWindow" = boolOrNullToString singleMainWindow;
-+    } // extraConfig;
- 
--  # Render a single attribute pair to a Key=Value line.
--  # FIXME: this isn't entirely correct for arbitrary strings, as some characters
--  # need to be escaped. There are currently none in nixpkgs though, so this is OK.
--  renderLine = name: value: if value != null then "${name}=${value}" else null;
-+    # Render a single attribute pair to a Key=Value line.
-+    # FIXME: this isn't entirely correct for arbitrary strings, as some characters
-+    # need to be escaped. There are currently none in nixpkgs though, so this is OK.
-+    renderLine = name: value: if value != null then "${name}=${value}" else null;
- 
--  # Render a full section of the file from an attrset.
--  # Null values are intentionally left out.
--  renderSection = sectionName: attrs:
--    lib.pipe attrs [
--      (lib.mapAttrsToList renderLine)
--      (builtins.filter (v: v != null))
--      (builtins.concatStringsSep "\n")
--      (section: ''
--        [${sectionName}]
--        ${section}
--      '')
--    ];
-+    # Render a full section of the file from an attrset.
-+    # Null values are intentionally left out.
-+    renderSection =
-+      sectionName: attrs:
-+      lib.pipe attrs [
-+        (lib.mapAttrsToList renderLine)
-+        (builtins.filter (v: v != null))
-+        (builtins.concatStringsSep "\n")
-+        (section: ''
-+          [${sectionName}]
-+          ${section}
-+        '')
-+      ];
- 
--  mainSectionRendered = renderSection "Desktop Entry" mainSection;
-+    mainSectionRendered = renderSection "Desktop Entry" mainSection;
- 
--  # Convert from javaCase names as used in Nix to PascalCase as used in the spec.
--  preprocessAction = { name, icon ? null, exec ? null }: {
--    "Name" = name;
--    "Icon" = icon;
--    "Exec" = exec;
--  };
--  renderAction = name: attrs: renderSection "Desktop Action ${name}" (preprocessAction attrs);
--  actionsRendered = lib.mapAttrsToList renderAction actions;
-+    # Convert from javaCase names as used in Nix to PascalCase as used in the spec.
-+    preprocessAction =
-+      {
-+        name,
-+        icon ? null,
-+        exec ? null,
-+      }:
-+      {
-+        "Name" = name;
-+        "Icon" = icon;
-+        "Exec" = exec;
-+      };
-+    renderAction = name: attrs: renderSection "Desktop Action ${name}" (preprocessAction attrs);
-+    actionsRendered = lib.mapAttrsToList renderAction actions;
- 
--  extension = if type == "Directory" then "directory" else "desktop";
--  content = [ mainSectionRendered ] ++ actionsRendered;
--in
--writeTextFile {
--  name = "${name}.${extension}";
--  destination = "/share/applications/${name}.${extension}";
--  text = builtins.concatStringsSep "\n" content;
--  checkPhase = ''${buildPackages.desktop-file-utils}/bin/desktop-file-validate "$target"'';
--})
-+    extension = if type == "Directory" then "directory" else "desktop";
-+    content = [ mainSectionRendered ] ++ actionsRendered;
-+  in
-+  writeTextFile {
-+    name = "${name}.${extension}";
-+    destination = "/share/applications/${name}.${extension}";
-+    text = builtins.concatStringsSep "\n" content;
-+    checkPhase = ''${buildPackages.desktop-file-utils}/bin/desktop-file-validate "$target"'';
-+  }
-+)
+@@ -11,6 +11,7 @@
+ lib.makeOverridable (
+   {
+     name, # The name of the desktop file
++    destination ? "/share/applications",
+     type ? "Application",
+     # version is hardcoded
+     desktopName, # The name of the application
+@@ -135,7 +136,7 @@ lib.makeOverridable (
+   in
+   writeTextFile {
+     name = "${name}.${extension}";
+-    destination = "/share/applications/${name}.${extension}";
++    destination = "${destination}/${name}.${extension}";
+     text = builtins.concatStringsSep "\n" content;
+     checkPhase = ''${buildPackages.desktop-file-utils}/bin/desktop-file-validate "$target"'';
+   }

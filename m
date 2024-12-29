@@ -1,47 +1,90 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diodon: init at 1.13.0
-Date: Sun, 29 Dec 2024 11:10:58 +0000
-Message-ID: <369078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diodon: init at 1.13.0
+Date: Sun, 29 Dec 2024 11:10:59 +0000
+Message-ID: <369078.patch.6d3e783d0136@nixpkgs.nixlore.dev>
+In-Reply-To: <369078@nixpkgs.nixlore.dev>
+References: <369078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369078/commits/6d3e783d0136c86872ab73ee7a4e5d0b8aae5886
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. debian uses this as a replacement for clipit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/diodon/package.nix | 65 ++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/di/diodon/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369078
-base-commit: 71557af0dc3d200833957c952ec9a9720f3d5990
+diff --git a/pkgs/by-name/di/diodon/package.nix b/pkgs/by-name/di/diodon/package.nix
+new file mode 100644
+index 000000000000..c65646b31a16
+--- /dev/null
++++ b/pkgs/by-name/di/diodon/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  desktop-file-utils,
++  glib,
++  gobject-introspection,
++  gtk3,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  wrapGAppsHook3,
++  xvfb-run,
++  libayatana-appindicator,
++  libpeas,
++  libXtst,
++  zeitgeist,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "diodon";
++  version = "1.13.0";
++
++  src = fetchFromGitHub {
++    owner = "diodon-dev";
++    repo = "diodon";
++    tag = finalAttrs.version;
++    hash = "sha256-VCJANasrGmC0jIy8JNNURvmgpL/SLOaVsKo7Pf+X8DQ=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    desktop-file-utils # for `desktop-file-validate`
++    glib # for glib-compile-schemas
++    gobject-introspection # For g-ir-compiler
++    gtk3 # for gtk-update-icon-cache
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook3
++    xvfb-run
++  ];
++
++  buildInputs = [
++    gtk3
++    libayatana-appindicator
++    libpeas
++    libXtst
++    zeitgeist
++  ];
++
++  doCheck = true;
++
++  meta = {
++    description = "Aiming to be the best integrated clipboard manager for the Unity desktop";
++    homepage = "https://launchpad.net/diodon";
++    mainProgram = "diodon";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.sfrijters ];
++    platforms = lib.platforms.unix;
++  };
++})

@@ -1,24 +1,17 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gconf-3.2.6 and ORBit2-2.14.19 after staging-next 2024-12-04 #361878
-Date: Sun, 29 Dec 2024 17:33:39 +0000
-Message-ID: <367694.c2564792221@nixpkgs.nixlore.dev>
-In-Reply-To: <367694@nixpkgs.nixlore.dev>
-References: <367694@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: runescape
+Date: Sun, 29 Dec 2024 18:39:12 +0000
+Message-ID: <368006.c2564809227@nixpkgs.nixlore.dev>
+In-Reply-To: <368006@nixpkgs.nixlore.dev>
+References: <368006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367694#issuecomment-2564792221
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368006#issuecomment-2564809227
+X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi Thank you!
-```
-Version 25149 -> 25150:
-  ORBit2: ∅ → 2.14.19, +958.7 KiB
-  dbus-glib: ∅ → 0.112, +259.6 KiB
-  gconf: ∅ → 3.2.6, +6737.0 KiB
-  libIDL: ∅ → 0.8.14, +245.6 KiB
-  nixos-system-a7: 25.05.20241229.804a66f → 25.05.20241229.5dfc603
-```
- Спасибо!!! =)
+> That would be best, of course. But it seems likely that Runescape uses 1.1 specific APIs. I can check in a few days.
+
+Thank you I appreciate it bro :D

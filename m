@@ -1,19 +1,15 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim 0.10.3 on Darwin freezes
-Date: Sat, 28 Dec 2024 23:13:13 +0000
-Message-ID: <368247.c2564553677@nixpkgs.nixlore.dev>
-In-Reply-To: <368247@nixpkgs.nixlore.dev>
-References: <368247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.cbor2: 5.6.4 -> 5.6.5; python312Packages.webauthn: 2.2.0 -> 2.4.0
+Date: Sun, 29 Dec 2024 00:53:52 +0000
+Message-ID: <368359.merged.1735433632@nixpkgs.nixlore.dev>
+In-Reply-To: <368359@nixpkgs.nixlore.dev>
+References: <368359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368247#issuecomment-2564553677
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368359
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is linked to those issues:
-- https://github.com/neovim/neovim/issues/31163
-- https://github.com/tree-sitter/tree-sitter/issues/3930
-
-It seems to be a bug in tree-sitter 0.24.4, that is fixed in 0.24.5
+Merged into staging as 18a18b45be68cffd7996a7ef3848900a879387d2.

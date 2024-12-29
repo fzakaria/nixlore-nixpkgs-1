@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] diesel-cli: 2.2.4 -> 2.2.5
-Date: Sun, 29 Dec 2024 19:12:11 +0000
-Message-ID: <369214.patch.b7293cb72eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] television: 0.5.0 -> 0.5.1
+Date: Sun, 29 Dec 2024 19:12:12 +0000
+Message-ID: <369214.patch.bd45261c631b@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/b7293cb72eaf932d1f7e2eb228abc74b27c73a41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/bd45261c631bf61493a4918e81682d0d52e0abb5
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 452ecaa89c31e86f3e9c12c17258c64863c86b67)
+(cherry picked from commit 8171d5b3a676521fb9c7c511f6fbe2c00df27a7f)
 ---
- pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
+ pkgs/by-name/te/television/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
-index 04f610061599..b4f721c5305d 100644
---- a/pkgs/by-name/di/diesel-cli/package.nix
-+++ b/pkgs/by-name/di/diesel-cli/package.nix
-@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
- 
+diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+index d97f78c64895..bc2aa1ef07f0 100644
+--- a/pkgs/by-name/te/television/package.nix
++++ b/pkgs/by-name/te/television/package.nix
+@@ -8,16 +8,16 @@
+ }:
  rustPlatform.buildRustPackage rec {
-   pname = "diesel-cli";
--  version = "2.2.4";
-+  version = "2.2.5";
+   pname = "television";
+-  version = "0.5.0";
++  version = "0.5.1";
  
-   src = fetchCrate {
-     inherit version;
-     crateName = "diesel_cli";
--    hash = "sha256-kTwAG1B4gy+1jj5ar5RkmIUMAO9wYsG7QnMcZii/OZk=";
-+    hash = "sha256-cMGSBZ2UexIvSWRI2LIXR7thKciM9+HTB4V8FWpP3ZU=";
+   src = fetchFromGitHub {
+     owner = "alexpasmantier";
+     repo = "television";
+     rev = "refs/tags/" + version;
+-    hash = "sha256-yi8lPm3zkmamN6gPlGfojNlIXM1cgSr1zL2zMNni5f0=";
++    hash = "sha256-mbf39AcW7MYu0A6D7poX6TChJccqweBvUbzJ1Ib+ABI=";
    };
  
--  cargoHash = "sha256-qcyNFuKJldHVJDAye4K1rHPf/SvpZ+BmqBast1vh/3Q=";
-+  cargoHash = "sha256-Qdi9zdBiaAWS0Ao/8Z1jrb07FLE92ETd7RCMd/7J+mI=";
+-  cargoHash = "sha256-1SdyVtMjkfXH9iGew9i8xpx8WlUly4vIcKY3weeW3LQ=";
++  cargoHash = "sha256-aWEqPIAcq5ZWCf0ZOYnswmj2dR0+41D1HMna0TAhxcE=";
  
-   nativeBuildInputs = [
-     installShellFiles
+   passthru = {
+     tests.version = testers.testVersion {

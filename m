@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
-Date: Sun, 29 Dec 2024 17:45:14 +0000
-Message-ID: <357053.merged.1735494314@nixpkgs.nixlore.dev>
-In-Reply-To: <357053@nixpkgs.nixlore.dev>
-References: <357053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
+Date: Sun, 29 Dec 2024 18:25:44 +0000
+Message-ID: <357052.c2564806250@nixpkgs.nixlore.dev>
+In-Reply-To: <357052@nixpkgs.nixlore.dev>
+References: <357052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#issuecomment-2564806250
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 464605bc90d1f7642edfe60ef4ffba86cf2a07b6.
+Please review https://github.com/NixOS/nixpkgs/pull/368865.

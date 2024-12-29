@@ -1,49 +1,147 @@
-From: "Bwc9876" <Bwc9876@users.noreply.github.com>
+From: "Ben C" <bwc9876@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owmods-gui: init at 0.15.0
-Date: Sun, 29 Dec 2024 19:10:17 +0000
-Message-ID: <369213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owmods-gui: init at 0.15.0
+Date: Sun, 29 Dec 2024 19:10:18 +0000
+Message-ID: <369213.patch.5812c8fb3d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <369213@nixpkgs.nixlore.dev>
+References: <369213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369213/commits/5812c8fb3d5ae8d1169b5bf3134737cb3160a319
 X-GitHub-Login: Bwc9876
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A GUI mod manager for the game Outer Wilds. Uses webkit2gtk to render the frontend, requires Mono in order to run the mod loader.
-
-Homepage: <https://github.com/ow-mods/ow-mod-man/tree/main/owmods_gui>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ow/owmods-gui/package.nix | 122 +++++++++++++++++++++++++
+ 1 file changed, 122 insertions(+)
+ create mode 100644 pkgs/by-name/ow/owmods-gui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369213
-base-commit: 90c28116d6bc58866d3c31c2e1fa7082045c68b0
+diff --git a/pkgs/by-name/ow/owmods-gui/package.nix b/pkgs/by-name/ow/owmods-gui/package.nix
+new file mode 100644
+index 000000000000..28e477cbf2e8
+--- /dev/null
++++ b/pkgs/by-name/ow/owmods-gui/package.nix
+@@ -0,0 +1,122 @@
++{
++  lib,
++  libsoup_3,
++  dbus,
++  glib,
++  glib-networking,
++  librsvg,
++  webkitgtk_4_1,
++  pkg-config,
++  wrapGAppsHook3,
++  makeDesktopItem,
++  copyDesktopItems,
++  rustPlatform,
++  buildNpmPackage,
++  fetchFromGitHub,
++  mono,
++  wrapWithMono ? true,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "owmods-gui";
++  version = "0.15.0";
++
++  src = fetchFromGitHub {
++    owner = "ow-mods";
++    repo = "ow-mod-man";
++    tag = "gui_v${version}";
++    hash = "sha256-rTANG+yHE8YfWYUyELoKgj4El+1ZW6vI9NkgADD40pw=";
++  };
++
++  cargoHash = "sha256-rFkh2G7kFuQI7nlZIwaqvt7x9bKLqmWU21YwZu2+wUA=";
++
++  buildFeatures = [
++    "tauri/custom-protocol"
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    copyDesktopItems
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    dbus
++    libsoup_3
++    glib
++    librsvg
++    glib-networking
++    webkitgtk_4_1
++  ];
++
++  buildAndTestSubdir = "owmods_gui/backend";
++
++  preFixup = lib.optionalString wrapWithMono "gappsWrapperArgs+=(--prefix PATH : '${mono}/bin')";
++
++  postPatch =
++    let
++      frontend = buildNpmPackage {
++        inherit version;
++
++        env.VITE_VERSION_SUFFIX = "-nix";
++
++        pname = "owmods-gui-ui";
++        src = "${src}/owmods_gui/frontend";
++
++        packageJSON = "${src}/owmods_gui/frontend/package.json";
++        npmDepsHash = "sha256-h6e+hQzd52G3XtufioEYlBuXNu6I+ZTQcNgJaQdaAck=";
++
++        postBuild = ''
++          cp -r ../dist/ $out
++        '';
++        distPhase = "true";
++        dontInstall = true;
++        installInPlace = true;
++        distDir = "../dist";
++
++        meta = {
++          description = "Web frontend for the Outer Wilds Mod Manager";
++          homepage = "https://github.com/ow-mods/ow-mod-man/tree/main/owmods_gui/frontend";
++          license = lib.licenses.gpl3Plus;
++        };
++      };
++    in
++    ''
++      substituteInPlace owmods_gui/backend/tauri.conf.json \
++        --replace-fail '"frontendDist": "../dist"' '"frontendDist": "${frontend}"'
++    '';
++
++  postInstall = ''
++    install -DT owmods_gui/backend/icons/128x128@2x.png $out/share/icons/hicolor/256x256@2/apps/outer-wilds-mod-manager.png
++    install -DT owmods_gui/backend/icons/128x128.png $out/share/icons/hicolor/128x128/apps/outer-wilds-mod-manager.png
++    install -DT owmods_gui/backend/icons/32x32.png $out/share/icons/hicolor/32x32/apps/outer-wilds-mod-manager.png
++
++    mv $out/bin/owmods_gui $out/bin/outer-wilds-mod-manager
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "outer-wilds-mod-manager";
++      exec = "outer-wilds-mod-manager %u";
++      icon = "outer-wilds-mod-manager";
++      desktopName = "Outer Wilds Mod Manager";
++      categories = [ "Game" ];
++      comment = "Manage Outer Wilds Mods";
++      mimeTypes = [ "x-scheme-handler/owmods" ];
++    })
++  ];
++
++  meta = {
++    description = "GUI version of the mod manager for Outer Wilds Mod Loader";
++    homepage = "https://github.com/ow-mods/ow-mod-man/tree/main/owmods_gui";
++    downloadPage = "https://github.com/ow-mods/ow-mod-man/releases/tag/gui_v${version}";
++    changelog = "https://github.com/ow-mods/ow-mod-man/releases/tag/gui_v${version}";
++    mainProgram = "outer-wilds-mod-manager";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      bwc9876
++      locochoco
++      spoonbaker
++    ];
++  };
++}

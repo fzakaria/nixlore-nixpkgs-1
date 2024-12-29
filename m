@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenvx: 1.28.0 -> 1.32.0
-Date: Sun, 29 Dec 2024 23:15:22 +0000
-Message-ID: <369175.r2525017963@nixpkgs.nixlore.dev>
-In-Reply-To: <369175@nixpkgs.nixlore.dev>
-References: <369175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CryptDES: fix build with gcc14
+Date: Sun, 29 Dec 2024 23:15:28 +0000
+Message-ID: <369129.c2564863310@nixpkgs.nixlore.dev>
+In-Reply-To: <369129@nixpkgs.nixlore.dev>
+References: <369129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369175#pullrequestreview-2525017963
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369129#issuecomment-2564863310
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Interesting - the number of rebuilds is not that high as I thought. This could probably go to `master` as well. `nixpkgs-review` told me about several thousands of packages. I probably misread the output.

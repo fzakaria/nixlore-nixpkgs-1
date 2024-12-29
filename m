@@ -1,19 +1,24 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audiveris: init at 5.3.1
-Date: Thu, 26 Dec 2024 17:02:51 +0000
-Message-ID: <282848.c2562955214@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 15:03:53 +0000
+Message-ID: <282848.c2564751810@nixpkgs.nixlore.dev>
 In-Reply-To: <282848@nixpkgs.nixlore.dev>
 References: <282848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282848#issuecomment-2562955214
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282848#issuecomment-2564751810
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #272380 got merged, so you should adapt this (it should greatly simplify the code). See https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gradle.section.md
-
-@chayleaf Full ACK. When I wrote the PR, I think `mitmCache` wasn't widely used, so I took the approach I saw in other packages. Updated the PR accordingly.
-
-(CC @FliegendeWurst)
+Build for platforms other than x64 Linux fails due to #365375.
+```
+      > Could not find tesseract-5.3.1-1.5.9-linux-arm64.jar (org.bytedeco:tesseract:5.3.1-1.5.9).
+        Searched in the following locations:
+            https://repo.maven.apache.org/maven2/org/bytedeco/tesseract/5.3.1-1.5.9/tesseract-5.3.1-1.5.9-linux-arm64.jar
+      > Could not find leptonica-1.83.0-1.5.9-linux-arm64.jar (org.bytedeco:leptonica:1.83.0-1.5.9).
+        Searched in the following locations:
+            https://repo.maven.apache.org/maven2/org/bytedeco/leptonica/1.83.0-1.5.9/leptonica-1.83.0-1.5.9-linux-arm64.jar
+```
+Please mark as broken or fix the fetch invocation (I am not sure how to do that here..)

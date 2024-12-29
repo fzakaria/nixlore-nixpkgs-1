@@ -1,19 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foundationdb: 7.1.32 -> 7.3.42
-Date: Sun, 29 Dec 2024 16:30:07 +0000
-Message-ID: <369145.c2564774573@nixpkgs.nixlore.dev>
-In-Reply-To: <369145@nixpkgs.nixlore.dev>
-References: <369145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actions/no-channel-pr: re run when base branch is updated
+Date: Sun, 29 Dec 2024 16:30:44 +0000
+Message-ID: <369179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369145#issuecomment-2564774573
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369179
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Foundationd tags latest as 7.3.43 and everything after as prerelease. Ive been using 7.3.43 at day job but there have been some problems with it (making a multi region deployment) that dont happen with 7.1
-All in all im not against updating to 7.3, but their official documentation still defaults to 7.1
-7.3 is not the latest stable i think.
+Additionally, no permissions are needed so set it to an empty set
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 
-Personally i would use 7.3.43 rather than 56. I dont feel too strongly about that though, happy to merge the PR as is. We should just be aware that there might still be rough spots with 7.3 that are not in 7.1
+Fixes a bug with this action reported in https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2564687743
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369179
+base-commit: 983f02adeb44af8dd730194e71b6f1f501e84039

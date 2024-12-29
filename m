@@ -1,39 +1,45 @@
-From: "Pavel Sobolev" <contact@paveloom.dev>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] text-engine: remove the `json-glib` dependency
-Date: Sun, 29 Dec 2024 10:14:15 +0000
-Message-ID: <369058.patch.25ba6fc46300@nixpkgs.nixlore.dev>
-In-Reply-To: <369058@nixpkgs.nixlore.dev>
-References: <369058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paper-clip: fix compilation error caused by glib
+Date: Sun, 29 Dec 2024 10:19:05 +0000
+Message-ID: <369059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369058/commits/25ba6fc46300383e72713b37fc16cc2b91a7eb0d
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369059
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/text-engine/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/te/text-engine/package.nix b/pkgs/by-name/te/text-engine/package.nix
-index 345a3cbb9e5f..6250ff9c88c3 100644
---- a/pkgs/by-name/te/text-engine/package.nix
-+++ b/pkgs/by-name/te/text-engine/package.nix
-@@ -36,10 +36,15 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libadwaita
--    json-glib
-     libxml2
-   ];
- 
-+  postPatch = ''
-+    # See https://github.com/mjakeman/text-engine/pull/42
-+    substituteInPlace src/meson.build \
-+      --replace-fail "dependency('json-glib-1.0')," ""
-+  '';
-+
-   meta = {
-     description = "Rich text framework for GTK";
-     mainProgram = "text-engine-demo";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369059
+base-commit: a9682496461b2576d6d5cc45a3e9ec1bb0e04c08

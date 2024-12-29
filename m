@@ -1,15 +1,15 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmw: custom build of OpenSceneGraph is missing `osgdb_dae.so`
-Date: Sat, 28 Dec 2024 05:08:51 +0000
-Message-ID: <326874.c2564185233@nixpkgs.nixlore.dev>
-In-Reply-To: <326874@nixpkgs.nixlore.dev>
-References: <326874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lz4json: init at 2-unstable-2019-12-29
+Date: Sun, 29 Dec 2024 06:14:38 +0000
+Message-ID: <327009.closed.1735452878@nixpkgs.nixlore.dev>
+In-Reply-To: <327009@nixpkgs.nixlore.dev>
+References: <327009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326874#issuecomment-2564185233
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327009
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marius851000 heads up that you're going to need to patch collada-dom when you update OpenMW: https://github.com/rdiankov/collada-dom/issues/42
+Closed without merging.

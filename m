@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensnitch: 1.6.6 -> 1.6.7
-Date: Sun, 29 Dec 2024 12:47:04 +0000
-Message-ID: <369106.patch.d4dbec91c607@nixpkgs.nixlore.dev>
-In-Reply-To: <369106@nixpkgs.nixlore.dev>
-References: <369106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardinfo2: fix meta.mainProgram
+Date: Sun, 29 Dec 2024 12:49:07 +0000
+Message-ID: <369075.c2564714756@nixpkgs.nixlore.dev>
+In-Reply-To: <369075@nixpkgs.nixlore.dev>
+References: <369075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369106/commits/d4dbec91c6073e4394c992016b6702d79b100ff9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369075#issuecomment-2564714756
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opensnitch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Whoops sorry, it's my fault :sweat_smile:
 
-diff --git a/pkgs/by-name/op/opensnitch/package.nix b/pkgs/by-name/op/opensnitch/package.nix
-index 7049120e3985..23f6590e37c4 100644
---- a/pkgs/by-name/op/opensnitch/package.nix
-+++ b/pkgs/by-name/op/opensnitch/package.nix
-@@ -31,13 +31,13 @@ let
- in
- buildGoModule rec {
-   pname = "opensnitch";
--  version = "1.6.6";
-+  version = "1.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "evilsocket";
-     repo = "opensnitch";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pJPpkXRp7cby6Mvc7IzxH9u6MY4PcrRPkimTw3je6iI=";
-+    hash = "sha256-2BwFCRbVvs7pAM5SnhynWws2+QthB/F9V6DYPViDICU=";
-   };
- 
-   postPatch = ''
+Although it would be nice to have a check within nixpkgs to catch scenarios when `mainProgram` result in a non-existing path when using `lib.getExe` :o

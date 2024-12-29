@@ -1,8 +1,8 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnote: init at 0.15.1
-Date: Sun, 29 Dec 2024 11:08:19 +0000
-Message-ID: <366799.closed.1735470499@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 11:08:22 +0000
+Message-ID: <366799.reopened.1735470502@nixpkgs.nixlore.dev>
 In-Reply-To: <366799@nixpkgs.nixlore.dev>
 References: <366799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

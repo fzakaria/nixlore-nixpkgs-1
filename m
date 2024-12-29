@@ -1,41 +1,31 @@
-From: "tleydxdy" <shironeko.github@tesaguri.club>
+From: "habere-et-dispertire" <habere-et-dispertire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootRock64: ship SPI binary
-Date: Sun, 29 Dec 2024 21:59:48 +0000
-Message-ID: <369243.patch.051c83b7b783@nixpkgs.nixlore.dev>
-In-Reply-To: <369243@nixpkgs.nixlore.dev>
-References: <369243@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rakudo_2024.06_=E2=86=92_2024.12?=
+Date: Sun, 29 Dec 2024 22:00:46 +0000
+Message-ID: <369244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369243/commits/051c83b7b783abfba3738fb7b4dd2f20a2e47939
-X-GitHub-Login: tleydxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369244
+X-GitHub-Login: habere-et-dispertire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rock64 comes with on-board SPI flash that can be used to set up EFI
-boot. Upstream u-boot support this config, just need to ship the spi
-binary.
----
- pkgs/misc/uboot/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Package Information
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 65ba960a2089..afdc662ad05e 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -735,6 +735,7 @@ in
-       "u-boot.itb"
-       "idbloader.img"
-       "u-boot-rockchip.bin"
-+      "u-boot-rockchip-spi.bin"
-     ];
-   };
- 
-@@ -756,6 +757,7 @@ in
-       "u-boot.itb"
-       "idbloader.img"
-       "u-boot-rockchip.bin"
-+      "u-boot-rockchip-spi.bin"
-     ];
-   };
- 
+- Package name: rakudo
+- Latest released version: 2024.12
+- Current version on the unstable channel: 2024.06
+- Current version on the stable/release channel: 2024.06
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@stigtsp , @thoughtpolice  
+
+Thank you ❤️ both ❤️ !
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369244

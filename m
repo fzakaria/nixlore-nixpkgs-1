@@ -1,37 +1,17 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: gimpPlugins.bimp
-Date: Sun, 29 Dec 2024 19:05:10 +0000
-Message-ID: <369212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: 1.7.5 -> 1.7.6
+Date: Sun, 29 Dec 2024 19:09:15 +0000
+Message-ID: <369121.rc1899179656@nixpkgs.nixlore.dev>
+In-Reply-To: <369121.patch.ae4bba9b33c7@nixpkgs.nixlore.dev>
+References: <369121@nixpkgs.nixlore.dev> <369121.patch.ae4bba9b33c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369212
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369121#discussion_r1899179656
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
 
-Steps to reproduce the behavior:
-
-1. build `gimpPlugins.bimp` on unstable.
-
-## Build log
-
-See the [Hydra build logs](https://hydra.nixos.org/build/283264387/log).
-
-## Notify maintainers
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369212
+Can you please don't mess with other release note entries? It would be fine to be done in a separate PR, but mixing those fixes all in one PR makes it difficult to review.

@@ -1,17 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apt-dater: 1.0.4 -> 1.0.4-unstable-2024-10-04
-Date: Sun, 29 Dec 2024 12:48:05 +0000
-Message-ID: <369008.r2524940770@nixpkgs.nixlore.dev>
-In-Reply-To: <369008@nixpkgs.nixlore.dev>
-References: <369008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NDI6 SDK + DistroAV obs-studio plugin
+Date: Sun, 29 Dec 2024 12:48:11 +0000
+Message-ID: <368924.rc1899125100@nixpkgs.nixlore.dev>
+In-Reply-To: <368924.patch.24ff7ae79001@nixpkgs.nixlore.dev>
+References: <368924@nixpkgs.nixlore.dev> <368924.patch.24ff7ae79001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369008#pullrequestreview-2524940770
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924#discussion_r1899125100
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/obs-studio/plugins/distroav/default.nix b/pkgs/applications/video/obs-studio/plugins/distroav/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +  cmakeFlags = [ "-DENABLE_QT=ON" ];
+> +
+> +  env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
+> +
+> +  dontWrapQtApps = true;
+> +
+> +  meta = with lib; {
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+```suggestion
+  meta = {
+```
+Avoid nesting `with` expressions.

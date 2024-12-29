@@ -1,17 +1,26 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: use Node.js 20
-Date: Sun, 29 Dec 2024 13:15:40 +0000
-Message-ID: <369042.r2524945190@nixpkgs.nixlore.dev>
-In-Reply-To: <369042@nixpkgs.nixlore.dev>
-References: <369042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arj: fix build
+Date: Sun, 29 Dec 2024 13:16:15 +0000
+Message-ID: <369014.c2564722593@nixpkgs.nixlore.dev>
+In-Reply-To: <369014@nixpkgs.nixlore.dev>
+References: <369014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369042#pullrequestreview-2524945190
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369014#issuecomment-2564722593
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369014`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- arj

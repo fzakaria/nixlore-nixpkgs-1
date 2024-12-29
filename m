@@ -1,10 +1,12 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "novenary" <novenary@kwak.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: add concatMapAttrsToList
-Date: Sun, 29 Dec 2024 14:39:56 +0000
-Message-ID: <369146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: add concatMapAttrsToList
+Date: Sun, 29 Dec 2024 14:39:57 +0000
+Message-ID: <369146.patch.b9bcf7c5fd29@nixpkgs.nixlore.dev>
+In-Reply-To: <369146@nixpkgs.nixlore.dev>
+References: <369146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369146/commits/b9bcf7c5fd297309e0d627b6a03b79ff427d7dc4
 X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,71 @@ Content-Transfer-Encoding: 8bit
 
 This is the concatMap counterpart to mapAttrsToList.
 
-Usage example: https://github.com/nix-community/home-manager/pull/6229
-
-cc @bb010g
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Dusk Banks <me@bb010g.com>
 ---
+ lib/attrsets.nix | 38 ++++++++++++++++++++++++++++++++++++++
+ lib/default.nix  |  2 +-
+ 2 files changed, 39 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369146
-base-commit: 4506ece030a0c82d078edd0360ea8af6b4d94035
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 3001e4ec93b5..b0d5fc997cb9 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -1094,6 +1094,44 @@ rec {
+     attrs:
+     map (name: f name attrs.${name}) (attrNames attrs);
+ 
++  /**
++    Call a function for each attribute in the given set and return
++    the concatenated results.
++
++    # Inputs
++
++    `f`
++
++    : A function, given an attribute's name and value, returns a list of new values.
++
++    `attrs`
++
++    : Attribute set to map over.
++
++    # Type
++
++    ```
++    # FIXME
++    concatMapAttrsToList :: (String -> a -> b) -> AttrSet -> [b]
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.attrsets.concatMapAttrsToList` usage example
++
++    ```nix
++    concatMapAttrsToList (name: value: [ name (name + value) ])
++       { x = "a"; y = "b"; }
++    => [ "x" "xa" "y" "yb" ]
++    ```
++
++    :::
++  */
++  concatMapAttrsToList =
++    f:
++    attrs:
++    concatMap (name: f name attrs.${name}) (attrNames attrs);
++
+   /**
+     Deconstruct an attrset to a list of name-value pairs as expected by [`builtins.listToAttrs`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-listToAttrs).
+     Each element of the resulting list is an attribute set with these attributes:
+diff --git a/lib/default.nix b/lib/default.nix
+index 4345c48f3bc4..030a951549a7 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -84,7 +84,7 @@ let
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+       getAttrFromPath attrVals attrNames attrValues getAttrs catAttrs filterAttrs
+       filterAttrsRecursive foldlAttrs foldAttrs collect nameValuePair mapAttrs
+-      mapAttrs' mapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
++      mapAttrs' mapAttrsToList concatMapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
+       mapAttrsRecursiveCond genAttrs isDerivation toDerivation optionalAttrs
+       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
+       recursiveUpdate matchAttrs mergeAttrsList overrideExisting showAttrPath getOutput getFirstOutput

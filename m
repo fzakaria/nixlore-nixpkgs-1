@@ -1,40 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pymunk: 6.5.2-> 6.9.0, convert to pyproject, fix cross
-Date: Sun, 29 Dec 2024 15:14:03 +0000
-Message-ID: <354101.c2564754687@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 16:00:12 +0000
+Message-ID: <354101.r2524972676@nixpkgs.nixlore.dev>
 In-Reply-To: <354101@nixpkgs.nixlore.dev>
 References: <354101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354101#issuecomment-2564754687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354101#pullrequestreview-2524972676
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354101`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  :white_check_mark: 6 packages built:
-
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.pymunk
-- python311Packages.pymunk.dist
-- python312Packages.pymunk
-- python312Packages.pymunk.dist
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

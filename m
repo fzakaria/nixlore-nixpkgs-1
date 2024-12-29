@@ -1,21 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dyfrgi" <dyfrgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [nixos-24.11] mono: add mainProgram
+Subject: [PATCH 0/2] [24.11] hwdata: 0.388 -> 0.390
 Date: Sun, 29 Dec 2024 20:50:26 +0000
-Message-ID: <369229@nixpkgs.nixlore.dev>
+Message-ID: <369230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369229
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369230
+X-GitHub-Login: dyfrgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/vcrhonek/hwdata/compare/v0.388...v0.390
+
 ## Things done
 
-cc @thoughtpolice @obadz
-
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -33,7 +33,7 @@ cc @thoughtpolice @obadz
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -43,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/369229
-base-commit: 89567c0d2b46ca0ffa8a7ac0224b9efb00ae5241
+GitHub: https://github.com/NixOS/nixpkgs/pull/369230
+base-commit: 847659df172031e57354eb651237d112958a78c2

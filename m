@@ -1,26 +1,54 @@
-From: "kblcuk" <kblcuk@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exercism: install shell completions
-Date: Sun, 29 Dec 2024 17:45:29 +0000
-Message-ID: <369128.rc1899169704@nixpkgs.nixlore.dev>
-In-Reply-To: <369128.rc1899165853@nixpkgs.nixlore.dev>
-References: <369128@nixpkgs.nixlore.dev> <369128.rc1899165853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: 1.7.5 -> 1.7.6
+Date: Sun, 29 Dec 2024 17:47:18 +0000
+Message-ID: <369121.c2564796102@nixpkgs.nixlore.dev>
+In-Reply-To: <369121@nixpkgs.nixlore.dev>
+References: <369121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369128#discussion_r1899169704
-X-GitHub-Login: kblcuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369121#issuecomment-2564796102
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exercism/package.nix b/pkgs/by-name/ex/exercism/package.nix
-> @@ -22,8 +24,17 @@ buildGoModule rec {
->  
->    subPackages = [ "./exercism" ];
->  
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
->    passthru.updateScript = nix-update-script { };
->  
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+## `nixpkgs-review` result
 
-@FliegendeWurst indeed, updated!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369121`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- rofi-file-browser
+
+  :white_check_mark: 25 packages built:
+
+- clerk
+- i3-layout-manager
+- pinentry-rofi
+- plasma-hud
+- rofi
+- rofi-blezz
+- rofi-calc
+- rofi-emoji
+- rofi-emoji-wayland
+- rofi-games
+- rofi-menugen
+- rofi-pass
+- rofi-pass-wayland
+- rofi-pulse-select
+- rofi-screenshot
+- rofi-systemd
+- rofi-top
+- rofi-unwrapped
+- rofi-vpn
+- rofi-wayland
+- rofi-wayland-unwrapped
+- rofimoji
+- rofimoji.dist
+- todofi-sh
+- wl-mirror

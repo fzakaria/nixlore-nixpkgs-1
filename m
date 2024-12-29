@@ -1,36 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_021/100]_coqPackages.fourcolor:_1.3.1_=E2=86=92_1.4.0?=
-Date: Sun, 29 Dec 2024 19:12:10 +0000
-Message-ID: <369214.patch.307e66c89547@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] diesel-cli: 2.2.4 -> 2.2.5
+Date: Sun, 29 Dec 2024 19:12:11 +0000
+Message-ID: <369214.patch.b7293cb72eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/307e66c8954759660cc617a4acad9ef1efb5bbc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/b7293cb72eaf932d1f7e2eb228abc74b27c73a41
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 470e6e641f412894086b6df2f204847bd3905f17)
+(cherry picked from commit 452ecaa89c31e86f3e9c12c17258c64863c86b67)
 ---
- pkgs/development/coq-modules/fourcolor/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/fourcolor/default.nix b/pkgs/development/coq-modules/fourcolor/default.nix
-index 4bf4ae771a0e..53500b7f918c 100644
---- a/pkgs/development/coq-modules/fourcolor/default.nix
-+++ b/pkgs/development/coq-modules/fourcolor/default.nix
-@@ -11,10 +11,11 @@ mkCoqDerivation {
-   release."1.2.5".sha256 = "sha256-3qOPNCRjGK2UdHGMSqElpIXhAPVCklpeQgZwf9AFals=";
-   release."1.3.0".sha256 = "sha256-h9pa6vaKT6jCEaIdEdcu0498Ou5kEXtZdb9P7WXK1DQ=";
-   release."1.3.1".sha256 = "sha256-wBizm1hJXPYBu0tHFNScQHd22FebsJYoggT5OlhY/zM=";
-+  release."1.4.0".sha256 = "sha256-8TtNPEbp3uLAH+MjOKiTZHOjPb3vVYlabuqsdWxbg80=";
+diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
+index 04f610061599..b4f721c5305d 100644
+--- a/pkgs/by-name/di/diesel-cli/package.nix
++++ b/pkgs/by-name/di/diesel-cli/package.nix
+@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
  
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch [ coq.version mathcomp.version ] [
--    { cases = [ (isGe "8.16") (isGe "2.0") ]; out = "1.3.1"; }
-+    { cases = [ (isGe "8.16") (isGe "2.0") ]; out = "1.4.0"; }
-     { cases = [ (isGe "8.16") "2.0.0" ]; out = "1.3.0"; }
-     { cases = [ (isGe "8.11") (range "1.12" "1.19") ]; out = "1.2.5"; }
-     { cases = [ (isGe "8.11") (range "1.11" "1.14") ]; out = "1.2.4"; }
+ rustPlatform.buildRustPackage rec {
+   pname = "diesel-cli";
+-  version = "2.2.4";
++  version = "2.2.5";
+ 
+   src = fetchCrate {
+     inherit version;
+     crateName = "diesel_cli";
+-    hash = "sha256-kTwAG1B4gy+1jj5ar5RkmIUMAO9wYsG7QnMcZii/OZk=";
++    hash = "sha256-cMGSBZ2UexIvSWRI2LIXR7thKciM9+HTB4V8FWpP3ZU=";
+   };
+ 
+-  cargoHash = "sha256-qcyNFuKJldHVJDAye4K1rHPf/SvpZ+BmqBast1vh/3Q=";
++  cargoHash = "sha256-Qdi9zdBiaAWS0Ao/8Z1jrb07FLE92ETd7RCMd/7J+mI=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

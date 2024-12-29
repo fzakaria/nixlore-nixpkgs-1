@@ -1,348 +1,224 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] nixos/services.invoiceplane: fmt
-Date: Sun, 29 Dec 2024 20:55:41 +0000
-Message-ID: <369234.patch.7b3a75a4ed0f@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/52] nixos/services.usbguard: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:42 +0000
+Message-ID: <369233.patch.4bcc603cd873@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/7b3a75a4ed0f79cc741a2d1959fc21385544e006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/4bcc603cd873e55088afec33ddf9be1beeac1c86
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-apps/invoiceplane.nix        | 300 +++++++++---------
- 1 file changed, 151 insertions(+), 149 deletions(-)
+ nixos/modules/services/security/usbguard.nix | 66 ++++++++++----------
+ 1 file changed, 32 insertions(+), 34 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
-index d754e5d410a0..744468b56cf9 100644
---- a/nixos/modules/services/web-apps/invoiceplane.nix
-+++ b/nixos/modules/services/web-apps/invoiceplane.nix
-@@ -275,174 +275,176 @@ in
+diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+index d73d1c65747b..80780510e21c 100644
+--- a/nixos/modules/services/security/usbguard.nix
++++ b/nixos/modules/services/security/usbguard.nix
+@@ -4,14 +4,12 @@
+   pkgs,
+   ...
+ }:
+-
+-with lib;
+ let
+   cfg = config.services.usbguard;
+ 
+   # valid policy options
+   policy = (
+-    types.enum [
++    lib.types.enum [
+       "allow"
+       "block"
+       "reject"
+@@ -30,13 +28,13 @@ let
+     PresentDevicePolicy=${cfg.presentDevicePolicy}
+     PresentControllerPolicy=${cfg.presentControllerPolicy}
+     InsertedDevicePolicy=${cfg.insertedDevicePolicy}
+-    RestoreControllerDeviceState=${boolToString cfg.restoreControllerDeviceState}
++    RestoreControllerDeviceState=${lib.boolToString cfg.restoreControllerDeviceState}
+     # this does not seem useful for endusers to change
+     DeviceManagerBackend=uevent
+-    IPCAllowedUsers=${concatStringsSep " " cfg.IPCAllowedUsers}
+-    IPCAllowedGroups=${concatStringsSep " " cfg.IPCAllowedGroups}
++    IPCAllowedUsers=${lib.concatStringsSep " " cfg.IPCAllowedUsers}
++    IPCAllowedGroups=${lib.concatStringsSep " " cfg.IPCAllowedGroups}
+     IPCAccessControlFiles=/var/lib/usbguard/IPCAccessControl.d/
+-    DeviceRulesWithPort=${boolToString cfg.deviceRulesWithPort}
++    DeviceRulesWithPort=${lib.boolToString cfg.deviceRulesWithPort}
+     # HACK: that way audit logs still land in the journal
+     AuditFilePath=/dev/null
+   '';
+@@ -50,16 +48,16 @@ in
+ 
+   options = {
+     services.usbguard = {
+-      enable = mkEnableOption "USBGuard daemon";
++      enable = lib.mkEnableOption "USBGuard daemon";
+ 
+-      package = mkPackageOption pkgs "usbguard" {
++      package = lib.mkPackageOption pkgs "usbguard" {
+         extraDescription = ''
+           If you do not need the Qt GUI, use `pkgs.usbguard-nox` to save disk space.
+         '';
+       };
+ 
+-      ruleFile = mkOption {
+-        type = types.nullOr types.path;
++      ruleFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
+         default = "/var/lib/usbguard/rules.conf";
+         example = "/run/secrets/usbguard-rules";
+         description = ''
+@@ -71,8 +69,8 @@ in
+         '';
+ 
+       };
+-      rules = mkOption {
+-        type = types.nullOr types.lines;
++      rules = lib.mkOption {
++        type = lib.types.nullOr lib.types.lines;
+         default = null;
+         example = ''
+           allow with-interface equals { 08:*:* }
+@@ -92,8 +90,8 @@ in
+         '';
+       };
+ 
+-      implicitPolicyTarget = mkOption {
+-        type = types.enum [
++      implicitPolicyTarget = lib.mkOption {
++        type = lib.types.enum [
+           "allow"
+           "block"
+           "reject"
+@@ -106,7 +104,7 @@ in
+         '';
+       };
+ 
+-      presentDevicePolicy = mkOption {
++      presentDevicePolicy = lib.mkOption {
+         type = policy;
+         default = "apply-policy";
+         description = ''
+@@ -117,7 +115,7 @@ in
+         '';
+       };
+ 
+-      presentControllerPolicy = mkOption {
++      presentControllerPolicy = lib.mkOption {
+         type = policy;
+         default = "keep";
+         description = ''
+@@ -126,8 +124,8 @@ in
+         '';
+       };
+ 
+-      insertedDevicePolicy = mkOption {
+-        type = types.enum [
++      insertedDevicePolicy = lib.mkOption {
++        type = lib.types.enum [
+           "block"
+           "reject"
+           "apply-policy"
+@@ -139,8 +137,8 @@ in
+         '';
+       };
+ 
+-      restoreControllerDeviceState = mkOption {
+-        type = types.bool;
++      restoreControllerDeviceState = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           The  USBGuard  daemon  modifies  some attributes of controller
+@@ -151,8 +149,8 @@ in
+         '';
+       };
+ 
+-      IPCAllowedUsers = mkOption {
+-        type = types.listOf types.str;
++      IPCAllowedUsers = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ "root" ];
+         example = [
+           "root"
+@@ -163,8 +161,8 @@ in
+         '';
+       };
+ 
+-      IPCAllowedGroups = mkOption {
+-        type = types.listOf types.str;
++      IPCAllowedGroups = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "wheel" ];
+         description = ''
+@@ -173,21 +171,21 @@ in
+         '';
+       };
+ 
+-      deviceRulesWithPort = mkOption {
+-        type = types.bool;
++      deviceRulesWithPort = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Generate device specific rules including the "via-port" attribute.
+         '';
+       };
+ 
+-      dbus.enable = mkEnableOption "USBGuard dbus daemon";
++      dbus.enable = lib.mkEnableOption "USBGuard dbus daemon";
+     };
    };
  
-   # implementation
--  config = lib.mkIf (eachSite != { }) (lib.mkMerge [
--    {
-+  config = lib.mkIf (eachSite != { }) (
-+    lib.mkMerge [
-+      {
+   ###### implementation
  
--      assertions = lib.flatten (
--        lib.mapAttrsToList (hostName: cfg: [
--          {
--            assertion = cfg.database.createLocally -> cfg.database.user == user;
--            message = ''services.invoiceplane.sites."${hostName}".database.user must be ${user} if the database is to be automatically provisioned'';
--          }
--          {
--            assertion = cfg.database.createLocally -> cfg.database.passwordFile == null;
--            message = ''services.invoiceplane.sites."${hostName}".database.passwordFile cannot be specified if services.invoiceplane.sites."${hostName}".database.createLocally is set to true.'';
--          }
--          {
--            assertion = cfg.cron.enable -> cfg.cron.key != null;
--            message = ''services.invoiceplane.sites."${hostName}".cron.key must be set in order to use cron service.'';
--          }
--        ]) eachSite
--      );
--
--      services.mysql = lib.mkIf (lib.any (v: v.database.createLocally) (lib.attrValues eachSite)) {
--        enable = true;
--        package = lib.mkDefault pkgs.mariadb;
--        ensureDatabases = lib.mapAttrsToList (hostName: cfg: cfg.database.name) eachSite;
--        ensureUsers = lib.mapAttrsToList (hostName: cfg: {
--          name = cfg.database.user;
--          ensurePermissions = {
--            "${cfg.database.name}.*" = "ALL PRIVILEGES";
--          };
--        }) eachSite;
--      };
-+        assertions = lib.flatten (
-+          lib.mapAttrsToList (hostName: cfg: [
-+            {
-+              assertion = cfg.database.createLocally -> cfg.database.user == user;
-+              message = ''services.invoiceplane.sites."${hostName}".database.user must be ${user} if the database is to be automatically provisioned'';
-+            }
-+            {
-+              assertion = cfg.database.createLocally -> cfg.database.passwordFile == null;
-+              message = ''services.invoiceplane.sites."${hostName}".database.passwordFile cannot be specified if services.invoiceplane.sites."${hostName}".database.createLocally is set to true.'';
-+            }
-+            {
-+              assertion = cfg.cron.enable -> cfg.cron.key != null;
-+              message = ''services.invoiceplane.sites."${hostName}".cron.key must be set in order to use cron service.'';
-+            }
-+          ]) eachSite
-+        );
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
--      services.phpfpm = {
--        phpPackage = pkgs.php81;
--        pools = lib.mapAttrs' (
--          hostName: cfg:
--          (lib.nameValuePair "invoiceplane-${hostName}" {
--            inherit user;
--            group = webserver.group;
--            settings = {
--              "listen.owner" = webserver.user;
--              "listen.group" = webserver.group;
--            } // cfg.poolConfig;
--          })
--        ) eachSite;
--      };
-+        services.mysql = lib.mkIf (lib.any (v: v.database.createLocally) (lib.attrValues eachSite)) {
-+          enable = true;
-+          package = lib.mkDefault pkgs.mariadb;
-+          ensureDatabases = lib.mapAttrsToList (hostName: cfg: cfg.database.name) eachSite;
-+          ensureUsers = lib.mapAttrsToList (hostName: cfg: {
-+            name = cfg.database.user;
-+            ensurePermissions = {
-+              "${cfg.database.name}.*" = "ALL PRIVILEGES";
-+            };
-+          }) eachSite;
-+        };
+     environment.systemPackages = [ cfg.package ];
  
--    }
-+        services.phpfpm = {
-+          phpPackage = pkgs.php81;
-+          pools = lib.mapAttrs' (
-+            hostName: cfg:
-+            (lib.nameValuePair "invoiceplane-${hostName}" {
-+              inherit user;
-+              group = webserver.group;
-+              settings = {
-+                "listen.owner" = webserver.user;
-+                "listen.group" = webserver.group;
-+              } // cfg.poolConfig;
-+            })
-+          ) eachSite;
-+        };
+@@ -239,7 +237,7 @@ in
+         };
+       };
  
--    {
-+      }
+-      usbguard-dbus = mkIf cfg.dbus.enable {
++      usbguard-dbus = lib.mkIf cfg.dbus.enable {
+         description = "USBGuard D-Bus Service";
  
--      systemd.tmpfiles.rules = lib.flatten (
--        lib.mapAttrsToList (hostName: cfg: [
--          "d ${cfg.stateDir} 0750 ${user} ${webserver.group} - -"
--          "f ${cfg.stateDir}/ipconfig.php 0750 ${user} ${webserver.group} - -"
--          "d ${cfg.stateDir}/logs 0750 ${user} ${webserver.group} - -"
--          "d ${cfg.stateDir}/uploads 0750 ${user} ${webserver.group} - -"
--          "d ${cfg.stateDir}/uploads/archive 0750 ${user} ${webserver.group} - -"
--          "d ${cfg.stateDir}/uploads/customer_files 0750 ${user} ${webserver.group} - -"
--          "d ${cfg.stateDir}/uploads/temp 0750 ${user} ${webserver.group} - -"
--          "d ${cfg.stateDir}/uploads/temp/mpdf 0750 ${user} ${webserver.group} - -"
--          "d ${cfg.stateDir}/tmp 0750 ${user} ${webserver.group} - -"
--        ]) eachSite
--      );
--
--      systemd.services.invoiceplane-config = {
--        serviceConfig.Type = "oneshot";
--        script = lib.concatStrings (
--          lib.mapAttrsToList (hostName: cfg: ''
--            mkdir -p ${cfg.stateDir}/logs \
--                     ${cfg.stateDir}/uploads
--            if ! grep -q IP_URL "${cfg.stateDir}/ipconfig.php"; then
--              cp "${invoiceplane-config hostName cfg}" "${cfg.stateDir}/ipconfig.php"
--            fi
--          '') eachSite
-+      {
-+
-+        systemd.tmpfiles.rules = lib.flatten (
-+          lib.mapAttrsToList (hostName: cfg: [
-+            "d ${cfg.stateDir} 0750 ${user} ${webserver.group} - -"
-+            "f ${cfg.stateDir}/ipconfig.php 0750 ${user} ${webserver.group} - -"
-+            "d ${cfg.stateDir}/logs 0750 ${user} ${webserver.group} - -"
-+            "d ${cfg.stateDir}/uploads 0750 ${user} ${webserver.group} - -"
-+            "d ${cfg.stateDir}/uploads/archive 0750 ${user} ${webserver.group} - -"
-+            "d ${cfg.stateDir}/uploads/customer_files 0750 ${user} ${webserver.group} - -"
-+            "d ${cfg.stateDir}/uploads/temp 0750 ${user} ${webserver.group} - -"
-+            "d ${cfg.stateDir}/uploads/temp/mpdf 0750 ${user} ${webserver.group} - -"
-+            "d ${cfg.stateDir}/tmp 0750 ${user} ${webserver.group} - -"
-+          ]) eachSite
-         );
--        wantedBy = [ "multi-user.target" ];
--      };
- 
--      users.users.${user} = {
--        group = webserver.group;
--        isSystemUser = true;
--      };
-+        systemd.services.invoiceplane-config = {
-+          serviceConfig.Type = "oneshot";
-+          script = lib.concatStrings (
-+            lib.mapAttrsToList (hostName: cfg: ''
-+              mkdir -p ${cfg.stateDir}/logs \
-+                       ${cfg.stateDir}/uploads
-+              if ! grep -q IP_URL "${cfg.stateDir}/ipconfig.php"; then
-+                cp "${invoiceplane-config hostName cfg}" "${cfg.stateDir}/ipconfig.php"
-+              fi
-+            '') eachSite
-+          );
-+          wantedBy = [ "multi-user.target" ];
-+        };
- 
--    }
--    {
-+        users.users.${user} = {
-+          group = webserver.group;
-+          isSystemUser = true;
-+        };
- 
--      # Cron service implementation
--
--      systemd.timers = lib.mapAttrs' (
--        hostName: cfg:
--        (lib.nameValuePair "invoiceplane-cron-${hostName}" (
--          lib.mkIf cfg.cron.enable {
--            wantedBy = [ "timers.target" ];
--            timerConfig = {
--              OnBootSec = "5m";
--              OnUnitActiveSec = "5m";
--              Unit = "invoiceplane-cron-${hostName}.service";
--            };
--          }
--        ))
--      ) eachSite;
--
--      systemd.services = lib.mapAttrs' (
--        hostName: cfg:
--        (lib.nameValuePair "invoiceplane-cron-${hostName}" (
--          lib.mkIf cfg.cron.enable {
--            serviceConfig = {
--              Type = "oneshot";
--              User = user;
--              ExecStart = "${pkgs.curl}/bin/curl --header 'Host: ${hostName}' http://localhost/invoices/cron/recur/${cfg.cron.key}";
--            };
--          }
--        ))
--      ) eachSite;
-+      }
-+      {
- 
--    }
-+        # Cron service implementation
- 
--    (lib.mkIf (cfg.webserver == "caddy") {
--      services.caddy = {
--        enable = true;
--        virtualHosts = lib.mapAttrs' (
-+        systemd.timers = lib.mapAttrs' (
-           hostName: cfg:
--          (lib.nameValuePair "http://${hostName}" {
--            extraConfig = ''
--              root * ${pkg hostName cfg}
--              file_server
--              php_fastcgi unix/${config.services.phpfpm.pools."invoiceplane-${hostName}".socket}
--            '';
--          })
-+          (lib.nameValuePair "invoiceplane-cron-${hostName}" (
-+            lib.mkIf cfg.cron.enable {
-+              wantedBy = [ "timers.target" ];
-+              timerConfig = {
-+                OnBootSec = "5m";
-+                OnUnitActiveSec = "5m";
-+                Unit = "invoiceplane-cron-${hostName}.service";
-+              };
-+            }
-+          ))
-         ) eachSite;
--      };
--    })
- 
--    (lib.mkIf (cfg.webserver == "nginx") {
--      services.nginx = {
--        enable = true;
--        virtualHosts = lib.mapAttrs' (
-+        systemd.services = lib.mapAttrs' (
-           hostName: cfg:
--          (lib.nameValuePair hostName {
--            root = pkg hostName cfg;
--            extraConfig = ''
--              index index.php index.html index.htm;
--
--              if (!-e $request_filename){
--                rewrite ^(.*)$ /index.php break;
--              }
--            '';
-+          (lib.nameValuePair "invoiceplane-cron-${hostName}" (
-+            lib.mkIf cfg.cron.enable {
-+              serviceConfig = {
-+                Type = "oneshot";
-+                User = user;
-+                ExecStart = "${pkgs.curl}/bin/curl --header 'Host: ${hostName}' http://localhost/invoices/cron/recur/${cfg.cron.key}";
-+              };
-+            }
-+          ))
-+        ) eachSite;
-+
-+      }
- 
--            locations = {
--              "/setup".extraConfig = ''
--                rewrite ^(.*)$ http://${hostName}/ redirect;
-+      (lib.mkIf (cfg.webserver == "caddy") {
-+        services.caddy = {
-+          enable = true;
-+          virtualHosts = lib.mapAttrs' (
-+            hostName: cfg:
-+            (lib.nameValuePair "http://${hostName}" {
-+              extraConfig = ''
-+                root * ${pkg hostName cfg}
-+                file_server
-+                php_fastcgi unix/${config.services.phpfpm.pools."invoiceplane-${hostName}".socket}
-+              '';
-+            })
-+          ) eachSite;
-+        };
-+      })
-+
-+      (lib.mkIf (cfg.webserver == "nginx") {
-+        services.nginx = {
-+          enable = true;
-+          virtualHosts = lib.mapAttrs' (
-+            hostName: cfg:
-+            (lib.nameValuePair hostName {
-+              root = pkg hostName cfg;
-+              extraConfig = ''
-+                index index.php index.html index.htm;
-+
-+                if (!-e $request_filename){
-+                  rewrite ^(.*)$ /index.php break;
-+                }
-               '';
- 
--              "~ .php$" = {
--                extraConfig = ''
--                  fastcgi_split_path_info ^(.+\.php)(/.+)$;
--                  fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
--                  fastcgi_pass unix:${config.services.phpfpm.pools."invoiceplane-${hostName}".socket};
--                  include ${config.services.nginx.package}/conf/fastcgi_params;
--                  include ${config.services.nginx.package}/conf/fastcgi.conf;
-+              locations = {
-+                "/setup".extraConfig = ''
-+                  rewrite ^(.*)$ http://${hostName}/ redirect;
-                 '';
-+
-+                "~ .php$" = {
-+                  extraConfig = ''
-+                    fastcgi_split_path_info ^(.+\.php)(/.+)$;
-+                    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-+                    fastcgi_pass unix:${config.services.phpfpm.pools."invoiceplane-${hostName}".socket};
-+                    include ${config.services.nginx.package}/conf/fastcgi_params;
-+                    include ${config.services.nginx.package}/conf/fastcgi.conf;
-+                  '';
-+                };
-               };
--            };
--          })
--        ) eachSite;
--      };
--    })
-+            })
-+          ) eachSite;
-+        };
-+      })
- 
--  ]);
-+    ]
-+  );
- }
+         wantedBy = [ "multi-user.target" ];
+@@ -261,7 +259,7 @@ in
+         groupCheck =
+           (lib.concatStrings (map (g: "subject.isInGroup(\"${g}\") || ") cfg.IPCAllowedGroups)) + "false";
+       in
+-      optionalString cfg.dbus.enable ''
++      lib.optionalString cfg.dbus.enable ''
+         polkit.addRule(function(action, subject) {
+             if ((action.id == "org.usbguard.Policy1.listRules" ||
+                  action.id == "org.usbguard.Policy1.appendRule" ||
+@@ -278,15 +276,15 @@ in
+       '';
+   };
+   imports = [
+-    (mkRemovedOptionModule [ "services" "usbguard" "IPCAccessControlFiles" ]
++    (lib.mkRemovedOptionModule [ "services" "usbguard" "IPCAccessControlFiles" ]
+       "The usbguard module now hardcodes IPCAccessControlFiles to /var/lib/usbguard/IPCAccessControl.d."
+     )
+-    (mkRemovedOptionModule [
++    (lib.mkRemovedOptionModule [
+       "services"
+       "usbguard"
+       "auditFilePath"
+     ] "Removed usbguard module audit log files. Audit logs can be found in the systemd journal.")
+-    (mkRenamedOptionModule
++    (lib.mkRenamedOptionModule
+       [ "services" "usbguard" "implictPolicyTarget" ]
+       [ "services" "usbguard" "implicitPolicyTarget" ]
+     )

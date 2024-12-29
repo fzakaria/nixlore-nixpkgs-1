@@ -1,19 +1,29 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libretro: fix build with GCC 14
-Date: Sun, 29 Dec 2024 12:32:46 +0000
-Message-ID: <368955.r2524938231@nixpkgs.nixlore.dev>
-In-Reply-To: <368955@nixpkgs.nixlore.dev>
-References: <368955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arj: fix build
+Date: Sun, 29 Dec 2024 12:34:45 +0000
+Message-ID: <369014.rc1899122881@nixpkgs.nixlore.dev>
+In-Reply-To: <369014.patch.60f796c8b086@nixpkgs.nixlore.dev>
+References: <369014@nixpkgs.nixlore.dev> <369014.patch.60f796c8b086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368955#pullrequestreview-2524938231
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369014#discussion_r1899122881
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ar/arj/package.nix b/pkgs/by-name/ar/arj/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
+> +  postPatch =
+> +    lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      substituteInPlace environ.c \
+> +          --replace "  #include <sys/statfs.h>" "  #include <sys/mount.h>"
 
-LGTM
-
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+```suggestion
+          --replace-fail "  #include <sys/statfs.h>" "  #include <sys/mount.h>"
+```

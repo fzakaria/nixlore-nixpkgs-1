@@ -1,15 +1,34 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.qemu-user segfaults on startup on arm64
-Date: Sun, 29 Dec 2024 07:04:35 +0000
-Message-ID: <366902.c2564634544@nixpkgs.nixlore.dev>
-In-Reply-To: <366902@nixpkgs.nixlore.dev>
-References: <366902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supergee: init at 0-unstable-2023-11-21
+Date: Sun, 29 Dec 2024 08:30:25 +0000
+Message-ID: <367050.rc1899086121@nixpkgs.nixlore.dev>
+In-Reply-To: <367050.patch.a8fe4730e372@nixpkgs.nixlore.dev>
+References: <367050@nixpkgs.nixlore.dev> <367050.patch.a8fe4730e372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366902#issuecomment-2564634544
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367050#discussion_r1899086121
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably related to `qemu-user`'s problem or emulating the clash between kernel's `vdso` and qemu-allocated `sbrk()` space: https://gitlab.com/qemu-project/qemu/-/issues/1913. Switching from `-static-pie` to `-static` makes the memory layout less dynamic.
+> diff --git a/pkgs/by-name/su/supergee/package.nix b/pkgs/by-name/su/supergee/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  sourceRoot = "${finalAttrs.src.name}/src";
+> +
+> +  dontUseCmakeConfigure = true;
+> +
+
+```suggestion
+
+  passthru = {
+    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+  };
+
+
+```

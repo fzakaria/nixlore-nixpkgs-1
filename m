@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/52] nixos/services.passSecretService: remove `with lib;`
+Subject: [PATCH 18/47] nixos/services.ethercalc: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:31 +0000
-Message-ID: <369233.patch.59dacf1e5302@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.88fc43ffc14b@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/59dacf1e5302fe839a68e756efe3a6c0bd1dcc59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/88fc43ffc14b2bbf441d23eb5b1e29aedb13ff97
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/security/pass-secret-service.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ nixos/modules/services/web-apps/ethercalc.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/security/pass-secret-service.nix b/nixos/modules/services/security/pass-secret-service.nix
-index 499a934d1366..e9d8432161fa 100644
---- a/nixos/modules/services/security/pass-secret-service.nix
-+++ b/nixos/modules/services/security/pass-secret-service.nix
-@@ -4,25 +4,22 @@
+diff --git a/nixos/modules/services/web-apps/ethercalc.nix b/nixos/modules/services/web-apps/ethercalc.nix
+index e9bd924041a5..375804c4c449 100644
+--- a/nixos/modules/services/web-apps/ethercalc.nix
++++ b/nixos/modules/services/web-apps/ethercalc.nix
+@@ -4,18 +4,15 @@
    pkgs,
    ...
  }:
@@ -28,25 +28,46 @@ index 499a934d1366..e9d8432161fa 100644
 -with lib;
 -
  let
-   cfg = config.services.passSecretService;
+   cfg = config.services.ethercalc;
  in
  {
-   options.services.passSecretService = {
--    enable = mkEnableOption "pass secret service";
-+    enable = lib.mkEnableOption "pass secret service";
+   options = {
+     services.ethercalc = {
+-      enable = mkOption {
++      enable = lib.mkOption {
+         default = false;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = ''
+           ethercalc, an online collaborative spreadsheet server.
  
--    package = mkPackageOption pkgs "pass-secret-service" {
-+    package = lib.mkPackageOption pkgs "pass-secret-service" {
-       example = "pass-secret-service.override { python3 = pkgs.python310 }";
+@@ -30,23 +27,23 @@ in
+         '';
+       };
+ 
+-      package = mkPackageOption pkgs "ethercalc" { };
++      package = lib.mkPackageOption pkgs "ethercalc" { };
+ 
+-      host = mkOption {
+-        type = types.str;
++      host = lib.mkOption {
++        type = lib.types.str;
+         default = "0.0.0.0";
+         description = "Address to listen on (use 0.0.0.0 to allow access from any address).";
+       };
+ 
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 8000;
+         description = "Port to bind to.";
+       };
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.packages = [ cfg.package ];
-     services.dbus.packages = [ cfg.package ];
-   };
- 
--  meta.maintainers = with maintainers; [ aidalgol ];
-+  meta.maintainers = with lib.maintainers; [ aidalgol ];
- }
+     systemd.services.ethercalc = {
+       description = "Ethercalc service";
+       wantedBy = [ "multi-user.target" ];

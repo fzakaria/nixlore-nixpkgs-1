@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crproxy: init module crproxy
-Date: Sun, 29 Dec 2024 22:21:31 +0000
-Message-ID: <356098.rc1899201136@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 22:21:38 +0000
+Message-ID: <356098.rc1899201147@nixpkgs.nixlore.dev>
 In-Reply-To: <356098.patch.b75fcad58fc4@nixpkgs.nixlore.dev>
 References: <356098@nixpkgs.nixlore.dev> <356098.patch.b75fcad58fc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356098#discussion_r1899201136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356098#discussion_r1899201147
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cr/crproxy/package.nix b/pkgs/by-name/cr/crproxy/package.nix
 > @@ -0,0 +1,29 @@
 > [...]
+> +
 > +  vendorHash = "sha256-htxMoIRTeTiC+/zo2EZNtJjwZPTZ5Gy0KP6qqt62bb4=";
 > +
 > +  CGO_ENABLED = 0;
@@ -22,8 +23,7 @@ Content-Transfer-Encoding: 8bit
 > +  doCheck = false;
 > +
 > +  meta = with lib; {
-> +    description = "CRProxy (Container Registry Proxy) is a generic image proxy";
 
 ```suggestion
-    description = "Generic Docker image proxy";
+  meta = {
 ```

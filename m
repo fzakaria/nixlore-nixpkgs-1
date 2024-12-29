@@ -1,17 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canokey-usbip: fix build
-Date: Sun, 29 Dec 2024 12:49:12 +0000
-Message-ID: <369023.r2524940961@nixpkgs.nixlore.dev>
-In-Reply-To: <369023@nixpkgs.nixlore.dev>
-References: <369023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mps: add darwin support
+Date: Sun, 29 Dec 2024 12:49:13 +0000
+Message-ID: <368808.c2564714787@nixpkgs.nixlore.dev>
+In-Reply-To: <368808@nixpkgs.nixlore.dev>
+References: <368808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369023#pullrequestreview-2524940961
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368808#issuecomment-2564714787
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368808`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mps
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mps

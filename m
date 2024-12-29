@@ -1,39 +1,32 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
+Subject: Re: [PATCH 0/2] kakasi: avoid an implicit declaration of `exit`
 Date: Sun, 29 Dec 2024 09:58:36 +0000
-Message-ID: <368739.c2564671933@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Message-ID: <368909.c2564671928@nixpkgs.nixlore.dev>
+In-Reply-To: <368909@nixpkgs.nixlore.dev>
+References: <368909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2564671933
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368909#issuecomment-2564671928
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, here you go!
+## `nixpkgs-review` result
 
-```
-sudo btrfs balance start -dusage=5 -musage=0 /
-[sudo] password for Kihsir: 
-Done, had to relocate 0 out of 28 chunks
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[Kihsir@NixOS:~]$ sudo btrfs balance start -dusage=10 -musage=0 /
-Done, had to relocate 0 out of 28 chunks
+Command: `nixpkgs-review pr 368909`
 
-[Kihsir@NixOS:~]$ sudo btrfs balance start -dusage=15 -musage=0 /
-ERROR: error during balancing '/': No space left on device
-There may be more info in syslog - try dmesg | tail
+---
+### `x86_64-linux`
 
-[Kihsir@NixOS:~]$ sudo btrfs balance start -dusage=14 -musage=0 /
-ERROR: error during balancing '/': No space left on device
-There may be more info in syslog - try dmesg | tail
+  :white_check_mark: 7 packages built:
 
-[Kihsir@NixOS:~]$ sudo btrfs balance start -dusage=13 -musage=0 /
-ERROR: error during balancing '/': No space left on device
-There may be more info in syslog - try dmesg | tail
-
-[Kihsir@NixOS:~]$ sudo btrfs balance start -dusage=12 -musage=0 /
-Done, had to relocate 0 out of 28 chunks
-```
+- kakasi
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc

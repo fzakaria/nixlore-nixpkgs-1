@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exercism: install shell completions
-Date: Sun, 29 Dec 2024 21:04:38 +0000
-Message-ID: <369128.merged.1735506278@nixpkgs.nixlore.dev>
-In-Reply-To: <369128@nixpkgs.nixlore.dev>
-References: <369128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-splunk: init at 2024-08-10
+Date: Sun, 29 Dec 2024 21:08:33 +0000
+Message-ID: <369231.r2525006224@nixpkgs.nixlore.dev>
+In-Reply-To: <369231@nixpkgs.nixlore.dev>
+References: <369231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369128
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369231#pullrequestreview-2525006224
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02fd7b2cbbaeafc8f1335c86f0f13d1176676986.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

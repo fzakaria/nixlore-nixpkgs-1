@@ -1,19 +1,20 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipit: fix build on gcc14
-Date: Sun, 29 Dec 2024 11:29:14 +0000
-Message-ID: <369068.r2524928354@nixpkgs.nixlore.dev>
-In-Reply-To: <369068@nixpkgs.nixlore.dev>
-References: <369068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] libp11: 0.4.12 -> 0.4.13
+Date: Sun, 29 Dec 2024 11:29:24 +0000
+Message-ID: <369081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369068#pullrequestreview-2524928354
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #365084.
 
-LGTM. tested build on x64 linux
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369081
+base-commit: 2fafce59deb76669f74d5d82419ca9962efe7b99

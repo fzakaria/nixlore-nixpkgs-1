@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] flet-client-flutter: 0.24.1 -> 0.25.2
-Date: Sun, 29 Dec 2024 22:07:39 +0000
-Message-ID: <368599.merged.1735510059@nixpkgs.nixlore.dev>
-In-Reply-To: <368599@nixpkgs.nixlore.dev>
-References: <368599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockpit: 330 -> 331
+Date: Sun, 29 Dec 2024 22:13:46 +0000
+Message-ID: <368886.rc1899200258@nixpkgs.nixlore.dev>
+In-Reply-To: <368886.rc1899188685@nixpkgs.nixlore.dev>
+References: <368886@nixpkgs.nixlore.dev> <368886.rc1899188685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368599
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368886#discussion_r1899200258
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a82300800653417d6f42797635b05cd1114f2949.
+> diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+> @@ -189,29 +174,31 @@ stdenv.mkDerivation rec {
+> [...]
+>    checkInputs = [
+>      bashInteractive
+>      cacert
+>      dbus
+>      glib-networking
+>      openssh
+> -    python3Packages.pytest
+> +    python3Packages.pytestCheckHook
+
+Moved to nativeCheckInputs

@@ -1,148 +1,148 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/47] nixos/services.jirafeau: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:42 +0000
-Message-ID: <369234.patch.41d1bdcfb1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/52] nixos/services.vault-agent: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:43 +0000
+Message-ID: <369233.patch.10e015d82343@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/41d1bdcfb1f10b6230eb74cfc5e29ff2c6318cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/10e015d823432e9f266cb2ffc8ba791ef49b38f6
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/jirafeau.nix | 48 ++++++++++----------
- 1 file changed, 23 insertions(+), 25 deletions(-)
+ .../modules/services/security/vault-agent.nix | 37 +++++++++----------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/jirafeau.nix b/nixos/modules/services/web-apps/jirafeau.nix
-index 12a228f41d3d..37150b9b80f6 100644
---- a/nixos/modules/services/web-apps/jirafeau.nix
-+++ b/nixos/modules/services/web-apps/jirafeau.nix
-@@ -1,13 +1,11 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/security/vault-agent.nix b/nixos/modules/services/security/vault-agent.nix
+index ca5576804a7b..37f52f9d5bf6 100644
+--- a/nixos/modules/services/security/vault-agent.nix
++++ b/nixos/modules/services/security/vault-agent.nix
+@@ -4,9 +4,6 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
+-
  let
-   cfg = config.services.jirafeau;
- 
-   group = config.services.nginx.group;
-   user = config.services.nginx.user;
- 
--  withTrailingSlash = str: if hasSuffix "/" str then str else "${str}/";
-+  withTrailingSlash = str: if lib.hasSuffix "/" str then str else "${str}/";
- 
-   localConfig = pkgs.writeText "config.local.php" ''
-     <?php
-@@ -22,24 +20,24 @@ let
- in
- {
-   options.services.jirafeau = {
--    adminPasswordSha256 = mkOption {
--      type = types.str;
-+    adminPasswordSha256 = lib.mkOption {
-+      type = lib.types.str;
-       default = "";
+   format = pkgs.formats.json { };
+   commonOptions =
+@@ -14,26 +11,26 @@ let
+       pkgName,
+       flavour ? pkgName,
+     }:
+-    mkOption {
++    lib.mkOption {
+       default = { };
        description = ''
-         SHA-256 of the desired administration password. Leave blank/unset for no password.
+         Attribute set of ${flavour} instances.
+         Creates independent `${flavour}-''${name}.service` systemd units for each instance defined here.
        '';
+       type =
+-        with types;
++        with lib.types;
+         attrsOf (
+           submodule (
+             { name, ... }:
+             {
+               options = {
+-                enable = mkEnableOption "this ${flavour} instance" // {
++                enable = lib.mkEnableOption "this ${flavour} instance" // {
+                   default = true;
+                 };
+ 
+-                package = mkPackageOption pkgs pkgName { };
++                package = lib.mkPackageOption pkgs pkgName { };
+ 
+-                user = mkOption {
++                user = lib.mkOption {
+                   type = types.str;
+                   default = "root";
+                   description = ''
+@@ -41,7 +38,7 @@ let
+                   '';
+                 };
+ 
+-                group = mkOption {
++                group = lib.mkOption {
+                   type = types.str;
+                   default = "root";
+                   description = ''
+@@ -49,12 +46,12 @@ let
+                   '';
+                 };
+ 
+-                settings = mkOption {
++                settings = lib.mkOption {
+                   type = types.submodule {
+                     freeformType = format.type;
+ 
+                     options = {
+-                      pid_file = mkOption {
++                      pid_file = lib.mkOption {
+                         default = "/run/${flavour}/${name}.pid";
+                         type = types.str;
+                         description = ''
+@@ -62,7 +59,7 @@ let
+                         '';
+                       };
+ 
+-                      template = mkOption {
++                      template = lib.mkOption {
+                         default = null;
+                         type = with types; nullOr (listOf (attrsOf anything));
+                         description =
+@@ -116,7 +113,7 @@ let
+     let
+       configFile = format.generate "${name}.json" instance.settings;
+     in
+-    mkIf (instance.enable) {
++    lib.mkIf (instance.enable) {
+       description = "${flavour} daemon - ${name}";
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+@@ -127,8 +124,8 @@ let
+         User = instance.user;
+         Group = instance.group;
+         RuntimeDirectory = flavour;
+-        ExecStart = "${getExe instance.package} ${
+-          optionalString ((getName instance.package) == "vault") "agent"
++        ExecStart = "${lib.getExe instance.package} ${
++          lib.optionalString ((lib.getName instance.package) == "vault") "agent"
+         } -config ${configFile}";
+         ExecReload = "${pkgs.coreutils}/bin/kill -SIGHUP $MAINPID";
+         KillSignal = "SIGINT";
+@@ -146,17 +143,17 @@ in
      };
- 
--    dataDir = mkOption {
--      type = types.path;
-+    dataDir = lib.mkOption {
-+      type = lib.types.path;
-       default = "/var/lib/jirafeau/data/";
-       description = "Location of Jirafeau storage directory.";
-     };
- 
--    enable = mkEnableOption "Jirafeau file upload application";
-+    enable = lib.mkEnableOption "Jirafeau file upload application";
- 
--    extraConfig = mkOption {
--      type = types.lines;
-+    extraConfig = lib.mkOption {
-+      type = lib.types.lines;
-       default = "";
-       example = ''
-         $cfg['style'] = 'courgette';
-@@ -54,20 +52,20 @@ in
-         '';
-     };
- 
--    hostName = mkOption {
--      type = types.str;
-+    hostName = lib.mkOption {
-+      type = lib.types.str;
-       default = "localhost";
-       description = "URL of instance. Must have trailing slash.";
-     };
- 
--    maxUploadSizeMegabytes = mkOption {
--      type = types.int;
-+    maxUploadSizeMegabytes = lib.mkOption {
-+      type = lib.types.int;
-       default = 0;
-       description = "Maximum upload size of accepted files.";
-     };
- 
--    maxUploadTimeout = mkOption {
--      type = types.str;
-+    maxUploadTimeout = lib.mkOption {
-+      type = lib.types.str;
-       default = "30m";
-       description = let
-         nginxCoreDocumentation = "http://nginx.org/en/docs/http/ngx_http_core_module.html";
-@@ -78,11 +76,11 @@ in
-         '';
-     };
- 
--    nginxConfig = mkOption {
--      type = types.submodule
-+    nginxConfig = lib.mkOption {
-+      type = lib.types.submodule
-         (import ../web-servers/nginx/vhost-options.nix { inherit config lib; });
-       default = {};
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           serverAliases = [ "wiki.''${config.networking.domain}" ];
-         }
-@@ -90,10 +88,10 @@ in
-       description = "Extra configuration for the nginx virtual host of Jirafeau.";
-     };
- 
--    package = mkPackageOption pkgs "jirafeau" { };
-+    package = lib.mkPackageOption pkgs "jirafeau" { };
- 
--    poolConfig = mkOption {
--      type = with types; attrsOf (oneOf [ str int bool ]);
-+    poolConfig = lib.mkOption {
-+      type = with lib.types; attrsOf (oneOf [ str int bool ]);
-       default = {
-         "pm" = "dynamic";
-         "pm.max_children" = 32;
-@@ -110,11 +108,11 @@ in
    };
  
+-  config = mkMerge (
++  config = lib.mkMerge (
+     map
+       (
+         flavour:
+         let
+           cfg = config.services.${flavour};
+         in
+-        mkIf (cfg.instances != { }) {
+-          systemd.services = mapAttrs' (
++        lib.mkIf (cfg.instances != { }) {
++          systemd.services = lib.mapAttrs' (
+             name: instance:
+-            nameValuePair "${flavour}-${name}" (createAgentInstance {
++            lib.nameValuePair "${flavour}-${name}" (createAgentInstance {
+               inherit name instance flavour;
+             })
+           ) cfg.instances;
+@@ -168,7 +165,7 @@ in
+       ]
+   );
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     services = {
-       nginx = {
-         enable = true;
--        virtualHosts."${cfg.hostName}" = mkMerge [
-+        virtualHosts."${cfg.hostName}" = lib.mkMerge [
-           cfg.nginxConfig
-           {
-             extraConfig = let
-@@ -137,7 +135,7 @@ in
-                 fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-               '';
-             };
--            root = mkForce "${cfg.package}";
-+            root = lib.mkForce "${cfg.package}";
-           }
-         ];
-       };
+-  meta.maintainers = with maintainers; [
++  meta.maintainers = with lib.maintainers; [
+     emilylange
+     tcheronneau
+   ];

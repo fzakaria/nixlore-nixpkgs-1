@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ab-av1: 0.8.0 -> 0.9.0
-Date: Sun, 29 Dec 2024 15:28:08 +0000
-Message-ID: <369154.patch.139507697a14@nixpkgs.nixlore.dev>
-In-Reply-To: <369154@nixpkgs.nixlore.dev>
-References: <369154@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: subversionClient on aarch64-darwin
+Date: Sun, 29 Dec 2024 15:28:23 +0000
+Message-ID: <369143.c2564759020@nixpkgs.nixlore.dev>
+In-Reply-To: <369143@nixpkgs.nixlore.dev>
+References: <369143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369154/commits/139507697a1440a59ebe83b34a589bba946f9167
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369143#issuecomment-2564759020
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/ab-av1/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+it looks like there are a bunch of swig files which are shadowing the ones in the swig package -- removing them so the ones in the swig package gets used fixes the build. the vendored files are identical to ones from swig 3.0 so removing seems fine.
 
-diff --git a/pkgs/by-name/ab/ab-av1/package.nix b/pkgs/by-name/ab/ab-av1/package.nix
-index c9df4e80e319..cf227a738186 100644
---- a/pkgs/by-name/ab/ab-av1/package.nix
-+++ b/pkgs/by-name/ab/ab-av1/package.nix
-@@ -2,16 +2,16 @@
+remove vendored swig files
+```diff
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index afef38d8b8c1..ae4de550bbe5 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -94,6 +94,12 @@ let
  
- rustPlatform.buildRustPackage rec {
-   pname = "ab-av1";
--  version = "0.8.0";
-+  version = "0.9.0";
+         patches = [ ./apr-1.patch ] ++ extraPatches;
  
-   src = fetchFromGitHub {
-     owner = "alexheretic";
-     repo = "ab-av1";
-     rev = "v${version}";
--    hash = "sha256-NzGhpj+INJ8iAXxWeaMJ1MbeCZ2nzx88vEkL/fW5OxU=";
-+    hash = "sha256-xKZVvwRSCd4AxJnfEnRYuyB0yhxkg19a2tI0x2rcvWs=";
-   };
- 
--  cargoHash = "sha256-PTLvZZmDdaGBTYZjSm9p6Sb5a2fBnxDFLS2GRgI/E2A=";
-+  cargoHash = "sha256-nK3ye3wJBBv4ei41e9V/bj5kg5ujjzi0EvLwKKfvfUU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
++        # remove vendored swig 3.0 files as these will shadow the swig provided
++        # ones and result in compile errors
++        postPatch = ''
++          rm subversion/bindings/swig/proxy/{perlrun.swg,pyrun.swg,python.swg,rubydef.swg,rubyhead.swg,rubytracking.swg,runtime.swg,swigrun.swg}
++        '';
++
+         # We are hitting the following issue even with APR 1.6.x
+         # -> https://issues.apache.org/jira/browse/SVN-4813
+         # "-P" CPPFLAG is needed to build Python bindings and subversionClient
+
+```

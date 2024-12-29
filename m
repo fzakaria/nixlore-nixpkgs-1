@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raycast: add `archBuild`, refactor `passthru.updateScript`, 1.88.3 -> 1.88.4
-Date: Sun, 29 Dec 2024 15:33:02 +0000
-Message-ID: <368171.merged.1735486382@nixpkgs.nixlore.dev>
-In-Reply-To: <368171@nixpkgs.nixlore.dev>
-References: <368171@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg-full crashes due to illegal instruction on x86_64 CPU without avx
+Date: Sun, 29 Dec 2024 15:51:11 +0000
+Message-ID: <368440.c2564764869@nixpkgs.nixlore.dev>
+In-Reply-To: <368440@nixpkgs.nixlore.dev>
+References: <368440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368171
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368440#issuecomment-2564764869
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 183c8f000df093ec36b07820c401b975f54aa59b.
+Opened https://github.com/NixOS/nixpkgs/pull/369159.

@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] triton-llvm: skip failing tests
-Date: Sun, 29 Dec 2024 11:25:17 +0000
-Message-ID: <368790.c2564693049@nixpkgs.nixlore.dev>
-In-Reply-To: <368790@nixpkgs.nixlore.dev>
-References: <368790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.88.3 -> 1.88.4
+Date: Sun, 29 Dec 2024 11:38:12 +0000
+Message-ID: <369003.c2564696127@nixpkgs.nixlore.dev>
+In-Reply-To: <369003@nixpkgs.nixlore.dev>
+References: <369003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368790#issuecomment-2564693049
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369003#issuecomment-2564696127
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does the issue have been reported upstream?
-
-I don't think so yet. I'll wait for @SomeoneSerge 's opinion
+There's already #368171 that upgrades to 1.88.4 and refactors the package and update script

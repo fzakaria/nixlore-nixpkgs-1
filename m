@@ -1,15 +1,28 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbkvm: init at 0.1.0
-Date: Sun, 29 Dec 2024 14:23:43 +0000
-Message-ID: <369115.c2564740830@nixpkgs.nixlore.dev>
-In-Reply-To: <369115@nixpkgs.nixlore.dev>
-References: <369115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geographiclib: 2.4 -> 2.5
+Date: Sun, 29 Dec 2024 14:34:30 +0000
+Message-ID: <369112.c2564743820@nixpkgs.nixlore.dev>
+In-Reply-To: <369112@nixpkgs.nixlore.dev>
+References: <369112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369115#issuecomment-2564740830
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369112#issuecomment-2564743820
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't know that fetchers need to be fixed-output derivations in Nixpkgs. Thanks to @Lassulus for the hint!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369112`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- geographiclib
+- geographiclib.dev
+- geographiclib.doc

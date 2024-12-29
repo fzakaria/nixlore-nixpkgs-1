@@ -1,37 +1,48 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_jasmin-compiler:_2024.07.1_=E2=86=92_2024.07.2?=
-Date: Sun, 29 Dec 2024 19:13:04 +0000
-Message-ID: <369214.patch.85e78131c304@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] rofi-wayland: add patch for niri
+Date: Sun, 29 Dec 2024 19:13:05 +0000
+Message-ID: <369214.patch.795e95626904@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/85e78131c304c5f4800e552a665c48b555103a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/795e9562690468f6f828b68bc6fb480625cc57a4
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a605d065a90f06a630dfc5f0e64a857ca965fb45)
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+(cherry picked from commit 460168f833ef12e81a6b8941ac8cc917a478e322)
 ---
- pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/rofi/wayland.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
-index 9e77fd73c172..5984ece1bb95 100644
---- a/pkgs/by-name/ja/jasmin-compiler/package.nix
-+++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jasmin-compiler";
--  version = "2024.07.1";
-+  version = "2024.07.2";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
--    hash = "sha256-at6jWm/Dv/duKmBBCIFkKborMxsQEpqEDO6NrJgzhz8=";
-+    hash = "sha256-I8z5/Ggj5GSyvD7b9YYMh3My4vXAYVcP53BCFwCNxwQ=";
+diff --git a/pkgs/applications/misc/rofi/wayland.nix b/pkgs/applications/misc/rofi/wayland.nix
+index ee0a183f6b5d..f866f8fb7f72 100644
+--- a/pkgs/applications/misc/rofi/wayland.nix
++++ b/pkgs/applications/misc/rofi/wayland.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , rofi-unwrapped
+ , wayland-scanner
+ , pkg-config
+@@ -19,6 +20,16 @@ rofi-unwrapped.overrideAttrs (oldAttrs: rec {
+     hash = "sha256-pKxraG3fhBh53m+bLPzCigRr6dBcH/A9vbdf67CO2d8=";
    };
  
-   sourceRoot = "jasmin-compiler-v${version}/compiler";
++  patches = [
++    # Fix use on niri window manager
++    # ref. https://github.com/davatorium/rofi/discussions/2008
++    # this was merged upstream, and can be removed on next release
++    (fetchpatch {
++      url = "https://github.com/lbonn/rofi/commit/55425f72ff913eb72f5ba5f5d422b905d87577d0.patch";
++      hash = "sha256-vTUxtJs4SuyPk0PgnGlDIe/GVm/w1qZirEhKdBp4bHI=";
++    })
++  ];
++
+   depsBuildBuild = oldAttrs.depsBuildBuild ++ [ pkg-config ];
+   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ wayland-protocols wayland-scanner ];
+   buildInputs = oldAttrs.buildInputs ++ [ wayland wayland-protocols ];

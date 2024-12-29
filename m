@@ -1,27 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use database port for psql immich.nix
-Date: Sun, 29 Dec 2024 00:11:52 +0000
-Message-ID: <368575.rc1899038862@nixpkgs.nixlore.dev>
-In-Reply-To: <368575.patch.a0757cba028d@nixpkgs.nixlore.dev>
-References: <368575@nixpkgs.nixlore.dev> <368575.patch.a0757cba028d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime-legacy1: init at 24.35.30872.32
+Date: Sun, 29 Dec 2024 00:15:21 +0000
+Message-ID: <368848.c2564564623@nixpkgs.nixlore.dev>
+In-Reply-To: <368848@nixpkgs.nixlore.dev>
+References: <368848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368575#discussion_r1899038862
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368848#issuecomment-2564564623
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -253,7 +253,7 @@ in
->        in
->        [
->          ''
-> -          ${lib.getExe' config.services.postgresql.package "psql"} -d "${cfg.database.name}" -f "${sqlFile}"
-> +          ${lib.getExe' config.services.postgresql.package "psql"} -p "${cfg.database.port}" -d "${cfg.database.name}" -f "${sqlFile}"
-
-Nix doesn't coerce integers to strings by default.
-
-```suggestion
-          ${lib.getExe' config.services.postgresql.package "psql"} -p "${toString cfg.database.port}" -d "${cfg.database.name}" -f "${sqlFile}"
-```
+We might just need to enable the flag for legacy support on newer versions of this release track.

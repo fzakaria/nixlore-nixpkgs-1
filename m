@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] prometheus-redis-exporter: 1.65.0 -> 1.66.0
-Date: Sun, 29 Dec 2024 19:12:24 +0000
-Message-ID: <369214.patch.87d3ec4ce535@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] gh: 2.61.0 -> 2.62.0
+Date: Sun, 29 Dec 2024 19:12:25 +0000
+Message-ID: <369214.patch.a4e48c2394d1@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/87d3ec4ce53556638b51add1d6ffca73fb1b4484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/a4e48c2394d132e9933262e6679fe8f3597a37d8
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 73c88140ed0c15026532a3568b8fcffddf9636a3)
+(cherry picked from commit 52b48e2033feb2b39f0f39dd52736d03c289e01b)
 ---
- pkgs/servers/monitoring/prometheus/redis-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gh/gh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index 9a9806ef821b..8197f3d08b95 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
+index dbfbf72ccd5e..5e739c3caa8a 100644
+--- a/pkgs/by-name/gh/gh/package.nix
++++ b/pkgs/by-name/gh/gh/package.nix
+@@ -10,13 +10,13 @@
  
  buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.65.0";
-+  version = "1.66.0";
+   pname = "gh";
+-  version = "2.61.0";
++  version = "2.62.0";
  
    src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-koUvcWd5AWhkxIfMJc0YOHaurO4evf83xn+bBCbyiPY=";
-+    sha256 = "sha256-y+SZedMYxO0AMSjA5sCz9ynY1N537PCJ8LT3Mx1N4eA=";
+     owner = "cli";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-zzcptg2hTQDRWFbC99q/Qy+Nk2vrhekYc5dMr3fjFD0=";
++    hash = "sha256-1nJCI+MLqZnEeXXHYI/GbZoPqIuIyQO5kFkPiLN+Y6I=";
    };
  
--  vendorHash = "sha256-gTxNuqaGpigtRwYIU69woebze0QoLZE+ArROUsQAUwA=";
-+  vendorHash = "sha256-b3rvF91f/JoAAY6vut+NUCbuQAf2XsQn/n5mVLPnIoU=";
- 
-   ldflags = [
-     "-X main.BuildVersion=${version}"
+   vendorHash = "sha256-b8HO4mevQcfX/VpJv1ZefXWAeXyhsy6074fvVNoH/8Y=";

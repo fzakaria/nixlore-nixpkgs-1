@@ -1,27 +1,19 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
-Date: Sun, 29 Dec 2024 04:20:20 +0000
-Message-ID: <368726.rc1899059196@nixpkgs.nixlore.dev>
-In-Reply-To: <368726.rc1898864021@nixpkgs.nixlore.dev>
-References: <368726@nixpkgs.nixlore.dev> <368726.rc1898864021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wipe: fix build
+Date: Sun, 29 Dec 2024 04:20:34 +0000
+Message-ID: <368686.r2524879528@nixpkgs.nixlore.dev>
+In-Reply-To: <368686@nixpkgs.nixlore.dev>
+References: <368686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1899059196
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368686#pullrequestreview-2524879528
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -1,153 +1,226 @@
-> [...]
->  
->    zigCheckFlags = finalAttrs.zigBuildFlags;
->  
-> -  outputs = [
-> -    "out"
-> -    "terminfo"
-> -    "shell_integration"
-> -    "vim"
+Approved.
 
-getchoo's choice not to add vim to outputs to install is just fine.
+built on x64 linux and aarch64 darwin
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

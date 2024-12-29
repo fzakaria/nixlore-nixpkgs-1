@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.python-gitlab: 4.12.2 -> 5.3.0
-Date: Thu, 19 Dec 2024 05:34:56 +0000
-Message-ID: <353544.c2552826442@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 10:31:32 +0000
+Message-ID: <353544.c2564680785@nixpkgs.nixlore.dev>
 In-Reply-To: <353544@nixpkgs.nixlore.dev>
 References: <353544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353544#issuecomment-2552826442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353544#issuecomment-2564680785
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python312Packages.python-gitlab is: Interact with GitLab AP
 
 meta.homepage for python312Packages.python-gitlab is: https://github.com/python-gitlab/python-gitlab
 
-meta.changelog for python312Packages.python-gitlab is: https://github.com/python-gitlab/python-gitlab/blob/v5.2.0/CHANGELOG.md
+meta.changelog for python312Packages.python-gitlab is: https://github.com/python-gitlab/python-gitlab/blob/v5.3.0/CHANGELOG.md
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,41 +33,40 @@ meta.changelog for python312Packages.python-gitlab is: https://github.com/python
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 5.2.0 with grep in /nix/store/xfziarqs5s31rwyinvkv725riifpv5jd-python3.12-python-gitlab-5.2.0
-- found 5.2.0 in filename of file in /nix/store/xfziarqs5s31rwyinvkv725riifpv5jd-python3.12-python-gitlab-5.2.0
+- found 5.3.0 with grep in /nix/store/vp2ddxvykn4g8835hw9mz237vmf5zl5v-python3.12-python-gitlab-5.3.0
+- found 5.3.0 in filename of file in /nix/store/vp2ddxvykn4g8835hw9mz237vmf5zl5v-python3.12-python-gitlab-5.3.0
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-16 total rebuild path(s)
+15 total rebuild path(s)
 
-16 package rebuild(s)
+15 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
 datalad
 datalad-gooey
 packj
-python311Packages.criticality-score
-python311Packages.datalad
-python311Packages.datalad-gooey
-python311Packages.datalad-next
-python311Packages.heudiconv
-python311Packages.python-gitlab
 python312Packages.criticality-score
 python312Packages.datalad
 python312Packages.datalad-gooey
 python312Packages.datalad-next
 python312Packages.heudiconv
 python312Packages.python-gitlab
+python313Packages.criticality-score
+python313Packages.datalad
+python313Packages.datalad-gooey
+python313Packages.datalad-next
+python313Packages.python-gitlab
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/xfziarqs5s31rwyinvkv725riifpv5jd-python3.12-python-gitlab-5.2.0 \
+nix-store -r /nix/store/vp2ddxvykn4g8835hw9mz237vmf5zl5v-python3.12-python-gitlab-5.3.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -79,16 +78,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python312Packages.python-gitlab https://github.com/r-ryantm/nixpkgs/archive/72098333cdb7ac5925e137fb8f2154c31b819f40.tar.gz
+nix-build -A python312Packages.python-gitlab https://github.com/r-ryantm/nixpkgs/archive/c3815f5de2139fb0f2bf3f3b5dd1a144e3443c96.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/72098333cdb7ac5925e137fb8f2154c31b819f40#python312Packages.python-gitlab
+nix build github:r-ryantm/nixpkgs/c3815f5de2139fb0f2bf3f3b5dd1a144e3443c96#python312Packages.python-gitlab
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/xfziarqs5s31rwyinvkv725riifpv5jd-python3.12-python-gitlab-5.2.0
-ls -la /nix/store/xfziarqs5s31rwyinvkv725riifpv5jd-python3.12-python-gitlab-5.2.0/bin
+ls -la /nix/store/vp2ddxvykn4g8835hw9mz237vmf5zl5v-python3.12-python-gitlab-5.3.0
+ls -la /nix/store/vp2ddxvykn4g8835hw9mz237vmf5zl5v-python3.12-python-gitlab-5.3.0/bin
 ```
 ---
 
@@ -110,37 +109,35 @@ Command: `nixpkgs-review`
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
-
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-
-  :white_check_mark: 22 packages built:
+  :x: 14 packages failed to build:
 
 - datalad (python312Packages.datalad)
 - datalad-gooey (python312Packages.datalad-gooey)
 - datalad-gooey.dist (python312Packages.datalad-gooey.dist)
 - datalad.dist (python312Packages.datalad.dist)
-- packj
-- packj.dist
-- python311Packages.criticality-score
-- python311Packages.criticality-score.dist
-- python311Packages.datalad
-- python311Packages.datalad-gooey
-- python311Packages.datalad-gooey.dist
-- python311Packages.datalad-next
-- python311Packages.datalad-next.dist
-- python311Packages.datalad.dist
-- python311Packages.python-gitlab
-- python311Packages.python-gitlab.dist
-- python312Packages.criticality-score
-- python312Packages.criticality-score.dist
 - python312Packages.datalad-next
 - python312Packages.datalad-next.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python313Packages.datalad
+- python313Packages.datalad-gooey
+- python313Packages.datalad-gooey.dist
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
+- python313Packages.datalad.dist
+
+  :white_check_mark: 10 packages built:
+
+- packj
+- packj.dist
+- python312Packages.criticality-score
+- python312Packages.criticality-score.dist
 - python312Packages.python-gitlab
 - python312Packages.python-gitlab.dist
+- python313Packages.criticality-score
+- python313Packages.criticality-score.dist
+- python313Packages.python-gitlab
+- python313Packages.python-gitlab.dist
 
 ---
 

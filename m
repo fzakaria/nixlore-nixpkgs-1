@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e1s: 1.0.43 -> 1.0.44
-Date: Sun, 29 Dec 2024 12:02:15 +0000
-Message-ID: <369093.patch.f903252071c7@nixpkgs.nixlore.dev>
-In-Reply-To: <369093@nixpkgs.nixlore.dev>
-References: <369093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hackgen-font: 2.9.1 -> 2.10.0
+Date: Sun, 29 Dec 2024 12:02:27 +0000
+Message-ID: <369088.c2564702437@nixpkgs.nixlore.dev>
+In-Reply-To: <369088@nixpkgs.nixlore.dev>
+References: <369088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369093/commits/f903252071c7e8a53613fc95ccebc4a0e85b4dcb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369088#issuecomment-2564702437
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/e1/e1s/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/e1/e1s/package.nix b/pkgs/by-name/e1/e1s/package.nix
-index 23f8d0f995f0..7797bce15426 100644
---- a/pkgs/by-name/e1/e1s/package.nix
-+++ b/pkgs/by-name/e1/e1s/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "e1s";
--  version = "1.0.43";
-+  version = "1.0.44";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,7 +14,7 @@ buildGoModule {
-     owner = "keidarcy";
-     repo = "e1s";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1RyVgdtw6PLJKq8VZqGx9rHlO+mSs0zHzP816Y2pIQ0=";
-+    hash = "sha256-cq2iv502Cr2r20/qba9+648yNmhNoEbaySNoijCbXcM=";
-   };
- 
-   vendorHash = "sha256-bBl4D7HNIiAym6BWSJ0x4LZnIEUMfECj6dDDVZIFrHA=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369088`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hackgen-font
+- hackgen-nf-font
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hackgen-font
+- hackgen-nf-font
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- hackgen-font
+- hackgen-nf-font
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- hackgen-font
+- hackgen-nf-font

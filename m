@@ -1,47 +1,54 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-splunk: init at 2024-08-10
-Date: Sun, 29 Dec 2024 20:53:02 +0000
-Message-ID: <369231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-splunk: init at 2024-08-10
+Date: Sun, 29 Dec 2024 20:53:03 +0000
+Message-ID: <369231.patch.4cad5db544c9@nixpkgs.nixlore.dev>
+In-Reply-To: <369231@nixpkgs.nixlore.dev>
+References: <369231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369231/commits/4cad5db544c9684c169bdb50ec4b47d4b507fc74
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [vim-splunk](https://github.com/yorokobi/vim-splunk), a vim plugin providing syntax highlighting for Splunk `.conf` files.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369231
-base-commit: 3ac69e2befb87084f593b67802e45098af4d6d85
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 62f789bf55c1..6d80d49bb0d8 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -17505,6 +17505,18 @@ final: prev:
+     meta.homepage = "https://github.com/kbenzie/vim-spirv/";
+   };
+ 
++  vim-splunk = buildVimPlugin {
++    pname = "vim-splunk";
++    version = "2024-08-10";
++    src = fetchFromGitHub {
++      owner = "yorokobi";
++      repo = "vim-splunk";
++      rev = "827cdf8d9f6940eea146e6571a1086ed7a4061eb";
++      sha256 = "08f5c14ic4mr039by2ml9xf6b2l2rylgjj5q3m7gj29n7mn1zzc7";
++    };
++    meta.homepage = "https://github.com/yorokobi/vim-splunk/";
++  };
++
+   vim-startify = buildVimPlugin {
+     pname = "vim-startify";
+     version = "2023-09-20";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 145348013620..fa864a6bdd23 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1454,6 +1454,7 @@ https://github.com/tomlion/vim-solidity/,,
+ https://github.com/christoomey/vim-sort-motion/,,
+ https://github.com/tpope/vim-speeddating/,,
+ https://github.com/kbenzie/vim-spirv/,,
++https://github.com/yorokobi/vim-splunk/,HEAD,
+ https://github.com/mhinz/vim-startify/,,
+ https://github.com/dstein64/vim-startuptime/,,
+ https://github.com/axelf4/vim-strip-trailing-whitespace/,,

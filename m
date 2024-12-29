@@ -1,45 +1,181 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apt-dater: 1.0.4 -> 1.0.4-unstable-2024-10-04
-Date: Sun, 29 Dec 2024 06:02:15 +0000
-Message-ID: <369008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apt-dater: move to by-name
+Date: Sun, 29 Dec 2024 06:02:16 +0000
+Message-ID: <369008.patch.3deb5fb407a1@nixpkgs.nixlore.dev>
+In-Reply-To: <369008@nixpkgs.nixlore.dev>
+References: <369008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369008/commits/3deb5fb407a1283954e49d6326651c0dceedf30e
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ap/apt-dater/package.nix         | 67 +++++++++++++++++++
+ .../package-management/apt-dater/default.nix  | 67 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 68 insertions(+), 68 deletions(-)
+ create mode 100644 pkgs/by-name/ap/apt-dater/package.nix
+ delete mode 100644 pkgs/tools/package-management/apt-dater/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369008
-base-commit: 5da75155efcbe1781c2ce5c393e04f62779f98d8
+diff --git a/pkgs/by-name/ap/apt-dater/package.nix b/pkgs/by-name/ap/apt-dater/package.nix
+new file mode 100644
+index 000000000000..0d01319ea762
+--- /dev/null
++++ b/pkgs/by-name/ap/apt-dater/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  gettext,
++  xxd,
++  glib,
++  libxml2,
++  ncurses,
++  popt,
++  screen,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "apt-dater";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "DE-IBH";
++    repo = "apt-dater";
++    rev = "v${version}";
++    sha256 = "1r6gz9jkh1wxi11mcq5p9mqg0szclsaq8ic79vnfnbjdrmmdfi4y";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++    gettext
++    xxd
++  ];
++
++  buildInputs = [
++    libxml2
++    ncurses
++    glib
++    popt
++    screen
++  ];
++
++  configureFlags = [ "--disable-history" ];
++
++  prePatch = ''
++    substituteInPlace etc/Makefile.am \
++      --replace 02770 0770
++  '';
++
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace "/usr/bin/screen" "${screen}/bin/screen"
++  '';
++
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/DE-IBH/apt-dater";
++    description = "Terminal-based remote package update manager";
++    longDescription = ''
++      Provides an ncurses frontend for managing package updates on a large
++      number of remote hosts using SSH. It supports Debian-based managed hosts
++      as well as rug (e.g. openSUSE) and yum (e.g. CentOS) based systems.
++    '';
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ c0bw3b ];
++  };
++}
+diff --git a/pkgs/tools/package-management/apt-dater/default.nix b/pkgs/tools/package-management/apt-dater/default.nix
+deleted file mode 100644
+index 0d01319ea762..000000000000
+--- a/pkgs/tools/package-management/apt-dater/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  pkg-config,
+-  gettext,
+-  xxd,
+-  glib,
+-  libxml2,
+-  ncurses,
+-  popt,
+-  screen,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "apt-dater";
+-  version = "1.0.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "DE-IBH";
+-    repo = "apt-dater";
+-    rev = "v${version}";
+-    sha256 = "1r6gz9jkh1wxi11mcq5p9mqg0szclsaq8ic79vnfnbjdrmmdfi4y";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoreconfHook
+-    gettext
+-    xxd
+-  ];
+-
+-  buildInputs = [
+-    libxml2
+-    ncurses
+-    glib
+-    popt
+-    screen
+-  ];
+-
+-  configureFlags = [ "--disable-history" ];
+-
+-  prePatch = ''
+-    substituteInPlace etc/Makefile.am \
+-      --replace 02770 0770
+-  '';
+-
+-  postPatch = ''
+-    substituteInPlace configure.ac \
+-      --replace "/usr/bin/screen" "${screen}/bin/screen"
+-  '';
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/DE-IBH/apt-dater";
+-    description = "Terminal-based remote package update manager";
+-    longDescription = ''
+-      Provides an ncurses frontend for managing package updates on a large
+-      number of remote hosts using SSH. It supports Debian-based managed hosts
+-      as well as rug (e.g. openSUSE) and yum (e.g. CentOS) based systems.
+-    '';
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ c0bw3b ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7baad67708f4..74dc255ca3dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1727,7 +1727,7 @@ with pkgs;
+     httpServer = true;
+   };
+ 
+-  apt-dater = callPackage ../tools/package-management/apt-dater {
++  apt-dater = callPackage ../by-name/ap/apt-dater {
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
+ 

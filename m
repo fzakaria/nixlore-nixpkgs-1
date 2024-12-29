@@ -1,28 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geographiclib: 2.4 -> 2.5
-Date: Sun, 29 Dec 2024 14:59:36 +0000
-Message-ID: <369112.c2564750339@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 15:02:57 +0000
+Message-ID: <369112.merged.1735484577@nixpkgs.nixlore.dev>
 In-Reply-To: <369112@nixpkgs.nixlore.dev>
 References: <369112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369112#issuecomment-2564750339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369112
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369112`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- geographiclib
-- geographiclib.dev
-- geographiclib.doc
+Merged into master as 8408ef9aafa4f3dca33abd22a424f291aa120d80.

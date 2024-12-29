@@ -1,16 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jenkins-job-builder: 6.4.1 -> 6.4.2
-Date: Sun, 29 Dec 2024 08:24:50 +0000
-Message-ID: <367285.c2564650970@nixpkgs.nixlore.dev>
-In-Reply-To: <367285@nixpkgs.nixlore.dev>
-References: <367285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicati: 2.0.8.1 -> 2.1.0.2
+Date: Sun, 29 Dec 2024 08:26:42 +0000
+Message-ID: <367283.c2564651352@nixpkgs.nixlore.dev>
+In-Reply-To: <367283@nixpkgs.nixlore.dev>
+References: <367283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367285#issuecomment-2564650970
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367283#issuecomment-2564651352
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #369025
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duplicati
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duplicati
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- duplicati
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- duplicati

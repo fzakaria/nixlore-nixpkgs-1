@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] aw-qt: fix build
-Date: Sun, 29 Dec 2024 16:10:34 +0000
-Message-ID: <368560.merged.1735488634@nixpkgs.nixlore.dev>
-In-Reply-To: <368560@nixpkgs.nixlore.dev>
-References: <368560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockpit: 330 -> 331
+Date: Sun, 29 Dec 2024 16:12:49 +0000
+Message-ID: <368886.c2564770599@nixpkgs.nixlore.dev>
+In-Reply-To: <368886@nixpkgs.nixlore.dev>
+References: <368886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368560
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368886#issuecomment-2564770599
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as fc5e37350f0cabbbd71c996717e9e5805a954bb3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cockpit-dashboard-management-interface-package-does-not-work-properly/57403/16

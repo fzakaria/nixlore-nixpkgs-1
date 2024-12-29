@@ -1,49 +1,96 @@
-From: "pizzapim" <pizzapim@users.noreply.github.com>
+From: "Pim Kunis" <pim@kunis.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bpfman: init at 0.5.4
-Date: Sun, 29 Dec 2024 12:13:24 +0000
-Message-ID: <369098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bpfman: init at 0.5.4
+Date: Sun, 29 Dec 2024 12:13:25 +0000
+Message-ID: <369098.patch.6c4e9bfc45cb@nixpkgs.nixlore.dev>
+In-Reply-To: <369098@nixpkgs.nixlore.dev>
+References: <369098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369098/commits/6c4e9bfc45cb17f09e3f9af37bb9b351ff6cc51d
 X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wanted to mess around with eBPF on NixOS and found that this project was missing from nixpkgs. The installation of the Systemd units is based on the one from [borgmatic](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/bo/borgmatic/package.nix#L5).
-
-Note: bpfman can apparently also be used for Kubernetes. I have only tested the Linux side of it, which is what I am interested in.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bp/bpfman/package.nix | 71 ++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/bp/bpfman/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369098
-base-commit: f52cc903969954c3c683711a2df89491f6c1a8c6
+diff --git a/pkgs/by-name/bp/bpfman/package.nix b/pkgs/by-name/bp/bpfman/package.nix
+new file mode 100644
+index 000000000000..052d0ae69945
+--- /dev/null
++++ b/pkgs/by-name/bp/bpfman/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  llvmPackages_12,
++  pkg-config,
++  openssl,
++  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  installShellFiles,
++  stdenv,
++  systemd,
++  ...
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "bpfman";
++  version = "0.5.4";
++
++  src = fetchFromGitHub {
++    owner = "bpfman";
++    repo = "bpfman";
++    rev = "v${version}";
++    hash = "sha256-HD8Qdy7wvV2zGoPRLYZu+NpG28T5Q4WfLr5UnZB+bkg=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-X9qSGSXRX8WEGKD4Wc2iRhmky1uGCspG8muyCsyeIiQ=";
++
++  nativeBuildInputs = [
++    llvmPackages_12.llvm
++    pkg-config
++    installShellFiles
++  ];
++  buildInputs = [ openssl ];
++
++  postInstall =
++    ''
++      compdir=./.output/completions
++      cargo xtask build-completion
++      installShellCompletion --cmd bpfman \
++        --bash $compdir/bpfman.bash \
++        --fish $compdir/bpfman.fish
++    ''
++    + lib.optionalString enableSystemd ''
++      mkdir -p $out/lib/systemd/system
++      cp scripts/bpfman.socket $out/lib/systemd/system
++      substitute scripts/bpfman.service \
++                 $out/lib/systemd/system/bpfman.service \
++                 --replace /usr/sbin/bpfman-rpc $out/bin/bpfman-rpc
++    '';
++
++  checkFlags = [
++    # Tests needing network connectivity
++    "--skip=oci_utils::image_manager::tests::image_pull_and_bytecode_verify"
++    "--skip=oci_utils::image_manager::tests::image_pull_and_bytecode_verify_legacy"
++    "--skip=oci_utils::image_manager::tests::image_pull_failure"
++    "--skip=oci_utils::image_manager::tests::image_pull_policy_never_failure"
++    "--skip=oci_utils::image_manager::tests::private_image_pull_and_bytecode_verify"
++  ];
++
++  meta = {
++    description = "An eBPF Manager for Linux and Kubernetes";
++    mainProgram = "bpfman";
++    homepage = "https://bpfman.io";
++    license = with lib.licenses; [
++      asl20
++      bsd2
++      gpl2Only
++    ];
++    maintainers = with lib.maintainers; [ pizzapim ];
++  };
++}

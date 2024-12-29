@@ -1,49 +1,63 @@
 From: "tea" <tea@teatwig.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.lib4sbom: 0.8.1 -> 0.8.3
-Date: Sun, 29 Dec 2024 17:17:27 +0000
-Message-ID: <369188.patch.d48056f12946@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cve-bin-tool: 3.3 -> 3.4
+Date: Sun, 29 Dec 2024 17:17:28 +0000
+Message-ID: <369188.patch.df40f1586706@nixpkgs.nixlore.dev>
 In-Reply-To: <369188@nixpkgs.nixlore.dev>
 References: <369188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369188/commits/d48056f12946d464075f6faf875122dab8320cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369188/commits/df40f158670694e3d151de00ade873bcb61d16db
 X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lib4sbom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/cve-bin-tool/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lib4sbom/default.nix b/pkgs/development/python-modules/lib4sbom/default.nix
-index be76325f2375..2f7ac46d9d55 100644
---- a/pkgs/development/python-modules/lib4sbom/default.nix
-+++ b/pkgs/development/python-modules/lib4sbom/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/tools/security/cve-bin-tool/default.nix b/pkgs/tools/security/cve-bin-tool/default.nix
+index 444b5e435fec..f1fc351814a5 100644
+--- a/pkgs/tools/security/cve-bin-tool/default.nix
++++ b/pkgs/tools/security/cve-bin-tool/default.nix
+@@ -14,6 +14,7 @@
+   jinja2,
+   jsonschema,
+   lib4sbom,
++  lib4vex,
+   packageurl-python,
+   packaging,
+   plotly,
+@@ -34,14 +35,14 @@
  
- buildPythonPackage rec {
-   pname = "lib4sbom";
--  version = "0.8.1";
-+  version = "0.8.3";
-   pyproject = true;
+ buildPythonApplication rec {
+   pname = "cve-bin-tool";
+-  version = "3.3";
++  version = "3.4";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "anthonyharrison";
-     repo = "lib4sbom";
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "cve-bin-tool";
      tag = "v${version}";
--    hash = "sha256-OxYYHiV7TuPiLyd/rdrGfY3agv0vBcATaod37XYb7DY=";
-+    hash = "sha256-7ERjzfMIz1tRvShxO2hR+DzRYyfV3KxpHmgJTLErnRw=";
+-    hash = "sha256-A5w4U5EDX+UZWNMuz8GTOcubo8N2KfDlVV0aRNsO8/E=";
++    hash = "sha256-pv8XjKjZBUw5FmmUn1dakGeS1uw2xzF3wSIZOYQ2/3c=";
    };
  
-   build-system = [ setuptools ];
-@@ -60,7 +60,7 @@ buildPythonPackage rec {
+   # Wants to open a sqlite database, access the internet, etc
+@@ -60,6 +61,7 @@ buildPythonApplication rec {
+     jinja2
+     jsonschema
+     lib4sbom
++    lib4vex
+     packageurl-python
+     packaging
+     plotly
+@@ -88,6 +90,7 @@ buildPythonApplication rec {
    meta = with lib; {
-     description = "Library to ingest and generate SBOMs";
-     homepage = "https://github.com/anthonyharrison/lib4sbom";
--    changelog = "https://github.com/anthonyharrison/lib4sbom/releases/tag/v${version}";
-+    changelog = "https://github.com/anthonyharrison/lib4sbom/releases/tag/${src.tag}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ teatwig ];
+     description = "CVE Binary Checker Tool";
+     homepage = "https://github.com/intel/cve-bin-tool";
++    changelog = "https://github.com/intel/cve-bin-tool/releases/tag/${src.tag}";
+     license = licenses.gpl3Plus;
+     maintainers = [ ];
    };

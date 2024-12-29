@@ -1,49 +1,111 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <contact@paveloom.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-extension-manager: 0.5.1 -> 0.6.0
-Date: Sun, 29 Dec 2024 10:40:34 +0000
-Message-ID: <369069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-extension-manager: 0.5.1 -> 0.6.0
+Date: Sun, 29 Dec 2024 10:40:35 +0000
+Message-ID: <369069.patch.cc08c29bbb50@nixpkgs.nixlore.dev>
+In-Reply-To: <369069@nixpkgs.nixlore.dev>
+References: <369069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369069/commits/cc08c29bbb5051c3cea98361d5f8a97961017b41
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mjakeman/extension-manager/releases/tag/v0.6.0
-
-~Depends on https://github.com/NixOS/nixpkgs/pull/369058.~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gn/gnome-extension-manager/package.nix    | 49 ++++++++-----------
+ 1 file changed, 21 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369069
-base-commit: 4506ece030a0c82d078edd0360ea8af6b4d94035
+diff --git a/pkgs/by-name/gn/gnome-extension-manager/package.nix b/pkgs/by-name/gn/gnome-extension-manager/package.nix
+index 46ba29a2c73d..c9b30dc62050 100644
+--- a/pkgs/by-name/gn/gnome-extension-manager/package.nix
++++ b/pkgs/by-name/gn/gnome-extension-manager/package.nix
+@@ -1,36 +1,37 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
+   fetchFromGitHub,
+-  wrapGAppsHook4,
+-  libadwaita,
+-  meson,
+-  ninja,
+-  gettext,
+-  gtk4,
++
+   appstream,
+   appstream-glib,
+   desktop-file-utils,
++  gettext,
++  glib,
+   gobject-introspection,
+-  blueprint-compiler,
++  meson,
++  ninja,
+   pkg-config,
++  wrapGAppsHook4,
++
++  blueprint-compiler,
++  gtk4,
+   json-glib,
+-  libsoup_3,
+-  glib,
++  libadwaita,
+   libbacktrace,
+-  text-engine,
+-  fetchpatch,
++  libsoup_3,
++  libxml2,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-extension-manager";
+-  version = "0.5.1";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mjakeman";
+     repo = "extension-manager";
+     rev = "v${version}";
+-    hash = "sha256-PWpnLtzQDF2Is63CY9bNzYSo+MiA2oxzJi7B4nQZ7v8=";
++    hash = "sha256-AotIzFCx4k7XLdk+2eFyJgrG97KC1wChnSlpLdk90gE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,17 +52,9 @@ stdenv.mkDerivation rec {
+     gtk4
+     json-glib
+     libadwaita
+-    libsoup_3
+     libbacktrace
+-    text-engine
+-  ];
+-
+-  patches = [
+-    # fix black window when opened, remove in next release
+-    (fetchpatch {
+-      url = "https://github.com/mjakeman/extension-manager/commit/91d1c42a30e12131dc3c5afd8a709e7db2a95b70.patch";
+-      hash = "sha256-NtsJeqclUx4L3wbyQ46ZCoo4IKSu4/HoT/FD20xriZ4=";
+-    })
++    libsoup_3
++    libxml2
+   ];
+ 
+   mesonFlags = [
+@@ -69,12 +62,12 @@ stdenv.mkDerivation rec {
+     (lib.mesonOption "distributor" "nixpkgs")
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Desktop app for managing GNOME shell extensions";
+     homepage = "https://github.com/mjakeman/extension-manager";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
+     mainProgram = "extension-manager";
+-    maintainers = with maintainers; [ foo-dogsquared ];
++    maintainers = with lib.maintainers; [ foo-dogsquared ];
+   };
+ }

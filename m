@@ -1,24 +1,23 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipit: fix build on gcc14
-Date: Sun, 29 Dec 2024 11:12:07 +0000
-Message-ID: <369068.rc1899110715@nixpkgs.nixlore.dev>
-In-Reply-To: <369068.patch.297d9f1ccf87@nixpkgs.nixlore.dev>
-References: <369068@nixpkgs.nixlore.dev> <369068.patch.297d9f1ccf87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] text-engine: 0.1.1 -> 0.1.1-unstable-2024-09-16
+Date: Sun, 29 Dec 2024 11:12:28 +0000
+Message-ID: <369058.rc1899110744@nixpkgs.nixlore.dev>
+In-Reply-To: <369058.patch.25ba6fc46300@nixpkgs.nixlore.dev>
+References: <369058@nixpkgs.nixlore.dev> <369058.patch.25ba6fc46300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369068#discussion_r1899110715
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369058#discussion_r1899110744
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clipit/package.nix b/pkgs/by-name/cl/clipit/package.nix
-> @@ -27,16 +27,21 @@ stdenv.mkDerivation rec {
->      intltoolize --copy --force --automake
->    '';
+> diff --git a/pkgs/by-name/te/text-engine/package.nix b/pkgs/by-name/te/text-engine/package.nix
+> @@ -40,19 +34,19 @@ stdenv.mkDerivation rec {
+>    ];
 >  
-> +  # Fix build on GCC 14
-> +  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types";
+>    buildInputs = [
+> -    libadwaita
+>      json-glib
 
-looks like Debian has patches to fix these:
-https://salsa.debian.org/debian/clipit/-/tree/main/debian/patches?ref_type=heads
+would it make sense to apply https://github.com/mjakeman/text-engine/pull/42/ as a patch and remove json-glib?

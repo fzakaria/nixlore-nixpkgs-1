@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mympd: 19.0.1 -> 19.0.2
-Date: Sun, 29 Dec 2024 09:11:40 +0000
-Message-ID: <369045.patch.8a3157d3b9ef@nixpkgs.nixlore.dev>
-In-Reply-To: <369045@nixpkgs.nixlore.dev>
-References: <369045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
+Date: Sun, 29 Dec 2024 09:12:23 +0000
+Message-ID: <368726.rc1899092447@nixpkgs.nixlore.dev>
+In-Reply-To: <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
+References: <368726@nixpkgs.nixlore.dev> <368726.patch.f4d4b224a966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369045/commits/8a3157d3b9ef0b1d4eae1e2cb57d40b4762476f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1899092447
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mympd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -1,153 +1,207 @@
+> [...]
+> -  dontConfigure = true;
+> -  # doCheck is set to false because unit tests currently fail inside the Nix sandbox.
+> -  doCheck = false;
+> -  doInstallCheck = true;
+> +  # Avoid using runtime hacks to help find X11
+> +  postPatch = lib.optionalString (appRuntime == "gtk") ''
+> +    substituteInPlace src/apprt/gtk/x11.zig \
+> +      --replace-warn 'std.DynLib.open("libX11.so");' 'std.DynLib.open("${lib.getLib libX11}/lib/libX11.so");'
 
-diff --git a/pkgs/by-name/my/mympd/package.nix b/pkgs/by-name/my/mympd/package.nix
-index 6de5fae0aec5..fda140295ea5 100644
---- a/pkgs/by-name/my/mympd/package.nix
-+++ b/pkgs/by-name/my/mympd/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mympd";
--  version = "19.0.1";
-+  version = "19.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "jcorporation";
-     repo = "myMPD";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-kpNsISDc9L+eeaKCFg3QsZFHIv1+yTIv3svRdGGbNQ0=";
-+    sha256 = "sha256-44aorX4i+/kwWMIlM1Z+I81PT+Udjk0llg706eVKONY=";
-   };
- 
-   nativeBuildInputs = [
+Out of curiosity: any idea why this zig lookup doesn't succeed without forcing the full path?

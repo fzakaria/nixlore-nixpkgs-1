@@ -1,15 +1,32 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-24.11] envision: autopatchelf after build
-Date: Sun, 29 Dec 2024 03:35:46 +0000
-Message-ID: <365640.c2564600589@nixpkgs.nixlore.dev>
-In-Reply-To: <365640@nixpkgs.nixlore.dev>
-References: <365640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mim_solvers: fix build
+Date: Sun, 29 Dec 2024 08:41:31 +0000
+Message-ID: <365910.rc1899087963@nixpkgs.nixlore.dev>
+In-Reply-To: <365910.patch.f7f9295a3449@nixpkgs.nixlore.dev>
+References: <365910@nixpkgs.nixlore.dev> <365910.patch.f7f9295a3449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365640#issuecomment-2564600589
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365910#discussion_r1899087963
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, any chance this can be merged?
+> diff --git a/pkgs/by-name/mi/mim-solvers/package.nix b/pkgs/by-name/mi/mim-solvers/package.nix
+> @@ -18,16 +18,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      "add_project_dependency(eigenpy 2.7.10 REQUIRED)" \
+> -      ""
+> -  '';
+> +  postPatch =
+> +    lib.optionalString (!pythonSupport) ''
+> +      substituteInPlace CMakeLists.txt --replace-fail \
+> +        "add_project_dependency(eigenpy 2.7.10 REQUIRED)" \
+> +        ""
+
+```suggestion
+      substituteInPlace CMakeLists.txt \
+        --replace-fail \
+          "add_project_dependency(eigenpy 2.7.10 REQUIRED)" \
+          ""
+```

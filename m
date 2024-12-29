@@ -1,26 +1,27 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-compat: fix build by patching tests
-Date: Sun, 29 Dec 2024 12:57:15 +0000
-Message-ID: <368789.rc1899126639@nixpkgs.nixlore.dev>
-In-Reply-To: <368789.rc1898891550@nixpkgs.nixlore.dev>
-References: <368789@nixpkgs.nixlore.dev> <368789.rc1898891550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NDI6 SDK + DistroAV obs-studio plugin
+Date: Sun, 29 Dec 2024 12:57:25 +0000
+Message-ID: <368924.rc1899126651@nixpkgs.nixlore.dev>
+In-Reply-To: <368924.patch.92c9f252eb49@nixpkgs.nixlore.dev>
+References: <368924@nixpkgs.nixlore.dev> <368924.patch.92c9f252eb49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368789#discussion_r1899126639
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924#discussion_r1899126651
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-> @@ -27,6 +28,15 @@ buildPythonPackage rec {
->      hash = "sha256-n/ICReG9nemyOjZ5AlJKsOEfvPt0GDGZbaXaW2Crld8=";
->    };
->  
-> +  patches = [
-> +    # Patch incompatibility between tests and ansible-core
-> +    # TODO: remove when new release is out
-> +    (fetchpatch2 {
-> +      url = "https://github.com/ansible/ansible-compat/commit/39729217f41282884414c4b19f3c5156383fedc5.patch";
+> diff --git a/pkgs/by-name/nd/ndi-6/package.nix b/pkgs/by-name/nd/ndi-6/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    mkdir $out
+> +    mv bin/${ndiPlatform} $out/bin
+> +    for i in $out/bin/*; do
+> +      if [ -L "$i" ]; then continue; fi
+> +      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$i"
+> +    done
+> +    patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" $out/bin/ndi-record
+> +    patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" $out/bin/ndi-free-audio
 
-Ooops, thank you. Fixed.
+You may want to consider using [`lib.makeLibraryPath`](https://noogle.dev/f/lib/strings/makeLibraryPath) for your `rpath` calls, but this is a nitpick; feel free to ignore it.

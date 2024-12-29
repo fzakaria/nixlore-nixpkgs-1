@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snoop: 0.4.1 -> 0.4.2
-Date: Sun, 29 Dec 2024 11:01:51 +0000
-Message-ID: <369033.c2564687435@nixpkgs.nixlore.dev>
-In-Reply-To: <369033@nixpkgs.nixlore.dev>
-References: <369033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 0.8.0 -> 0.8.1
+Date: Sun, 29 Dec 2024 11:02:17 +0000
+Message-ID: <368815.c2564687549@nixpkgs.nixlore.dev>
+In-Reply-To: <368815@nixpkgs.nixlore.dev>
+References: <368815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369033#issuecomment-2564687435
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368815#issuecomment-2564687549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5024
+Successfully created backport PR for `release-24.11`:
+- #369077

@@ -1,47 +1,86 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nextcloud: update a few defaults
-Date: Sun, 29 Dec 2024 21:58:35 +0000
-Message-ID: <369242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/nextcloud: drop default for `dbtype` setting
+Date: Sun, 29 Dec 2024 21:58:36 +0000
+Message-ID: <369242.patch.c7ccfc5f9ff3@nixpkgs.nixlore.dev>
+In-Reply-To: <369242@nixpkgs.nixlore.dev>
+References: <369242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242/commits/c7ccfc5f9ff3904c22c905c7bc0ef46fc03faa7e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review by commit.
+Closes #355606
 
-## Things done
+To quote the system requirements[1]:
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+> Database: SQLite 3.16+ (only recommended for testing and minimal-instances)
 
+As discussed[2], this would already fail at eval-time for everyone and
+makes all sqlite users aware that this is probably not the best choice.
+Doing that regardless, is now an explicit decision.
+
+[1] https://docs.nextcloud.com/server/30/admin_manual/installation/system_requirements.html
+[2] https://github.com/NixOS/nixpkgs/pull/369242#discussion_r1899706512
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 5 +++++
+ nixos/modules/services/web-apps/nextcloud.nix     | 1 -
+ nixos/tests/nextcloud/basic.nix                   | 1 +
+ nixos/tests/nextcloud/with-objectstore.nix        | 2 ++
+ 4 files changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369242
-base-commit: e48e3c0595111c62910c6c8395f2a044e38ec890
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index f974d5836b17..1b1d58e01358 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -111,6 +111,11 @@
+ 
+ - `ps3-disc-dumper` was updated to 4.2.5, which removed the CLI project and now exclusively offers the GUI
+ 
++- [](#opt-services.nextcloud.config.dbtype) is unset by default, the previous default was `sqlite`.
++  This was done because `sqlite` is not a reasonable default since it's
++  [not recommended by upstream](https://docs.nextcloud.com/server/30/admin_manual/installation/system_requirements.html)
++  and thus doesn't qualify as default.
++
+ - `asusd` has been upgraded to version 6 which supports multiple aura devices. To account for this, the single `auraConfig` configuration option has been replaced with `auraConfigs` which is an attribute set of config options per each device. The config files may also be now specified as either source files or text strings; to account for this you will need to specify that `text` is used for your existing configs, e.g.:
+   ```diff
+   -services.asusd.asusdConfig = '''file contents'''
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index eae005bca545..595244d8de9c 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -416,7 +416,6 @@ in {
+     config = {
+       dbtype = mkOption {
+         type = types.enum [ "sqlite" "pgsql" "mysql" ];
+-        default = "sqlite";
+         description = "Database type.";
+       };
+       dbname = mkOption {
+diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+index f8306503d85f..217f22714c1c 100644
+--- a/nixos/tests/nextcloud/basic.nix
++++ b/nixos/tests/nextcloud/basic.nix
+@@ -59,6 +59,7 @@ runTest (
+ 
+           services.nextcloud = {
+             enable = true;
++            config.dbtype = "sqlite";
+             datadir = "/var/lib/nextcloud-data";
+             autoUpdateApps = {
+               enable = true;
+diff --git a/nixos/tests/nextcloud/with-objectstore.nix b/nixos/tests/nextcloud/with-objectstore.nix
+index 48e1edea67ba..5f24fc48851c 100644
+--- a/nixos/tests/nextcloud/with-objectstore.nix
++++ b/nixos/tests/nextcloud/with-objectstore.nix
+@@ -36,6 +36,8 @@ runTest (
+           networking.firewall.allowedTCPPorts = [ 9000 ];
+           environment.systemPackages = [ pkgs.minio-client ];
+ 
++          services.nextcloud.config.dbtype = "sqlite";
++
+           services.nextcloud.config.objectstore.s3 = {
+             enable = true;
+             bucket = "nextcloud";

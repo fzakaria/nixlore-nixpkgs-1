@@ -1,15 +1,30 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: usbmuxd2 on unstable
-Date: Sun, 29 Dec 2024 12:43:24 +0000
-Message-ID: <368973.c2564713262@nixpkgs.nixlore.dev>
-In-Reply-To: <368973@nixpkgs.nixlore.dev>
-References: <368973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NDI6 SDK + DistroAV obs-studio plugin
+Date: Sun, 29 Dec 2024 12:44:37 +0000
+Message-ID: <368924.rc1899124571@nixpkgs.nixlore.dev>
+In-Reply-To: <368924.patch.24ff7ae79001@nixpkgs.nixlore.dev>
+References: <368924@nixpkgs.nixlore.dev> <368924.patch.24ff7ae79001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368973#issuecomment-2564713262
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924#discussion_r1899124571
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue seems to be related to https://github.com/tihmstar/usbmuxd2/issues/42 upstream
+> diff --git a/pkgs/applications/video/obs-studio/plugins/distroav/default.nix b/pkgs/applications/video/obs-studio/plugins/distroav/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    ndi-6
+> +    curl
+> +  ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "DistroAV";
+> +    repo = "DistroAV";
+> +    tag = "6.0.0";
+
+```suggestion
+    tag = version;
+```
+Since you're using a recursive set above, might as well deduplicate this.

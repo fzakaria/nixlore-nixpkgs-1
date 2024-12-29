@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/52] nixos/services.infnoise: remove `with lib;`
+Subject: [PATCH 13/47] nixos/services.convos: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:26 +0000
-Message-ID: <369233.patch.bd92ad1747cc@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.bf41ccfe7546@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/bd92ad1747ccfb73ee38cfe349aa0a7b1db2585d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/bf41ccfe75460bbcbfdd8b972f95bab65a485ae1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/infnoise.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ nixos/modules/services/web-apps/convos.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/security/infnoise.nix b/nixos/modules/services/security/infnoise.nix
-index 36dce8bb3e03..0a71f16d9ffa 100644
---- a/nixos/modules/services/security/infnoise.nix
-+++ b/nixos/modules/services/security/infnoise.nix
-@@ -4,38 +4,35 @@
+diff --git a/nixos/modules/services/web-apps/convos.nix b/nixos/modules/services/web-apps/convos.nix
+index e99edf0cc35d..a059220bce64 100644
+--- a/nixos/modules/services/web-apps/convos.nix
++++ b/nixos/modules/services/web-apps/convos.nix
+@@ -4,29 +4,26 @@
    pkgs,
    ...
  }:
@@ -28,39 +28,41 @@ index 36dce8bb3e03..0a71f16d9ffa 100644
 -with lib;
 -
  let
-   cfg = config.services.infnoise;
+   cfg = config.services.convos;
  in
  {
-   options = {
-     services.infnoise = {
--      enable = mkEnableOption "the Infinite Noise TRNG driver";
-+      enable = lib.mkEnableOption "the Infinite Noise TRNG driver";
- 
--      fillDevRandom = mkOption {
-+      fillDevRandom = lib.mkOption {
-         description = ''
-           Whether to run the infnoise driver as a daemon to refill /dev/random.
- 
-           If disabled, you can use the `infnoise` command-line tool to
-           manually obtain randomness.
-         '';
--        type = types.bool;
-+        type = lib.types.bool;
-         default = true;
-       };
+   options.services.convos = {
+-    enable = mkEnableOption "Convos";
+-    listenPort = mkOption {
+-      type = types.port;
++    enable = lib.mkEnableOption "Convos";
++    listenPort = lib.mkOption {
++      type = lib.types.port;
+       default = 3000;
+       example = 8080;
+       description = "Port the web interface should listen on";
+     };
+-    listenAddress = mkOption {
+-      type = types.str;
++    listenAddress = lib.mkOption {
++      type = lib.types.str;
+       default = "*";
+       example = "127.0.0.1";
+       description = "Address or host the web interface should listen on";
+     };
+-    reverseProxy = mkOption {
+-      type = types.bool;
++    reverseProxy = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Enables reverse proxy support. This will allow Convos to automatically
+@@ -37,7 +34,7 @@ in
+       '';
      };
    };
- 
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.infnoise ];
- 
-     services.udev.extraRules = ''
-       SUBSYSTEM=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", SYMLINK+="infnoise", TAG+="systemd", GROUP="dialout", MODE="0664", ENV{SYSTEMD_WANTS}="infnoise.service"
-     '';
- 
--    systemd.services.infnoise = mkIf cfg.fillDevRandom {
-+    systemd.services.infnoise = lib.mkIf cfg.fillDevRandom {
-       description = "Infinite Noise TRNG driver";
- 
-       bindsTo = [ "dev-infnoise.device" ];
+     systemd.services.convos = {
+       description = "Convos Service";
+       wantedBy = [ "multi-user.target" ];

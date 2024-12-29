@@ -1,12 +1,12 @@
 From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Sun, 29 Dec 2024 17:20:53 +0000
-Message-ID: <367433.rc1899166797@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2024 17:22:07 +0000
+Message-ID: <367433.rc1899166882@nixpkgs.nixlore.dev>
 In-Reply-To: <367433.rc1899163644@nixpkgs.nixlore.dev>
 References: <367433@nixpkgs.nixlore.dev> <367433.rc1899163644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1899166797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1899166882
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            #       between restarts.
 > +            rm -rf /run/phpfpm/nextcloud-credentials/
 
-> I think it would be nicer to use `$RUNTIME_DIRECTORY/nextcloud-credentials/` here.
+> Also... doesn't this mean that other phpfpm instances can see these values (even though only readable as root, so not from PHP code)?
 
-I don't think this currently applies here but `$RUNTIME_DIRECTORY` has the pesky detail that you can technically specify multiple directories which will end up as `/run/a:/run/b` in the variable
+Yes sadly thats the case, briefly as `root` and then as `nextcloud`. I don't know phpfpm good enough to know what would happen if the service were rootless, but that would be much cleaner here

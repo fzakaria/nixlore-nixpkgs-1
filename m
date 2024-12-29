@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.arcgisgeocode: fixed build
-Date: Sun, 29 Dec 2024 09:54:14 +0000
-Message-ID: <368772.merged.1735466054@nixpkgs.nixlore.dev>
-In-Reply-To: <368772@nixpkgs.nixlore.dev>
-References: <368772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python311Packages.jenkins-job-builder: 6.4.1 -> 6.4.2
+Date: Sun, 29 Dec 2024 09:54:49 +0000
+Message-ID: <369025.c2564671151@nixpkgs.nixlore.dev>
+In-Reply-To: <369025@nixpkgs.nixlore.dev>
+References: <369025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368772
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369025#issuecomment-2564671151
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as d23776aeef31ff15e2f6307e02a234321ca32762.
+@ofborg build python312Packages.jenkins-job-builder

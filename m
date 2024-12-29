@@ -1,26 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arj: fix build
-Date: Sun, 29 Dec 2024 13:14:23 +0000
-Message-ID: <369014.c2564722010@nixpkgs.nixlore.dev>
-In-Reply-To: <369014@nixpkgs.nixlore.dev>
-References: <369014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libretro: fix build with GCC 14
+Date: Sun, 29 Dec 2024 13:14:45 +0000
+Message-ID: <368955.merged.1735478085@nixpkgs.nixlore.dev>
+In-Reply-To: <368955@nixpkgs.nixlore.dev>
+References: <368955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369014#issuecomment-2564722010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368955
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369014`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- arj
+Merged into master as 6d37130c1c740be3f8c86fbe9c2dd0e7e6d79036.

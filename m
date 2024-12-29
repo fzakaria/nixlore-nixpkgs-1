@@ -1,31 +1,22 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "kblcuk" <kblcuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ranger: remove magnetophon as asked
-Date: Sun, 29 Dec 2024 13:58:09 +0000
-Message-ID: <369127.patch.e18661e6111b@nixpkgs.nixlore.dev>
-In-Reply-To: <369127@nixpkgs.nixlore.dev>
-References: <369127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exercism: install shell completions
+Date: Sun, 29 Dec 2024 13:59:19 +0000
+Message-ID: <369128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369127/commits/e18661e6111b3993ef6e7b585d62e68d3d703c5c
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369128
+X-GitHub-Login: kblcuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/ra/ranger/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Exercism ships both with pre-generated completions [0], and has
+`completion` command to generate completions for
+bash/zsh/fish/powershell.
+So this makes use of the latter and `installShellCompletion`.
 
-diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
-index ee29fda9b2e0..5017bbd26ac2 100644
---- a/pkgs/by-name/ra/ranger/package.nix
-+++ b/pkgs/by-name/ra/ranger/package.nix
-@@ -78,7 +78,6 @@ python3Packages.buildPythonApplication rec {
-     maintainers = with lib.maintainers; [
-       toonn
-       lucasew
--      magnetophon
-     ];
-     mainProgram = "ranger";
-   };
+[0] https://github.com/exercism/cli/tree/main/shell
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369128
+base-commit: 38c5f8308a3cc106abd815dd14536e1bc47ccb9c

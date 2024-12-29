@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gql: 0.32.0 -> 0.33.0
-Date: Sun, 29 Dec 2024 09:00:25 +0000
-Message-ID: <369040.patch.b20f99308d95@nixpkgs.nixlore.dev>
-In-Reply-To: <369040@nixpkgs.nixlore.dev>
-References: <369040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roboto: patch `RobotoCondensed` font to fix `usWidthClass`
+Date: Sun, 29 Dec 2024 09:01:56 +0000
+Message-ID: <368615.merged.1735462916@nixpkgs.nixlore.dev>
+In-Reply-To: <368615@nixpkgs.nixlore.dev>
+References: <368615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369040/commits/b20f99308d95dd1841008b7fb73ef1a7c3f2c0d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368615
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gq/gql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gq/gql/package.nix b/pkgs/by-name/gq/gql/package.nix
-index 12d24d88ca72..55303842e370 100644
---- a/pkgs/by-name/gq/gql/package.nix
-+++ b/pkgs/by-name/gq/gql/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gql";
--  version = "0.32.0";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "AmrDeveloper";
-     repo = "GQL";
-     rev = version;
--    hash = "sha256-0eySuZDSr8d91+OW4d+1HE+gYZmxkDvXTZfuwPvRfc4=";
-+    hash = "sha256-I0ggNHvswuRhcUkndl0acEU3eOHGJqHB2csm9rXZ2sU=";
-   };
- 
--  cargoHash = "sha256-uGRFXR8bD1TkxL9bGx9zAice+grEBxyuxnF0x7cfDvs=";
-+  cargoHash = "sha256-yOf5kKHiPMvKi/+j6SCBZD1+gUBK4oR+H1JICPThwBA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into master as 5a02a8bb7b5f774db528f5ca7f1d253ab5466e5c.

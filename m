@@ -1,15 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.aiogram:_3.15.0_=E2=86=92_3.1?= =?utf-8?q?6.0?=
-Date: Sun, 29 Dec 2024 08:11:43 +0000
-Message-ID: <367472.merged.1735459903@nixpkgs.nixlore.dev>
-In-Reply-To: <367472@nixpkgs.nixlore.dev>
-References: <367472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jenkins-job-builder: 6.4.1 -> 6.4.2
+Date: Sun, 29 Dec 2024 08:20:52 +0000
+Message-ID: <367285.c2564650145@nixpkgs.nixlore.dev>
+In-Reply-To: <367285@nixpkgs.nixlore.dev>
+References: <367285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367472
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367285#issuecomment-2564650145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31105475cf5ae6e263b7c6db45e990f15c47f4fb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367285`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist

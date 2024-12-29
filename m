@@ -1,31 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libretro: fix build with GCC 14
-Date: Sun, 29 Dec 2024 01:28:01 +0000
-Message-ID: <368955.c2564577617@nixpkgs.nixlore.dev>
-In-Reply-To: <368955@nixpkgs.nixlore.dev>
-References: <368955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: avoid overriding makeFlags
+Date: Sun, 29 Dec 2024 01:40:13 +0000
+Message-ID: <368865.c2564579735@nixpkgs.nixlore.dev>
+In-Reply-To: <368865@nixpkgs.nixlore.dev>
+References: <368865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368955#issuecomment-2564577617
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368865#issuecomment-2564579735
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368955`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- libretro.fbalpha2012
-- libretro.mame2003
-- libretro.mame2016
-- libretro.np2kai
-- retroarch-free
-- retroarch-full
+Looks reasonable. Confirming that it fixes `glibcInfo` build.

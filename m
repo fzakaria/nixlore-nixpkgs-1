@@ -1,110 +1,160 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_095/100]_opam:_2.2.0_=E2=86=92_2.3.0?=
-Date: Sun, 29 Dec 2024 19:13:24 +0000
-Message-ID: <369214.patch.c91fc57c064d@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] adminer-pematon: init at 4.12
+Date: Sun, 29 Dec 2024 19:13:25 +0000
+Message-ID: <369214.patch.d48f9063d004@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/c91fc57c064df0d96b4f685cf5aed3f9c103165c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/d48f9063d0041b66e839316a554bbc1aeccdec92
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e162d35f0467f76933505fd9487f8d7631d84a3c)
----
- pkgs/development/ocaml-modules/opam-core/default.nix       | 2 +-
- pkgs/development/ocaml-modules/opam-format/default.nix     | 2 +-
- pkgs/development/ocaml-modules/opam-repository/default.nix | 2 +-
- pkgs/development/ocaml-modules/opam-state/default.nix      | 2 +-
- pkgs/development/tools/ocaml/opam/default.nix              | 6 +++---
- pkgs/development/tools/ocaml/opam/installer.nix            | 5 +----
- 6 files changed, 8 insertions(+), 11 deletions(-)
+This is an active fork of adminer by pematon. Seems to be in rapid development.
+The index.php is required for plugins to work, and the upstream provides an example, but not a ".php" file.
+We need to modify it for NixOS use anyway.
 
-diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
-index 8f9c4bf37a31..0aa5f10f0674 100644
---- a/pkgs/development/ocaml-modules/opam-core/default.nix
-+++ b/pkgs/development/ocaml-modules/opam-core/default.nix
-@@ -2,7 +2,7 @@
- , jsonm, ocamlgraph, re, sha, swhid_core, uutf
- }:
- 
--buildDunePackage rec {
-+buildDunePackage {
-   pname = "opam-core";
- 
-   inherit (opam) src version;
-diff --git a/pkgs/development/ocaml-modules/opam-format/default.nix b/pkgs/development/ocaml-modules/opam-format/default.nix
-index 00d0b146fb71..27b90a8556b4 100644
---- a/pkgs/development/ocaml-modules/opam-format/default.nix
-+++ b/pkgs/development/ocaml-modules/opam-format/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildDunePackage, opam-core, opam-file-format }:
- 
--buildDunePackage rec {
-+buildDunePackage {
-   pname = "opam-format";
- 
-   inherit (opam-core) src version;
-diff --git a/pkgs/development/ocaml-modules/opam-repository/default.nix b/pkgs/development/ocaml-modules/opam-repository/default.nix
-index c23db8c79f0e..472bcc78f211 100644
---- a/pkgs/development/ocaml-modules/opam-repository/default.nix
-+++ b/pkgs/development/ocaml-modules/opam-repository/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildDunePackage, opam-format, curl }:
- 
--buildDunePackage rec {
-+buildDunePackage {
-   pname = "opam-repository";
- 
-   inherit (opam-format) src version;
-diff --git a/pkgs/development/ocaml-modules/opam-state/default.nix b/pkgs/development/ocaml-modules/opam-state/default.nix
-index a0f2332783d7..7481f04f3202 100644
---- a/pkgs/development/ocaml-modules/opam-state/default.nix
-+++ b/pkgs/development/ocaml-modules/opam-state/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildDunePackage, opam, opam-repository, spdx_licenses }:
- 
--buildDunePackage rec {
-+buildDunePackage {
-   pname = "opam-state";
- 
-   inherit (opam) src version;
-diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
-index 4e7d0af89ab0..4818e72f047a 100644
---- a/pkgs/development/tools/ocaml/opam/default.nix
-+++ b/pkgs/development/tools/ocaml/opam/default.nix
-@@ -6,11 +6,11 @@ assert lib.versionAtLeast ocaml.version "4.08.0";
- 
- stdenv.mkDerivation {
-   pname = "opam";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchurl {
--    url = "https://github.com/ocaml/opam/releases/download/2.2.0/opam-full-2.2.0-2.tar.gz";
--    sha256 = "459ed64e6643f05c677563a000e3baa05c76ce528064e9cb9ce6db49fff37c97";
-+    url = "https://github.com/ocaml/opam/releases/download/2.3.0/opam-full-2.3.0.tar.gz";
-+    hash = "sha256-UGunaGXcMVtn35qonnq9XBqJen8KkteyaUl0/cUys0Y=";
-   };
- 
-   strictDeps = true;
-diff --git a/pkgs/development/tools/ocaml/opam/installer.nix b/pkgs/development/tools/ocaml/opam/installer.nix
-index a96fd9d5f5ea..3e3685b8e2fe 100644
---- a/pkgs/development/tools/ocaml/opam/installer.nix
-+++ b/pkgs/development/tools/ocaml/opam/installer.nix
-@@ -1,12 +1,9 @@
--{ unzip, opam, ocamlPackages }:
-+{ opam, ocamlPackages }:
- 
- ocamlPackages.buildDunePackage {
-   pname = "opam-installer";
- 
--  duneVersion = "3";
--
-   inherit (opam) version src;
--  nativeBuildInputs = [ unzip ];
- 
-   configureFlags = [ "--disable-checks" "--prefix=$out" ];
-   buildInputs = with ocamlPackages; [ opam-format cmdliner ];
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+(cherry picked from commit 33f90436f53627299d550fc1df4a71742d6d5ca1)
+---
+ pkgs/by-name/ad/adminer-pematon/index.php   | 45 +++++++++++++
+ pkgs/by-name/ad/adminer-pematon/package.nix | 75 +++++++++++++++++++++
+ 2 files changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/ad/adminer-pematon/index.php
+ create mode 100644 pkgs/by-name/ad/adminer-pematon/package.nix
+
+diff --git a/pkgs/by-name/ad/adminer-pematon/index.php b/pkgs/by-name/ad/adminer-pematon/index.php
+new file mode 100644
+index 000000000000..ea45735f92fc
+--- /dev/null
++++ b/pkgs/by-name/ad/adminer-pematon/index.php
+@@ -0,0 +1,45 @@
++<?php
++
++declare(strict_types=1);
++
++namespace nixos {
++    use AdminerPlugin;
++
++    use function sprintf;
++
++    function adminer_object(): object
++    {
++        require_once __DIR__ . '/plugins/plugin.php';
++
++        if (!file_exists(__DIR__ . '/plugins.json')) {
++            return new AdminerPlugin();
++        }
++
++        $plugins = array_map(
++            static function (string $name): ?object {
++                $plugin = sprintf('%s/plugins/%s.php', __DIR__, $name);
++
++                if (!is_readable($plugin)) {
++                    return null;
++                }
++
++                require $plugin;
++
++                preg_match_all('/(\w+)/', $name, $matches);
++
++                return new sprintf('Adminer%s', implode('', array_map('ucfirst', $matches[1])));
++            },
++            json_decode(file_get_contents(sprintf('%s/plugins.json', __DIR__), true))
++        );
++
++        return new AdminerPlugin(array_filter($plugins));
++    }
++}
++
++namespace {
++	function adminer_object() {
++		return \nixos\adminer_object();
++	}
++
++	require(__DIR__ . '/adminer.php');
++}
+diff --git a/pkgs/by-name/ad/adminer-pematon/package.nix b/pkgs/by-name/ad/adminer-pematon/package.nix
+new file mode 100644
+index 000000000000..cc9936831ce2
+--- /dev/null
++++ b/pkgs/by-name/ad/adminer-pematon/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  php,
++  writeText,
++  nix-update-script,
++  theme ? null,
++  plugins ? [ ],
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "adminer-pematon";
++  version = "4.12";
++
++  src = fetchFromGitHub {
++    owner = "pematon";
++    repo = "adminer";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-ExCHEsZ+VFmrom3632/1OOjb3zbZgiaZJDapBkBGUnQ=";
++  };
++
++  nativeBuildInputs = [
++    php
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    php compile.php
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp temp/adminer-${finalAttrs.version}.php $out/adminer.php
++    cp ${./index.php} $out/index.php
++
++    ${lib.optionalString (theme != null) ''
++      cp designs/${theme}/adminer.css $out/adminer.css
++    ''}
++
++    # Copy base plugin
++    mkdir -p $out/plugins
++    cp plugins/plugin.php $out/plugins/plugin.php
++
++    ${lib.optionalString (plugins != [ ]) ''
++      cp plugins/*.php $out/plugins/
++      cp ${writeText "$out/plugins.json" ''
++        ${toString (builtins.toJSON plugins)}
++      ''} $out/plugins.json
++    ''}
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Database management in a single PHP file (Pematon fork)";
++    homepage = "https://github.com/pematon/adminer";
++    license = with lib.licenses; [
++      asl20
++      gpl2Only
++    ];
++    maintainers = with lib.maintainers; [
++      johnrtitor
++    ];
++    platforms = lib.platforms.all;
++  };
++})

@@ -1,164 +1,252 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/47] nixos/services.getty: remove `with lib;`
-Date: Sun, 29 Dec 2024 20:55:15 +0000
-Message-ID: <369234.patch.a8aea58bbcd9@nixpkgs.nixlore.dev>
-In-Reply-To: <369234@nixpkgs.nixlore.dev>
-References: <369234@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/52] nixos/services.cfssl: remove `with lib;`
+Date: Sun, 29 Dec 2024 20:55:16 +0000
+Message-ID: <369233.patch.03977fb5852d@nixpkgs.nixlore.dev>
+In-Reply-To: <369233@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/a8aea58bbcd9b409e39e0d8748720eceee60cf58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/03977fb5852dbce03a39207000c6b719040f6562
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/ttys/getty.nix | 53 +++++++++++++--------------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ nixos/modules/services/security/cfssl.nix | 105 +++++++++++-----------
+ 1 file changed, 51 insertions(+), 54 deletions(-)
 
-diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-index fd9bd7aca019..41b70a1f428f 100644
---- a/nixos/modules/services/ttys/getty.nix
-+++ b/nixos/modules/services/ttys/getty.nix
-@@ -1,20 +1,17 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/security/cfssl.nix b/nixos/modules/services/security/cfssl.nix
+index 9e22121f97f6..574649de75a9 100644
+--- a/nixos/modules/services/security/cfssl.nix
++++ b/nixos/modules/services/security/cfssl.nix
+@@ -5,19 +5,16 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
 -
  let
-   cfg = config.services.getty;
+   cfg = config.services.cfssl;
+ in
+ {
+   options.services.cfssl = {
+-    enable = mkEnableOption "the CFSSL CA api-server";
++    enable = lib.mkEnableOption "the CFSSL CA api-server";
  
-   baseArgs = [
-     "--login-program" "${cfg.loginProgram}"
--  ] ++ optionals (cfg.autologinUser != null && !cfg.autologinOnce) [
-+  ] ++ lib.optionals (cfg.autologinUser != null && !cfg.autologinOnce) [
-     "--autologin" cfg.autologinUser
--  ] ++ optionals (cfg.loginOptions != null) [
-+  ] ++ lib.optionals (cfg.loginOptions != null) [
-     "--login-options" cfg.loginOptions
-   ] ++ cfg.extraArgs;
+-    dataDir = mkOption {
++    dataDir = lib.mkOption {
+       default = "/var/lib/cfssl";
+-      type = types.path;
++      type = lib.types.path;
+       description = ''
+         The work directory for CFSSL.
  
-   gettyCmd = args:
--    "${lib.getExe' pkgs.util-linux "agetty"} ${escapeShellArgs baseArgs} ${args}";
-+    "${lib.getExe' pkgs.util-linux "agetty"} ${lib.escapeShellArgs baseArgs} ${args}";
+@@ -30,51 +27,51 @@ in
+       '';
+     };
  
-   autologinScript = ''
-     otherArgs="--noclear --keep-baud $TTY 115200,38400,9600 $TERM";
-@@ -35,16 +32,16 @@ in
-   ###### interface
+-    address = mkOption {
++    address = lib.mkOption {
+       default = "127.0.0.1";
+-      type = types.str;
++      type = lib.types.str;
+       description = "Address to bind.";
+     };
  
-   imports = [
--    (mkRenamedOptionModule [ "services" "mingetty" ] [ "services" "getty" ])
--    (mkRemovedOptionModule [ "services" "getty" "serialSpeed" ] ''set non-standard baudrates with `boot.kernelParams` i.e. boot.kernelParams = ["console=ttyS2,1500000"];'')
-+    (lib.mkRenamedOptionModule [ "services" "mingetty" ] [ "services" "getty" ])
-+    (lib.mkRemovedOptionModule [ "services" "getty" "serialSpeed" ] ''set non-standard baudrates with `boot.kernelParams` i.e. boot.kernelParams = ["console=ttyS2,1500000"];'')
-   ];
+-    port = mkOption {
++    port = lib.mkOption {
+       default = 8888;
+-      type = types.port;
++      type = lib.types.port;
+       description = "Port to bind.";
+     };
  
-   options = {
+-    ca = mkOption {
+-      defaultText = literalExpression ''"''${cfg.dataDir}/ca.pem"'';
+-      type = types.str;
++    ca = lib.mkOption {
++      defaultText = lib.literalExpression ''"''${cfg.dataDir}/ca.pem"'';
++      type = lib.types.str;
+       description = "CA used to sign the new certificate -- accepts '[file:]fname' or 'env:varname'.";
+     };
  
-     services.getty = {
+-    caKey = mkOption {
+-      defaultText = literalExpression ''"file:''${cfg.dataDir}/ca-key.pem"'';
+-      type = types.str;
++    caKey = lib.mkOption {
++      defaultText = lib.literalExpression ''"file:''${cfg.dataDir}/ca-key.pem"'';
++      type = lib.types.str;
+       description = "CA private key -- accepts '[file:]fname' or 'env:varname'.";
+     };
  
--      autologinUser = mkOption {
--        type = types.nullOr types.str;
-+      autologinUser = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = ''
-           Username of the account that will be automatically logged in at the console.
-@@ -52,8 +49,8 @@ in
-         '';
-       };
+-    caBundle = mkOption {
++    caBundle = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Path to root certificate store.";
+     };
  
--      autologinOnce = mkOption {
--        type = types.bool;
-+      autologinOnce = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           If enabled the automatic login will only happen in the first tty
-@@ -62,17 +59,17 @@ in
-         '';
-       };
+-    intBundle = mkOption {
++    intBundle = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Path to intermediate certificate store.";
+     };
  
--      loginProgram = mkOption {
--        type = types.path;
-+      loginProgram = lib.mkOption {
-+        type = lib.types.path;
-         default = "${pkgs.shadow}/bin/login";
--        defaultText = literalExpression ''"''${pkgs.shadow}/bin/login"'';
-+        defaultText = lib.literalExpression ''"''${pkgs.shadow}/bin/login"'';
-         description = ''
-           Path to the login binary executed by agetty.
-         '';
-       };
+-    intDir = mkOption {
++    intDir = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Intermediates directory.";
+     };
  
--      loginOptions = mkOption {
--        type = types.nullOr types.str;
-+      loginOptions = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = ''
-           Template for arguments to be passed to
-@@ -86,8 +83,8 @@ in
-         example = "-h darkstar -- \\u";
-       };
+-    metadata = mkOption {
++    metadata = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = ''
+         Metadata file for root certificate presence.
+         The content of the file is a json dictionary (k,v): each key k is
+@@ -83,81 +80,81 @@ in
+       '';
+     };
  
--      extraArgs = mkOption {
--        type = types.listOf types.str;
-+      extraArgs = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         default = [ ];
-         description = ''
-           Additional arguments passed to agetty.
-@@ -95,16 +92,16 @@ in
-         example = [ "--nohostname" ];
-       };
+-    remote = mkOption {
++    remote = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.str;
++      type = lib.types.nullOr lib.types.str;
+       description = "Remote CFSSL server.";
+     };
  
--      greetingLine = mkOption {
--        type = types.str;
-+      greetingLine = lib.mkOption {
-+        type = lib.types.str;
-         description = ''
-           Welcome line printed by agetty.
-           The default shows current NixOS version label, machine type and tty.
-         '';
-       };
+-    configFile = mkOption {
++    configFile = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.str;
++      type = lib.types.nullOr lib.types.str;
+       description = "Path to configuration file. Do not put this in nix-store as it might contain secrets.";
+     };
  
--      helpLine = mkOption {
--        type = types.lines;
-+      helpLine = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = ''
-           Help line printed by agetty below the welcome line.
-@@ -123,8 +120,8 @@ in
-   config = {
-     # Note: this is set here rather than up there so that changing
-     # nixos.label would not rebuild manual pages
--    services.getty.greetingLine = mkDefault ''<<< Welcome to ${config.system.nixos.distroName} ${config.system.nixos.label} (\m) - \l >>>'';
--    services.getty.helpLine = mkIf (config.documentation.nixos.enable && config.documentation.doc.enable) "\nRun 'nixos-help' for the NixOS manual.";
-+    services.getty.greetingLine = lib.mkDefault ''<<< Welcome to ${config.system.nixos.distroName} ${config.system.nixos.label} (\m) - \l >>>'';
-+    services.getty.helpLine = lib.mkIf (config.documentation.nixos.enable && config.documentation.doc.enable) "\nRun 'nixos-help' for the NixOS manual.";
+-    responder = mkOption {
++    responder = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Certificate for OCSP responder.";
+     };
  
-     systemd.services."getty@" =
-       { serviceConfig.ExecStart = [
-@@ -167,10 +164,10 @@ in
-         ];
-         serviceConfig.Restart = "always";
-         restartIfChanged = false;
--        enable = mkDefault config.boot.isContainer;
-+        enable = lib.mkDefault config.boot.isContainer;
-       };
+-    responderKey = mkOption {
++    responderKey = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.str;
++      type = lib.types.nullOr lib.types.str;
+       description = "Private key for OCSP responder certificate. Do not put this in nix-store.";
+     };
  
--    environment.etc.issue = mkDefault
-+    environment.etc.issue = lib.mkDefault
-       { # Friendly greeting on the virtual consoles.
-         source = pkgs.writeText "issue" ''
+-    tlsKey = mkOption {
++    tlsKey = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.str;
++      type = lib.types.nullOr lib.types.str;
+       description = "Other endpoint's CA private key. Do not put this in nix-store.";
+     };
  
-@@ -182,5 +179,5 @@ in
+-    tlsCert = mkOption {
++    tlsCert = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Other endpoint's CA to set up TLS protocol.";
+     };
  
+-    mutualTlsCa = mkOption {
++    mutualTlsCa = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Mutual TLS - require clients be signed by this CA.";
+     };
+ 
+-    mutualTlsCn = mkOption {
++    mutualTlsCn = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.str;
++      type = lib.types.nullOr lib.types.str;
+       description = "Mutual TLS - regex for whitelist of allowed client CNs.";
+     };
+ 
+-    tlsRemoteCa = mkOption {
++    tlsRemoteCa = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "CAs to trust for remote TLS requests.";
+     };
+ 
+-    mutualTlsClientCert = mkOption {
++    mutualTlsClientCert = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Mutual TLS - client certificate to call remote instance requiring client certs.";
+     };
+ 
+-    mutualTlsClientKey = mkOption {
++    mutualTlsClientKey = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Mutual TLS - client key to call remote instance requiring client certs. Do not put this in nix-store.";
+     };
+ 
+-    dbConfig = mkOption {
++    dbConfig = lib.mkOption {
+       default = null;
+-      type = types.nullOr types.path;
++      type = lib.types.nullOr lib.types.path;
+       description = "Certificate db configuration file. Path must be writeable.";
+     };
+ 
+-    logLevel = mkOption {
++    logLevel = lib.mkOption {
+       default = 1;
+-      type = types.enum [
++      type = lib.types.enum [
+         0
+         1
+         2
+@@ -169,7 +166,7 @@ in
+     };
    };
  
--  meta.maintainers = with maintainers; [ RossComputerGuy ];
-+  meta.maintainers = with lib.maintainers; [ RossComputerGuy ];
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     users.groups.cfssl = {
+       gid = config.ids.gids.cfssl;
+     };
+@@ -223,7 +220,7 @@ in
+               (opt "loglevel" (toString logLevel))
+             ];
+         }
+-        (mkIf (cfg.dataDir == options.services.cfssl.dataDir.default) {
++        (lib.mkIf (cfg.dataDir == options.services.cfssl.dataDir.default) {
+           StateDirectory = baseNameOf cfg.dataDir;
+           StateDirectoryMode = 700;
+         })
+@@ -231,8 +228,8 @@ in
+     };
+ 
+     services.cfssl = {
+-      ca = mkDefault "${cfg.dataDir}/ca.pem";
+-      caKey = mkDefault "${cfg.dataDir}/ca-key.pem";
++      ca = lib.mkDefault "${cfg.dataDir}/ca.pem";
++      caKey = lib.mkDefault "${cfg.dataDir}/ca-key.pem";
+     };
+   };
  }

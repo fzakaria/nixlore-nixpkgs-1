@@ -1,121 +1,46 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] nginx: fix compatibility with zlib-ng
-Date: Sun, 29 Dec 2024 19:13:10 +0000
-Message-ID: <369214.patch.f5495b97ea3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] nixos/acme: Set /var/lib/acme permissions to 755
+Date: Sun, 29 Dec 2024 19:13:11 +0000
+Message-ID: <369214.patch.28ba9e2c27b6@nixpkgs.nixlore.dev>
 In-Reply-To: <369214@nixpkgs.nixlore.dev>
 References: <369214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/f5495b97ea3d3512beb11522f25f34d9959a9c84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369214/commits/28ba9e2c27b6226cf640b4f6c7cc5e7f7f2fd8a1
 X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #357522.
+It was being created with the default home permissions of 700, and then
+set to 755 at runtime by something either some script or systemd as
+part of service startup.
 
-(cherry picked from commit 5ae0b27ab985cad18ca814d3a93fe35b028aeee7)
+It worked fine without sysusers, but when it's enabed with:
+
+    systemd.sysusers.enable = true;
+
+systemd-tmpfiles is resetting permissions on each activation, which
+breaks, for example, nginx reload, because it cannot load certificates
+anymore, because it doesn't have any access to `/var/lib/acme`.
+
+Fix this by setting `homeMode = "755";` explicitely so that it's set to
+the final value from the beginning.
+
+(cherry picked from commit 64a6e8292aa39a664743d20b520173320dcea6bc)
 ---
- pkgs/servers/http/nginx/generic.nix | 18 ++++++++++++++++--
- pkgs/top-level/all-packages.nix     |  6 +-----
- 2 files changed, 17 insertions(+), 7 deletions(-)
+ nixos/modules/security/acme/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index a9346c8e0fa2..e2f1bb3473e2 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -1,4 +1,4 @@
--outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre2, libxml2, libxslt
-+outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib-ng, pcre2, libxml2, libxslt
- , nginx-doc
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index 4601a6e908dd..4cdce9eec9cb 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -967,6 +967,7 @@ in {
  
- , nixosTests
-@@ -66,7 +66,7 @@ stdenv.mkDerivation {
-     removeReferencesTo
-   ] ++ nativeBuildInputs;
- 
--  buildInputs = [ openssl zlib pcre2 libxml2 libxslt perl ]
-+  buildInputs = [ openssl zlib-ng pcre2 libxml2 libxslt perl ]
-     ++ buildInputs
-     ++ mapModules "inputs"
-     ++ lib.optional withGeoIP geoip
-@@ -126,6 +126,13 @@ stdenv.mkDerivation {
-   env.NIX_CFLAGS_COMPILE = toString ([
-     "-I${libxml2.dev}/include/libxml2"
-     "-Wno-error=implicit-fallthrough"
-+    (
-+      # zlig-ng patch needs this
-+      if stdenv.cc.isGNU then
-+        "-Wno-error=discarded-qualifiers"
-+      else
-+        "-Wno-error=incompatible-pointer-types-discards-qualifiers"
-+    )
-   ] ++ lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "11") [
-     # fix build vts module on gcc11
-     "-Wno-error=stringop-overread"
-@@ -155,6 +162,13 @@ stdenv.mkDerivation {
-       '';
-     })
-     ./nix-skip-check-logs-path.patch
-+  ] ++ lib.optionals (pname != "openresty") [
-+    # https://github.com/NixOS/nixpkgs/issues/357522
-+    # https://github.com/zlib-ng/patches/blob/5a036c0a00120c75ee573b27f4f44ade80d82ff2/nginx/README.md
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/zlib-ng/patches/38756e6325a5d2cc32709b8e9549984c63a78815/nginx/1.26.2-zlib-ng.patch";
-+      hash = "sha256-LX5kP6jFiqgt4ApKw5eqOAFJNkc5QI6kX8ZRvBYTi9k=";
-+    })
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     (fetchpatch {
-       url = "https://raw.githubusercontent.com/openwrt/packages/c057dfb09c7027287c7862afab965a4cd95293a3/net/nginx/patches/102-sizeof_test_fix.patch";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1cb0ad2c126d..50400fd2cfb1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1632,7 +1632,6 @@ with pkgs;
-   android-tools = lowPrio (darwin.apple_sdk_11_0.callPackage ../tools/misc/android-tools { });
- 
-   angie = callPackage ../servers/http/angie {
--    zlib = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
-@@ -1640,7 +1639,6 @@ with pkgs;
-   };
- 
-   angieQuic = callPackage ../servers/http/angie {
--    zlib = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     withQuic = true;
-     # We don't use `with` statement here on purpose!
-@@ -11917,7 +11915,6 @@ with pkgs;
-   nginx = nginxStable;
- 
-   nginxQuic = callPackage ../servers/http/nginx/quic.nix {
--    zlib = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
-@@ -11927,7 +11924,6 @@ with pkgs;
-   };
- 
-   nginxStable = callPackage ../servers/http/nginx/stable.nix {
--    zlib = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
-@@ -11935,7 +11931,6 @@ with pkgs;
-   };
- 
-   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
--    zlib = zlib-ng.override { withZlibCompat = true; };
-     withKTLS = true;
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-@@ -11964,6 +11959,7 @@ with pkgs;
-   openafs = callPackage ../servers/openafs/1.8 { };
- 
-   openresty = callPackage ../servers/http/openresty {
-+    zlib-ng = zlib;
-     withPerl = false;
-     modules = [];
-   };
+       users.users.acme = {
+         home = "/var/lib/acme";
++        homeMode = "755";
+         group = "acme";
+         isSystemUser = true;
+       };

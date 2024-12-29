@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gollama: 1.28.0 -> 1.28.4
-Date: Sun, 29 Dec 2024 19:23:13 +0000
-Message-ID: <369096.c2564818247@nixpkgs.nixlore.dev>
-In-Reply-To: <369096@nixpkgs.nixlore.dev>
-References: <369096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] libp11: 0.4.12 -> 0.4.13
+Date: Sun, 29 Dec 2024 21:47:39 +0000
+Message-ID: <369081.c2564846451@nixpkgs.nixlore.dev>
+In-Reply-To: <369081@nixpkgs.nixlore.dev>
+References: <369081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369096#issuecomment-2564818247
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369081#issuecomment-2564846451
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+OfBorg eval issue is not related to this change.

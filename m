@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rl-2411: add an entry for the new kmonad module
-Date: Sun, 29 Dec 2024 09:37:09 +0000
-Message-ID: <369047.merged.1735465029@nixpkgs.nixlore.dev>
-In-Reply-To: <369047@nixpkgs.nixlore.dev>
-References: <369047@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zsh-fzf-tab
+Date: Sun, 29 Dec 2024 09:40:02 +0000
+Message-ID: <369007.c2564667557@nixpkgs.nixlore.dev>
+In-Reply-To: <369007@nixpkgs.nixlore.dev>
+References: <369007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369047
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369007#issuecomment-2564667557
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b128ead4946c95a386a73dfed657d729bf7a45f6.
+https://github.com/NixOS/nixpkgs/pull/368738
+https://nixpk.gs/pr-tracker.html?pr=368738

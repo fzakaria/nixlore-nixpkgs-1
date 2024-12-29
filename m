@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plemoljp-nf: 1.7.1 -> 2.0.0
-Date: Sun, 29 Dec 2024 12:58:21 +0000
-Message-ID: <369110.patch.3213923356dc@nixpkgs.nixlore.dev>
-In-Reply-To: <369110@nixpkgs.nixlore.dev>
-References: <369110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extension-manager: 0.5.1 -> 0.6.0
+Date: Sun, 29 Dec 2024 13:01:38 +0000
+Message-ID: <369069.c2564717939@nixpkgs.nixlore.dev>
+In-Reply-To: <369069@nixpkgs.nixlore.dev>
+References: <369069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369110/commits/3213923356dcaee79bfa809895604284f514901f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369069#issuecomment-2564717939
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plemoljp-nf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+if you need an overlay before it gets merged, this works for me:
 
-diff --git a/pkgs/by-name/pl/plemoljp-nf/package.nix b/pkgs/by-name/pl/plemoljp-nf/package.nix
-index c010d58baeb5..13ae3782cb49 100644
---- a/pkgs/by-name/pl/plemoljp-nf/package.nix
-+++ b/pkgs/by-name/pl/plemoljp-nf/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "plemoljp-nf";
--  version = "1.7.1";
-+  version = "2.0.0";
- 
-   src = fetchzip {
-     url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_NF_v${version}.zip";
--    hash = "sha256-nxGvaHLs65z4CSy/smy+koQyuYcDXJKjPZt5NusUN3E=";
-+    hash = "sha256-+RFUQv/OjHFfYdodcGpnGJQ6r99q2gHKNFynFm4C8Lo=";
-   };
- 
-   installPhase = ''
+```nix
+  nixpkgs.overlays = [
+    (final: prev: {
+      # until #369069 gets merged: https://nixpk.gs/pr-tracker.html?pr=369069
+      gnome-extension-manager = prev.gnome-extension-manager.overrideAttrs (old: {
+        src = prev.fetchFromGitHub {
+          owner = "mjakeman";
+          repo = "extension-manager";
+          rev = "v0.6.0";
+          hash = "sha256-AotIzFCx4k7XLdk+2eFyJgrG97KC1wChnSlpLdk90gE=";
+        };
+        patches = [];
+        buildInputs = with prev; [
+          blueprint-compiler
+          gtk4
+          json-glib
+          libadwaita
+          libsoup_3
+          libbacktrace
+          libxml2
+        ];
+      });
+    })
+  ];
+```

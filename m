@@ -1,54 +1,51 @@
-From: "Emily" <vcs@emily.moe>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] foundationdb: unpin OpenJDK
-Date: Sun, 29 Dec 2024 14:38:40 +0000
-Message-ID: <369145.patch.3c5ffd9fa4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <369145@nixpkgs.nixlore.dev>
-References: <369145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: add concatMapAttrsToList
+Date: Sun, 29 Dec 2024 14:39:56 +0000
+Message-ID: <369146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369145/commits/3c5ffd9fa4f86d7cbd8ed59aa1f9e8b26bb5d085
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369146
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/foundationdb/cmake.nix   | 4 ++--
- pkgs/servers/foundationdb/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+This is the concatMap counterpart to mapAttrsToList.
 
-diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
-index 56470052a64d..2d88687b00cc 100644
---- a/pkgs/servers/foundationdb/cmake.nix
-+++ b/pkgs/servers/foundationdb/cmake.nix
-@@ -1,7 +1,7 @@
- # This builder is for FoundationDB CMake build system.
- 
- { lib, fetchFromGitHub
--, cmake, ninja, python3, openjdk8, mono, pkg-config
-+, cmake, ninja, python3, openjdk, mono, pkg-config
- , msgpack-cxx, toml11, jemalloc, doctest
- 
- , gccStdenv, llvmPackages
-@@ -41,7 +41,7 @@ let
- 
-         checkInputs = [ doctest ];
- 
--        nativeBuildInputs = [ pkg-config cmake ninja python3 openjdk8 mono ]
-+        nativeBuildInputs = [ pkg-config cmake ninja python3 openjdk mono ]
-           ++ lib.optionals useClang [ llvmPackages.lld ];
- 
-         separateDebugInfo = true;
-diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
-index 35937a8302af..5a48c9337243 100644
---- a/pkgs/servers/foundationdb/default.nix
-+++ b/pkgs/servers/foundationdb/default.nix
-@@ -8,7 +8,7 @@
-   cmake,
-   ninja,
-   python3,
--  openjdk8,
-+  openjdk,
-   mono,
-   openssl,
-   boost,
+Usage example: https://github.com/nix-community/home-manager/pull/6229
+
+cc @bb010g
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369146
+base-commit: 4506ece030a0c82d078edd0360ea8af6b4d94035

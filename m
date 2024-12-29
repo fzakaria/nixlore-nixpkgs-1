@@ -1,221 +1,235 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/52] nixos/services.vault: remove `with lib;`
+Subject: [PATCH 31/47] nixos/services.lemmy: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:44 +0000
-Message-ID: <369233.patch.c24987c6ade7@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.a15a1f9b88e5@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/c24987c6ade7ef9a1d46261bf754005e5f496fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/a15a1f9b88e5d8d83054f7d6282c28566d977171
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/vault.nix | 75 +++++++++++------------
- 1 file changed, 36 insertions(+), 39 deletions(-)
+ nixos/modules/services/web-apps/lemmy.nix | 83 +++++++++++------------
+ 1 file changed, 41 insertions(+), 42 deletions(-)
 
-diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
-index cab8937a8615..46a915b92a86 100644
---- a/nixos/modules/services/security/vault.nix
-+++ b/nixos/modules/services/security/vault.nix
-@@ -5,9 +5,6 @@
-   pkgs,
+diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+index 02ba3acf06ca..458aa9b5ee49 100644
+--- a/nixos/modules/services/web-apps/lemmy.nix
++++ b/nixos/modules/services/web-apps/lemmy.nix
+@@ -5,17 +5,16 @@
+   utils,
    ...
  }:
--
 -with lib;
--
  let
-   cfg = config.services.vault;
-   opt = options.services.vault;
-@@ -32,10 +29,10 @@ let
-       }
-     ''}
-     storage "${cfg.storageBackend}" {
--      ${optionalString (cfg.storagePath != null) ''path = "${cfg.storagePath}"''}
--      ${optionalString (cfg.storageConfig != null) cfg.storageConfig}
-+      ${lib.optionalString (cfg.storagePath != null) ''path = "${cfg.storagePath}"''}
-+      ${lib.optionalString (cfg.storageConfig != null) cfg.storageConfig}
-     }
--    ${optionalString (cfg.telemetryConfig != "") ''
-+    ${lib.optionalString (cfg.telemetryConfig != "") ''
-       telemetry {
-         ${cfg.telemetryConfig}
-       }
-@@ -44,10 +41,10 @@ let
-   '';
- 
-   allConfigPaths = [ configFile ] ++ cfg.extraSettingsPaths;
--  configOptions = escapeShellArgs (
-+  configOptions = lib.escapeShellArgs (
-     lib.optional cfg.dev "-dev"
-     ++ lib.optional (cfg.dev && cfg.devRootTokenID != null) "-dev-root-token-id=${cfg.devRootTokenID}"
--    ++ (concatMap (p: [
-+    ++ (lib.concatMap (p: [
-       "-config"
-       p
-     ]) allConfigPaths)
-@@ -58,56 +55,56 @@ in
+   cfg = config.services.lemmy;
+   settingsFormat = pkgs.formats.json { };
+ in
  {
-   options = {
-     services.vault = {
--      enable = mkEnableOption "Vault daemon";
-+      enable = lib.mkEnableOption "Vault daemon";
+-  meta.maintainers = with maintainers; [ happysalada ];
++  meta.maintainers = with lib.maintainers; [ happysalada ];
+   meta.doc = ./lemmy.md;
  
--      package = mkPackageOption pkgs "vault" { };
-+      package = lib.mkPackageOption pkgs "vault" { };
+   imports = [
+-    (mkRemovedOptionModule [
++    (lib.mkRemovedOptionModule [
+       "services"
+       "lemmy"
+       "jwtSecretPath"
+@@ -24,86 +23,86 @@ in
  
--      dev = mkOption {
--        type = types.bool;
-+      dev = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           In this mode, Vault runs in-memory and starts unsealed. This option is not meant production but for development and testing i.e. for nixos tests.
-         '';
-       };
+   options.services.lemmy = {
  
--      devRootTokenID = mkOption {
--        type = types.nullOr types.str;
-+      devRootTokenID = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = ''
-           Initial root token. This only applies when {option}`services.vault.dev` is true
-         '';
-       };
+-    enable = mkEnableOption "lemmy a federated alternative to reddit in rust";
++    enable = lib.mkEnableOption "lemmy a federated alternative to reddit in rust";
  
--      address = mkOption {
--        type = types.str;
-+      address = lib.mkOption {
-+        type = lib.types.str;
-         default = "127.0.0.1:8200";
-         description = "The name of the ip interface to listen to";
-       };
- 
--      tlsCertFile = mkOption {
--        type = types.nullOr types.str;
-+      tlsCertFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "/path/to/your/cert.pem";
-         description = "TLS certificate file. TLS will be disabled unless this option is set";
-       };
- 
--      tlsKeyFile = mkOption {
--        type = types.nullOr types.str;
-+      tlsKeyFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "/path/to/your/key.pem";
-         description = "TLS private key file. TLS will be disabled unless this option is set";
-       };
- 
--      listenerExtraConfig = mkOption {
--        type = types.lines;
-+      listenerExtraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = ''
-           tls_min_version = "tls12"
-         '';
-         description = "Extra text appended to the listener section.";
-       };
- 
--      storageBackend = mkOption {
--        type = types.enum [
-+      storageBackend = lib.mkOption {
-+        type = lib.types.enum [
-           "inmem"
-           "file"
-           "consul"
-@@ -127,11 +124,11 @@ in
-         description = "The name of the type of storage backend";
-       };
- 
--      storagePath = mkOption {
--        type = types.nullOr types.path;
-+      storagePath = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default =
-           if cfg.storageBackend == "file" || cfg.storageBackend == "raft" then "/var/lib/vault" else null;
--        defaultText = literalExpression ''
-+        defaultText = lib.literalExpression ''
-           if config.${opt.storageBackend} == "file" || cfg.storageBackend == "raft"
-           then "/var/lib/vault"
-           else null
-@@ -139,8 +136,8 @@ in
-         description = "Data directory for file backend";
-       };
- 
--      storageConfig = mkOption {
--        type = types.nullOr types.lines;
-+      storageConfig = lib.mkOption {
-+        type = lib.types.nullOr lib.types.lines;
-         default = null;
-         description = ''
-           HCL configuration to insert in the storageBackend section.
-@@ -152,20 +149,20 @@ in
-         '';
-       };
- 
--      telemetryConfig = mkOption {
--        type = types.lines;
-+      telemetryConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = "Telemetry configuration";
-       };
- 
--      extraConfig = mkOption {
--        type = types.lines;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = "Extra text appended to {file}`vault.hcl`.";
-       };
- 
--      extraSettingsPaths = mkOption {
--        type = types.listOf types.path;
-+      extraSettingsPaths = lib.mkOption {
-+        type = lib.types.listOf lib.types.path;
-         default = [ ];
-         description = ''
-           Configuration files to load besides the immutable one defined by the NixOS module.
-@@ -196,7 +193,7 @@ in
+     server = {
+-      package = mkPackageOption pkgs "lemmy-server" { };
++      package = lib.mkPackageOption pkgs "lemmy-server" { };
      };
-   };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     assertions = [
-       {
-         assertion = cfg.storageBackend == "inmem" -> (cfg.storagePath == null && cfg.storageConfig == null);
-@@ -219,7 +216,7 @@ in
+     ui = {
+-      package = mkPackageOption pkgs "lemmy-ui" { };
++      package = lib.mkPackageOption pkgs "lemmy-ui" { };
+ 
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 1234;
+         description = "Port where lemmy-ui should listen for incoming requests.";
+       };
      };
-     users.groups.vault.gid = config.ids.gids.vault;
  
--    systemd.tmpfiles.rules = optional (
-+    systemd.tmpfiles.rules = lib.optional (
-       cfg.storagePath != null
-     ) "d '${cfg.storagePath}' 0700 vault vault - -";
+-    caddy.enable = mkEnableOption "exposing lemmy with the caddy reverse proxy";
+-    nginx.enable = mkEnableOption "exposing lemmy with the nginx reverse proxy";
++    caddy.enable = lib.mkEnableOption "exposing lemmy with the caddy reverse proxy";
++    nginx.enable = lib.mkEnableOption "exposing lemmy with the nginx reverse proxy";
  
-@@ -229,7 +226,7 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [
-         "network.target"
--      ] ++ optional (config.services.consul.enable && cfg.storageBackend == "consul") "consul.service";
-+      ] ++ lib.optional (config.services.consul.enable && cfg.storageBackend == "consul") "consul.service";
+     database = {
+-      createLocally = mkEnableOption "creation of database on the instance";
++      createLocally = lib.mkEnableOption "creation of database on the instance";
  
-       restartIfChanged = false; # do not restart on "nixos-rebuild switch". It would seal the storage and disrupt the clients.
- 
-@@ -255,7 +252,7 @@ in
-         Restart = "on-failure";
+-      uri = mkOption {
+-        type = with types; nullOr str;
++      uri = lib.mkOption {
++        type = with lib.types; nullOr str;
+         default = null;
+         description = "The connection URI to use. Takes priority over the configuration file if set.";
        };
  
--      unitConfig.RequiresMountsFor = optional (cfg.storagePath != null) cfg.storagePath;
-+      unitConfig.RequiresMountsFor = lib.optional (cfg.storagePath != null) cfg.storagePath;
+-      uriFile = mkOption {
+-        type = with types; nullOr path;
++      uriFile = lib.mkOption {
++        type = with lib.types; nullOr path;
+         default = null;
+         description = "File which contains the database uri.";
+       };
      };
-   };
  
+-    pictrsApiKeyFile = mkOption {
+-      type = with types; nullOr path;
++    pictrsApiKeyFile = lib.mkOption {
++      type = with lib.types; nullOr path;
+       default = null;
+       description = "File which contains the value of `pictrs.api_key`.";
+     };
+ 
+-    smtpPasswordFile = mkOption {
+-      type = with types; nullOr path;
++    smtpPasswordFile = lib.mkOption {
++      type = with lib.types; nullOr path;
+       default = null;
+       description = "File which contains the value of `email.smtp_password`.";
+     };
+ 
+-    adminPasswordFile = mkOption {
+-      type = with types; nullOr path;
++    adminPasswordFile = lib.mkOption {
++      type = with lib.types; nullOr path;
+       default = null;
+       description = "File which contains the value of `setup.admin_password`.";
+     };
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       default = { };
+       description = "Lemmy configuration";
+ 
+-      type = types.submodule {
++      type = lib.types.submodule {
+         freeformType = settingsFormat.type;
+ 
+-        options.hostname = mkOption {
+-          type = types.str;
++        options.hostname = lib.mkOption {
++          type = lib.types.str;
+           default = null;
+           description = "The domain name of your instance (eg 'lemmy.ml').";
+         };
+ 
+-        options.port = mkOption {
+-          type = types.port;
++        options.port = lib.mkOption {
++          type = lib.types.port;
+           default = 8536;
+           description = "Port where lemmy should listen for incoming requests.";
+         };
+ 
+         options.captcha = {
+-          enabled = mkOption {
+-            type = types.bool;
++          enabled = lib.mkOption {
++            type = lib.types.bool;
+             default = true;
+             description = "Enable Captcha.";
+           };
+-          difficulty = mkOption {
+-            type = types.enum [
++          difficulty = lib.mkOption {
++            type = lib.types.enum [
+               "easy"
+               "medium"
+               "hard"
+@@ -154,7 +153,7 @@ in
+       services.lemmy.settings =
+         lib.attrsets.recursiveUpdate
+           (
+-            mapAttrs (name: mkDefault) {
++            lib.mapAttrs (name: lib.mkDefault) {
+               bind = "127.0.0.1";
+               tls_enabled = true;
+               pictrs = {
+@@ -172,7 +171,7 @@ in
+               rate_limit.image_per_second = 3600;
+             }
+             // {
+-              database = mapAttrs (name: mkDefault) {
++              database = lib.mapAttrs (name: lib.mkDefault) {
+                 user = "lemmy";
+                 host = "/run/postgresql";
+                 port = 5432;
+@@ -189,7 +188,7 @@ in
+           );
+       # the option name is the id of the credential loaded by LoadCredential
+ 
+-      services.postgresql = mkIf cfg.database.createLocally {
++      services.postgresql = lib.mkIf cfg.database.createLocally {
+         enable = true;
+         ensureDatabases = [ cfg.settings.database.database ];
+         ensureUsers = [
+@@ -202,8 +201,8 @@ in
+ 
+       services.pict-rs.enable = true;
+ 
+-      services.caddy = mkIf cfg.caddy.enable {
+-        enable = mkDefault true;
++      services.caddy = lib.mkIf cfg.caddy.enable {
++        enable = lib.mkDefault true;
+         virtualHosts."${cfg.settings.hostname}" = {
+           extraConfig = ''
+             handle_path /static/* {
+@@ -240,8 +239,8 @@ in
+         };
+       };
+ 
+-      services.nginx = mkIf cfg.nginx.enable {
+-        enable = mkDefault true;
++      services.nginx = lib.mkIf cfg.nginx.enable {
++        enable = lib.mkDefault true;
+         virtualHosts."${cfg.settings.hostname}".locations =
+           let
+             ui = "http://127.0.0.1:${toString cfg.ui.port}";
+@@ -291,8 +290,8 @@ in
+         }
+         {
+           assertion =
+-            (!(hasAttrByPath [ "federation" ] cfg.settings))
+-            && (!(hasAttrByPath [ "federation" "enabled" ] cfg.settings));
++            (!(lib.hasAttrByPath [ "federation" ] cfg.settings))
++            && (!(lib.hasAttrByPath [ "federation" "enabled" ] cfg.settings));
+           message = "`services.lemmy.settings.federation` was removed in 0.17.0 and no longer has any effect";
+         }
+         {
+@@ -315,7 +314,7 @@ in
+               if cfg.database.uri != null then
+                 cfg.database.uri
+               else
+-                (mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
++                (lib.mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
+           };
+ 
+           documentation = [
+@@ -331,7 +330,7 @@ in
+ 
+           # substitute secrets and prevent others from reading the result
+           # if somehow $CREDENTIALS_DIRECTORY is not set we fail
+-          preStart = mkIf (secrets != { }) ''
++          preStart = lib.mkIf (secrets != { }) ''
+             set -u
+             umask u=rw,g=,o=
+             cd "$CREDENTIALS_DIRECTORY"

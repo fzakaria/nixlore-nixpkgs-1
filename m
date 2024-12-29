@@ -1,190 +1,233 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/52] nixos/services.sshguard: remove `with lib;`
+Subject: [PATCH 22/47] nixos/services.galene: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:35 +0000
-Message-ID: <369233.patch.5d738347e5d7@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.a4f0d70ef416@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/5d738347e5d76a2cc851839b54da4a74f4dad812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/a4f0d70ef416a6919b7439db53d747f9bd480982
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/sshguard.nix | 53 +++++++++-----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ nixos/modules/services/web-apps/galene.nix | 86 +++++++++++-----------
+ 1 file changed, 42 insertions(+), 44 deletions(-)
 
-diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
-index ab768f787a66..49d27ad61eb6 100644
---- a/nixos/modules/services/security/sshguard.nix
-+++ b/nixos/modules/services/security/sshguard.nix
-@@ -4,9 +4,6 @@
-   pkgs,
-   ...
- }:
+diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+index aec180702abc..2e2a75857dae 100644
+--- a/nixos/modules/services/web-apps/galene.nix
++++ b/nixos/modules/services/web-apps/galene.nix
+@@ -1,6 +1,4 @@
+ { config, lib, options, pkgs, ... }:
 -
 -with lib;
--
  let
-   cfg = config.services.sshguard;
- 
-@@ -19,7 +16,7 @@ let
-           "-o cat"
-           "-n1"
-         ]
--        ++ (map (name: "-t ${escapeShellArg name}") cfg.services)
-+        ++ (map (name: "-t ${lib.escapeShellArg name}") cfg.services)
-       );
-       backend = if config.networking.nftables.enable then "sshg-fw-nft-sets" else "sshg-fw-ipset";
-     in
-@@ -36,40 +33,40 @@ in
+   cfg = config.services.galene;
+   opt = options.services.galene;
+@@ -12,11 +10,11 @@ in
+ {
    options = {
+     services.galene = {
+-      enable = mkEnableOption "Galene Service";
++      enable = lib.mkEnableOption "Galene Service";
  
-     services.sshguard = {
--      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
+-      stateDir = mkOption {
++      stateDir = lib.mkOption {
+         default = defaultstateDir;
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           The directory where Galene stores its internal state. If left as the default
+           value this directory will automatically be created before the Galene server
+@@ -25,20 +23,20 @@ in
+         '';
+       };
+ 
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "galene";
+         description = "User account under which galene runs.";
+       };
+ 
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "galene";
+         description = "Group under which galene runs.";
+       };
+ 
+-      insecure = mkOption {
 -        type = types.bool;
++      insecure = lib.mkOption {
 +        type = lib.types.bool;
-         description = "Whether to enable the sshguard service.";
-       };
- 
--      attack_threshold = mkOption {
-+      attack_threshold = lib.mkOption {
-         default = 30;
--        type = types.int;
-+        type = lib.types.int;
+         default = false;
          description = ''
-           Block attackers when their cumulative attack score exceeds threshold. Most attacks have a score of 10.
+           Whether Galene should listen in http or in https. If left as the default
+@@ -46,8 +44,8 @@ in
          '';
        };
  
--      blacklist_threshold = mkOption {
-+      blacklist_threshold = lib.mkOption {
+-      certFile = mkOption {
+-        type = types.nullOr types.str;
++      certFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
          default = null;
-         example = 120;
--        type = types.nullOr types.int;
-+        type = lib.types.nullOr lib.types.int;
+         example = "/path/to/your/cert.pem";
          description = ''
-           Blacklist an attacker when its score exceeds threshold. Blacklisted addresses are loaded from and added to blacklist-file.
+@@ -56,8 +54,8 @@ in
          '';
        };
  
--      blacklist_file = mkOption {
-+      blacklist_file = lib.mkOption {
-         default = "/var/lib/sshguard/blacklist.db";
--        type = types.path;
-+        type = lib.types.path;
+-      keyFile = mkOption {
+-        type = types.nullOr types.str;
++      keyFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
+         example = "/path/to/your/key.pem";
          description = ''
-           Blacklist an attacker when its score exceeds threshold. Blacklisted addresses are loaded from and added to blacklist-file.
+@@ -66,62 +64,62 @@ in
          '';
        };
  
--      blocktime = mkOption {
-+      blocktime = lib.mkOption {
-         default = 120;
--        type = types.int;
-+        type = lib.types.int;
-         description = ''
-           Block attackers for initially blocktime seconds after exceeding threshold. Subsequent blocks increase by a factor of 1.5.
- 
-@@ -77,33 +74,33 @@ in
-         '';
+-      httpAddress = mkOption {
+-        type = types.str;
++      httpAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "";
+         description = "HTTP listen address for galene.";
        };
  
--      detection_time = mkOption {
-+      detection_time = lib.mkOption {
-         default = 1800;
--        type = types.int;
-+        type = lib.types.int;
-         description = ''
-           Remember potential attackers for up to detection_time seconds before resetting their score.
-         '';
+-      httpPort = mkOption {
+-        type = types.port;
++      httpPort = lib.mkOption {
++        type = lib.types.port;
+         default = 8443;
+         description = "HTTP listen port.";
        };
  
--      whitelist = mkOption {
-+      whitelist = lib.mkOption {
-         default = [ ];
-         example = [
-           "198.51.100.56"
-           "198.51.100.2"
-         ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           Whitelist a list of addresses, hostnames, or address blocks.
-         '';
+-      turnAddress = mkOption {
+-        type = types.str;
++      turnAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "auto";
+         example = "127.0.0.1:1194";
+         description = "Built-in TURN server listen address and port. Set to \"\" to disable.";
        };
  
--      services = mkOption {
-+      services = lib.mkOption {
-         default = [ "sshd" ];
-         example = [
-           "sshd"
-           "exim"
-         ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           Systemd services sshguard should receive logs of.
-         '';
-@@ -113,7 +110,7 @@ in
+-      staticDir = mkOption {
+-        type = types.str;
++      staticDir = lib.mkOption {
++        type = lib.types.str;
+         default = "${cfg.package.static}/static";
+-        defaultText = literalExpression ''"''${package.static}/static"'';
++        defaultText = lib.literalExpression ''"''${package.static}/static"'';
+         example = "/var/lib/galene/static";
+         description = "Web server directory.";
+       };
  
-   ###### implementation
+-      recordingsDir = mkOption {
+-        type = types.str;
++      recordingsDir = lib.mkOption {
++        type = lib.types.str;
+         default = defaultrecordingsDir;
+-        defaultText = literalExpression ''"''${config.${opt.stateDir}}/recordings"'';
++        defaultText = lib.literalExpression ''"''${config.${opt.stateDir}}/recordings"'';
+         example = "/var/lib/galene/recordings";
+         description = "Recordings directory.";
+       };
+ 
+-      dataDir = mkOption {
+-        type = types.str;
++      dataDir = lib.mkOption {
++        type = lib.types.str;
+         default = defaultdataDir;
+-        defaultText = literalExpression ''"''${config.${opt.stateDir}}/data"'';
++        defaultText = lib.literalExpression ''"''${config.${opt.stateDir}}/data"'';
+         example = "/var/lib/galene/data";
+         description = "Data directory.";
+       };
+ 
+-      groupsDir = mkOption {
+-        type = types.str;
++      groupsDir = lib.mkOption {
++        type = lib.types.str;
+         default = defaultgroupsDir;
+-        defaultText = literalExpression ''"''${config.${opt.stateDir}}/groups"'';
++        defaultText = lib.literalExpression ''"''${config.${opt.stateDir}}/groups"'';
+         example = "/var/lib/galene/groups";
+         description = "Web server directory.";
+       };
+ 
+-      package = mkPackageOption pkgs "galene" { };
++      package = lib.mkPackageOption pkgs "galene" { };
+     };
+   };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     environment.etc."sshguard.conf".source = configFile;
- 
-@@ -122,7 +119,7 @@ in
- 
+     assertions = [
+       {
+         assertion = cfg.insecure || (cfg.certFile != null && cfg.keyFile != null);
+@@ -138,20 +136,20 @@ in
        wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
--      partOf = optional config.networking.firewall.enable "firewall.service";
-+      partOf = lib.optional config.networking.firewall.enable "firewall.service";
  
-       restartTriggers = [ configFile ];
+       preStart = ''
+-        ${optionalString (cfg.insecure != true) ''
++        ${lib.optionalString (cfg.insecure != true) ''
+            install -m 700 -o '${cfg.user}' -g '${cfg.group}' ${cfg.certFile} ${cfg.dataDir}/cert.pem
+            install -m 700 -o '${cfg.user}' -g '${cfg.group}' ${cfg.keyFile} ${cfg.dataDir}/key.pem
+         ''}
+       '';
  
-@@ -149,21 +146,21 @@ in
-       # of the ipsets. So instead, we create both the ipsets and
-       # firewall rules before sshguard starts.
-       preStart =
--        optionalString config.networking.firewall.enable ''
-+        lib.optionalString config.networking.firewall.enable ''
-           ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard4 hash:net family inet
-           ${pkgs.iptables}/bin/iptables  -I INPUT -m set --match-set sshguard4 src -j DROP
-         ''
--        + optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
-+        + lib.optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
-           ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard6 hash:net family inet6
-           ${pkgs.iptables}/bin/ip6tables -I INPUT -m set --match-set sshguard6 src -j DROP
-         '';
+-      serviceConfig = mkMerge [
++      serviceConfig = lib.mkMerge [
+         {
+           Type = "simple";
+           User = cfg.user;
+           Group = cfg.group;
+           WorkingDirectory = cfg.stateDir;
+           ExecStart = ''${cfg.package}/bin/galene \
+-          ${optionalString (cfg.insecure) "-insecure"} \
++          ${lib.optionalString (cfg.insecure) "-insecure"} \
+           -http ${cfg.httpAddress}:${cfg.httpPort} \
+           -turn ${cfg.turnAddress} \
+           -data ${cfg.dataDir} \
+@@ -162,10 +160,10 @@ in
+           # Upstream Requirements
+           LimitNOFILE = 65536;
+           StateDirectory = [ ] ++
+-            optional (cfg.stateDir == defaultstateDir) "galene" ++
+-            optional (cfg.dataDir == defaultdataDir) "galene/data" ++
+-            optional (cfg.groupsDir == defaultgroupsDir) "galene/groups" ++
+-            optional (cfg.recordingsDir == defaultrecordingsDir) "galene/recordings";
++            lib.optional (cfg.stateDir == defaultstateDir) "galene" ++
++            lib.optional (cfg.dataDir == defaultdataDir) "galene/data" ++
++            lib.optional (cfg.groupsDir == defaultgroupsDir) "galene/groups" ++
++            lib.optional (cfg.recordingsDir == defaultrecordingsDir) "galene/recordings";
  
-       postStop =
--        optionalString config.networking.firewall.enable ''
-+        lib.optionalString config.networking.firewall.enable ''
-           ${pkgs.iptables}/bin/iptables  -D INPUT -m set --match-set sshguard4 src -j DROP
-           ${pkgs.ipset}/bin/ipset -quiet destroy sshguard4
-         ''
--        + optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
-+        + lib.optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
-           ${pkgs.iptables}/bin/ip6tables -D INPUT -m set --match-set sshguard6 src -j DROP
-           ${pkgs.ipset}/bin/ipset -quiet destroy sshguard6
-         '';
-@@ -179,11 +176,11 @@ in
-                 "-a ${toString cfg.attack_threshold}"
-                 "-p ${toString cfg.blocktime}"
-                 "-s ${toString cfg.detection_time}"
--                (optionalString (
-+                (lib.optionalString (
-                   cfg.blacklist_threshold != null
-                 ) "-b ${toString cfg.blacklist_threshold}:${cfg.blacklist_file}")
-               ]
--              ++ (map (name: "-w ${escapeShellArg name}") cfg.whitelist)
-+              ++ (map (name: "-w ${lib.escapeShellArg name}") cfg.whitelist)
-             );
-           in
-           "${pkgs.sshguard}/bin/sshguard ${args}";
+           # Hardening
+           CapabilityBoundingSet = [ "" ];
+@@ -199,7 +197,7 @@ in
+       ];
+     };
+ 
+-    users.users = mkIf (cfg.user == "galene")
++    users.users = lib.mkIf (cfg.user == "galene")
+       {
+         galene = {
+           description = "galene Service";
+@@ -208,7 +206,7 @@ in
+         };
+       };
+ 
+-    users.groups = mkIf (cfg.group == "galene") {
++    users.groups = lib.mkIf (cfg.group == "galene") {
+       galene = { };
+     };
+   };

@@ -1,60 +1,49 @@
-From: "Alexei Mikhailov" <alexei.mikhailov@socialfirstgames.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exercism: install shell completions
-Date: Sun, 29 Dec 2024 13:59:20 +0000
-Message-ID: <369128.patch.01f52b42e8f8@nixpkgs.nixlore.dev>
-In-Reply-To: <369128@nixpkgs.nixlore.dev>
-References: <369128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.CryptDES: fix build with gcc14
+Date: Sun, 29 Dec 2024 13:59:50 +0000
+Message-ID: <369129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369128/commits/01f52b42e8f8c358c2ccbc3d59987b7043444d4d
-X-GitHub-Login: kblcuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369129
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exercism ships both with pre-generated completions [0], and has
-`completion` command to generate completions for
-bash/zsh/fish/powershell.
-Initially I was planning to use the latter, but seems like due to
-a bug (?) in cobra-generated completions (probably [1]), the resulting
-completions aren't fully working (if at all);
-so this makes use of the ones provided in the repo. I'll probably update
-this once more to use auto-generated completions once I manage to update
-cobra dependency for exercism CLI itself.
+See the discussion at https://rt.cpan.org/Public/Bug/Display.html?id=133363.
 
-[0] https://github.com/exercism/cli/tree/main/shell
-[1] https://github.com/spf13/cobra/pull/1940
+The patch has to be copied to nixpkgs manually, because automatic download with `fetchpatch` results in empty file (perhaps some form of DDoS protection).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ex/exercism/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ex/exercism/package.nix b/pkgs/by-name/ex/exercism/package.nix
-index 2dc94860e8ea..117798021077 100644
---- a/pkgs/by-name/ex/exercism/package.nix
-+++ b/pkgs/by-name/ex/exercism/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildGoModule,
-+  installShellFiles,
-   fetchFromGitHub,
-   nix-update-script,
- }:
-@@ -22,8 +23,17 @@ buildGoModule rec {
- 
-   subPackages = [ "./exercism" ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-+  postInstall = ''
-+    installShellCompletion --cmd exercism \
-+      --bash shell/exercism_completion.bash \
-+      --fish shell/exercism.fish \
-+      --zsh shell/exercism_completion.zsh
-+  '';
-+
-   meta = with lib; {
-     inherit (src.meta) homepage;
-     description = "Go based command line tool for exercism.io";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369129
+base-commit: 4e1d4f49f2aeb5fe0a5a9694bfb96dac99045149

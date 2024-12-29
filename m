@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomino: 1.3.7 -> 1.4.0
-Date: Sun, 29 Dec 2024 12:40:24 +0000
-Message-ID: <369104.patch.2ecfdee908ed@nixpkgs.nixlore.dev>
-In-Reply-To: <369104@nixpkgs.nixlore.dev>
-References: <369104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] libp11: 0.4.12 -> 0.4.13
+Date: Sun, 29 Dec 2024 12:42:14 +0000
+Message-ID: <369081.r2524939801@nixpkgs.nixlore.dev>
+In-Reply-To: <369081@nixpkgs.nixlore.dev>
+References: <369081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369104/commits/2ecfdee908ed49cac095930b1cdb1457a4209ed1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369081#pullrequestreview-2524939801
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nomino/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/no/nomino/package.nix b/pkgs/by-name/no/nomino/package.nix
-index 0c638bc1b8d5..c441d557998c 100644
---- a/pkgs/by-name/no/nomino/package.nix
-+++ b/pkgs/by-name/no/nomino/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nomino";
--  version = "1.3.7";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "yaa110";
-     repo = pname;
-     rev = version;
--    hash = "sha256-rePNcO8vssCR7YfdDCV+YT1hqGKBeMCwWpGmBnKtl9w=";
-+    hash = "sha256-mHw1nk5RtrOT1BUVzdfbnqzH9Ubk5fBwM6wxICJTWyM=";
-   };
- 
--  cargoHash = "sha256-C+fcN3byvPFtgX/DYexNZryoirOAhSx0hhOYR2gdW3s=";
-+  cargoHash = "sha256-A8Edb+30SXfaUC9yE8WPuk8rYEIP6uD/Lo1sn078Bv4=";
- 
-   meta = with lib; {
-     description = "Batch rename utility for developers";
+Changelog is acceptable for a backport, no visible issues.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369081`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- immersed
+- libp11
+- pam_p11
+- rng-tools
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

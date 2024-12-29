@@ -1,27 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "mevatron" <mevatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghostty: add nixos tests, add build options, fix x11 backend
-Date: Sun, 29 Dec 2024 02:15:38 +0000
-Message-ID: <368726.rc1899049652@nixpkgs.nixlore.dev>
-In-Reply-To: <368726.rc1898917227@nixpkgs.nixlore.dev>
-References: <368726@nixpkgs.nixlore.dev> <368726.rc1898917227@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: esphome
+Date: Sun, 29 Dec 2024 02:16:16 +0000
+Message-ID: <368972.c2564587792@nixpkgs.nixlore.dev>
+In-Reply-To: <368972@nixpkgs.nixlore.dev>
+References: <368972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368726#discussion_r1899049652
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368972#issuecomment-2564587792
+X-GitHub-Login: mevatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -109,27 +111,25 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    mv "$out/share/ghostty/shell-integration" "$shell_integration/shell-integration"
-> -    ln -sf "$shell_integration/shell-integration" "$out/share/ghostty/shell-integration"
-> -
-> -    mv "$out/share/vim/vimfiles" "$vim"
-> -    ln -sf "$vim" "$out/share/vim/vimfiles"
-> +    mv $out/share/vim/vimfiles $vim
-> +    rmdir $out/share/vim
-> +    ln -s $vim $out/share/vim-plugins
-
-It's just vim that needs the extra config and adding that config 'installs' the output. Neovim appears to just work.
+@mweinelt Thanks! I can close this issue!

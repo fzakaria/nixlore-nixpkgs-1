@@ -1,13 +1,13 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pamtester
-Date: Sun, 29 Dec 2024 11:47:26 +0000
-Message-ID: <367911.closed.1735472846@nixpkgs.nixlore.dev>
-In-Reply-To: <367911@nixpkgs.nixlore.dev>
-References: <367911@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.patool
+Date: Sun, 29 Dec 2024 12:00:02 +0000
+Message-ID: <367772.closed.1735473602@nixpkgs.nixlore.dev>
+In-Reply-To: <367772@nixpkgs.nixlore.dev>
+References: <367772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367911
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367772
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

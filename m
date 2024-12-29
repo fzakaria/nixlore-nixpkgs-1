@@ -1,31 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tint2: use tag instead of rev in fetcher
-Date: Sun, 29 Dec 2024 12:14:28 +0000
-Message-ID: <369100.patch.0d06efbc20a7@nixpkgs.nixlore.dev>
-In-Reply-To: <369100@nixpkgs.nixlore.dev>
-References: <369100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-24.11] hyprland: 0.45.2 -> 0.46.2, hyprland-qtutils: init at 0.1.1, hyprgraphics: init at 0.1.1, hyprpaper 0.7.1 -> 0.7.2, xdg-desktop-portal-hyprland: 1.3.6 -> 1.3.9, aquamarine: 0.4.4 -> 0.5.1, hyprlandPlugins: version bumps and update script tweaks
+Date: Sun, 29 Dec 2024 12:24:18 +0000
+Message-ID: <369101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369100/commits/0d06efbc20a7d5cfc2d1a659d53dc7f1202a5ec1
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369101
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tint2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backport
+- https://github.com/NixOS/nixpkgs/pull/367113
+- https://github.com/NixOS/nixpkgs/pull/365776
+- https://github.com/NixOS/nixpkgs/pull/358565
+- https://github.com/NixOS/nixpkgs/pull/367355
+- https://github.com/NixOS/nixpkgs/pull/365295
+- https://github.com/NixOS/nixpkgs/pull/367337
+## Things done
 
-diff --git a/pkgs/by-name/ti/tint2/package.nix b/pkgs/by-name/ti/tint2/package.nix
-index 9c7dfb437855..1c55cb009fe6 100644
---- a/pkgs/by-name/ti/tint2/package.nix
-+++ b/pkgs/by-name/ti/tint2/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitLab {
-     owner = "nick87720z";
-     repo = "tint2";
--    rev = version;
-+    tag = version;
-     hash = "sha256-9sEe/Gnj+FWLPbWBtfL1YlNNC12j7/KjQ40xdkaFJVQ=";
-   };
- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369101
+base-commit: c70146264e0a1c831f3e30cc8e29bda68d352612

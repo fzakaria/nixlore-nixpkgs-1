@@ -1,48 +1,20 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clash-verge-rev: fix wrong patch for lib/; add missing patch for kde
-Date: Sun, 29 Dec 2024 05:03:10 +0000
-Message-ID: <368754.c2564614560@nixpkgs.nixlore.dev>
-In-Reply-To: <368754@nixpkgs.nixlore.dev>
-References: <368754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] zfs-replicate: 3.2.13 -> 4.0.0
+Date: Sun, 29 Dec 2024 05:05:44 +0000
+Message-ID: <369002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368754#issuecomment-2564614560
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
+Bot-based backport to `release-24.11`, triggered by a label in #358841.
 
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12532363316
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368754`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368754`
-
----
-### `aarch64-darwin`
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368754`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clash-verge-rev
+GitHub: https://github.com/NixOS/nixpkgs/pull/369002
+base-commit: 6488d4dbbe8d4add3b28970ed0d1448506ab2968

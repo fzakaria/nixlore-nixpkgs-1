@@ -1,16 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: use librdf_raptor2
-Date: Sun, 29 Dec 2024 15:44:09 +0000
-Message-ID: <369048.c2564763109@nixpkgs.nixlore.dev>
-In-Reply-To: <369048@nixpkgs.nixlore.dev>
-References: <369048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby-agent: 0.21.2 -> 0.22.0
+Date: Sun, 29 Dec 2024 15:45:41 +0000
+Message-ID: <368986.c2564763484@nixpkgs.nixlore.dev>
+In-Reply-To: <368986@nixpkgs.nixlore.dev>
+References: <368986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369048#issuecomment-2564763109
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368986#issuecomment-2564763484
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to be absent from the discussion.
-I can't test due to https://github.com/Mic92/nixpkgs-review/issues/445
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368986`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tabby-agent
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tabby-agent

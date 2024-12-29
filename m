@@ -1,15 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.oelint-parser: 5.1.0 -> 6.4.0
-Date: Sat, 28 Dec 2024 19:10:03 +0000
-Message-ID: <355398.closed.1735413003@nixpkgs.nixlore.dev>
-In-Reply-To: <355398@nixpkgs.nixlore.dev>
-References: <355398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencl-headers: 2024.05.08 -> 2024.10.24
+Date: Sun, 29 Dec 2024 11:24:25 +0000
+Message-ID: <355433.r2524927741@nixpkgs.nixlore.dev>
+In-Reply-To: <355433@nixpkgs.nixlore.dev>
+References: <355433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355398
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355433#pullrequestreview-2524927741
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I was able to build john and its dependencies after rebasing on staging-next.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,15 +1,26 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lrzsz
-Date: Sun, 29 Dec 2024 13:56:55 +0000
-Message-ID: <368867.c2564733538@nixpkgs.nixlore.dev>
-In-Reply-To: <368867@nixpkgs.nixlore.dev>
-References: <368867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arj: fix build
+Date: Sun, 29 Dec 2024 13:57:35 +0000
+Message-ID: <369014.c2564733704@nixpkgs.nixlore.dev>
+In-Reply-To: <369014@nixpkgs.nixlore.dev>
+References: <369014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368867#issuecomment-2564733538
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369014#issuecomment-2564733704
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#367989
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369014`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arj

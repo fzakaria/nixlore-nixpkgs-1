@@ -1,29 +1,21 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NDI6 SDK + DistroAV obs-studio plugin
-Date: Sun, 29 Dec 2024 13:00:42 +0000
-Message-ID: <368924.rc1899127086@nixpkgs.nixlore.dev>
-In-Reply-To: <368924.patch.92c9f252eb49@nixpkgs.nixlore.dev>
-References: <368924@nixpkgs.nixlore.dev> <368924.patch.92c9f252eb49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ranger: 1.9.3-unstable-2023-08-23 -> 1.9.4, update script, tag in src, rm with lib
+Date: Sun, 29 Dec 2024 13:00:49 +0000
+Message-ID: <368588.c2564717680@nixpkgs.nixlore.dev>
+In-Reply-To: <368588@nixpkgs.nixlore.dev>
+References: <368588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368924#discussion_r1899127086
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368588#issuecomment-2564717680
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nd/ndi-6/package.nix b/pkgs/by-name/nd/ndi-6/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +    description = "NDI Software Developer Kit";
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "i686-linux"
-> +      "aarch64-linux"
-> +      "armv7l-linux"
-> +    ];
-> +    hydraPlatforms = [ ];
+> LGTM
+> 
+> Don't want to be a maintainer for the package, perchance?
 
-```suggestion
-```
-Hydra will never build this anyway, since it's `unfree`.
+I think it would be very little work. If upstream doesn't mess up with FHS stuff, that depending of the package it's very hard to not to, it would be a very smooth sailing from now on.
+
+r-ryantm sends the PR, you merge using the bot

@@ -1,31 +1,30 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] charmcraft: disable two failing tests; broken upstream
-Date: Sun, 29 Dec 2024 22:06:23 +0000
-Message-ID: <369246.patch.3783a0f250d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] snapcraft: disable broken test due to dependency difference in nixpkgs
+Date: Sun, 29 Dec 2024 22:06:24 +0000
+Message-ID: <369246.patch.ab4fe0490b0d@nixpkgs.nixlore.dev>
 In-Reply-To: <369246@nixpkgs.nixlore.dev>
 References: <369246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369246/commits/3783a0f250d17fccac59b12d0b80457be96af930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369246/commits/ab4fe0490b0dec8fb473e863329f0e50a7b8cf09
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/charmcraft/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/sn/snapcraft/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ch/charmcraft/package.nix b/pkgs/by-name/ch/charmcraft/package.nix
-index 83efaa904005..526da18da7bf 100644
---- a/pkgs/by-name/ch/charmcraft/package.nix
-+++ b/pkgs/by-name/ch/charmcraft/package.nix
-@@ -77,6 +77,8 @@ python3Packages.buildPythonApplication rec {
-   disabledTests = [
-     # Relies upon the `charm` tool being installed
-     "test_validate_missing_charm"
-+    "test_read_charm_from_yaml_file_self_contained_success[full-bases.yaml]"
-+    "test_read_charm_from_yaml_file_self_contained_success[full-platforms.yaml]"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
+index 77c4aaf02432..c7927f854cdf 100644
+--- a/pkgs/by-name/sn/snapcraft/package.nix
++++ b/pkgs/by-name/sn/snapcraft/package.nix
+@@ -170,6 +170,7 @@ python3Packages.buildPythonApplication rec {
+     "test_lifecycle_write_component_metadata"
+     "test_parse_info_integrated"
+     "test_patch_elf"
++    "test_project_platform_unknown_name"
+     "test_remote_builder_init"
+     "test_setup_assets_remote_icon"
+     "test_snap_command_fallback"

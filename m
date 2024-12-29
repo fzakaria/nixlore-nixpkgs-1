@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patool: 2.4.0 -> 3.1.0
-Date: Sun, 29 Dec 2024 12:00:01 +0000
-Message-ID: <368882.merged.1735473601@nixpkgs.nixlore.dev>
-In-Reply-To: <368882@nixpkgs.nixlore.dev>
-References: <368882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: fix wrong patch for lib/; add missing patch for kde
+Date: Sun, 29 Dec 2024 12:04:24 +0000
+Message-ID: <368754.c2564702931@nixpkgs.nixlore.dev>
+In-Reply-To: <368754@nixpkgs.nixlore.dev>
+References: <368754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368882
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368754#issuecomment-2564702931
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fa1a3c6b3d22f5e53bb765518a749847a25bb65.
+Tested in a vm running kde, now it sets system proxy correctly.

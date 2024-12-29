@@ -1,17 +1,27 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] zfs-replicate: 3.2.13 -> 4.0.0
-Date: Sun, 29 Dec 2024 10:32:14 +0000
-Message-ID: <369002.r2524920386@nixpkgs.nixlore.dev>
-In-Reply-To: <369002@nixpkgs.nixlore.dev>
-References: <369002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: use Node.js 20
+Date: Sun, 29 Dec 2024 10:32:59 +0000
+Message-ID: <369042.c2564681121@nixpkgs.nixlore.dev>
+In-Reply-To: <369042@nixpkgs.nixlore.dev>
+References: <369042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369002#pullrequestreview-2524920386
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369042#issuecomment-2564681121
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: alunduil <alunduil@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369042`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- immich
+- immich-cli

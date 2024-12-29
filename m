@@ -1,15 +1,20 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.picos: fix build
-Date: Sun, 29 Dec 2024 11:01:11 +0000
-Message-ID: <369071.c2564687270@nixpkgs.nixlore.dev>
-In-Reply-To: <369071@nixpkgs.nixlore.dev>
-References: <369071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] qpwgraph: 0.8.0 -> 0.8.1
+Date: Sun, 29 Dec 2024 11:02:16 +0000
+Message-ID: <369077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369071#issuecomment-2564687270
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369077
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.picos python313Packages.picos
+Bot-based backport to `release-24.11`, triggered by a label in #368815.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369077
+base-commit: 2fafce59deb76669f74d5d82419ca9962efe7b99

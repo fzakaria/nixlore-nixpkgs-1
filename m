@@ -1,16 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "wheremyfoodat" <wheremyfoodat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Sun, 29 Dec 2024 11:03:13 +0000
-Message-ID: <355847.c2564687743@nixpkgs.nixlore.dev>
-In-Reply-To: <355847@nixpkgs.nixlore.dev>
-References: <355847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
+Date: Sun, 29 Dec 2024 11:33:30 +0000
+Message-ID: <355669.rc1899113640@nixpkgs.nixlore.dev>
+In-Reply-To: <355669.rc1841313078@nixpkgs.nixlore.dev>
+References: <355669@nixpkgs.nixlore.dev> <355669.rc1841313078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2564687743
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#discussion_r1899113640
+X-GitHub-Login: wheremyfoodat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `This PR is is targeting a channel branch` action fails even when the target branch was corrected:
-https://github.com/NixOS/nixpkgs/actions/runs/12534682843/job/34956016297?pr=369067
+> diff --git a/pkgs/by-name/pa/panda3ds/package.nix b/pkgs/by-name/pa/panda3ds/package.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +    (lib.cmakeBool "ENABLE_OPENGL" withOpenGL)
+> +    (lib.cmakeBool "ENABLE_LUAJIT" withLuaJIT)
+> +    (lib.cmakeBool "ENABLE_DISCORD_RPC" withDiscordRPC)
+> +    (lib.cmakeBool "ENABLE_QT_GUI" withQtGui)
+> +    (lib.cmakeBool "DISABLE_SSE4" (!sse4Support))
+> +    (lib.cmakeBool "ENABLE_LTO" true)
+> +    (lib.cmakeBool "USE_SYSTEM_SDL2" true)
+> +    # "-DENABLE_TESTS=ON"
+
+Fixed on upstream (though little point to include them on a Nix package

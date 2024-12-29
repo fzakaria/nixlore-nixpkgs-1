@@ -1,91 +1,144 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/52] nixos/services.endlessh: remove `with lib;`
+Subject: [PATCH 06/47] nixos/services.alps: remove `with lib;`
 Date: Sun, 29 Dec 2024 20:55:19 +0000
-Message-ID: <369233.patch.57fa81efce06@nixpkgs.nixlore.dev>
-In-Reply-To: <369233@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev>
+Message-ID: <369234.patch.732cbe23a134@nixpkgs.nixlore.dev>
+In-Reply-To: <369234@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233/commits/57fa81efce06f607aaa0c234714b9ba080eaf49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234/commits/732cbe23a1340fe7c39c7a04583675bf0bb51bb4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/endlessh.nix | 23 +++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ nixos/modules/services/web-apps/alps.nix | 45 +++++++++++-------------
+ 1 file changed, 21 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/services/security/endlessh.nix b/nixos/modules/services/security/endlessh.nix
-index 479e27d18ccd..cac6de5c3cf3 100644
---- a/nixos/modules/services/security/endlessh.nix
-+++ b/nixos/modules/services/security/endlessh.nix
-@@ -4,18 +4,15 @@
-   pkgs,
+diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+index 0a0925856e71..252c3260c6df 100644
+--- a/nixos/modules/services/web-apps/alps.nix
++++ b/nixos/modules/services/web-apps/alps.nix
+@@ -4,34 +4,31 @@
+   config,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.endlessh;
+   cfg = config.services.alps;
  in
  {
-   options.services.endlessh = {
--    enable = mkEnableOption "endlessh service";
-+    enable = lib.mkEnableOption "endlessh service";
+   options.services.alps = {
+-    enable = mkEnableOption "alps";
++    enable = lib.mkEnableOption "alps";
  
 -    port = mkOption {
 -      type = types.port;
 +    port = lib.mkOption {
 +      type = lib.types.port;
-       default = 2222;
-       example = 22;
+       default = 1323;
        description = ''
-@@ -26,8 +23,8 @@ in
+         TCP port the service should listen on.
        '';
      };
  
--    extraOptions = mkOption {
--      type = with types; listOf str;
-+    extraOptions = lib.mkOption {
-+      type = with lib.types; listOf str;
-       default = [ ];
-       example = [
-         "-6"
-@@ -39,8 +36,8 @@ in
+-    bindIP = mkOption {
++    bindIP = lib.mkOption {
+       default = "[::]";
+-      type = types.str;
++      type = lib.types.str;
+       description = ''
+         The IP the service should listen on.
        '';
      };
  
--    openFirewall = mkOption {
--      type = types.bool;
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to open a firewall port for the SSH listener.
-@@ -48,7 +45,7 @@ in
+-    theme = mkOption {
+-      type = types.enum [
++    theme = lib.mkOption {
++      type = lib.types.enum [
+         "alps"
+         "sourcehut"
+       ];
+@@ -42,16 +39,16 @@ in
+     };
+ 
+     imaps = {
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 993;
+         description = ''
+           The IMAPS server port.
+         '';
+       };
+ 
+-      host = mkOption {
+-        type = types.str;
++      host = lib.mkOption {
++        type = lib.types.str;
+         default = "[::1]";
+         example = "mail.example.org";
+         description = ''
+@@ -61,16 +58,16 @@ in
+     };
+ 
+     smtps = {
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 465;
+         description = ''
+           The SMTPS server port.
+         '';
+       };
+ 
+-      host = mkOption {
+-        type = types.str;
++      host = lib.mkOption {
++        type = lib.types.str;
+         default = cfg.imaps.host;
+         defaultText = "services.alps.imaps.host";
+         example = "mail.example.org";
+@@ -80,15 +77,15 @@ in
+       };
+     };
+ 
+-    package = mkOption {
++    package = lib.mkOption {
+       internal = true;
+-      type = types.package;
++      type = lib.types.package;
+       default = pkgs.alps;
+     };
+ 
+-    args = mkOption {
++    args = lib.mkOption {
+       internal = true;
+-      type = types.listOf types.str;
++      type = lib.types.listOf lib.types.str;
+       default = [
+         "-addr"
+         "${cfg.bindIP}:${toString cfg.port}"
+@@ -100,7 +97,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.endlessh = {
-       description = "SSH tarpit";
-       requires = [ "network.target" ];
-@@ -56,7 +53,7 @@ in
-       serviceConfig =
-         let
-           needsPrivileges = cfg.port < 1024;
--          capabilities = [ "" ] ++ optionals needsPrivileges [ "CAP_NET_BIND_SERVICE" ];
-+          capabilities = [ "" ] ++ lib.optionals needsPrivileges [ "CAP_NET_BIND_SERVICE" ];
-           rootDirectory = "/run/endlessh";
-         in
-         {
-@@ -115,5 +112,5 @@ in
-     networking.firewall.allowedTCPPorts = with cfg; optionals openFirewall [ port ];
-   };
+     systemd.services.alps = {
+       description = "alps is a simple and extensible webmail.";
+       documentation = [ "https://git.sr.ht/~migadu/alps" ];
+@@ -112,7 +109,7 @@ in
+       ];
  
--  meta.maintainers = with maintainers; [ azahi ];
-+  meta.maintainers = with lib.maintainers; [ azahi ];
- }
+       serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
++        ExecStart = "${cfg.package}/bin/alps ${lib.escapeShellArgs cfg.args}";
+         AmbientCapabilities = "";
+         CapabilityBoundingSet = "";
+         DynamicUser = true;

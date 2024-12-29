@@ -1,25 +1,23 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: update a few defaults
-Date: Sun, 29 Dec 2024 22:35:37 +0000
-Message-ID: <369242.rc1899202669@nixpkgs.nixlore.dev>
-In-Reply-To: <369242.patch.6978b4b5bdea@nixpkgs.nixlore.dev>
-References: <369242@nixpkgs.nixlore.dev> <369242.patch.6978b4b5bdea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] treewide/nixos: remove `with lib;` part 11
+Date: Sun, 29 Dec 2024 22:37:14 +0000
+Message-ID: <369234.rc1899202771@nixpkgs.nixlore.dev>
+In-Reply-To: <369234.patch.40441aca1d6d@nixpkgs.nixlore.dev>
+References: <369234@nixpkgs.nixlore.dev> <369234.patch.40441aca1d6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242#discussion_r1899202669
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369234#discussion_r1899202771
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -416,7 +420,8 @@ in {
->      config = {
->        dbtype = mkOption {
->          type = types.enum [ "sqlite" "pgsql" "mysql" ];
-> -        default = "sqlite";
-> +        default = if versionAtLeast "25.05" config.system.stateVersion then "pgsql" else "sqlite";
+> diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+> @@ -60,7 +57,7 @@ let
+>        exit $_status
+>      '';
+>  
+> -  path = with pkgs; map getBin
+> +  path = with pkgs; map lib.getBin
 
-does it make sense to enable also `createLocally` by default  when defaulting for postgres? 
-
-Otherwise people need to give additional database config dont they?
+somehow I had to do this manually...

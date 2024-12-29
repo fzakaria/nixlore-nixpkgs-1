@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proto: 0.43.2 -> 0.44.1
-Date: Sun, 29 Dec 2024 09:27:04 +0000
-Message-ID: <369049.patch.ed8b2f3bb0bd@nixpkgs.nixlore.dev>
-In-Reply-To: <369049@nixpkgs.nixlore.dev>
-References: <369049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireguard-networkd: fix loading pre shared keys for peers without a custom name
+Date: Sun, 29 Dec 2024 09:33:22 +0000
+Message-ID: <368684.merged.1735464802@nixpkgs.nixlore.dev>
+In-Reply-To: <368684@nixpkgs.nixlore.dev>
+References: <368684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369049/commits/ed8b2f3bb0bde9f51b6b1831c8d3e373fce759ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368684
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index c56f2858f689..f753f0ead366 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "proto";
--  version = "0.43.2";
-+  version = "0.44.1";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "proto";
-     rev = "v${version}";
--    hash = "sha256-x7UtIfjapSTqSpewLUmF71Dbh5WKg4v+QkEtx0waWH4=";
-+    hash = "sha256-TVyKnxS7XDDXxZNuw6Gp9iEsyJmQCn8tAcnkc8kbCJg=";
-   };
- 
--  cargoHash = "sha256-vHj5ijc1Yk9q1m1w2wsRJq1Zk6BIlX8U5wf9HVifPek=";
-+  cargoHash = "sha256-zYM4hEjcKo/ThbPcLjhmIBAPws8UKfEDnexycf5ke9o=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+Merged into master as 1bdf3ca3ad39a0a837746f81bb2eb6adb518abee.

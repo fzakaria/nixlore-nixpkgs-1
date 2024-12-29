@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add installer-ng
-Date: Sun, 29 Dec 2024 12:29:01 +0000
-Message-ID: <366862.c2564709511@nixpkgs.nixlore.dev>
-In-Reply-To: <366862@nixpkgs.nixlore.dev>
-References: <366862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnote: init at 0.15.1
+Date: Sun, 29 Dec 2024 12:33:54 +0000
+Message-ID: <366799.rc1899122760@nixpkgs.nixlore.dev>
+In-Reply-To: <366799.patch.73982e94c6ae@nixpkgs.nixlore.dev>
+References: <366799@nixpkgs.nixlore.dev> <366799.patch.73982e94c6ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366862#issuecomment-2564709511
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366799#discussion_r1899122760
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/dn/dnote/package.nix b/pkgs/by-name/dn/dnote/package.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +  '';
+> +
+> +  checkFlags = [
+> +    "-p 1"
+> +  ];
+> +
+> +  vendorHash = "sha256-4mP5z3ZVlHYhItRjkbXvcOxVm6PuZ6viL2GHqzCH9tA=";
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5025
+```suggestion
+  vendorHash = "sha256-4mP5z3ZVlHYhItRjkbXvcOxVm6PuZ6viL2GHqzCH9tA=";
+  
+  __darwinAllowLocalNetworking = true;
+
+```

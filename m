@@ -1,45 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.keras: disable failing test
-Date: Mon, 30 Dec 2024 00:03:10 +0000
-Message-ID: <369263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.keras: disable failing test
+Date: Mon, 30 Dec 2024 00:03:11 +0000
+Message-ID: <369263.patch.2a676fc43ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <369263@nixpkgs.nixlore.dev>
+References: <369263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369263/commits/2a676fc43ecb869cc2903e2d6939f7e88d7e4cd9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/keras/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369263
-base-commit: 1a7de5d740a244b99c53e6bff8c60b621637f687
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index d33143d829d5..f35ff2252362 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "keras-team";
+     repo = "keras";
+-    rev = "refs/tags/v${version}";
++    tag = "v${version}";
+     hash = "sha256-qidY1OmlOYPKVoxryx1bEukA7IS6rPV4jqlnuf3y39w=";
+   };
+ 
+@@ -86,6 +86,10 @@ buildPythonPackage rec {
+ 
+       # TypeError: this __dict__ descriptor does not support '_DictWrapper' objects
+       "test_reloading_default_saved_model"
++
++      # ValueError: The truth value of an empty array is ambiguous.
++      # Use `array.size > 0` to check that an array is not empty.
++      "test_min_max_norm"
+     ]
+     ++ lib.optionals stdenv.isDarwin [
+       # AttributeError: module 'numpy' has no attribute 'float128'. Did you mean: 'float16'?

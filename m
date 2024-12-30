@@ -1,47 +1,65 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openlinkhub: init at 0.4.3
-Date: Mon, 30 Dec 2024 11:21:08 +0000
-Message-ID: <369358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openlinkhub: init at 0.4.3
+Date: Mon, 30 Dec 2024 11:21:09 +0000
+Message-ID: <369358.patch.3c321b3f03f3@nixpkgs.nixlore.dev>
+In-Reply-To: <369358@nixpkgs.nixlore.dev>
+References: <369358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369358/commits/3c321b3f03f306e01316d7e2ba03a583cd61ecf8
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/368720
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openlinkhub/package.nix | 40 +++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/op/openlinkhub/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369358
-base-commit: dbbc4b1b28a9d2d2043fbf23aefbb86a6b06a25a
+diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
+new file mode 100644
+index 000000000000..e900eacf869a
+--- /dev/null
++++ b/pkgs/by-name/op/openlinkhub/package.nix
+@@ -0,0 +1,40 @@
++{
++  buildGoModule,
++  lib,
++  fetchFromGitHub,
++  udev,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGoModule rec {
++  pname = "openlinkhub";
++  version = "0.4.4";
++
++  src = fetchFromGitHub {
++    owner = "jurkovic-nikola";
++    repo = "OpenLinkHub";
++    tag = version;
++    hash = "sha256-MpG2RJdzDGaoXfN8YdxqXttpsjAEslN5xGdkWyDWX/c=";
++  };
++
++  proxyVendor = true;
++
++  vendorHash = "sha256-nDE3GUZl5OBSlhRpJBixUbWhhFMeieidNrSIzOOB/9g=";
++
++  buildInputs = [
++    udev
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/jurkovic-nikola/OpenLinkHub";
++    platforms = lib.platforms.linux;
++    description = "Open source interface for iCUE LINK Hub and other Corsair AIOs, Hubs for Linux";
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    license = lib.licenses.gpl3Only;
++    mainProgram = "OpenLinkHub";
++    changelog = "https://github.com/jurkovic-nikola/OpenLinkHub/releases/tag/${version}";
++  };
++}

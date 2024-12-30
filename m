@@ -1,35 +1,22 @@
-From: "BlueFox1616" <BlueFox1616@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Fildem-Gnome-45
-Date: Mon, 30 Dec 2024 16:04:30 +0000
-Message-ID: <369436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: update a few defaults
+Date: Mon, 30 Dec 2024 16:05:01 +0000
+Message-ID: <369242.rc1899644985@nixpkgs.nixlore.dev>
+In-Reply-To: <369242.rc1899204372@nixpkgs.nixlore.dev>
+References: <369242@nixpkgs.nixlore.dev> <369242.rc1899204372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369436
-X-GitHub-Login: BlueFox1616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242#discussion_r1899644985
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-Global app menu for gnome an extension known as fildem but ported to gnome 45-47
+> diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+> @@ -59,6 +59,7 @@ runTest (
+>  
+>            services.nextcloud = {
+>              enable = true;
+> +            config.dbtype = "sqlite";
 
-## Metadata
-
-* homepage URL: UNKOWN
-* source URL:https://github.com/Sominemo/Fildem-Gnome-45
-* license: gpl3
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369436
+Fixed.

@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] poco: 1.13.3 -> 1.14.1
-Date: Mon, 30 Dec 2024 06:58:08 +0000
-Message-ID: <369312.c2565096199@nixpkgs.nixlore.dev>
-In-Reply-To: <369312@nixpkgs.nixlore.dev>
-References: <369312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: fix cross compilation
+Date: Mon, 30 Dec 2024 07:01:35 +0000
+Message-ID: <369171.c2565099358@nixpkgs.nixlore.dev>
+In-Reply-To: <369171@nixpkgs.nixlore.dev>
+References: <369171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2565096199
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369171#issuecomment-2565099358
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All failures are regressions. Converting to draft.
+Should we maybe just wait for 24.3.3 then?

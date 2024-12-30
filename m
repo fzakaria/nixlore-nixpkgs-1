@@ -1,15 +1,17 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: runescape
-Date: Mon, 30 Dec 2024 00:21:31 +0000
-Message-ID: <368006.closed.1735518091@nixpkgs.nixlore.dev>
-In-Reply-To: <368006@nixpkgs.nixlore.dev>
-References: <368006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.optimistix: 0.0.9 -> 0.0.10
+Date: Mon, 30 Dec 2024 00:31:26 +0000
+Message-ID: <367942.r2525089949@nixpkgs.nixlore.dev>
+In-Reply-To: <367942@nixpkgs.nixlore.dev>
+References: <367942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368006
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367942#pullrequestreview-2525089949
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

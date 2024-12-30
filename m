@@ -1,15 +1,15 @@
-From: "mark-wiemer" <mark-wiemer@users.noreply.github.com>
+From: "outfoxxed" <outfoxxed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-shell-extension-clipboard-history / gnomeExtensions.clipboard-history does not work
-Date: Mon, 30 Dec 2024 05:33:18 +0000
-Message-ID: <368998.closed.1735536798@nixpkgs.nixlore.dev>
-In-Reply-To: <368998@nixpkgs.nixlore.dev>
-References: <368998@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: breakpad: src/common/module.cc:194:52: error: 'find_if' is not a member of 'std'
+Date: Mon, 30 Dec 2024 05:46:27 +0000
+Message-ID: <368994.c2565049412@nixpkgs.nixlore.dev>
+In-Reply-To: <368994@nixpkgs.nixlore.dev>
+References: <368994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368998
-X-GitHub-Login: mark-wiemer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368994#issuecomment-2565049412
+X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems to have been caused by a stdenv version change. `prev.breakpad.override { stdenv = pkgs.gcc13Stdenv; };` builds fine.

@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subxt: 0.37.1 -> 0.38.0
-Date: Sun, 29 Dec 2024 22:39:16 +0000
-Message-ID: <359849.merged.1735511956@nixpkgs.nixlore.dev>
-In-Reply-To: <359849@nixpkgs.nixlore.dev>
-References: <359849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap: 0.5.1-unstable-2024-10-30 -> 0.6.1
+Date: Mon, 30 Dec 2024 03:15:37 +0000
+Message-ID: <359835.r2525125515@nixpkgs.nixlore.dev>
+In-Reply-To: <359835@nixpkgs.nixlore.dev>
+References: <359835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359849
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359835#pullrequestreview-2525125515
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84ea5cc4d5ed0c7c45f161a5db79497443be35db.
+Approved.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

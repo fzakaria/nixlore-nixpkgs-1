@@ -1,33 +1,47 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/50] nixos/services.xserver.displayManager.lightdm.greeters.gtk: fmt
+Subject: [PATCH 08/49] nixos/services.xserver.windowManager.hypr: remove `with lib;`
 Date: Mon, 30 Dec 2024 15:15:49 +0000
-Message-ID: <369419.patch.1253a9438782@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420.patch.65bf2e721b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <369420@nixpkgs.nixlore.dev>
+References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/1253a9438782651cf25347f6fa63282b3d50200c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/65bf2e721b9ca2cd41df0d3e3dd2575a58657534
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/display-managers/lightdm-greeters/gtk.nix    | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/x11/window-managers/hypr.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
-index 0852bc666a5c..e903efea28d8 100644
---- a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
-@@ -25,7 +25,9 @@ let
-     cursor-theme-size = ${toString cfg.cursorTheme.size}
-     background = ${ldmcfg.background}
-     ${lib.optionalString (cfg.clock-format != null) "clock-format = ${cfg.clock-format}"}
--    ${lib.optionalString (cfg.indicators != null) "indicators = ${lib.concatStringsSep ";" cfg.indicators}"}
-+    ${lib.optionalString (
-+      cfg.indicators != null
-+    ) "indicators = ${lib.concatStringsSep ";" cfg.indicators}"}
-     ${lib.optionalString (xcfg.dpi != null) "xft-dpi=${toString xcfg.dpi}"}
-     ${cfg.extraConfig}
-   '';
+diff --git a/nixos/modules/services/x11/window-managers/hypr.nix b/nixos/modules/services/x11/window-managers/hypr.nix
+index 8763f505d56e..c282a8691dcc 100644
+--- a/nixos/modules/services/x11/window-managers/hypr.nix
++++ b/nixos/modules/services/x11/window-managers/hypr.nix
+@@ -4,21 +4,18 @@
+   pkgs,
+   ...
+ }:
+-
+-with lib;
+-
+ let
+   cfg = config.services.xserver.windowManager.hypr;
+ in
+ {
+   ###### interface
+   options = {
+-    services.xserver.windowManager.hypr.enable = mkEnableOption "hypr";
++    services.xserver.windowManager.hypr.enable = lib.mkEnableOption "hypr";
+   };
+ 
+   ###### implementation
+-  config = mkIf cfg.enable {
+-    services.xserver.windowManager.session = singleton {
++  config = lib.mkIf cfg.enable {
++    services.xserver.windowManager.session = lib.singleton {
+       name = "hypr";
+       start = ''
+         ${pkgs.hypr}/bin/Hypr &

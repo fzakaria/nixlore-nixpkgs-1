@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Mon, 30 Dec 2024 15:47:34 +0000
-Message-ID: <367433.rc1899633909@nixpkgs.nixlore.dev>
-In-Reply-To: <367433.patch.2ce1e841032e@nixpkgs.nixlore.dev>
-References: <367433@nixpkgs.nixlore.dev> <367433.patch.2ce1e841032e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overturemaps: 0.11.0 -> 0.12.0
+Date: Mon, 30 Dec 2024 17:24:27 +0000
+Message-ID: <367308.c2565740186@nixpkgs.nixlore.dev>
+In-Reply-To: <367308@nixpkgs.nixlore.dev>
+References: <367308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1899633909
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367308#issuecomment-2565740186
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -1009,57 +1039,94 @@ in {
-> [...]
->            after = [ "nextcloud-setup.service" ];
-> +          # FIXME: In contrast to the occ wrapper script running phpCli directly will not
-> +          #        set NEXTCLOUD_CONFIG_DIR correctly currently.
->            environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
-> +          script = ''
-> +            # NOTE: This early returns the script when nextcloud is in maintenance mode
-> +            #       or needs `occ upgrade`. Using ExecCondition= is not possible here
-> +            #       because it doesn't work with systemd credentials.
-
-fwiw opened https://github.com/systemd/systemd/issues/35788 to discuss whether we could change this upstream.
+@NixOS/nixpkgs-merge-bot merge

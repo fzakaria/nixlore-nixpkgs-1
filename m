@@ -1,51 +1,42 @@
-From: "damidoug" <damidoug@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
-Date: Mon, 30 Dec 2024 22:18:22 +0000
-Message-ID: <368631.c2565965980@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 22:33:31 +0000
+Message-ID: <368631.c2565974988@nixpkgs.nixlore.dev>
 In-Reply-To: <368631@nixpkgs.nixlore.dev>
 References: <368631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#issuecomment-2565965980
-X-GitHub-Login: damidoug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#issuecomment-2565974988
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt you're saying about these commits from others in others files? I don't know why is showing it, when I use git rebase -I just have one line uncommented wrote "noop".
+When doing `git rebase -i HEAD~5` the last 5 commits will be edited. In this case you edited the last 5 commits, but you only needed to edit the last 2, so the 3 extra commits got "edited" as well (even if nothing changed). You can remove those 3 commits by doing `git rebase -i HEAD~5`
+This will appear:
 ```
-noop
+pick 7b04c187df57 sfeed: 2.0 -> 2.1
+pick e0d47e630c1d sfeed: modernize
+pick 24f0766aca08 distribution: 3.0.0-rc.1 -> 3.0.0-rc.2
+pick 418aa56d8859 maintainers: add damidoug
+pick 6384c3751edb spotube: 3.8.3 → 3.9.0 | add aarch64-linux support
+```
 
-# Rebase d836dc6ebf98..d836dc6ebf98 onto d836dc6ebf98 (1 command)
-#
-# Commands:
-# p, pick <commit> = use commit
-# r, reword <commit> = use commit, but edit the commit message
-# e, edit <commit> = use commit, but stop for amending
-# s, squash <commit> = use commit, but meld into previous commit
-# f, fixup [-C | -c] <commit> = like "squash" but keep only the previous
-#                    commit's log message, unless -C is used, in which case
-#                    keep only this commit's message; -c is same as -C but
-#                    opens the editor
-# x, exec <command> = run command (the rest of the line) using shell
-# b, break = stop here (continue rebase later with 'git rebase --continue')
-# d, drop <commit> = remove commit
-# l, label <label> = label current HEAD with a name
-# t, reset <label> = reset HEAD to a label
-# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
-#         create a merge commit using the original merge commit's
-#         message (or the oneline, if no original merge commit was
-#         specified); use -c <commit> to reword the commit message
-# u, update-ref <ref> = track a placeholder for the <ref> to be updated
-#                       to this position in the new commits. The <ref> is
-#                       updated at the end of the rebase
-#
-# These lines can be re-ordered; they are executed from top to bottom.
-#
-# If you remove a line here THAT COMMIT WILL BE LOST.
-#
-# However, if you remove everything, the rebase will be aborted.
-#
-~                                                              
+You will need to drop the 3 unneeded commits.
+
+you either have to remove the unneeded commits:
 ```
-I'm starting to use git and GitHub for PRs, so sorry if i'm doing something wrong.
+pick 418aa56d8859 maintainers: add damidoug
+pick 6384c3751edb spotube: 3.8.3 → 3.9.0 | add aarch64-linux support
+```
+or you have to write `drop` instead of `pick`
+```
+drop 7b04c187df57 sfeed: 2.0 -> 2.1
+drop e0d47e630c1d sfeed: modernize
+drop 24f0766aca08 distribution: 3.0.0-rc.1 -> 3.0.0-rc.2
+pick 418aa56d8859 maintainers: add damidoug
+pick 6384c3751edb spotube: 3.8.3 → 3.9.0 | add aarch64-linux support
+```
+
+
+If you accidentally start rebasing more than what you need you can cancel the rebase by deleting all of the text.

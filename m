@@ -1,51 +1,63 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "uncenter" <47499684+uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tree-sitter: use new darwin SDK pattern & improve patches
-Date: Mon, 30 Dec 2024 03:53:32 +0000
-Message-ID: <369292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tree-sitter: use new darwin SDK pattern
+Date: Mon, 30 Dec 2024 03:53:33 +0000
+Message-ID: <369292.patch.d8b9774868f2@nixpkgs.nixlore.dev>
+In-Reply-To: <369292@nixpkgs.nixlore.dev>
+References: <369292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369292/commits/d8b9774868f2136001bf0c7b763c9fdf49b31600
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to #363303.
-
-- Removes manually specified Darwin SDK frameworks (new SDK pattern)
-- Use substituteInPlace instead of fix-paths.patch to replace emcc path for webUI support
-- Use (new) remove-web-interface.patch instead of lots of sed commands when not webUI support.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 8 +-------
+ pkgs/top-level/all-packages.nix                        | 4 +---
+ 2 files changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369292
-base-commit: d36b2ab3a7411b67ea116a7563901368947a7201
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index fb46d015c0c9..70303f7b60df 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -8,11 +8,9 @@
+   which,
+   rustPlatform,
+   emscripten,
+-  Security,
+   callPackage,
+   linkFarm,
+   substitute,
+-  CoreServices,
+   installShellFiles,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+@@ -174,11 +172,7 @@ rustPlatform.buildRustPackage {
+   cargoHash = "sha256-mk3aw1aFu7N+b4AQL5kiaHuIAuJv24KonFeGKid427Q=";
+ 
+   buildInputs =
+-    [ installShellFiles ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Security
+-      CoreServices
+-    ];
++    [ installShellFiles ];
+   nativeBuildInputs = [ which ] ++ lib.optionals webUISupport [ emscripten ];
+ 
+   patches = lib.optionals webUISupport [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 38d0dba1f6b1..b8c0a06aadf0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8494,9 +8494,7 @@ with pkgs;
+ 
+   travis = callPackage ../development/tools/misc/travis { };
+ 
+-  tree-sitter = makeOverridable (callPackage ../development/tools/parsing/tree-sitter) {
+-    inherit (darwin.apple_sdk.frameworks) Security CoreServices;
+-  };
++  tree-sitter = makeOverridable (callPackage ../development/tools/parsing/tree-sitter) { };
+ 
+   tree-sitter-grammars = recurseIntoAttrs tree-sitter.builtGrammars;
+ 

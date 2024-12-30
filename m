@@ -1,30 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiocomelit: 0.10.0 -> 0.10.1
-Date: Mon, 30 Dec 2024 10:24:43 +0000
-Message-ID: <369344.c2565290151@nixpkgs.nixlore.dev>
-In-Reply-To: <369344@nixpkgs.nixlore.dev>
-References: <369344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus: 3.0.0 -> 3.0.1
+Date: Mon, 30 Dec 2024 10:25:01 +0000
+Message-ID: <369347.c2565290439@nixpkgs.nixlore.dev>
+In-Reply-To: <369347@nixpkgs.nixlore.dev>
+References: <369347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369344#issuecomment-2565290151
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369347#issuecomment-2565290439
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369344`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.comelit
-- python312Packages.aiocomelit
-- python312Packages.aiocomelit.dist
-- python313Packages.aiocomelit
-- python313Packages.aiocomelit.dist
+```
+error: hash mismatch in fixed-output derivation '/nix/store/74s6iwll68jnga8gwgp2fpbkm6cd37zy-prometheus-web-ui-3.0.1.tar.gz.drv':
+        likely URL: https://github.com/prometheus/prometheus/releases/download/v3.0.1/prometheus-web-ui-3.0.1.tar.gz
+         specified: sha256-a3xyStDsutLjYIEm7t3WilmvO36eMHvd4pOtZYYsJCM=
+            got:    sha256-MP7B7gVRQnspXLLNmPH8t3DYKbsQkDV9hPJYbM2rB9M=
+error: 1 dependencies of derivation '/nix/store/r2iqrznh64fj4wqvjk76bhad8cjy2wiy-prometheus-3.0.1.drv' failed to build
+```

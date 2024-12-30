@@ -1,158 +1,66 @@
 From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] craftos-pc: fix the build against poco-1.14
-Date: Mon, 30 Dec 2024 06:28:38 +0000
-Message-ID: <369312.patch.6154184915cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] collabora-online: fix build against poco-1.14
+Date: Mon, 30 Dec 2024 06:28:39 +0000
+Message-ID: <369312.patch.348ce3db620d@nixpkgs.nixlore.dev>
 In-Reply-To: <369312@nixpkgs.nixlore.dev>
 References: <369312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312/commits/6154184915ccea91943378a9dffa0fc8e67a3ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312/commits/348ce3db620d8550346a7296d63b31fb93027d2d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seems to have errors, where it doesn't
-include all the poco headers it requires for it
-to build. I've provided a patch and
-[opened a pull request upstream to get it merged](https://github.com/MCJack123/craftos2/issues/391].
----
- .../craftos-pc/fix-poco-header-includes.patch | 37 +++++++++++
- pkgs/by-name/cr/craftos-pc/package.nix        | 61 +++++++++++++------
- 2 files changed, 80 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch
+This adds some missing includes for collabora online to actually use
+the poco-json library.
 
-diff --git a/pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch b/pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch
+Upstream pull request at
+https://github.com/CollaboraOnline/online/issues/11175
+---
+ .../add-missing-poco-includes.patch             | 17 +++++++++++++++++
+ pkgs/by-name/co/collabora-online/package.nix    |  7 ++++++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/co/collabora-online/add-missing-poco-includes.patch
+
+diff --git a/pkgs/by-name/co/collabora-online/add-missing-poco-includes.patch b/pkgs/by-name/co/collabora-online/add-missing-poco-includes.patch
 new file mode 100644
-index 000000000000..6eba17581e0b
+index 000000000000..f1e79aea02b5
 --- /dev/null
-+++ b/pkgs/by-name/cr/craftos-pc/fix-poco-header-includes.patch
-@@ -0,0 +1,37 @@
-+diff --git a/src/configuration.cpp b/src/configuration.cpp
-+index 2196121..0c5cf27 100644
-+--- a/src/configuration.cpp
-++++ b/src/configuration.cpp
-+@@ -11,6 +11,7 @@
-+ #include <fstream>
-+ #include <unordered_map>
-+ #include <configuration.hpp>
-++#include <Poco/JSON/JSONException.h>
-+ #include "platform.hpp"
-+ #include "runtime.hpp"
-+ #include "terminal/SDLTerminal.hpp"
-+diff --git a/src/main.cpp b/src/main.cpp
-+index 9ab0814..38976a2 100644
-+--- a/src/main.cpp
-++++ b/src/main.cpp
-+@@ -34,6 +34,7 @@ static void* releaseNotesThread(void* data);
-+ #include <Poco/URI.h>
-+ #include <Poco/Checksum.h>
++++ b/pkgs/by-name/co/collabora-online/add-missing-poco-includes.patch
+@@ -0,0 +1,17 @@
++diff --git a/common/JsonUtil.hpp b/common/JsonUtil.hpp
++index 564812e0e6..b7eb8fe0b4 100644
++--- a/common/JsonUtil.hpp
+++++ b/common/JsonUtil.hpp
++@@ -23,6 +23,7 @@
++ #include <Poco/Dynamic/Var.h>
++ #include <Poco/JSON/Object.h>
 + #include <Poco/JSON/Parser.h>
 ++#include <Poco/JSON/JSONException.h>
-+ #ifndef __EMSCRIPTEN__
-+ #include <Poco/Net/HTTPSClientSession.h>
-+ #include <Poco/Net/HTTPRequest.h>
-+diff --git a/src/util.hpp b/src/util.hpp
-+index b8ab2d1..c643b96 100644
-+--- a/src/util.hpp
-++++ b/src/util.hpp
-+@@ -21,6 +21,8 @@ extern "C" {
-+ #include <string>
-+ #include <vector>
-+ #include <Poco/JSON/JSON.h>
-++#include <Poco/JSON/Object.h>
-++#include <Poco/JSON/Array.h>
-+ #include <Poco/JSON/Parser.h>
-+ #include <Poco/Net/HTTPResponse.h>
-+ #include <Computer.hpp>
-diff --git a/pkgs/by-name/cr/craftos-pc/package.nix b/pkgs/by-name/cr/craftos-pc/package.nix
-index 535b50b0f138..f9774c9f2086 100644
---- a/pkgs/by-name/cr/craftos-pc/package.nix
-+++ b/pkgs/by-name/cr/craftos-pc/package.nix
-@@ -1,17 +1,18 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, callPackage
--, patchelf
--, unzip
--, poco
--, openssl
--, SDL2
--, SDL2_mixer
--, ncurses
--, libpng
--, pngpp
--, libwebp
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  callPackage,
-+  patchelf,
-+  unzip,
-+  poco,
-+  openssl,
-+  SDL2,
-+  SDL2_mixer,
-+  ncurses,
-+  libpng,
-+  pngpp,
-+  libwebp,
- }:
- 
- let
-@@ -41,8 +42,20 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DbxAsXxpsa42dF6DaLmgIa+Hs/PPqJ4dE97PoKxG2Ig=";
-   };
- 
--  nativeBuildInputs = [ patchelf unzip ];
--  buildInputs = [ poco openssl SDL2 SDL2_mixer ncurses libpng pngpp libwebp ];
-+  nativeBuildInputs = [
-+    patchelf
-+    unzip
-+  ];
-+  buildInputs = [
-+    poco
-+    openssl
-+    SDL2
-+    SDL2_mixer
-+    ncurses
-+    libpng
-+    pngpp
-+    libwebp
-+  ];
-   strictDeps = true;
- 
-   preBuild = ''
-@@ -57,6 +70,12 @@ stdenv.mkDerivation rec {
-     runHook postBuild
-   '';
- 
-+  patches = [
-+    # fix includes of poco headers
-+    # https://github.com/trofi/nixpkgs/pull/5
-+    ./fix-poco-header-includes.patch
-+  ];
 +
-   dontStrip = true;
++ namespace JsonUtil
++ {
++@@ -248,4 +249,3 @@ inline std::string escapeJSONValue(std::string val)
++ } // end namespace JsonUtil
++
++ /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
++-
+diff --git a/pkgs/by-name/co/collabora-online/package.nix b/pkgs/by-name/co/collabora-online/package.nix
+index 62c33c455c32..1d867eb6f3ff 100644
+--- a/pkgs/by-name/co/collabora-online/package.nix
++++ b/pkgs/by-name/co/collabora-online/package.nix
+@@ -63,7 +63,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-lokit-path=${libreoffice-collabora.src}/include"
+   ];
  
-   installPhase = ''
-@@ -87,9 +106,15 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Implementation of the CraftOS-PC API written in C++ using SDL";
-     homepage = "https://www.craftos-pc.cc";
--    license = with licenses; [ mit free ];
-+    license = with licenses; [
-+      mit
-+      free
-+    ];
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ siraben tomodachi94 ];
-+    maintainers = with maintainers; [
-+      siraben
-+      tomodachi94
-+    ];
-     mainProgram = "craftos";
-   };
- }
+-  patches = [ ./fix-file-server-regex.patch ];
++  patches = [
++    ./fix-file-server-regex.patch
++    # Work around missing includes in upstream
++    # https://github.com/CollaboraOnline/online/issues/11175
++    ./add-missing-poco-includes.patch
++  ];
+ 
+   postPatch = ''
+     cp ${./package-lock.json} ${finalAttrs.npmRoot}/package-lock.json

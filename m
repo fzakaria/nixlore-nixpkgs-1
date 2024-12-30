@@ -1,15 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dask-expr: fix hash
-Date: Mon, 30 Dec 2024 20:54:31 +0000
-Message-ID: <369293.merged.1735592071@nixpkgs.nixlore.dev>
-In-Reply-To: <369293@nixpkgs.nixlore.dev>
-References: <369293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sea-orm-cli: 1.1.1 -> 1.1.3
+Date: Mon, 30 Dec 2024 20:56:59 +0000
+Message-ID: <369355.rc1899787748@nixpkgs.nixlore.dev>
+In-Reply-To: <369355.patch.d6ad42c30859@nixpkgs.nixlore.dev>
+References: <369355@nixpkgs.nixlore.dev> <369355.patch.d6ad42c30859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369355#discussion_r1899787748
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4e4fa4312d359b8d6576198aadd0971e30f44fc.
+> diff --git a/pkgs/by-name/se/sea-orm-cli/package.nix b/pkgs/by-name/se/sea-orm-cli/package.nix
+> @@ -22,15 +22,15 @@ rustPlatform.buildRustPackage rec {
+>      openssl
+>    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
+
+```suggestion
+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
+```
+You can get rid of that now.

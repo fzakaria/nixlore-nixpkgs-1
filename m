@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/50] nixos/services.unclutter: remove `with lib;`
+Subject: [PATCH 29/49] nixos/services.xserver.xautolock: remove `with lib;`
 Date: Mon, 30 Dec 2024 15:16:10 +0000
-Message-ID: <369419.patch.907513b01377@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420.patch.c5dd0bf77b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <369420@nixpkgs.nixlore.dev>
+References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/907513b013779e4e4bd68b3e2dc22f02606fe3d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/c5dd0bf77b6cb5fdaa2b4c437ef1521fc91fd298
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/unclutter.nix | 39 +++++++++++-------------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ nixos/modules/services/x11/xautolock.nix | 49 +++++++++++-------------
+ 1 file changed, 23 insertions(+), 26 deletions(-)
 
-diff --git a/nixos/modules/services/x11/unclutter.nix b/nixos/modules/services/x11/unclutter.nix
-index bb11c8639783..7da1f611373a 100644
---- a/nixos/modules/services/x11/unclutter.nix
-+++ b/nixos/modules/services/x11/unclutter.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/x11/xautolock.nix b/nixos/modules/services/x11/xautolock.nix
+index 1fd6c54f6b96..1e1e30ace361 100644
+--- a/nixos/modules/services/x11/xautolock.nix
++++ b/nixos/modules/services/x11/xautolock.nix
+@@ -4,85 +4,82 @@
    pkgs,
    ...
  }:
@@ -28,92 +28,121 @@ index bb11c8639783..7da1f611373a 100644
 -with lib;
 -
  let
-   cfg = config.services.unclutter;
- 
-@@ -14,42 +11,42 @@ in
+   cfg = config.services.xserver.xautolock;
+ in
  {
-   options.services.unclutter = {
+   options = {
+     services.xserver.xautolock = {
+-      enable = mkEnableOption "xautolock";
+-      enableNotifier = mkEnableOption "xautolock.notify" // {
++      enable = lib.mkEnableOption "xautolock";
++      enableNotifier = lib.mkEnableOption "xautolock.notify" // {
+         description = ''
+           Whether to enable the notifier feature of xautolock.
+           This publishes a notification before the autolock.
+         '';
+       };
  
--    enable = mkOption {
-+    enable = lib.mkOption {
-       description = "Enable unclutter to hide your mouse cursor when inactive";
--      type = types.bool;
-+      type = lib.types.bool;
-       default = false;
-     };
+-      time = mkOption {
++      time = lib.mkOption {
+         default = 15;
+-        type = types.int;
++        type = lib.types.int;
  
--    package = mkPackageOption pkgs "unclutter" { };
-+    package = lib.mkPackageOption pkgs "unclutter" { };
+         description = ''
+           Idle time (in minutes) to wait until xautolock locks the computer.
+         '';
+       };
  
--    keystroke = mkOption {
-+    keystroke = lib.mkOption {
-       description = "Wait for a keystroke before hiding the cursor";
--      type = types.bool;
-+      type = lib.types.bool;
-       default = false;
-     };
+-      locker = mkOption {
++      locker = lib.mkOption {
+         default = "${pkgs.xlockmore}/bin/xlock"; # default according to `man xautolock`
+-        defaultText = literalExpression ''"''${pkgs.xlockmore}/bin/xlock"'';
+-        example = literalExpression ''"''${pkgs.i3lock}/bin/i3lock -i /path/to/img"'';
+-        type = types.str;
++        defaultText = lib.literalExpression ''"''${pkgs.xlockmore}/bin/xlock"'';
++        example = lib.literalExpression ''"''${pkgs.i3lock}/bin/i3lock -i /path/to/img"'';
++        type = lib.types.str;
  
--    timeout = mkOption {
-+    timeout = lib.mkOption {
-       description = "Number of seconds before the cursor is marked inactive";
--      type = types.int;
-+      type = lib.types.int;
-       default = 1;
-     };
+         description = ''
+           The script to use when automatically locking the computer.
+         '';
+       };
  
--    threshold = mkOption {
-+    threshold = lib.mkOption {
-       description = "Minimum number of pixels considered cursor movement";
--      type = types.int;
-+      type = lib.types.int;
-       default = 1;
-     };
+-      nowlocker = mkOption {
++      nowlocker = lib.mkOption {
+         default = null;
+-        example = literalExpression ''"''${pkgs.i3lock}/bin/i3lock -i /path/to/img"'';
+-        type = types.nullOr types.str;
++        example = lib.literalExpression ''"''${pkgs.i3lock}/bin/i3lock -i /path/to/img"'';
++        type = lib.types.nullOr lib.types.str;
  
--    excluded = mkOption {
-+    excluded = lib.mkOption {
-       description = "Names of windows where unclutter should not apply";
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [ "" ];
-     };
+         description = ''
+           The script to use when manually locking the computer with {command}`xautolock -locknow`.
+         '';
+       };
  
--    extraOptions = mkOption {
-+    extraOptions = lib.mkOption {
-       description = "More arguments to pass to the unclutter command";
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [
-         "noevent"
-@@ -58,7 +55,7 @@ in
+-      notify = mkOption {
++      notify = lib.mkOption {
+         default = 10;
+-        type = types.int;
++        type = lib.types.int;
+ 
+         description = ''
+           Time (in seconds) before the actual lock when the notification about the pending lock should be published.
+         '';
+       };
+ 
+-      notifier = mkOption {
++      notifier = lib.mkOption {
+         default = null;
+-        example = literalExpression ''"''${pkgs.libnotify}/bin/notify-send 'Locking in 10 seconds'"'';
+-        type = types.nullOr types.str;
++        example = lib.literalExpression ''"''${pkgs.libnotify}/bin/notify-send 'Locking in 10 seconds'"'';
++        type = lib.types.nullOr lib.types.str;
+ 
+         description = ''
+           Notification script to be used to warn about the pending autolock.
+         '';
+       };
+ 
+-      killer = mkOption {
++      killer = lib.mkOption {
+         default = null; # default according to `man xautolock` is none
+         example = "/run/current-system/systemd/bin/systemctl suspend";
+-        type = types.nullOr types.str;
++        type = lib.types.nullOr lib.types.str;
+ 
+         description = ''
+           The script to use when nothing has happened for as long as {option}`killtime`
+         '';
+       };
+ 
+-      killtime = mkOption {
++      killtime = lib.mkOption {
+         default = 20; # default according to `man xautolock`
+-        type = types.int;
++        type = lib.types.int;
+ 
+         description = ''
+           Minutes xautolock waits until it executes the script specified in {option}`killer`
+@@ -90,8 +87,8 @@ in
+         '';
+       };
+ 
+-      extraOptions = mkOption {
+-        type = types.listOf types.str;
++      extraOptions = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "-detectsleep" ];
+         description = ''
+@@ -102,7 +99,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.user.services.unclutter = {
-       description = "unclutter";
-       wantedBy = [ "graphical-session.target" ];
-@@ -67,9 +64,9 @@ in
-         ${cfg.package}/bin/unclutter \
-           -idle ${toString cfg.timeout} \
-           -jitter ${toString (cfg.threshold - 1)} \
--          ${optionalString cfg.keystroke "-keystroke"} \
--          ${concatMapStrings (x: " -" + x) cfg.extraOptions} \
--          -not ${concatStringsSep " " cfg.excluded} \
-+          ${lib.optionalString cfg.keystroke "-keystroke"} \
-+          ${lib.concatMapStrings (x: " -" + x) cfg.extraOptions} \
-+          -not ${lib.concatStringsSep " " cfg.excluded} \
-       '';
-       serviceConfig.PassEnvironment = "DISPLAY";
-       serviceConfig.RestartSec = 3;
-@@ -78,7 +75,7 @@ in
-   };
- 
-   imports = [
--    (mkRenamedOptionModule
-+    (lib.mkRenamedOptionModule
-       [ "services" "unclutter" "threeshold" ]
-       [ "services" "unclutter" "threshold" ]
-     )
+     environment.systemPackages = with pkgs; [ xautolock ];
+     systemd.user.services.xautolock = {
+       description = "xautolock service";

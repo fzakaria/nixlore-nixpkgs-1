@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/50] nixos/services.xserver.displayManager.lightdm.greeters.pantheon: remove `with lib;`
+Subject: [PATCH 11/49] nixos/services.xserver.windowManager.leftwm: remove `with lib;`
 Date: Mon, 30 Dec 2024 15:15:52 +0000
-Message-ID: <369419.patch.6a56bdff4109@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420.patch.cdfd097eb61b@nixpkgs.nixlore.dev>
+In-Reply-To: <369420@nixpkgs.nixlore.dev>
+References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/6a56bdff4109e78662c292b923d4f3148fc61a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/cdfd097eb61b5ebe802fd8b58cb79d141832facc
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../display-managers/lightdm-greeters/pantheon.nix    | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ nixos/modules/services/x11/window-managers/leftwm.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/pantheon.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/pantheon.nix
-index f598fd1171a2..8ad6a108dddf 100644
---- a/nixos/modules/services/x11/display-managers/lightdm-greeters/pantheon.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/pantheon.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/x11/window-managers/leftwm.nix b/nixos/modules/services/x11/window-managers/leftwm.nix
+index c58e3ef89ae2..3e2cc74fccb1 100644
+--- a/nixos/modules/services/x11/window-managers/leftwm.nix
++++ b/nixos/modules/services/x11/window-managers/leftwm.nix
+@@ -4,21 +4,18 @@
    pkgs,
    ...
  }:
@@ -28,30 +28,20 @@ index f598fd1171a2..8ad6a108dddf 100644
 -with lib;
 -
  let
- 
-   dmcfg = config.services.xserver.displayManager;
-@@ -23,8 +20,8 @@ in
- 
-     services.xserver.displayManager.lightdm.greeters.pantheon = {
- 
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to enable elementary-greeter as the lightdm greeter.
-@@ -35,11 +32,11 @@ in
- 
+   cfg = config.services.xserver.windowManager.leftwm;
+ in
+ {
+   ###### interface
+   options = {
+-    services.xserver.windowManager.leftwm.enable = mkEnableOption "leftwm";
++    services.xserver.windowManager.leftwm.enable = lib.mkEnableOption "leftwm";
    };
  
--  config = mkIf (ldmcfg.enable && cfg.enable) {
-+  config = lib.mkIf (ldmcfg.enable && cfg.enable) {
- 
-     services.xserver.displayManager.lightdm.greeters.gtk.enable = false;
- 
--    services.xserver.displayManager.lightdm.greeter = mkDefault {
-+    services.xserver.displayManager.lightdm.greeter = lib.mkDefault {
-       package = pkgs.pantheon.elementary-greeter.xgreeters;
-       name = "io.elementary.greeter";
-     };
+   ###### implementation
+-  config = mkIf cfg.enable {
+-    services.xserver.windowManager.session = singleton {
++  config = lib.mkIf cfg.enable {
++    services.xserver.windowManager.session = lib.singleton {
+       name = "leftwm";
+       start = ''
+         ${pkgs.leftwm}/bin/leftwm &

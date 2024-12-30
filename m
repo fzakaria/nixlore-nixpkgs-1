@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/49] nixos/services.xserver.windowManager.evilwm: remove `with lib;`
-Date: Mon, 30 Dec 2024 15:15:42 +0000
-Message-ID: <369420.patch.9559e2c9d91e@nixpkgs.nixlore.dev>
-In-Reply-To: <369420@nixpkgs.nixlore.dev>
-References: <369420@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/50] nixos/services.xserver.desktopManager.retroarch: remove `with lib;`
+Date: Mon, 30 Dec 2024 15:15:43 +0000
+Message-ID: <369419.patch.61ad8be6822b@nixpkgs.nixlore.dev>
+In-Reply-To: <369419@nixpkgs.nixlore.dev>
+References: <369419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/9559e2c9d91eb24b9f9f9b4f2d708841de72e10b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/61ad8be6822b932399523ce7c32279a1661deb04
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/window-managers/evilwm.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../services/x11/desktop-managers/retroarch.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/x11/window-managers/evilwm.nix b/nixos/modules/services/x11/window-managers/evilwm.nix
-index a89e97f358a6..347b16ee56f4 100644
---- a/nixos/modules/services/x11/window-managers/evilwm.nix
-+++ b/nixos/modules/services/x11/window-managers/evilwm.nix
-@@ -4,21 +4,18 @@
+diff --git a/nixos/modules/services/x11/desktop-managers/retroarch.nix b/nixos/modules/services/x11/desktop-managers/retroarch.nix
+index 445de823e03f..9f292087a073 100644
+--- a/nixos/modules/services/x11/desktop-managers/retroarch.nix
++++ b/nixos/modules/services/x11/desktop-managers/retroarch.nix
+@@ -4,23 +4,20 @@
    pkgs,
    ...
  }:
@@ -28,20 +28,45 @@ index a89e97f358a6..347b16ee56f4 100644
 -with lib;
 -
  let
-   cfg = config.services.xserver.windowManager.evilwm;
+   cfg = config.services.xserver.desktopManager.retroarch;
+ 
  in
  {
-   ###### interface
-   options = {
--    services.xserver.windowManager.evilwm.enable = mkEnableOption "evilwm";
-+    services.xserver.windowManager.evilwm.enable = lib.mkEnableOption "evilwm";
+   options.services.xserver.desktopManager.retroarch = {
+-    enable = mkEnableOption "RetroArch";
++    enable = lib.mkEnableOption "RetroArch";
+ 
+-    package = mkPackageOption pkgs "retroarch" {
++    package = lib.mkPackageOption pkgs "retroarch" {
+       example = "retroarch-full";
+     };
+ 
+-    extraArgs = mkOption {
+-      type = types.listOf types.str;
++    extraArgs = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       example = [
+         "--verbose"
+@@ -30,12 +27,12 @@ in
+     };
    };
  
-   ###### implementation
 -  config = mkIf cfg.enable {
--    services.xserver.windowManager.session = singleton {
 +  config = lib.mkIf cfg.enable {
-+    services.xserver.windowManager.session = lib.singleton {
-       name = "evilwm";
-       start = ''
-         ${pkgs.evilwm}/bin/evilwm &
+     services.xserver.desktopManager.session = [
+       {
+         name = "RetroArch";
+         start = ''
+-          ${cfg.package}/bin/retroarch -f ${escapeShellArgs cfg.extraArgs} &
++          ${cfg.package}/bin/retroarch -f ${lib.escapeShellArgs cfg.extraArgs} &
+           waitPID=$!
+         '';
+       }
+@@ -44,5 +41,5 @@ in
+     environment.systemPackages = [ cfg.package ];
+   };
+ 
+-  meta.maintainers = with maintainers; [ j0hax ];
++  meta.maintainers = with lib.maintainers; [ j0hax ];
+ }

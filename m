@@ -1,91 +1,51 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbd: 2.6.4 -> 2.7.1
-Date: Mon, 30 Dec 2024 09:58:42 +0000
-Message-ID: <369337.patch.d4d5fa0f0f67@nixpkgs.nixlore.dev>
-In-Reply-To: <369337@nixpkgs.nixlore.dev>
-References: <369337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] avro-cpp: 1.11.3 -> 1.12.0, enable tests, libserdes: fix build with avro-cpp 1.12.0
+Date: Mon, 30 Dec 2024 10:00:51 +0000
+Message-ID: <369338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369337/commits/d4d5fa0f0f6772ee06cfa311128c4a11fb1786dd
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369338
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git/tag/?h=v2.7
-- https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git/tag/?h=v2.7.1
----
- pkgs/by-name/kb/kbd/package.nix        | 12 ++++++------
- pkgs/by-name/kb/kbd/search-paths.patch | 19 ++++++++++---------
- 2 files changed, 16 insertions(+), 15 deletions(-)
+This update gets pretty ugly because of the new dependency on fmt, which needs some patching and finagling.
 
-diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-index 2db418ecc0a7..4bf9cb4325b9 100644
---- a/pkgs/by-name/kb/kbd/package.nix
-+++ b/pkgs/by-name/kb/kbd/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kbd";
--  version = "2.6.4";
-+  version = "2.7.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/kbd/${pname}-${version}.tar.xz";
--    sha256 = "sha256-UZ+NCHrsyn4KM80IS++SwGbrGXMWZmU9zHDJ1xqkCSY=";
-+    sha256 = "sha256-8WfYmdkrVszxL29JNVFz+ThwqV8V2K7r9f3NKKYhrKg=";
-   };
- 
-   # vlock is moved into its own output, since it depends on pam. This
-@@ -58,10 +58,10 @@ stdenv.mkDerivation rec {
- 
-     # Fix paths to decompressors. Trailing space to avoid replacing `xz` in `".xz"`.
-     substituteInPlace src/libkbdfile/kbdfile.c \
--      --replace 'gzip '  '${gzip}/bin/gzip ' \
--      --replace 'bzip2 ' '${bzip2.bin}/bin/bzip2 ' \
--      --replace 'xz '    '${xz.bin}/bin/xz ' \
--      --replace 'zstd '  '${zstd.bin}/bin/zstd '
-+      --replace-fail 'gzip '  '${gzip}/bin/gzip ' \
-+      --replace-fail 'bzip2 ' '${bzip2.bin}/bin/bzip2 ' \
-+      --replace-fail 'xz '    '${xz.bin}/bin/xz ' \
-+      --replace-fail 'zstd '  '${zstd.bin}/bin/zstd '
- 
-     sed -i '
-       1i prefix:=$(vlock)
-diff --git a/pkgs/by-name/kb/kbd/search-paths.patch b/pkgs/by-name/kb/kbd/search-paths.patch
-index 61e8918017c2..4d51f7d05564 100644
---- a/pkgs/by-name/kb/kbd/search-paths.patch
-+++ b/pkgs/by-name/kb/kbd/search-paths.patch
-@@ -41,7 +41,7 @@ Without this patch, kbd will only look inside
-  };
- @@ -55,5 +58,6 @@ static const char *const unisuffixes[] = {
-  /* hide partial fonts a bit - loading a single one is a bad idea */
-- const char *const partfontdirpath[]  = {
-+ static const char *const partfontdirpath[]  = {
- +	"/etc/kbd/" FONTDIR "/" PARTIALDIR "/",
-  	DATADIR "/" FONTDIR "/" PARTIALDIR "/",
-  	NULL
-@@ -68,13 +68,14 @@ Without this patch, kbd will only look inside
- --- a/src/setfont.c
- +++ b/src/setfont.c
- @@ -48,8 +48,8 @@ usage(void)
-- 	                    "    -v         Be verbose.\n"
-- 	                    "    -C <cons>  Indicate console device to be used.\n"
-- 	                    "    -V         Print version and exit.\n"
---	                    "Files are loaded from the current directory or %s/*/.\n"),
---	        DATADIR);
--+	                    "Files are loaded from the current directory or %s/*/ or %s/*/.\n"),
--+	        DATADIR, "/etc/kbd");
-- 	exit(EX_USAGE);
-+ 		  "\n"
-+-		  "Files are loaded from the %s/*/.\n"),
-+-		DATADIR);
-++		  "Files are loaded from the %s/*/ or %s/*/.\n"),
-++		DATADIR, "/etc/kbd");
-+ 
-+ 	print_report_bugs();
-+ 
-+ 	exit(retcode);
-  }
-  
+Release notes: https://github.com/apache/avro/releases/tag/release-1.12.0.
+
+Resolves https://github.com/NixOS/nixpkgs/issues/368981.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369338
+base-commit: 9e2781b79572e00afe88d7f98daf2bcb47770bec

@@ -1,15 +1,20 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legends-of-equestria: 2024.05.01 -> 2024.06.02
-Date: Mon, 30 Dec 2024 11:29:04 +0000
-Message-ID: <369260.merged.1735558144@nixpkgs.nixlore.dev>
-In-Reply-To: <369260@nixpkgs.nixlore.dev>
-References: <369260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-12-27
+Date: Mon, 30 Dec 2024 11:30:16 +0000
+Message-ID: <369364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369260
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f5a985030fdb4bf90faa9c53b55893500a6d2d0.
+Bot-based backport to `release-24.05`, triggered by a label in #368652.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369364
+base-commit: d19eb06286da7d91276afccb4ffb2bd85da6f65d

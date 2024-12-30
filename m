@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lanzaboote-tool: use tag in src, do not reference src, remove with lib in meta, add update script, 0.3.0 -> 0.4.1
-Date: Mon, 30 Dec 2024 02:39:14 +0000
-Message-ID: <368246.c2564967658@nixpkgs.nixlore.dev>
-In-Reply-To: <368246@nixpkgs.nixlore.dev>
-References: <368246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] gitbutler: 0.12.16 -> 0.14.4
+Date: Mon, 30 Dec 2024 03:59:07 +0000
+Message-ID: <368258.c2565000752@nixpkgs.nixlore.dev>
+In-Reply-To: <368258@nixpkgs.nixlore.dev>
+References: <368258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368246#issuecomment-2564967658
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368258#issuecomment-2565000752
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,35 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 368246`
+Command: `nixpkgs-review pr 368258`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :fast_forward: 8 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- rocmPackages.migraphx
-- rocmPackages.mivisionx
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mivisionx-hip
-- rocmPackages_5.mivisionx
-- rocmPackages_5.mivisionx-cpu
-- rocmPackages_5.mivisionx-hip
-- rocmPackages_5.mivisionx-opencl
-
-  :x: 1 package failed to build:
-
-- rocmPackages_5.migraphx
-
-  :white_check_mark: 10 packages built:
-
-- ayatana-indicator-display
-- cppcheck
-- cppcheck.man
-- lanzaboote-tool
-- libcangjie
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- proto
+- gitbutler

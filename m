@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-homeassistant-analytics: 0.8.0 -> 0.8.1
-Date: Mon, 30 Dec 2024 09:26:49 +0000
-Message-ID: <368779.c2565232489@nixpkgs.nixlore.dev>
-In-Reply-To: <368779@nixpkgs.nixlore.dev>
-References: <368779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immersed: 10.5.0 -> 10.6.0
+Date: Mon, 30 Dec 2024 09:28:05 +0000
+Message-ID: <368996.r2525355097@nixpkgs.nixlore.dev>
+In-Reply-To: <368996@nixpkgs.nixlore.dev>
+References: <368996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368779#issuecomment-2565232489
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368996#pullrequestreview-2525355097
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368779`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.analytics_insights
-- python312Packages.python-homeassistant-analytics
-- python312Packages.python-homeassistant-analytics.dist
-- python313Packages.python-homeassistant-analytics
-- python313Packages.python-homeassistant-analytics.dist
+Changes requested.

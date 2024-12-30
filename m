@@ -1,59 +1,89 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/49] nixos/services.xserver.windowManager.xmonad: remove `with lib;`
-Date: Mon, 30 Dec 2024 15:16:08 +0000
-Message-ID: <369420.patch.0a34fc4a752d@nixpkgs.nixlore.dev>
-In-Reply-To: <369420@nixpkgs.nixlore.dev>
-References: <369420@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/50] nixos/services.unclutter-xfixes: remove `with lib;`
+Date: Mon, 30 Dec 2024 15:16:09 +0000
+Message-ID: <369419.patch.81af5e84de65@nixpkgs.nixlore.dev>
+In-Reply-To: <369419@nixpkgs.nixlore.dev>
+References: <369419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/0a34fc4a752d9c7f4d77ce47425b659ede445463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/81af5e84de65e2a62fc036663f6241a4e4daf14c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/window-managers/xmonad.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../modules/services/x11/unclutter-xfixes.nix | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-index 4361dc845153..159b94657bf2 100644
---- a/nixos/modules/services/x11/window-managers/xmonad.nix
-+++ b/nixos/modules/services/x11/window-managers/xmonad.nix
-@@ -1,6 +1,4 @@
- {pkgs, lib, config, ...}:
+diff --git a/nixos/modules/services/x11/unclutter-xfixes.nix b/nixos/modules/services/x11/unclutter-xfixes.nix
+index 48adb3665f38..32ff1577d5a5 100644
+--- a/nixos/modules/services/x11/unclutter-xfixes.nix
++++ b/nixos/modules/services/x11/unclutter-xfixes.nix
+@@ -4,9 +4,6 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
+-
  let
-   inherit (lib) mkOption mkIf optionals literalExpression optionalString;
-   cfg = config.services.xserver.windowManager.xmonad;
-@@ -38,17 +36,17 @@ let
+   cfg = config.services.unclutter-xfixes;
  
-   xmonad = if (cfg.config != null) then xmonad-config else xmonad-vanilla;
- in {
--  meta.maintainers = with maintainers; [ lassulus xaverdh ivanbrennan slotThe ];
-+  meta.maintainers = with lib.maintainers; [ lassulus xaverdh ivanbrennan slotThe ];
+@@ -14,29 +11,29 @@ in
+ {
+   options.services.unclutter-xfixes = {
  
-   options = {
-     services.xserver.windowManager.xmonad = {
--      enable = mkEnableOption "xmonad";
-+      enable = lib.mkEnableOption "xmonad";
+-    enable = mkOption {
++    enable = lib.mkOption {
+       description = "Enable unclutter-xfixes to hide your mouse cursor when inactive.";
+-      type = types.bool;
++      type = lib.types.bool;
+       default = false;
+     };
  
-       haskellPackages = mkOption {
-         default = pkgs.haskellPackages;
-         defaultText = literalExpression "pkgs.haskellPackages";
-         example = literalExpression "pkgs.haskell.packages.ghc810";
--        type = types.attrs;
-+        type = lib.types.attrs;
-         description = ''
-           haskellPackages used to build Xmonad and other packages.
-           This can be used to change the GHC version used to build
-@@ -58,7 +56,7 @@ in {
-       };
+-    package = mkPackageOption pkgs "unclutter-xfixes" { };
++    package = lib.mkPackageOption pkgs "unclutter-xfixes" { };
  
-       extraPackages = mkOption {
--        type = types.functionTo (types.listOf types.package);
-+        type = lib.types.functionTo (lib.types.listOf lib.types.package);
-         default = self: [];
-         defaultText = literalExpression "self: []";
-         example = literalExpression ''
+-    timeout = mkOption {
++    timeout = lib.mkOption {
+       description = "Number of seconds before the cursor is marked inactive.";
+-      type = types.int;
++      type = lib.types.int;
+       default = 1;
+     };
+ 
+-    threshold = mkOption {
++    threshold = lib.mkOption {
+       description = "Minimum number of pixels considered cursor movement.";
+-      type = types.int;
++      type = lib.types.int;
+       default = 1;
+     };
+ 
+-    extraOptions = mkOption {
++    extraOptions = lib.mkOption {
+       description = "More arguments to pass to the unclutter-xfixes command.";
+-      type = types.listOf types.str;
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       example = [
+         "exclude-root"
+@@ -46,7 +43,7 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.user.services.unclutter-xfixes = {
+       description = "unclutter-xfixes";
+       wantedBy = [ "graphical-session.target" ];
+@@ -55,7 +52,7 @@ in
+         ${cfg.package}/bin/unclutter \
+           --timeout ${toString cfg.timeout} \
+           --jitter ${toString (cfg.threshold - 1)} \
+-          ${concatMapStrings (x: " --" + x) cfg.extraOptions} \
++          ${lib.concatMapStrings (x: " --" + x) cfg.extraOptions} \
+       '';
+       serviceConfig.RestartSec = 3;
+       serviceConfig.Restart = "always";

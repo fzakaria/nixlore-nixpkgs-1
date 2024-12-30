@@ -1,54 +1,194 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "Matei Dibu" <contact@mateidibu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rasdaemon: 0.8.0 -> 0.8.2
-Date: Mon, 30 Dec 2024 12:22:24 +0000
-Message-ID: <369375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rasdaemon: 0.8.0 -> 0.8.2
+Date: Mon, 30 Dec 2024 12:22:25 +0000
+Message-ID: <369375.patch.498c2d6827dd@nixpkgs.nixlore.dev>
+In-Reply-To: <369375@nixpkgs.nixlore.dev>
+References: <369375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375/commits/498c2d6827ddedb75924af2c8d3f077a3bcb3849
 X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update rasdaemon from 0.8.0 to 0.8.2
-
-https://github.com/mchehab/rasdaemon/blob/v0.8.2/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-```shellsession
-$ sudo ./result/bin/ras-mc-ctl --guess-labels 
-memory stick 'DIMM A' is located at 'BANK 0'
-memory stick 'DIMM B' is located at 'BANK 0'
-```
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/rasdaemon.nix             |   2 +-
+ pkgs/by-name/ra/rasdaemon/package.nix | 109 ++++++++++++--------------
+ 2 files changed, 52 insertions(+), 59 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369375
-base-commit: b2af5ff292fe1d418efbc54945a7e774882241d7
+diff --git a/nixos/tests/rasdaemon.nix b/nixos/tests/rasdaemon.nix
+index 7eeb8b0aa6a1..c7b147a1ca52 100644
+--- a/nixos/tests/rasdaemon.nix
++++ b/nixos/tests/rasdaemon.nix
+@@ -29,7 +29,7 @@ import ./make-test-python.nix (
+       machine.wait_for_unit("multi-user.target")
+       # confirm rasdaemon is running and has a valid database
+       # some disk errors detected in qemu for some reason ¯\_(ツ)_/¯
+-      machine.succeed("ras-mc-ctl --errors | tee /dev/stderr | grep -q 'No .* errors.'")
++      machine.wait_until_succeeds("ras-mc-ctl --errors | tee /dev/stderr | grep -q 'No .* errors.'")
+       # confirm the supplied labels text made it into the system
+       machine.succeed("grep -q 'vendor: none' /etc/ras/dimm_labels.d/labels >&2")
+       machine.shutdown()
+diff --git a/pkgs/by-name/ra/rasdaemon/package.nix b/pkgs/by-name/ra/rasdaemon/package.nix
+index 3bf564a6e499..27f80748b727 100644
+--- a/pkgs/by-name/ra/rasdaemon/package.nix
++++ b/pkgs/by-name/ra/rasdaemon/package.nix
+@@ -1,65 +1,56 @@
+ {
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+   autoreconfHook,
+-  pkg-config,
+-  glibcLocales,
+-  kmod,
+-  coreutils,
+-  perl,
+-  dmidecode,
+-  hwdata,
+-  sqlite,
++  fetchFromGitHub,
++  lib,
+   libtraceevent,
+-  fetchpatch,
++  nix-update-script,
+   nixosTests,
++  perl,
++  pkg-config,
++  sqlite,
++  stdenv,
++  # Options
++  enableDmidecode ? stdenv.hostPlatform.isx86_64,
++  dmidecode,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rasdaemon";
+-  version = "0.8.0";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mchehab";
+     repo = "rasdaemon";
+-    rev = "v${version}";
+-    sha256 = "sha256-BX3kc629FOh5cnD6Sa/69wKdhmhT3Rpz5ZvhnD4MclQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-veaqAbSJvoUzkn1OLYY3t3y9Bh8dzuenpLGO2yz/yaM=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # fix #295002 (segfault on AMD), will be in the release after 0.8.0
+-      name = "fix crash on AMD";
+-      url = "https://github.com/mchehab/rasdaemon/commit/f1ea76375281001cdf4a048c1a4a24d86c6fbe48.patch";
+-      hash = "sha256-1VPDTrAsvZGiGbh52EUdG6tYV/n6wUS0mphOSXzran0=";
+-    })
+-  ];
++  strictDeps = true;
++
++  enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+   ];
+ 
+-  buildInputs = [
+-    coreutils
+-    glibcLocales
+-    hwdata
+-    kmod
+-    sqlite
+-    libtraceevent
+-    (perl.withPackages (
+-      ps: with ps; [
+-        DBI
+-        DBDSQLite
+-      ]
+-    ))
+-  ] ++ lib.optionals (!stdenv.hostPlatform.isAarch64) [ dmidecode ];
++  buildInputs =
++    [
++      libtraceevent
++      (perl.withPackages (
++        ps: with ps; [
++          DBDSQLite
++        ]
++      ))
++      sqlite
++    ]
++    ++ lib.optionals enableDmidecode [
++      dmidecode
++    ];
+ 
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+-    "--with-sysconfdefdir=${placeholder "out"}/etc/sysconfig"
+     "--enable-all"
+   ];
+ 
+@@ -83,9 +74,15 @@ stdenv.mkDerivation rec {
+ 
+   # easy way out, ends up installing /nix/store/...rasdaemon/bin in $out
+ 
+-  postConfigure = ''
+-    substituteInPlace Makefile \
+-      --replace '"$(DESTDIR)/etc/ras/dimm_labels.d"' '"$(prefix)/etc/ras/dimm_labels.d"'
++  postPatch = ''
++    patchShebangs contrib/
++  '';
++
++  preConfigure = ''
++    substituteInPlace Makefile.am \
++      --replace-fail '"$(DESTDIR)@sysconfdir@/ras/dimm_labels.d"' '"$(prefix)@sysconfdir@/ras/dimm_labels.d"' \
++      --replace-fail '"$(DESTDIR)@SYSCONFDEFDIR@/rasdaemon"' '"$(prefix)@SYSCONFDEFDIR@/rasdaemon"' \
++      --replace-fail '"$(DESTDIR)@sysconfdir@/ras/triggers' '"$(prefix)@sysconfdir@/ras/triggers'
+   '';
+ 
+   outputs = [
+@@ -100,20 +97,16 @@ stdenv.mkDerivation rec {
+     install -Dm 0755 contrib/edac-tests $inject/bin/edac-tests
+   '';
+ 
+-  postFixup =
+-    ''
+-      # Fix dmidecode and modprobe paths
+-      substituteInPlace $out/bin/ras-mc-ctl \
+-        --replace 'find_prog ("modprobe")  or exit (1)' '"${kmod}/bin/modprobe"'
+-    ''
+-    + lib.optionalString (!stdenv.hostPlatform.isAarch64) ''
+-      substituteInPlace $out/bin/ras-mc-ctl \
+-        --replace 'find_prog ("dmidecode")' '"${dmidecode}/bin/dmidecode"'
+-    '';
++  postFixup = lib.optionalString enableDmidecode ''
++    substituteInPlace $out/bin/ras-mc-ctl \
++      --replace-fail 'find_prog ("dmidecode")' '"${dmidecode}/bin/dmidecode"'
++  '';
+ 
+   passthru.tests = nixosTests.rasdaemon;
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = ''
+       A Reliability, Availability and Serviceability (RAS) logging tool using EDAC kernel tracing events
+     '';
+@@ -125,9 +118,9 @@ stdenv.mkDerivation rec {
+       drivers for other architectures like arm also exists.
+     '';
+     homepage = "https://github.com/mchehab/rasdaemon";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    changelog = "https://github.com/mchehab/rasdaemon/blob/v${version}/ChangeLog";
+-    maintainers = with maintainers; [ evils ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    changelog = "${finalAttrs.meta.homepage}/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ evils ];
+   };
+-}
++})

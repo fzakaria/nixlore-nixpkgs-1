@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-util: init at 4.33.0
-Date: Mon, 30 Dec 2024 08:32:57 +0000
-Message-ID: <362442.c2565170517@nixpkgs.nixlore.dev>
-In-Reply-To: <362442@nixpkgs.nixlore.dev>
-References: <362442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tlp: fix NetworkManager RDW dispatcher script location (again)
+Date: Mon, 30 Dec 2024 09:37:54 +0000
+Message-ID: <362161.r2525377346@nixpkgs.nixlore.dev>
+In-Reply-To: <362161@nixpkgs.nixlore.dev>
+References: <362161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362442#issuecomment-2565170517
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362161#pullrequestreview-2525377346
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5029
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

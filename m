@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-jetpack: init at 2024-04-10
-Date: Mon, 30 Dec 2024 20:29:14 +0000
-Message-ID: <369462.merged.1735590554@nixpkgs.nixlore.dev>
-In-Reply-To: <369462@nixpkgs.nixlore.dev>
-References: <369462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: init
+Date: Mon, 30 Dec 2024 20:31:14 +0000
+Message-ID: <369415.rc1899777569@nixpkgs.nixlore.dev>
+In-Reply-To: <369415.rc1899621941@nixpkgs.nixlore.dev>
+References: <369415@nixpkgs.nixlore.dev> <369415.rc1899621941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369462
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#discussion_r1899777569
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b683cccb3d4126b58d925427703f5ae38208047e.
+> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
+> @@ -0,0 +1,41 @@
+> [...]
+> +        .rstrip()
+> +    )
+> +    return sri
+> +
+> +
+> +def update_plugins():
+> +    data = requests.get("https://plugins.dprint.dev/info.json").json()["latest"]
+> +    with open("plugins.json", "w+", encoding="utf8") as f:
+
+Done, generating the default.nix via update script now.

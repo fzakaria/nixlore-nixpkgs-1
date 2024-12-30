@@ -1,15 +1,16 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hplip
-Date: Mon, 30 Dec 2024 21:23:17 +0000
-Message-ID: <368824.closed.1735593797@nixpkgs.nixlore.dev>
-In-Reply-To: <368824@nixpkgs.nixlore.dev>
-References: <368824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
+Date: Mon, 30 Dec 2024 21:25:43 +0000
+Message-ID: <368631.c2565932527@nixpkgs.nixlore.dev>
+In-Reply-To: <368631@nixpkgs.nixlore.dev>
+References: <368631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368824
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#issuecomment-2565932527
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please drop the unrelated commits
+(Remove the lines when doing rebase -i)

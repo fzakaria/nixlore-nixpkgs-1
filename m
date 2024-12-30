@@ -1,20 +1,33 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ethangillengg" <ethangillengg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bigpemu: init at 1.17
-Date: Mon, 30 Dec 2024 13:08:59 +0000
-Message-ID: <366367.r2525568395@nixpkgs.nixlore.dev>
-In-Reply-To: <366367@nixpkgs.nixlore.dev>
-References: <366367@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: neovim-unwrapped
+Date: Mon, 30 Dec 2024 15:30:25 +0000
+Message-ID: <366245.c2565626968@nixpkgs.nixlore.dev>
+In-Reply-To: <366245@nixpkgs.nixlore.dev>
+References: <366245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366367#pullrequestreview-2525568395
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366245#issuecomment-2565626968
+X-GitHub-Login: ethangillengg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@n8henrie I took a look into this, and I think this may be a result of an overlay recommended for extensions like [`molten-nvim`](https://github.com/benlubas/molten-nvim/blob/main/docs/NixOS.md#vanilla-nixos--lazynvim) or [`image.nvim`](https://github.com/3rd/image.nvim), although they don't seem to recommend using the `version` attribute. Here is what I had in my NixOS config for neovim:
 
-Great work. Thank you!
-![Screenshot_20241230_070714](https://github.com/user-attachments/assets/f9f78de6-63b9-4cf5-901b-3422facbae59)
+```nix
+nixpkgs.overlays = [
+  (_: super: {
+    neovim-custom =
+      pkgs.wrapNeovimUnstable
+      (super.neovim-unwrapped.overrideAttrs (oldAttrs: {
+        version = "master";
+        buildInputs = oldAttrs.buildInputs ++ [super.tree-sitter];
+      }))
+      config;
+  })
+];
+```
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+I just removed the whole overlay (since I don't use the extensions anymore), and that fixed my build.
+
+Maybe just removing the `version` attribute will work too?

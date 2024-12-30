@@ -1,58 +1,69 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.async-cache: refactor
-Date: Mon, 30 Dec 2024 15:24:06 +0000
-Message-ID: <369425.patch.bbb879169e16@nixpkgs.nixlore.dev>
-In-Reply-To: <369425@nixpkgs.nixlore.dev>
-References: <369425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.packagesFromDirectoryRecursive: mark directories with `recurseIntoAttrs`
+Date: Mon, 30 Dec 2024 15:24:32 +0000
+Message-ID: <369421.c2565619858@nixpkgs.nixlore.dev>
+In-Reply-To: <369421@nixpkgs.nixlore.dev>
+References: <369421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369425/commits/bbb879169e16caa9b19f68ff0ae9cc546f5e3ac0
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369421#issuecomment-2565619858
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/async-cache/default.nix      | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/async-cache/default.nix b/pkgs/development/python-modules/async-cache/default.nix
-index d54fb2d48c7a..b6cdfbf3edc7 100644
---- a/pkgs/development/python-modules/async-cache/default.nix
-+++ b/pkgs/development/python-modules/async-cache/default.nix
-@@ -2,11 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "async-cache";
-   version = "1.1.1";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "iamsinghrajat";
-@@ -15,10 +18,16 @@ buildPythonPackage rec {
-     hash = "sha256-AVSdtWPs1c8AE5PNOq+BdXzBXkI0aeFVzxxPl/ATyU0=";
-   };
- 
--  meta = with lib; {
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "cache" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = {
-     description = "Caching solution for asyncio";
-     homepage = "https://github.com/iamsinghrajat/async-cache";
--    license = licenses.mit;
--    maintainers = [ maintainers.lukegb ];
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.lukegb ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369421`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- emacsPackages.manualPackages.structured-haskell-mode
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :x: 1 package failed to build:
+
+- freebsd.ports
+
+  :white_check_mark: 32 packages built:
+
+- emacsPackages.manualPackages.mu4e
+- emacsPackages.manualPackages.notdeft
+- emacsPackages.manualPackages.ott-mode
+- emacsPackages.manualPackages.pod-mode
+- emacsPackages.manualPackages.pod-mode.doc
+- emacsPackages.manualPackages.prisma-mode
+- emacsPackages.manualPackages.prolog-mode
+- emacsPackages.manualPackages.rect-mark
+- emacsPackages.manualPackages.sunrise-commander
+- emacsPackages.manualPackages.sv-kalender
+- emacsPackages.manualPackages.texpresso
+- emacsPackages.manualPackages.tree-sitter-langs
+- emacsPackages.manualPackages.tsc
+- emacsPackages.manualPackages.urweb-mode
+- emacsPackages.manualPackages.voicemacs
+- emacsPackages.manualPackages.wat-mode
+- emacsPackages.manualPackages.xapian-lite
+- emacsPackages.manualPackages.yes-no
+- emacsPackages.manualPackages.youtube-dl
+- emacsPackages.manualPackages.zstd
+- freebsd.boot-install
+- freebsd.freebsdSetupHook
+- freebsd.source
+- freebsd.xargs-j
+- netbsd.netbsdSetupHook
+- netbsd.source
+- nixpkgs-manual
+- openbsd.compat
+- openbsd.compatHook
+- openbsd.make-rules
+- openbsd.openbsdSetupHook
+- openbsd.source

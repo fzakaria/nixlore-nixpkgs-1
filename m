@@ -1,17 +1,19 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygreat: 2024.0.2 -> 2024.0.3
-Date: Sun, 29 Dec 2024 20:50:52 +0000
-Message-ID: <368484.r2525004655@nixpkgs.nixlore.dev>
-In-Reply-To: <368484@nixpkgs.nixlore.dev>
-References: <368484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kddockwidgets: 2.2.0 -> 2.2.1
+Date: Mon, 30 Dec 2024 00:49:44 +0000
+Message-ID: <368482.r2525092739@nixpkgs.nixlore.dev>
+In-Reply-To: <368482@nixpkgs.nixlore.dev>
+References: <368482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368484#pullrequestreview-2525004655
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368482#pullrequestreview-2525092739
+X-GitHub-Login: sledgehammervampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+hotspot works. lgtm.
+
+Reviewed-by: sledgehammervampire <sledgehammervampire@users.noreply.github.com>

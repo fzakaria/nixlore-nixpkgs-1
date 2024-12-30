@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pgpy: fix build
-Date: Mon, 30 Dec 2024 10:30:53 +0000
-Message-ID: <368110.r2525426731@nixpkgs.nixlore.dev>
-In-Reply-To: <368110@nixpkgs.nixlore.dev>
-References: <368110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.modernx-zydezu: 0.3.8 -> 0.3.9
+Date: Mon, 30 Dec 2024 11:13:47 +0000
+Message-ID: <368303.merged.1735557227@nixpkgs.nixlore.dev>
+In-Reply-To: <368303@nixpkgs.nixlore.dev>
+References: <368303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368110#pullrequestreview-2525426731
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368303
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as abf2406d9ac73df66509174cdb3ddf06dfe9a010.

@@ -1,54 +1,62 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] k2pdfopt: disable tesseract support
-Date: Mon, 30 Dec 2024 11:45:11 +0000
-Message-ID: <369368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] k2pdfopt: disable tesseract
+Date: Mon, 30 Dec 2024 11:45:12 +0000
+Message-ID: <369368.patch.899ee6ec3d77@nixpkgs.nixlore.dev>
+In-Reply-To: <369368@nixpkgs.nixlore.dev>
+References: <369368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369368/commits/899ee6ec3d77d505405012ec588e8ecc1cec1a01
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **k2pdfopt: disable tesseract-support**
-fixes: #368349
-
-Turns out k2pdfopt is quite broken. I've tried to get tesseract to work, but couldn't figure it out. This is now in line
-with arch and debian, both of which also disable support for it.
-Doesn't inspire confidence that no ones able to get the compile to work, but the precompiled binaries work.
-Debian contains another 9 patches for various things, most of which im not sure if we need or not, so I've excluded them for
-now.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/k2/k2pdfopt/package.nix | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369368
-base-commit: 089f146df584652ee1e6cf154432208035380adb
+diff --git a/pkgs/by-name/k2/k2pdfopt/package.nix b/pkgs/by-name/k2/k2pdfopt/package.nix
+index a7da6638c61b..8f1e5b64e9bd 100644
+--- a/pkgs/by-name/k2/k2pdfopt/package.nix
++++ b/pkgs/by-name/k2/k2pdfopt/package.nix
+@@ -21,12 +21,15 @@
+   mupdf,
+   enableDJVU ? true,
+   djvulibre,
+-  enableGOCR ? false,
+-  gocr, # Disabled by default due to crashes
+-  enableTesseract ? true,
++  enableGOCR ? false, # Disabled by default due to crashes
++  gocr,
++  # Tesseract support is currently broken
++  # See: https://github.com/NixOS/nixpkgs/issues/368349
++  enableTesseract ? false,
+   leptonica,
+   tesseract5,
+   opencl-headers,
++  fetchDebianPatch,
+ }:
+ 
+ # k2pdfopt is a pain to package. It requires modified versions of mupdf,
+@@ -88,6 +91,20 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./0001-Fix-CMakeLists.patch
++    (fetchDebianPatch {
++      inherit pname;
++      version = "${version}+ds";
++      debianRevision = "3.1";
++      patch = "0007-k2pdfoptlib-k2ocr.c-conditionally-enable-tesseract-r.patch";
++      hash = "sha256-uJ9Gpyq64n/HKqo0hkQ2dnkSLCKNN4DedItPGzHfqR8=";
++    })
++    (fetchDebianPatch {
++      inherit pname;
++      version = "${version}+ds";
++      debianRevision = "3.1";
++      patch = "0009-willuslib-CMakeLists.txt-conditionally-add-source-fi.patch";
++      hash = "sha256-cBSlcuhsw4YgAJtBJkKLW6u8tK5gFwWw7pZEJzVMJDE=";
++    })
+   ];
+ 
+   postPatch = ''

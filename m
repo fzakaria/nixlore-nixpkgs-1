@@ -1,71 +1,85 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/25] python312Packages.zope-deferredimport: refactor
-Date: Mon, 30 Dec 2024 09:22:58 +0000
-Message-ID: <369331.patch.35156fa65ca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/25] python312Packages.zope-lifecycleevent: refactor
+Date: Mon, 30 Dec 2024 09:22:59 +0000
+Message-ID: <369331.patch.b8bcb1f21f38@nixpkgs.nixlore.dev>
 In-Reply-To: <369331@nixpkgs.nixlore.dev>
 References: <369331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/35156fa65ca7e08833103e6c8cf207cd08e90ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/b8bcb1f21f387a76bce6885f737cb033b3ae36e1
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../zope-deferredimport/default.nix           | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../zope-lifecycleevent/default.nix           | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-deferredimport/default.nix b/pkgs/development/python-modules/zope-deferredimport/default.nix
-index 7cc6f18d5e3d..7f79f55b32b9 100644
---- a/pkgs/development/python-modules/zope-deferredimport/default.nix
-+++ b/pkgs/development/python-modules/zope-deferredimport/default.nix
-@@ -2,14 +2,15 @@
+diff --git a/pkgs/development/python-modules/zope-lifecycleevent/default.nix b/pkgs/development/python-modules/zope-lifecycleevent/default.nix
+index 03f1a5cf111e..05c8fc237b97 100644
+--- a/pkgs/development/python-modules/zope-lifecycleevent/default.nix
++++ b/pkgs/development/python-modules/zope-lifecycleevent/default.nix
+@@ -2,10 +2,12 @@
    lib,
    buildPythonPackage,
    fetchPypi,
-+  setuptools,
-   zope-proxy,
--  zope-testrunner,
+-  pythonOlder,
+   setuptools,
+   zope-event,
+   zope-interface,
 +  unittestCheckHook,
++  zope-component,
++  zope-testing,
  }:
  
  buildPythonPackage rec {
-   pname = "zope-deferredimport";
+@@ -13,34 +15,39 @@ buildPythonPackage rec {
    version = "5.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
-     pname = "zope.deferredimport";
-@@ -17,19 +18,22 @@ buildPythonPackage rec {
-     hash = "sha256-Orvw4YwfF2WRTs0dQbVJ5NBFshso5AZfsMHeCtc2ssM=";
+     pname = "zope.lifecycleevent";
+     inherit version;
+     hash = "sha256-6tP7SW52FPm1adFtrUt4BSsKwhh1utjWbKNQNS2bb50=";
    };
  
--  propagatedBuildInputs = [ zope-proxy ];
+-  nativeBuildInputs = [ setuptools ];
 +  build-system = [ setuptools ];
  
--  nativeCheckInputs = [ zope-testrunner ];
-+  dependencies = [ zope-proxy ];
+-  propagatedBuildInputs = [
++  dependencies = [
+     zope-event
+     zope-interface
+   ];
  
--  checkPhase = ''
--    zope-testrunner --test-path=src []
--  '';
-+  pythonImportsCheck = [ "zope.deferredimport" ];
- 
+-  # namespace colides with local directory
 -  doCheck = false;
-+  nativeCheckInputs = [ unittestCheckHook ];
+-
+   pythonImportsCheck = [
+     "zope.lifecycleevent"
+     "zope.interface"
+   ];
  
 -  meta = with lib; {
-+  unittestFlagsArray = [ "src/zope/deferredimport" ];
++  nativeCheckInputs = [
++    unittestCheckHook
++    zope-component
++    zope-testing
++  ];
++
++  unittestFlagsArray = [ "src/zope/lifecycleevent" ];
 +
 +  pythonNamespaces = [ "zope" ];
 +
 +  meta = {
-     description = "Allows you to perform imports names that will only be resolved when used in the code";
-     homepage = "https://github.com/zopefoundation/zope.deferredimport";
+     homepage = "https://github.com/zopefoundation/zope.lifecycleevent";
+     description = "Object life-cycle events";
+     changelog = "https://github.com/zopefoundation/zope.lifecycleevent/blob/${version}/CHANGES.rst";
 -    license = licenses.zpl21;
-+    changelog = "https://github.com/zopefoundation/zope.deferredimport/blob/${version}/CHANGES.rst";
 +    license = lib.licenses.zpl21;
+     maintainers = [ ];
    };
  }

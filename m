@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] pnpm_9: 9.15.1 -> 9.15.2
-Date: Mon, 30 Dec 2024 18:44:38 +0000
-Message-ID: <369468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm_9: 9.15.1 -> 9.15.2
+Date: Mon, 30 Dec 2024 18:44:39 +0000
+Message-ID: <369468.patch.955085826a58@nixpkgs.nixlore.dev>
+In-Reply-To: <369468@nixpkgs.nixlore.dev>
+References: <369468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369468/commits/955085826a58a9f1e9a32af96843e311cb025deb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #368577.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit dfe69c5a3337ed785f6d4980e86244956d54ce69)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/369468
-base-commit: 66c3ae5ef428c7098cb5746f7e5ef3fb736015dd
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 64113a058430..c520f9946b80 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -12,8 +12,8 @@ let
+       hash = "sha256-2qJ6C1QbxjUyP/lsLe2ZVGf/n+bWn/ZwIVWKqa2dzDY=";
+     };
+     "9" = {
+-      version = "9.15.1";
+-      hash = "sha256-nlNOcK/vBjdPYSa0S9pXYJRxNc4WowrvEBDpZft+Pj4=";
++      version = "9.15.2";
++      hash = "sha256-AiMJuzE1kUK2W/qIngQG0u69Ws//ykfmlErPKdnWpms=";
+     };
+   };
+ 

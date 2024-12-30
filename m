@@ -1,19 +1,34 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: Fix cross compilation
-Date: Mon, 30 Dec 2024 20:17:07 +0000
-Message-ID: <369470.r2525951422@nixpkgs.nixlore.dev>
-In-Reply-To: <369470@nixpkgs.nixlore.dev>
-References: <369470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rasdaemon: 0.8.0 -> 0.8.2
+Date: Mon, 30 Dec 2024 20:17:23 +0000
+Message-ID: <369375.c2565880711@nixpkgs.nixlore.dev>
+In-Reply-To: <369375@nixpkgs.nixlore.dev>
+References: <369375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369470#pullrequestreview-2525951422
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375#issuecomment-2565880711
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-builds and works for me on x86_64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Command: `nixpkgs-review pr 369375`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- rasdaemon
+- rasdaemon.dev
+- rasdaemon.inject
+- rasdaemon.man

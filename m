@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pds: init at 0.4.74, nixos/pds: init
-Date: Mon, 23 Dec 2024 02:11:09 +0000
-Message-ID: <350645.rc1895160717@nixpkgs.nixlore.dev>
-In-Reply-To: <350645.patch.6091da47e56b@nixpkgs.nixlore.dev>
-References: <350645@nixpkgs.nixlore.dev> <350645.patch.6091da47e56b@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 19:52:13 +0000
+Message-ID: <350645.rc1899760633@nixpkgs.nixlore.dev>
+In-Reply-To: <350645.rc1895158877@nixpkgs.nixlore.dev>
+References: <350645@nixpkgs.nixlore.dev> <350645.rc1895158877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645#discussion_r1895160717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645#discussion_r1899760633
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,232 @@
 > [...]
 > +
-> +        Use it to set values of `PDS_JWT_SECRET`, `PDS_ADMIN_PASSWORD`,
-> +        and `PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX` secrets.
-> +        You can generate initial values with
-> +        ```
-> +        nix-build -A pds.passthru.generateSecrets
-> +        ./result/bin/generate-pds-secrets > secrets.env
-> +        ```
+> +  pdsadminWrapper =
+> +    let
+> +      cfgSystemd = config.systemd.services.pds.serviceConfig;
+> +    in
+> +    pkgs.writeShellScriptBin "pdsadmin" ''
+> +      DUMMY_PDS_ENV_FILE="$(mktemp)"
+> +      trap 'rm -f "$DUMMY_PDS_ENV_FILE"' EXIT
 
-Why not just write the commands here to execute? that would be way more transparent and easier to set up. Also right now those commands assume that you have a local nixpkgs checkout which is IMO not acceptable.
+Cause the script tries to `source` it and it almost always does not exist (the default is `/pds/pds.env` which looks docker-ish) but even if it does we still want to use our variables instead
+https://github.com/bluesky-social/pds/blob/main/pdsadmin/account.sh#L6-L7

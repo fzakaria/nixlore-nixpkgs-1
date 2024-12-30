@@ -1,15 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: use tag in src, do not use src in other places
-Date: Mon, 30 Dec 2024 20:52:00 +0000
-Message-ID: <368244.merged.1735591920@nixpkgs.nixlore.dev>
-In-Reply-To: <368244@nixpkgs.nixlore.dev>
-References: <368244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.qbittorrent-api: 2024.11.70 -> 2024.12.71
+Date: Mon, 30 Dec 2024 21:18:26 +0000
+Message-ID: <368252.r2525996260@nixpkgs.nixlore.dev>
+In-Reply-To: <368252@nixpkgs.nixlore.dev>
+References: <368252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368252#pullrequestreview-2525996260
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab07810c9098f142e8c49a86e933e659c524038c.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

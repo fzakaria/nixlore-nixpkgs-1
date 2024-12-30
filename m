@@ -1,34 +1,49 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Mon, 30 Dec 2024 17:57:18 +0000
-Message-ID: <344300.c2565767920@nixpkgs.nixlore.dev>
-In-Reply-To: <344300@nixpkgs.nixlore.dev>
-References: <344300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mysql-workbench: fix build, modernize and clean up deps
+Date: Mon, 30 Dec 2024 18:22:39 +0000
+Message-ID: <344547.rc1899719232@nixpkgs.nixlore.dev>
+In-Reply-To: <344547.patch.37cbc94dc6a0@nixpkgs.nixlore.dev>
+References: <344547@nixpkgs.nixlore.dev> <344547.patch.37cbc94dc6a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#issuecomment-2565767920
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344547#discussion_r1899719232
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is worth adding to this PR (or future wiki entry), but I was already using NixOS's PostgreSQL database, so I didn't have to move it around, just to change the paths in the data.
-Instead of using `sed`, I simply used `regexp_replace` directly in PostgreSQL (my library is at `/persist/immich`):
+> diff --git a/pkgs/by-name/my/mysql-workbench/package.nix b/pkgs/by-name/my/mysql-workbench/package.nix
+> @@ -3,49 +3,52 @@
+> [...]
+> -  inherit (python3.pkgs) paramiko pycairo pyodbc;
+> +  # for some reason the package doesn't build with swig 4.3.0
+> +  swig_4_2 = swig.overrideAttrs (prevAttrs: {
+> +    version = "4.2.1";
+> +    src = prevAttrs.src.overrideAttrs {
+> +      outputHash = "sha256-VlUsiRZLScmbC7hZDzKqUr9481YXVwo0eXT/jy6Fda8=";
+> +    };
+> +  });
 
-```sql
-START TRANSACTION;
+eval doesn't like this 
 
-UPDATE "asset_files" SET "path" = regexp_replace("path", '^upload/', '/persist/immich/');
-UPDATE "assets" SET "originalPath" = regexp_replace("originalPath", '^upload/', '/persist/immich/');
-UPDATE "assets" SET "encodedVideoPath" = regexp_replace("encodedVideoPath", '^upload/', '/persist/immich/');
-UPDATE "assets" SET "sidecarPath" = regexp_replace("sidecarPath", '^upload/', '/persist/immich/');
-UPDATE "move_history" SET "oldPath" = regexp_replace("oldPath", '^upload/', '/persist/immich/');
-UPDATE "move_history" SET "newPath" = regexp_replace("newPath", '^upload/', '/persist/immich/');
-UPDATE "person" SET "thumbnailPath" = regexp_replace("thumbnailPath", '^upload/', '/persist/immich/');
-UPDATE "users" SET "profileImagePath" = regexp_replace("profileImagePath", '^upload/', '/persist/immich/');
+```bash
+… while evaluating the attribute 'changelog'
+         at /home/khaneliman/.local/cache/nixpkgs-review/pr-344547-1/nixpkgs/pkgs/by-name/sw/swig/package.nix:44:5:
+           43|   meta = {
+           44|     changelog = "https://github.com/swig/swig/blob/${finalAttrs.src.rev}/CHANGES.current";
+             |     ^
+           45|     description = "Interface compiler that connects C/C++ code to higher-level languages";
 
-COMMIT;
-```
+       … while evaluating the attribute 'src.rev'
+         at /home/khaneliman/.local/cache/nixpkgs-review/pr-344547-1/nixpkgs/pkgs/by-name/my/mysql-workbench/package.nix:44:5:
+           43|     version = "4.2.1";
+           44|     src = prevAttrs.src.overrideAttrs {
+             |     ^
+           45|       outputHash = "sha256-VlUsiRZLScmbC7hZDzKqUr9481YXVwo0eXT/jy6Fda8=";
 
-Either way, just wanted to leave this as a comment in case someone stumbles upon it.
-Thank you so much for the migration guide, which helped a lot despite my setup being different!
+       error: attribute 'rev' missing
+       at /home/khaneliman/.local/cache/nixpkgs-review/pr-344547-1/nixpkgs/pkgs/by-name/sw/swig/package.nix:44:54:
+           43|   meta = {
+           44|     changelog = "https://github.com/swig/swig/blob/${finalAttrs.src.rev}/CHANGES.current";
+             |                                                      ^
+           45|     description = "Interface compiler that connects C/C++ code to higher-level languages";

@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ChandlerSwift" <ChandlerSwift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pysaml2
-Date: Mon, 30 Dec 2024 14:32:08 +0000
-Message-ID: <368891.closed.1735569128@nixpkgs.nixlore.dev>
-In-Reply-To: <368891@nixpkgs.nixlore.dev>
-References: <368891@nixpkgs.nixlore.dev>
+Subject: Re: Package request: owntracks-recorder
+Date: Mon, 30 Dec 2024 14:33:53 +0000
+Message-ID: <368984.c2565559705@nixpkgs.nixlore.dev>
+In-Reply-To: <368984@nixpkgs.nixlore.dev>
+References: <368984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368891
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368984#issuecomment-2565559705
+X-GitHub-Login: ChandlerSwift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Hm, sure is! Not sure how I missed that. Thanks!

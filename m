@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/50] nixos/services.xserver.windowManager.clfswm: remove `with lib;`
+Subject: [PATCH 36/49] nixos/boot.loader.external: remove `with lib;`
 Date: Mon, 30 Dec 2024 15:16:17 +0000
-Message-ID: <369419.patch.7ed890b292df@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420.patch.10484a749c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <369420@nixpkgs.nixlore.dev>
+References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/7ed890b292df9e94df189dedaf23512d2d6e62fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/10484a749c6f06818ed9befa022f1910b0436579
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/window-managers/clfswm.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../system/boot/loader/external/external.nix  | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/x11/window-managers/clfswm.nix b/nixos/modules/services/x11/window-managers/clfswm.nix
-index b50b60849495..03eaf6e4911e 100644
---- a/nixos/modules/services/x11/window-managers/clfswm.nix
-+++ b/nixos/modules/services/x11/window-managers/clfswm.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/system/boot/loader/external/external.nix b/nixos/modules/system/boot/loader/external/external.nix
+index f159aa498f87..a3e21b1be5c2 100644
+--- a/nixos/modules/system/boot/loader/external/external.nix
++++ b/nixos/modules/system/boot/loader/external/external.nix
+@@ -4,15 +4,12 @@
    pkgs,
    ...
  }:
@@ -28,23 +28,42 @@ index b50b60849495..03eaf6e4911e 100644
 -with lib;
 -
  let
-   cfg = config.services.xserver.windowManager.clfswm;
+   cfg = config.boot.loader.external;
  in
-@@ -14,13 +11,13 @@ in
  {
-   options = {
-     services.xserver.windowManager.clfswm = {
--      enable = mkEnableOption "clfswm";
--      package = mkPackageOption pkgs [ "sbclPackages" "clfswm" ] { };
-+      enable = lib.mkEnableOption "clfswm";
-+      package = lib.mkPackageOption pkgs [ "sbclPackages" "clfswm" ] { };
+   meta = {
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       cole-h
+       grahamc
+       raitobezarius
+@@ -21,10 +18,10 @@ in
+   };
+ 
+   options.boot.loader.external = {
+-    enable = mkEnableOption "using an external tool to install your bootloader";
++    enable = lib.mkEnableOption "using an external tool to install your bootloader";
+ 
+-    installHook = mkOption {
+-      type = with types; path;
++    installHook = lib.mkOption {
++      type = with lib.types; path;
+       description = ''
+         The full path to a program of your choosing which performs the bootloader installation process.
+ 
+@@ -33,11 +30,11 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
--    services.xserver.windowManager.session = singleton {
 +  config = lib.mkIf cfg.enable {
-+    services.xserver.windowManager.session = lib.singleton {
-       name = "clfswm";
-       start = ''
-         ${cfg.package}/bin/clfswm &
+     boot.loader = {
+-      grub.enable = mkDefault false;
+-      systemd-boot.enable = mkDefault false;
+-      supportsInitrdSecrets = mkDefault false;
++      grub.enable = lib.mkDefault false;
++      systemd-boot.enable = lib.mkDefault false;
++      supportsInitrdSecrets = lib.mkDefault false;
+     };
+ 
+     system.build.installBootLoader = cfg.installHook;

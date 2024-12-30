@@ -1,42 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SZanko" <SZanko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.keras: disable failing test
-Date: Mon, 30 Dec 2024 00:03:11 +0000
-Message-ID: <369263.patch.2a676fc43ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <369263@nixpkgs.nixlore.dev>
-References: <369263@nixpkgs.nixlore.dev>
+Subject: NixOS 24.11 Modrinth seq fault
+Date: Mon, 30 Dec 2024 00:04:36 +0000
+Message-ID: <369264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369263/commits/2a676fc43ecb869cc2903e2d6939f7e88d7e4cd9
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369264
+X-GitHub-Login: SZanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/keras/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Describe the bug
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index d33143d829d5..f35ff2252362 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "keras-team";
-     repo = "keras";
--    rev = "refs/tags/v${version}";
-+    tag = "v${version}";
-     hash = "sha256-qidY1OmlOYPKVoxryx1bEukA7IS6rPV4jqlnuf3y39w=";
-   };
- 
-@@ -86,6 +86,10 @@ buildPythonPackage rec {
- 
-       # TypeError: this __dict__ descriptor does not support '_DictWrapper' objects
-       "test_reloading_default_saved_model"
-+
-+      # ValueError: The truth value of an empty array is ambiguous.
-+      # Use `array.size > 0` to check that an array is not empty.
-+      "test_min_max_norm"
-     ]
-     ++ lib.optionals stdenv.isDarwin [
-       # AttributeError: module 'numpy' has no attribute 'float128'. Did you mean: 'float16'?
+When I try to execute Modrinth it crashes with an seq fault 
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1.  `NIXPKGS_ALLOW_UNFREE=1 nix-shell -p --impure modrinth-app`
+2.  `ModrinthApp`
+3.  Segmentation fault (memory dump written)
+
+## Expected behavior
+
+Launches Modrinth without crashing
+
+
+## Metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.67, NixOS, 24.11 (Vicuna), 24.11.20241227.d49da4c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/salp9r9j3pj9cwqf06wchs16hy8g882k-source`
+
+## Notify maintainers
+
+
+@getchoo 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369264

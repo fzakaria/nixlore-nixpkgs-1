@@ -1,56 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/47] haskellPackages.xz: make sure we are using pkgs.xz, allow tasty 1.4
-Date: Mon, 30 Dec 2024 12:10:59 +0000
-Message-ID: <369373.patch.31aab29bd858@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/47] haskellPackages.pfile: allow hspec == 2.11.*
+Date: Mon, 30 Dec 2024 12:11:00 +0000
+Message-ID: <369373.patch.c7a72e43b316@nixpkgs.nixlore.dev>
 In-Reply-To: <369373@nixpkgs.nixlore.dev>
 References: <369373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369373/commits/31aab29bd8581757f053a94937ce0c463c52e723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369373/commits/c7a72e43b3167d7b96d72167a12160cdf24e943a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lzma-static is deprecated in favor of xz which can finally be built
-against the system library instead of vendoring and statically linking
-xz in the Hackage package.
-
-I've set all packages that vendor lzma somehow related to these packages
-to dontDistribute since we don't really want to redistribute potentially
-outdated versions of xz (maybe we should mark these as broken,
-actually).
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- pkgs/development/haskell-modules/configuration-nix.nix    | 6 ++++++
- 2 files changed, 7 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6ccf2a90537b..2f2c85b0092e 100644
+index 2f2c85b0092e..4f9743c035ef 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2150,6 +2150,7 @@ self: super: {
-   # 2021-04-16: too strict bounds on QuickCheck and tasty
-   # https://github.com/hasufell/lzma-static/issues/1
-   lzma-static = doJailbreak super.lzma-static;
-+  xz = doJailbreak super.xz;
+@@ -487,6 +487,10 @@ self: super: {
+   # https://github.com/awakesecurity/nix-graph/issues/5
+   nix-graph = doJailbreak super.nix-graph;
  
-   # Too strict version bounds on base:
-   # https://github.com/obsidiansystems/database-id/issues/1
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a553c8297d13..251cf08b0021 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1438,6 +1438,12 @@ self: super: builtins.intersectAttrs super {
-   # Disable checks to break dependency loop with SCalendar
-   scalendar = dontCheck super.scalendar;
- 
-+  # Make sure we build xz against nixpkgs' xz package instead of
-+  # Hackage repackaging of the upstream sources.
-+  xz = enableCabalFlag "system-xz" super.xz;
-+  xz-clib = dontDistribute super.xz-clib;
-+  lzma-static = dontDistribute super.lzma-static; # deprecated
++  # Too strict bounds on hspec
++  # https://github.com/illia-shkroba/pfile/issues/2
++  pfile = doJailbreak super.pfile;
 +
-   halide-haskell = super.halide-haskell.override { Halide = pkgs.halide; };
- 
-   feedback = self.generateOptparseApplicativeCompletions [ "feedback" ]
+   # Manually maintained
+   cachix-api = overrideCabal (drv: {
+     version = "1.7.5";

@@ -1,19 +1,31 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "shimunn" <shimunn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voicevox: 0.20.0 -> 0.22.3; voicevox-engine: 0.20.0 -> 0.22.2; voicevox-core: 0.15.4 -> 0.15.7
-Date: Mon, 30 Dec 2024 01:03:33 +0000
-Message-ID: <367083.r2525095235@nixpkgs.nixlore.dev>
-In-Reply-To: <367083@nixpkgs.nixlore.dev>
-References: <367083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bmputil: init at 0.1.3
+Date: Mon, 30 Dec 2024 07:39:25 +0000
+Message-ID: <367176.rc1899341721@nixpkgs.nixlore.dev>
+In-Reply-To: <367176.rc1899177076@nixpkgs.nixlore.dev>
+References: <367176@nixpkgs.nixlore.dev> <367176.rc1899177076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367083#pullrequestreview-2525095235
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#discussion_r1899341721
+X-GitHub-Login: shimunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bm/bmputil/package.nix b/pkgs/by-name/bm/bmputil/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "bmputil";
+> +  version = "0.1.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "blackmagic-debug";
+> +    repo = "bmputil";
+> +    rev = "v${version}";
 
-Alright. This LGTM, then.
+`tag` is not an valid argument, `rev` is required:
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+```
+error: function 'anonymous lambda' called without required argument 'rev'
+```

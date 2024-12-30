@@ -1,25 +1,25 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/49] nixos/boot.loader.generationsDir: remove `with lib;`
-Date: Mon, 30 Dec 2024 15:16:18 +0000
-Message-ID: <369420.patch.ad71aca81316@nixpkgs.nixlore.dev>
-In-Reply-To: <369420@nixpkgs.nixlore.dev>
-References: <369420@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/50] nixos/services.xserver.windowManager.dwm: remove `with lib;`
+Date: Mon, 30 Dec 2024 15:16:19 +0000
+Message-ID: <369419.patch.01cb6f9822ad@nixpkgs.nixlore.dev>
+In-Reply-To: <369419@nixpkgs.nixlore.dev>
+References: <369419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/ad71aca81316183555d9452db0efd632d4b2504c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/01cb6f9822ad4c24bc380ff364651d6a2810ccea
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../boot/loader/generations-dir/generations-dir.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ nixos/modules/services/x11/window-managers/dwm.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
-index 397326899d8d..aa066825c700 100644
---- a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
-+++ b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
+diff --git a/nixos/modules/services/x11/window-managers/dwm.nix b/nixos/modules/services/x11/window-managers/dwm.nix
+index c81a834a0679..1ee79a94016d 100644
+--- a/nixos/modules/services/x11/window-managers/dwm.nix
++++ b/nixos/modules/services/x11/window-managers/dwm.nix
 @@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
@@ -27,37 +27,27 @@ index 397326899d8d..aa066825c700 100644
 -
  let
  
-   generationsDirBuilder = pkgs.substituteAll {
-@@ -19,9 +16,9 @@ in
+   cfg = config.services.xserver.windowManager.dwm;
+@@ -14,8 +11,8 @@ in
  
-     boot.loader.generationsDir = {
+   options = {
+     services.xserver.windowManager.dwm = {
+-      enable = mkEnableOption "dwm";
+-      package = mkPackageOption pkgs "dwm" {
++      enable = lib.mkEnableOption "dwm";
++      package = lib.mkPackageOption pkgs "dwm" {
+         example = ''
+           pkgs.dwm.overrideAttrs (oldAttrs: rec {
+             patches = [
+@@ -33,9 +30,9 @@ in
  
--      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = ''
-           Whether to create symlinks to the system generations under
-           `/boot`.  When enabled,
-@@ -38,9 +35,9 @@ in
-         '';
-       };
+   ###### implementation
  
--      copyKernels = mkOption {
-+      copyKernels = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = ''
-           Whether to copy the necessary boot files into /boot, so
-           /nix/store is not needed by the boot loader.
-@@ -52,7 +49,7 @@ in
-   };
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
- 
--  config = mkIf config.boot.loader.generationsDir.enable {
-+  config = lib.mkIf config.boot.loader.generationsDir.enable {
- 
-     system.build.installBootLoader = generationsDirBuilder;
-     system.boot.loader.id = "generationsDir";
+-    services.xserver.windowManager.session = singleton
++    services.xserver.windowManager.session = lib.singleton
+       { name = "dwm";
+         start =
+           ''

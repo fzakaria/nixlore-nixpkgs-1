@@ -1,99 +1,93 @@
 From: "Spencer Pogorzelski" <34356756+spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.ghidra-bridge: init at 1.0.0
-Date: Mon, 30 Dec 2024 05:26:46 +0000
-Message-ID: <369305.patch.05b4079354af@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.libbs: init at 2.8.0
+Date: Mon, 30 Dec 2024 05:26:47 +0000
+Message-ID: <369305.patch.9721e398a4ba@nixpkgs.nixlore.dev>
 In-Reply-To: <369305@nixpkgs.nixlore.dev>
 References: <369305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369305/commits/05b4079354af2f7ab12297d51716809a30bbd6f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369305/commits/9721e398a4bab2224b54c7895f73f66a38877483
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ghidra-bridge/default.nix  | 39 +++++++++++++++++++
- .../ghidra-bridge/no-invoke-git.patch         | 13 +++++++
+ .../python-modules/libbs/default.nix          | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/ghidra-bridge/default.nix
- create mode 100644 pkgs/development/python-modules/ghidra-bridge/no-invoke-git.patch
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libbs/default.nix
 
-diff --git a/pkgs/development/python-modules/ghidra-bridge/default.nix b/pkgs/development/python-modules/ghidra-bridge/default.nix
+diff --git a/pkgs/development/python-modules/libbs/default.nix b/pkgs/development/python-modules/libbs/default.nix
 new file mode 100644
-index 000000000000..22683a46f6fc
+index 000000000000..a31af467594b
 --- /dev/null
-+++ b/pkgs/development/python-modules/ghidra-bridge/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/libbs/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  filelock,
++  ghidra-bridge,
 +  jfx-bridge,
++  platformdirs,
++  prompt-toolkit,
++  psutil,
++  pycparser,
++  pyhidra,
 +  setuptools,
++  toml,
++  tqdm,
 +  wheel,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ghidra-bridge";
-+  version = "1.0.0";
++  pname = "libbs";
++  version = "2.8.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "justfoxing";
-+    repo = "ghidra_bridge";
-+    tag = version;
-+    hash = "sha256-VcAl1tamsuHvZRtBP0+DCl2A9d7E6aoj2AbJhEcBNMM=";
++    owner = "binsync";
++    repo = "libbs";
++    tag = "v${version}";
++    hash = "sha256-YCLl5e/ecZQ6MZwQ9FRDtBHLwG5DltYSaH5q4Xy5D0M=";
 +  };
-+
-+  patches = [ ./no-invoke-git.patch ];
-+  postPatch = ''
-+    substituteInPlace ./setup.py --subst-var-by version ${version}
-+  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ jfx-bridge ];
++  dependencies = [
++    toml
++    pycparser
++    prompt-toolkit
++    tqdm
++    jfx-bridge
++    ghidra-bridge
++    psutil
++    pyhidra
++    platformdirs
++    filelock
++  ];
 +
-+  pythonImportsCheck = [ "ghidra_bridge" ];
++  pythonImportsCheck = [ "libbs" ];
 +
 +  meta = {
-+    description = "Python 3 bridge to Ghidra's Python scripting";
-+    homepage = "https://github.com/justfoxing/ghidra_bridge";
-+    license = lib.licenses.mit;
++    description = "Library for writing plugins in any decompiler: includes API lifting, common data formatting, and GUI abstraction";
++    homepage = "https://github.com/binsync/libbs";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ scoder12 ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/ghidra-bridge/no-invoke-git.patch b/pkgs/development/python-modules/ghidra-bridge/no-invoke-git.patch
-new file mode 100644
-index 000000000000..f82ebccde6ea
---- /dev/null
-+++ b/pkgs/development/python-modules/ghidra-bridge/no-invoke-git.patch
-@@ -0,0 +1,13 @@
-+diff --git a/setup.py b/setup.py
-+index 9a2abe0..75ce109 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -6,7 +6,7 @@ with open("README.md", "r") as fh:
-+ 
-+ # determine the version, then write it out into the bridge.py file
-+ version = (
-+-    subprocess.check_output("git describe --tags", shell=True).decode("utf-8").strip()
-++    "@version@"
-+ )
-+ # check if this is a non-tag release and remark it as a dev release
-+ if "-" in version:
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 023fef810a76..63222e374f80 100644
+index 63222e374f80..62393d21b25d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5371,6 +5371,8 @@ self: super: with self; {
+@@ -7448,6 +7448,8 @@ self: super: with self; {
  
-   ghdiff = callPackage ../development/python-modules/ghdiff { };
+   libagent = callPackage ../development/python-modules/libagent { };
  
-+  ghidra-bridge = callPackage ../development/python-modules/ghidra-bridge { };
++  libbs = callPackage ../development/python-modules/libbs { };
 +
-   ghome-foyer-api = callPackage ../development/python-modules/ghome-foyer-api { };
+   pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
  
-   ghp-import = callPackage ../development/python-modules/ghp-import { };
+   lib4sbom = callPackage ../development/python-modules/lib4sbom { };

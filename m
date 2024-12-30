@@ -1,23 +1,47 @@
-From: "ismell" <ismell@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opendkim: Create 2048 bit keys be default
-Date: Mon, 30 Dec 2024 21:47:18 +0000
-Message-ID: <369502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustpython: move to by-name; improve derivation
+Date: Mon, 30 Dec 2024 21:55:13 +0000
+Message-ID: <369498.c2565952094@nixpkgs.nixlore.dev>
+In-Reply-To: <369498@nixpkgs.nixlore.dev>
+References: <369498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369502
-X-GitHub-Login: ismell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369498#issuecomment-2565952094
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The opendkim package will create a default key if one is not found:
-https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/services/mail/opendkim.nix#L136
+## `nixpkgs-review` result
 
-We should pass in the `-b 2028` argument to generate more secure keys by default.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-See https://sendgrid.com/en-us/blog/2048-bit-dkim-keys for the recommendation.
-
-We could also make the key length configurable if we thought it was necessary.
+Command: `nixpkgs-review pr 369498`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369502
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustpython
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustpython
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rustpython
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rustpython

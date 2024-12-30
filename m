@@ -1,26 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.periodiq: 0.12.1 -> 0.13.0
-Date: Mon, 30 Dec 2024 20:53:50 +0000
-Message-ID: <369382.r2525973241@nixpkgs.nixlore.dev>
-In-Reply-To: <369382@nixpkgs.nixlore.dev>
-References: <369382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/matter-server: allow AF_UNIX sockets for dbus connections
+Date: Mon, 30 Dec 2024 20:53:55 +0000
+Message-ID: <369485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369382#pullrequestreview-2525973241
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-24.11`, triggered by a label in #369203.
 
-- Rename the commit to `python3Packages.periodiq: 0.12.1 -> 0.13.0`
-- Add
-```nix
-  nativeCheckInputs = [
-    pytestCheckHook
-    pytest-mock
-    versionCheckHook
-  ];
-  versionCheckProgramArg = [ "--version" ];
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369485
+base-commit: 26c0d26c9e2e80dfc1a14188f0ca3990a826ad98

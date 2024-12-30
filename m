@@ -1,66 +1,47 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "youhaveme9" <youhaveme9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.packagesFromDirectoryRecursive: mark directories with `recurseIntoAttrs`
-Date: Mon, 30 Dec 2024 16:05:01 +0000
-Message-ID: <369421.c2565663632@nixpkgs.nixlore.dev>
-In-Reply-To: <369421@nixpkgs.nixlore.dev>
-References: <369421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.openwisp-controller: init at 1.1.0
+Date: Mon, 30 Dec 2024 16:05:39 +0000
+Message-ID: <369437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369421#issuecomment-2565663632
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369437
+X-GitHub-Login: youhaveme9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Network and WiFi controller: provisioning, configuration management and updates, (pull via openwisp-config or push via SSH), x509 PKI management and more. Mainly OpenWRT, but designed to work also on other systems.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 369421`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- emacsPackages.manualPackages.structured-haskell-mode
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 33 packages built:
-
-- emacsPackages.manualPackages.mu4e
-- emacsPackages.manualPackages.notdeft
-- emacsPackages.manualPackages.ott-mode
-- emacsPackages.manualPackages.pod-mode
-- emacsPackages.manualPackages.pod-mode.doc
-- emacsPackages.manualPackages.prisma-mode
-- emacsPackages.manualPackages.prolog-mode
-- emacsPackages.manualPackages.rect-mark
-- emacsPackages.manualPackages.sunrise-commander
-- emacsPackages.manualPackages.sv-kalender
-- emacsPackages.manualPackages.texpresso
-- emacsPackages.manualPackages.tree-sitter-langs
-- emacsPackages.manualPackages.tsc
-- emacsPackages.manualPackages.urweb-mode
-- emacsPackages.manualPackages.voicemacs
-- emacsPackages.manualPackages.wat-mode
-- emacsPackages.manualPackages.xapian-lite
-- emacsPackages.manualPackages.yes-no
-- emacsPackages.manualPackages.youtube-dl
-- emacsPackages.manualPackages.zstd
-- freebsd.boot-install
-- freebsd.freebsdSetupHook
-- freebsd.ports
-- freebsd.source
-- freebsd.xargs-j
-- netbsd.netbsdSetupHook
-- netbsd.source
-- nixpkgs-manual
-- openbsd.compat
-- openbsd.compatHook
-- openbsd.make-rules
-- openbsd.openbsdSetupHook
-- openbsd.source
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369437
+base-commit: 06c04fd3ed8692c34b331dad26e238c5e7fd55c5

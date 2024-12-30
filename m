@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_14: fix build
-Date: Mon, 30 Dec 2024 09:35:48 +0000
-Message-ID: <368091.c2565241417@nixpkgs.nixlore.dev>
-In-Reply-To: <368091@nixpkgs.nixlore.dev>
-References: <368091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atf: 0.21-unstable-2021-09-01 -> 0.22
+Date: Mon, 30 Dec 2024 10:21:38 +0000
+Message-ID: <368294.c2565287194@nixpkgs.nixlore.dev>
+In-Reply-To: <368294@nixpkgs.nixlore.dev>
+References: <368294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368091#issuecomment-2565241417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368294#issuecomment-2565287194
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes this happened when a sloppy regex (typically in upstream build scripts) matched a part of the /nix/store hash.
+@reckenrode Done.

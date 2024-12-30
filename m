@@ -1,41 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
-Date: Mon, 30 Dec 2024 17:20:38 +0000
-Message-ID: <368631.rc1899687548@nixpkgs.nixlore.dev>
-In-Reply-To: <368631.rc1899636461@nixpkgs.nixlore.dev>
-References: <368631@nixpkgs.nixlore.dev> <368631.rc1899636461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecm: 7.0.4 -> 7.0.6
+Date: Mon, 30 Dec 2024 17:41:11 +0000
+Message-ID: <368938.merged.1735580471@nixpkgs.nixlore.dev>
+In-Reply-To: <368938@nixpkgs.nixlore.dev>
+References: <368938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#discussion_r1899687548
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368938
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
-> @@ -1,63 +1,63 @@
-> [...]
-> +        "x86_64-darwin" = fetchArtifact {
-> +          filename = "Spotube-macos-universal.dmg";
-> +          hash = "sha256-wwIIKY+bmMJZigc2AK/QMg142uvZ+D6LOddzedJM5f8=";
-> +        };
-> +        "aarch64-darwin" = fetchArtifact {
-> +          filename = "Spotube-macos-universal.dmg";
-> +          hash = "sha256-wwIIKY+bmMJZigc2AK/QMg142uvZ+D6LOddzedJM5f8=";
-> +        };
-
-it should be something like this:
-```nix
-sources = ...
-src = sources.${stdenv.hostPlatform.system};
-
-linux = stdenv.mkDerivation {
-  ...
-  passthru = { inherit sources; }
-  ...
-};
-darwin = stdenv.mkDerivation {
-  ...
-  passthru = { inherit sources; }
-  ...
-};
+Merged into master as b502183d5a946da51b0e621adbca41b1403a4276.

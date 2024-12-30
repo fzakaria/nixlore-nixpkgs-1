@@ -1,47 +1,54 @@
 From: "thinceller" <thinceller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-jetpack: init at 2024-04-10
-Date: Mon, 30 Dec 2024 18:28:51 +0000
-Message-ID: <369462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-jetpack: init at 2024-04-10
+Date: Mon, 30 Dec 2024 18:28:52 +0000
+Message-ID: <369462.patch.44e0961cdfc1@nixpkgs.nixlore.dev>
+In-Reply-To: <369462@nixpkgs.nixlore.dev>
+References: <369462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369462/commits/44e0961cdfc1f70d122f32204b11cc546aecf3a5
 X-GitHub-Login: thinceller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [vim-jetpack](https://github.com/tani/vim-jetpack): a vim/neovim plugin manager
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369462
-base-commit: c0851de93d254d3c91c4dbe3c11eb32316c7a564
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 6d80d49bb0d8..8848db05fb55 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15596,6 +15596,18 @@ final: prev:
+     meta.homepage = "https://github.com/jelera/vim-javascript-syntax/";
+   };
+ 
++  vim-jetpack = buildVimPlugin {
++    pname = "vim-jetpack";
++    version = "2024-04-10";
++    src = fetchFromGitHub {
++      owner = "tani";
++      repo = "vim-jetpack";
++      rev = "2ae7300f774cf1692bdb49c47c8c3ff15dd8d9b5";
++      sha256 = "1vml4asdapkgz0fl2yqry158mz7b71fjlyxsrm04mazr5q53vgq0";
++    };
++    meta.homepage = "https://github.com/tani/vim-jetpack/";
++  };
++
+   vim-jinja = buildVimPlugin {
+     pname = "vim-jinja";
+     version = "2021-08-26";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index fa864a6bdd23..599d52852a3e 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1295,6 +1295,7 @@ https://github.com/mhinz/vim-janah/,,
+ https://github.com/artur-shaik/vim-javacomplete2/,,
+ https://github.com/pangloss/vim-javascript/,,
+ https://github.com/jelera/vim-javascript-syntax/,,
++https://github.com/tani/vim-jetpack/,HEAD,
+ https://github.com/lepture/vim-jinja/,,
+ https://github.com/seirl/vim-jinja-languages/,HEAD,
+ https://github.com/avm99963/vim-jjdescription/,HEAD,

@@ -1,27 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bmputil: init at 0.1.3
-Date: Mon, 30 Dec 2024 13:42:29 +0000
-Message-ID: <367176.rc1899553111@nixpkgs.nixlore.dev>
-In-Reply-To: <367176.rc1899177076@nixpkgs.nixlore.dev>
-References: <367176@nixpkgs.nixlore.dev> <367176.rc1899177076@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 14:04:16 +0000
+Message-ID: <367176.rc1899566036@nixpkgs.nixlore.dev>
+In-Reply-To: <367176.rc1899177124@nixpkgs.nixlore.dev>
+References: <367176@nixpkgs.nixlore.dev> <367176.rc1899177124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#discussion_r1899553111
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#discussion_r1899566036
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bm/bmputil/package.nix b/pkgs/by-name/bm/bmputil/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "bmputil";
-> +  version = "0.1.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "blackmagic-debug";
-> +    repo = "bmputil";
-> +    rev = "v${version}";
+> diff --git a/pkgs/by-name/bm/bmputil/50-blackmagic.conf b/pkgs/by-name/bm/bmputil/50-blackmagic.conf
+> @@ -0,0 +1 @@
+> +SUBSYSTEMS=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6018", GROUP="plugdev", MODE="0666"
 
-You need to rebase your branch on master. The tag argument is a fairly recent addition.
+Would be best to find out where it came from then, since we don't really want to vendor random files ourselves if we can

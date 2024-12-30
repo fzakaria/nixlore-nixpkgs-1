@@ -1,130 +1,159 @@
-From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] createrepo_c: 0.17.2 -> 1.2.0
-Date: Mon, 30 Dec 2024 08:01:14 +0000
-Message-ID: <369319.patch.ef287ed31632@nixpkgs.nixlore.dev>
-In-Reply-To: <369319@nixpkgs.nixlore.dev>
-References: <369319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dask-expr: fix hash
+Date: Mon, 30 Dec 2024 08:01:43 +0000
+Message-ID: <369293.c2565143012@nixpkgs.nixlore.dev>
+In-Reply-To: <369293@nixpkgs.nixlore.dev>
+References: <369293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369319/commits/ef287ed31632322367652f0501db16964784acec
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369293#issuecomment-2565143012
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fix-bash-completion-path.patch            | 11 ---------
- .../fix-python-install-path.patch             | 11 ---------
- pkgs/by-name/cr/createrepo_c/package.nix      | 23 +++++--------------
- 3 files changed, 6 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/cr/createrepo_c/fix-bash-completion-path.patch
- delete mode 100644 pkgs/by-name/cr/createrepo_c/fix-python-install-path.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/createrepo_c/fix-bash-completion-path.patch b/pkgs/by-name/cr/createrepo_c/fix-bash-completion-path.patch
-deleted file mode 100644
-index 2539ec5d338d..000000000000
---- a/pkgs/by-name/cr/createrepo_c/fix-bash-completion-path.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -117,7 +117,7 @@ OPTION(ENABLE_BASHCOMP "Install Bash autocompletions?" ON)
-- IF (ENABLE_BASHCOMP)
--     pkg_check_modules(BASHCOMP bash-completion)
--     IF (BASHCOMP_FOUND)
---        execute_process(COMMAND ${PKG_CONFIG_EXECUTABLE} --variable=completionsdir bash-completion OUTPUT_VARIABLE BASHCOMP_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
--+        SET(BASHCOMP_DIR "@BASHCOMP_DIR@")
--         message("Bash completion directory: ${BASHCOMP_DIR}")
--         INSTALL(FILES createrepo_c.bash DESTINATION ${BASHCOMP_DIR} RENAME createrepo_c)
--         INSTALL(CODE "
-diff --git a/pkgs/by-name/cr/createrepo_c/fix-python-install-path.patch b/pkgs/by-name/cr/createrepo_c/fix-python-install-path.patch
-deleted file mode 100644
-index b8739622e3c0..000000000000
---- a/pkgs/by-name/cr/createrepo_c/fix-python-install-path.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/src/python/CMakeLists.txt
--+++ b/src/python/CMakeLists.txt
--@@ -14,7 +14,7 @@ if (NOT SKBUILD)
--     FIND_PACKAGE(PythonLibs 3 REQUIRED)
-- endif (NOT SKBUILD)
--
---EXECUTE_PROCESS(COMMAND ${PYTHON_EXECUTABLE} -c "from sys import stdout; from distutils import sysconfig; stdout.write(sysconfig.get_python_lib(True))" OUTPUT_VARIABLE PYTHON_INSTALL_DIR)
--+SET(PYTHON_INSTALL_DIR "@PYTHON_INSTALL_DIR@")
-- INCLUDE_DIRECTORIES (${PYTHON_INCLUDE_PATH})
--
-- MESSAGE(STATUS "Python install dir is ${PYTHON_INSTALL_DIR}")
-diff --git a/pkgs/by-name/cr/createrepo_c/package.nix b/pkgs/by-name/cr/createrepo_c/package.nix
-index 553c91b8fff3..0f96450cf6e0 100644
---- a/pkgs/by-name/cr/createrepo_c/package.nix
-+++ b/pkgs/by-name/cr/createrepo_c/package.nix
-@@ -5,7 +5,6 @@
-   cmake,
-   pkg-config,
-   bzip2,
--  expat,
-   glib,
-   curl,
-   libxml2,
-@@ -15,7 +14,6 @@
-   sqlite,
-   file,
-   xz,
--  pcre,
-   bash-completion,
-   zstd,
-   zchunk,
-@@ -24,38 +22,31 @@
- 
- stdenv.mkDerivation rec {
-   pname = "createrepo_c";
--  version = "0.17.2";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "rpm-software-management";
-     repo = "createrepo_c";
--    rev = version;
--    sha256 = "sha256-rcrJjcWj+cTAE3k11Ynr7CQCOWD+rb60lcar0G2w06A=";
-+    tag = version;
-+    hash = "sha256-IWn1in1AMN4brekerj+zu1OjTl+PE7fthU5+gcBzVU0=";
-   };
- 
--  patches = [
--    # Use the output directory to install the bash completions.
--    ./fix-bash-completion-path.patch
--    # Use the output directory to install the python modules.
--    ./fix-python-install-path.patch
--  ];
--
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
--      --replace '@BASHCOMP_DIR@' "$out/share/bash-completion/completions"
-+      --replace-fail 'execute_process(COMMAND ''${PKG_CONFIG_EXECUTABLE} --variable=completionsdir bash-completion OUTPUT_VARIABLE BASHCOMP_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)' "SET(BASHCOMP_DIR \"$out/share/bash-completion/completions\")"
-     substituteInPlace src/python/CMakeLists.txt \
--      --replace "@PYTHON_INSTALL_DIR@" "$out/${python3.sitePackages}"
-+      --replace-fail "EXECUTE_PROCESS(COMMAND \''${PYTHON_EXECUTABLE} -c \"from sys import stdout; from sysconfig import get_path; stdout.write(get_path('platlib'))\" OUTPUT_VARIABLE PYTHON_INSTALL_DIR)" "SET(PYTHON_INSTALL_DIR \"$out/${python3.sitePackages}\")"
-   '';
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     rpm
-+    bash-completion
-   ];
- 
-   buildInputs = [
-     bzip2
--    expat
-     glib
-     curl
-     libxml2
-@@ -64,8 +55,6 @@ stdenv.mkDerivation rec {
-     sqlite
-     file
-     xz
--    pcre
--    bash-completion
-     zstd
-     zchunk
-     libmodulemd
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369293`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- private-gpt
+- python312Packages.private-gpt
+
+  :x: 10 packages failed to build:
+
+- python312Packages.dask-ml
+- python312Packages.gradio <https://gist.github.com/natsukium/57d369410fab0b9130a63d03b3c608e5>
+- python313Packages.altair
+- python313Packages.great-expectations
+- python313Packages.marimo
+- python313Packages.narwhals
+- python313Packages.skops
+- python313Packages.streamlit
+- python313Packages.streamz
+- python313Packages.vega
+
+  :white_check_mark: 11 packages built:
+
+- marimo (python312Packages.marimo)
+- python312Packages.altair
+- python312Packages.dask-expr
+- python312Packages.great-expectations
+- python312Packages.narwhals
+- python312Packages.skops
+- streamlit (python312Packages.streamlit)
+- python312Packages.streamz
+- python312Packages.txtai
+- python312Packages.vega
+- python313Packages.dask-expr
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- private-gpt
+- python312Packages.private-gpt
+
+  :x: 11 packages failed to build:
+
+- python312Packages.dask-ml
+- python312Packages.gradio <https://gist.github.com/natsukium/c6141842be0e9eec0070d2c0f4ae1a30>
+- python312Packages.txtai <https://gist.github.com/natsukium/d587e148deee8b578c0cb544a0c31a1b>
+- python313Packages.altair
+- python313Packages.great-expectations
+- python313Packages.marimo
+- python313Packages.narwhals
+- python313Packages.skops
+- python313Packages.streamlit
+- python313Packages.streamz
+- python313Packages.vega
+
+  :white_check_mark: 10 packages built:
+
+- marimo (python312Packages.marimo)
+- python312Packages.altair
+- python312Packages.dask-expr
+- python312Packages.great-expectations
+- python312Packages.narwhals
+- python312Packages.skops
+- streamlit (python312Packages.streamlit)
+- python312Packages.streamz
+- python312Packages.vega
+- python313Packages.dask-expr
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- private-gpt
+- python312Packages.private-gpt
+- python312Packages.txtai
+
+  :x: 11 packages failed to build:
+
+- python312Packages.dask-ml
+- python312Packages.gradio
+- python312Packages.streamz <https://gist.github.com/natsukium/7d0331302e386390d2022176de85bc01>
+- python313Packages.altair
+- python313Packages.great-expectations
+- python313Packages.marimo
+- python313Packages.narwhals
+- python313Packages.skops
+- python313Packages.streamlit
+- python313Packages.streamz
+- python313Packages.vega
+
+  :white_check_mark: 9 packages built:
+
+- marimo (python312Packages.marimo)
+- python312Packages.altair
+- python312Packages.dask-expr
+- python312Packages.great-expectations
+- python312Packages.narwhals
+- python312Packages.skops
+- streamlit (python312Packages.streamlit)
+- python312Packages.vega
+- python313Packages.dask-expr
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- private-gpt
+- python312Packages.private-gpt
+
+  :x: 12 packages failed to build:
+
+- python312Packages.dask-ml
+- python312Packages.gradio <https://gist.github.com/natsukium/9e1afbbcb4237c4b2ca93bb797b2867a>
+- python312Packages.streamz <https://gist.github.com/natsukium/ec94e0b1eff3254a3da44f0d21cef1cf>
+- python312Packages.txtai
+- python313Packages.altair
+- python313Packages.great-expectations
+- python313Packages.marimo
+- python313Packages.narwhals
+- python313Packages.skops
+- python313Packages.streamlit
+- python313Packages.streamz
+- python313Packages.vega
+
+  :white_check_mark: 9 packages built:
+
+- marimo (python312Packages.marimo)
+- python312Packages.altair
+- python312Packages.dask-expr
+- python312Packages.great-expectations
+- python312Packages.narwhals
+- python312Packages.skops
+- streamlit (python312Packages.streamlit)
+- python312Packages.vega
+- python313Packages.dask-expr

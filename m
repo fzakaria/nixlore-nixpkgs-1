@@ -1,19 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: Label 10.rebuild-*-stdenv
-Date: Mon, 30 Dec 2024 04:24:26 +0000
-Message-ID: <369102.r2525143262@nixpkgs.nixlore.dev>
-In-Reply-To: <369102@nixpkgs.nixlore.dev>
-References: <369102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport 368702 to release 24.11] koboldcpp: 1.79.1 -> 1.81
+Date: Mon, 30 Dec 2024 05:27:32 +0000
+Message-ID: <369092.r2525164437@nixpkgs.nixlore.dev>
+In-Reply-To: <369092@nixpkgs.nixlore.dev>
+References: <369092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369102#pullrequestreview-2525143262
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369092#pullrequestreview-2525164437
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You sure you want to include this commit? https://github.com/NixOS/nixpkgs/pull/369092/commits/d2cddf950c19560a266bf68a41f16a662ff2db7f
 
-As someone from the stdenv team, I like this.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+According to https://github.com/NixOS/nixpkgs/pull/366837#discussion_r1898890320, darwin sdk on release-24.11 is still 10.12.

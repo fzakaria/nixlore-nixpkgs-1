@@ -1,48 +1,64 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "cy" <hi@cything.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/btrbk: add snapshotOnly option
-Date: Mon, 30 Dec 2024 20:38:50 +0000
-Message-ID: <369480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/btrbk: add snapshotOnly option
+Date: Mon, 30 Dec 2024 20:38:51 +0000
+Message-ID: <369480.patch.acf701b49a76@nixpkgs.nixlore.dev>
+In-Reply-To: <369480@nixpkgs.nixlore.dev>
+References: <369480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369480/commits/acf701b49a7687e23b4b18701d4ab62285dec029
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Added `snapshotOnly` option that is useful to people who use btrbk to send incremental snapshot backups to an external drive. Upstream has this use case documented [here](https://github.com/digint/btrbk#example-backups-to-usb-disk).
-
-Using `snapshot` subcommand instead of `run` makes btrbk skip backup creation and deletion steps which can later be run manually with `btrbk resume`. With `run`, the service would fail if the external drive is not mounted.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/manpage-urls.json                   |  1 +
+ nixos/modules/services/backup/btrbk.nix | 15 ++++++++++++++-
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369480
-base-commit: 7f5756b006eb2761bc02c1e0482fd074f21e6917
+diff --git a/doc/manpage-urls.json b/doc/manpage-urls.json
+index d6e9d163c112..63f877dcb660 100644
+--- a/doc/manpage-urls.json
++++ b/doc/manpage-urls.json
+@@ -3,6 +3,7 @@
+   "binfmt.d(5)": "https://www.freedesktop.org/software/systemd/man/binfmt.d.html",
+   "bootctl(1)": "https://www.freedesktop.org/software/systemd/man/bootctl.html",
+   "bootup(7)": "https://www.freedesktop.org/software/systemd/man/bootup.html",
++  "btrbk(1)": "https://digint.ch/btrbk/doc/btrbk.1.html",
+   "busctl(1)": "https://www.freedesktop.org/software/systemd/man/busctl.html",
+   "cat(1)": "https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html",
+   "coredump.conf(5)": "https://www.freedesktop.org/software/systemd/man/coredump.conf.html",
+diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
+index a3745e3e6f71..03cf7d08fa5a 100644
+--- a/nixos/modules/services/backup/btrbk.nix
++++ b/nixos/modules/services/backup/btrbk.nix
+@@ -185,6 +185,17 @@ in
+                   Setting it to null disables the timer, thus this instance can only be started manually.
+                 '';
+               };
++              snapshotOnly = mkOption {
++                type = types.bool;
++                default = false;
++                description = ''
++                  Whether to run in snapshot only mode. This skips backup creation and deletion steps.
++                  Useful when you want to manually backup to an external drive that might not always be connected.
++                  Use `btrbk -c /path/to/conf resume` to trigger manual backups.
++                  More examples [here](https://github.com/digint/btrbk#example-backups-to-usb-disk).
++                  See also `snapshot` subcommand in {manpage}`btrbk(1)`.
++                '';
++              };
+               settings = mkOption {
+                 type = types.submodule {
+                   freeformType =
+@@ -353,7 +364,9 @@ in
+           User = "btrbk";
+           Group = "btrbk";
+           Type = "oneshot";
+-          ExecStart = "${pkgs.btrbk}/bin/btrbk -c /etc/btrbk/${name}.conf run";
++          ExecStart = "${pkgs.btrbk}/bin/btrbk -c /etc/btrbk/${name}.conf ${
++            if instance.snapshotOnly then "snapshot" else "run"
++          }";
+           Nice = cfg.niceness;
+           IOSchedulingClass = cfg.ioSchedulingClass;
+           StateDirectory = "btrbk";

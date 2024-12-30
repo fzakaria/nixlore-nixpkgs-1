@@ -1,43 +1,20 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.orbax-checkpoint: 0.10.3 -> 0.11.0
-Date: Mon, 30 Dec 2024 18:44:36 +0000
-Message-ID: <369467.patch.2b395c3eb923@nixpkgs.nixlore.dev>
-In-Reply-To: <369467@nixpkgs.nixlore.dev>
-References: <369467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] pnpm_9: 9.15.1 -> 9.15.2
+Date: Mon, 30 Dec 2024 18:44:38 +0000
+Message-ID: <369468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369467/commits/2b395c3eb923775921c3fb6666b90810da6422cd
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/v0.10.3...v0.11.0
+Bot-based backport to `release-24.11`, triggered by a label in #368577.
 
-Changelog:
-https://github.com/google/orbax/blob/v0.11.0/checkpoint/CHANGELOG.md
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/orbax-checkpoint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index 3f84d9b6367b..383a04d9a802 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -33,14 +33,14 @@
- 
- buildPythonPackage rec {
-   pname = "orbax-checkpoint";
--  version = "0.10.3";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${version}";
--    hash = "sha256-BTg4kUz5jfoK2uR/deqqJb8PYoj+FfkuoMZAeSjKKnA=";
-+    hash = "sha256-pVRXWJfiiqV2ZFM0CgXdwD6/lnRa1HFFPrfS5975mVA=";
-   };
- 
-   sourceRoot = "${src.name}/checkpoint";
+GitHub: https://github.com/NixOS/nixpkgs/pull/369468
+base-commit: 66c3ae5ef428c7098cb5746f7e5ef3fb736015dd

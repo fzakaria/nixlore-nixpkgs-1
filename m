@@ -1,17 +1,23 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ucc with CUDA on unstable-small
-Date: Mon, 30 Dec 2024 22:14:40 +0000
-Message-ID: <369226.c2565963890@nixpkgs.nixlore.dev>
-In-Reply-To: <369226@nixpkgs.nixlore.dev>
-References: <369226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.packagesFromDirectoryRecursive: mark directories with `recurseIntoAttrs`
+Date: Mon, 30 Dec 2024 22:15:10 +0000
+Message-ID: <369421.rc1899821241@nixpkgs.nixlore.dev>
+In-Reply-To: <369421.rc1899630497@nixpkgs.nixlore.dev>
+References: <369421@nixpkgs.nixlore.dev> <369421.rc1899630497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369226#issuecomment-2565963890
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369421#discussion_r1899821241
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu My bad! I originally said it was freecad because ucc is a dependency of freecad (which when it fails it causes freecad to fail building).
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
+> @@ -104,7 +104,7 @@ lib.makeOverridable (
+>            rhelmot
+>            artemist
+>          ];
+> -        platforms = lib.platforms.unix;
+> +        platforms = lib.platforms.freebsd;
 
-Giving a friendly ping to @markuskowa to see this
+Done, now going through the netbsd drvs to do the same

@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hsd: 7.0.0 -> 7.0.1
-Date: Mon, 30 Dec 2024 20:02:21 +0000
-Message-ID: <369475.patch.3430c718058a@nixpkgs.nixlore.dev>
-In-Reply-To: <369475@nixpkgs.nixlore.dev>
-References: <369475@nixpkgs.nixlore.dev>
+Subject: Package request: `love` for darwin
+Date: Mon, 30 Dec 2024 20:03:20 +0000
+Message-ID: <369476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369475/commits/3430c718058ae8f98970726880d0d92e3b7f65c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369476
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hs/hsd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/hs/hsd/package.nix b/pkgs/by-name/hs/hsd/package.nix
-index ec2455b43562..954f7f16a0ca 100644
---- a/pkgs/by-name/hs/hsd/package.nix
-+++ b/pkgs/by-name/hs/hsd/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "hsd";
--  version = "7.0.0";
-+  version = "7.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "handshake-org";
-     repo = "hsd";
-     rev = "v${version}";
--    hash = "sha256-Rsa4LTf5lImvCwwuu0FKbBb/QLLAbR8Vce/pWEQLhS0=";
-+    hash = "sha256-bmvoykpaYQDWLYKOwgKZ1V6ivzDJFM1Yo+ATkzKTP2s=";
-   };
- 
--  npmDepsHash = "sha256-7zD0noREaq/VNQrf/9dOFXVOngcS6G4mHZAkyQLs/1Q=";
-+  npmDepsHash = "sha256-qM1oPTKffJHlHWhF5huCBPmBSajiYstjhC2GB/iMQ7E=";
- 
-   nativeBuildInputs = [
-     python3
+`love` is already packaged, but only for Linux.
+
+https://github.com/NixOS/nixpkgs/blob/4ebcf75588254667fce06b1bc31fb3940c9c15e3/pkgs/development/interpreters/love/11.nix
+
+## Metadata
+
+* homepage URL: https://www.love2d.org
+* source URL: https://github.com/love2d/love
+* license: zlib License
+* platforms: unix
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369476

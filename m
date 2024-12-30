@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rwalk: init at 0.9.0
-Date: Mon, 30 Dec 2024 22:48:08 +0000
-Message-ID: <366586.c2565983018@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 22:53:07 +0000
+Message-ID: <366586.c2565985558@nixpkgs.nixlore.dev>
 In-Reply-To: <366586@nixpkgs.nixlore.dev>
 References: <366586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366586#issuecomment-2565983018
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366586#issuecomment-2565985558
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage Could you tell me how'd I retrieve the cargo hash? I thought it'll provide me if I try to build it. But yeah, I'm getting issue with `nix-update-script` not sure If it's intended.
-
-For `cargoHash`, set it to an empty string (`""`), build it. The error message will contain the right hash.
-
-For `nix-update-script`, you need to add it to the derivation inputs at the top of the file.
+The upstream repo doesn't provide Cargo lock file. I think I should first make a pr there and then will make changes here?

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ott: 0.33 -> 0.34
-Date: Mon, 30 Dec 2024 14:00:19 +0000
-Message-ID: <369405.patch.40d81647e99d@nixpkgs.nixlore.dev>
-In-Reply-To: <369405@nixpkgs.nixlore.dev>
-References: <369405@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos:_hardware.pulseaudio_=E2=86=92_services.p?= =?utf-8?q?ulseaudio?=
+Date: Mon, 30 Dec 2024 14:00:57 +0000
+Message-ID: <369391.c2565522751@nixpkgs.nixlore.dev>
+In-Reply-To: <369391@nixpkgs.nixlore.dev>
+References: <369391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369405/commits/40d81647e99dd4e0106fd945460aa7321fc64f16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369391#issuecomment-2565522751
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/ott/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ot/ott/package.nix b/pkgs/by-name/ot/ott/package.nix
-index 12890101e612..a67c9fd0874e 100644
---- a/pkgs/by-name/ot/ott/package.nix
-+++ b/pkgs/by-name/ot/ott/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ott";
--  version = "0.33";
-+  version = "0.34";
- 
-   src = fetchFromGitHub {
-     owner = "ott-lang";
-     repo = "ott";
-     rev = version;
--    hash = "sha256-GzeEiok5kigcmfqf/K/UxvlKkl55zy0vOyiRZ2HyMiE=";
-+    hash = "sha256-S6EMQgEBrtXB9hTM7x6irZPsI9c9JHeuCk/9pcpQMNg=";
-   };
- 
-   strictDeps = true;
+Such cleanups are always appreciated. :smile_cat: I didn't merge right away because I wanted to let this sit for a few days to see if anybody else has any opinions on this. Shouldn't be that controversial, though, so no worries you merged this already. :+1:

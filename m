@@ -1,56 +1,54 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/50] nixos/services.urxvtd: remove `with lib;`
+Subject: [PATCH 30/49] nixos/services.xbanish: remove `with lib;`
 Date: Mon, 30 Dec 2024 15:16:11 +0000
-Message-ID: <369419.patch.cfd241e856eb@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420.patch.8d87c6ba319e@nixpkgs.nixlore.dev>
+In-Reply-To: <369420@nixpkgs.nixlore.dev>
+References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/cfd241e856eb25376ece04f94da0ed542c778165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/8d87c6ba319ec2c98571c448624321e4a9399ce7
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/urxvtd.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ nixos/modules/services/x11/xbanish.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
-index 5f8212a3c9ce..b015374bfd28 100644
---- a/nixos/modules/services/x11/urxvtd.nix
-+++ b/nixos/modules/services/x11/urxvtd.nix
-@@ -4,18 +4,14 @@
+diff --git a/nixos/modules/services/x11/xbanish.nix b/nixos/modules/services/x11/xbanish.nix
+index 6813f615c32d..87f2e65f8743 100644
+--- a/nixos/modules/services/x11/xbanish.nix
++++ b/nixos/modules/services/x11/xbanish.nix
+@@ -4,9 +4,6 @@
    pkgs,
    ...
  }:
 -
- # maintainer: siddharthist
--
 -with lib;
 -
  let
-   cfg = config.services.urxvtd;
- in
- {
-   options.services.urxvtd = {
--    enable = mkOption {
--      type = types.bool;
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Enable urxvtd, the urxvt terminal daemon. To use urxvtd, run
-@@ -23,10 +19,10 @@ in
-       '';
-     };
+   cfg = config.services.xbanish;
  
--    package = mkPackageOption pkgs "rxvt-unicode" { };
-+    package = lib.mkPackageOption pkgs "rxvt-unicode" { };
+@@ -14,17 +11,17 @@ in
+ {
+   options.services.xbanish = {
+ 
+-    enable = mkEnableOption "xbanish";
++    enable = lib.mkEnableOption "xbanish";
+ 
+-    arguments = mkOption {
++    arguments = lib.mkOption {
+       description = "Arguments to pass to xbanish command";
+       default = "";
+       example = "-d -i shift";
+-      type = types.str;
++      type = lib.types.str;
+     };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.user.services.urxvtd = {
-       description = "urxvt terminal daemon";
+     systemd.user.services.xbanish = {
+       description = "xbanish hides the mouse pointer";
        wantedBy = [ "graphical-session.target" ];

@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pysqueezebox: 10.0.0 -> 0.11.1
-Date: Mon, 30 Dec 2024 09:49:08 +0000
-Message-ID: <368775.merged.1735552148@nixpkgs.nixlore.dev>
-In-Reply-To: <368775@nixpkgs.nixlore.dev>
-References: <368775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.raylib: init at 1.4.0
+Date: Mon, 30 Dec 2024 09:49:10 +0000
+Message-ID: <368926.rc1899422663@nixpkgs.nixlore.dev>
+In-Reply-To: <368926.rc1899411435@nixpkgs.nixlore.dev>
+References: <368926@nixpkgs.nixlore.dev> <368926.rc1899411435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368775
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368926#discussion_r1899422663
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b706aae81110d9fe2027bf4b552d27e1491d5e99.
+> diff --git a/pkgs/development/ocaml-modules/raylib/default.nix b/pkgs/development/ocaml-modules/raylib/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  version = "1.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tjammer";
+> +    repo = "raylib-ocaml";
+> +    tag = version;
+> +    hash = "sha256-Fh79YnmboQF5Kn3VF//JKLaIFKl8QJWVOqRexTzxF0U=";
+> +    # enable submodules for vendored raylib sources
+
+I'm just thinking that if raylib is in nixpkgs (I have not checked) maybe we can use that version. It's not important and maybe we can do it as a follow-up if we want to, it just feels cleaner.

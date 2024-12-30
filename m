@@ -1,15 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-make: 0.47.0 -> 0.52.0
-Date: Mon, 30 Dec 2024 11:28:29 +0000
-Message-ID: <368604.merged.1735558109@nixpkgs.nixlore.dev>
-In-Reply-To: <368604@nixpkgs.nixlore.dev>
-References: <368604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuist: init at 4.38.2
+Date: Mon, 30 Dec 2024 11:28:43 +0000
+Message-ID: <369050.rc1899480010@nixpkgs.nixlore.dev>
+In-Reply-To: <369050.rc1899205927@nixpkgs.nixlore.dev>
+References: <369050@nixpkgs.nixlore.dev> <369050.rc1899205927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368604
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369050#discussion_r1899480010
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6f932583345e4ef0e946e5b81e7bec8caee3dbe.
+> diff --git a/pkgs/by-name/tu/tuist/package.nix b/pkgs/by-name/tu/tuist/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "tuist";
+> +  version = "4.38.2";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/tuist/tuist/releases/download/${finalAttrs.version}/tuist.zip";
+
+Could I ask what version of swift it needs?
+
+It shouldn't be a problem to update the version of swift in `nixpkgs` unstable, then build from source using that. It needs doing anyhow if it is out of date, so it is preferable to importing a binary blob

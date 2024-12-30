@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libskk: fix build
-Date: Mon, 30 Dec 2024 00:53:07 +0000
-Message-ID: <368546.c2564915378@nixpkgs.nixlore.dev>
-In-Reply-To: <368546@nixpkgs.nixlore.dev>
-References: <368546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] vesktop: 1.5.3 -> 1.5.4, fix crashing when settings.json or state.json are read-only
+Date: Mon, 30 Dec 2024 08:55:30 +0000
+Message-ID: <368466.r2525328230@nixpkgs.nixlore.dev>
+In-Reply-To: <368466@nixpkgs.nixlore.dev>
+References: <368466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368546#issuecomment-2564915378
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368466#pullrequestreview-2525328230
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need to backport this patch since the GCC version of release-24.11 is 13.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,43 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] poco: 1.13.3 -> 1.14.1
-Date: Mon, 30 Dec 2024 06:53:38 +0000
-Message-ID: <369312.c2565093495@nixpkgs.nixlore.dev>
-In-Reply-To: <369312@nixpkgs.nixlore.dev>
-References: <369312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: fix cross compilation
+Date: Mon, 30 Dec 2024 06:56:50 +0000
+Message-ID: <369171.c2565095389@nixpkgs.nixlore.dev>
+In-Reply-To: <369171@nixpkgs.nixlore.dev>
+References: <369171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2565093495
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369171#issuecomment-2565095389
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+retargeted to master (yay)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Can we fetchpatch the change directly instead?
 
-Command: `nixpkgs-review pr 369312`
+unfortunately not. the bits [commited](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/32719) upstream don't apply when cherry-picked / fetchpatch. i even tried fetchpatch'ing the relevant commit as well as all the previous commits which would be required to get that commit to cleanly apply, but that creates merge conflicts in the _other_ files touched by that commit chain...
 
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- collabora-online
-- craftos-pc
-- pothos
-- vscode-extensions.jackmacwindows.craftos-pc
-
-  :white_check_mark: 11 packages built:
-
-- ioq3-scion
-- ioquake3
-- litebrowser
-- multipass
-- mumble
-- mumble_overlay
-- murmur
-- poco
-- poco.dev
-- quake3demo
-- sanjuuni
+alternative to the in-tree patch (which is the linked commit, applied to 24.3.2 w/ conflicts resolved manually) if you want to avoid it:
+- bump to 24.3.2-unstable-xxx (which i think removes some legacy meson options so i'd need to tweak the mesonFlags a bit too).
+- add `mesonEmulatorHook` to `nativeBuildInputs`.
+- try to write a simpler, nixpkgs-specific patch or even a 2-3 line `substituteInPlace` fix (speculative, don't actually know if we can do what's needed in a simpler manner).

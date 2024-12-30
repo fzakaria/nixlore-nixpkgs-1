@@ -1,17 +1,15 @@
-From: "benbot" <benbot@users.noreply.github.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALVR: Steam crash or pitch black view in headset (nixpkgs stable branch)
-Date: Mon, 30 Dec 2024 15:25:42 +0000
-Message-ID: <359680.c2565621287@nixpkgs.nixlore.dev>
-In-Reply-To: <359680@nixpkgs.nixlore.dev>
-References: <359680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
+Date: Mon, 30 Dec 2024 17:40:53 +0000
+Message-ID: <359755.c2565754331@nixpkgs.nixlore.dev>
+In-Reply-To: <359755@nixpkgs.nixlore.dev>
+References: <359755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359680#issuecomment-2565621287
-X-GitHub-Login: benbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#issuecomment-2565754331
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SteamVR seems to be all broken on nixos :sweat: 
-
-I'm able to connect my headset to alvr, but all I see is black in-headset and nothing on my monitor. no steamvr home window or anything.
+anything preventing this from being merged?

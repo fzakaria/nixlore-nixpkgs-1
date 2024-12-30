@@ -1,51 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sca2d: 0.2.0 -> 0.2.2
-Date: Mon, 30 Dec 2024 16:33:47 +0000
-Message-ID: <369351.c2565692616@nixpkgs.nixlore.dev>
-In-Reply-To: <369351@nixpkgs.nixlore.dev>
-References: <369351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Mon, 30 Dec 2024 16:34:04 +0000
+Message-ID: <369283.rc1899661308@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.patch.c47a2a8ac726@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.patch.c47a2a8ac726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369351#issuecomment-2565692616
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1899661308
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ty/typst/with-packages.nix b/pkgs/by-name/ty/typst/with-packages.nix
+> @@ -0,0 +1,49 @@
+> +{
+> +  pkgs,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369351`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sca2d
-- sca2d.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sca2d
-- sca2d.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- sca2d
-- sca2d.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- sca2d
-- sca2d.dist
+```suggestion
+```
+`pkgs.callPackage` allows you to just call the top-level package attributes.

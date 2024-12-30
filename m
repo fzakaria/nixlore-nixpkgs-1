@@ -1,154 +1,186 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/49] nixos/boot.plymouth: remove `with lib;`
-Date: Mon, 30 Dec 2024 15:16:24 +0000
-Message-ID: <369420.patch.86df9d85103f@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/49] nixos/services.resolved: remove `with lib;`
+Date: Mon, 30 Dec 2024 15:16:25 +0000
+Message-ID: <369420.patch.755f7d3c6d11@nixpkgs.nixlore.dev>
 In-Reply-To: <369420@nixpkgs.nixlore.dev>
 References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/86df9d85103fd068559f39635fe2afea9820819e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/755f7d3c6d1146c2155ef804f0cd58c42c4c93e8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/plymouth.nix | 47 ++++++++++++--------------
- 1 file changed, 22 insertions(+), 25 deletions(-)
+ nixos/modules/system/boot/resolved.nix | 52 +++++++++++++-------------
+ 1 file changed, 25 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 6b459fa14085..5f378270fbf8 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -1,7 +1,4 @@
- { config, lib, options, pkgs, ... }:
+diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+index 987480521d1c..8cf3ecc2d897 100644
+--- a/nixos/modules/system/boot/resolved.nix
++++ b/nixos/modules/system/boot/resolved.nix
+@@ -4,8 +4,6 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
--
  let
+   cfg = config.services.resolved;
  
-   plymouth = pkgs.plymouth.override {
-@@ -68,44 +65,44 @@ in
+@@ -13,11 +11,11 @@ let
  
-     boot.plymouth = {
+   resolvedConf = ''
+     [Resolve]
+-    ${optionalString (
++    ${lib.optionalString (
+       config.networking.nameservers != [ ]
+-    ) "DNS=${concatStringsSep " " config.networking.nameservers}"}
+-    ${optionalString (cfg.fallbackDns != null) "FallbackDNS=${concatStringsSep " " cfg.fallbackDns}"}
+-    ${optionalString (cfg.domains != [ ]) "Domains=${concatStringsSep " " cfg.domains}"}
++    ) "DNS=${lib.concatStringsSep " " config.networking.nameservers}"}
++    ${lib.optionalString (cfg.fallbackDns != null) "FallbackDNS=${lib.concatStringsSep " " cfg.fallbackDns}"}
++    ${lib.optionalString (cfg.domains != [ ]) "Domains=${lib.concatStringsSep " " cfg.domains}"}
+     LLMNR=${cfg.llmnr}
+     DNSSEC=${cfg.dnssec}
+     DNSOverTLS=${cfg.dnsovertls}
+@@ -29,9 +27,9 @@ in
  
--      enable = mkEnableOption "Plymouth boot splash screen";
-+      enable = lib.mkEnableOption "Plymouth boot splash screen";
+   options = {
  
--      font = mkOption {
-+      font = lib.mkOption {
-         default = "${pkgs.dejavu_fonts.minimal}/share/fonts/truetype/DejaVuSans.ttf";
--        defaultText = literalExpression ''"''${pkgs.dejavu_fonts.minimal}/share/fonts/truetype/DejaVuSans.ttf"'';
--        type = types.path;
-+        defaultText = lib.literalExpression ''"''${pkgs.dejavu_fonts.minimal}/share/fonts/truetype/DejaVuSans.ttf"'';
-+        type = lib.types.path;
-         description = ''
-           Font file made available for displaying text on the splash screen.
-         '';
-       };
+-    services.resolved.enable = mkOption {
++    services.resolved.enable = lib.mkOption {
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = ''
+         Whether to enable the systemd DNS resolver daemon, `systemd-resolved`.
  
--      themePackages = mkOption {
-+      themePackages = lib.mkOption {
-         default = lib.optional (cfg.theme == "breeze") nixosBreezePlymouth;
--        defaultText = literalMD ''
-+        defaultText = lib.literalMD ''
-           A NixOS branded variant of the breeze theme when
-           `config.${opt.theme} == "breeze"`, otherwise
-           `[ ]`.
-         '';
--        type = types.listOf types.package;
-+        type = lib.types.listOf lib.types.package;
-         description = ''
-           Extra theme packages for plymouth.
-         '';
-       };
+@@ -39,13 +37,13 @@ in
+       '';
+     };
  
--      theme = mkOption {
-+      theme = lib.mkOption {
-         default = "bgrt";
--        type = types.str;
-+        type = lib.types.str;
-         description = ''
-           Splash screen theme.
-         '';
-       };
+-    services.resolved.fallbackDns = mkOption {
++    services.resolved.fallbackDns = lib.mkOption {
+       default = null;
+       example = [
+         "8.8.8.8"
+         "2001:4860:4860::8844"
+       ];
+-      type = types.nullOr (types.listOf types.str);
++      type = lib.types.nullOr (lib.types.listOf lib.types.str);
+       description = ''
+         A list of IPv4 and IPv6 addresses to use as the fallback DNS servers.
+         If this option is null, a compiled-in list of DNS servers is used instead.
+@@ -53,11 +51,11 @@ in
+       '';
+     };
  
--      logo = mkOption {
--        type = types.path;
-+      logo = lib.mkOption {
-+        type = lib.types.path;
-         # Dimensions are 48x48 to match GDM logo
-         default = "${pkgs.nixos-icons}/share/icons/hicolor/48x48/apps/nix-snowflake-white.png";
--        defaultText = literalExpression ''"''${pkgs.nixos-icons}/share/icons/hicolor/48x48/apps/nix-snowflake-white.png"'';
--        example = literalExpression ''
-+        defaultText = lib.literalExpression ''"''${pkgs.nixos-icons}/share/icons/hicolor/48x48/apps/nix-snowflake-white.png"'';
-+        example = lib.literalExpression ''
-           pkgs.fetchurl {
-             url = "https://nixos.org/logo/nixos-hires.png";
-             sha256 = "1ivzgd7iz0i06y36p8m5w48fd8pjqwxhdaavc0pxs7w1g7mcy5si";
-@@ -117,8 +114,8 @@ in
-         '';
-       };
+-    services.resolved.domains = mkOption {
++    services.resolved.domains = lib.mkOption {
+       default = config.networking.search;
+-      defaultText = literalExpression "config.networking.search";
++      defaultText = lib.literalExpression "config.networking.search";
+       example = [ "example.com" ];
+-      type = types.listOf types.str;
++      type = lib.types.listOf lib.types.str;
+       description = ''
+         A list of domains. These domains are used as search suffixes
+         when resolving single-label host names (domain names which
+@@ -71,10 +69,10 @@ in
+       '';
+     };
  
--      extraConfig = mkOption {
--        type = types.lines;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = ''
-           Literal string to append to `configFile`
-@@ -130,7 +127,7 @@ in
+-    services.resolved.llmnr = mkOption {
++    services.resolved.llmnr = lib.mkOption {
+       default = "true";
+       example = "false";
+-      type = types.enum [
++      type = lib.types.enum [
+         "true"
+         "resolve"
+         "false"
+@@ -90,10 +88,10 @@ in
+       '';
+     };
+ 
+-    services.resolved.dnssec = mkOption {
++    services.resolved.dnssec = lib.mkOption {
+       default = "false";
+       example = "true";
+-      type = types.enum [
++      type = lib.types.enum [
+         "true"
+         "allow-downgrade"
+         "false"
+@@ -123,10 +121,10 @@ in
+       '';
+     };
+ 
+-    services.resolved.dnsovertls = mkOption {
++    services.resolved.dnsovertls = lib.mkOption {
+       default = "false";
+       example = "true";
+-      type = types.enum [
++      type = lib.types.enum [
+         "true"
+         "opportunistic"
+         "false"
+@@ -150,15 +148,15 @@ in
+       '';
+     };
+ 
+-    services.resolved.extraConfig = mkOption {
++    services.resolved.extraConfig = lib.mkOption {
+       default = "";
+-      type = types.lines;
++      type = lib.types.lines;
+       description = ''
+         Extra config to append to resolved.conf.
+       '';
+     };
+ 
+-    boot.initrd.services.resolved.enable = mkOption {
++    boot.initrd.services.resolved.enable = lib.mkOption {
+       default = config.boot.initrd.systemd.network.enable;
+       defaultText = "config.boot.initrd.systemd.network.enable";
+       description = ''
+@@ -169,8 +167,8 @@ in
  
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
+-  config = mkMerge [
+-    (mkIf cfg.enable {
++  config = lib.mkMerge [
++    (lib.mkIf cfg.enable {
  
-     boot.kernelParams = [ "splash" ];
+       assertions = [
+         {
+@@ -184,7 +182,7 @@ in
+       # add resolve to nss hosts database if enabled and nscd enabled
+       # system.nssModules is configured in nixos/modules/system/boot/systemd.nix
+       # added with order 501 to allow modules to go before with mkBefore
+-      system.nssDatabases.hosts = (mkOrder 501 [ "resolve [!UNAVAIL=return]" ]);
++      system.nssDatabases.hosts = (lib.mkOrder 501 [ "resolve [!UNAVAIL=return]" ]);
  
-@@ -226,7 +223,7 @@ in
-         # Fonts
-         "/etc/plymouth/fonts".source = pkgs.runCommand "plymouth-initrd-fonts" {} ''
-           mkdir -p $out
--          cp ${escapeShellArg cfg.font} $out
-+          cp ${lib.escapeShellArg cfg.font} $out
-         '';
-         "/etc/fonts/fonts.conf".text = ''
-           <?xml version="1.0"?>
-@@ -321,18 +318,18 @@ in
-       EOF
-     '';
+       systemd.additionalUpstreamSystemUnits = [
+         "systemd-resolved.service"
+@@ -204,7 +202,7 @@ in
+           # https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
+           "resolv.conf".source = "/run/systemd/resolve/stub-resolv.conf";
+         }
+-        // optionalAttrs dnsmasqResolve {
++        // lib.optionalAttrs dnsmasqResolve {
+           "dnsmasq-resolv.conf".source = "/run/systemd/resolve/resolv.conf";
+         };
  
--    boot.initrd.extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable) ''
-+    boot.initrd.extraUtilsCommandsTest = lib.mkIf (!config.boot.initrd.systemd.enable) ''
-       $out/bin/plymouthd --help >/dev/null
-       $out/bin/plymouth --help >/dev/null
-     '';
+@@ -215,7 +213,7 @@ in
  
--    boot.initrd.extraUdevRulesCommands = mkIf (!config.boot.initrd.systemd.enable) ''
-+    boot.initrd.extraUdevRulesCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
-       cp ${config.systemd.package}/lib/udev/rules.d/{70-uaccess,71-seat}.rules $out
-       sed -i '/loginctl/d' $out/71-seat.rules
-     '';
+     })
  
-     # We use `mkAfter` to ensure that LUKS password prompt would be shown earlier than the splash screen.
--    boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.systemd.enable) (mkAfter ''
-+    boot.initrd.preLVMCommands = lib.mkIf (!config.boot.initrd.systemd.enable) (lib.mkAfter ''
-       mkdir -p /etc/plymouth
-       mkdir -p /run/plymouth
-       ln -s $extraUtils/etc/plymouth/logo.png /etc/plymouth/logo.png
-@@ -346,12 +343,12 @@ in
-       plymouth show-splash
-     '');
+-    (mkIf config.boot.initrd.services.resolved.enable {
++    (lib.mkIf config.boot.initrd.services.resolved.enable {
  
--    boot.initrd.postMountCommands = mkIf (!config.boot.initrd.systemd.enable) ''
-+    boot.initrd.postMountCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
-       plymouth update-root-fs --new-root-dir="$targetRoot"
-     '';
- 
-     # `mkBefore` to ensure that any custom prompts would be visible.
--    boot.initrd.preFailCommands = mkIf (!config.boot.initrd.systemd.enable) (mkBefore ''
-+    boot.initrd.preFailCommands = lib.mkIf (!config.boot.initrd.systemd.enable) (lib.mkBefore ''
-       plymouth quit --wait
-     '');
- 
+       assertions = [
+         {

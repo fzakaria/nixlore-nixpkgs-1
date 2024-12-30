@@ -1,22 +1,66 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: update a few defaults
+Subject: Re: [PATCH 0/6] lib.packagesFromDirectoryRecursive: mark directories with `recurseIntoAttrs`
 Date: Mon, 30 Dec 2024 16:05:01 +0000
-Message-ID: <369242.rc1899644985@nixpkgs.nixlore.dev>
-In-Reply-To: <369242.rc1899204372@nixpkgs.nixlore.dev>
-References: <369242@nixpkgs.nixlore.dev> <369242.rc1899204372@nixpkgs.nixlore.dev>
+Message-ID: <369421.c2565663632@nixpkgs.nixlore.dev>
+In-Reply-To: <369421@nixpkgs.nixlore.dev>
+References: <369421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242#discussion_r1899644985
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369421#issuecomment-2565663632
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-> @@ -59,6 +59,7 @@ runTest (
->  
->            services.nextcloud = {
->              enable = true;
-> +            config.dbtype = "sqlite";
+## `nixpkgs-review` result
 
-Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369421`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- emacsPackages.manualPackages.structured-haskell-mode
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 33 packages built:
+
+- emacsPackages.manualPackages.mu4e
+- emacsPackages.manualPackages.notdeft
+- emacsPackages.manualPackages.ott-mode
+- emacsPackages.manualPackages.pod-mode
+- emacsPackages.manualPackages.pod-mode.doc
+- emacsPackages.manualPackages.prisma-mode
+- emacsPackages.manualPackages.prolog-mode
+- emacsPackages.manualPackages.rect-mark
+- emacsPackages.manualPackages.sunrise-commander
+- emacsPackages.manualPackages.sv-kalender
+- emacsPackages.manualPackages.texpresso
+- emacsPackages.manualPackages.tree-sitter-langs
+- emacsPackages.manualPackages.tsc
+- emacsPackages.manualPackages.urweb-mode
+- emacsPackages.manualPackages.voicemacs
+- emacsPackages.manualPackages.wat-mode
+- emacsPackages.manualPackages.xapian-lite
+- emacsPackages.manualPackages.yes-no
+- emacsPackages.manualPackages.youtube-dl
+- emacsPackages.manualPackages.zstd
+- freebsd.boot-install
+- freebsd.freebsdSetupHook
+- freebsd.ports
+- freebsd.source
+- freebsd.xargs-j
+- netbsd.netbsdSetupHook
+- netbsd.source
+- nixpkgs-manual
+- openbsd.compat
+- openbsd.compatHook
+- openbsd.make-rules
+- openbsd.openbsdSetupHook
+- openbsd.source

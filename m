@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] klog-rs: 0.3.1 -> 0.3.2
-Date: Mon, 30 Dec 2024 15:28:53 +0000
-Message-ID: <369398.merged.1735572533@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 15:28:55 +0000
+Message-ID: <369398.c2565625116@nixpkgs.nixlore.dev>
 In-Reply-To: <369398@nixpkgs.nixlore.dev>
 References: <369398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369398#issuecomment-2565625116
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0398cba8401eba4e2a601ce129d1928b873b481f.
+Merge completed (#306934)

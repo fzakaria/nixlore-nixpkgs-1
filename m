@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 Modrinth seq fault
-Date: Mon, 30 Dec 2024 02:36:04 +0000
-Message-ID: <369264.c2564966085@nixpkgs.nixlore.dev>
-In-Reply-To: <369264@nixpkgs.nixlore.dev>
-References: <369264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polypane: 22.1.0 -> 22.1.1
+Date: Mon, 30 Dec 2024 02:36:15 +0000
+Message-ID: <369225.r2525115919@nixpkgs.nixlore.dev>
+In-Reply-To: <369225@nixpkgs.nixlore.dev>
+References: <369225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369264#issuecomment-2564966085
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369225#pullrequestreview-2525115919
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #359820
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

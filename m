@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] sutils: correct license
-Date: Mon, 30 Dec 2024 21:00:29 +0000
-Message-ID: <369486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sutils: correct license
+Date: Mon, 30 Dec 2024 21:00:30 +0000
+Message-ID: <369241.c2565910725@nixpkgs.nixlore.dev>
+In-Reply-To: <369241@nixpkgs.nixlore.dev>
+References: <369241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369241#issuecomment-2565910725
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #369241.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369486
-base-commit: 26c0d26c9e2e80dfc1a14188f0ca3990a826ad98
+Successfully created backport PR for `release-24.11`:
+- #369486

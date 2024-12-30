@@ -1,15 +1,19 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "DocBrown101" <DocBrown101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binary-ninja: init at 4.2.6455
-Date: Mon, 30 Dec 2024 01:54:54 +0000
-Message-ID: <360314.c2564947144@nixpkgs.nixlore.dev>
-In-Reply-To: <360314@nixpkgs.nixlore.dev>
-References: <360314@nixpkgs.nixlore.dev>
+Subject: Re: openra depends on insecure dotnet-runtime-wrapped-6.0.36
+Date: Mon, 30 Dec 2024 10:30:20 +0000
+Message-ID: <360335.c2565295619@nixpkgs.nixlore.dev>
+In-Reply-To: <360335@nixpkgs.nixlore.dev>
+References: <360335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360314#issuecomment-2564947144
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360335#issuecomment-2565295619
+X-GitHub-Login: DocBrown101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with the suggestions re: attribute name. Took major inspiration from #322496 but fixed it up and made the closure smaller with (as far as I can tell) no runtime issues.
+> dependencies were updated upstream
+
+Unfortunately no, it was only divided up!
+- https://github.com/OpenRA/OpenRA/pull/21682
+- https://github.com/OpenRA/OpenRA/pull/21683

@@ -1,74 +1,56 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/50] nixos/services.xserver.desktopManager.enlightenment: remove `with lib;`
-Date: Mon, 30 Dec 2024 15:15:35 +0000
-Message-ID: <369419.patch.e0836261f2de@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/50] nixos/services.xserver.desktopManager.kodi: remove `with lib;`
+Date: Mon, 30 Dec 2024 15:15:36 +0000
+Message-ID: <369419.patch.3ba85539d780@nixpkgs.nixlore.dev>
 In-Reply-To: <369419@nixpkgs.nixlore.dev>
 References: <369419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/e0836261f2de158bd8fb2714de241f84e812dcda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/3ba85539d7802abc2631ce007df36a77fc91b732
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../x11/desktop-managers/enlightenment.nix        | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ nixos/modules/services/x11/desktop-managers/kodi.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index 05ed81e57992..8acd66a1bcdc 100644
---- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-+++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/kodi.nix b/nixos/modules/services/x11/desktop-managers/kodi.nix
+index 0dd2f8ffb829..0330c5b353e1 100644
+--- a/nixos/modules/services/x11/desktop-managers/kodi.nix
++++ b/nixos/modules/services/x11/desktop-managers/kodi.nix
 @@ -4,9 +4,6 @@
-   lib,
+   pkgs,
    ...
  }:
 -
 -with lib;
 -
  let
- 
-   e = pkgs.enlightenment;
-@@ -23,11 +20,11 @@ in
- 
+   cfg = config.services.xserver.desktopManager.kodi;
+ in
+@@ -14,19 +11,19 @@ in
  {
-   meta = {
--    maintainers = teams.enlightenment.members;
-+    maintainers = lib.teams.enlightenment.members;
-   };
- 
-   imports = [
--    (mkRenamedOptionModule
-+    (lib.mkRenamedOptionModule
-       [ "services" "xserver" "desktopManager" "e19" "enable" ]
-       [ "services" "xserver" "desktopManager" "enlightenment" "enable" ]
-     )
-@@ -35,15 +32,15 @@ in
- 
    options = {
+     services.xserver.desktopManager.kodi = {
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = "Enable the kodi multimedia center.";
+       };
  
--    services.xserver.desktopManager.enlightenment.enable = mkOption {
--      type = types.bool;
-+    services.xserver.desktopManager.enlightenment.enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = "Enable the Enlightenment desktop environment.";
+-      package = mkPackageOption pkgs "kodi" {
++      package = lib.mkPackageOption pkgs "kodi" {
+         example = "kodi.withPackages (p: with p; [ jellyfin pvr-iptvsimple vfs-sftp ])";
+       };
      };
- 
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     environment.systemPackages = with pkgs; [
-       enlightenment.econnman
-@@ -105,7 +102,7 @@ in
- 
-     services.udisks2.enable = true;
-     services.upower.enable = config.powerManagement.enable;
--    services.libinput.enable = mkDefault true;
-+    services.libinput.enable = lib.mkDefault true;
- 
-     services.dbus.packages = [ e.efl ];
- 
+     services.xserver.desktopManager.session = [
+       {
+         name = "kodi";

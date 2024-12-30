@@ -1,29 +1,47 @@
-From: "Quackification" <Quackification@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: VirtualBox with kvm patch
-Date: Mon, 30 Dec 2024 06:04:22 +0000
-Message-ID: <369311.c2565058788@nixpkgs.nixlore.dev>
-In-Reply-To: <369311@nixpkgs.nixlore.dev>
-References: <369311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.spacy-pkuseg: 0.0.33 -> 1.0.0
+Date: Mon, 30 Dec 2024 06:05:33 +0000
+Message-ID: <369211.c2565059443@nixpkgs.nixlore.dev>
+In-Reply-To: <369211@nixpkgs.nixlore.dev>
+References: <369211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369311#issuecomment-2565058788
-X-GitHub-Login: Quackification
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369211#issuecomment-2565059443
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-think i found the offending code. however default.nix says that kvmPatchVersion = "20241220"
-```
-++ optional enableKvm (
-      let
-        patchVboxVersion =
-          # There is no updated patch for 7.0.22 yet, but the older one still applies.
-          if finalAttrs.virtualboxVersion == "7.0.22" then "7.0.20" else finalAttrs.virtualboxVersion;
-      in
-      fetchpatch {
-        name = "virtualbox-${finalAttrs.virtualboxVersion}-kvm-dev-${finalAttrs.kvmPatchVersion}.patch";
-        url = "https://github.com/cyberus-technology/virtualbox-kvm/releases/download/dev-${finalAttrs.kvmPatchVersion}/kvm-backend-${patchVboxVersion}-dev-${finalAttrs.kvmPatchVersion}.patch";
-        hash = finalAttrs.kvmPatchHash;
-      }
-    )
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369211`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-pkuseg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-pkuseg
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-pkuseg
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-pkuseg

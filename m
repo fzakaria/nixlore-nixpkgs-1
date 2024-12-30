@@ -1,64 +1,45 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: postgresql fails to install: derivation contains an illegal reference specifier 'man'
-Date: Mon, 30 Dec 2024 11:33:22 +0000
-Message-ID: <369366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] robrix: init at 0.1.0-pre-alpha
+Date: Mon, 30 Dec 2024 11:34:44 +0000
+Message-ID: <369367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369366
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369367
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-```
-# nixos-rebuild switch
-evaluation warning: nur.overlay has been replaced by nur.overlays.default
-building the system configuration...
-evaluation warning: nur.overlay has been replaced by nur.overlays.default
-evaluation warning: The option `services.samba.shares' defined in `/nix/store/0lwkq1aw821kd528p4sii8f6ym4bghs4-source/samba.nix' has been renamed to `services.samba.settings'.
-evaluation warning: taskwarrior was replaced by taskwarrior3, which requires manual transition from taskwarrior 2.6, read upstream's docs: https://taskwarrior.org/docs/upgrade-3/
-[1/1/17 built] building postgresql-14.15 (installCheckPhase): ok          290 m       cconflict ... ok          417 ms
+## Things done
 
-error: derivation contains an illegal reference specifier 'man'
-error: 1 dependencies of derivation '/nix/store/2as4zxz8bgfcplra5ghikmywk8rlr41d-postgresql-and-plugins-14.15.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/nczdanlvm837k32xkdi75wiafdyzlpl1-postgresql-configfile-check.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/wnc4x8kb45fdac454zbwap636npx016m-nixos-system-nixos-25.05.20241229.88195a9.drv' failed to build
-```
-## Additional context
-```
-services.postgresql = {
-    enable = true;
-    package = pkgs.postgresql_14;
-    extensions = (p: [p.pgvector]);
-    # ...
-}
-```
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.6, NixOS, 25.05 (Warbler), 25.05.20241229.88195a9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.3`
- - channels(root): `"nixos"`
- - channels(suhr): `""`
- - nixpkgs: `/nix/store/zq2axpgzd5kykk1v446rkffj3bxa2m2h-source`
-
-## Notify maintainers
-
-@thoughtpolice @danbst @globin @ivan @ma27 @wolfgangwalther
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369366
+GitHub: https://github.com/NixOS/nixpkgs/pull/369367
+base-commit: ba810efd75c5652d38b54e089f15a270c396cb9f

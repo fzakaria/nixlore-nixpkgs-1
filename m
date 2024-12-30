@@ -1,99 +1,34 @@
 From: "Gongqi Huang" <gongqih@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] typst: add customized builder for typst packages
-Date: Mon, 30 Dec 2024 02:27:11 +0000
-Message-ID: <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] maintainers: add cherrypiejam
+Date: Mon, 30 Dec 2024 02:27:12 +0000
+Message-ID: <369283.patch.8149e604ef4d@nixpkgs.nixlore.dev>
 In-Reply-To: <369283@nixpkgs.nixlore.dev>
 References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283/commits/5e43ed5495ea942dce221ad160b4cb50d8e03f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283/commits/8149e604ef4df7db42f46d54c94213a4e4ca7b57
 X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/build-typst-package.nix | 60 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/build-support/build-typst-package.nix
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
-new file mode 100644
-index 000000000000..47e35251be20
---- /dev/null
-+++ b/pkgs/build-support/build-typst-package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+}:
-+
-+/**
-+  `buildTypstPackage` is a helper builder for typst packages.
-+
-+  # Inputs
-+
-+    `attrs`
-+    : attrs for stdenvNoCC.mkDerivation + typstDeps (a list of `buildTypstPackage` derivations)
-+
-+  # Example
-+  ```nix
-+  { buildTypstPackage, typstPackages }:
-+
-+  buildTypstPackage {
-+    pname = "example";
-+    version = "0.0.1";
-+    src = ./.;
-+    typstDeps = with typstPackages; [ oxifmt ];
-+  }
-+  ```
-+*/
-+
-+lib.extendMkDerivation {
-+  constructDrv = stdenvNoCC.mkDerivation;
-+
-+  excludeDrvArgNames = [
-+    "typstDeps"
-+  ];
-+
-+  extendDrvArgs =
-+    finalAttrs:
-+    {
-+      typstDeps ? [ ],
-+      ...
-+    }@attrs:
-+    {
-+      name = "typst-package-${finalAttrs.pname}-${finalAttrs.version}";
-+
-+      installPhase =
-+        let
-+          outDir = "$out/lib/typst-packages/${finalAttrs.pname}/${finalAttrs.version}";
-+        in
-+        ''
-+          runHook preInstall
-+          mkdir -p ${outDir}
-+          cp -r . ${outDir}
-+          runHook postInstall
-+        '';
-+
-+      propagatedBuildInputs = typstDeps;
-+
-+      passthru = {
-+        inherit typstDeps;
-+      };
-+    };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c61790639de..b6c170299879 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15285,6 +15285,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4549dd47d887..44537e6e2809 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4191,6 +4191,11 @@
+     name = "CherryKitten";
+     keys = [ { fingerprint = "264C FA1A 194C 585D F822  F673 C01A 7CBB A617 BD5F"; } ];
    };
- 
-+  buildTypstPackage = callPackage ../build-support/build-typst-package.nix { };
-+
-   ueberzug = with python3Packages; toPythonApplication ueberzug;
- 
-   ueberzugpp = callPackage ../by-name/ue/ueberzugpp/package.nix {
++  cherrypiejam = {
++    github = "cherrypiejam";
++    githubId = 46938348;
++    name = "Gongqi Huang";
++  };
+   chessai = {
+     email = "chessai1996@gmail.com";
+     github = "chessai";

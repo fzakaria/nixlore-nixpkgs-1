@@ -1,37 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rustpython: unmark as broken on x86_64-darwin
-Date: Mon, 30 Dec 2024 21:30:05 +0000
-Message-ID: <369498.patch.8d1796dfc766@nixpkgs.nixlore.dev>
-In-Reply-To: <369498@nixpkgs.nixlore.dev>
-References: <369498@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: systemd missing explicit openssl dependency
+Date: Mon, 30 Dec 2024 21:30:38 +0000
+Message-ID: <369446.c2565935899@nixpkgs.nixlore.dev>
+In-Reply-To: <369446@nixpkgs.nixlore.dev>
+References: <369446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369498/commits/8d1796dfc766fb73252d662f6ada9ffdd82d732d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369446#issuecomment-2565935899
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustpython/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+My reading of the meson build script (https://github.com/systemd/systemd/blob/main/meson.build#L1383) is that OpenSSL has `required: true` set specifically because of the `lib.mesonEnable "openssl"` line in the nix module.
 
-diff --git a/pkgs/by-name/ru/rustpython/package.nix b/pkgs/by-name/ru/rustpython/package.nix
-index 6da99e7504c8..d7e0c1778159 100644
---- a/pkgs/by-name/ru/rustpython/package.nix
-+++ b/pkgs/by-name/ru/rustpython/package.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-   python3,
-@@ -40,7 +39,6 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Python 3 interpreter in written Rust";
-     homepage = "https://rustpython.github.io";
--    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ prusnak ];
-     mainProgram = "rustpython";
+It looks like the users of openssl are:
+ * libfido2
+ * resolved
+ * sysupdate
+ * importd
+ * homed
+
+For resolved, either OpenSSL or libgcrypt can be used for DNSSEC, and we already require libgcrypt. OpenSSL is required for dns-over-tls, though, so it may make sense to replace the libgcrypt dependency if both protocols are enabled together.

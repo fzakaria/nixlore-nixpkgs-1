@@ -1,107 +1,94 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] poco: 1.13.3 -> 1.14.1
-Date: Mon, 30 Dec 2024 06:28:36 +0000
-Message-ID: <369312.patch.8222a3c2f7e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pothos: fix the build against poco-1.14
+Date: Mon, 30 Dec 2024 06:28:37 +0000
+Message-ID: <369312.patch.5a811fb87e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <369312@nixpkgs.nixlore.dev>
 References: <369312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312/commits/8222a3c2f7e8d0cbc1eadea405ddd94037d87a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312/commits/5a811fb87e1f68c8dd933b4f2d5bf9e0c86fc44c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/pocoproject/poco/releases/tag/poco-1.14.0-release
-- https://github.com/pocoproject/poco/releases/tag/poco-1.14.1-release
 ---
- ...nternal-pcre-files-for-static-builds.patch | 23 +++++++++++++++++++
- pkgs/by-name/po/poco/package.nix              | 18 +++++++++++----
- 2 files changed, 37 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/po/poco/disable-internal-pcre-files-for-static-builds.patch
+ pkgs/applications/radio/pothos/cstring.patch | 50 ++++++++++++++++++++
+ pkgs/applications/radio/pothos/default.nix   |  5 ++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/applications/radio/pothos/cstring.patch
 
-diff --git a/pkgs/by-name/po/poco/disable-internal-pcre-files-for-static-builds.patch b/pkgs/by-name/po/poco/disable-internal-pcre-files-for-static-builds.patch
+diff --git a/pkgs/applications/radio/pothos/cstring.patch b/pkgs/applications/radio/pothos/cstring.patch
 new file mode 100644
-index 000000000000..bdc57a6ce8e3
+index 000000000000..4e8957c3f122
 --- /dev/null
-+++ b/pkgs/by-name/po/poco/disable-internal-pcre-files-for-static-builds.patch
-@@ -0,0 +1,23 @@
-+diff --git a/Foundation/CMakeLists.txt b/Foundation/CMakeLists.txt
-+index d5f3b267d..dfaf99a10 100644
-+--- a/Foundation/CMakeLists.txt
-++++ b/Foundation/CMakeLists.txt
-+@@ -31,11 +31,13 @@ if(POCO_UNBUNDLED)
-+ 	find_package(ZLIB REQUIRED)
-+ 	find_package(Utf8Proc REQUIRED)
++++ b/pkgs/applications/radio/pothos/cstring.patch
+@@ -0,0 +1,50 @@
++Submodule blocks contains modified content
++diff --git a/blocks/file/BinaryFileSink.cpp b/blocks/file/BinaryFileSink.cpp
++index 31c9a41..0083b0d 100644
++--- a/blocks/file/BinaryFileSink.cpp
+++++ b/blocks/file/BinaryFileSink.cpp
++@@ -13,6 +13,7 @@
++ #endif //_MSC_VER
++ #include <stdio.h>
++ #include <cerrno>
+++#include <cstring>
 +
-+-	#HACK: Unicode.cpp requires functions from these files. The can't be taken from the library
-+-	POCO_SOURCES(SRCS RegExp
-+-		src/pcre2_ucd.c
-+-		src/pcre2_tables.c
-+-	)
-++    if(NOT POCO_STATIC AND BUILD_SHARED_LIBS)
-++    	#HACK: Unicode.cpp requires functions from these files. The can't be taken from the library
-++    	POCO_SOURCES(SRCS RegExp
-++    		src/pcre2_ucd.c
-++    		src/pcre2_tables.c
-++        )
-++    endif()
++ #ifndef O_BINARY
++ #define O_BINARY 0
++diff --git a/blocks/file/BinaryFileSource.cpp b/blocks/file/BinaryFileSource.cpp
++index 0151231..379d383 100644
++--- a/blocks/file/BinaryFileSource.cpp
+++++ b/blocks/file/BinaryFileSource.cpp
++@@ -13,6 +13,7 @@
++ #endif //_MSC_VER
++ #include <stdio.h>
++ #include <cerrno>
+++#include <cstring>
 +
-+ else()
-+ 	# pcre2
-diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
-index 86a8eba7aff3..3f1c71b53514 100644
---- a/pkgs/by-name/po/poco/package.nix
-+++ b/pkgs/by-name/po/poco/package.nix
-@@ -10,18 +10,19 @@
-   sqlite,
-   openssl,
-   unixODBC,
-+  utf8proc,
-   libmysqlclient,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "poco";
- 
--  version = "1.13.3";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "pocoproject";
-     repo = "poco";
--    sha256 = "sha256-ryBQjzg1DyYd/LBZzjHxq8m/7ZXRSKNNGRkIII0eHK0=";
-+    hash = "sha256-acq2eja61sH/QHwMPmiDNns2jvXRTk0se/tHj9XRSiU=";
-     rev = "poco-${version}-release";
-   };
- 
-@@ -32,8 +33,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     unixODBC
-+    utf8proc
-     libmysqlclient
-   ];
++ #ifndef O_BINARY
++ #define O_BINARY 0
++diff --git a/blocks/file/TextFileSink.cpp b/blocks/file/TextFileSink.cpp
++index b4b2f08..2be66e2 100644
++--- a/blocks/file/TextFileSink.cpp
+++++ b/blocks/file/TextFileSink.cpp
++@@ -6,6 +6,7 @@
++ #include <complex>
++ #include <fstream>
++ #include <cerrno>
+++#include <cstring>
 +
-   propagatedBuildInputs = [
-     zlib
-     pcre2
-@@ -50,8 +53,15 @@ stdenv.mkDerivation rec {
-   MYSQL_DIR = libmysqlclient;
-   MYSQL_INCLUDE_DIR = "${MYSQL_DIR}/include/mysql";
- 
--  configureFlags = [
--    "--unbundled"
-+  cmakeFlags = [
-+    # use nix provided versions of sqlite, zlib, pcre, expat, ... instead of bundled versions
-+    "-DPOCO_UNBUNDLED=ON"
-+  ];
++ /***********************************************************************
++  * |PothosDoc Text File Sink
++Submodule soapy contains modified content
++diff --git a/soapy/DemoController.cpp b/soapy/DemoController.cpp
++index 4ce8ead..9a4e742 100644
++--- a/soapy/DemoController.cpp
+++++ b/soapy/DemoController.cpp
++@@ -6,6 +6,7 @@
++ #include <iostream>
++ #include <chrono>
++ #include <algorithm> //min/max
+++#include <cstring>
 +
-+  patches = [
-+    # poco builds its own version of pcre, disable it for static builds
-+    # https://github.com/pocoproject/poco/issues/4871
-+    ./disable-internal-pcre-files-for-static-builds.patch
++ /***********************************************************************
++  * |PothosDoc SDR Demo Controller
+diff --git a/pkgs/applications/radio/pothos/default.nix b/pkgs/applications/radio/pothos/default.nix
+index 641df521c7fd..0cb55472d342 100644
+--- a/pkgs/applications/radio/pothos/default.nix
++++ b/pkgs/applications/radio/pothos/default.nix
+@@ -41,8 +41,13 @@ mkDerivation rec {
+       url = "https://github.com/pothosware/PothosCore/commit/092d1209b0fd0aa8a1733706c994fa95e66fd017.patch";
+       hash = "sha256-bZXG8kD4+1LgDV8viZrJ/DMjg8UvW7b5keJQDXurfkA=";
+     })
++    # various source files are missing imports of <cstring>
++    ./cstring.patch
    ];
  
-   postFixup = ''
++  # poco 1.14 requires c++17
++  NIX_CFLAGS_COMPILE = [ "-std=gnu++17" ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config

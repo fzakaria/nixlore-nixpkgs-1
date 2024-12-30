@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: init
-Date: Mon, 30 Dec 2024 22:28:11 +0000
-Message-ID: <369415.c2565971712@nixpkgs.nixlore.dev>
-In-Reply-To: <369415@nixpkgs.nixlore.dev>
-References: <369415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2024-12-16 -> 0-unstable-2024-12-26
+Date: Mon, 30 Dec 2024 22:28:42 +0000
+Message-ID: <369488.c2565971985@nixpkgs.nixlore.dev>
+In-Reply-To: <369488@nixpkgs.nixlore.dev>
+References: <369488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#issuecomment-2565971712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369488#issuecomment-2565971985
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,80 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 # [nixpkgs-reviewd](https://github.com/phanirithvij/nixpkgs-reviewd) workflow finished
 
-**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/12552400861
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/12552397158
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369415`
+Command: `nixpkgs-review pr 369488`
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+- pkgsite
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369415`
+Command: `nixpkgs-review pr 369488`
 
 ---
 ### `aarch64-darwin`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- homepage-dashboard
-
-  :white_check_mark: 12 packages built:
-
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+- pkgsite
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369415`
+Command: `nixpkgs-review pr 369488`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- dprint-plugins.dprint-plugin-biome
-- dprint-plugins.dprint-plugin-dockerfile
-- dprint-plugins.dprint-plugin-json
-- dprint-plugins.dprint-plugin-jupyter
-- dprint-plugins.dprint-plugin-markdown
-- dprint-plugins.dprint-plugin-ruff
-- dprint-plugins.dprint-plugin-toml
-- dprint-plugins.dprint-plugin-typescript
-- dprint-plugins.g-plane-malva
-- dprint-plugins.g-plane-markup_fmt
-- dprint-plugins.g-plane-pretty_graphql
-- dprint-plugins.g-plane-pretty_yaml
+- pkgsite

@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.simsimd: 6.2.2 -> 6.2.3
-Date: Mon, 30 Dec 2024 22:36:46 +0000
-Message-ID: <369490.merged.1735598206@nixpkgs.nixlore.dev>
-In-Reply-To: <369490@nixpkgs.nixlore.dev>
-References: <369490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: remove outdated references to CODEOWNERS
+Date: Mon, 30 Dec 2024 22:39:16 +0000
+Message-ID: <369505.rc1899828776@nixpkgs.nixlore.dev>
+In-Reply-To: <369505.rc1899827842@nixpkgs.nixlore.dev>
+References: <369505@nixpkgs.nixlore.dev> <369505.rc1899827842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369490
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369505#discussion_r1899828776
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e93908c398041b54bf68313d2a5f0117cf892110.
+> diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+> @@ -351,5 +351,5 @@ Here are some additional tips that didn't fit in above.
+>          and work the new member into the `haskell-updates` rotation.
+>  
+>      1.  Optionally, have the new member add themselves to the Haskell
+> -        section in [`CODEOWNERS`](../../../.github/CODEOWNERS).  This
+> +        section in [`OWNERS`](../../../ci/CODEOWNERS).  This
+
+Thank you!

@@ -1,15 +1,31 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storj-uplink: 1.119.3 -> 1.119.8
-Date: Mon, 30 Dec 2024 18:00:17 +0000
-Message-ID: <369176.c2565770265@nixpkgs.nixlore.dev>
-In-Reply-To: <369176@nixpkgs.nixlore.dev>
-References: <369176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libftdi: fix cross-compile
+Date: Mon, 30 Dec 2024 18:02:03 +0000
+Message-ID: <369149.c2565771890@nixpkgs.nixlore.dev>
+In-Reply-To: <369149@nixpkgs.nixlore.dev>
+References: <369149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369176#issuecomment-2565770265
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369149#issuecomment-2565771890
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369149`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- humility
+- infnoise
+- lcdproc
+- libftdi
+- qradiolink
+- xc3sprog

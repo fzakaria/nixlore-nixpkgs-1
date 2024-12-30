@@ -1,80 +1,87 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] python312Packages.zope-proxy: 5.3 -> 6.1
-Date: Mon, 30 Dec 2024 09:22:48 +0000
-Message-ID: <369331.patch.09aee6801235@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] python312Packages.zope-schema: refactor
+Date: Mon, 30 Dec 2024 09:22:49 +0000
+Message-ID: <369331.patch.ac4d0ff3b6e3@nixpkgs.nixlore.dev>
 In-Reply-To: <369331@nixpkgs.nixlore.dev>
 References: <369331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/09aee68012350575e577a84655bd274d158328f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/ac4d0ff3b6e3508eb283bea178d2778ad715e848
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zopefoundation/zope.proxy/blob/6.1/CHANGES.rst
 ---
- .../python-modules/zope-proxy/default.nix     | 31 +++++++++++--------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+ .../python-modules/zope-schema/default.nix    | 43 ++++++++++++-------
+ 1 file changed, 27 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-proxy/default.nix b/pkgs/development/python-modules/zope-proxy/default.nix
-index cb204cc57753..b480cdd9396e 100644
---- a/pkgs/development/python-modules/zope-proxy/default.nix
-+++ b/pkgs/development/python-modules/zope-proxy/default.nix
-@@ -1,39 +1,44 @@
+diff --git a/pkgs/development/python-modules/zope-schema/default.nix b/pkgs/development/python-modules/zope-schema/default.nix
+index a1f4a8f263f7..739e55795ced 100644
+--- a/pkgs/development/python-modules/zope-schema/default.nix
++++ b/pkgs/development/python-modules/zope-schema/default.nix
+@@ -1,38 +1,49 @@
  {
    lib,
    buildPythonPackage,
 -  fetchPypi,
--  pythonOlder,
+-  zope-location,
 +  fetchFromGitHub,
-   setuptools,
++  setuptools,
+   zope-event,
    zope-interface,
+-  zope-testing,
++  unittestCheckHook,
++  zope-i18nmessageid,
  }:
  
  buildPythonPackage rec {
-   pname = "zope-proxy";
--  version = "5.3";
-+  version = "6.1";
-   pyproject = true;
+-  pname = "zope.schema";
++  pname = "zope-schema";
+   version = "7.0.1";
++  pyproject = true;
  
--  disabled = pythonOlder "3.7";
--
 -  src = fetchPypi {
--    pname = "zope.proxy";
--    inherit version;
--    hash = "sha256-rSTSjrxq3p++vgzEvcTsUNHe5BpFPjMa/SoSYL6Wdgg=";
+-    inherit pname version;
+-    hash = "sha256-6tTbywM1TU5BDJo7kERR60TZAlR1Gxy97fSmGu3p+7k=";
 +  src = fetchFromGitHub {
 +    owner = "zopefoundation";
-+    repo = "zope.proxy";
++    repo = "zope.schema";
 +    tag = version;
-+    hash = "sha256-RgkUojCAfwAGv8Jek2Ucg0KMtPviwXjuiO70iisParM=";
++    hash = "sha256-aUjlSgMfoKQdE0ta8jxNjh+L7OKkfOVvUWnvhx+QRsI=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools<74" "setuptools"
-+  '';
-+
+-  propagatedBuildInputs = [
+-    zope-location
 +  build-system = [ setuptools ];
++
++  dependencies = [
+     zope-event
+     zope-interface
+-    zope-testing
+   ];
  
--  propagatedBuildInputs = [ zope-interface ];
-+  dependencies = [ zope-interface ];
- 
-   # circular deps
-   doCheck = false;
- 
-   pythonImportsCheck = [ "zope.proxy" ];
+-  # ImportError: No module named 'zope.event'
+-  # even though zope-event has been included.
+-  # Package seems to work fine.
+-  doCheck = false;
++  pythonImportsCheck = [ "zope.schema" ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++    zope-i18nmessageid
++  ];
++
++  unittestFlagsArray = [ "src/zope/schema/tests" ];
++
++  pythonNamespaces = [ "zope" ];
  
 -  meta = with lib; {
-+  pythonNamespaces = [ "zope" ];
-+
 +  meta = {
-     homepage = "https://github.com/zopefoundation/zope.proxy";
-     description = "Generic Transparent Proxies";
-     changelog = "https://github.com/zopefoundation/zope.proxy/blob/${version}/CHANGES.rst";
--    license = licenses.zpl21;
+     homepage = "https://github.com/zopefoundation/zope.schema";
+     description = "zope.interface extension for defining data schemas";
+-    license = licenses.zpl20;
++    changelog = "https://github.com/zopefoundation/zope.schema/blob/${src.tag}/CHANGES.rst";
 +    license = lib.licenses.zpl21;
      maintainers = [ ];
    };

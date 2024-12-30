@@ -1,13 +1,13 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sea-orm-cli: 1.1.1 -> 1.1.3
-Date: Mon, 30 Dec 2024 11:13:54 +0000
-Message-ID: <369355.c2565344669@nixpkgs.nixlore.dev>
-In-Reply-To: <369355@nixpkgs.nixlore.dev>
-References: <369355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplotask: 1.16.2 -> 1.16.3
+Date: Mon, 30 Dec 2024 11:19:42 +0000
+Message-ID: <369350.c2565350440@nixpkgs.nixlore.dev>
+In-Reply-To: <369350@nixpkgs.nixlore.dev>
+References: <369350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369355#issuecomment-2565344669
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369350#issuecomment-2565350440
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369355`
+Command: `nixpkgs-review pr 369350`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- sea-orm-cli
+- simplotask

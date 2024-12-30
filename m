@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: remove outdated references to CODEOWNERS
-Date: Mon, 30 Dec 2024 23:24:47 +0000
-Message-ID: <369505.merged.1735601087@nixpkgs.nixlore.dev>
-In-Reply-To: <369505@nixpkgs.nixlore.dev>
-References: <369505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.triton: fix torch.compile
+Date: Mon, 30 Dec 2024 23:26:34 +0000
+Message-ID: <369495.c2566004376@nixpkgs.nixlore.dev>
+In-Reply-To: <369495@nixpkgs.nixlore.dev>
+References: <369495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369505
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369495#issuecomment-2566004376
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ed15046bb4487a5b162ad93f3630e0f24975cf9.
+Ah didn't realize that was part of the driver.

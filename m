@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 1.7.8 -> 1.8.1
-Date: Mon, 30 Dec 2024 17:56:01 +0000
-Message-ID: <369460.patch.e2448ea1b551@nixpkgs.nixlore.dev>
-In-Reply-To: <369460@nixpkgs.nixlore.dev>
-References: <369460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparkleshare: Remove
+Date: Mon, 30 Dec 2024 17:56:46 +0000
+Message-ID: <369454.c2565767504@nixpkgs.nixlore.dev>
+In-Reply-To: <369454@nixpkgs.nixlore.dev>
+References: <369454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369460/commits/e2448ea1b551599554610c74f697164f0ab2ccd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369454#issuecomment-2565767504
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maturin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index c52bbe75e7fc..1ac5f00e81ad 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.7.8";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-2uf49Rz6x0+Mb9EKjyAIlfdmfZ3qRVFLUgwW02SDE48=";
-+    hash = "sha256-Ix1UTVYJRPTii/LqJQto+und+BrSAIZeHlTA6biysm0=";
-   };
- 
--  cargoHash = "sha256-SXomWGP7xCheIW2n1QNavq28EVWOpwh9AsCYPPUMm14=";
-+  cargoHash = "sha256-xC0zCDGE0AynMUc5qSkgOYB3JqOWDlc8oz4yi6cGCJs=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+I'm not sure either. You were recommended by GitHub and I didn't check closely. Feel free to ignore if you wish.

@@ -1,23 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: shrink darwin closure
-Date: Mon, 30 Dec 2024 15:52:46 +0000
-Message-ID: <369399.c2565650997@nixpkgs.nixlore.dev>
-In-Reply-To: <369399@nixpkgs.nixlore.dev>
-References: <369399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: update a few defaults
+Date: Mon, 30 Dec 2024 15:53:00 +0000
+Message-ID: <369242.rc1899637507@nixpkgs.nixlore.dev>
+In-Reply-To: <369242.rc1899202669@nixpkgs.nixlore.dev>
+References: <369242@nixpkgs.nixlore.dev> <369242.rc1899202669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369399#issuecomment-2565650997
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242#discussion_r1899637507
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Zed-editor's closure currently depends on three versions of apple-sdk, at least two of which are not needed at runtime.
-> 
-> FWIW, no `apple-sdk` package should ever be required at runtime. They contain purely compile‐time stubs. If there’s any remaining it should be possible to remove.
-> 
-> Mild preference to omit (a) in favour of waiting for #369094 to make its way through the cycle.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -416,7 +420,8 @@ in {
+>      config = {
+>        dbtype = mkOption {
+>          type = types.enum [ "sqlite" "pgsql" "mysql" ];
+> -        default = "sqlite";
+> +        default = if versionAtLeast "25.05" config.system.stateVersion then "pgsql" else "sqlite";
 
-The remaining apple-sdk runtime dependency is caused by perl (which is needed by git). So that'd be the topic for a separate staging PR, as perl afaik is a transitive build dependency of almost all packages.
-
-As for the strip debug list, I'll make sure to remove it again once the strip hook change has made its way into master. :)
+This would silently activate a postgresql for everyone who has nextcloud already configured, but with a remote database.
+So I'd prefer to keep this opt-in.

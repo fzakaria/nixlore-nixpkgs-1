@@ -1,26 +1,24 @@
-From: "tecosaur" <tecosaur@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FR: Secret configuration in the immich service
-Date: Mon, 30 Dec 2024 12:30:54 +0000
-Message-ID: <369379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdesktop: fix build
+Date: Mon, 30 Dec 2024 12:32:05 +0000
+Message-ID: <369354.rc1899513791@nixpkgs.nixlore.dev>
+In-Reply-To: <369354.patch.d5c857825bdd@nixpkgs.nixlore.dev>
+References: <369354@nixpkgs.nixlore.dev> <369354.patch.d5c857825bdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369379
-X-GitHub-Login: tecosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369354#discussion_r1899513791
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, `services.immich.settings` can be used to configure Immich. However, this isn't great when it comes to secrets, namely:
-- `settings.oauth.clientSecret`
-- `settings.notifier.smtp.transport.password`
+> diff --git a/pkgs/by-name/rd/rdesktop/package.nix b/pkgs/by-name/rd/rdesktop/package.nix
+> @@ -48,6 +48,12 @@ stdenv.mkDerivation (rec {
+>      "--disable-smartcard"
+>    ] ++ lib.optional (!enableCredssp) "--disable-credssp";
+>  
+> +  env = {
+> +    NIX_CFLAGS_COMPILE = toString [
+> +      "-Wno-error=incompatible-pointer-types"
 
-There's a request for secret envvar/file support in the Immich repo, and I've advocated for secret file support there, but it seems unlikely at this stage: https://github.com/immich-app/immich/discussions/14815#discussioncomment-11696220
-
-I wonder if a similar approach could be taken as with Gitea, where you can set something like `clientSecretFile` and when used a template value is inserted and expanded at runtime as a `preStart` part of the service.
-
-https://github.com/NixOS/nixpkgs/blob/da8fa31560cfcdba131b1ad35b7aa91a01d6e753/nixos/modules/services/misc/gitea.nix#L536-L598
-
-What do the Immich module people think? @jvanbruegge @dotlambda
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369379
+looks like a real bug that shouldn't be disabled: https://src.fedoraproject.org/rpms/rdesktop/blob/rawhide/f/53ba87dc174175e98332e22355ad8662c02880d6.patch

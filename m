@@ -1,25 +1,25 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/50] nixos/services.xserver.cmt: remove `with lib;`
+Subject: [PATCH 20/49] nixos/services.xserver.windowManager.ragnarwm: remove `with lib;`
 Date: Mon, 30 Dec 2024 15:16:01 +0000
-Message-ID: <369419.patch.ae638c0c4cac@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420.patch.33694b470d08@nixpkgs.nixlore.dev>
+In-Reply-To: <369420@nixpkgs.nixlore.dev>
+References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/ae638c0c4cacbadea6f1a04c33ce575147865e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/33694b470d0835ea736d539cafc3c0e883b3ad10
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/hardware/cmt.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ nixos/modules/services/x11/window-managers/ragnarwm.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/x11/hardware/cmt.nix b/nixos/modules/services/x11/hardware/cmt.nix
-index 23f07e5de06e..8d037f038625 100644
---- a/nixos/modules/services/x11/hardware/cmt.nix
-+++ b/nixos/modules/services/x11/hardware/cmt.nix
+diff --git a/nixos/modules/services/x11/window-managers/ragnarwm.nix b/nixos/modules/services/x11/window-managers/ragnarwm.nix
+index 0c5b06fb4e57..7819128bed51 100644
+--- a/nixos/modules/services/x11/window-managers/ragnarwm.nix
++++ b/nixos/modules/services/x11/window-managers/ragnarwm.nix
 @@ -4,9 +4,6 @@
    pkgs,
    ...
@@ -28,32 +28,23 @@ index 23f07e5de06e..8d037f038625 100644
 -with lib;
 -
  let
+   cfg = config.services.xserver.windowManager.ragnarwm;
+ in
+@@ -15,14 +12,14 @@ in
  
-   cfg = config.services.xserver.cmt;
-@@ -18,13 +15,13 @@ in
    options = {
+     services.xserver.windowManager.ragnarwm = {
+-      enable = mkEnableOption "ragnarwm";
+-      package = mkPackageOption pkgs "ragnarwm" { };
++      enable = lib.mkEnableOption "ragnarwm";
++      package = lib.mkPackageOption pkgs "ragnarwm" { };
+     };
+   };
  
-     services.xserver.cmt = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Enable chrome multitouch input (cmt). Touchpad drivers that are configured for chromebooks.";
-       };
--      models = mkOption {
--        type = types.enum [
-+      models = lib.mkOption {
-+        type = lib.types.enum [
-           "atlas"
-           "banjo"
-           "candy"
-@@ -83,7 +80,7 @@ in
-     }; # closes services
-   }; # closes options
+   ###### implementation
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     services.xserver.modules = [ pkgs.xf86_input_cmt ];
- 
+     services.displayManager.sessionPackages = [ cfg.package ];
+     environment.systemPackages = [ cfg.package ];
+   };

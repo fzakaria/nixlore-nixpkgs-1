@@ -1,15 +1,22 @@
-From: "powpingdone" <powpingdone@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epson-escpr-1.7.20 failed with exit code 2 after 11s in buildPhase
-Date: Mon, 30 Dec 2024 01:00:33 +0000
-Message-ID: <368161.c2564926418@nixpkgs.nixlore.dev>
-In-Reply-To: <368161@nixpkgs.nixlore.dev>
-References: <368161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-memory-allocator: use tag in src, do not reference src
+Date: Mon, 30 Dec 2024 01:42:57 +0000
+Message-ID: <368245.rc1899234890@nixpkgs.nixlore.dev>
+In-Reply-To: <368245.rc1897620520@nixpkgs.nixlore.dev>
+References: <368245@nixpkgs.nixlore.dev> <368245.rc1897620520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368161#issuecomment-2564926418
-X-GitHub-Login: powpingdone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368245#discussion_r1899234890
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A rather random issue with this patch, the patches for the files in `/lib` is DOS line endings, while the stuff in `/src` is UNIX. Split it up, `unix2dos` the `/lib` patches, and apply via `--binary` or whatever.
+> diff --git a/pkgs/by-name/vu/vulkan-memory-allocator/package.nix b/pkgs/by-name/vu/vulkan-memory-allocator/package.nix
+> @@ -4,6 +4,7 @@
+>    fetchFromGitHub,
+>    fetchpatch,
+>    cmake,
+> +  gitUpdater,
+
+ok then

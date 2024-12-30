@@ -1,83 +1,80 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plymouth: Respect plymouth.enable=0 in scripted stage 1
-Date: Mon, 30 Dec 2024 18:33:56 +0000
-Message-ID: <369464.patch.5f23df2c3c39@nixpkgs.nixlore.dev>
-In-Reply-To: <369464@nixpkgs.nixlore.dev>
-References: <369464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grype 0.81.0 -> 0.86.1
+Date: Mon, 30 Dec 2024 18:34:22 +0000
+Message-ID: <369465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369464/commits/5f23df2c3c39b1d451426923e30a53520862250b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369465
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the splash param only causes plymouth to display console
-output by default; it still runs. Systemd stage 1 respects this flag
-due to unit conditions preventing plymouth from even running. So this
-brings parity to scripted stage 1.
+This updates grype to the latest released version, it's a `Draft PR` because I added the following to skip the these two tests which broke the build...  if they should be disabled, then remove the FIXME line and merge, otherwise please suggest a proper fix.
+```nix
+    # FIXME: these tests fail when building with Nix
+    substituteInPlace test/cli/config_test.go \
+      --replace-fail "Test_configLoading" "Skip_configLoading"
+    substituteInPlace test/cli/db_providers_test.go \
+      --replace-fail "TestDBProviders" "SkipDBProviders"
+```
+The test output from failed tests is as follows:
+```
+--- FAIL: Test_configLoading (1.10s)
+    --- FAIL: Test_configLoading/single_explicit_config (1.05s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: Test_configLoading/multiple_explicit_config (0.02s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: Test_configLoading/empty_profile_override (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: Test_configLoading/no_profiles_defined (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: Test_configLoading/invalid_profile_name (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: Test_configLoading/explicit_with_profile_override (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+--- FAIL: TestDBProviders (0.04s)
+    --- FAIL: TestDBProviders/db_providers_command (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: TestDBProviders/db_providers_command_help (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: TestDBProviders/db_providers_command_with_table_output_flag (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+    --- FAIL: TestDBProviders/db_providers_command_with_json_output_flag (0.01s)
+        utils_test.go:68: unable to find repo root dir: exit status 128
+```
+FYI maintainers: @fab @jk @kashw2
 
-(cherry picked from commit 629c936fd22637ec58a37313aadbd47823114cb8)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/system/boot/plymouth.nix | 41 ++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 68c3286b22a0..4fd07ea6742c 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -326,26 +326,41 @@ in
- 
-     # We use `mkAfter` to ensure that LUKS password prompt would be shown earlier than the splash screen.
-     boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.systemd.enable) (mkAfter ''
--      mkdir -p /etc/plymouth
--      mkdir -p /run/plymouth
--      ln -s $extraUtils/etc/plymouth/logo.png /etc/plymouth/logo.png
--      ln -s ${configFile} /etc/plymouth/plymouthd.conf
--      ln -s $extraUtils/share/plymouth/plymouthd.defaults /run/plymouth/plymouthd.defaults
--      ln -s $extraUtils/share/plymouth/themes /run/plymouth/themes
--      ln -s $extraUtils/lib/plymouth /run/plymouth/plugins
--      ln -s $extraUtils/etc/fonts /etc/fonts
--
--      plymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session
--      plymouth show-splash
-+      plymouth_enabled=1
-+      for o in $(cat /proc/cmdline); do
-+          case $o in
-+              plymouth.enable=0)
-+                  plymouth_enabled=0
-+                  ;;
-+          esac
-+      done
-+
-+      if [ "$plymouth_enabled" != 0 ]; then
-+        mkdir -p /etc/plymouth
-+        mkdir -p /run/plymouth
-+        ln -s $extraUtils/etc/plymouth/logo.png /etc/plymouth/logo.png
-+        ln -s ${configFile} /etc/plymouth/plymouthd.conf
-+        ln -s $extraUtils/share/plymouth/plymouthd.defaults /run/plymouth/plymouthd.defaults
-+        ln -s $extraUtils/share/plymouth/themes /run/plymouth/themes
-+        ln -s $extraUtils/lib/plymouth /run/plymouth/plugins
-+        ln -s $extraUtils/etc/fonts /etc/fonts
-+
-+        plymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session
-+        plymouth show-splash
-+      fi
-     '');
- 
-     boot.initrd.postMountCommands = mkIf (!config.boot.initrd.systemd.enable) ''
--      plymouth update-root-fs --new-root-dir="$targetRoot"
-+      if [ "$plymouth_enabled" != 0 ]; then
-+        plymouth update-root-fs --new-root-dir="$targetRoot"
-+      fi
-     '';
- 
-     # `mkBefore` to ensure that any custom prompts would be visible.
-     boot.initrd.preFailCommands = mkIf (!config.boot.initrd.systemd.enable) (mkBefore ''
--      plymouth quit --wait
-+      if [ "$plymouth_enabled" != 0 ]; then
-+        plymouth quit --wait
-+      fi
-     '');
- 
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369465
+base-commit: 0465e2ef7c2481245d7d56e069bb567b6a95091b

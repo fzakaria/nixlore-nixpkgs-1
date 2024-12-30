@@ -1,26 +1,38 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sscg: init at 3.0.5
-Date: Mon, 30 Dec 2024 01:58:18 +0000
-Message-ID: <357346.c2564948445@nixpkgs.nixlore.dev>
-In-Reply-To: <357346@nixpkgs.nixlore.dev>
-References: <357346@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 08:09:51 +0000
+Message-ID: <357346.rc1899355171@nixpkgs.nixlore.dev>
+In-Reply-To: <357346.patch.2d0e1a2daa10@nixpkgs.nixlore.dev>
+References: <357346@nixpkgs.nixlore.dev> <357346.patch.2d0e1a2daa10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357346#issuecomment-2564948445
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357346#discussion_r1899355171
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ss/sscg/package.nix b/pkgs/by-name/ss/sscg/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    openssl
+> +    ding-libs
+> +    talloc
+> +    popt
+> +    help2man
+> +  ];
+> +
+> +  passthru.updateScript = gitUpdater { rev-prefix = "sscg-"; };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  ];
 
-Command: `nixpkgs-review pr 357346`
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+  versionCheckProgramArg = [ "--version" ];
+  doInstallCheck = true;
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sscg
+  passthru.updateScript = gitUpdater { rev-prefix = "sscg-"; };
+```
+Can you try that please ?

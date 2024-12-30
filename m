@@ -1,26 +1,31 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/50] nixos/services.xserver.windowManager.e16: remove `with lib;`
+Subject: [PATCH 39/49] nixos/boot.loader.grub.ipxe: remove `with lib;`
 Date: Mon, 30 Dec 2024 15:16:20 +0000
-Message-ID: <369419.patch.b12278959f50@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420.patch.5d6208c43f0f@nixpkgs.nixlore.dev>
+In-Reply-To: <369420@nixpkgs.nixlore.dev>
+References: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/b12278959f5012e21686106db1369a93106d503d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420/commits/5d6208c43f0f2fd7246709c1dc9b7a46fa038408
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/window-managers/e16.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ nixos/modules/system/boot/loader/grub/ipxe.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/x11/window-managers/e16.nix b/nixos/modules/services/x11/window-managers/e16.nix
-index b1ed3ea66417..e7f2f61f3885 100644
---- a/nixos/modules/services/x11/window-managers/e16.nix
-+++ b/nixos/modules/services/x11/window-managers/e16.nix
-@@ -4,21 +4,18 @@
+diff --git a/nixos/modules/system/boot/loader/grub/ipxe.nix b/nixos/modules/system/boot/loader/grub/ipxe.nix
+index a988e15a20db..05ecc859f4c4 100644
+--- a/nixos/modules/system/boot/loader/grub/ipxe.nix
++++ b/nixos/modules/system/boot/loader/grub/ipxe.nix
+@@ -1,14 +1,10 @@
+ # This module adds a scripted iPXE entry to the GRUB boot menu.
+-
+ {
+   config,
+   lib,
    pkgs,
    ...
  }:
@@ -28,20 +33,32 @@ index b1ed3ea66417..e7f2f61f3885 100644
 -with lib;
 -
  let
-   cfg = config.services.xserver.windowManager.e16;
+   scripts = builtins.attrNames config.boot.loader.grub.ipxe;
+ 
+@@ -29,14 +25,14 @@ let
  in
  {
-   ###### interface
    options = {
--    services.xserver.windowManager.e16.enable = mkEnableOption "e16";
-+    services.xserver.windowManager.e16.enable = lib.mkEnableOption "e16";
+-    boot.loader.grub.ipxe = mkOption {
+-      type = types.attrsOf (types.either types.path types.str);
++    boot.loader.grub.ipxe = lib.mkOption {
++      type = lib.types.attrsOf (lib.types.either lib.types.path lib.types.str);
+       description = ''
+         Set of iPXE scripts available for
+         booting from the GRUB boot menu.
+       '';
+       default = { };
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         { demo = '''
+             #!ipxe
+             dhcp
+@@ -47,7 +43,7 @@ in
+     };
    };
  
-   ###### implementation
--  config = mkIf cfg.enable {
--    services.xserver.windowManager.session = singleton {
-+  config = lib.mkIf cfg.enable {
-+    services.xserver.windowManager.session = lib.singleton {
-       name = "E16";
-       start = ''
-         ${pkgs.e16}/bin/e16 &
+-  config = mkIf (builtins.length scripts != 0) {
++  config = lib.mkIf (builtins.length scripts != 0) {
+ 
+     boot.loader.grub.extraEntries = toString (map grubEntry scripts);
+ 

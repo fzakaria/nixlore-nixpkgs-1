@@ -1,37 +1,35 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Mon, 30 Dec 2024 16:41:14 +0000
-Message-ID: <369283.rc1899665165@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.r2525777125@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.r2525777125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tandoor-recipes: fix build, 1.5.19 -> 1.5.25, add jvanbruegge as maintainer
+Date: Mon, 30 Dec 2024 16:41:31 +0000
+Message-ID: <369173.r2525783769@nixpkgs.nixlore.dev>
+In-Reply-To: <369173@nixpkgs.nixlore.dev>
+References: <369173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1899665165
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369173#pullrequestreview-2525783769
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/typst-packages/cetz.nix b/pkgs/development/typst-packages/cetz.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    file
-> +    perl
-> +  ];
-> +
-> +  buildPhase = ''
-> +    patchShebangs scripts/package
-> +    HOME=$(pwd) just install
-> +  '';
+Approved.
 
-Overriding entire phases seem really weird to me, especially since there are hooks for `just` that run such commands.
+## `nixpkgs-review` result
 
-```suggestion
-  prePatch = ''
-    patchShebangs scripts/package
-  '';
-  
-  postPatch = ''
-    export HOME=$(mktemp -d)
-  '';
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369173`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- tandoor-recipes
+
+Reviewed-by: ipetkov <ipetkov@users.noreply.github.com>

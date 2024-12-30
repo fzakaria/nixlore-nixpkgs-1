@@ -1,43 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: rocm-llvm-libc-6.0.2
-Date: Mon, 30 Dec 2024 15:56:15 +0000
-Message-ID: <369434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.packagesFromDirectoryRecursive: mark directories with `recurseIntoAttrs`
+Date: Mon, 30 Dec 2024 15:56:34 +0000
+Message-ID: <369421.c2565654823@nixpkgs.nixlore.dev>
+In-Reply-To: <369421@nixpkgs.nixlore.dev>
+References: <369421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369434
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369421#issuecomment-2565654823
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+> I think it's a bit of a code smell to have [`freebsd.ports`] in nixpkgs, since it's hard to make it play nice with the rest of the tree...
 
-Steps to reproduce the behavior:
+Entirely fair, and I won't stand in the way of removing it.  I'm just going for the lowest-touch change that won't break things when setting `recurseIntoAttrs` by default... mostly because I have no idea about the BSD-specific parts of nixpkgs, even though I'd been meaning to get into it.  :sweat_smile: 
+Speaking of, thanks a bunch for your work there, and in nixpkgs in general.  I think it's great for our software distribution which is useable on a wider variety of opensource OSes.
 
-1. build rocm-llvm-libc-6.0.2
-
-## Build log
-
-Build Log
-```
-https://gist.github.com/khaneliman/ebdafe3b92413ea91fad1f3734e9148c
-```
-## Additional context
-
-## Metadata
-
-## Notify maintainers
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369434
+Going back to the issue at hand, in principle we could tar the `{free, net, open}bsd` attrsets with the `dontRecurseIntoAttrs` brush, but I'd prefer not: that would effectively hide the `os-specific/bsd` tree from nixpkgs' QA tooling, when this change exposed issues like `libspl`'s broken metadata.

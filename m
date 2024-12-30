@@ -1,39 +1,20 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zed-editor: strip application binary
-Date: Mon, 30 Dec 2024 13:36:31 +0000
-Message-ID: <369399.patch.210c4c2a478e@nixpkgs.nixlore.dev>
-In-Reply-To: <369399@nixpkgs.nixlore.dev>
-References: <369399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] rdesktop: fix build
+Date: Mon, 30 Dec 2024 13:37:13 +0000
+Message-ID: <369400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369399/commits/210c4c2a478e9fffc134e8695dbe6aa8f76a1fde
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369400
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #369354.
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 779705053fc7..1c6d977b7658 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -288,6 +288,16 @@ rustPlatform.buildRustPackage rec {
-   versionCheckProgramArg = [ "--version" ];
-   doInstallCheck = true;
- 
-+  # The darwin Applications directory is not stripped by default, see
-+  # https://github.com/NixOS/nixpkgs/issues/367169
-+  # This setting is not platform-guarded as it doesn't do any harm on Linux,
-+  # where this directory simply does not exist.
-+  stripDebugList = [
-+    "bin"
-+    "libexec"
-+    "Applications"
-+  ];
-+
-   passthru = {
-     updateScript = gitUpdater {
-       rev-prefix = "v";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369400
+base-commit: 9e88f1a44e92e94c2153db2812b2be9474b14f75

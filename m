@@ -1,23 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "ethangillengg" <ethangillengg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {wrapGAppsHook, patchShebangs}: fix issues with set -u
-Date: Mon, 30 Dec 2024 02:12:44 +0000
-Message-ID: <366553.rc1899239697@nixpkgs.nixlore.dev>
-In-Reply-To: <366553.rc1898728723@nixpkgs.nixlore.dev>
-References: <366553@nixpkgs.nixlore.dev> <366553.rc1898728723@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: neovim-unwrapped
+Date: Mon, 30 Dec 2024 04:56:33 +0000
+Message-ID: <366245.c2565026285@nixpkgs.nixlore.dev>
+In-Reply-To: <366245@nixpkgs.nixlore.dev>
+References: <366245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366553#discussion_r1899239697
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366245#issuecomment-2565026285
+X-GitHub-Login: ethangillengg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -118,7 +118,7 @@ patchShebangs() {
->          newInterpreterLine="$newPath $args"
->          newInterpreterLine=${newInterpreterLine%${newInterpreterLine##*[![:space:]]}}
->  
-> -        if [[ -n "$oldPath" && ( "$update" == true || "${oldPath:0:${#NIX_STORE}}" != "$NIX_STORE" ) ]]; then
-> +        if [[ -n "$oldPath" && ( "${update}" == true || "${oldPath:0:${#NIX_STORE}}" != "$NIX_STORE" ) ]]; then
-
-No, it isn't, forgot to undo it when changing to the other method. My bad
+Also getting the same issue as @n8henrie

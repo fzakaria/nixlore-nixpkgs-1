@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2025-01-14 -> 0-unstable-2025-03-15
-Date: Mon, 30 Dec 2024 12:44:23 +0000
-Message-ID: <369383.patch.b87b7f62c2cd@nixpkgs.nixlore.dev>
-In-Reply-To: <369383@nixpkgs.nixlore.dev>
-References: <369383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wavebox: 10.131.16-2 -> 10.131.18-2
+Date: Mon, 30 Dec 2024 12:44:30 +0000
+Message-ID: <369384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369383/commits/b87b7f62c2cdfbcb17672f1284c695d69ad2b217
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #366332.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-index eb10bd383457..63241ce3f69f 100644
---- a/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2025-01-14";
-+  version = "0-unstable-2025-03-15";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "841eb115e224dcdaa4b97f33ee0126fa00149c2a";
--    hash = "sha256-QnD13GxwW+B5ZdRRBhBwxUELwCwrlBsxBO0//elIfM4=";
-+    rev = "60a2dd12bc6eebb9e7885bf77f91835d6ff07307";
-+    hash = "sha256-I9v01nXxaE1JboJ3a4hxIi1Qw78mOaLWdSVikF1vv1I=";
-     fetchSubmodules = true;
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369384
+base-commit: 2877bf49887ffa229afdda19ab2e3271ea1ec18c

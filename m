@@ -1,33 +1,46 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Briaoeuidhtns" <Briaoeuidhtns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: update a few defaults
-Date: Mon, 30 Dec 2024 18:18:05 +0000
-Message-ID: <369242.rc1899717155@nixpkgs.nixlore.dev>
-In-Reply-To: <369242.rc1899706512@nixpkgs.nixlore.dev>
-References: <369242@nixpkgs.nixlore.dev> <369242.rc1899706512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poptracker: add update script and bump version
+Date: Mon, 30 Dec 2024 18:23:59 +0000
+Message-ID: <369461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242#discussion_r1899717155
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369461
+X-GitHub-Login: Briaoeuidhtns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -416,7 +420,8 @@ in {
->      config = {
->        dbtype = mkOption {
->          type = types.enum [ "sqlite" "pgsql" "mysql" ];
-> -        default = "sqlite";
-> +        default = if versionAtLeast "25.05" config.system.stateVersion then "pgsql" else "sqlite";
+poptracker: add update script and bump version
+## Things done
 
-> Perhaps we should also put out an eval warning that sqlite is being used despite being unfit for production.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Non-actioanble eval warnings are something I'd like to avoid, that only results in people ignoring warnings. There's this problem-infrastructure that we can probably use (I don't know if it's nixpkgs-only or also useful for nixos) if it gets merged at some point.
+---
 
-> The intention would be to prevent users like me who have an old stateVersion on their existing machine from unknowingly using sqlite when that's something you really don't want with (currently) not even a way out.
+Add a :+1: [reaction] to [pull requests you find important].
 
-The release notes explicitly mention this. So I'd argue the next time people read these release-notes, they'll be aware (this is of course based on my _expectation_ that people read release-notes).
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-> Existing users too would need to explicitly choose their current database which would theoretically be a "breaking" change but hardly a bad
-
-I mean that would only break people who haven't set their dbtype already, i.e. sqlite users only though. So perhaps that's the way to go.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369461
+base-commit: c0851de93d254d3c91c4dbe3c11eb32316c7a564

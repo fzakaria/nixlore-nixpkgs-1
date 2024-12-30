@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2024-12-27
-Date: Mon, 30 Dec 2024 20:16:39 +0000
-Message-ID: <369365.merged.1735589799@nixpkgs.nixlore.dev>
-In-Reply-To: <369365@nixpkgs.nixlore.dev>
-References: <369365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: Fix cross compilation
+Date: Mon, 30 Dec 2024 20:17:07 +0000
+Message-ID: <369470.r2525951422@nixpkgs.nixlore.dev>
+In-Reply-To: <369470@nixpkgs.nixlore.dev>
+References: <369470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369365
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369470#pullrequestreview-2525951422
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 73c53f0be35532dc365c1a5a5432e0f87b2829fd.
+Approved.
+
+builds and works for me on x86_64-linux
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

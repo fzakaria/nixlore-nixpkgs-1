@@ -1,29 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nodupe" <nodupe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
-Date: Mon, 30 Dec 2024 15:51:35 +0000
-Message-ID: <368631.rc1899636606@nixpkgs.nixlore.dev>
-In-Reply-To: <368631.patch.58d41c40081a@nixpkgs.nixlore.dev>
-References: <368631@nixpkgs.nixlore.dev> <368631.patch.58d41c40081a@nixpkgs.nixlore.dev>
+Subject: Re: Filebot 5.1.5 package fails to load mediainfo library
+Date: Mon, 30 Dec 2024 15:53:47 +0000
+Message-ID: <368637.c2565651978@nixpkgs.nixlore.dev>
+In-Reply-To: <368637@nixpkgs.nixlore.dev>
+References: <368637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#discussion_r1899636606
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368637#issuecomment-2565651978
+X-GitHub-Login: nodupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
-> @@ -1,63 +1,63 @@
-> [...]
-> +        };
-> +        "aarch64-darwin" = fetchArtifact {
-> +          filename = "Spotube-macos-universal.dmg";
-> +          hash = "sha256-wwIIKY+bmMJZigc2AK/QMg142uvZ+D6LOddzedJM5f8=";
-> +        };
-> +      };
-> +    in
-> +    sources.${stdenv.hostPlatform.system};
+It seems I forgot to cite the maintainers:
 
-```suggestion
-    fetchArtifact sources.${stdenv.hostPlatform.system};
-```
+@gleber  
+@felschr

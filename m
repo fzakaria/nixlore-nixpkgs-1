@@ -1,23 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: move package to by-name directory
-Date: Mon, 30 Dec 2024 19:24:49 +0000
-Message-ID: <369466.c2565839795@nixpkgs.nixlore.dev>
-In-Reply-To: <369466@nixpkgs.nixlore.dev>
-References: <369466@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: matrix-synapse (unwrapped)
+Date: Mon, 30 Dec 2024 19:30:12 +0000
+Message-ID: <369303.c2565843832@nixpkgs.nixlore.dev>
+In-Reply-To: <369303@nixpkgs.nixlore.dev>
+References: <369303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369466#issuecomment-2565839795
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369303#issuecomment-2565843832
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  pkgs/top-level/all-packages.nix is not in pkgs/by-name/
-
-@wineee, could you help me out? Can this be mitigated? I can't remove the entry from `pkgs/top-level/all-packages.nix` because of the `stdenv` override, can't I?
-
-```nix
-  qownnotes = callPackage ../by-name/qo/qownnotes/package.nix {
-    stdenv = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-  };
-```
+I'm not currently active in Matrix maintenance. @fadenb?

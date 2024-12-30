@@ -1,31 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "tecbeast42" <tecbeast42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] weblate: 5.8.3 -> 5.9.2 and fix
-Date: Mon, 30 Dec 2024 14:14:06 +0000
-Message-ID: <369307.rc1899571583@nixpkgs.nixlore.dev>
-In-Reply-To: <369307.patch.49f727175c13@nixpkgs.nixlore.dev>
-References: <369307@nixpkgs.nixlore.dev> <369307.patch.49f727175c13@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocm-llvm-libc-6.0.2
+Date: Mon, 30 Dec 2024 14:16:55 +0000
+Message-ID: <369360.c2565540544@nixpkgs.nixlore.dev>
+In-Reply-To: <369360@nixpkgs.nixlore.dev>
+References: <369360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369307#discussion_r1899571583
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369360#issuecomment-2565540544
+X-GitHub-Login: tecbeast42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crochet/default.nix b/pkgs/development/python-modules/crochet/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  dependencies = [
-> +    twisted
-> +    wrapt
-> +  ];
-> +
-> +  pythonImportsCheck = [ "crochet" ];
-> +
-
-```suggestion
-  nativeCheckInputs = [ pytestCheckHook ];
-```
-
-I noticed crochet has pytest tests.
+looks like it, I will close this for #368672

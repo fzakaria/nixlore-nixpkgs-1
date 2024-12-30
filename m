@@ -1,26 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libftdi: fix cross-compile
-Date: Mon, 30 Dec 2024 07:40:18 +0000
-Message-ID: <369149.rc1899342142@nixpkgs.nixlore.dev>
-In-Reply-To: <369149.rc1899235061@nixpkgs.nixlore.dev>
-References: <369149@nixpkgs.nixlore.dev> <369149.rc1899235061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.orbax-checkpoint: add back missing dependency importlib-resources
+Date: Mon, 30 Dec 2024 07:59:41 +0000
+Message-ID: <369271.c2565141336@nixpkgs.nixlore.dev>
+In-Reply-To: <369271@nixpkgs.nixlore.dev>
+References: <369271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369149#discussion_r1899342142
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369271#issuecomment-2565141336
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libftdi/default.nix b/pkgs/development/libraries/libftdi/default.nix
-> @@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
->  
->    propagatedBuildInputs = [ libusb-compat-0_1 ];
->  
-> +  preConfigure = ''
-> +    export PATH="${lib.getDev libusb-compat-0_1}/bin:$PATH"
-> +  '';
-> +
->    configureFlags = lib.optional (!stdenv.hostPlatform.isDarwin) "--with-async-mode";
+> Wow, sorry about that.
 
-I was wondering how to properly specify the path for autoconf. Thank you.
+No problem, I didn't check either.

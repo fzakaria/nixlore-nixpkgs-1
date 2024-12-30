@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: use tag in src, do not use src in other places
-Date: Mon, 30 Dec 2024 08:21:12 +0000
-Message-ID: <368244.c2565160231@nixpkgs.nixlore.dev>
-In-Reply-To: <368244@nixpkgs.nixlore.dev>
-References: <368244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_14: fix build
+Date: Mon, 30 Dec 2024 08:57:59 +0000
+Message-ID: <368091.c2565199943@nixpkgs.nixlore.dev>
+In-Reply-To: <368091@nixpkgs.nixlore.dev>
+References: <368091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368244#issuecomment-2565160231
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368091#issuecomment-2565199943
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I was able to fix the build with this commit: [bendlas@a468e26](https://github.com/bendlas/nixpkgs/commit/a468e26caae2de75d7d7b15de30f2a146b7c5b0e)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368244`
+And I can fix the build with the commit in this PR - just changing a bash comment. Thus, I'm not sure whether the removal of references is really necessary here or fixing the actual issue.

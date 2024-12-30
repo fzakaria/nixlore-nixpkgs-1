@@ -1,41 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: doc: doesn't include `nixdoc` for functions under `pkgs/`
-Date: Mon, 30 Dec 2024 20:42:56 +0000
-Message-ID: <369483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matter-server: allow AF_UNIX sockets for dbus connections
+Date: Mon, 30 Dec 2024 20:43:39 +0000
+Message-ID: <369203.r2525967924@nixpkgs.nixlore.dev>
+In-Reply-To: <369203@nixpkgs.nixlore.dev>
+References: <369203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369483
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369203#pullrequestreview-2525967924
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Approved.
 
-Functions defined under `pkgs/`, such as `pkgs.nixos`, do not have their inline `nixdoc` rendered in the nixpkgs manual.
+Thanks for sending a PR for this!
 
-## Steps To Reproduce
-
-Search for `pkgs.nixos` (or equivalent) in the manual.
-
-## Expected behavior
-
-The documentation of `pkgs.nixos` is available.
-
-## Notify maintainers
-
-@NixOS/documentation-team 
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369483
+Reviewed-by: leonm1 <leonm1@users.noreply.github.com>

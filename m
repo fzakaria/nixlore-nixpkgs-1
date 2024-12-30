@@ -1,44 +1,27 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_amarok_3.1.1_=E2=86=92_3.2.0?=
-Date: Mon, 30 Dec 2024 15:31:57 +0000
-Message-ID: <369427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: init
+Date: Mon, 30 Dec 2024 15:33:46 +0000
+Message-ID: <369415.rc1899625169@nixpkgs.nixlore.dev>
+In-Reply-To: <369415.rc1899621941@nixpkgs.nixlore.dev>
+References: <369415@nixpkgs.nixlore.dev> <369415.rc1899621941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369427
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#discussion_r1899625169
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
+> @@ -0,0 +1,41 @@
+> [...]
+> +        .rstrip()
+> +    )
+> +    return sri
+> +
+> +
+> +def update_plugins():
+> +    data = requests.get("https://plugins.dprint.dev/info.json").json()["latest"]
+> +    with open("plugins.json", "w+", encoding="utf8") as f:
 
-- Package name: amarok
-- Latest released version: 3.2.0
-- Current version on the unstable channel: 3.1.1
-- Current version on the stable/release channel: 3.1.0
-
-Noting that it might be nice to have both kde library versions for 5 and 6 separate since they both build differently.
-
-Thanks!
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@peterhoeg
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369427
+I read somewhere that generating json is prefered over generating nix, but you are right. I will create a plugins.nix instead.

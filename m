@@ -1,34 +1,30 @@
 From: "Gongqi Huang" <gongqih@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maintainers: add cherrypiejam
-Date: Mon, 30 Dec 2024 02:27:12 +0000
-Message-ID: <369283.patch.8149e604ef4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] typst: add typst packages from typst universe
+Date: Mon, 30 Dec 2024 02:27:13 +0000
+Message-ID: <369283.patch.d976d61d9ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <369283@nixpkgs.nixlore.dev>
 References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283/commits/8149e604ef4df7db42f46d54c94213a4e4ca7b57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283/commits/d976d61d9ed836ceafcb60cf2e167a13de4b23b0
 X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ maintainers/scripts/update-typst-packages.py  |   226 +
+ .../typst/typst-packages-from-universe.toml   | 19718 ++++++++++++++++
+ pkgs/by-name/ty/typst/typst-packages.nix      |    52 +
+ 3 files changed, 19996 insertions(+)
+ create mode 100755 maintainers/scripts/update-typst-packages.py
+ create mode 100644 pkgs/by-name/ty/typst/typst-packages-from-universe.toml
+ create mode 100644 pkgs/by-name/ty/typst/typst-packages.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4549dd47d887..44537e6e2809 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4191,6 +4191,11 @@
-     name = "CherryKitten";
-     keys = [ { fingerprint = "264C FA1A 194C 585D F822  F673 C01A 7CBB A617 BD5F"; } ];
-   };
-+  cherrypiejam = {
-+    github = "cherrypiejam";
-+    githubId = 46938348;
-+    name = "Gongqi Huang";
-+  };
-   chessai = {
-     email = "chessai1996@gmail.com";
-     github = "chessai";
+[nixlore: this patch is 627179 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/maintainers/scripts/update-typst-packages.py b/maintainers/scripts/update-typst-packages.py
+diff --git a/pkgs/by-name/ty/typst/typst-packages-from-universe.toml b/pkgs/by-name/ty/typst/typst-packages-from-universe.toml
+diff --git a/pkgs/by-name/ty/typst/typst-packages.nix b/pkgs/by-name/ty/typst/typst-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d976d61d9ed836ceafcb60cf2e167a13de4b23b0.patch

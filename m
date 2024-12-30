@@ -1,19 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bmputil: init at 0.1.3
-Date: Mon, 30 Dec 2024 14:04:16 +0000
-Message-ID: <367176.rc1899566036@nixpkgs.nixlore.dev>
-In-Reply-To: <367176.rc1899177124@nixpkgs.nixlore.dev>
-References: <367176@nixpkgs.nixlore.dev> <367176.rc1899177124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
+Date: Mon, 30 Dec 2024 15:47:34 +0000
+Message-ID: <367433.rc1899633909@nixpkgs.nixlore.dev>
+In-Reply-To: <367433.patch.2ce1e841032e@nixpkgs.nixlore.dev>
+References: <367433@nixpkgs.nixlore.dev> <367433.patch.2ce1e841032e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367176#discussion_r1899566036
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1899633909
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bm/bmputil/50-blackmagic.conf b/pkgs/by-name/bm/bmputil/50-blackmagic.conf
-> @@ -0,0 +1 @@
-> +SUBSYSTEMS=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6018", GROUP="plugdev", MODE="0666"
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -1009,57 +1039,94 @@ in {
+> [...]
+>            after = [ "nextcloud-setup.service" ];
+> +          # FIXME: In contrast to the occ wrapper script running phpCli directly will not
+> +          #        set NEXTCLOUD_CONFIG_DIR correctly currently.
+>            environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
+> +          script = ''
+> +            # NOTE: This early returns the script when nextcloud is in maintenance mode
+> +            #       or needs `occ upgrade`. Using ExecCondition= is not possible here
+> +            #       because it doesn't work with systemd credentials.
 
-Would be best to find out where it came from then, since we don't really want to vendor random files ourselves if we can
+fwiw opened https://github.com/systemd/systemd/issues/35788 to discuss whether we could change this upstream.

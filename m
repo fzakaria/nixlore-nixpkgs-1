@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: Add LDAP dependency
-Date: Fri, 20 Dec 2024 11:16:58 +0000
-Message-ID: <293018.merged.1734693418@nixpkgs.nixlore.dev>
-In-Reply-To: <293018@nixpkgs.nixlore.dev>
-References: <293018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Mon, 30 Dec 2024 12:42:05 +0000
+Message-ID: <292601.c2565436554@nixpkgs.nixlore.dev>
+In-Reply-To: <292601@nixpkgs.nixlore.dev>
+References: <292601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293018
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292601#issuecomment-2565436554
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80c84a428597dce2988c8ceebc62c473997c7d72.
+Superseded by #369113

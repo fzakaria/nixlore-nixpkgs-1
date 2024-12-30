@@ -1,55 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-appconfiguration: fix typo
-Date: Mon, 30 Dec 2024 17:28:00 +0000
-Message-ID: <369429.c2565743259@nixpkgs.nixlore.dev>
-In-Reply-To: <369429@nixpkgs.nixlore.dev>
-References: <369429@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mysql-workbench-8.0.38
+Date: Mon, 30 Dec 2024 17:32:31 +0000
+Message-ID: <369428.c2565747203@nixpkgs.nixlore.dev>
+In-Reply-To: <369428@nixpkgs.nixlore.dev>
+References: <369428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369429#issuecomment-2565743259
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369428#issuecomment-2565747203
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369429`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- azure-cli
-- python312Packages.azure-appconfiguration
-- python313Packages.azure-appconfiguration
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- azure-cli
-- python312Packages.azure-appconfiguration
-- python313Packages.azure-appconfiguration
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- azure-cli
-- python312Packages.azure-appconfiguration
-- python313Packages.azure-appconfiguration
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- azure-cli
-- python312Packages.azure-appconfiguration
-- python313Packages.azure-appconfiguration
+Added a commit to my refactor PR: https://github.com/NixOS/nixpkgs/pull/344547

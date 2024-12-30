@@ -1,29 +1,52 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] ghostty: init at 1.0.1
-Date: Mon, 30 Dec 2024 09:25:35 +0000
-Message-ID: <369046.rc1899408199@nixpkgs.nixlore.dev>
-In-Reply-To: <369046.rc1899120789@nixpkgs.nixlore.dev>
-References: <369046@nixpkgs.nixlore.dev> <369046.rc1899120789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.27 -> 1.7.28
+Date: Mon, 30 Dec 2024 09:25:47 +0000
+Message-ID: <369031.c2565231456@nixpkgs.nixlore.dev>
+In-Reply-To: <369031@nixpkgs.nixlore.dev>
+References: <369031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369046#discussion_r1899408199
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369031#issuecomment-2565231456
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-> @@ -0,0 +1,207 @@
-> [...]
-> +      "out"
-> +      "man"
-> +      "shell_integration"
-> +      "terminfo"
-> +    ];
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-> +    # Issues finding the SDK in the sandbox
-> +    broken = stdenv.hostPlatform.isDarwin;
+## `nixpkgs-review` result
 
-As one of the maintainers, I feel that #369080 was merged *way* too hastily and in complete disregard to normal levels of procedural scrutiny that is expected in Nixpkgs. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It was merged with so much haste that, in fact, the nix-owners CI didn't even *notify* the three original maintainers (including yours truly) about the PR's existence, and there's been essentially no feedback or polish done as a result. As such, I agree with a revert, and we need to do it more thoroughly and methodically next time.
+Command: `nixpkgs-review pr 369031`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.fastai
+- python312Packages.fastai.dist
+
+  :white_check_mark: 22 packages built:
+
+- ghdorker
+- ghdorker.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+- python313Packages.execnb
+- python313Packages.execnb.dist
+- python313Packages.fastcore
+- python313Packages.fastcore.dist
+- python313Packages.fastdownload
+- python313Packages.fastdownload.dist
+- python313Packages.ghapi
+- python313Packages.ghapi.dist
+- python313Packages.nbdev
+- python313Packages.nbdev.dist

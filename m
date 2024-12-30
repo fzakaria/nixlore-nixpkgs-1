@@ -1,17 +1,19 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-compat: fix build by patching tests
-Date: Mon, 30 Dec 2024 23:17:33 +0000
-Message-ID: <368789.r2526068907@nixpkgs.nixlore.dev>
-In-Reply-To: <368789@nixpkgs.nixlore.dev>
-References: <368789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
+Date: Mon, 30 Dec 2024 23:29:36 +0000
+Message-ID: <368631.r2526072717@nixpkgs.nixlore.dev>
+In-Reply-To: <368631@nixpkgs.nixlore.dev>
+References: <368631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368789#pullrequestreview-2526068907
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#pullrequestreview-2526072717
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dawidd6 <dawidd6@users.noreply.github.com>
+LGTM :)
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

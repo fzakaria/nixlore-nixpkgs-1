@@ -1,15 +1,15 @@
-From: "zevisert" <zevisert@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpt: updated version from 0.39.3 to 1.0.0-beta.49
-Date: Thu, 19 Dec 2024 18:04:28 +0000
-Message-ID: <297753.c2555463446@nixpkgs.nixlore.dev>
-In-Reply-To: <297753@nixpkgs.nixlore.dev>
-References: <297753@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Pineflash
+Date: Mon, 30 Dec 2024 10:45:35 +0000
+Message-ID: <297715.c2565312550@nixpkgs.nixlore.dev>
+In-Reply-To: <297715@nixpkgs.nixlore.dev>
+References: <297715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297753#issuecomment-2555463446
-X-GitHub-Login: zevisert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297715#issuecomment-2565312550
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes - sorry I checked on 24.11 not unstable - thanks!
+I am also interested in this and am currently attempting this as my first contribution to nixpkgs :)

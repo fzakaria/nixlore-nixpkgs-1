@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Bwc9876" <Bwc9876@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: 3.0.0 -> 3.0.1
-Date: Mon, 30 Dec 2024 21:33:19 +0000
-Message-ID: <369309.merged.1735594399@nixpkgs.nixlore.dev>
-In-Reply-To: <369309@nixpkgs.nixlore.dev>
-References: <369309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owmods-gui: init at 0.15.0
+Date: Mon, 30 Dec 2024 21:33:47 +0000
+Message-ID: <369213.c2565938050@nixpkgs.nixlore.dev>
+In-Reply-To: <369213@nixpkgs.nixlore.dev>
+References: <369213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369309
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369213#issuecomment-2565938050
+X-GitHub-Login: Bwc9876
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b2d91ff1e604512f80b939e33d029b9bd528a47.
+Ah yep! Seems we were adding the args in `postFixup` after the wrapper already ran, moved it to `preFixup` and it seems to work now.

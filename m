@@ -1,93 +1,63 @@
-From: "Spencer Pogorzelski" <34356756+spencerpogo@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.libbs: init at 2.8.0
-Date: Mon, 30 Dec 2024 05:26:47 +0000
-Message-ID: <369305.patch.9721e398a4ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python313Packages.jfx-bridge: refactor
+Date: Mon, 30 Dec 2024 05:26:48 +0000
+Message-ID: <369305.patch.38b3aba4b145@nixpkgs.nixlore.dev>
 In-Reply-To: <369305@nixpkgs.nixlore.dev>
 References: <369305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369305/commits/9721e398a4bab2224b54c7895f73f66a38877483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369305/commits/38b3aba4b14595bd8d5540be65873fe9771fb912
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libbs/default.nix          | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/libbs/default.nix
+ pkgs/development/python-modules/jfx-bridge/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libbs/default.nix b/pkgs/development/python-modules/libbs/default.nix
-new file mode 100644
-index 000000000000..a31af467594b
---- /dev/null
-+++ b/pkgs/development/python-modules/libbs/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  filelock,
-+  ghidra-bridge,
-+  jfx-bridge,
-+  platformdirs,
-+  prompt-toolkit,
-+  psutil,
-+  pycparser,
-+  pyhidra,
-+  setuptools,
-+  toml,
-+  tqdm,
-+  wheel,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "libbs";
-+  version = "2.8.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "binsync";
-+    repo = "libbs";
-+    tag = "v${version}";
-+    hash = "sha256-YCLl5e/ecZQ6MZwQ9FRDtBHLwG5DltYSaH5q4Xy5D0M=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    toml
-+    pycparser
-+    prompt-toolkit
-+    tqdm
-+    jfx-bridge
-+    ghidra-bridge
-+    psutil
-+    pyhidra
-+    platformdirs
-+    filelock
-+  ];
-+
-+  pythonImportsCheck = [ "libbs" ];
-+
-+  meta = {
-+    description = "Library for writing plugins in any decompiler: includes API lifting, common data formatting, and GUI abstraction";
-+    homepage = "https://github.com/binsync/libbs";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ scoder12 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 63222e374f80..62393d21b25d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7448,6 +7448,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/jfx-bridge/default.nix b/pkgs/development/python-modules/jfx-bridge/default.nix
+index b2a5253bd149..2c261be4b96a 100644
+--- a/pkgs/development/python-modules/jfx-bridge/default.nix
++++ b/pkgs/development/python-modules/jfx-bridge/default.nix
+@@ -3,8 +3,8 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
++  python,
+   setuptools,
+-  wheel,
+ }:
  
-   libagent = callPackage ../development/python-modules/libagent { };
+ buildPythonPackage rec {
+@@ -20,16 +20,17 @@ buildPythonPackage rec {
+   };
  
-+  libbs = callPackage ../development/python-modules/libbs { };
+   patches = [ ./no-invoke-git.patch ];
 +
-   pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
+   postPatch = ''
+     substituteInPlace ./setup.py --subst-var-by version ${version}
+   '';
  
-   lib4sbom = callPackage ../development/python-modules/lib4sbom { };
+   build-system = [ setuptools ];
+ 
+-  doCheck = true;
+   nativeCheckInputs = [ pytestCheckHook ];
++
+   preCheck = ''
+-    python test_bridge_server.py &
++    ${python.interpreter} test_bridge_server.py &
+   '';
+ 
+   disabledTests = [
+@@ -42,8 +43,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "jfx_bridge" ];
+ 
+   meta = {
+-    description = "Base Python2/3 RPC bridge used for ghidra_bridge";
++    description = "Base Python RPC bridge used for ghidra_bridge";
+     homepage = "https://github.com/justfoxing/jfx_bridge";
++    changelog = "https://github.com/justfoxing/jfx_bridge/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ scoder12 ];
+   };

@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.30.5 -> 3.31.3
-Date: Sun, 29 Dec 2024 19:45:12 +0000
-Message-ID: <363395.r2524998156@nixpkgs.nixlore.dev>
-In-Reply-To: <363395@nixpkgs.nixlore.dev>
-References: <363395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tree-sitter: new darwin SDK pattern & improve patches
+Date: Mon, 30 Dec 2024 03:24:35 +0000
+Message-ID: <363303.c2564987187@nixpkgs.nixlore.dev>
+In-Reply-To: <363303@nixpkgs.nixlore.dev>
+References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363395#pullrequestreview-2524998156
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303#issuecomment-2564987187
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Do not see anything problematic in the release notes at a glance.
-
-There are some new [deprecations](https://cmake.org/cmake/help/v3.31/release/3.31.html#deprecated-and-removed-features) which we might want to forward to upstreams.
-
-[CMP0171](https://cmake.org/cmake/help/v3.31/policy/CMP0171.html#policy:CMP0171) adds a [ton of new warnings to `evolution-data-server`](https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/168) but it still builds.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Want to rebase this so we can get these improvements in? Basically just need to pull the formatting commit out

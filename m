@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustpython: move to by-name; improve derivation
-Date: Mon, 30 Dec 2024 22:34:19 +0000
-Message-ID: <369498.merged.1735598059@nixpkgs.nixlore.dev>
-In-Reply-To: <369498@nixpkgs.nixlore.dev>
-References: <369498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexget: 3.13.2 -> 3.13.5, add tests
+Date: Mon, 30 Dec 2024 22:34:36 +0000
+Message-ID: <369478.c2565975587@nixpkgs.nixlore.dev>
+In-Reply-To: <369478@nixpkgs.nixlore.dev>
+References: <369478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369498
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369478#issuecomment-2565975587
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdbdcfde478ffebfc91e5ede716e5ab6b01e0325.
+> please fix the commit title missing the `:` and split of the restx fixes to a separate commit
+
+Done

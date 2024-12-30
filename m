@@ -1,56 +1,46 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hyprlock: 0.6.0 -> 0.6.1
-Date: Mon, 30 Dec 2024 01:39:52 +0000
-Message-ID: <369277.patch.4636dfc678ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hyprpicker: fix build with hyprwayland-scanner-0.4.4
+Date: Mon, 30 Dec 2024 01:39:53 +0000
+Message-ID: <369277.patch.7725f90a3dea@nixpkgs.nixlore.dev>
 In-Reply-To: <369277@nixpkgs.nixlore.dev>
 References: <369277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369277/commits/4636dfc678eaa89f8ff7bf32d20aff0cde26928f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369277/commits/7725f90a3deac52b86ec132f32221ffbe5ce8c38
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hyprwm/hyprlock/compare/v0.6.0...v0.6.1
-Changelog: https://github.com/hyprwm/hyprlock/releases/tag/v0.6.1
 ---
- pkgs/by-name/hy/hyprlock/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/hy/hyprpicker/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hyprlock/package.nix b/pkgs/by-name/hy/hyprlock/package.nix
-index f48c8c85deae..d55803b46007 100644
---- a/pkgs/by-name/hy/hyprlock/package.nix
-+++ b/pkgs/by-name/hy/hyprlock/package.nix
-@@ -9,6 +9,7 @@
-   hyprgraphics,
-   hyprlang,
-   hyprutils,
-+  hyprwayland-scanner,
-   pam,
-   sdbus-cpp_2,
-   systemdLibs,
-@@ -27,20 +28,19 @@
- 
- gcc14Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprlock";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprlock";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-41/fFxlGCf1q+WJwdzSidr9+xJ7+td91XQ1+kzrZ+ts=";
-+    hash = "sha256-lT6f/5NB73xj9cVesi2SNsL5jVciwZJp8QRohiv+3Hk=";
+diff --git a/pkgs/by-name/hy/hyprpicker/package.nix b/pkgs/by-name/hy/hyprpicker/package.nix
+index ecf77813b26b..9b923b52d39d 100644
+--- a/pkgs/by-name/hy/hyprpicker/package.nix
++++ b/pkgs/by-name/hy/hyprpicker/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   nix-update-script,
+   pkg-config,
+   cmake,
+@@ -29,6 +30,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-gu26MSYbTlRLMUpZ9PeYXtqqhzPDQXxEDkjiJgwzIIc=";
    };
  
--  strictDeps = true;
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    hyprwayland-scanner
-     wayland-scanner
-   ];
++  patches = [
++    # FIXME: remove in next release
++    (fetchpatch2 {
++      name = "fix-hypr-wayland-scanner-0.4.4-build.patch";
++      url = "https://github.com/hyprwm/hyprpicker/commit/444c40e5e3dc4058a6a762ba5e73ada6d6469055.patch?full_index=1";
++      hash = "sha256-tg+oCUHtQkOXDrUY1w1x8zWWO1v4YV8ZxQKuSWuX/AI=";
++    })
++  ];
++
+   cmakeBuildType = if debug then "Debug" else "Release";
  
+   nativeBuildInputs = [

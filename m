@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nice-go: 0.3.10 -> 1.0.0
-Date: Mon, 30 Dec 2024 10:10:36 +0000
-Message-ID: <365196.closed.1735553436@nixpkgs.nixlore.dev>
-In-Reply-To: <365196@nixpkgs.nixlore.dev>
-References: <365196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-firewall-tool: misc improvements
+Date: Mon, 30 Dec 2024 13:07:53 +0000
+Message-ID: <365207.r2525567354@nixpkgs.nixlore.dev>
+In-Reply-To: <365207@nixpkgs.nixlore.dev>
+References: <365207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365196
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365207#pullrequestreview-2525567354
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

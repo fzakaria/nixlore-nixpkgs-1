@@ -1,42 +1,56 @@
-From: "Louis Thevenet" <louis.tvnt@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] television: 0.7.1 -> 0.8.1
-Date: Mon, 30 Dec 2024 08:31:51 +0000
-Message-ID: <369324.patch.dd3a668da22e@nixpkgs.nixlore.dev>
-In-Reply-To: <369324@nixpkgs.nixlore.dev>
-References: <369324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] imhex: 1.35.4 -> 1.36.2
+Date: Mon, 30 Dec 2024 08:32:05 +0000
+Message-ID: <369325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369324/commits/dd3a668da22e994158387dc5da54d0a3757ba931
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369325
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/television/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Changes
 
-diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-index 41a6044f39d0..f51564c41c38 100644
---- a/pkgs/by-name/te/television/package.nix
-+++ b/pkgs/by-name/te/television/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "television";
--  version = "0.7.1";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "alexpasmantier";
-     repo = "television";
-     rev = "refs/tags/" + version;
--    hash = "sha256-CvwJWut3N8TbeTVYnRg+6QHLXxwrDYWK1277uo2yxB8=";
-+    hash = "sha256-+HLNZvCrpVe+lw7i5uAU6nyO/tTPth6In9qn03S/SX8=";
-   };
- 
--  cargoHash = "sha256-NNJoWCl/hqAF1QWEFUTnsRnN9gSLs8kyYpUbvmbmWIo=";
-+  cargoHash = "sha256-A+vXptX+2xEWmxJfO8nqmp0esWHZUx1HIvTLIna/x+U=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+- Update imhex:
+  - Diff: https://github.com/WerWolv/ImHex/compare/v1.35.4...v1.36.2
+  - Changelog: https://github.com/WerWolv/ImHex/releases/tag/v1.36.2
+- Properly detect pattern files by wrapping the executable with `XDG_DATA_DIRS`
+- Small improvements (move `postPatch` and remove `with lib;`)
+
+Supersedes: https://github.com/NixOS/nixpkgs/pull/354906
+Fixes: https://github.com/NixOS/nixpkgs/issues/330271
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369325
+base-commit: f81b2f6dc90c16b6855ec07da85f88909341203f

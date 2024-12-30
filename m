@@ -1,15 +1,15 @@
-From: "not-my-profile" <not-my-profile@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minio: introduce rootUser and rootPasswordFile options
-Date: Mon, 30 Dec 2024 22:16:40 +0000
-Message-ID: <369507.c2565964952@nixpkgs.nixlore.dev>
-In-Reply-To: <369507@nixpkgs.nixlore.dev>
-References: <369507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manifold: 3.0.0 -> 3.0.1
+Date: Mon, 30 Dec 2024 22:19:47 +0000
+Message-ID: <369309.c2565966702@nixpkgs.nixlore.dev>
+In-Reply-To: <369309@nixpkgs.nixlore.dev>
+References: <369309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369507#issuecomment-2565964952
-X-GitHub-Login: not-my-profile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369309#issuecomment-2565966702
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @bachp
+Belated LGTM :)

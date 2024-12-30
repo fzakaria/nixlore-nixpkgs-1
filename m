@@ -1,70 +1,160 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tests/cockpit: each wait with its own waiter, treat /nonexistent case
-Date: Mon, 30 Dec 2024 00:32:13 +0000
-Message-ID: <369266.patch.60f3b4d855f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cockpit: iteration from reviews
+Date: Mon, 30 Dec 2024 00:32:14 +0000
+Message-ID: <369266.patch.5306340d6b29@nixpkgs.nixlore.dev>
 In-Reply-To: <369266@nixpkgs.nixlore.dev>
 References: <369266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369266/commits/60f3b4d855f13ea9ae55450ad53d1a8ba66690dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369266/commits/5306340d6b292a07e1be42cb0f68b470b7e8561b
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
-(cherry picked from commit 44812cdb98d87f011caaad847cca46f071a74c59)
+(cherry picked from commit af9751f3fcdca851d822f5ca0c8a725fe98d4cb7)
 ---
- nixos/tests/cockpit.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/by-name/co/cockpit/package.nix | 45 ++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/tests/cockpit.nix b/nixos/tests/cockpit.nix
-index 6c90cccade72..5236f5311f02 100644
---- a/nixos/tests/cockpit.nix
-+++ b/nixos/tests/cockpit.nix
-@@ -67,14 +67,14 @@ import ./make-test-python.nix (
-                     log("Opening homepage")
-                     driver.get("https://server:9090")
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index ba4dfbb64723..c7932f23e6c8 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -14,7 +14,6 @@
+   git,
+   glib,
+   glib-networking,
+-  gnused,
+   gnutls,
+   json-glib,
+   krb5,
+@@ -31,21 +30,20 @@
+   pkg-config,
+   polkit,
+   python3Packages,
+-  runtimeShell,
+   systemd,
+   udev,
+   xmlto,
+ }:
  
--                    wait = WebDriverWait(driver, 60)
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cockpit";
+   version = "331";
  
--
--                    def wait_elem(by, query):
-+                    def wait_elem(by, query, timeout=10):
-+                        wait = WebDriverWait(driver, timeout)
-                         wait.until(EC.presence_of_element_located((by, query)))
+   src = fetchFromGitHub {
+     owner = "cockpit-project";
+     repo = "cockpit";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-0iCFMwnPtbrCXZMQQB0C7xtvGHFLMPk8otgMrJmVxXw=";
++    tag = finalAttrs.version;
++    hash = "sha256-G0L1ZcvjUCSNkDvYoyConymZ4bsEye03t5K15EyI008=";
+     fetchSubmodules = true;
+   };
  
+@@ -87,17 +85,17 @@ stdenv.mkDerivation rec {
+     echo "#!/bin/sh" > test/node_modules
  
--                    def wait_title_contains(title):
-+                    def wait_title_contains(title, timeout=10):
-+                        wait = WebDriverWait(driver, timeout)
-                         wait.until(EC.title_contains(title))
+     substituteInPlace src/tls/cockpit-certificate-helper.in \
+-      --replace 'COCKPIT_CONFIG="@sysconfdir@/cockpit"' 'COCKPIT_CONFIG=/etc/cockpit'
++      --replace-fail 'COCKPIT_CONFIG="@sysconfdir@/cockpit"' 'COCKPIT_CONFIG=/etc/cockpit'
  
+     substituteInPlace src/tls/cockpit-certificate-ensure.c \
+-      --replace '#define COCKPIT_SELFSIGNED_PATH      PACKAGE_SYSCONF_DIR COCKPIT_SELFSIGNED_FILENAME' '#define COCKPIT_SELFSIGNED_PATH      "/etc" COCKPIT_SELFSIGNED_FILENAME'
++      --replace-fail '#define COCKPIT_SELFSIGNED_PATH      PACKAGE_SYSCONF_DIR COCKPIT_SELFSIGNED_FILENAME' '#define COCKPIT_SELFSIGNED_PATH      "/etc" COCKPIT_SELFSIGNED_FILENAME'
  
-@@ -121,6 +121,12 @@ import ./make-test-python.nix (
+     substituteInPlace src/common/cockpitconf.c \
+-      --replace 'const char *cockpit_config_dirs[] = { PACKAGE_SYSCONF_DIR' 'const char *cockpit_config_dirs[] = { "/etc"'
++      --replace-fail 'const char *cockpit_config_dirs[] = { PACKAGE_SYSCONF_DIR' 'const char *cockpit_config_dirs[] = { "/etc"'
  
-                     assert "Web console is running in limited access mode" in driver.page_source
+     # instruct users with problems to create a nixpkgs issue instead of nagging upstream directly
+     substituteInPlace configure.ac \
+-      --replace 'devel@lists.cockpit-project.org' 'https://github.com/NixOS/nixpkgs/issues/new?assignees=&labels=0.kind%3A+bug&template=bug_report.md&title=cockpit%25'
++      --replace-fail 'devel@lists.cockpit-project.org' 'https://github.com/NixOS/nixpkgs/issues/new?assignees=&labels=0.kind%3A+bug&template=bug_report.md&title=cockpit%25'
  
-+                    log("Clicking the sudo button")
-+                    driver.switch_to.default_content()
-+                    driver.find_element(By.CSS_SELECTOR, 'button.ct-locked').click()
-+                    log("Checking that /nonexistent is not a thing")
-+                    assert '/nonexistent' not in driver.page_source
+     patchShebangs \
+       build.js \
+@@ -123,20 +121,20 @@ stdenv.mkDerivation rec {
+     for f in pkg/**/*.js pkg/**/*.jsx test/**/* src/**/*; do
+       # some files substituteInPlace report as missing and it's safe to ignore them
+       substituteInPlace "$(realpath "$f")" \
+-        --replace '"/usr/bin/' '"' \
+-        --replace '"/bin/' '"' || true
++        --replace-quiet '"/usr/bin/' '"' \
++        --replace-quiet '"/bin/' '"' || true
+     done
+ 
+     substituteInPlace src/common/Makefile-common.am \
+-      --replace 'TEST_PROGRAM += test-pipe' "" # skip test-pipe because it hangs the build
++      --replace-warn 'TEST_PROGRAM += test-pipe' "" # skip test-pipe because it hangs the build
+ 
+     substituteInPlace src/ws/Makefile-ws.am \
+-      --replace 'TEST_PROGRAM += test-compat' ""
++      --replace-warn 'TEST_PROGRAM += test-compat' ""
+ 
+     substituteInPlace test/pytest/*.py \
+-      --replace "'bash" "'${bashInteractive}/bin/bash"
++      --replace-quiet "'bash" "'${bashInteractive}/bin/bash"
+ 
+-    echo "m4_define(VERSION_NUMBER, [${version}])" > version.m4
++    echo "m4_define(VERSION_NUMBER, [${finalAttrs.version}])" > version.m4
+ 
+     # hardcode libexecdir, I am assuming that cockpit only use it to find it's binaries
+     printf 'def get_libexecdir() -> str:\n\treturn "%s"' "$out/libexec" >> src/cockpit/packages.py
+@@ -169,24 +167,25 @@ stdenv.mkDerivation rec {
+       --prefix PYTHONPATH : $out/${python3Packages.python.sitePackages}
+ 
+     substituteInPlace $out/${python3Packages.python.sitePackages}/cockpit/_vendor/systemd_ctypes/libsystemd.py \
+-      --replace-fail libsystemd.so.0 ${systemd}/lib/libsystemd.so.0
++      --replace-warn libsystemd.so.0 ${systemd}/lib/libsystemd.so.0
+ 
+     substituteInPlace $out/share/polkit-1/actions/org.cockpit-project.cockpit-bridge.policy \
+       --replace-fail /usr $out
+ 
+     substituteInPlace $out/lib/systemd/*/* \
+-      --replace /bin /run/current-system/sw/bin
++      --replace-warn /bin /run/current-system/sw/bin
+ 
+     runHook postFixup
+   '';
+ 
++  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
 +
-                     driver.close()
-                   '';
-             in
-@@ -136,12 +142,8 @@ import ./make-test-python.nix (
-     testScript = ''
-       start_all()
+   checkInputs = [
+     bashInteractive
+     cacert
+     dbus
+     glib-networking
+     openssh
+-    python3Packages.pytestCheckHook
+   ];
  
-+      server.wait_for_unit("sockets.target")
-       server.wait_for_open_port(9090)
--      server.wait_for_unit("network.target")
--      server.wait_for_unit("multi-user.target")
--      server.systemctl("start", "polkit")
--
--      client.wait_for_unit("multi-user.target")
+   preCheck = ''
+@@ -195,7 +194,6 @@ stdenv.mkDerivation rec {
+     export G_MESSAGES_DEBUG=cockpit-ws,cockpit-wrapper,cockpit-bridge
+     export PATH=$PATH:$(pwd)
  
-       client.succeed("curl -k https://server:9090 -o /dev/stderr")
-       print(client.succeed("whoami"))
+-    # make pytest -j$NIX_BUILD_CORES || true
+     make check  -j$NIX_BUILD_CORES || true
+     npm run eslint
+     npm run stylelint
+@@ -206,11 +204,12 @@ stdenv.mkDerivation rec {
+     updateScript = nix-update-script { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Web-based graphical interface for servers";
+     mainProgram = "cockpit-bridge";
+     homepage = "https://cockpit-project.org/";
+-    license = licenses.lgpl21;
+-    maintainers = with maintainers; [ lucasew ];
++    changelog = "https://cockpit-project.org/blog/cockpit-${finalAttrs.version}.html";
++    license = lib.licenses.lgpl21;
++    maintainers = [ lib.maintainers.lucasew ];
+   };
+-}
++})

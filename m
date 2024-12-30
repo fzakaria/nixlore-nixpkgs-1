@@ -1,45 +1,55 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] robrix: init at 0.1.0-pre-alpha
-Date: Mon, 30 Dec 2024 11:34:44 +0000
-Message-ID: <369367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] robrix: init at 0.1.0-pre-alpha
+Date: Mon, 30 Dec 2024 11:34:45 +0000
+Message-ID: <369367.patch.8e975f307b6f@nixpkgs.nixlore.dev>
+In-Reply-To: <369367@nixpkgs.nixlore.dev>
+References: <369367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369367/commits/8e975f307b6f1defd0dcdb5642fc39fe973f0d20
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/robrix/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/ro/robrix/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369367
-base-commit: ba810efd75c5652d38b54e089f15a270c396cb9f
+diff --git a/pkgs/by-name/ro/robrix/package.nix b/pkgs/by-name/ro/robrix/package.nix
+new file mode 100644
+index 000000000000..f6712db1c07a
+--- /dev/null
++++ b/pkgs/by-name/ro/robrix/package.nix
+@@ -0,0 +1,30 @@
++{
++  rustPlatform,
++  lib,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "robrix";
++  version = "0.1.0-unstable-2024-12-30";
++
++  src = fetchFromGitHub {
++    owner = "project-robius";
++    repo = "robrix";
++    rev = "5645e2804ad65cf9997c79eec4e24d0251070c6d";
++    hash = "sha256-5RMVnpG5eOC1SXyzJwJWZJcLd9CylFS6i/HhbT3KwZQ=";
++  };
++
++  cargoHash = "sha256-/qKsloCpH3EYYq+HCxa7VKRx3uV/YQMc17Z/bSK3jhk=";
++  useFetchCargoVendor = true;
++
++  meta = {
++    homepage = "https://github.com/project-robius/robrix";
++    changelog = "https://github.com/project-robius/robrix/releases/tag/v${version}";
++    description = "Robrix: a multi-platform Matrix chat client written in Rust using the Makepad UI toolkit and the Robius app dev framework";
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    mainProgram = "";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++  };
++}

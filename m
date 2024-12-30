@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swapspace: add installWrapper option
-Date: Mon, 30 Dec 2024 10:08:31 +0000
-Message-ID: <368539.c2565274207@nixpkgs.nixlore.dev>
-In-Reply-To: <368539@nixpkgs.nixlore.dev>
-References: <368539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bee: 2.3.1 -> 2.3.2
+Date: Mon, 30 Dec 2024 11:17:39 +0000
+Message-ID: <368464.merged.1735557459@nixpkgs.nixlore.dev>
+In-Reply-To: <368464@nixpkgs.nixlore.dev>
+References: <368464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368539#issuecomment-2565274207
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368464
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@StrongSand94191 can you try it out?
-
-one way to do it is using https://discourse.nixos.org/t/tips-tricks-for-nixos-desktop/28488/14
+Merged into master as 61ddd98d0a316dec0b683cb53bae971a778063e4.

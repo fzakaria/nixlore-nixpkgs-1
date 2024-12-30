@@ -1,61 +1,49 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/50] nixos/services.xserver.desktopManager.runXdgAutostartIfNone: remove `with lib;`
+Subject: [PATCH 00/49] treewide/nixos: remove `with lib;` part 13
 Date: Mon, 30 Dec 2024 15:15:41 +0000
-Message-ID: <369419.patch.0737eac7e02f@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Message-ID: <369420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419/commits/0737eac7e02f15b4a633e4dfe4f723d2ff73364c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369420
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/none.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/x11/desktop-managers/none.nix b/nixos/modules/services/x11/desktop-managers/none.nix
-index d4b7e3b392da..0e5caf37300a 100644
---- a/nixos/modules/services/x11/desktop-managers/none.nix
-+++ b/nixos/modules/services/x11/desktop-managers/none.nix
-@@ -4,14 +4,13 @@
-   pkgs,
-   ...
- }:
--with lib;
- let
-   runXdgAutostart = config.services.xserver.desktopManager.runXdgAutostartIfNone;
- in
- {
-   options = {
--    services.xserver.desktopManager.runXdgAutostartIfNone = mkOption {
--      type = types.bool;
-+    services.xserver.desktopManager.runXdgAutostartIfNone = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to run XDG autostart files for sessions without a desktop manager
-@@ -27,18 +26,18 @@ in
-     };
-   };
- 
--  config = mkMerge [
-+  config = lib.mkMerge [
-     {
-       services.xserver.desktopManager.session = [
-         {
-           name = "none";
--          start = optionalString runXdgAutostart ''
-+          start = lib.optionalString runXdgAutostart ''
-             /run/current-system/systemd/bin/systemctl --user start xdg-autostart-if-no-desktop-manager.target
-           '';
-         }
-       ];
-     }
--    (mkIf runXdgAutostart {
-+    (lib.mkIf runXdgAutostart {
-       systemd.user.targets.xdg-autostart-if-no-desktop-manager = {
-         description = "Run XDG autostart files";
-         # From `plasma-workspace`, `share/systemd/user/plasma-workspace@.target`.
+part of #208242
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369420
+base-commit: d836dc6ebf98356c2369f48707da0e15779cc7d5

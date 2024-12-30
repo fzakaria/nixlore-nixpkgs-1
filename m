@@ -1,56 +1,75 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] python312Packages.zope-cachedescriptors: refactor
-Date: Mon, 30 Dec 2024 09:23:00 +0000
-Message-ID: <369331.patch.50a847bbd244@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] python312Packages.zope-filerepresentation: refactor
+Date: Mon, 30 Dec 2024 09:23:01 +0000
+Message-ID: <369331.patch.9f5143931680@nixpkgs.nixlore.dev>
 In-Reply-To: <369331@nixpkgs.nixlore.dev>
 References: <369331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/50a847bbd2442f76536ef65f7131ad5be1c0743d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/9f5143931680937243771a209a9eaa096e2b4d83
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope-cachedescriptors/default.nix   | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../zope-filerepresentation/default.nix       | 29 +++++++++++++------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-cachedescriptors/default.nix b/pkgs/development/python-modules/zope-cachedescriptors/default.nix
-index 73aef8961525..30c6fcc2fe1d 100644
---- a/pkgs/development/python-modules/zope-cachedescriptors/default.nix
-+++ b/pkgs/development/python-modules/zope-cachedescriptors/default.nix
-@@ -9,8 +9,7 @@
+diff --git a/pkgs/development/python-modules/zope-filerepresentation/default.nix b/pkgs/development/python-modules/zope-filerepresentation/default.nix
+index 347b634831f4..c4ab3f139014 100644
+--- a/pkgs/development/python-modules/zope-filerepresentation/default.nix
++++ b/pkgs/development/python-modules/zope-filerepresentation/default.nix
+@@ -2,32 +2,43 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   zope-schema,
+   zope-interface,
++  unittestCheckHook,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "zope-cachedescriptors";
-   version = "5.0";
--
--  format = "setuptools";
+-  pname = "zope.filerepresentation";
++  pname = "zope-filerepresentation";
+   version = "6.0";
 +  pyproject = true;
  
    src = fetchPypi {
-     pname = "zope.cachedescriptors";
-@@ -18,7 +17,9 @@ buildPythonPackage rec {
-     hash = "sha256-MVe+hm/Jck0Heotb9sP8IcOKQUerZk5yRiLf5fr/BIo=";
+-    inherit pname version;
++    pname = "zope.filerepresentation";
++    inherit version;
+     hash = "sha256-yza3iGspJ2+C8WhfPykfQjXmac2HhdFHQtRl0Trvaqs=";
    };
  
--  propagatedBuildInputs = [ setuptools ];
+-  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ setuptools ];
++  dependencies = [
+     zope-interface
+     zope-schema
+   ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-@@ -26,9 +27,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "zope.cachedescriptors" ];
- 
-+  pythonNamespaces = [ "zope" ];
+-  checkPhase = ''
+-    cd src/zope/filerepresentation && python -m unittest
+-  '';
++  pythonImportsCheck = [ "zope.filerepresentation" ];
 +
-   meta = {
-     description = "Method and property caching decorators";
-     homepage = "https://github.com/zopefoundation/zope.cachedescriptors";
-+    changelog = "https://github.com/zopefoundation/zope.cachedescriptors/blob/${version}/CHANGES.rst";
-     license = lib.licenses.zpl21;
-     maintainers = with lib.maintainers; [ dotlambda ];
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  unittestFlagsArray = [ "src/zope/filerepresentation" ];
++
++  pythonNamespaces = [ "zope" ];
+ 
+-  meta = with lib; {
+-    homepage = "https://zopefilerepresentation.readthedocs.io/";
++  meta = {
++    homepage = "https://github.com/zopefoundation/zope.filerepresentation";
+     description = "File-system Representation Interfaces";
+-    license = licenses.zpl20;
++    changelog = "https://github.com/zopefoundation/zope.filerepresentation/blob/${version}/CHANGES.rst";
++    license = lib.licenses.zpl21;
+     maintainers = [ ];
    };
+ }

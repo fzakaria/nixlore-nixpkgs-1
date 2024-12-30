@@ -1,19 +1,19 @@
-From: "cdegroot" <cdegroot@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recoll GUI: cannot open query results
-Date: Sat, 28 Dec 2024 23:50:23 +0000
-Message-ID: <304490.c2564559711@nixpkgs.nixlore.dev>
-In-Reply-To: <304490@nixpkgs.nixlore.dev>
-References: <304490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: add bash to allow Shell Extension matches
+Date: Mon, 30 Dec 2024 18:26:46 +0000
+Message-ID: <304360.c2565792780@nixpkgs.nixlore.dev>
+In-Reply-To: <304360@nixpkgs.nixlore.dev>
+References: <304360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304490#issuecomment-2564559711
-X-GitHub-Login: cdegroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304360#issuecomment-2565792780
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I landed here because I was looking for a solution to exactly this problem. Basic Recoll setup, do a search, and all the links show, when clicked, on stderr: ~
+Unfortunately it may be a week or two before I can test on a linux system; the home-manager module for darwin includes non-nix paths in the launchd config so it works without this change (https://github.com/nix-community/home-manager/blob/10e99c43cdf4a0713b4e81d90691d22c6a58bdf2/modules/services/espanso.nix#L136).
 
-[Strike that, I was on a machine that was still on 24.05]
+The code changes look fine -- @KenMacD can you confirm that expanding shell snippets fails without this change and succeeds with it?
 
-Works fine on 24.11 for me.
+I had hoped having bash in `buildInputs` would be sufficient for this, but I'm primarily using espanso on darwin so hadn't noticed. Is bash required for anything else? Perhaps it could be dropped from buildInputs?

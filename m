@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.orange3: setup direct dependencies to fetch from GitHub + bump
-Date: Mon, 30 Dec 2024 02:11:33 +0000
-Message-ID: <354279.c2564955436@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 03:05:10 +0000
+Message-ID: <354279.c2564978528@nixpkgs.nixlore.dev>
 In-Reply-To: <354279@nixpkgs.nixlore.dev>
 References: <354279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354279#issuecomment-2564955436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354279#issuecomment-2564978528
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,9 +28,25 @@ Command: `nixpkgs-review pr 354279`
 - python313Packages.orange3
 - python313Packages.orange3.dist
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 35 packages built:
 
-- cargo-features-manager
+- automatic-timezoned
+- centrifugo
+- dwlb
+- dwlb.man
+- fcft
+- fcft.doc
+- fcft.man
+- fnott
+- foot
+- foot.debug
+- foot.terminfo
+- foot.themes
+- fuzzel
+- nanosvg
+- okms-cli
+- phrase-cli
+- polypane
 - python312Packages.orange-canvas-core
 - python312Packages.orange-canvas-core.dist
 - python312Packages.orange-widget-base
@@ -43,3 +59,9 @@ Command: `nixpkgs-review pr 354279`
 - python313Packages.orange-widget-base.dist
 - python313Packages.trubar
 - python313Packages.trubar.dist
+- raffi
+- sandbar
+- testkube
+- wayprompt
+- yambar
+- yambar.man

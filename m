@@ -1,81 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qbittorrent-api: 2024.11.70 -> 2024.12.71
-Date: Mon, 30 Dec 2024 16:40:50 +0000
-Message-ID: <368252.c2565699589@nixpkgs.nixlore.dev>
-In-Reply-To: <368252@nixpkgs.nixlore.dev>
-References: <368252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv-migrate: use tag in src, do not use src in other places
+Date: Mon, 30 Dec 2024 16:47:26 +0000
+Message-ID: <368244.rc1899668798@nixpkgs.nixlore.dev>
+In-Reply-To: <368244.rc1899360519@nixpkgs.nixlore.dev>
+References: <368244@nixpkgs.nixlore.dev> <368244.rc1899360519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368252#issuecomment-2565699589
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368244#discussion_r1899668798
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pv/pv-migrate/package.nix b/pkgs/by-name/pv/pv-migrate/package.nix
+> @@ -39,12 +39,12 @@ buildGoModule rec {
+>        --zsh <($out/bin/pv-migrate completion zsh)
+>    '';
+> 
+> -  meta = with lib; {
+> -    description = "CLI tool to easily migrate Kubernetes persistent volumes";
+> +  meta = {
+>      mainProgram = "pv-migrate";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368252`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- flexget
-- flexget.dist
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.qbittorrent
-- python312Packages.qbittorrent-api
-- python312Packages.qbittorrent-api.dist
-- python313Packages.qbittorrent-api
-- python313Packages.qbittorrent-api.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- flexget
-- flexget.dist
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.qbittorrent
-- python312Packages.qbittorrent-api
-- python312Packages.qbittorrent-api.dist
-- python313Packages.qbittorrent-api
-- python313Packages.qbittorrent-api.dist
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- flexget
-- flexget.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.qbittorrent-api
-- python312Packages.qbittorrent-api.dist
-- python313Packages.qbittorrent-api
-- python313Packages.qbittorrent-api.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- flexget
-- flexget.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.qbittorrent-api
-- python312Packages.qbittorrent-api.dist
-- python313Packages.qbittorrent-api
-- python313Packages.qbittorrent-api.dist
+I did a ripgrep and checked some packages, there is not a standard around that.

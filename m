@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix cross compilation
-Date: Mon, 30 Dec 2024 09:55:55 +0000
-Message-ID: <369171.merged.1735552555@nixpkgs.nixlore.dev>
-In-Reply-To: <369171@nixpkgs.nixlore.dev>
-References: <369171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos-option: rewrite as a nix script, 2nd try
+Date: Mon, 30 Dec 2024 09:56:30 +0000
+Message-ID: <369151.c2565261519@nixpkgs.nixlore.dev>
+In-Reply-To: <369151@nixpkgs.nixlore.dev>
+References: <369151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369171
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369151#issuecomment-2565261519
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7c8b09122de4faf7324c34b8df7550dde6feac0.
+I also backported https://github.com/NixOS/nixpkgs/pull/363967 to make sure that we are not breaking installer tests.

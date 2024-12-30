@@ -1,27 +1,44 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: init
-Date: Mon, 30 Dec 2024 15:29:57 +0000
-Message-ID: <369415.rc1899622544@nixpkgs.nixlore.dev>
-In-Reply-To: <369415.patch.c772c5333bec@nixpkgs.nixlore.dev>
-References: <369415@nixpkgs.nixlore.dev> <369415.patch.c772c5333bec@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_amarok_3.1.1_=E2=86=92_3.2.0?=
+Date: Mon, 30 Dec 2024 15:31:57 +0000
+Message-ID: <369427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#discussion_r1899622544
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369427
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
-> @@ -0,0 +1,41 @@
-> [...]
-> +                "url": e["url"],
-> +                "hash": nix_prefetch_url(e["url"]),
-> +            }
-> +        json.dump(result, f, indent=2)
-> +        f.write("\n")
-> +
-> +
-> +update_plugins()
+## Package Information
 
-One thing I'm not sure of is if the update framework is able to call this file. It might have to be attached as an passthru.updateScript to each plugin.
+- Package name: amarok
+- Latest released version: 3.2.0
+- Current version on the unstable channel: 3.1.1
+- Current version on the stable/release channel: 3.1.0
+
+Noting that it might be nice to have both kde library versions for 5 and 6 separate since they both build differently.
+
+Thanks!
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@peterhoeg
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369427

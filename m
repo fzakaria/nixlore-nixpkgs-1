@@ -1,31 +1,36 @@
-From: "Leon Schuermann" <leon@is.currently.online>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usbkvm: fix non-null vendorHash for release tarball
-Date: Mon, 30 Dec 2024 12:38:14 +0000
-Message-ID: <369381.patch.35a0745ba532@nixpkgs.nixlore.dev>
-In-Reply-To: <369381@nixpkgs.nixlore.dev>
-References: <369381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblas: fix build with boost 1.86
+Date: Mon, 30 Dec 2024 12:38:15 +0000
+Message-ID: <369334.c2565432593@nixpkgs.nixlore.dev>
+In-Reply-To: <369334@nixpkgs.nixlore.dev>
+References: <369334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369381/commits/35a0745ba5323910efed309e44e2d4bb1c2ea5c5
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369334#issuecomment-2565432593
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/usbkvm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> alternatively can fix the compile error by removing `-std=c++98'.
+> 
+> ```diff
+> diff --git a/pkgs/by-name/li/libLAS/package.nix b/pkgs/by-name/li/libLAS/package.nix
+> index 5bec9b5f2075..f5e3ce2b0e84 100644
+> --- a/pkgs/by-name/li/libLAS/package.nix
+> +++ b/pkgs/by-name/li/libLAS/package.nix
+> @@ -45,6 +45,11 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail 'set(CMAKE_CXX_FLAGS "''${CMAKE_CXX_FLAGS} -std=c++98 -ansi")' '#'
+> +  '';
+> +
+>    nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+>    buildInputs = [
+>      boost
+> ```
 
-diff --git a/pkgs/by-name/us/usbkvm/package.nix b/pkgs/by-name/us/usbkvm/package.nix
-index 4a24905574e6..19547c8fcacf 100644
---- a/pkgs/by-name/us/usbkvm/package.nix
-+++ b/pkgs/by-name/us/usbkvm/package.nix
-@@ -28,7 +28,7 @@ let
- 
-     inherit src;
-     sourceRoot = "source/ms-tools";
--    vendorHash = "sha256-imHpsos7RDpATSZFWRxug67F7VgjRTT1SkLt7cWk6tU=";
-+    vendorHash = null; # dependencies are vendored in the release tarball
- 
-     buildInputs = [
-       hidapi
+Thank you @paparodeo , looks as a good idea.

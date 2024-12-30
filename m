@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imhex: 1.35.4 -> 1.36.2
+Subject: [PATCH 47/47] Merge commit ffd125e2 into haskell-updates
 Date: Mon, 30 Dec 2024 12:11:09 +0000
-Message-ID: <369325.r2525516713@nixpkgs.nixlore.dev>
-In-Reply-To: <369325@nixpkgs.nixlore.dev>
-References: <369325@nixpkgs.nixlore.dev>
+Message-ID: <369373.patch.a2ab40250c4a@nixpkgs.nixlore.dev>
+In-Reply-To: <369373@nixpkgs.nixlore.dev>
+References: <369373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369325#pullrequestreview-2525516713
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369373/commits/a2ab40250c4a1a43d4e5f3bf1f148ecfb6645828
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+[nixlore: commit a2ab40250c4a1a43d4e5f3bf1f148ecfb6645828 is a merge and has no patch of its own.]

@@ -1,62 +1,48 @@
 From: "Patrick Steinhardt" <ps@pks.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] perlPackages.IOTty: upgrade to 1.20
-Date: Mon, 30 Dec 2024 09:11:39 +0000
-Message-ID: <369330.patch.198896c9cbfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] global: use IOTty instead of IOPty
+Date: Mon, 30 Dec 2024 09:11:40 +0000
+Message-ID: <369330.patch.6233b058d803@nixpkgs.nixlore.dev>
 In-Reply-To: <369330@nixpkgs.nixlore.dev>
 References: <369330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330/commits/198896c9cbfe3419a2f2d86b28cb16362d737b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330/commits/6233b058d8031497a6d3935424900092f6ee6fd8
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop the now-unneeded patch. It is not required anymore starting with
-1735a78 (Make function checks more robust within shared libs,
-2023-04-04), and with the patch a couple of tests fail.
+These are both equivalent to one another, and we're about to convert the
+IOPty package to become an alias of IOTty. It follows that the IOPty
+package will only be available when `conf.allowAliases = true`.
 ---
- .../perl-modules/IO-Tty-fix-makefile.patch          | 13 -------------
- pkgs/top-level/perl-packages.nix                    |  7 +++----
- 2 files changed, 3 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/development/perl-modules/IO-Tty-fix-makefile.patch
+ pkgs/by-name/co/cope/package.nix | 2 +-
+ pkgs/by-name/re/rex/package.nix  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/IO-Tty-fix-makefile.patch b/pkgs/development/perl-modules/IO-Tty-fix-makefile.patch
-deleted file mode 100644
-index 65c6d238bdb3..000000000000
---- a/pkgs/development/perl-modules/IO-Tty-fix-makefile.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/Makefile.PL b/Makefile.PL
--index eaf47e0..32766d7 100644
----- a/Makefile.PL
--+++ b/Makefile.PL
--@@ -146,7 +146,7 @@ extern "C"
-- /* We use char because int might match the return type of a gcc2
--    builtin and then its argument prototype would still apply.  */
-- char $f ();
---char (*f) ();
--+char f;
-- 
-- #ifdef F77_DUMMY_MAIN
-- #  ifdef __cplusplus
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 97119f7d3416..6bca34e0d224 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17750,12 +17750,11 @@ with self;
- 
-   IOTty = buildPerlPackage {
-     pname = "IO-Tty";
--    version = "1.17";
-+    version = "1.20";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.17.tar.gz";
--      hash = "sha256-pfGoMCC8W13WwbVw9Ix1RuCo9/rBCgaHQLA5Ja2eFOg=";
-+      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.20.tar.gz";
-+      hash = "sha256-sVMJ/IViOJMonLmyuI36ntHmkVa3XymThVOkW+bXMK8=";
-     };
--    patches = [ ../development/perl-modules/IO-Tty-fix-makefile.patch ];
-     doCheck = !stdenv.hostPlatform.isDarwin; # openpty fails in the sandbox
-     meta = {
-       description = "Low-level allocate a pseudo-Tty, import constants";
+diff --git a/pkgs/by-name/co/cope/package.nix b/pkgs/by-name/co/cope/package.nix
+index d1aed0b02c5b..4d556f53c0d7 100644
+--- a/pkgs/by-name/co/cope/package.nix
++++ b/pkgs/by-name/co/cope/package.nix
+@@ -19,7 +19,7 @@ perlPackages.buildPerlPackage {
+   buildInputs = with perlPackages; [
+     EnvPath
+     FileShareDir
+-    IOPty
++    IOTty
+     IOStty
+     ListMoreUtils
+     RegexpCommon
+diff --git a/pkgs/by-name/re/rex/package.nix b/pkgs/by-name/re/rex/package.nix
+index 881a30c23f1b..d33789e9f37a 100644
+--- a/pkgs/by-name/re/rex/package.nix
++++ b/pkgs/by-name/re/rex/package.nix
+@@ -70,7 +70,7 @@ perlPackages.buildPerlPackage rec {
+     FileLibMagic
+     HashMerge
+     HTTPMessage
+-    IOPty
++    IOTty
+     IOString
+     JSONMaybeXS
+     LWP

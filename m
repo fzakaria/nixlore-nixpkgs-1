@@ -1,15 +1,17 @@
-From: "TotalTaxAmount" <TotalTaxAmount@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noita_entangled_worlds: init at 0.32.8
-Date: Mon, 30 Dec 2024 02:24:51 +0000
-Message-ID: <368989.closed.1735525491@nixpkgs.nixlore.dev>
-In-Reply-To: <368989@nixpkgs.nixlore.dev>
-References: <368989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: 0-unstable-2024-11-30 -> 0-unstable-2024-12-28
+Date: Mon, 30 Dec 2024 02:24:58 +0000
+Message-ID: <369006.r2525112310@nixpkgs.nixlore.dev>
+In-Reply-To: <369006@nixpkgs.nixlore.dev>
+References: <369006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368989
-X-GitHub-Login: TotalTaxAmount
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369006#pullrequestreview-2525112310
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

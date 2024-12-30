@@ -1,95 +1,47 @@
-From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_notify-osd:_0.9.24_=E2=86=92_0.9.35+20.04.20191129?=
-Date: Mon, 30 Dec 2024 05:42:59 +0000
-Message-ID: <369308.patch.5f7c8194f5b4@nixpkgs.nixlore.dev>
-In-Reply-To: <369308@nixpkgs.nixlore.dev>
-References: <369308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manifold: 3.0.0 -> 3.0.1
+Date: Mon, 30 Dec 2024 05:48:02 +0000
+Message-ID: <369309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369308/commits/5f7c8194f5b4d0f904ad40af7476d0fb0a587d15
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369309
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Borrowed build changes from Arch’s notify-osd + Nixpkgs’s
-notify-osd-customizable.
+Updated manifold from v3.0.0 to v3.0.1 with some bug fixes and performance improvements.
 
-It would be wonderful if Nixpkgs, like Arch, could self-host their code
-forge so we weren’t required to have accounts with or interact with
-proprietary, US-based Microsoft GitHub.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/no/notify-osd/package.nix | 34 +++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/no/notify-osd/package.nix b/pkgs/by-name/no/notify-osd/package.nix
-index 0d880657823d..c6d0758fcfe2 100644
---- a/pkgs/by-name/no/notify-osd/package.nix
-+++ b/pkgs/by-name/no/notify-osd/package.nix
-@@ -1,38 +1,60 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchzip,
-   pkg-config,
-   glib,
-   libwnck,
-   libnotify,
-+  libtool,
-   dbus-glib,
-   makeWrapper,
-+  gnome-common,
-   gsettings-desktop-schemas,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "notify-osd";
--  version = "0.9.34";
-+  version = "0.9.35+20.04.20191129";
- 
--  src = fetchurl {
--    url = "https://launchpad.net/notify-osd/precise/${finalAttrs.version}/+download/notify-osd-${finalAttrs.version}.tar.gz";
--    sha256 = "0g5a7a680b05x27apz0y1ldl5csxpp152wqi42s107jymbp0s20j";
-+  src = fetchzip {
-+    url = "https://launchpad.net/ubuntu/+archive/primary/+files/notify-osd_${finalAttrs.version}.orig.tar.gz";
-+    sha256 = "sha256-aSU83HoWhHZtob8NFHFYNUIIZAecvQ/p0z62KMlQNCU=";
-+    stripRoot = false;
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
-     makeWrapper
-+    libtool
-   ];
-+
-   buildInputs = [
-     glib
-     libwnck
-     libnotify
-     dbus-glib
-     gsettings-desktop-schemas
-+    gnome-common
-   ];
- 
--  configureFlags = [ "--libexecdir=$(out)/bin" ];
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-fpermissive";
-+  };
-+
-+  # deprecated function: g_memdup
-+  postPatch = ''
-+    substituteInPlace src/stack.c \
-+      --replace-fail "g_memdup" "g_memdup2"
-+  '';
-+
-+  preConfigure = ''
-+    NOCONFIGURE=1 ./autogen.sh
-+  '';
-+
-+  configureFlags = [
-+    ''--libexecdir=$(out)/bin''
-+  ];
- 
-   preFixup = ''
-     wrapProgram "$out/bin/notify-osd" \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369309
+base-commit: 070ae1c71fccb5b4ac16775717a5bee7c988e865

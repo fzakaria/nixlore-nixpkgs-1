@@ -1,51 +1,32 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Allmoz" <Allmoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: passage is unable to copy to clipboard on macOS
-Date: Mon, 30 Dec 2024 07:10:40 +0000
-Message-ID: <369314@nixpkgs.nixlore.dev>
+Subject: Broken Botamusique Package by Pymumble Python Package Change
+Date: Mon, 30 Dec 2024 07:10:48 +0000
+Message-ID: <369315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369314
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369315
+X-GitHub-Login: Allmoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Describe the bug
 
-On macOS, `passage` is not able to copy passwords to clipboard with `--clip`/`-c` option.
+Hi, https://github.com/NixOS/nixpkgs/commit/1fed23c9f6d15b8a9691fdf0b79e2fd713f4b59b seems to have broken the botamusique package since the repository it makes reference to seems to be based on pymumble 1.7 (pre-release) and not 1.6.1. 
+
+The change made in https://github.com/azlux/pymumble/commit/ae905fbac467891d9ad8525519f5d03269ee8fcf#diff-b6d1179829297eb4e441ac6e346d96680ca58477686e18bd3eb693d8baddfb10R110 makes so that the attribute `sound_output` may now be `None`, and that alone is enough of a breaking change for botamusique since it assumes that it always is an object of  the `SoundOutput` type.
 
 ## Steps To Reproduce
 
-Steps to reproduce the behavior:
-
-1. `nix shell nixpkgs#passage`
-2. `echo "hello" | passage insert blah`
-3. `passage -c hello`
+Try to play any audio with the bot on a mumble server  ( not covered in the test )
 
 ## Expected behavior
 
-"hello" should be copied to clipboard.
-
-Actual behavior is that passage *says* that it copied password to clipboard but it didn't.
-
-## Additional context
-
-This problem does not exist for password-store (which passage was forked from), so my understanding is that this is a packaging bug.
-
-## Metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.6.0, macOS 14.7`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.24.10`
- - channels(rasen): `"darwin, home-manager, nixpkgs"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/Users/rasen/.nix-defexpr/channels/nixpkgs`
+The bot not to crash when it tries to play audio
 
 ## Notify maintainers
 
-@KAction @Ma27
+Hi @Stunkymonkey and @tjni,  :) hope I got it short and clear enough to be helpful. Not sure what the solution is in this case, since I don't know if pymumble 1.7 is needed for another packages.
 
 ---
 
@@ -59,4 +40,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369314
+GitHub: https://github.com/NixOS/nixpkgs/issues/369315

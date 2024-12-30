@@ -1,39 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.35.88 -> 1.35.90, python312Packages.botocore-stubs: 1.35.88 -> 1.35.90
-Date: Mon, 30 Dec 2024 09:25:04 +0000
-Message-ID: <369026.c2565230753@nixpkgs.nixlore.dev>
-In-Reply-To: <369026@nixpkgs.nixlore.dev>
-References: <369026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] ghostty: init at 1.0.1
+Date: Mon, 30 Dec 2024 09:25:35 +0000
+Message-ID: <369046.rc1899408199@nixpkgs.nixlore.dev>
+In-Reply-To: <369046.rc1899120789@nixpkgs.nixlore.dev>
+References: <369046@nixpkgs.nixlore.dev> <369046.rc1899120789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369026#issuecomment-2565230753
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369046#discussion_r1899408199
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -0,0 +1,207 @@
+> [...]
+> +      "out"
+> +      "man"
+> +      "shell_integration"
+> +      "terminfo"
+> +    ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +    # Issues finding the SDK in the sandbox
+> +    broken = stdenv.hostPlatform.isDarwin;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As one of the maintainers, I feel that #369080 was merged *way* too hastily and in complete disregard to normal levels of procedural scrutiny that is expected in Nixpkgs. 
 
-Command: `nixpkgs-review pr 369026`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+It was merged with so much haste that, in fact, the nix-owners CI didn't even *notify* the three original maintainers (including yours truly) about the PR's existence, and there's been essentially no feedback or polish done as a result. As such, I agree with a revert, and we need to do it more thoroughly and methodically next time.

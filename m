@@ -1,47 +1,47 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: =?utf-8?q?Tim_H=C3=A4ring?= <tim.haering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goocanvas2: fix gcc14 compilation
-Date: Mon, 30 Dec 2024 10:33:45 +0000
-Message-ID: <369348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goocanvas2: fix gcc14 compilation
+Date: Mon, 30 Dec 2024 10:33:46 +0000
+Message-ID: <369348.patch.cb31bc8b7954@nixpkgs.nixlore.dev>
+In-Reply-To: <369348@nixpkgs.nixlore.dev>
+References: <369348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369348/commits/cb31bc8b795444324cac889a5627a5058086d449
 X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add fedora patches to fix gcc14 compilation
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/goocanvas/2.x.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369348
-base-commit: b0f581ff9a9ed1b5a9084f72ac6a9defb218f034
+diff --git a/pkgs/development/libraries/goocanvas/2.x.nix b/pkgs/development/libraries/goocanvas/2.x.nix
+index 9d0007b1ff28..0491a02ab860 100644
+--- a/pkgs/development/libraries/goocanvas/2.x.nix
++++ b/pkgs/development/libraries/goocanvas/2.x.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   gettext,
+   gtk-doc,
+@@ -41,6 +42,16 @@ stdenv.mkDerivation rec {
+     glib
+   ];
+ 
++  # add fedora patch to fix gcc-14 build
++  # https://src.fedoraproject.org/rpms/goocanvas2/tree/main
++  patches = [
++    (fetchpatch {
++      name = "goocanvas-2.0.4-Fix-building-with-GCC-14.patch";
++      hash = "sha256-9uqqC1uKZF9TDz5dfDTKSRCmjEiuvqkLnZ9w6U+q2TI=";
++      url = "https://src.fedoraproject.org/rpms/goocanvas2/raw/e799612a277262a0c6bd03db10a6ee9ca7871b9c/f/goocanvas-2.0.4-Fix-building-with-GCC-14.patch";
++    })
++  ];
++
+   configureFlags = [
+     "--disable-python"
+   ];

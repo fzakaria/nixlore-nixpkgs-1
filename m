@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.27 -> 1.7.28
-Date: Mon, 30 Dec 2024 09:25:47 +0000
-Message-ID: <369031.c2565231456@nixpkgs.nixlore.dev>
-In-Reply-To: <369031@nixpkgs.nixlore.dev>
-References: <369031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-homeassistant-analytics: 0.8.0 -> 0.8.1
+Date: Mon, 30 Dec 2024 09:26:49 +0000
+Message-ID: <368779.c2565232489@nixpkgs.nixlore.dev>
+In-Reply-To: <368779@nixpkgs.nixlore.dev>
+References: <368779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369031#issuecomment-2565231456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368779#issuecomment-2565232489
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369031`
+Command: `nixpkgs-review pr 368779`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 5 packages built:
 
-- python312Packages.fastai
-- python312Packages.fastai.dist
-
-  :white_check_mark: 22 packages built:
-
-- ghdorker
-- ghdorker.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
-- python313Packages.execnb
-- python313Packages.execnb.dist
-- python313Packages.fastcore
-- python313Packages.fastcore.dist
-- python313Packages.fastdownload
-- python313Packages.fastdownload.dist
-- python313Packages.ghapi
-- python313Packages.ghapi.dist
-- python313Packages.nbdev
-- python313Packages.nbdev.dist
+- home-assistant-component-tests.analytics_insights
+- python312Packages.python-homeassistant-analytics
+- python312Packages.python-homeassistant-analytics.dist
+- python313Packages.python-homeassistant-analytics
+- python313Packages.python-homeassistant-analytics.dist

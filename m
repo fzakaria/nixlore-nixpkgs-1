@@ -1,59 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.async-cache: refactor
-Date: Mon, 30 Dec 2024 17:10:22 +0000
-Message-ID: <369425.c2565727556@nixpkgs.nixlore.dev>
-In-Reply-To: <369425@nixpkgs.nixlore.dev>
-References: <369425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.05] signal-desktop: 7.33.0 -> 7.36.0, signal-desktop(aarch64-linux): 7.33.0 -> 7.36.0
+Date: Mon, 30 Dec 2024 17:10:57 +0000
+Message-ID: <369251.c2565728045@nixpkgs.nixlore.dev>
+In-Reply-To: <369251@nixpkgs.nixlore.dev>
+References: <369251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369425#issuecomment-2565727556
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369251#issuecomment-2565728045
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369425`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- isponsorblocktv
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.async-cache
-- python313Packages.async-cache
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- isponsorblocktv
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.async-cache
-- python313Packages.async-cache
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.async-cache
-- python313Packages.async-cache
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.async-cache
-- python313Packages.async-cache
+Manually running the tests with `nix build -f . nixosTests.signal-desktop.driverInteractive` shows signal-desktop starts fine. I suspect a flaky test, which has happened on 24.05 before.

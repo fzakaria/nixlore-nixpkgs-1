@@ -1,33 +1,26 @@
-From: "Arne Keller" <arne.keller@posteo.de>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xbox-webapi: disable failing test
-Date: Mon, 30 Dec 2024 12:29:17 +0000
-Message-ID: <369378.patch.0b500cfc1530@nixpkgs.nixlore.dev>
-In-Reply-To: <369378@nixpkgs.nixlore.dev>
-References: <369378@nixpkgs.nixlore.dev>
+Subject: FR: Secret configuration in the immich service
+Date: Mon, 30 Dec 2024 12:30:54 +0000
+Message-ID: <369379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369378/commits/0b500cfc153045f6f532d08ff10164e5d973cb86
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369379
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xbox-webapi/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Currently, `services.immich.settings` can be used to configure Immich. However, this isn't great when it comes to secrets, namely:
+- `settings.oauth.clientSecret`
+- `settings.notifier.smtp.transport.password`
 
-diff --git a/pkgs/development/python-modules/xbox-webapi/default.nix b/pkgs/development/python-modules/xbox-webapi/default.nix
-index 931d0be5748c..8c5194553dfd 100644
---- a/pkgs/development/python-modules/xbox-webapi/default.nix
-+++ b/pkgs/development/python-modules/xbox-webapi/default.nix
-@@ -44,6 +44,10 @@ buildPythonPackage rec {
-     respx
-   ];
- 
-+  disabledTests = [
-+    "test_import" # fails due to line splitting differences
-+  ];
-+
-   meta = with lib; {
-     changelog = "https://github.com/OpenXbox/xbox-webapi-python/blob/${src.rev}/CHANGELOG.md";
-     description = "Library to authenticate with Windows Live/Xbox Live and use their API";
+There's a request for secret envvar/file support in the Immich repo, and I've advocated for secret file support there, but it seems unlikely at this stage: https://github.com/immich-app/immich/discussions/14815#discussioncomment-11696220
+
+I wonder if a similar approach could be taken as with Gitea, where you can set something like `clientSecretFile` and when used a template value is inserted and expanded at runtime as a `preStart` part of the service.
+
+https://github.com/NixOS/nixpkgs/blob/da8fa31560cfcdba131b1ad35b7aa91a01d6e753/nixos/modules/services/misc/gitea.nix#L536-L598
+
+What do the Immich module people think? @jvanbruegge @dotlambda
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369379

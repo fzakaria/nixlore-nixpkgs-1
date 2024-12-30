@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejabberd: 24.10 -> 24.12
-Date: Mon, 30 Dec 2024 17:42:06 +0000
-Message-ID: <367770.merged.1735580526@nixpkgs.nixlore.dev>
-In-Reply-To: <367770@nixpkgs.nixlore.dev>
-References: <367770@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gconf-3.2.6 and ORBit2-2.14.19 after staging-next 2024-12-04 #361878
+Date: Mon, 30 Dec 2024 18:29:24 +0000
+Message-ID: <367694.c2565794986@nixpkgs.nixlore.dev>
+In-Reply-To: <367694@nixpkgs.nixlore.dev>
+References: <367694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367770
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367694#issuecomment-2565794986
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca970332bca21053a9d6451e36bbb73055a10f60.
+Unity Hub is now unfortunately broken too, since gconfi is needed for unity 2019. Not sure if it's viable to drop support for this version.

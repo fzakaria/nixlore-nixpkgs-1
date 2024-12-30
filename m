@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocm-llvm-libc-6.0.2
-Date: Mon, 30 Dec 2024 11:50:48 +0000
-Message-ID: <369360.c2565381412@nixpkgs.nixlore.dev>
-In-Reply-To: <369360@nixpkgs.nixlore.dev>
-References: <369360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix fetchDebianPatch example
+Date: Mon, 30 Dec 2024 11:53:17 +0000
+Message-ID: <369361.r2525501575@nixpkgs.nixlore.dev>
+In-Reply-To: <369361@nixpkgs.nixlore.dev>
+References: <369361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369360#issuecomment-2565381412
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369361#pullrequestreview-2525501575
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the issue title
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

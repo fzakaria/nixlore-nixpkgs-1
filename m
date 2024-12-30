@@ -1,27 +1,19 @@
 From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: add fonttools dependency
-Date: Mon, 30 Dec 2024 18:46:31 +0000
-Message-ID: <366152.c2565808812@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 18:47:22 +0000
+Message-ID: <366152.r2525889150@nixpkgs.nixlore.dev>
 In-Reply-To: <366152@nixpkgs.nixlore.dev>
 References: <366152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366152#issuecomment-2565808812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366152#pullrequestreview-2525889150
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks! Calibre test suite still passes, so everything is working as expected.
 
-Command: `nixpkgs-review pr 366152`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- calibre
-- unbook
+Reviewed-by: wfdewith <wfdewith@users.noreply.github.com>

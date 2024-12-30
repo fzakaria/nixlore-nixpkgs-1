@@ -1,83 +1,52 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: matrix-synapse (unwrapped)
-Date: Mon, 30 Dec 2024 05:11:45 +0000
-Message-ID: <369303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epson-escpr: 1.7.20 -> 1.8.6
+Date: Mon, 30 Dec 2024 05:18:17 +0000
+Message-ID: <369304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369303
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369304
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Also fixed gcc14 build issues
+Got patches from Gentoo repo : https://gitweb.gentoo.org/repo/gentoo.git/tree/net-print/epson-inkjet-printer-escpr/files
 
-Steps to reproduce the behavior:
+Edit:
 
-1. build matrix-synapse
-  Doing so is currently somewhat difficult, because of #367976. Try e.g. `nix build --expr 'let nixpkgs = builtins.getFlake "github:NixOS/nixpkgs/adaa9f280329b5f814e8dc83eceddd42b20f72f4"; pkgs = import nixpkgs { overlays = [(final: prev: { python312 = prev.python312.override { packageOverrides = final: prev: { pysaml2 = final.toPythonModule pkgs.emptyDirectory; }; }; })]; system = "x86_64-linux"; }; in pkgs.matrix-synapse'`
+Fixes: #368161
 
-## Build log
+## Things done
 
-Build Log
-(last 28 lines)
-```
-…
-===============================================================================
-[ERROR]
-Traceback (most recent call last):
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/logger/_observer.py", line 81, in __call__
-    observer(event)
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/logger/_legacy.py", line 90, in __call__
-    self.legacyObserver(event)
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/trial/_dist/workertrial.py", line 44, in emit
-    self.protocol.callRemote(managercommands.TestWrite, out=text)
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/protocols/amp.py", line 951, in callRemote
-    return co._doCommand(self)
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/protocols/amp.py", line 1973, in _doCommand
-    d = proto._sendBoxCommand(
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/protocols/amp.py", line 884, in _sendBoxCommand
-    box._sendTo(self.boxSender)
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/protocols/amp.py", line 713, in _sendTo
-    proto.sendBox(self)
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/protocols/amp.py", line 2358, in sendBox
-    self.transport.write(box.serialize())
-  File "/nix/store/nmhc5z32ibymjaj7kqhf8ns3139q782z-python3.12-twisted-24.10.0/lib/python3.12/site-packages/twisted/protocols/amp.py", line 692, in serialize
-    raise TooLong(False, True, v, k)
-twisted.protocols.amp.TooLong: 
-
-tests.storage.databases.main.test_events_worker.DatabaseOutageTestCase.test_recovery
--------------------------------------------------------------------------------
-Ran 3914 tests in 126.022s
-
-FAILED (skips=180, errors=1, successes=3733)
-```
-## Additional context
-
-## Metadata
-```plain
-➜ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.3, NixOS, 25.05 (Warbler), j_93110e1_20241209082912`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/mxv25ag637gkza620ff80pfhc6wii21z-source`
-```
-## Notify maintainers
-
-@Ralith  (sorry, picked you at random, no idea how to highlight a team)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369303
+GitHub: https://github.com/NixOS/nixpkgs/pull/369304
+base-commit: bb950a23f36d17baf582019293487efbd58acbd4

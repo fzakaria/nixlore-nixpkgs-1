@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: 2.11.21 -> 2.11.22
-Date: Mon, 30 Dec 2024 11:50:03 +0000
-Message-ID: <367875.merged.1735559403@nixpkgs.nixlore.dev>
-In-Reply-To: <367875@nixpkgs.nixlore.dev>
-References: <367875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ox: 0.7.2 -> 0.7.6 and refactor
+Date: Mon, 30 Dec 2024 11:50:12 +0000
+Message-ID: <367688.c2565380818@nixpkgs.nixlore.dev>
+In-Reply-To: <367688@nixpkgs.nixlore.dev>
+References: <367688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367875
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367688#issuecomment-2565380818
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b76c1278b8001c800763436180f33d1670f35be.
+Thank you!

@@ -1,34 +1,27 @@
-From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authentik: Fix ak script for systemd units
-Date: Mon, 30 Dec 2024 16:37:20 +0000
-Message-ID: <369445.patch.5bff874fd63b@nixpkgs.nixlore.dev>
-In-Reply-To: <369445@nixpkgs.nixlore.dev>
-References: <369445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Mon, 30 Dec 2024 16:39:14 +0000
+Message-ID: <369283.rc1899663955@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.rc1899662597@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.rc1899662597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369445/commits/5bff874fd63b4c972c289a4f3ca30a7f90d17420
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1899663955
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/authentik/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +      version
+> +    ];
+> +    installPhase =
+> +      let
+> +        outDir = "$out/${pname}/${version}";
+> +      in
+> +      ''
+> +        ${attrs.installPhase}
 
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 51ebcdbe2e1f..4d60eef81533 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -343,6 +343,11 @@ stdenvNoCC.mkDerivation {
-   postPatch = ''
-     rm Makefile
-     patchShebangs lifecycle/ak
-+
-+    # This causes issues in systemd services
-+    substituteInPlace lifecycle/ak \
-+      --replace-fail 'printf' '>&2 printf' \
-+      --replace-fail '>/dev/stderr' ""
-   '';
- 
-   installPhase = ''
+This could even be its own hook that runs after `postInstall`, but before the `fixupPhase`.

@@ -1,1938 +1,667 @@
-From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: build from source
-Date: Mon, 30 Dec 2024 10:20:53 +0000
-Message-ID: <369346.patch.1ede86c7a314@nixpkgs.nixlore.dev>
-In-Reply-To: <369346@nixpkgs.nixlore.dev>
-References: <369346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos-option: rewrite as a nix script, 2nd try
+Date: Mon, 30 Dec 2024 10:22:04 +0000
+Message-ID: <369151.c2565287615@nixpkgs.nixlore.dev>
+In-Reply-To: <369151@nixpkgs.nixlore.dev>
+References: <369151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369346/commits/1ede86c7a31444c37ac89271a7870cb023b24e44
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369151#issuecomment-2565287615
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../an/anytype/anytype-heart/default.nix      |   89 +
- pkgs/by-name/an/anytype/package.nix           |  124 +-
- .../anytype/tantivy-go/add-Cargo.lock.patch   | 1615 +++++++++++++++++
- .../by-name/an/anytype/tantivy-go/default.nix |   34 +
- 4 files changed, 1836 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/by-name/an/anytype/anytype-heart/default.nix
- create mode 100644 pkgs/by-name/an/anytype/tantivy-go/add-Cargo.lock.patch
- create mode 100644 pkgs/by-name/an/anytype/tantivy-go/default.nix
+> I also backported #363967 to make sure that we are not breaking installer tests.
 
-diff --git a/pkgs/by-name/an/anytype/anytype-heart/default.nix b/pkgs/by-name/an/anytype/anytype-heart/default.nix
-new file mode 100644
-index 000000000000..20fa24580993
---- /dev/null
-+++ b/pkgs/by-name/an/anytype/anytype-heart/default.nix
-@@ -0,0 +1,89 @@
-+{
-+  stdenv,
-+  lib,
-+  callPackage,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  protoc-gen-grpc-web,
-+  protoc-gen-js,
-+  protobuf,
-+}:
-+
-+let
-+  tantivy-go = callPackage ../tantivy-go { };
-+  pname = "anytype-heart";
-+  version = "0.38.9";
-+  src = fetchFromGitHub {
-+    owner = "anyproto";
-+    repo = "anytype-heart";
-+    tag = "v${version}";
-+    hash = "sha256-0MRtzPSUxbCBJQLJbHsdEpf6GEFoS4ud1S6j9GZWzAE=";
-+  };
-+
-+  arch =
-+    {
-+      # https://github.com/anyproto/anytype-heart/blob/f33a6b09e9e4e597f8ddf845fc4d6fe2ef335622/pkg/lib/localstore/ftsearch/ftsearchtantivy.go#L3
-+      x86_64-linux = "linux-amd64-musl";
-+      aarch64-linux = "linux-arm64-musl";
-+      x86_64-darwin = "darwin-amd64";
-+      aarch64-darwin = "darwin-arm64";
-+    }
-+    .${stdenv.hostPlatform.system};
-+in
-+buildGoModule {
-+  inherit pname version src;
-+
-+  vendorHash = "sha256-8QN7SipgkoJ9yRCl1Hv8ZIkeEwbWcFS6QiumXIIN1Bg=";
-+
-+  subPackages = [ "cmd/grpcserver" ];
-+  tags = [
-+    "nosigar"
-+    "nowatchdog"
-+  ];
-+
-+  env.CGO_ENABLED = 1;
-+  proxyVendor = true;
-+
-+  nativeBuildInputs = [
-+    protoc-gen-grpc-web
-+    protoc-gen-js
-+    protobuf
-+  ];
-+
-+  preBuild = ''
-+    mkdir -p deps/libs/${arch}
-+    cp ${tantivy-go}/lib/libtantivy_go.a deps/libs/${arch}
-+  '';
-+
-+  postBuild = ''
-+    protoc -I ./  --js_out=import_style=commonjs,binary:./dist/js/pb pb/protos/service/*.proto pb/protos/*.proto pkg/lib/pb/model/protos/*.proto
-+    protoc -I ./  --grpc-web_out=import_style=commonjs+dts,mode=grpcwebtext:./dist/js/pb pb/protos/service/*.proto pb/protos/*.proto pkg/lib/pb/model/protos/*.proto
-+  '';
-+
-+  postInstall = ''
-+    mv $out/bin/grpcserver $out/bin/anytypeHelper
-+    mkdir -p $out/lib
-+    cp -r dist/js/pb/* $out/lib
-+    cp -r dist/js/pb/* $out/lib
-+
-+    mkdir -p $out/lib/json/generated
-+    cp pkg/lib/bundle/system*.json $out/lib/json/generated
-+    cp pkg/lib/bundle/internal*.json $out/lib/json/generated
-+
-+    mkdir -p $out/share
-+    cp LICENSE.md $out/share
-+  '';
-+
-+  meta = {
-+    description = "Shared library for Anytype clients";
-+    homepage = "https://anytype.io/";
-+    license = lib.licenses.unfreeRedistributable;
-+    maintainers = with lib.maintainers; [ autrimpo ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 58195f1454b9..99356784bff4 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -1,42 +1,106 @@
- {
-   lib,
--  fetchurl,
--  appimageTools,
--  makeWrapper,
--  nix-update-script,
-+  callPackage,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-+  pkg-config,
-+  libsecret,
-+  electron,
-+  makeDesktopItem,
-+  copyDesktopItems,
-   commandLineArgs ? "",
-+  nix-update-script,
- }:
- 
- let
-+  anytype-heart = callPackage ./anytype-heart { };
-   pname = "anytype";
-   version = "0.44.0";
--  name = "Anytype-${version}";
--  src = fetchurl {
--    url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
--    hash = "sha256-+Ae0xH6ipNZgIVrrAmgeG8bibm/I3NLiDMzS+fwf9RQ=";
-+
-+  src = fetchFromGitHub {
-+    owner = "anyproto";
-+    repo = "anytype-ts";
-+    tag = "v${version}";
-+    hash = "sha256-a2ZnTEAFzzTb+lxtQkC6QLG5SP1+gDSjI9dqUNZWfCg=";
-+  };
-+  description = "P2P note-taking tool";
-+
-+  locales = fetchFromGitHub {
-+    owner = "anyproto";
-+    repo = "l10n-anytype-ts";
-+    rev = "a5c81ad55383c4e6e9bb7893ecfcb879bac87bea";
-+    hash = "sha256-evSB0ohHm++tZiazXRMR4vj34IfW3HIkfZ2gwsi/2dk=";
-   };
--  appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
--appimageTools.wrapType2 {
-+buildNpmPackage {
-   inherit pname version src;
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  npmDepsHash = "sha256-DDVsrXgijYYOeCc1gIe2nVb+oL8v4Hqq80d7l5b6MR0=";
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    copyDesktopItems
-+  ];
-+  buildInputs = [ libsecret ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    cp -r ${anytype-heart}/lib dist/
-+    cp -r ${anytype-heart}/bin/anytypeHelper dist/
-+
-+    for lang in ${locales}/locales/*; do
-+      cp "$lang" "dist/lib/json/lang/$(basename $lang)"
-+    done
-+
-+    npm run build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/node_modules/anytype
-+    cp -r electron.js electron dist node_modules package.json $out/lib/node_modules/anytype/
-+
-+    for icon in $out/lib/node_modules/anytype/electron/img/icons/*.png; do
-+      mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
-+      ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/anytype.png"
-+    done
- 
--  extraPkgs = pkgs: [ pkgs.libsecret ];
-+    cp LICENSE.md $out/share
- 
--  extraInstallCommands = ''
--    wrapProgram $out/bin/${pname} \
-+    makeWrapper '${lib.getExe electron}' $out/bin/anytype \
-+      --set-default ELECTRON_IS_DEV 0 \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --add-flags $out/lib/node_modules/anytype/ \
-       --add-flags ${lib.escapeShellArg commandLineArgs}
--    install -m 444 -D ${appimageContents}/anytype.desktop -t $out/share/applications
--    substituteInPlace $out/share/applications/anytype.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
--    for size in 16 32 64 128 256 512 1024; do
--      install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/''${size}x''${size}/apps/anytype.png \
--        $out/share/icons/hicolor/''${size}x''${size}/apps/anytype.png
--    done
-+
-+    runHook postInstall
-   '';
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Anytype";
-+      exec = "anytype";
-+      icon = "anytype";
-+      desktopName = "Anytype";
-+      comment = description;
-+      categories = [
-+        "Utility"
-+        "Office"
-+        "Calendar"
-+        "ProjectManagement"
-+      ];
-+      startupWMClass = "anytype";
-+    })
-+  ];
-+
-   passthru.updateScript = nix-update-script {
-     # Prevent updating to versions with '-' in them.
-     # Necessary since Anytype uses Electron-based 'MAJOR.MINOR.PATCH(-{alpha,beta})?' versioning scheme where each
-@@ -48,12 +112,20 @@ appimageTools.wrapType2 {
-     ];
-   };
- 
--  meta = with lib; {
--    description = "P2P note-taking tool";
-+  meta = {
-+    inherit description;
-     homepage = "https://anytype.io/";
--    license = licenses.unfree;
-+    license = lib.licenses.unfreeRedistributable;
-     mainProgram = "anytype";
--    maintainers = with maintainers; [ running-grass ];
--    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [
-+      running-grass
-+      autrimpo
-+    ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-   };
- }
-diff --git a/pkgs/by-name/an/anytype/tantivy-go/add-Cargo.lock.patch b/pkgs/by-name/an/anytype/tantivy-go/add-Cargo.lock.patch
-new file mode 100644
-index 000000000000..9b974186d55b
---- /dev/null
-+++ b/pkgs/by-name/an/anytype/tantivy-go/add-Cargo.lock.patch
-@@ -0,0 +1,1615 @@
-+diff --git a/rust/Cargo.lock b/rust/Cargo.lock
-+new file mode 100644
-+index 0000000..942397e
-+--- /dev/null
-++++ b/rust/Cargo.lock
-+@@ -0,0 +1,1609 @@
-++# This file is automatically @generated by Cargo.
-++# It is not intended for manual editing.
-++version = 3
-++
-++[[package]]
-++name = "adler32"
-++version = "1.2.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "aae1277d39aeec15cb388266ecc24b11c80469deae6067e17a1a7aa9e5c1f234"
-++
-++[[package]]
-++name = "ahash"
-++version = "0.8.11"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e89da841a80418a9b391ebaea17f5c112ffaaa96f621d2c285b5174da76b9011"
-++dependencies = [
-++ "cfg-if",
-++ "once_cell",
-++ "version_check",
-++ "zerocopy",
-++]
-++
-++[[package]]
-++name = "aho-corasick"
-++version = "1.1.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
-++dependencies = [
-++ "memchr",
-++]
-++
-++[[package]]
-++name = "allocator-api2"
-++version = "0.2.21"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
-++
-++[[package]]
-++name = "anstream"
-++version = "0.6.18"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "8acc5369981196006228e28809f761875c0327210a891e941f4c683b3a99529b"
-++dependencies = [
-++ "anstyle",
-++ "anstyle-parse",
-++ "anstyle-query",
-++ "anstyle-wincon",
-++ "colorchoice",
-++ "is_terminal_polyfill",
-++ "utf8parse",
-++]
-++
-++[[package]]
-++name = "anstyle"
-++version = "1.0.10"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "55cc3b69f167a1ef2e161439aa98aed94e6028e5f9a59be9a6ffb47aef1651f9"
-++
-++[[package]]
-++name = "anstyle-parse"
-++version = "0.2.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "3b2d16507662817a6a20a9ea92df6652ee4f94f914589377d69f3b21bc5798a9"
-++dependencies = [
-++ "utf8parse",
-++]
-++
-++[[package]]
-++name = "anstyle-query"
-++version = "1.1.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "79947af37f4177cfead1110013d678905c37501914fba0efea834c3fe9a8d60c"
-++dependencies = [
-++ "windows-sys 0.59.0",
-++]
-++
-++[[package]]
-++name = "anstyle-wincon"
-++version = "3.0.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "2109dbce0e72be3ec00bed26e6a7479ca384ad226efdd66db8fa2e3a38c83125"
-++dependencies = [
-++ "anstyle",
-++ "windows-sys 0.59.0",
-++]
-++
-++[[package]]
-++name = "arc-swap"
-++version = "1.7.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "69f7f8c3906b62b754cd5326047894316021dcfe5a194c8ea52bdd94934a3457"
-++
-++[[package]]
-++name = "async-trait"
-++version = "0.1.83"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "721cae7de5c34fbb2acd27e21e6d2cf7b886dce0c27388d46c4e6c47ea4318dd"
-++dependencies = [
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++]
-++
-++[[package]]
-++name = "autocfg"
-++version = "1.4.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "ace50bade8e6234aa140d9a2f552bbee1db4d353f69b8217bc503490fc1a9f26"
-++
-++[[package]]
-++name = "base64"
-++version = "0.22.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
-++
-++[[package]]
-++name = "bitflags"
-++version = "2.6.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "b048fb63fd8b5923fc5aa7b340d8e156aec7ec02f0c78fa8a6ddc2613f6f71de"
-++
-++[[package]]
-++name = "bitpacking"
-++version = "0.9.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "4c1d3e2bfd8d06048a179f7b17afc3188effa10385e7b00dc65af6aae732ea92"
-++dependencies = [
-++ "crunchy",
-++]
-++
-++[[package]]
-++name = "bumpalo"
-++version = "3.16.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "79296716171880943b8470b5f8d03aa55eb2e645a4874bdbb28adb49162e012c"
-++
-++[[package]]
-++name = "byteorder"
-++version = "1.5.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-++
-++[[package]]
-++name = "cbindgen"
-++version = "0.27.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "3fce8dd7fcfcbf3a0a87d8f515194b49d6135acab73e18bd380d1d93bb1a15eb"
-++dependencies = [
-++ "clap",
-++ "heck",
-++ "indexmap",
-++ "log",
-++ "proc-macro2",
-++ "quote",
-++ "serde",
-++ "serde_json",
-++ "syn 2.0.93",
-++ "tempfile",
-++ "toml",
-++]
-++
-++[[package]]
-++name = "cc"
-++version = "1.2.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "8d6dbb628b8f8555f86d0323c2eb39e3ec81901f4b83e091db8a6a76d316a333"
-++dependencies = [
-++ "jobserver",
-++ "libc",
-++ "shlex",
-++]
-++
-++[[package]]
-++name = "cedarwood"
-++version = "0.4.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "6d910bedd62c24733263d0bed247460853c9d22e8956bd4cd964302095e04e90"
-++dependencies = [
-++ "smallvec",
-++]
-++
-++[[package]]
-++name = "census"
-++version = "0.4.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "4f4c707c6a209cbe82d10abd08e1ea8995e9ea937d2550646e02798948992be0"
-++
-++[[package]]
-++name = "cfg-if"
-++version = "1.0.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
-++
-++[[package]]
-++name = "clap"
-++version = "4.5.23"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "3135e7ec2ef7b10c6ed8950f0f792ed96ee093fa088608f1c76e569722700c84"
-++dependencies = [
-++ "clap_builder",
-++]
-++
-++[[package]]
-++name = "clap_builder"
-++version = "4.5.23"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "30582fc632330df2bd26877bde0c1f4470d57c582bbc070376afcd04d8cb4838"
-++dependencies = [
-++ "anstream",
-++ "anstyle",
-++ "clap_lex",
-++ "strsim",
-++]
-++
-++[[package]]
-++name = "clap_lex"
-++version = "0.7.4"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "f46ad14479a25103f283c0f10005961cf086d8dc42205bb44c46ac563475dca6"
-++
-++[[package]]
-++name = "colorchoice"
-++version = "1.0.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "5b63caa9aa9397e2d9480a9b13673856c78d8ac123288526c37d7839f2a86990"
-++
-++[[package]]
-++name = "core2"
-++version = "0.4.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "b49ba7ef1ad6107f8824dbe97de947cbaac53c44e7f9756a1fba0d37c1eec505"
-++dependencies = [
-++ "memchr",
-++]
-++
-++[[package]]
-++name = "crc32fast"
-++version = "1.4.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "a97769d94ddab943e4510d138150169a2758b5ef3eb191a9ee688de3e23ef7b3"
-++dependencies = [
-++ "cfg-if",
-++]
-++
-++[[package]]
-++name = "crossbeam-channel"
-++version = "0.5.14"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "06ba6d68e24814cb8de6bb986db8222d3a027d15872cabc0d18817bc3c0e4471"
-++dependencies = [
-++ "crossbeam-utils",
-++]
-++
-++[[package]]
-++name = "crossbeam-deque"
-++version = "0.8.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "9dd111b7b7f7d55b72c0a6ae361660ee5853c9af73f70c3c2ef6858b950e2e51"
-++dependencies = [
-++ "crossbeam-epoch",
-++ "crossbeam-utils",
-++]
-++
-++[[package]]
-++name = "crossbeam-epoch"
-++version = "0.9.18"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e"
-++dependencies = [
-++ "crossbeam-utils",
-++]
-++
-++[[package]]
-++name = "crossbeam-utils"
-++version = "0.8.21"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
-++
-++[[package]]
-++name = "crunchy"
-++version = "0.2.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "7a81dae078cea95a014a339291cec439d2f232ebe854a9d672b796c6afafa9b7"
-++
-++[[package]]
-++name = "dary_heap"
-++version = "0.3.7"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "04d2cd9c18b9f454ed67da600630b021a8a80bf33f8c95896ab33aaf1c26b728"
-++
-++[[package]]
-++name = "deranged"
-++version = "0.3.11"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
-++dependencies = [
-++ "powerfmt",
-++ "serde",
-++]
-++
-++[[package]]
-++name = "downcast-rs"
-++version = "1.2.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
-++
-++[[package]]
-++name = "either"
-++version = "1.13.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "60b1af1c220855b6ceac025d3f6ecdd2b7c4894bfe9cd9bda4fbb4bc7c0d4cf0"
-++
-++[[package]]
-++name = "env_filter"
-++version = "0.1.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "186e05a59d4c50738528153b83b0b0194d3a29507dfec16eccd4b342903397d0"
-++dependencies = [
-++ "log",
-++ "regex",
-++]
-++
-++[[package]]
-++name = "env_logger"
-++version = "0.11.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "dcaee3d8e3cfc3fd92428d477bc97fc29ec8716d180c0d74c643bb26166660e0"
-++dependencies = [
-++ "anstream",
-++ "anstyle",
-++ "env_filter",
-++ "humantime",
-++ "log",
-++]
-++
-++[[package]]
-++name = "equivalent"
-++version = "1.0.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "5443807d6dff69373d433ab9ef5378ad8df50ca6298caf15de6e52e24aaf54d5"
-++
-++[[package]]
-++name = "errno"
-++version = "0.3.10"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "33d852cb9b869c2a9b3df2f71a3074817f01e1844f839a144f5fcef059a4eb5d"
-++dependencies = [
-++ "libc",
-++ "windows-sys 0.59.0",
-++]
-++
-++[[package]]
-++name = "fastdivide"
-++version = "0.4.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "9afc2bd4d5a73106dd53d10d73d3401c2f32730ba2c0b93ddb888a8983680471"
-++
-++[[package]]
-++name = "fastrand"
-++version = "2.3.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
-++
-++[[package]]
-++name = "fnv"
-++version = "1.0.7"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
-++
-++[[package]]
-++name = "foldhash"
-++version = "0.1.4"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "a0d2fde1f7b3d48b8395d5f2de76c18a528bd6a9cdde438df747bfcba3e05d6f"
-++
-++[[package]]
-++name = "fs4"
-++version = "0.8.4"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "f7e180ac76c23b45e767bd7ae9579bc0bb458618c4bc71835926e098e61d15f8"
-++dependencies = [
-++ "rustix",
-++ "windows-sys 0.52.0",
-++]
-++
-++[[package]]
-++name = "fxhash"
-++version = "0.2.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c"
-++dependencies = [
-++ "byteorder",
-++]
-++
-++[[package]]
-++name = "getrandom"
-++version = "0.2.15"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "c4567c8db10ae91089c99af84c68c38da3ec2f087c3f82960bcdbf3656b6f4d7"
-++dependencies = [
-++ "cfg-if",
-++ "libc",
-++ "wasi",
-++]
-++
-++[[package]]
-++name = "hashbrown"
-++version = "0.14.5"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e5274423e17b7c9fc20b6e7e208532f9b19825d82dfd615708b70edd83df41f1"
-++dependencies = [
-++ "ahash",
-++ "allocator-api2",
-++]
-++
-++[[package]]
-++name = "hashbrown"
-++version = "0.15.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "bf151400ff0baff5465007dd2f3e717f3fe502074ca563069ce3a6629d07b289"
-++dependencies = [
-++ "allocator-api2",
-++ "equivalent",
-++ "foldhash",
-++]
-++
-++[[package]]
-++name = "heck"
-++version = "0.4.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
-++
-++[[package]]
-++name = "hermit-abi"
-++version = "0.3.9"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "d231dfb89cfffdbc30e7fc41579ed6066ad03abda9e567ccafae602b97ec5024"
-++
-++[[package]]
-++name = "htmlescape"
-++version = "0.3.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e9025058dae765dee5070ec375f591e2ba14638c63feff74f13805a72e523163"
-++
-++[[package]]
-++name = "humantime"
-++version = "2.1.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
-++
-++[[package]]
-++name = "include-flate"
-++version = "0.3.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "df49c16750695486c1f34de05da5b7438096156466e7f76c38fcdf285cf0113e"
-++dependencies = [
-++ "include-flate-codegen",
-++ "lazy_static",
-++ "libflate",
-++]
-++
-++[[package]]
-++name = "include-flate-codegen"
-++version = "0.2.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "8c5b246c6261be723b85c61ecf87804e8ea4a35cb68be0ff282ed84b95ffe7d7"
-++dependencies = [
-++ "libflate",
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++]
-++
-++[[package]]
-++name = "indexmap"
-++version = "2.7.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "62f822373a4fe84d4bb149bf54e584a7f4abec90e072ed49cda0edea5b95471f"
-++dependencies = [
-++ "equivalent",
-++ "hashbrown 0.15.2",
-++]
-++
-++[[package]]
-++name = "instant"
-++version = "0.1.13"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e0242819d153cba4b4b05a5a8f2a7e9bbf97b6055b2a002b395c96b5ff3c0222"
-++dependencies = [
-++ "cfg-if",
-++ "js-sys",
-++ "wasm-bindgen",
-++ "web-sys",
-++]
-++
-++[[package]]
-++name = "is_terminal_polyfill"
-++version = "1.70.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "7943c866cc5cd64cbc25b2e01621d07fa8eb2a1a23160ee81ce38704e97b8ecf"
-++
-++[[package]]
-++name = "itertools"
-++version = "0.12.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "ba291022dbbd398a455acf126c1e341954079855bc60dfdda641363bd6922569"
-++dependencies = [
-++ "either",
-++]
-++
-++[[package]]
-++name = "itoa"
-++version = "1.0.14"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
-++
-++[[package]]
-++name = "jieba-macros"
-++version = "0.7.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "7c676b32a471d3cfae8dac2ad2f8334cd52e53377733cca8c1fb0a5062fec192"
-++dependencies = [
-++ "phf_codegen",
-++]
-++
-++[[package]]
-++name = "jieba-rs"
-++version = "0.7.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "9a77d0ae8831f870c4f6ffce310f708b5273ea2e7a88e6af770a10d1b4876311"
-++dependencies = [
-++ "cedarwood",
-++ "fxhash",
-++ "include-flate",
-++ "jieba-macros",
-++ "lazy_static",
-++ "phf",
-++ "regex",
-++]
-++
-++[[package]]
-++name = "jobserver"
-++version = "0.1.32"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "48d1dbcbbeb6a7fec7e059840aa538bd62aaccf972c7346c4d9d2059312853d0"
-++dependencies = [
-++ "libc",
-++]
-++
-++[[package]]
-++name = "js-sys"
-++version = "0.3.76"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "6717b6b5b077764fb5966237269cb3c64edddde4b14ce42647430a78ced9e7b7"
-++dependencies = [
-++ "once_cell",
-++ "wasm-bindgen",
-++]
-++
-++[[package]]
-++name = "lazy_static"
-++version = "1.5.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
-++
-++[[package]]
-++name = "levenshtein_automata"
-++version = "0.2.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "0c2cdeb66e45e9f36bfad5bbdb4d2384e70936afbee843c6f6543f0c551ebb25"
-++
-++[[package]]
-++name = "libc"
-++version = "0.2.169"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "b5aba8db14291edd000dfcc4d620c7ebfb122c613afb886ca8803fa4e128a20a"
-++
-++[[package]]
-++name = "libflate"
-++version = "2.1.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "45d9dfdc14ea4ef0900c1cddbc8dcd553fbaacd8a4a282cf4018ae9dd04fb21e"
-++dependencies = [
-++ "adler32",
-++ "core2",
-++ "crc32fast",
-++ "dary_heap",
-++ "libflate_lz77",
-++]
-++
-++[[package]]
-++name = "libflate_lz77"
-++version = "2.1.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e6e0d73b369f386f1c44abd9c570d5318f55ccde816ff4b562fa452e5182863d"
-++dependencies = [
-++ "core2",
-++ "hashbrown 0.14.5",
-++ "rle-decode-fast",
-++]
-++
-++[[package]]
-++name = "libm"
-++version = "0.2.11"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "8355be11b20d696c8f18f6cc018c4e372165b1fa8126cef092399c9951984ffa"
-++
-++[[package]]
-++name = "linux-raw-sys"
-++version = "0.4.14"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "78b3ae25bc7c8c38cec158d1f2757ee79e9b3740fbc7ccf0e59e4b08d793fa89"
-++
-++[[package]]
-++name = "log"
-++version = "0.4.22"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "a7a70ba024b9dc04c27ea2f0c0548feb474ec5c54bba33a7f72f873a39d07b24"
-++
-++[[package]]
-++name = "logcall"
-++version = "0.1.11"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "56e8309d7cbf9e9f27139956138cb375f14621cdb2f4cdd91468467ec04b6784"
-++dependencies = [
-++ "proc-macro-error",
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++]
-++
-++[[package]]
-++name = "lru"
-++version = "0.12.5"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "234cf4f4a04dc1f57e24b96cc0cd600cf2af460d4161ac5ecdd0af8e1f3b2a38"
-++dependencies = [
-++ "hashbrown 0.15.2",
-++]
-++
-++[[package]]
-++name = "lz4_flex"
-++version = "0.11.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "75761162ae2b0e580d7e7c390558127e5f01b4194debd6221fd8c207fc80e3f5"
-++
-++[[package]]
-++name = "measure_time"
-++version = "0.8.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "dbefd235b0aadd181626f281e1d684e116972988c14c264e42069d5e8a5775cc"
-++dependencies = [
-++ "instant",
-++ "log",
-++]
-++
-++[[package]]
-++name = "memchr"
-++version = "2.7.4"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3"
-++
-++[[package]]
-++name = "memmap2"
-++version = "0.9.5"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "fd3f7eed9d3848f8b98834af67102b720745c4ec028fcd0aa0239277e7de374f"
-++dependencies = [
-++ "libc",
-++]
-++
-++[[package]]
-++name = "minimal-lexical"
-++version = "0.2.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
-++
-++[[package]]
-++name = "murmurhash32"
-++version = "0.3.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "2195bf6aa996a481483b29d62a7663eed3fe39600c460e323f8ff41e90bdd89b"
-++
-++[[package]]
-++name = "nom"
-++version = "7.1.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a"
-++dependencies = [
-++ "memchr",
-++ "minimal-lexical",
-++]
-++
-++[[package]]
-++name = "num-conv"
-++version = "0.1.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
-++
-++[[package]]
-++name = "num-traits"
-++version = "0.2.19"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
-++dependencies = [
-++ "autocfg",
-++ "libm",
-++]
-++
-++[[package]]
-++name = "num_cpus"
-++version = "1.16.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "4161fcb6d602d4d2081af7c3a45852d875a03dd337a6bfdd6e06407b61342a43"
-++dependencies = [
-++ "hermit-abi",
-++ "libc",
-++]
-++
-++[[package]]
-++name = "once_cell"
-++version = "1.20.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "1261fe7e33c73b354eab43b1273a57c8f967d0391e80353e51f764ac02cf6775"
-++
-++[[package]]
-++name = "oneshot"
-++version = "0.1.8"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e296cf87e61c9cfc1a61c3c63a0f7f286ed4554e0e22be84e8a38e1d264a2a29"
-++
-++[[package]]
-++name = "ownedbytes"
-++version = "0.7.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "c3a059efb063b8f425b948e042e6b9bd85edfe60e913630ed727b23e2dfcc558"
-++dependencies = [
-++ "stable_deref_trait",
-++]
-++
-++[[package]]
-++name = "phf"
-++version = "0.11.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "ade2d8b8f33c7333b51bcf0428d37e217e9f32192ae4772156f65063b8ce03dc"
-++dependencies = [
-++ "phf_shared",
-++]
-++
-++[[package]]
-++name = "phf_codegen"
-++version = "0.11.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e8d39688d359e6b34654d328e262234662d16cc0f60ec8dcbe5e718709342a5a"
-++dependencies = [
-++ "phf_generator",
-++ "phf_shared",
-++]
-++
-++[[package]]
-++name = "phf_generator"
-++version = "0.11.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "48e4cc64c2ad9ebe670cb8fd69dd50ae301650392e81c05f9bfcb2d5bdbc24b0"
-++dependencies = [
-++ "phf_shared",
-++ "rand",
-++]
-++
-++[[package]]
-++name = "phf_shared"
-++version = "0.11.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "90fcb95eef784c2ac79119d1dd819e162b5da872ce6f3c3abe1e8ca1c082f72b"
-++dependencies = [
-++ "siphasher",
-++]
-++
-++[[package]]
-++name = "pkg-config"
-++version = "0.3.31"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "953ec861398dccce10c670dfeaf3ec4911ca479e9c02154b3a215178c5f566f2"
-++
-++[[package]]
-++name = "powerfmt"
-++version = "0.2.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391"
-++
-++[[package]]
-++name = "ppv-lite86"
-++version = "0.2.20"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "77957b295656769bb8ad2b6a6b09d897d94f05c41b069aede1fcdaa675eaea04"
-++dependencies = [
-++ "zerocopy",
-++]
-++
-++[[package]]
-++name = "proc-macro-error"
-++version = "1.0.4"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "da25490ff9892aab3fcf7c36f08cfb902dd3e71ca0f9f9517bea02a73a5ce38c"
-++dependencies = [
-++ "proc-macro-error-attr",
-++ "proc-macro2",
-++ "quote",
-++ "syn 1.0.109",
-++ "version_check",
-++]
-++
-++[[package]]
-++name = "proc-macro-error-attr"
-++version = "1.0.4"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "a1be40180e52ecc98ad80b184934baf3d0d29f979574e439af5a55274b35f869"
-++dependencies = [
-++ "proc-macro2",
-++ "quote",
-++ "version_check",
-++]
-++
-++[[package]]
-++name = "proc-macro2"
-++version = "1.0.92"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "37d3544b3f2748c54e147655edb5025752e2303145b5aefb3c3ea2c78b973bb0"
-++dependencies = [
-++ "unicode-ident",
-++]
-++
-++[[package]]
-++name = "quote"
-++version = "1.0.38"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "0e4dccaaaf89514f546c693ddc140f729f958c247918a13380cccc6078391acc"
-++dependencies = [
-++ "proc-macro2",
-++]
-++
-++[[package]]
-++name = "rand"
-++version = "0.8.5"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
-++dependencies = [
-++ "libc",
-++ "rand_chacha",
-++ "rand_core",
-++]
-++
-++[[package]]
-++name = "rand_chacha"
-++version = "0.3.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
-++dependencies = [
-++ "ppv-lite86",
-++ "rand_core",
-++]
-++
-++[[package]]
-++name = "rand_core"
-++version = "0.6.4"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
-++dependencies = [
-++ "getrandom",
-++]
-++
-++[[package]]
-++name = "rand_distr"
-++version = "0.4.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "32cb0b9bc82b0a0876c2dd994a7e7a2683d3e7390ca40e6886785ef0c7e3ee31"
-++dependencies = [
-++ "num-traits",
-++ "rand",
-++]
-++
-++[[package]]
-++name = "rayon"
-++version = "1.10.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "b418a60154510ca1a002a752ca9714984e21e4241e804d32555251faf8b78ffa"
-++dependencies = [
-++ "either",
-++ "rayon-core",
-++]
-++
-++[[package]]
-++name = "rayon-core"
-++version = "1.12.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "1465873a3dfdaa8ae7cb14b4383657caab0b3e8a0aa9ae8e04b044854c8dfce2"
-++dependencies = [
-++ "crossbeam-deque",
-++ "crossbeam-utils",
-++]
-++
-++[[package]]
-++name = "regex"
-++version = "1.11.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "b544ef1b4eac5dc2db33ea63606ae9ffcfac26c1416a2806ae0bf5f56b201191"
-++dependencies = [
-++ "aho-corasick",
-++ "memchr",
-++ "regex-automata",
-++ "regex-syntax",
-++]
-++
-++[[package]]
-++name = "regex-automata"
-++version = "0.4.9"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "809e8dc61f6de73b46c85f4c96486310fe304c434cfa43669d7b40f711150908"
-++dependencies = [
-++ "aho-corasick",
-++ "memchr",
-++ "regex-syntax",
-++]
-++
-++[[package]]
-++name = "regex-syntax"
-++version = "0.8.5"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "2b15c43186be67a4fd63bee50d0303afffcef381492ebe2c5d87f324e1b8815c"
-++
-++[[package]]
-++name = "rle-decode-fast"
-++version = "1.0.3"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "3582f63211428f83597b51b2ddb88e2a91a9d52d12831f9d08f5e624e8977422"
-++
-++[[package]]
-++name = "rust-stemmers"
-++version = "1.2.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "e46a2036019fdb888131db7a4c847a1063a7493f971ed94ea82c67eada63ca54"
-++dependencies = [
-++ "serde",
-++ "serde_derive",
-++]
-++
-++[[package]]
-++name = "rustc-hash"
-++version = "1.1.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "08d43f7aa6b08d49f382cde6a7982047c3426db949b1424bc4b7ec9ae12c6ce2"
-++
-++[[package]]
-++name = "rustix"
-++version = "0.38.42"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "f93dc38ecbab2eb790ff964bb77fa94faf256fd3e73285fd7ba0903b76bedb85"
-++dependencies = [
-++ "bitflags",
-++ "errno",
-++ "libc",
-++ "linux-raw-sys",
-++ "windows-sys 0.59.0",
-++]
-++
-++[[package]]
-++name = "ryu"
-++version = "1.0.18"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "f3cb5ba0dc43242ce17de99c180e96db90b235b8a9fdc9543c96d2209116bd9f"
-++
-++[[package]]
-++name = "serde"
-++version = "1.0.217"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "02fc4265df13d6fa1d00ecff087228cc0a2b5f3c0e87e258d8b94a156e984c70"
-++dependencies = [
-++ "serde_derive",
-++]
-++
-++[[package]]
-++name = "serde_derive"
-++version = "1.0.217"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "5a9bf7cf98d04a2b28aead066b7496853d4779c9cc183c440dbac457641e19a0"
-++dependencies = [
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++]
-++
-++[[package]]
-++name = "serde_json"
-++version = "1.0.134"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "d00f4175c42ee48b15416f6193a959ba3a0d67fc699a0db9ad12df9f83991c7d"
-++dependencies = [
-++ "itoa",
-++ "memchr",
-++ "ryu",
-++ "serde",
-++]
-++
-++[[package]]
-++name = "serde_spanned"
-++version = "0.6.8"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "87607cb1398ed59d48732e575a4c28a7a8ebf2454b964fe3f224f2afc07909e1"
-++dependencies = [
-++ "serde",
-++]
-++
-++[[package]]
-++name = "shlex"
-++version = "1.3.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
-++
-++[[package]]
-++name = "siphasher"
-++version = "0.3.11"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "38b58827f4464d87d377d175e90bf58eb00fd8716ff0a62f80356b5e61555d0d"
-++
-++[[package]]
-++name = "sketches-ddsketch"
-++version = "0.2.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "85636c14b73d81f541e525f585c0a2109e6744e1565b5c1668e31c70c10ed65c"
-++dependencies = [
-++ "serde",
-++]
-++
-++[[package]]
-++name = "smallvec"
-++version = "1.13.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "3c5e1a9a646d36c3599cd173a41282daf47c44583ad367b8e6837255952e5c67"
-++
-++[[package]]
-++name = "stable_deref_trait"
-++version = "1.2.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3"
-++
-++[[package]]
-++name = "strsim"
-++version = "0.11.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
-++
-++[[package]]
-++name = "syn"
-++version = "1.0.109"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "72b64191b275b66ffe2469e8af2c1cfe3bafa67b529ead792a6d0160888b4237"
-++dependencies = [
-++ "proc-macro2",
-++ "unicode-ident",
-++]
-++
-++[[package]]
-++name = "syn"
-++version = "2.0.93"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "9c786062daee0d6db1132800e623df74274a0a87322d8e183338e01b3d98d058"
-++dependencies = [
-++ "proc-macro2",
-++ "quote",
-++ "unicode-ident",
-++]
-++
-++[[package]]
-++name = "tantivy"
-++version = "0.22.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "f8d0582f186c0a6d55655d24543f15e43607299425c5ad8352c242b914b31856"
-++dependencies = [
-++ "aho-corasick",
-++ "arc-swap",
-++ "base64",
-++ "bitpacking",
-++ "byteorder",
-++ "census",
-++ "crc32fast",
-++ "crossbeam-channel",
-++ "downcast-rs",
-++ "fastdivide",
-++ "fnv",
-++ "fs4",
-++ "htmlescape",
-++ "itertools",
-++ "levenshtein_automata",
-++ "log",
-++ "lru",
-++ "lz4_flex",
-++ "measure_time",
-++ "memmap2",
-++ "num_cpus",
-++ "once_cell",
-++ "oneshot",
-++ "rayon",
-++ "regex",
-++ "rust-stemmers",
-++ "rustc-hash",
-++ "serde",
-++ "serde_json",
-++ "sketches-ddsketch",
-++ "smallvec",
-++ "tantivy-bitpacker",
-++ "tantivy-columnar",
-++ "tantivy-common",
-++ "tantivy-fst",
-++ "tantivy-query-grammar",
-++ "tantivy-stacker",
-++ "tantivy-tokenizer-api",
-++ "tempfile",
-++ "thiserror",
-++ "time",
-++ "uuid",
-++ "winapi",
-++]
-++
-++[[package]]
-++name = "tantivy-bitpacker"
-++version = "0.6.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "284899c2325d6832203ac6ff5891b297fc5239c3dc754c5bc1977855b23c10df"
-++dependencies = [
-++ "bitpacking",
-++]
-++
-++[[package]]
-++name = "tantivy-columnar"
-++version = "0.3.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "12722224ffbe346c7fec3275c699e508fd0d4710e629e933d5736ec524a1f44e"
-++dependencies = [
-++ "downcast-rs",
-++ "fastdivide",
-++ "itertools",
-++ "serde",
-++ "tantivy-bitpacker",
-++ "tantivy-common",
-++ "tantivy-sstable",
-++ "tantivy-stacker",
-++]
-++
-++[[package]]
-++name = "tantivy-common"
-++version = "0.7.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "8019e3cabcfd20a1380b491e13ff42f57bb38bf97c3d5fa5c07e50816e0621f4"
-++dependencies = [
-++ "async-trait",
-++ "byteorder",
-++ "ownedbytes",
-++ "serde",
-++ "time",
-++]
-++
-++[[package]]
-++name = "tantivy-fst"
-++version = "0.5.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "d60769b80ad7953d8a7b2c70cdfe722bbcdcac6bccc8ac934c40c034d866fc18"
-++dependencies = [
-++ "byteorder",
-++ "regex-syntax",
-++ "utf8-ranges",
-++]
-++
-++[[package]]
-++name = "tantivy-go"
-++version = "0.2.0"
-++dependencies = [
-++ "cbindgen",
-++ "env_logger",
-++ "lazy_static",
-++ "log",
-++ "logcall",
-++ "serde",
-++ "serde_json",
-++ "tantivy",
-++ "tantivy-jieba",
-++ "unicode-segmentation",
-++]
-++
-++[[package]]
-++name = "tantivy-jieba"
-++version = "0.11.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "0f2fe65c125f0d76d06f0f2ce9fbb9287b53f0dafb51a6270d984a840e2f16c1"
-++dependencies = [
-++ "jieba-rs",
-++ "lazy_static",
-++ "tantivy-tokenizer-api",
-++]
-++
-++[[package]]
-++name = "tantivy-query-grammar"
-++version = "0.22.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "847434d4af57b32e309f4ab1b4f1707a6c566656264caa427ff4285c4d9d0b82"
-++dependencies = [
-++ "nom",
-++]
-++
-++[[package]]
-++name = "tantivy-sstable"
-++version = "0.3.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "c69578242e8e9fc989119f522ba5b49a38ac20f576fc778035b96cc94f41f98e"
-++dependencies = [
-++ "tantivy-bitpacker",
-++ "tantivy-common",
-++ "tantivy-fst",
-++ "zstd",
-++]
-++
-++[[package]]
-++name = "tantivy-stacker"
-++version = "0.3.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "c56d6ff5591fc332739b3ce7035b57995a3ce29a93ffd6012660e0949c956ea8"
-++dependencies = [
-++ "murmurhash32",
-++ "rand_distr",
-++ "tantivy-common",
-++]
-++
-++[[package]]
-++name = "tantivy-tokenizer-api"
-++version = "0.3.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "2a0dcade25819a89cfe6f17d932c9cedff11989936bf6dd4f336d50392053b04"
-++dependencies = [
-++ "serde",
-++]
-++
-++[[package]]
-++name = "tempfile"
-++version = "3.14.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "28cce251fcbc87fac86a866eeb0d6c2d536fc16d06f184bb61aeae11aa4cee0c"
-++dependencies = [
-++ "cfg-if",
-++ "fastrand",
-++ "once_cell",
-++ "rustix",
-++ "windows-sys 0.59.0",
-++]
-++
-++[[package]]
-++name = "thiserror"
-++version = "1.0.69"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
-++dependencies = [
-++ "thiserror-impl",
-++]
-++
-++[[package]]
-++name = "thiserror-impl"
-++version = "1.0.69"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
-++dependencies = [
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++]
-++
-++[[package]]
-++name = "time"
-++version = "0.3.37"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "35e7868883861bd0e56d9ac6efcaaca0d6d5d82a2a7ec8209ff492c07cf37b21"
-++dependencies = [
-++ "deranged",
-++ "itoa",
-++ "num-conv",
-++ "powerfmt",
-++ "serde",
-++ "time-core",
-++ "time-macros",
-++]
-++
-++[[package]]
-++name = "time-core"
-++version = "0.1.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
-++
-++[[package]]
-++name = "time-macros"
-++version = "0.2.19"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "2834e6017e3e5e4b9834939793b282bc03b37a3336245fa820e35e233e2a85de"
-++dependencies = [
-++ "num-conv",
-++ "time-core",
-++]
-++
-++[[package]]
-++name = "toml"
-++version = "0.8.19"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "a1ed1f98e3fdc28d6d910e6737ae6ab1a93bf1985935a1193e68f93eeb68d24e"
-++dependencies = [
-++ "serde",
-++ "serde_spanned",
-++ "toml_datetime",
-++ "toml_edit",
-++]
-++
-++[[package]]
-++name = "toml_datetime"
-++version = "0.6.8"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "0dd7358ecb8fc2f8d014bf86f6f638ce72ba252a2c3a2572f2a795f1d23efb41"
-++dependencies = [
-++ "serde",
-++]
-++
-++[[package]]
-++name = "toml_edit"
-++version = "0.22.22"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "4ae48d6208a266e853d946088ed816055e556cc6028c5e8e2b84d9fa5dd7c7f5"
-++dependencies = [
-++ "indexmap",
-++ "serde",
-++ "serde_spanned",
-++ "toml_datetime",
-++ "winnow",
-++]
-++
-++[[package]]
-++name = "unicode-ident"
-++version = "1.0.14"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "adb9e6ca4f869e1180728b7950e35922a7fc6397f7b641499e8f3ef06e50dc83"
-++
-++[[package]]
-++name = "unicode-segmentation"
-++version = "1.12.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "f6ccf251212114b54433ec949fd6a7841275f9ada20dddd2f29e9ceea4501493"
-++
-++[[package]]
-++name = "utf8-ranges"
-++version = "1.0.5"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "7fcfc827f90e53a02eaef5e535ee14266c1d569214c6aa70133a624d8a3164ba"
-++
-++[[package]]
-++name = "utf8parse"
-++version = "0.2.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
-++
-++[[package]]
-++name = "uuid"
-++version = "1.11.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "f8c5f0a0af699448548ad1a2fbf920fb4bee257eae39953ba95cb84891a0446a"
-++dependencies = [
-++ "getrandom",
-++ "serde",
-++]
-++
-++[[package]]
-++name = "version_check"
-++version = "0.9.5"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
-++
-++[[package]]
-++name = "wasi"
-++version = "0.11.0+wasi-snapshot-preview1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423"
-++
-++[[package]]
-++name = "wasm-bindgen"
-++version = "0.2.99"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "a474f6281d1d70c17ae7aa6a613c87fce69a127e2624002df63dcb39d6cf6396"
-++dependencies = [
-++ "cfg-if",
-++ "once_cell",
-++ "wasm-bindgen-macro",
-++]
-++
-++[[package]]
-++name = "wasm-bindgen-backend"
-++version = "0.2.99"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "5f89bb38646b4f81674e8f5c3fb81b562be1fd936d84320f3264486418519c79"
-++dependencies = [
-++ "bumpalo",
-++ "log",
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++ "wasm-bindgen-shared",
-++]
-++
-++[[package]]
-++name = "wasm-bindgen-macro"
-++version = "0.2.99"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "2cc6181fd9a7492eef6fef1f33961e3695e4579b9872a6f7c83aee556666d4fe"
-++dependencies = [
-++ "quote",
-++ "wasm-bindgen-macro-support",
-++]
-++
-++[[package]]
-++name = "wasm-bindgen-macro-support"
-++version = "0.2.99"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "30d7a95b763d3c45903ed6c81f156801839e5ee968bb07e534c44df0fcd330c2"
-++dependencies = [
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++ "wasm-bindgen-backend",
-++ "wasm-bindgen-shared",
-++]
-++
-++[[package]]
-++name = "wasm-bindgen-shared"
-++version = "0.2.99"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "943aab3fdaaa029a6e0271b35ea10b72b943135afe9bffca82384098ad0e06a6"
-++
-++[[package]]
-++name = "web-sys"
-++version = "0.3.76"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "04dd7223427d52553d3702c004d3b2fe07c148165faa56313cb00211e31c12bc"
-++dependencies = [
-++ "js-sys",
-++ "wasm-bindgen",
-++]
-++
-++[[package]]
-++name = "winapi"
-++version = "0.3.9"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
-++dependencies = [
-++ "winapi-i686-pc-windows-gnu",
-++ "winapi-x86_64-pc-windows-gnu",
-++]
-++
-++[[package]]
-++name = "winapi-i686-pc-windows-gnu"
-++version = "0.4.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
-++
-++[[package]]
-++name = "winapi-x86_64-pc-windows-gnu"
-++version = "0.4.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
-++
-++[[package]]
-++name = "windows-sys"
-++version = "0.52.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
-++dependencies = [
-++ "windows-targets",
-++]
-++
-++[[package]]
-++name = "windows-sys"
-++version = "0.59.0"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
-++dependencies = [
-++ "windows-targets",
-++]
-++
-++[[package]]
-++name = "windows-targets"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
-++dependencies = [
-++ "windows_aarch64_gnullvm",
-++ "windows_aarch64_msvc",
-++ "windows_i686_gnu",
-++ "windows_i686_gnullvm",
-++ "windows_i686_msvc",
-++ "windows_x86_64_gnu",
-++ "windows_x86_64_gnullvm",
-++ "windows_x86_64_msvc",
-++]
-++
-++[[package]]
-++name = "windows_aarch64_gnullvm"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
-++
-++[[package]]
-++name = "windows_aarch64_msvc"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
-++
-++[[package]]
-++name = "windows_i686_gnu"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
-++
-++[[package]]
-++name = "windows_i686_gnullvm"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
-++
-++[[package]]
-++name = "windows_i686_msvc"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
-++
-++[[package]]
-++name = "windows_x86_64_gnu"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
-++
-++[[package]]
-++name = "windows_x86_64_gnullvm"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
-++
-++[[package]]
-++name = "windows_x86_64_msvc"
-++version = "0.52.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
-++
-++[[package]]
-++name = "winnow"
-++version = "0.6.20"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "36c1fec1a2bb5866f07c25f68c26e565c4c200aebb96d7e55710c19d3e8ac49b"
-++dependencies = [
-++ "memchr",
-++]
-++
-++[[package]]
-++name = "zerocopy"
-++version = "0.7.35"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "1b9b4fd18abc82b8136838da5d50bae7bdea537c574d8dc1a34ed098d6c166f0"
-++dependencies = [
-++ "byteorder",
-++ "zerocopy-derive",
-++]
-++
-++[[package]]
-++name = "zerocopy-derive"
-++version = "0.7.35"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "fa4f8080344d4671fb4e831a13ad1e68092748387dfc4f55e356242fae12ce3e"
-++dependencies = [
-++ "proc-macro2",
-++ "quote",
-++ "syn 2.0.93",
-++]
-++
-++[[package]]
-++name = "zstd"
-++version = "0.13.2"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "fcf2b778a664581e31e389454a7072dab1647606d44f7feea22cd5abb9c9f3f9"
-++dependencies = [
-++ "zstd-safe",
-++]
-++
-++[[package]]
-++name = "zstd-safe"
-++version = "7.2.1"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "54a3ab4db68cea366acc5c897c7b4d4d1b8994a9cd6e6f841f8964566a419059"
-++dependencies = [
-++ "zstd-sys",
-++]
-++
-++[[package]]
-++name = "zstd-sys"
-++version = "2.0.13+zstd.1.5.6"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "38ff0f21cfee8f97d94cef41359e0c89aa6113028ab0291aa8ca0038995a95aa"
-++dependencies = [
-++ "cc",
-++ "pkg-config",
-++]
-diff --git a/pkgs/by-name/an/anytype/tantivy-go/default.nix b/pkgs/by-name/an/anytype/tantivy-go/default.nix
-new file mode 100644
-index 000000000000..95153c1bb8f0
---- /dev/null
-+++ b/pkgs/by-name/an/anytype/tantivy-go/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "tantivy-go";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "anyproto";
-+    repo = "tantivy-go";
-+    tag = "v${version}";
-+    hash = "sha256-IlGtyTjOAvmrbgmvy4NelTOgOWopxNta3INq2QcMEqY=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-3+HtZ7SAnvTNXtYlokX/Z9VD1lDw+nh6R/njYOZeGoE=";
-+
-+  cargoPatches = [
-+    ./add-Cargo.lock.patch
-+  ];
-+
-+  cargoRoot = "rust";
-+  buildAndTestSubdir = cargoRoot;
-+
-+  meta = {
-+    description = "Tantivy go bindings";
-+    homepage = "https://github.com/anyproto/tantivy-go";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ autrimpo ];
-+  };
-+}
+Interesting, getting the following errors in the `nixosTests.installer.simpleUefiSystemdBoot`:
+```
+installer # warning: error: unable to download 'https://kerberos.org/dist/krb5/1.21/krb5-1.21.3.tar.gz': Could not resolve hostname (6); retrying in 2247 ms
+installer # warning: error: unable to download 'https://curl.haxx.se/download/curl-8.11.0.tar.xz': Could not resolve hostname (6); retrying in 2763 ms
+installer # warning: error: unable to download 'https://www.libssh2.org/download/libssh2-1.11.1.tar.gz': Could not resolve hostname (6); retrying in 2231 ms
+installer # warning: error: unable to download 'https://github.com/nghttp2/nghttp2/releases/download/v1.64.0/nghttp2-1.64.0.tar.bz2': Could not resolve hostname (6); retrying in 2061 ms
+installer # warning: error: unable to download 'https://invisible-mirror.net/archives/byacc/byacc-20240109.tgz': Could not resolve hostname (6); retrying in 2338 ms
+installer # warning: error: unable to download 'https://ftpmirror.gnu.org/coreutils/coreutils-9.5.tar.xz': Could not resolve hostname (6); retrying in 2734 ms
+installer # warning: error: unable to download 'https://github.com/openssl/openssl/releases/download/openssl-3.3.2/openssl-3.3.2.tar.gz': Could not resolve hostname (6); retrying in 2235 ms
+installer # warning: error: unable to download 'https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz': Could not resolve hostname (6); retrying in 2019 ms
+installer # copying path '/nix/store/mx6nbk1fg9fmjd6qk87ci20gmbfzb5ri-fontconfig-conf' to 'local'...
+installer # error:
+installer #        … writing file '/nix/store/l468p3b6f5y9p928a91rrjvpyv4r6g3p-krb5-1.21.3.tar.gz'
+installer #
+installer #        error: unable to download 'https://kerberos.org/dist/krb5/1.21/krb5-1.21.3.tar.gz': Could not resolve hostname (6)
+installer # error: builder for '/nix/store/2m9sxavc1d5hjhf6fjpn90zzp6w0zbmr-krb5-1.21.3.tar.gz.drv' failed with exit code 1
+installer # error: 1 dependencies of derivation '/nix/store/430wcqjsc0pbsbfmknkxnb6cayk7pvm8-krb5-1.21.3.drv' failed to build
+installer # building '/nix/store/5jrd75v747s76s16zxk59384xfcjqn58-bash-5.2.tar.gz.drv'...
+installer # building '/nix/store/nb8wd3xgfp34vic7xw7rkb186pq7hwfh-bash52-001.drv'...
+installer # building '/nix/store/j2zlvksmwzs79zvsqmz45jn39zsyr31f-bash52-002.drv'...
+installer # building '/nix/store/6k05dfl68y2m382xd5hanfvj7j8c73p1-bash52-003.drv'...
+installer # building '/nix/store/pk6bdyws4n421ak7mwvk5nkg0li7cvq2-bash52-004.drv'...
+installer # building '/nix/store/a68j9bys24cr3m1bixy4bz92q27bmx7k-bash52-005.drv'...
+installer # building '/nix/store/1rfn1ylygzdbca5b54qjs6n4vnnsx85f-bash52-006.drv'...
+installer # building '/nix/store/rz74q7y5r38in9zdzq9r2brf5yh6lpy5-bash52-007.drv'...
+installer # error: 1 dependencies of derivation '/nix/store/4w8fvmpykdj0ybfl62daa8qm4hk7q48v-curl-8.11.0.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qhn8krdb91sd3v14g4shnifmamxkhr5v-07631601e6602bc49b8eac3aab9d2b35968d3e7a.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/h6vwxxy2llpj83jwjwl33c6y2pgz5k68-2c19b9899ab3a3e8bd0ca35e5d78544334204169.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7sixgznlwfzk2znw99hylz5vl70rzqmk-Authen-SASL-2.1700.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vx115ikn7ii1yab0kzyi9bkglmkjyry0-B-COW-0.007.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kjsg4sai9859k5bqm9yzk7ww5ipl4hr7-CGI-4.59.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mlsl2vnbblj7gv6zrgqpvd1xsfbmcpcj-CGI-Fast-2.16.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xmhjnxh1mhq8lnxkpq34pc5ksniw5362-CPAN-Meta-Check-0.018.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vpw46js5yg5ab8bs44vjmivhlgj956iv-CUnit-2.1-3.tar.bz2.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ry0dp9p2a6vdj92p2zghlwzc5igsc08y-Capture-Tiny-0.48.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bdcmpp55dlni40vd0pvrb14sbbrzq6b5-ChasingBottoms-1.3.1.15-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9b4c54w50fxz2r7ri0ln4x7jcsyw5j9c-Class-Inspector-1.36.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r5zdrg0yczg1bgdfc26lhpp5sl0fpvb3-Class-Method-Modifiers-2.15.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3nvnfzhgrqq4fry1qmk1igfz36253n9s-Clone-0.46.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/k94lq0wvwh56z7fc0963scmyzr2lbsd9-Devel-Cycle-1.12.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nwzpmjqzx5w2dwk8300png3hm9n99n0b-Diff-0.4.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/034p6r5d9a3izspljqql7xrppdzvp3j9-Digest-HMAC-1.04.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/b9r9j08fbwv9079axilnxr2hwd1xqfqp-Encode-Locale-1.05.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8gracp3hif9rjdzcnk5f02sqk4nwn8px-Exporter-Tiny-1.006002.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r0acbwra5n50232y1m0ddhkbhc94k9b7-ExtUtils-Config-0.008.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/dy4qiqms1d0a4af4g5l6xqszk86y83x7-ExtUtils-Helpers-0.026.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/f445zhj9vfjgg5pi6fzrxbwa179rjm0h-ExtUtils-InstallPaths-0.012.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jhfxqzkxzzv0rb3vpfjp5yc1k0h4rd5r-FCGI-0.82.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vlhsr2xgjdx24n96b1144nf08bwg8jbz-FCGI-Client-0.09.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vv7shr6bssma5iy43j6a5hygjkbx7i4l-FCGI-ProcManager-0.28.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/48k76jahbvmkjgfivy2a59s27gki72s1-File-Listing-6.16.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5k7f0sbsg6wgvkm8pbvpd3fkya8a008p-File-ShareDir-1.118.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a8fvj86kfvbvisq1nf0s9shja6righm8-File-ShareDir-Install-0.14.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jx5vnh4d1xgwzimr9000nmdzj68v18ij-Glob-0.10.2-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/f9mp2kmq73xpjy81px00mpvv7cxfdy5b-HTML-Parser-3.81.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sf9s57giwhasvp5bzldizl1smjfg1nf1-HTML-TagCloud-0.38.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qbsm1218r83pdjp7p2vfk1ysl1k62sa9-HTML-Tagset-3.20.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rzgaynvjv8f68cf7pgh9ipzfp0xnygx3-HTTP-CookieJar-0.014.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nn4xkwv9yy57qjzy7p4h3bsz14aa7bp8-HTTP-Cookies-6.10.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bmrfc6yb0sx1avy9va2j6w5as38cl5kg-HTTP-Daemon-6.16.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w4ynkkb6l5j2rgr7kjrvykc0ln8bwj5v-HTTP-Date-6.06.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/v5y45gimb18i3z24k5mqp0ig88m2mgvg-HTTP-Message-6.45.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n37p7fm5wk55bc8s582v4qc0p6c6nd31-HTTP-Negotiate-6.01.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kgi25qpv37ivw6yxmfj2m2zny40k1c78-HUnit-1.6.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qix70cpg14mv07ak67gf9z0ihqk1gwkr-IO-HTML-1.004.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/q1vj7fs41jahr172kdd43sqjwcxmlniv-IO-Socket-SSL-2.083.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yrcjrgz6fzc78r42f0fs0y3qypsqw4m4-JuicyPixels-3.3.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qdy42jwbjbi34biprkggbl7amdy4vw22-LWP-MediaTypes-6.04.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0i36l661fayw8wm3c3w0bxk8j15rjniz-Module-Build-0.4234.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9vf15cdxbdj89x2shjwikq6pyagm653q-Module-Build-Tiny-0.047.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jr0lvsbajsxr72gj2gmz3k64jf7xfq7c-Module-Runtime-0.016.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/m1ss9i90y51f5f6m6nfi4sq9x51qqy7v-Moo-2.005005.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3g6pbhyjli28akwz3yj0qy92sb8bcha4-Mozilla-CA-20230821.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gq3m56rjn7n7jyf49963kxmp6pfwshyg-Net-HTTP-6.23.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5n8qjjf6bkvcj1jjn9gixni5mp1hmd0k-Net-SMTP-SSL-1.04.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w7sc4ak1ms52br28mai48ilk71x0819i-Net-SSLeay-1.92.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7an3xyb8w2625fxvk64src124shqbmdm-OneTuple-0.4.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2vn1761nrw870c8952a2yl28szy9xq67-Only-0.1-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/44vxihgjlk18vg8w0jf71n7kxzcw5ndx-OpenSP-1.5.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wya9i4kfjsyqpvlvi5pm2iilzvzys15d-PadWalker-2.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qzzd3md7f0vfafl78d1jf6jvkiyzwfmi-PySocks-1.7.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/da3k49jbhrlvg01qqnghq46i26zg24v6-Python-3.12.8.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mh399nw43bc32iyv5czca0njn4f19qaf-QuickCheck-2.14.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5j2js710g87wvai41kfy7g3khpviyssw-Role-Tiny-2.002004.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ip1vyn391xyaldrps4bjgq91bbjylkrc-SHA-1.6.4.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5zh916sml9fhmmb345qg8jbchisbdy72-ShellCheck-0.10.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w8f8v9l56vmw5ma2ds55q5fk1wsckgr5-StateVar-1.2.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/y0nzfzj295zqf91b0d3bc5pf11vjlqmw-Sub-Quote-2.006008.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rs9wlldjcxk67ag9j3jpvwajkfm4fyxa-Sub-Uplevel-0.2800.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/clgfx3sc3abi0knr21ai5afxfgivahk3-TermReadKey-2.38.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wrsyv63gzi12mrmrqz73jrrcxgw6lynj-Test-Deep-1.204.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3gsqjrfpp1vs3cjv0i2drwy658xsr586-Test-Fatal-0.017.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zc5w7mp80yjlnpzgn2c2413zz0sxmcks-Test-Memory-Cycle-1.06.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/avgny6ibpqxc050zwx2h5rg4z7rx0xsd-Test-Needs-0.002010.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pp9kx65383g3jkdl9qnimrk98cqsbkxb-Test-NoWarnings-1.06.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vdxwa2d6ckhslidij35rx51mva2kh9fh-Test-Requires-0.11.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/38rinxzasfw393w1m2smgkr5nfk1dzyb-Test-RequiresInternet-0.05.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jfcg9drjzpphvkavzssfgrbgbvmmcj7h-Test-Warn-0.37.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/v9wq6zaq7fxsj86yay4xz2n2yxq9skn6-Test-Warnings-0.032.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/b1q7amx7ps4l3li5m1kah00gxmk40i12-TimeDate-2.33.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jpy1bm0cb86ghf3y63fhhh72jkzi2fyj-Try-Tiny-0.31.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ljknqnwdks129kfhszd7jf8ar8lz17ml-Type-Tiny-2.004000.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cmsh7233wmzs6s6fihrzlwkb9hc8s0s0-URI-5.21.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mwn930993rbd0xxv8hpdvkcf460m9bg9-WWW-RobotRules-6.02.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xwjwks90cmw26hyl0siwk7df832zh4sa-XML-Parser-2.46.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/y0g8wpcqg3cap65f0a1f60jlqlm30caw-aeson-2.1.2.1-r4.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/p4nnh6d4xmirgiip2s3nzyn6w4q02q07-aeson-2.1.2.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ijdx5594g1gdpr8vhzf6vaprsjz6jiq9-aeson-pretty-0.8.10.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9jw9n2mzimkrm6053y1r2w9h2qs8lhly-aeson-quickcheck-2.14.3-double-workaround.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w6x1f9q02mqfglzdm5fxmvl9xra6x5kj-alabaster-0.7.16.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/avhz4qyvjpysp08qj5d2c8cn9w0bn6hf-alex-3.4.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1rmf8xs0rpnvd02bvnax8b3598j3iw46-ansi-terminal-1.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4zkk1h0n7k7adqm662qcsq16hkvyjsl8-ansi-terminal-types-0.11.5-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/911ml87jdcd48lrfsbn6k9milw06mfsb-ansi-terminal-types-0.11.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0af6098rmmykv9aiggr50bkc7hk1271l-ansi-wl-pprint-1.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9vqn4dqjmgnba7z7dkm0m365625ai2f6-appar-0.1.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a20i9wc2r7b1i5c0pzvdyiqn9sh3xr32-asn1-encoding-0.9.6-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0hn744snyj3xkqbvydzqbmcd41cn3il0-asn1-encoding-0.9.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1anm88bab5jknbv683w79hssh28cll9v-asn1-parse-0.9.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/070rfkczkcgz0i9j0qrfnfivhjk2f9dk-asn1-types-0.3.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/58r324q11xfl3i9l87xbsa71nja1y0x8-assoc-1.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yhibvl1jkbam9cmwc8smglfrrh19bflz-async-2.2.5-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5mlfnbvk2xalh124qbv3bwlvchrdzqwn-async-2.2.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cjxldqs4cq21ns2mahy254i2pjjc0qz9-attoparsec-0.14.4-r5.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a1mnf7hjphbijwz7b6hfi2m33nn0awvl-attoparsec-0.14.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gi4vjcys76xbxy9qzzxzyhzcdmp624g3-attoparsec-aeson-2.1.0.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rca045889j4ggx2fmpjziaszp08kn66b-attoparsec-iso8601-1.1.1.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hd4fglp7w6ww16gzc38jmifksb3mxz0y-attoparsec-iso8601-1.1.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9189lz0pgvfa7pjrxrlzv4nrafa2h46v-auto-update-0.1.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4x0h0q8zqww2kh6a31x4gh7vxw06ag3a-autoconf-2.72.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8jr85lb764bxh6n13mdazg143wmqj932-autoconf-archive-2024.10.16.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6jbpia4aqhhjiawkykwhdc4xzl7wyam2-automake-1.16.5.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zvdlbzzhlm92cig5cpiqiybadis4h54f-babel-2.16.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lmynngx0fp3zjhpcqism0dss5zw9pfad-barbies-2.0.5.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nq9jwdnr9jrg7i2lxb6136bcm878w92v-base-compat-0.13.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4qa5wk0mcz5mjy0xa3xsy9ahs609y3vh-base-compat-batteries-0.13.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yynr9gpqkk63hhpa40xf9bp8a32z46p6-base-orphans-0.9.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2fs5vb3qyscvndp0ldbiqc2yjww68xrq-base-unicode-symbols-0.2.4.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5nd0x993blfv5pa18fx8q8sgvgczmwwc-base16-bytestring-1.0.2.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fdcbiw7hay36fls7ay2vn0db3ipmgaz7-base16-bytestring-1.0.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ly98cy3whkkrs1lkkbym1piks4wdw5lw-base64-bytestring-1.2.1.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ah6n62gw253417vmz6wi2d7h8hm66zvn-base64-bytestring-1.2.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7g0zk205kky29yk2xi4f9pvyr9jyf243-basement-0.0.16.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9qhxl6nhmchxijgf3r0wbbbpc9w6ahzs-bifunctors-5.6.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qc7rfxxr64l77x793m3mahcp7siqd2rd-bison-3.8.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n3hdj1fa7pq41prlhhijxkvkxcql6fvp-bitvec-1.1.5.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6baqppq81g9gipkpxi40fiil614b2pwj-bitvec-1.1.5.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n499d46jgi0c87n1dldjgcnljlafvgwi-blaze-builder-0.4.2.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/snwagmmx4hgv50irc2pc6q1g42qbrbyj-blaze-html-0.9.2.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cn6l56jqxg1n5g77y74bjs4j6fzdn73r-blaze-html-0.9.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/saiwy91pisbx101hvk0wa0vamnfxvdw0-blaze-markup-0.8.3.0-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2dapb8bx6sqmn9qqwicsbdq1svv05j3m-blaze-markup-0.8.3.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bk8mx3iaca0bwfkvsz96js4k1i9r5df4-boring-0.2.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/35ancfrinzkxkxap210isl6g1w4lz420-bsb-http-chunked-0.0.0.4-r4.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lsmm4mxcx9fhg2c2dj30x034xksamw3s-bsb-http-chunked-0.0.0.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nzfvmlz8vzmdvlx8n5jvvakskw0w9p6a-byacc-20240109.tgz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mgq14vidv6psqb2fqi9hhdqi2sbfblrb-byteorder-1.0.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nmkgd0rj5gd48h5ag007cwfncxxqih41-bytestring-builder-0.10.8.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2288xw08im6721vdj2x2hj7xdkdhzrzw-c-ares-1.27.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/c4gqpqxkn3g978fwpcn2invkghyl6lg2-cabal-doctest-1.0.10.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sssbfi78fsiglf4jxxgbxf6jn077rmvn-call-stack-0.4.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/af3a0vf7xsb5d8zv133arwdkl786784y-case-insensitive-1.2.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/l8pkgx99imj2mfdzghcaw3pbmv1hfy7d-cassava-0.5.3.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hkvkii1iib7z3g7qch3g5c737j8nw7ra-catalog.xml.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jybmw4kq2xs2305vjzivgaxkpm1gl0qn-cereal-0.5.8.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9pq89kbkldhx750z08jck53bk60c8091-cffi-1.17.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xd8whld64zahcpplr5qb3d86118s0p66-charset-0.3.10-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9108yq54njyh15gr71pi3jih6kca2gd9-charset-0.3.10.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/im38glsd5x6zwskhb01h03pfkgvz8vyc-citeproc-0.8.1.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4rmzqhxszld2ync702jnxv6w7fgj6dm4-citeproc-0.8.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8galqannh0zc0j3pgziisjbvdvhpghcw-clock-0.8.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rdq0mrmx1bzjxk0x90qyp2y109rm5mvh-cmake-3.30.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/p6zwav39j92h6bgx5lwzhhhk7rgznhc1-cmdargs-0.10.22.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5x975xscaqjgmx81b34nanfrf0xkm15z-code-page-0.2.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mbsxslfqlkm4lwb6rm365wljys2cl5w1-colour-2.3.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/s2x4cqj3339kml856n6p99ad2vw89im0-commonmark-0.2.6.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2m1rxx82ia9j9xxqqxcjivdj7zc97b1j-commonmark-extensions-0.2.5.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xavf98qcc05rflk7g8cyfvzd28k9vwcy-commonmark-pandoc-0.2.2.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7bahlyg7hdf814svpc6wrsrfmz6fxq5l-comonad-5.0.8-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7jlxw2sqfrm5vm03063gp6vx5sw7iqsd-comonad-5.0.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/46pb66lsy7w1y854wm0ymhb1azwn7d8s-concurrent-output-1.10.21.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kli71d4czq8xjks9s7kx8wkwx92cwf1m-conduit-1.3.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/i2d791zi52c5giyj0hwz0h6b47ha6c1x-conduit-extra-1.3.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gyx37fp4f61wlxgm2kaxjkyd85iabq6q-config.guess-948ae97.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n32f9w9wcbk5zfjxjv1g0vy3wrm7b8j2-config.sub-948ae97.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rrg2fa009kyqqsd69a292bdmhr4y067j-constraints-0.14.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2kmm0459ny4cvp1bw229g92vz8awpzn3-constraints-0.14.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2c54nr9k70vmng76j3ic9skn41l1q484-contravariant-1.5.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/h8gzxlkc8v0383z9lv9k6b738jp05zz6-cookie-0.4.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1wxiqy0m9w4y7k61f2xg9sd7ljhz9v76-crypton-0.34.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/dv478h8rv9mg0i5lac4lnyjh1y1vxb3i-crypton-connection-0.3.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fvl3yi38d4qphznwkm6b4mrpv8rhbz22-crypton-connection-0.3.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lwf013h39wqs20nhv19hamm3fmlfx028-crypton-x509-1.7.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kzc99myamcksk5br2pyl2msfdrsw8rvk-crypton-x509-store-1.6.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n0hqs3nf2nhmsn4bxlbmlhvqjcnz8r27-crypton-x509-system-1.6.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kdhkzivf96vaj15khjf316j339sr47jv-crypton-x509-validation-1.6.12.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/21cn7y80h34yv4f8mlnb1277k4cwnnjw-curl-8.11.0.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/l9b4scjksri45fhgvx43ydzw2q1glj37-data-array-byte-0.1.0.1-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/74c1zffhzrpil2s7qf59kfkx0pj2b3qz-data-array-byte-0.1.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ycnwbw3wfb8i853869h573qasbp7z4ji-data-default-0.7.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/h2klix4d2kal376xl36236kkbzaar7zy-data-default-class-0.1.2.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8h1pgagqgwga5ragr1dpqzl6rkg1qfpi-data-default-instances-containers-0.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fa140v6il1bv740jvhzih2xnvv6fjzca-data-default-instances-dlist-0.0.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/aflssjmggfp8r35mdvqpg1wnwvlml9wg-data-default-instances-old-locale-0.0.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cikjpxfqmf7n400bc4a5dxajad235b3n-data-fix-0.3.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mgnymxj1gnw615fvj2hn3zh0kk2bqvv0-dec-0.0.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ny97d1az29cb3qgvli2pmdp62j28qr11-digest-0.0.2.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/16n0bjdlj5wdqmgxh6q37giw86wsl2vf-distributive-0.6.2.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2jv3xgglkhfyws3ajq0xx4f27c3nk638-distributive-0.6.2.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/dpi6cm3h9xaijkcd3z9nkjad27gs45hy-dlist-1.0-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ng981ykpf8knm7sp0vsm6as2mxrx87yv-dlist-1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cs81zwd0a2sxd5ibdqdb9wqdkc4dikif-docbkx412.zip.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/x0xmlakhsqhi2w417b8l1zzvg93nsb4f-docbook-xml-4.3.zip.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/x5c8ijz6gkr0whm46ccmfglwhb6h0q2x-docbook-xml-4.5.zip.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/f699b3sxrhz9kvs6gprnfrgjj9hs9wjc-docbook2X-0.8.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0qx0858sl2wdy038alwmbpzavwsibz9y-doclayout-0.4.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xs5hyxgfz7prk35z3wp5z7d3dgads65h-doctemplates-0.11.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/q9mjajx08zx68hvpy97b6v1pqc745bjm-doctest-0.22.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xdma7cql4jxix0gic38zbnmf96x9bsvf-drop-usage-known-bad-actor-cdn.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/c06368mpgidphkp9jdp0sww7slak04m7-easy-file-0.2.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ayklvkz6l8q71bmwqgv3g57qrdhqrmhs-editables-0.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4vh2zzgqhj41h97sjzkvjs8aivhvpi03-emojis-0.1.4.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sahcmwhdqaf5v3f9l676iyhzpmknjiha-erf-2.0.0.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mg24v5ismjbhxqzmn877avs0gxywca7d-execnet-2.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mrm05g9vp2b0crqpz220h2sc2wp2n89v-extensible-exceptions-0.1.1.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a0bx9sbwbbl548vrr3h44shq5y1jnsza-extra-1.7.16-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zd8wz0iifr2ffjdkh3zbwspkxm4wfy1d-extra-1.7.16.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3iz74sg9a8glx4n64a1fxg145wr7dlrh-fast-logger-3.2.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4my95vysbw61zb1a4s5psvc93l27dd9w-fgl-5.8.3.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8zy08m7an4yiw3rdqq7vrk96jdpvf4n7-file-embed-0.0.16.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jyvj15cjry2pg2hsk7h372gvjcii8xhy-filelock-3.16.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0zm9gy8ql4smczbahxd8lipryvg1cjsv-filepattern-0.1.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3ddy22nfk9g1yjns1z41kmbcwy9ppc90-flex-2.6.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4y3sqhhadxyfwc4a23hrgm4ccaxp7r59-foldl-1.4.17.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/afhikfp777yjly22076k8y8ybxack7vq-foundation-0.0.30.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3xxwqfbjp99p88kx2p4j1asab9cqxjrk-freezegun-1.5.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yhxic8gkhmbyivhdcn6bsrwwlsfdgybn-generic-deriving-1.14.5-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4dn3i6q94b7m05a9a613k3rpv19y0kdh-generic-deriving-1.14.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/s7hx8i0qw9bpgahlajvjm5q1ly5rsnxp-generically-0.1.1-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/d969ahgrlbw2p8hyj8nczmpd1b2l8nzc-generically-0.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/phsl7xgxql2xzrpngy9x75k8y91v94x4-getopt-1.1.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/iifjpvrqcn37mxlfvj4xd4ibmqss437m-gettext-0.22.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ngl1z6czkkjq1qxgz7hppglap00r2pk6-gettext-1.07.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xjjhqsd2m6bi1lwdjvxlpa810cbr9v3v-gevent-24.2.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/77wv3v5w6y96jnqw14hfb6brbf6y29xd-ghc-9.2.4-x86_64-deb10-linux.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/v921va9hi7gr54ancg8c2973m4nlv1vr-ghc-9.6-fix-unlit-path.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/31i4z103384pd4b0ayph2zq08c05wrlr-ghc-9.6.6-src.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/y5w9xbzf5d14z3zf3v54602nrp7mqb5k-ghc-paths-0.1.0.12-r6.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nq6jyk8ch4ld5rh1y2l70fb3cm68phdj-ghc-paths-0.1.0.12.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7gmd43jyfczv5zp2rwni81484qmyl3hj-git-2.47.0.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hcn3fq13rchcri57cbxz3cawfbjhjbs7-glibc-2.26.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gcdbsf4w9jq1v3ghyvnyks26afzw7acz-glibc-2.40.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/shv8nrdd77avs7nqma26dwcxd9hifw62-greenlet-3.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w9zhhq22zhr0l5l6pz8vkvbsp0k16mhm-gridtables-0.1.0.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4jqqviq12vaznjad4x94rdssax6a7gyn-gridtables-0.1.0.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ypsnxaz1c7r7ffcrfykn47bnvnmnchwb-haddock-library-1.11.0-r5.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7iqh3g9ssfrf41gdrqny7rv8llk184cp-haddock-library-1.11.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gmd0xym316i62mqk7vwr4vhbzg3n2nh3-happy-1.20.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/i2fl5s75jz51nz1zhkn3hz0av89lldy8-hashable-1.4.4.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ryb4lh3zraxxq3bfxyy3rxx0m1zqs7mm-hashable-1.4.4.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lksbvg1k0j4w853yym2lgijp7pmp73d7-haskell-lexer-1.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/g74zfjnm512vszwgbdzin5np3rhzz6hw-hatch_vcs-0.4.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cbl5wdj60za4bf2jnfpi4rqvw4dxd8ik-hatchling-1.26.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mbzv9crzz8s9f80r2dk1vxsf7aw0r9sh-heaps-0.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ds17aqlqflidp78bpdiv8vy7bxpf4vw7-hedgehog-1.4-r8.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mp767c3kchfz8kh2ybabk56mn0565yrh-hedgehog-1.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qkkyrmpazcy83ji3qf2nalphjadl0mr6-help2man-1.49.3.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pcaagcpzshx26n9005lcq12j0py8k1kv-hostname-1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/365yzm04a325n5h0avgc4kpqbj6c0ryc-hourglass-0.2.12-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5blxykp8h0nfy1a05265x24g39v5birx-hourglass-0.2.12.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/s5wv3agv21qnr4bvsvkm22b9f5gvmcvb-hourglass-pr-56.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cayz6i7dhvfhw53w98b14zhfqkyvhkbw-hscolour-1.25.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lw773kb1n1m4xvwyyxmnlsjzl2c048g0-hslua-2.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zm3xsysaqx7saf1qfjhrvh7mphchw74j-hslua-aeson-2.3.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w23vy71kjcwn6cf5mqc5yqps91ah686a-hslua-classes-2.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cgcackqwgarh8zjfllldzj3h72wxkacw-hslua-cli-1.4.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rvxmy783163vj7rqaskh495v27k9466y-hslua-core-2.3.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gnhy57adjzma7ph1j8rkh9b50nd0wiwr-hslua-list-1.1.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0b29wbskfzlnab3cp5am7f2b4n3y10cn-hslua-marshalling-2.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ibqkbv2f24spapbw202n7yr6xylf1bpg-hslua-module-doclayout-1.1.1.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jw67vrc1k2x8fi3g5wfcq3g2k5kz5jxf-hslua-module-doclayout-1.1.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5mmq9ac9wy914flx8pz6wky9f4kz3qj8-hslua-module-path-1.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gjrmfj5gw7klifqihjzsrv96s396i5yc-hslua-module-system-1.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4zacd2n19z6yw4d1pgpb3fkaz9k7319z-hslua-module-text-1.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8anpm6v83fphyr6158k886h9bf3nxxj7-hslua-module-version-1.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/y0ij0mxa4bb5cy36j4q38bkbdk076rcw-hslua-module-zip-1.1.3-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/67fdd9mcnvyp455zyn3jysn4mj7iaf8y-hslua-module-zip-1.1.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1j7ginvr8g6w1cjgrvn1c8w0hcl1vi0p-hslua-objectorientation-2.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w215y81bqi6kvsa2iajn10c041h5ndcv-hslua-packaging-2.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zbpp3d53ky5krmc2x16i71161dvc0a4l-hslua-repl-0.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7658s4cg7hpdbqx7x1p5h287kyl5y7ww-hslua-typing-0.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/dl23v7y1xd6xy2cj8rvg26w5dk1asld4-hspec-2.11.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/02vm5zsak7a941xpk3mpr6ga8gfzp98a-hspec-core-2.11.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4nk3v6fqjy8497xfxv0fzja04q9fq413-hspec-discover-2.11.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cs2kcxa5pvn10yrnk5rqcipx40n8ljsh-hspec-expectations-0.8.4-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4hsf1rnnq8rr26q2x8128aj82dj1988x-hspec-expectations-0.8.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ca5njrh0c4f2r4f67h870kgsvp3y7jbb-hspec-meta-2.11.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/i1m1gvxbxch4m2wm4ga3n8qjnjl7gnd9-hspec-wai-0.11.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fsx7w2g0vg3vvcvp3m2vk406xl5lxp38-http-api-data-0.5.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wg7pz24c275zc93jni8xw6l6f87l1gz6-http-client-0.7.17.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w0wqcg18881nf5psfcg9d2zilc840ma2-http-client-tls-0.3.6.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gwlfjmr8zcpss0akg9axz29hk31wn1x5-http-date-0.0.11.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8ra2ssf9s2b3zgzspnfx8n4xjlfgzxx1-http-media-0.8.1.1-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/g4s0xya8zr8hwxhf4zai3y02gm13z6hr-http-media-0.8.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/42sdgwv8swjh1kb14sz4g2kafyqcm1fy-http-types-0.12.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4jgcjpx4ggdclnazv60wn3vrm25bycfl-http2-5.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bb3mjs4lld0j3kryb5r309c56gg1dz7n-https.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1bcxziwf7ii9088v68cvs69s0xcma6x2-idna-3.10.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/haydbcrzlg3x83305nr4kfh40f4hp9rk-imagesize-1.4.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0jl427mkljyqg1mg0bs7p320bkil998n-importlib_metadata-8.5.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wmhdpm3gq8h5clnnw3fh0hiijw12ysrw-indexed-traversable-0.1.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8a3zxlvmmiggp44rkl9nli5rayqn4bgh-indexed-traversable-instances-0.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r37g2ii0j9rciyqwy5h6l1m7j4fhawx3-iniconfig-2.0.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/75crsh16lwq72hmzp986iqrxpp32i7my-inspection-testing-0.5.0.3-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/88jdqjqq561lb2g14fdrg823cf1qb8l1-inspection-testing-0.5.0.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/y9yg5pylfqrf4fidvybfc2vq93yc8p3p-integer-conversion-0.1.0.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a8j3c5j0x1a5xw8hcjabcjgn77gj0i24-integer-conversion-0.1.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8bd10m03dn4bgy14jlqlnljdx6v84qnj-integer-logarithms-1.0.3.1-r6.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/s984p34i1451jps47ay5j3487fh95czk-integer-logarithms-1.0.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r3sgn9q94jysgjnlwq322ccf86cvkqp0-iproute-1.7.14.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/s1jk2h34i4fz728kj3ria2q93sph39nj-ipynb-0.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pk79kb3c3sbv52rx6kyq4952sqkz8d97-ipynb-0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0m5q0ib57n2mldwwicicagscx2p0yf2m-isocline-1.0.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vpvpr7953fx56bwwmh0mlp19dspcqqyd-jailbreak-cabal-1.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wkafkagwpaflajl2rgf7z6r0xfl10q5m-jinja2-3.1.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/m4mc14cpvzwnlafjmqf0v1xyxam65kkm-jira-wiki-markup-1.5.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jmghsbwpncqjzx3c7px203lipbdskkm6-jira-wiki-markup-1.5.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ypslzs31v6qph9nxwlfiyms23dyf1d4d-js-dgtable-0.5.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bg4hw1kxhh17zzcjsvhpia98ic42aw0m-js-flot-0.8.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wxs6sydny5qjzzaxsa2bjyqiwczs0ihl-js-jquery-3.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/f9ysi2913l7237sjm6rams3wx70raq73-keyutils-1.6.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5s46klndkvdvyi1wkkikrx2vccvhd9a9-krb5-1.21.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8ci6lyl1bzgp7wsrsj3fkqfk7dhfryip-libedit-20240808-3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/acpcb1fv12k8b3j14rbiszzjjsxk563m-libev-4.33.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rgyz31k7hi9mfmjbsmm7gq3jxl3fylxd-libffi-3.4.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/37bbji8pscbd5a8f5dx30709yziws7lz-libnet-3.15.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hxl3wg3nbqlaiawaj1512assnizgkk2b-libtool-2.4.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wgbq9l05nahramq89xk51kdr2rda6lh0-libwww-perl-6.72.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0l2s3yhrap9parzs3i6lqlvark71nmws-libxml2-2.13.5.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/z5ck8qc8v26sllmmpqabnbbrxq3r45h7-libyaml-0.1.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qcm656jrywjy68gdpl1n457db1c560z7-libyaml-clib-0.2.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n5al6az9sdi4l41iysfg3n8w29m8sb7g-lifted-async-0.10.2.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2r0zlygd4dm5k7zn5kni8zhnhbaijc9c-lifted-base-0.2.3.12.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mqnr2nzhx1qla2b62hq9g297kz2kcgrk-linux-6.12.tar.xz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sq0vvhvhal2xmk69plr160379pz0y7ix-logging-facade-0.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vvf24rl9r5p08g0xgzp0a2rixnydl53a-logict-0.8.1.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lnq9kf43f4jxy54zv49mg061pdhv3vzj-logict-0.8.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/37vxarlbnwg7q8v3vk9l7yx5w4k3wckd-lpeg-1.0.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/y7yzkwgg152pfwvyb251wdiqw02rr4i4-lua-2.3.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vlfzp13kyadh2rhb338bhzwk15z4q2aq-lua-5.4.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/p1c5x4a6mf02jays4cr43bk2l7ws6jr7-lua-arbitrary-1.0.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hj0dbrj1agxwrdlhy2q6r8m2kl125bx7-m4-1.4.19.tar.bz2.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yz62ambigkgngafkjq656bfswqzajb35-markdown-unlit-0.6.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a1cxn04dgvap8j54qp1ga90x7pgcq65z-memory-0.18.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/glhdjqzm5n4qi7gz8znj0ghif0v8gp97-microlens-0.4.13.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/i003h80037cvqpphy3kdrv1scm020qlj-microlens-0.4.13.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vvf1izfx2ri91v181bai1pml6a1dpvj8-microlens-aeson-2.5.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wcdk063kam8i9zkrqq4zpkivlii32hjn-mime-types-0.1.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9r2qqwspm16x6dkq1k27v40760w97y9q-mmorph-1.2.0-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/li7lmkr62y5vycpgr8mhrzscfm3bnk19-mmorph-1.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/b5khx0hb4ka142mi36f71541iw90pz33-mockery-0.3.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0rq6r96k92v6qlris7vakck6vf8cpfd4-monad-control-1.0.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0y12hn4fz1gb18v2vxg962r8grhxvj9c-monad-parallel-0.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n2cnbgwsa2nvklyvcplsa4xcj2m38m46-mono-traversable-1.0.20.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/21hnag3jnjzi9ln6b91amxa8cn6kv874-mtl-compat-0.2.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5yv1vh5yyq8y6hkja6bqwvzl16rzwn7w-nanospec-0.2.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/d7x9abcasn26iqiyd36b6xdd2xhz2krd-network-3.1.4.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nyb9jaqmspsmqylzb4abvzfvcm3q6y0h-network-3.1.4.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/h8svrmc03w2n7yq22dnxm5qdi7sayxl7-network-byte-order-0.1.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6jq701yml8yc53sxc36d6pyidchffal3-network-control-0.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kigwqqhzfa4m08jv65rbs66hlbxqw5k4-network-run-0.2.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lc2yqbqkxf1f3j519cd8w656i28l37d7-network-uri-2.6.4.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ks5zcq82ll6mssm0rfjrk5ywlx0pxzmm-network-uri-2.6.4.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2li46l9d5carfn9qmv4d6wczmph944lf-nghttp2-1.64.0.tar.bz2.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r42swbv75yxl71ci7jgv4hzgv1fsjbfq-nothunks-0.1.5-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gmp2mdv8lxwzvzirvssxvkbc6jriwy4x-nothunks-0.1.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wdg29hqk9s152g418sfgjdkkpjdfvq1h-old-locale-1.0.0.7-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sn8dh8nxsxy9p5ya21flaazbab8k2p3f-old-locale-1.0.0.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fwb38yjl20fj7laakshkrhi9zlc2mlwq-old-time-1.1.0.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/g4s7fy2z5nkb6wn1bsxhz3d6p4pscpj0-openssl-3.3.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/q864ds73jlxicw1n24ga4byq7bkfmmm3-optparse-applicative-0.18.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/g4fnxdx3l5fl96jr8raw9r1sm0sgvfq5-ordered-containers-0.2.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/91v2qjlx4x3s8ik7xlbdlm6s6wlgy99z-os-string-2.0.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yvxr2c6b15npam2s32g02dchpgj0w4my-packaging-24.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0fg0ys0il6zr0l424ra33q93f88jy3pz-pandoc-3.1.11.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5l4mg7qip4m78nk98ylf2wbgw4jw3gwc-pandoc-cli-3.1.11.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8lmwmyvmjmm9p01w8z1fh5cxng3pw6s6-pandoc-lua-engine-0.2.1.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ddr6xynnwi430pkhxpfvmpysda9f58x7-pandoc-lua-engine-0.2.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0j6xj4n3pbfahk54sd6j4l4d2ync3zw7-pandoc-lua-marshal-0.2.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/v3v10kr2zp6jf41km10wrk6c76k6w36a-pandoc-server-0.1.0.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bqgsfwarlvkcw3nz4a889xa3yxxfgv4k-pandoc-types-1.23.1-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/14vpam224jfivzmd99hqzc8gikzck636-pandoc-types-1.23.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9b66j5plbprdw1jx5972grilsidj8847-parallel-3.2.2.0-r8.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bwvn7w5p4pqhnff7447sz4vbwizzw42s-parallel-3.2.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0n7h914dfjgqrbmjn2rg3d58draqar58-parsers-0.12.11-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qzzazwdlsxhphmr45m2xg6wyqr35zbmn-parsers-0.12.11.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n833yy93ipy4lnh145bpb8jzwhb5g52n-pathspec-0.12.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5ayvxbygx1s7gqz42akwfwvy003niqfq-pcre-8.45.tar.bz2.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jsq4mnd1iki72zyfhylyjcrp3gc9nwpb-pcre-light-0.4.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6w3zalpb2884511rnq27z5mslkg3377b-pem-0.2.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gq8lcwpsg31ajm5ilisw8j56l9ipkmjx-pkg-config-0.29.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kwpk7b7kqqrbpfcc7nvfmzni1f467b8n-pretty-show-1.10.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/j57942zb6ilvhnd1k6l7b84jgjsw3w4k-prettyprinter-1.7.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a2hiaw9xajk3cf6bi97yzijj3jj5x9ml-prettyprinter-ansi-terminal-1.1.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/30jxrqha3wkr7rpqxq22715rw6ifws39-prettyprinter-compat-ansi-wl-pprint-1.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/d0m4ckvpf0yyill6p8bbz0q3882j7x1r-primitive-0.8.0.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nkm8rid1va5ff2y5j4y5hcjb3j1kdxbm-primitive-0.8.0.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/g1jisx8ch7jypyhxm3axx5dbb8z0091s-primitive-addr-0.1.0.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r23rr9n97l3d48pz1vjfm1qiyc08ab5h-profunctors-5.6.2-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5f4h5ycnl5xn6wnb23lwh6h1yp9paf74-profunctors-5.6.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vyaqlxv7dh7wyzmq5sr0jr2w22al8fiz-psqueues-0.2.8.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vcwzxxgfqlc4isxaainq10y181kpa49x-psqueues-0.2.8.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ssqrs9a1kfm3krh3a7gsqwsyb3b69ia1-pycparser-2.22.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r4b98w2ywqgadfv1p2hgi6cwv8ch6g22-pygments-2.18.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ylp5znz9lwc6zmqs4ihw3b57aqdih2hf-pyproject_hooks-1.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qn9509520l2hi56am8fixbhalvlsw6b6-pystemmer-relax-cython.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/s9dvk1fwz287dvs330pq3izrsmwair26-pytest-8.3.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cicbppi02l8l7az72jzhf6dj0cw2a01l-pytest-mock-3.14.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r648jwbdz1vmz61n9lsgmwixgpmfz8r7-pytest_xdist-3.6.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/69w8n06ahk6p96i2p026zxjcr81dwgnr-python-dateutil-2.9.0.post0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5dhfw5ilq9wbn8v7x3zl45ifpwwnv852-pytz-2024.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fym1lq5jcsfzaya0hrm4qiz8ccnb199j-quickcheck-classes-0.6.5.0-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xs71fm4wprnd0lkgqx8c0mqx4vzss6k6-quickcheck-classes-0.6.5.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6w3vc5crf67qxrwbfm6212yin8kviq57-quickcheck-classes-base-0.6.2.0-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/80hm7ni32vdhvnbz5687c3d0li002kj8-quickcheck-classes-base-0.6.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rgz0sjbxvlwim297br4l8cxlyh0g6xlp-quickcheck-instances-0.3.30-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pr0brb54bjcxpziyixpywxyqlswv8q0c-quickcheck-instances-0.3.30.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bva6x93xv5k36z9b7rv3yvbkl05qh7kp-quickcheck-io-0.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ga4pbwg214bkf2291f0vrq2jyy57g3vk-quickcheck-unicode-1.0.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3mv0ji8knphxdj6w5r2kgy46fdv828q9-random-1.2.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wxgp5h3y9xrnbcv1vap9md87bmyzzwjj-raw-strings-qq-1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wzrqm2d2slrd0zzha2wy297gkxdh5g7h-raw.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6llvdiaks0qyq0lvj9i3r34636l7m2ja-readline-8.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zgmwarb973mp8syxk3rcn96jn8rk1hj8-readline82-001.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6wn9i9kml256zhjz1anap01gg7lby1iw-readline82-002.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7f9zl05mb29pgqb11x5rpd4fin1sj7i5-readline82-003.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wpx1873lry6dwcz5v24a3x2qkalqlsrm-readline82-004.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/miaak9wg1dxwn2w563h09phkx4aqpwzq-readline82-005.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/38ycngi4i4brap6qbn86s4z1rddgv9za-readline82-006.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zkx46h5a6hx8h3k2d7nnhbbjk5jraa8p-readline82-007.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kqk3y49rkr430wm98y1sjxhxm1pzc8mw-readline82-008.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/16gbkcpp74m6afga9ivhwv1fg2yl6lgj-readline82-009.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bw1rjjvxc29mmqvm9r8ds9y6wws1h1x2-readline82-010.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xihbmkgmy78b6gcrwhhgiahw8higwax4-readline82-011.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nxssfq3awhl4bviai4xinn2ahlb2kz19-readline82-012.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gzynvm4hjy3yqrnkx633hinq826mv260-readline82-013.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/838bdlwhpib4q6h2z9zg3a92kg8z5klr-recv-0.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3l6680wd1kfr42lmmsf48ij74b2sw525-regex-base-0.94.0.2-r4.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kdagzizwsw9j559nz3w8c8ffdws2wnxq-regex-base-0.94.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/iszylym4yfj81p53l0zr6rqmcic9p4fl-regex-posix-0.96.0.1-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vy2g1l9vl651f193ydcgf7hvq8hqb35z-regex-posix-0.96.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/91fsqa36y948xaai91pvqxvql8z83rjc-regex-tdfa-1.3.2.2-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/40c6j4yr4wmmpa7xl18mw3iq4psijy1p-regex-tdfa-1.3.2.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/z5w2jgdrv3vwiz3jfa5xsqc4k7g427sb-requests-2.32.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/g93lsbwja671blg449sskzppnjjsalq7-resourcet-1.3.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/69b98a853jzzg7hcw39sn7xlg35idp4d-retry-0.9.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1z88qbbcm9p55csgx9irbia1q3g2fwlb-safe-0.3.21-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jmk5ibp9x3q323z8rakd3j4n6avca0ms-safe-0.3.21.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1766h3rmiwvshhrkcbdywfcbf38xjk95-safe-exceptions-0.1.7.4-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r007yxixk4w8i89xxlfmf3nsjqr4vms1-safe-exceptions-0.1.7.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3f4fhjpa7d7nm47sa6n0pprpddkq3cx8-scientific-0.3.7.0-r7.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rhpa887p41qi38pj4wpld8d8wxr7k245-scientific-0.3.7.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vxn0gh6m7bf1jimfyc40wvc88f5l9s9j-semialign-1.3.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ifndin34sp76702mjdhvibsk7npk58zk-semialign-1.3.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sys3ls845wa78xnbmphg4g45dxagjf9k-semigroupoids-6.0.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/by5mrg1wbwn6a04iiq8n0lqjv38xy4pc-semigroupoids-6.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sdvfhmv03saji3kksfmy0bvgmsb1vpvl-semirings-0.6-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hj6rp5qqmdqjj8kcw4q00ljb2p0xkzi1-semirings-0.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7kppcpydziqd8vn9x42kf4cnj9g46v0i-servant-0.20.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/j94dwhm9asa2ra7w6zincys4iwp04npc-servant-server-0.20.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qaw883wjz4lq48w44vx6w16bx5xxwb1i-setuptools_scm-8.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lkb5d9dgc82rih9w11j4z2nxax4n21c0-shake-0.19.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6klhz6ig7wvasqacyh1jkl0jnyzrwgb6-should-not-typecheck-2.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ywdq3xw6yvs0v4rpk2kflamx3myin9yr-silently-1.2.5.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zfw8x8fhfcmzdhdcmrky1kd0nn1b36w5-simple-sendfile-0.2.32.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/m3qpq4dfz6022iag8318x89rfqrb8l8b-singleton-bool-0.1.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/n3bikdv4p0ccj83s3c77aay21wi0gzf3-skylighting-0.14.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fwz51r0qxbv6xci7a9ng3zd45idbcq6h-skylighting-core-0.14.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nqpyc8fdrd92r9i4cnc5n8hjhxd8k2vq-skylighting-format-ansi-0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w3rfmxqji7ar8319vj94y28mcy2ypr7w-skylighting-format-blaze-html-0.1.1.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/36awcgpj83rhgrr97h09i52319rwwf0w-skylighting-format-context-0.1.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/l4rnac8hl35spbzna74fsr6lbphsw82w-skylighting-format-latex-0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jkjwb6iyp95v2glyn67smqwfpv70ql1q-sljit-ppc-icache-flush.patch.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/d1xxg2s6icg47a20p8wildd64sisr1x4-smallcheck-1.2.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/nczj4jgr4srd5k5dmb83ih5xcvgcpxk4-snowballstemmer-2.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8h69x34lms6z14xjs832c6vxr11dmk4j-socks-0.6.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1m7x7l879z372gnmmihc312qq368wbxw-some-1.0.6-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kkgmyvr87hvrks47f9vhbk9nnqhsx02j-some-1.0.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gyzm2in5az3cm3jl1cnkwqcyn9ip2hy6-sop-core-0.5.0.2-r4.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/amgkjr2j7gxb6mq12n3xvhmrdxx7wqv0-sop-core-0.5.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/069kwsgi4nhl27f19rrwlw8sg65gc01l-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1chlybsxnapj03nyij5j4mxm6g92ryk7-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/1vdkyszhbfw0hbnvg0spl7nzpanq0f11-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3mz1dplp5zizj71s1pxynwa1i07ymh55-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4zq1173x822r4fkfdnlzrh799z4yp3cm-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/74wm599kh6fisnwwbmwr0ir5y3x2izna-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8xliq48c7zcjzxa1il0mv14cx9wzpx4b-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9bxrkb8k4bn5ggmwg8ibs06w80aywijz-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a30jq92i617vh9l38vnqzkj5xsxmsqn2-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/c2ri36q81421jzxhbkcfrzd7sy92qwfz-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/cg358ad1avgp8cxs77xkdighxvn65b7p-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/d42h3zjar1ylhfg296b0ff4l126g7rbr-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jfpxsspfarim9p40cg8j0k2zhmskrvsp-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jhw7d0cd7xv4fl6xsxq58zpajjxii56i-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/k0ssp96rwyn2xgn4mpqhq095800qn49z-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mgnk1bgk57fwnsb7q7j3ivbf96w4jgzx-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mj9rj4afv0pikv0yz4xa9627m6x24b2g-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/p19rlqj884hj9802fd4zd413fw458l4x-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rwxasxyxsw7ncqwwdj51rlbs543g74j2-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/vvm1305z2z5rsfca8imilgzi1l5cwkk0-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w0vwgrkpp2cmnj7d0l1sbf3n6piz2wlg-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w3x5ai4k26qpf8r2ydcywrmc6ynk7yys-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wdc7rnmavc2h98li1fjlaizsx64kcvqy-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xlc63i1fhmnpkgjxkv8lp81xvqr6hzr7-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yj91r0s21qcj8cdhjss5kz7zr44mnl2j-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ysxhnczr6rlmhr4mz8k20gwg1ni01jvg-source.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pprbz6jkknw0pn8x48j83m2krm4mqk15-sphinxcontrib-jsmath-1.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/iyfaa7h0g8dbxpjv0fmv2k4zz4jklabn-sphinxcontrib_applehelp-1.0.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/z7ppxqdmzpwcrbxpc9xzzvrny31dc6bl-sphinxcontrib_devhelp-1.0.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8hgxmjdfkc90ky4lzf269gbvdhw8hi3y-sphinxcontrib_htmlhelp-2.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/i0kf3hj1y83blcdkwh395bsmwng987k4-sphinxcontrib_qthelp-1.0.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9njksxqg6r33iz510p8krjgr5xs7wl47-sphinxcontrib_serializinghtml-1.1.10.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ayipjw23124b569w9xlqp6nmgzgg5m09-sphinxcontrib_websupport-1.2.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bap98v9zvsza4331ki1ng993yn43fcbk-split-0.2.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/122bvmcrjq3lfg6xjhciyyvfqa09ryw3-splitmix-0.1.0.5-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w4d3ampaygsqmhp4hhi6ppx6krafwj9z-splitmix-0.1.0.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ih41ry5gc1spbn4mbdi452m8x62vy78q-streaming-commons-0.2.2.6-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0gn62jssiwcjw3w91i6la3wvgrakic6a-streaming-commons-0.2.2.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/17gkmxavnmsmbrkimz2cfyywvpxnxn6y-strict-0.5-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hw82kcf1jwywgwlgldvz6ps3nd6f5jv8-strict-0.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7cr8mvzzh5x1sfq1shp8j8jp1n96rhjj-stringbuilder-0.5.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/y17hlj8k6nn6pwin603r2p7akwzw81n1-syb-0.7.2.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pj92yrkmdihmkc73hvsj1apx8ipzbw2x-tagged-0.8.8-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/4hfsam1c9w8g8a89gxlgrh2gbk6i5990-tagged-0.8.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/r95yyxqqqxi83ykqz2rp42xrvb87s5kk-tagsoup-0.14.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8k8330akiv3z4hnnk8axl49b0lc56gmz-tasty-1.4.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/dpmczx6i04cny93gwj2gvqcvcqm6qaxz-tasty-golden-2.3.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5nyiv4gwgv7l4k09pkv88zcznx1k2m83-tasty-hedgehog-1.4.0.2-r5.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rq52f485zar1664zyp0l7ygqjvhicqng-tasty-hedgehog-1.4.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/32hm7b29bg9d35yx0yl7d3ywwgyiy9mc-tasty-hslua-1.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kakfywwvl84dg5rldn0nvpnisa113vdi-tasty-hunit-0.10.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3kxf48wcs6hkx1rbkra7vr42dz8c8fdi-tasty-inspection-testing-0.2.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/l49s1yb15mb0qwhdmaajs61k5l84m0gm-tasty-kat-0.0.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/k5i5wpycvshdisw2nnjih96lmmqp5dnb-tasty-lua-1.1.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0p0m1pm7h0qjxkzslvsn47irwdvsmyvw-tasty-lua-1.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ybl8kqfsq9p3q9gwf2pyf5nv4hpyjbyp-tasty-quickcheck-0.10.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/h525qy5bm7pxvjjlwg9ymwrnml7mj9bq-tasty-smallcheck-0.8.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zrgy2q8ffm8x4q1hxyj8hz38cxkgq7my-tasty-smallcheck-0.8.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w792z0p77dlnabsnjjsd7hasf1ilyfmb-temporary-1.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/d2xmanhnd3lczmzd3dm1f6p7xrf4027l-terminal-size-0.3.4-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/02rgwbqyzgibicrbx21pymv9nmmdby7p-terminal-size-0.3.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/m35sl7lk0yycrsp2isbys2s40hgc5chn-test-framework-0.8.2.0-r12.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/k4nscpa9mhgv1wazhkgj63w3j2p64dnr-test-framework-0.8.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2ibd75fb64r2050r03zkc198j416bg2v-test-framework-hunit-0.3.0.2-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2yv7jbchz1aprgs08sy0w36yfmncmqmv-test-framework-hunit-0.3.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ibpnx2ziibxksbwbg76g7ivhnm24ig3b-test-framework-quickcheck2-0.3.0.5-r4.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zy45bw3cvi2kc3grvmzv44jf8cgf9sky-test-framework-quickcheck2-0.3.0.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/c571js5bq4f7rr3imb7z13nqlk1glag8-texmath-0.12.8.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0g8kwd8fs71q8fqphdq3340apzhr5hwn-text-conversions-0.3.1.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/la45ysnn9rgnkp8421j3x04kwc0ngx8j-text-short-0.1.6-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xkkbxcxpbkdzbi0xqmjrxy70j3szw9wi-text-short-0.1.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a5rk8rhdlkn0vbs927bhpccnyc3az21z-tf-random-0.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/w02v6jmm79h2xhi7hh97alcvvzcl3ffl-th-abstraction-0.5.0.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/2bj0hnnxxnh7qzpp3fmcp7dr4lw08n1q-th-compat-0.1.5-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5q1zizia1a0mj869i83yh9vzzhrm3jw2-th-compat-0.1.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6ih8iasa921gg1zd3c2p60k7pa1b35s3-th-lift-0.8.4-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/v8r031i86izjc6msdzmvk3r4a2n6dscb-th-lift-0.8.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/8rih0y5nknf6isywvvzhcvl3rp2q1jsa-th-lift-instances-0.1.20.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rcf7v5sar5y7chq7p0fly6msaf8fxpyq-these-1.2.1-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yh8c85fbcg5hgm7q44ial8aiir2qzn7c-these-1.2.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/qf81wlnv14zgwy7cimnj1phlgzww47xj-time-compat-1.9.6.1-r6.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/clxfsh1gjn82mhqq0cld26596d2cgqw2-time-compat-1.9.6.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/j4isy8syh3sa3c7frmc59iqfnmqf2ba4-time-manager-0.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a32gzan0sblhk60r9lzqb9v2dnhffji7-timeit-2.0-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/s6ps3dwrv7cnmb3yhw7x35j0wf2kcy2f-timeit-2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/04m3nh1rly62n59zxymkfjrhhbc3raa3-tls-1.8.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jh97c442i0xz7wikwfwkacb82a5a1dwj-toml-0.10.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/43gspx9wndbajdvl9g1qndh3nyz7s862-toml-parser-1.3.2.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9y0mnnimqw8bpadlrf25x088r0lf6cg2-transformers-base-0.4.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xi5id2xhpi221zjb6mbcbi0h2p1gn02i-transformers-compat-0.7.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/h6kk6a7c7zscxl1b1yscr7rv3khzf7jm-tree-diff-0.3.0.1-r5.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9v5gmdr8gkklfiqa9fmwwj5y591qyqla-tree-diff-0.3.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/p9z3l0jxm9yrzx296x2mv401hbspcpik-trove_classifiers-2024.9.12.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a010qfs1ajh0aacfrcg56k3aq3sq9dcx-typed-process-0.2.12.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rh30zlk99572mjgqb6nx4s2n84hzjs10-typst-0.5.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pdr0fhkbxhgjw2rivqwdgv59g4f1255g-typst-symbols-0.1.5-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/314nq0yf9dg4vc8zkb6k36bnacxnw0a8-typst-symbols-0.1.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sg30yrd1g8sbrq0k7la9w5vlfi55a1hq-unicode-collation-0.1.3.6-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/q93gbaw010cyi7snk0sh41hz9spyjbn3-unicode-collation-0.1.3.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a6cwf7q2amybyb63j82pnlg3485qrzvn-unicode-data-0.4.0.1-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/rdywfmpw6acnnfcr8hnvbqqc9gg84s8s-unicode-data-0.4.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/xd02sv2svyn7m40iyjb8xwq4llr9zpjy-unicode-transforms-0.4.0.1-r6.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ln092m6v7j59amya7fqwlm9xca4d294n-unicode-transforms-0.4.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/89zmxw4h5kl86b289fjdsjkrss0r3649-uniplate-1.6.13-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/bgi3rarg3j9lqzwbq8hxhy8jpwa0wndj-uniplate-1.6.13.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wlx9k9r9kkv0m2x9if9gcml7ibjqmkgv-unix-compat-0.7.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/g05allyb9x63jm6q2q8bb6b1bskj1cv0-unix-time-0.4.15.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/abr0criqb1fqai6yqmsmzbggig9qiv29-unliftio-0.2.25.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/wr600j05adg8gcv0819jsv9m37liah3f-unliftio-core-0.2.1.0-r4.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6x3qg1p0rf44rgxa5wjsy1834fdm2mlg-unliftio-core-0.2.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3cqykyjbgd3djxz7b385k864xjgaqfd3-unordered-containers-0.2.20-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/i99c2px62scd664np83iki7css755xfp-unordered-containers-0.2.20.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pqjxaxjx9yw45b6p8zz6zjxlhvcgk1x1-urllib3-2.2.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mh9hq2j7wcm88jd0wxzpz3x1p3cfrgpb-utf8-string-1.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/9lpnh6f2kda2i1rwj38ggnsq471llwxs-uuid-types-1.0.5.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/a37k8bmzwiifr35n20b9j7jnpkhbbn0l-vault-0.3.1.5-r8.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/l700xbs3jlpkpg3fwc691y0gmg7x17nr-vault-0.3.1.5.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lpvw52w1m847hav94nj5nylyvlkyy5s6-vector-0.13.1.0-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/3nf7i4fxk4brcr3yx2f48365adq2l18g-vector-0.13.1.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jgdns6qqal9byd7955vg0cbdvk4xic9q-vector-algorithms-0.9.0.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/275f5d9mm2nxkpyap04cg8w06xqaiq8z-vector-algorithms-0.9.0.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/kpiq59xkwdsk7nmgz3yhcxcirfwlh0ga-vector-stream-0.1.0.1-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/935pbyzq8gkdaxl94n1s8097z1wjanh3-vector-stream-0.1.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/m4ax20mlak65mrfmy9xi42x4v1g6hj0g-void-0.7.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gcsfgs761l4hg6z8m5wpmzbgnl43ypcp-wai-3.2.4.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/632iam40zwz37kr1m26djnxl1iv0aq87-wai-app-static-3.1.9.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/lisf1yb2qvv6yz2jh6l7rsg43zffc8wx-wai-cors-0.2.7.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/x3w7kbg776qmbx0xrhsiyli4xzxm3mhn-wai-extra-3.1.15.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/sm6590fc6bl35wz4drrwvillc3hh66dh-wai-logger-2.4.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fwb1l3d47279qrqygd5wk40ff8afj7rn-warp-3.3.31.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/5hayfnw27p5wyk1l0a78nd2k9qzbavm9-webencodings-0.5.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/gs57fw4c7maiqzc9rdahxpshkj9j8icj-witherable-0.4.2-r5.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/l7cczx8qvzryl0hqahc5dvprls14lm5r-witherable-0.4.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/pprf9y505x4kgyar4drjg2w3bq4l1916-wl-pprint-annotated-0.1.0.1-r3.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/yz083s101f8wp4yc6db8ff6q4y5g3f72-wl-pprint-annotated-0.1.0.1.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/m38smh1w8wcxznr9z5i9wqim8nf777jg-word8-0.1.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zx6ghgyw7r3yd45rc1clmc6rak76bndh-xml-1.3.14-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/f5pzyynlzgc3n88p556plz0vkvb34w9d-xml-1.3.14.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jmm730g1v7brwmnm2k39lbhx39ww3bk7-xml-conduit-1.9.1.3.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/98lpswingcr37q2h9yazbpmbjyzjc31r-xml-types-0.3.8.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/fl0p9k45m41id76mqqvns6wdkfs32svs-yaml-0.11.11.2-r2.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/jgsj23905cv2k4gb49bgssazhcm1wax2-yaml-0.11.11.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/ax10v7i7lanay0bmcq3mrwc66l9fk6kb-zip-archive-0.4.3.2-r1.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/mfgy5z52ckwnx9m3w4p7b9slfxf63jbi-zip-archive-0.4.3.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/hy6dx6vkbnhx9d8wji1r35m65c4gimza-zipp-3.20.2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/6xc022jd2255nl3ll9byfp7nfkwxz3yp-zlib-0.6.3.0-r5.cabal.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/09mji822bqmx8ijb64zwv68p8f2nj3bd-zlib-0.6.3.0.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/zgya00iyzszrin2jxpi859c38qp8kfh9-zope.event-4.6.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/73k4kfi3i6hpzvrf4q8x778cx1vkbkg3-zope.interface-6.4.post2.tar.gz.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/knc8hckj9vbgr2i6pz35ah2fr8pc7az5-shellcheck-0.10.0.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/0x6lxysrqlcs1jpzp96vhcxjbnwz8nh9-nixos-option.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/7x6nbi01g5i8d3j2v2kv6mkpyyi8m4b1-system-path.drv' failed to build
+installer # error: 1 dependencies of derivation '/nix/store/x640glhikmkr3rxhnbhpnagrv5f38hxv-nixos-system-thatworked-25.05test.drv' failed to build
+installer: output:
+Test "Perform the installation" failed with error: "command `nixos-install < /dev/null >&2` failed (exit code 1)"
+```
+`curl` already seems to be added to the installer closure so not sure what the issue is here:
+
+https://github.com/NixOS/nixpkgs/blob/faf9ccd79ae9202ef01d47ba924e6088bb27e786/nixos/tests/installer.nix#L738-L740
+
+Would appreciate some help.

@@ -1,15 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.triton: fix torch.compile
-Date: Mon, 30 Dec 2024 23:19:41 +0000
-Message-ID: <369495.c2566001187@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 23:21:45 +0000
+Message-ID: <369495.c2566002172@nixpkgs.nixlore.dev>
 In-Reply-To: <369495@nixpkgs.nixlore.dev>
 References: <369495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369495#issuecomment-2566001187
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369495#issuecomment-2566002172
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't the .so path just be patched in?
+> Shouldn't the .so path just be patched in?
+
+`libcuda.so` is provided by the driver and the location is dependent on the host OS. I could patch the file so it always considers the location NixOS makes the library available, but that won't help non-NixOS systems.

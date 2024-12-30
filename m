@@ -1,26 +1,15 @@
-From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] craft-docs: init at 2.8.8
-Date: Mon, 30 Dec 2024 00:21:02 +0000
-Message-ID: <359102.rc1899215998@nixpkgs.nixlore.dev>
-In-Reply-To: <359102.rc1899202371@nixpkgs.nixlore.dev>
-References: <359102@nixpkgs.nixlore.dev> <359102.rc1899202371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] envision: autopatchelf after build
+Date: Mon, 30 Dec 2024 01:03:25 +0000
+Message-ID: <359156.c2564927488@nixpkgs.nixlore.dev>
+In-Reply-To: <359156@nixpkgs.nixlore.dev>
+References: <359156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359102#discussion_r1899215998
-X-GitHub-Login: lylythechosenone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359156#issuecomment-2564927488
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/craft-docs/package.nix b/pkgs/by-name/cr/craft-docs/package.nix
-> @@ -0,0 +1,44 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchurl,
-> +  undmg,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-
-Good to know. I made this by copying and pasting from another package before I understood nix very well, so I'm sure I got a bunch wrong.
+Had to manually resolve quite a nasty merge conflict with https://github.com/NixOS/nixpkgs/pull/359156. Please double check ab44f61ec7fa0008bd39883fc7689095af182052. In the future, please try targetting a single branch when submitting multiple pull requests for a single file.

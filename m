@@ -1,30 +1,64 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libftdi: fix cross-compile
-Date: Mon, 30 Dec 2024 01:44:32 +0000
-Message-ID: <369149.rc1899235061@nixpkgs.nixlore.dev>
-In-Reply-To: <369149.patch.d2d3a72b492b@nixpkgs.nixlore.dev>
-References: <369149@nixpkgs.nixlore.dev> <369149.patch.d2d3a72b492b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprlock: 0.60 -> 0.6.1; hyprwayland-scanner: 0.4.2 -> 0.4.4
+Date: Mon, 30 Dec 2024 01:54:53 +0000
+Message-ID: <369277.c2564947137@nixpkgs.nixlore.dev>
+In-Reply-To: <369277@nixpkgs.nixlore.dev>
+References: <369277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369149#discussion_r1899235061
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369277#issuecomment-2564947137
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libftdi/default.nix b/pkgs/development/libraries/libftdi/default.nix
-> @@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
->  
->    propagatedBuildInputs = [ libusb-compat-0_1 ];
->  
-> +  preConfigure = ''
-> +    export PATH="${lib.getDev libusb-compat-0_1}/bin:$PATH"
-> +  '';
-> +
->    configureFlags = lib.optional (!stdenv.hostPlatform.isDarwin) "--with-async-mode";
+## `nixpkgs-review` result
 
-```suggestion
-  configureFlags = [
-    "ac_cv_prog_HAVELIBUSB=${lib.getDev libusb-compat-0_1}/bin/libusb-config"
-  ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) "--with-async-mode";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369277`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- hyprlandPlugins.hycov
+
+  :x: 5 packages failed to build:
+
+- grimblast
+- hyprlandPlugins.hyprfocus
+- hyprpaper
+- hyprpicker
+- hyprshot
+
+  :white_check_mark: 27 packages built:
+
+- aquamarine
+- aquamarine.dev
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlock
+- hyprshade
+- hyprshade.dist
+- hyprsunset
+- hyprwayland-scanner
+- nwg-panel
+- nwg-panel.dist
+- waybar
+- xdg-desktop-portal-hyprland

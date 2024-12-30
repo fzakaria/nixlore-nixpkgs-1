@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Color channels swapped in OpenGL applications after upgrade to NixOS 24.11
-Date: Mon, 30 Dec 2024 14:59:05 +0000
-Message-ID: <368424.c2565589618@nixpkgs.nixlore.dev>
-In-Reply-To: <368424@nixpkgs.nixlore.dev>
-References: <368424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild: cleanup
+Date: Mon, 30 Dec 2024 15:18:16 +0000
+Message-ID: <368364.rc1899615002@nixpkgs.nixlore.dev>
+In-Reply-To: <368364.rc1898147344@nixpkgs.nixlore.dev>
+References: <368364@nixpkgs.nixlore.dev> <368364.rc1898147344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368424#issuecomment-2565589618
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368364#discussion_r1899615002
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `MESA: error: ZINK: failed to choose pdev glx: failed to create drisw screen GLX_MESA_copy_sub_buffer, GLX_MESA_gl_interop, GLX_MESA_query_renderer, GLX_MESA_query_renderer, GLX_SGIS_multisample, GLX_SGIX_fbconfig, Extended renderer info (GLX_MESA_query_renderer): OpenGL renderer string: llvmpipe (LLVM 17.0.6, 256 bits)`
+> diff --git a/pkgs/by-name/ni/nixos-rebuild/package.nix b/pkgs/by-name/ni/nixos-rebuild/package.nix
 
-This reads to me like you weren't using hardware acceleration at all previously?
-
-Until that's fixed properly, you could probably revert to that state by forcing OpenGL rendering back to software rendering (llvmpipe).
+done in [1f05afd](https://github.com/NixOS/nixpkgs/pull/368364/commits/1f05afd455694b2a1120697016ab8eec08372f93)

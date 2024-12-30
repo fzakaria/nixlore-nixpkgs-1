@@ -1,48 +1,68 @@
 From: "Patrick Steinhardt" <ps@pks.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] global: use IOTty instead of IOPty
-Date: Mon, 30 Dec 2024 09:11:40 +0000
-Message-ID: <369330.patch.6233b058d803@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] perlPackages.IOPty: make it an alias of IOTty
+Date: Mon, 30 Dec 2024 09:11:41 +0000
+Message-ID: <369330.patch.d1ef294b483b@nixpkgs.nixlore.dev>
 In-Reply-To: <369330@nixpkgs.nixlore.dev>
 References: <369330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330/commits/6233b058d8031497a6d3935424900092f6ee6fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330/commits/d1ef294b483b7a59a63ba7e061975eb0b12f5a4a
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are both equivalent to one another, and we're about to convert the
-IOPty package to become an alias of IOTty. It follows that the IOPty
-package will only be available when `conf.allowAliases = true`.
+The IOPty and IOTty packages refer to the same tarball. Make the former
+an alias of the latter so that we don't have to maintain this package
+twice.
 ---
- pkgs/by-name/co/cope/package.nix | 2 +-
- pkgs/by-name/re/rex/package.nix  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 22 ++--------------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/co/cope/package.nix b/pkgs/by-name/co/cope/package.nix
-index d1aed0b02c5b..4d556f53c0d7 100644
---- a/pkgs/by-name/co/cope/package.nix
-+++ b/pkgs/by-name/co/cope/package.nix
-@@ -19,7 +19,7 @@ perlPackages.buildPerlPackage {
-   buildInputs = with perlPackages; [
-     EnvPath
-     FileShareDir
--    IOPty
-+    IOTty
-     IOStty
-     ListMoreUtils
-     RegexpCommon
-diff --git a/pkgs/by-name/re/rex/package.nix b/pkgs/by-name/re/rex/package.nix
-index 881a30c23f1b..d33789e9f37a 100644
---- a/pkgs/by-name/re/rex/package.nix
-+++ b/pkgs/by-name/re/rex/package.nix
-@@ -70,7 +70,7 @@ perlPackages.buildPerlPackage rec {
-     FileLibMagic
-     HashMerge
-     HTTPMessage
--    IOPty
-+    IOTty
-     IOString
-     JSONMaybeXS
-     LWP
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6bca34e0d224..ed147750e69f 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -17522,26 +17522,6 @@ with self;
+     };
+   };
+ 
+-  IOPty = buildPerlModule {
+-    pname = "IO-Pty";
+-    version = "1.16";
+-    src = fetchurl {
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.16.tar.gz";
+-      hash = "sha256-jxoJwHBzitxpXfkD8uf3QwjdjZkbkUwLw5Cg5gISlN0=";
+-    };
+-    buildPhase = "make";
+-    checkPhase = "make test";
+-    installPhase = "make install";
+-    meta = {
+-      homepage = "https://github.com/toddr/IO-Tty";
+-      description = "Pseudo TTY object class";
+-      license = with lib.licenses; [
+-        artistic1
+-        gpl1Plus
+-      ];
+-    };
+-  };
+-
+   IOPrompt = buildPerlModule {
+     pname = "IO-Prompt";
+     version = "0.997004";
+@@ -17757,6 +17737,7 @@ with self;
+     };
+     doCheck = !stdenv.hostPlatform.isDarwin; # openpty fails in the sandbox
+     meta = {
++      homepage = "https://github.com/toddr/IO-Tty";
+       description = "Low-level allocate a pseudo-Tty, import constants";
+       license = with lib.licenses; [
+         artistic1
+@@ -39330,6 +39311,7 @@ with self;
+   DistZillaPluginNoTabsTests = self.DistZillaPluginTestNoTabs;
+   EmailMIMEModifier = self.EmailMIME;
+   ExtUtilsCommand = self.ExtUtilsMakeMaker;
++  IOPty = self.IOTty;
+   IOSocketInet6 = self.IOSocketINET6;
+   IOstringy = self.IOStringy;
+   libintl_perl = self.libintl-perl;

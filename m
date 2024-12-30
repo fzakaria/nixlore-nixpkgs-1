@@ -1,76 +1,72 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/25] python312Packages.zope-i18nmessageid: 6.1.0 -> 7.0
-Date: Mon, 30 Dec 2024 09:22:42 +0000
-Message-ID: <369331.patch.ec57e55c4706@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/25] python312Packages.zope-interface: 6.4.post2 -> 7.2
+Date: Mon, 30 Dec 2024 09:22:43 +0000
+Message-ID: <369331.patch.dbedf7e8fe6a@nixpkgs.nixlore.dev>
 In-Reply-To: <369331@nixpkgs.nixlore.dev>
 References: <369331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/ec57e55c470688c43ad243b12951886f3bd2f73d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331/commits/dbedf7e8fe6af735abb2d7d0eddefb170fbb0c4c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zopefoundation/zope.i18nmessageid/blob/7.0/CHANGES.rst
+Changelog: https://github.com/zopefoundation/zope.interface/blob/7.2/CHANGES.rst
 ---
- .../zope-i18nmessageid/default.nix            | 29 +++++++++++++------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ .../python-modules/zope-interface/default.nix | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-i18nmessageid/default.nix b/pkgs/development/python-modules/zope-i18nmessageid/default.nix
-index 0d1f93014fc4..ff6c15ac9746 100644
---- a/pkgs/development/python-modules/zope-i18nmessageid/default.nix
-+++ b/pkgs/development/python-modules/zope-i18nmessageid/default.nix
-@@ -1,22 +1,31 @@
+diff --git a/pkgs/development/python-modules/zope-interface/default.nix b/pkgs/development/python-modules/zope-interface/default.nix
+index 830e4291ef4f..3c5f5b0c478f 100644
+--- a/pkgs/development/python-modules/zope-interface/default.nix
++++ b/pkgs/development/python-modules/zope-interface/default.nix
+@@ -1,32 +1,40 @@
  {
    lib,
    buildPythonPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
-+  setuptools,
-   zope-testrunner,
-   unittestCheckHook,
+   setuptools,
+-  zope-event,
  }:
  
  buildPythonPackage rec {
-   pname = "zope-i18nmessageid";
--  version = "6.1.0";
--  format = "setuptools";
-+  version = "7.0";
-+  pyproject = true;
+-  pname = "zope.interface";
+-  version = "6.4.post2";
++  pname = "zope-interface";
++  version = "7.2";
+   pyproject = true;
  
 -  src = fetchPypi {
--    pname = "zope.i18nmessageid";
--    inherit version;
--    hash = "sha256-Rawm/chvq997ePHBvM/B1DctGlSDi7rt2p26dEStiUE=";
+-    inherit pname version;
+-    hash = "sha256-HCB+b239V0mib1pf2WZgLWuCTsANLfhKfpqSTokzZU4=";
 +  src = fetchFromGitHub {
 +    owner = "zopefoundation";
-+    repo = "zope.i18nmessageid";
++    repo = "zope.interface";
 +    tag = version;
-+    hash = "sha256-rdTs1pNMKpPAR2CewXdg1KmI61Sw5r62OobYlJHsUaQ=";
++    hash = "sha256-WrS/YHkEmV1G/Scg0xpyu2uFVWTWnEpajqNDvGioVgc=";
    };
  
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools<74" "setuptools"
++      --replace-fail "setuptools < 74" "setuptools"
 +  '';
 +
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
-     unittestCheckHook
-     zope-testrunner
-@@ -26,11 +35,13 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
  
-   pythonImportsCheck = [ "zope.i18nmessageid" ];
+-  dependencies = [ zope-event ];
++  pythonImportsCheck = [ "zope.interface" ];
+ 
+   doCheck = false; # Circular deps.
  
 -  meta = with lib; {
 +  pythonNamespaces = [ "zope" ];
 +
 +  meta = {
-     homepage = "https://github.com/zopefoundation/zope.i18nmessageid";
-     description = "Message Identifiers for internationalization";
-     changelog = "https://github.com/zopefoundation/zope.i18nmessageid/blob/${version}/CHANGES.rst";
+     changelog = "https://github.com/zopefoundation/zope.interface/blob/${version}/CHANGES.rst";
+     description = "Zope.Interface";
+     homepage = "https://github.com/zopefoundation/zope.interface";
 -    license = licenses.zpl20;
 +    license = lib.licenses.zpl21;
      maintainers = [ ];

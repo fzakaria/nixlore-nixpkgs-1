@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] obs-studio: 30.2.3 -> 31.0.1
-Date: Mon, 30 Dec 2024 02:31:28 +0000
-Message-ID: <369193.c2564964024@nixpkgs.nixlore.dev>
-In-Reply-To: <369193@nixpkgs.nixlore.dev>
-References: <369193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abctl: 0.23.0 -> 0.24.0
+Date: Mon, 30 Dec 2024 02:32:53 +0000
+Message-ID: <369281.r2525114421@nixpkgs.nixlore.dev>
+In-Reply-To: <369281@nixpkgs.nixlore.dev>
+References: <369281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193#issuecomment-2564964024
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369281#pullrequestreview-2525114421
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tested browser sources? For me, trying to add a browser source to the scene freezes the dialog window. Maybe we need to bump cef?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

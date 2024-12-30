@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.weblate-language-data: 2024.16 -> 2025.2
-Date: Mon, 30 Dec 2024 14:32:52 +0000
-Message-ID: <369156.c2565558458@nixpkgs.nixlore.dev>
-In-Reply-To: <369156@nixpkgs.nixlore.dev>
-References: <369156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rdesktop: fix build
+Date: Mon, 30 Dec 2024 14:34:43 +0000
+Message-ID: <369400.merged.1735569283@nixpkgs.nixlore.dev>
+In-Reply-To: <369400@nixpkgs.nixlore.dev>
+References: <369400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369156#issuecomment-2565558458
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369400
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can probably merged as soon as #369307 lands.
+Merged into release-24.11 as d11e29ec4598ca2a09c57923338f573d3be408f4.

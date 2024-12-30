@@ -1,27 +1,25 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/48] treewide/nixos: remove `with lib;` part 9
-Date: Mon, 30 Dec 2024 08:59:35 +0000
-Message-ID: <361257.rc1899390644@nixpkgs.nixlore.dev>
-In-Reply-To: <361257.rc1897828724@nixpkgs.nixlore.dev>
-References: <361257@nixpkgs.nixlore.dev> <361257.rc1897828724@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 13:15:34 +0000
+Message-ID: <361257.rc1899537217@nixpkgs.nixlore.dev>
+In-Reply-To: <361257.rc1899203161@nixpkgs.nixlore.dev>
+References: <361257@nixpkgs.nixlore.dev> <361257.rc1899203161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257#discussion_r1899390644
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257#discussion_r1899537217
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/supplicant.nix b/nixos/modules/services/networking/supplicant.nix
-> @@ -1,42 +1,40 @@
-> [...]
-> +
-> +      ifaceArg = lib.concatStringsSep " -N " (map (i: "-i${i}") (lib.splitString " " iface));
-> +      driverArg = lib.optionalString (suppl.driver != null) "-D${suppl.driver}";
-> +      bridgeArg = lib.optionalString (suppl.bridge!="") "-b${suppl.bridge}";
-> +      confFileArg = lib.optionalString (suppl.configFile.path!=null) "-c${suppl.configFile.path}";
-> +      extraConfFile = pkgs.writeText "supplicant-extra-conf-${lib.replaceStrings [" "] ["-"] iface}" ''
-> +        ${lib.optionalString suppl.userControlled.enable "ctrl_interface=DIR=${suppl.userControlled.socketDir} GROUP=${suppl.userControlled.group}"}
-> +        ${lib.optionalString suppl.configFile.writable "update_config=1"}
+> diff --git a/nixos/modules/services/networking/sslh.nix b/nixos/modules/services/networking/sslh.nix
+> @@ -44,30 +41,30 @@ in
+>        '';
+>      };
+>  
+> -    listenAddresses = mkOption {
+> -      type = with types; coercedTo str singleton (listOf str);
+> +    listenAddresses = lib.mkOption {
+> +      type = with lib.types; coercedTo str lib.singleton (listOf str);
 
-thanks for clarification. I guess i can close this thread.
+`singleton` was there before, so the only change is adding `lib.`

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e1s: 1.0.43 -> 1.0.44
-Date: Mon, 30 Dec 2024 02:21:15 +0000
-Message-ID: <369093.merged.1735525275@nixpkgs.nixlore.dev>
-In-Reply-To: <369093@nixpkgs.nixlore.dev>
-References: <369093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allegro5: 5.2.10.0 -> 5.2.10.1
+Date: Mon, 30 Dec 2024 02:21:42 +0000
+Message-ID: <369082.r2525111460@nixpkgs.nixlore.dev>
+In-Reply-To: <369082@nixpkgs.nixlore.dev>
+References: <369082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369082#pullrequestreview-2525111460
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa920008aa687c95906c5d2fdac714309a1a4bea.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

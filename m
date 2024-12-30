@@ -1,97 +1,47 @@
-From: "Arjun31415" <arjunp0710@gmail.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr: 1.7.20 -> 1.8.6
-Date: Mon, 30 Dec 2024 05:18:18 +0000
-Message-ID: <369304.patch.54a81dd867d7@nixpkgs.nixlore.dev>
-In-Reply-To: <369304@nixpkgs.nixlore.dev>
-References: <369304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] python3Packages.libbs: init at 2.8.0
+Date: Mon, 30 Dec 2024 05:26:43 +0000
+Message-ID: <369305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369304/commits/54a81dd867d7766b7bd8aee7213f3218b448cbf7
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369305
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixed gcc14 build issues
-Got patches from Gentoo repo
----
- pkgs/by-name/ep/epson-escpr/package.nix | 55 +++++++++++++++++++++----
- 1 file changed, 48 insertions(+), 7 deletions(-)
+Add the python library [libbs](https://github.com/binsync/libbs) and its dependencies. Motivation: `libbs` is a dependency of [angr-management](https://github.com/angr/angr-management) and this PR is a spinoff from #360310.
 
-diff --git a/pkgs/by-name/ep/epson-escpr/package.nix b/pkgs/by-name/ep/epson-escpr/package.nix
-index 7300749235fd..5d6882fe04fb 100644
---- a/pkgs/by-name/ep/epson-escpr/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr/package.nix
-@@ -1,7 +1,18 @@
--{ lib, stdenv, fetchurl, cups }:
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  cups,
-+  fetchpatch,
-+  dos2unix,
-+  automake115x,
-+  autoconf,
-+}:
- 
--let version = "1.7.20";
--in stdenv.mkDerivation {
-+let
-+  version = "1.8.6-1";
-+in
-+stdenv.mkDerivation {
-   pname = "epson-escpr";
-   inherit version;
- 
-@@ -12,16 +23,46 @@ in stdenv.mkDerivation {
-     # version.
-     # NOTE: Don't forget to update the webarchive link too!
-     urls = [
--      "https://download3.ebz.epson.net/dsc/f/03/00/13/76/45/5ac2ea8f9cf94a48abd64afd0f967f98c4fc24aa/epson-inkjet-printer-escpr-${version}-1lsb3.2.tar.gz"
-+      "https://download3.ebz.epson.net/dsc/f/03/00/16/21/81/74d098a47c3a616713079c9cd5904b468bb33dea/epson-inkjet-printer-escpr-${version}.tar.gz"
- 
--      "https://web.archive.org/web/https://download3.ebz.epson.net/dsc/f/03/00/13/76/45/5ac2ea8f9cf94a48abd64afd0f967f98c4fc24aa/epson-inkjet-printer-escpr-${version}-1lsb3.2.tar.gz"
-+      "https://web.archive.org/web/https://download3.ebz.epson.net/dsc/f/03/00/16/21/81/74d098a47c3a616713079c9cd5904b468bb33dea/epson-inkjet-printer-escpr-${version}.tar.gz"
-     ];
--    sha256 = "sha256:09rscpm557dgaflylr93wcwmyn6fnvr8nc77abwnq97r6hxwrkhk";
-+    sha256 = "sha256-hVbX4OXPe4y37Szju3uVdXlVdjX4DFSN/A2Emz3eCcQ=";
-   };
-+  # DOS Line Endings in /lib directory and UNIX Line endings in /src directory.
-+  # So convert everything to UNIX style line endings.
-+  # Since the files are modified, autoconf and automake is required
-+  postUnpack = ''
-+    dir=''${src%-*}
-+    cd ''${dir#*-}
-+    local f
-+    for f in $(find ./ -type f || die); do
-+      ${dos2unix}/bin/dos2unix $f
-+    done
-+    cd ..
-+  '';
- 
--  patches = [ ./cups-filter-ppd-dirs.patch ];
-+  patches = [
-+    ./cups-filter-ppd-dirs.patch
-+    (fetchpatch {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/net-print/epson-inkjet-printer-escpr/files/epson-inkjet-printer-escpr-1.8-missing-include.patch";
-+      hash = "sha256-L4WhaxPQnJYyqCH00wiKIlFNMmCEXoGe5d7hJ5TMyEI=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/net-print/epson-inkjet-printer-escpr/files/1.8.6-warnings.patch";
-+      hash = "sha256-wSY0LZv2b+1kF7TfPolt554g79y2Ce6N/JqgjJyd3Ag=";
-+    })
-+  ];
- 
-+  # To suppress error (Stripping trailing CRs from patch; use --binary to disable.)
-+  patchFlags = [
-+    "-p1"
-+  ];
-   buildInputs = [ cups ];
-+  nativeBuildInputs = [
-+    automake115x
-+    autoconf
-+  ];
- 
-   meta = with lib; {
-     homepage = "http://download.ebz.epson.net/dsc/search/01/search/";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369305
+base-commit: ae251c4d7cf05c4b195543d3ad5c3b5234c316d2

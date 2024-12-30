@@ -1,12 +1,12 @@
 From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] tree-sitter: new darwin SDK pattern & improve patches
-Date: Mon, 30 Dec 2024 03:41:25 +0000
-Message-ID: <363303.c2564993705@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 03:42:13 +0000
+Message-ID: <363303.c2564993982@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303#issuecomment-2564993705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303#issuecomment-2564993982
 X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

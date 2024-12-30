@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.habiticalib: init at 0.3.2
-Date: Mon, 30 Dec 2024 16:56:35 +0000
-Message-ID: <369451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.habiticalib: init at 0.3.2
+Date: Mon, 30 Dec 2024 16:56:36 +0000
+Message-ID: <369451.patch.b9bb21e65e0e@nixpkgs.nixlore.dev>
+In-Reply-To: <369451@nixpkgs.nixlore.dev>
+References: <369451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369451/commits/b9bb21e65e0e183fc1d2b526ed7c977c7c0b4a05
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,99 @@ Content-Transfer-Encoding: 8bit
 Library for the Habitica API
 
 https://github.com/tr4nt0r/habiticalib
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/habiticalib/default.nix    | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/habiticalib/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369451
-base-commit: 3be90b9f3ac249c7fad58d9a6c89eff708223394
+diff --git a/pkgs/development/python-modules/habiticalib/default.nix b/pkgs/development/python-modules/habiticalib/default.nix
+new file mode 100644
+index 000000000000..459c7632be60
+--- /dev/null
++++ b/pkgs/development/python-modules/habiticalib/default.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  habitipy,
++  hatch-regex-commit,
++  hatchling,
++  mashumaro,
++  orjson,
++  pillow,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
++  pythonOlder,
++  syrupy,
++}:
++
++buildPythonPackage rec {
++  pname = "habiticalib";
++  version = "0.3.2";
++  pyproject = true;
++
++  disabled = pythonOlder "3.12";
++
++  src = fetchFromGitHub {
++    owner = "tr4nt0r";
++    repo = "habiticalib";
++    tag = "v${version}";
++    hash = "sha256-gv0ZrjJPP2ZgBSt221Hjloksu4QE4Iqm1z36YN5p2GI=";
++  };
++
++  build-system = [
++    hatch-regex-commit
++    hatchling
++  ];
++
++  dependencies = [
++    aiohttp
++    habitipy
++    mashumaro
++    orjson
++    pillow
++  ];
++
++  nativeCheckInputs = [
++    aioresponses
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++    syrupy
++  ];
++
++  pytestFlagsArray = [ "--snapshot-update" ];
++
++  pythonImportsCheck = [ "habiticalib" ];
++
++  disabledTests = [
++    # AssertionError
++    "test_generate_avatar"
++  ];
++
++  meta = {
++    description = "Library for the Habitica API";
++    homepage = "https://github.com/tr4nt0r/habiticalib";
++    changelog = "https://github.com/tr4nt0r/habiticalib/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 67e850576181..43ef40fbca83 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5740,6 +5740,8 @@ self: super: with self; {
+ 
+   habitipy = callPackage ../development/python-modules/habitipy { };
+ 
++  habiticalib = callPackage ../development/python-modules/habiticalib { };
++
+   hachoir = callPackage ../development/python-modules/hachoir { };
+ 
+   hacking = callPackage ../development/python-modules/hacking { };

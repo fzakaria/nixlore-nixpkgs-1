@@ -1,24 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "afermg" <afermg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lz4json: init at 2-unstable-2019-12-29
-Date: Mon, 30 Dec 2024 06:27:47 +0000
-Message-ID: <327009.c2565075892@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 06:36:30 +0000
+Message-ID: <327009.c2565081024@nixpkgs.nixlore.dev>
 In-Reply-To: <327009@nixpkgs.nixlore.dev>
 References: <327009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327009#issuecomment-2565075892
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327009#issuecomment-2565081024
+X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Hello,
 
-Yes, more than one.
+- The only comment not addressed in code or reply is the [license one](https://github.com/NixOS/nixpkgs/pull/327009#discussion_r1837340212). That's my bad, I assumed it was a direct edit. I did get two approvals afterwards, so I do not see where this is coming from. I'll accept the suggestion once it is open once again if that is alright.
+- How is the PR title wrong? It would seem to me straightforward enough.
 
-1. I have the feeling that this PR is no more active, some comments are not addressed since a while.
-2. The PR title is wrong, indicating a lack of interests into merging it.
+I don't think I am able to reopen the PR though, I have not found a way yet.
 
-Feel free to reopen it if you feel I made a too quick move, I'll be glad to get this merged actually.
-
-Move your PR to draft mode if it's not ready yet so we don't review them in the meantime.
+Thanks!

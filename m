@@ -1,22 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: update a few defaults
-Date: Mon, 30 Dec 2024 11:47:43 +0000
-Message-ID: <369242.rc1899490542@nixpkgs.nixlore.dev>
-In-Reply-To: <369242.rc1899204372@nixpkgs.nixlore.dev>
-References: <369242@nixpkgs.nixlore.dev> <369242.rc1899204372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.IOPty: upgrade to 1.20
+Date: Mon, 30 Dec 2024 11:48:34 +0000
+Message-ID: <369330.c2565379273@nixpkgs.nixlore.dev>
+In-Reply-To: <369330@nixpkgs.nixlore.dev>
+References: <369330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369242#discussion_r1899490542
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369330#issuecomment-2565379273
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-> @@ -59,6 +59,7 @@ runTest (
->  
->            services.nextcloud = {
->              enable = true;
-> +            config.dbtype = "sqlite";
+~~It also seems to trigger a mass rebuild, so would need to go into `staging` if that is the case~~
 
-That sounds good to me.
+Edit: Hmm, I think 500-1000 is OK for master?

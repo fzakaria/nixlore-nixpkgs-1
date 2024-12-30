@@ -1,52 +1,36 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "Summer Tea" <zestypurple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pineflash: init at 0.5.5
-Date: Mon, 30 Dec 2024 17:43:55 +0000
-Message-ID: <369458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add acuteaangle
+Date: Mon, 30 Dec 2024 17:43:56 +0000
+Message-ID: <369458.patch.7f1e16d56d08@nixpkgs.nixlore.dev>
+In-Reply-To: <369458@nixpkgs.nixlore.dev>
+References: <369458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369458/commits/7f1e16d56d08b62c14198420f98776df174691a0
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: gh-297715
-Closes: gh-243312
-
-This PR adds [PineFlash](https://github.com/Spagett1/PineFlash), a graphical utility for easily flashing [IronOS](https://github.com/Ralim/IronOS) to [Pinecil](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) soldering irons.
-
-Note: This is my first package submission to nixpkgs, so I would greatly appreciate anyone reviewing or testing this pointing out anything obvious I missed, or any other advice/suggestions :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369458
-base-commit: 20065b3e46b0e9118822a79c2b15a8df1c6d18b6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fe22dbee1134..1b4e9f8e63a1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -529,6 +529,13 @@
+     githubId = 124545;
+     name = "Anthony Cowley";
+   };
++  acuteaangle = {
++    name = "Summer Tea";
++    email = "zestypurple@protonmail.com";
++    github = "acuteaangle";
++    githubId = 79724236;
++    keys = [ { fingerprint = "46C0 9BA8 A20E 5C50 1E1E  0597 0B6D 17F7 2BC4 7F61"; } ];
++  };
+   acuteenvy = {
+     matrix = "@acuteenvy:matrix.org";
+     github = "acuteenvy";

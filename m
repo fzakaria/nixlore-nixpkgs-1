@@ -1,35 +1,35 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.periodiq: 0.12.1 -> 0.13.0
-Date: Mon, 30 Dec 2024 12:49:40 +0000
-Message-ID: <369382.c2565444154@nixpkgs.nixlore.dev>
-In-Reply-To: <369382@nixpkgs.nixlore.dev>
-References: <369382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: pydantic 2.x
+Date: Mon, 30 Dec 2024 12:49:47 +0000
+Message-ID: <369388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369382#issuecomment-2565444154
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369388
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Home Assistant updated to pydantic 2.10.3 https://github.com/home-assistant/core/pull/131963
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This should be included once HA 2025.1.0 is in nixpkgs.
 
-Command: `nixpkgs-review pr 369382`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+All component tests except `lametric` `fronius` `peco` `youtube` `zwave_js` `stream` `home_connect` `sensor` `ollama` pass.
+`lametric`, `peco` will be fixed in HA 2025.1.0.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- fittrackee
-- fittrackee.dist
-- python312Packages.flask-dramatiq
-- python312Packages.flask-dramatiq.dist
-- python312Packages.periodiq
-- python312Packages.periodiq.dist
-- python313Packages.flask-dramatiq
-- python313Packages.flask-dramatiq.dist
-- python313Packages.periodiq
-- python313Packages.periodiq.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369388
+base-commit: e7344062a548594feadbccc661322ed5d079ed92

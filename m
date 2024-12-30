@@ -1,26 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imhex: 1.35.4 -> 1.36.2
-Date: Mon, 30 Dec 2024 08:45:11 +0000
-Message-ID: <369325.c2565181459@nixpkgs.nixlore.dev>
-In-Reply-To: <369325@nixpkgs.nixlore.dev>
-References: <369325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrosion: 0.5 -> 0.5.1
+Date: Mon, 30 Dec 2024 08:45:38 +0000
+Message-ID: <369273.merged.1735548338@nixpkgs.nixlore.dev>
+In-Reply-To: <369273@nixpkgs.nixlore.dev>
+References: <369273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369325#issuecomment-2565181459
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369273
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369325`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- imhex
+Merged into master as 62a2cafd7610707635c13a5625b6faceaa7813bc.

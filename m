@@ -1,54 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolibarr: 20.0.2 -> 20.0.3
-Date: Mon, 30 Dec 2024 02:41:38 +0000
-Message-ID: <369285.patch.4250791eaf25@nixpkgs.nixlore.dev>
-In-Reply-To: <369285@nixpkgs.nixlore.dev>
-References: <369285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: remove unnecessary libpromhttp dependency, fix build
+Date: Mon, 30 Dec 2024 02:44:29 +0000
+Message-ID: <369142.r2525117941@nixpkgs.nixlore.dev>
+In-Reply-To: <369142@nixpkgs.nixlore.dev>
+References: <369142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369285/commits/4250791eaf2576be0aa55d539dec2fc993465c72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369142#pullrequestreview-2525117941
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolibarr/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-index c37380bf178f..7b9f19afd249 100644
---- a/pkgs/by-name/do/dolibarr/package.nix
-+++ b/pkgs/by-name/do/dolibarr/package.nix
-@@ -6,15 +6,15 @@
-   stateDir ? "/var/lib/dolibarr",
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "dolibarr";
--  version = "20.0.2";
-+  version = "20.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
--    tag = version;
--    hash = "sha256-5OEZpBxTYXhO27ea/GBmJI9uDLRDgMNc9ehQ7mvvSrY=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-JqCDFdOkVQb9zH/ZCm7LsQktYDXXaB+0lS3HWqxE3YM=";
-   };
- 
-   dontBuild = true;
-@@ -40,9 +40,9 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Enterprise resource planning (ERP) and customer relationship manager (CRM) server";
--    changelog = "https://github.com/Dolibarr/dolibarr/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Dolibarr/dolibarr/releases/tag/${finalAttrs.version}";
-     homepage = "https://dolibarr.org/";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
-+})
+Hi. Thanks for the fix. Please also remove the `libpromhttp` input from line 9. I remember there being some CI linter step to check for unused args, not sure if it was removed or failed to detect this.

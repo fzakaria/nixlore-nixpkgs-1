@@ -1,56 +1,133 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] imhex: 1.35.4 -> 1.36.2
-Date: Mon, 30 Dec 2024 08:32:05 +0000
-Message-ID: <369325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] imhex: 1.35.4 -> 1.36.2
+Date: Mon, 30 Dec 2024 08:32:06 +0000
+Message-ID: <369325.patch.c3d028bbdded@nixpkgs.nixlore.dev>
+In-Reply-To: <369325@nixpkgs.nixlore.dev>
+References: <369325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369325/commits/c3d028bbdded9ab94cbab21cdc6b2abd143428e8
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-- Update imhex:
-  - Diff: https://github.com/WerWolv/ImHex/compare/v1.35.4...v1.36.2
-  - Changelog: https://github.com/WerWolv/ImHex/releases/tag/v1.36.2
-- Properly detect pattern files by wrapping the executable with `XDG_DATA_DIRS`
-- Small improvements (move `postPatch` and remove `with lib;`)
-
-Supersedes: https://github.com/NixOS/nixpkgs/pull/354906
-Fixes: https://github.com/NixOS/nixpkgs/issues/330271
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/im/imhex/package.nix | 73 ++++++++++++-------------------
+ 1 file changed, 28 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369325
-base-commit: f81b2f6dc90c16b6855ec07da85f88909341203f
+diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+index fb43a5a6b667..d37edf4da0d6 100644
+--- a/pkgs/by-name/im/imhex/package.nix
++++ b/pkgs/by-name/im/imhex/package.nix
+@@ -2,8 +2,6 @@
+   lib,
+   stdenv,
+   cmake,
+-  darwin,
+-  fetchpatch,
+   llvmPackages_17,
+   fetchFromGitHub,
+   mbedtls,
+@@ -30,8 +28,8 @@
+ }:
+ 
+ let
+-  version = "1.35.4";
+-  patterns_version = "1.35.4";
++  version = "1.36.2";
++  patterns_version = "1.36.2";
+ 
+   llvmPackages = llvmPackages_17;
+ 
+@@ -46,7 +44,7 @@ let
+     owner = "WerWolv";
+     repo = "ImHex-Patterns";
+     rev = "ImHex-v${patterns_version}";
+-    hash = "sha256-7ch2KXkbkdRAvo3HyErWcth3kG4bzYvp9I5GZSsb/BQ=";
++    hash = "sha256-MKw9BsOhbaojmQGdl+Wkit/ot5Xsym+AvCTHY2vZHmY=";
+   };
+ 
+ in
+@@ -60,56 +58,41 @@ stdenv'.mkDerivation (finalAttrs: {
+     owner = "WerWolv";
+     repo = "ImHex";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-6QpmFkSMQpGlEzo7BHZn20c+q8CTDUB4yO87wMU5JT4=";
++    hash = "sha256-e7ppx2MdtTPki/Q+1kWswHkFLNRcO0Y8+q9VzpgUoVE=";
+   };
+ 
+-  patches = [
+-    # https://github.com/WerWolv/ImHex/pull/1910
+-    # during https://github.com/NixOS/nixpkgs/pull/330303 it was discovered that ImHex
+-    # would not build on Darwin x86-64
+-    # this temporary patch can be removed when the above PR is merged
+-    (fetchpatch {
+-      url = "https://github.com/WerWolv/ImHex/commit/69624a2661ea44db9fb8b81c3278ef69016ebfcf.patch";
+-      hash = "sha256-LcUCl8Rfz6cbhop2StksuViim2bH4ma3/8tGVKFdAgg=";
+-    })
+-  ];
+ 
+   # Comment out fixup_bundle in PostprocessBundle.cmake as we are not building a standalone application
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace cmake/modules/PostprocessBundle.cmake \
+       --replace-fail "fixup_bundle" "#fixup_bundle"
+   '';
++  strictDeps = true;
+ 
+-  nativeBuildInputs =
+-    [
+-      cmake
+-      llvmPackages.llvm
+-      python3
+-      perl
+-      pkg-config
+-      rsync
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeWrapper ];
++  nativeBuildInputs = [
++    cmake
++    llvmPackages.llvm
++    python3
++    perl
++    pkg-config
++    rsync
++    makeWrapper
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+ 
+-  buildInputs =
+-    [
+-      capstone
+-      curl
+-      dbus
+-      file
+-      fmt
+-      glfw3
+-      gtk3
+-      jansson
+-      libGLU
+-      mbedtls
+-      nlohmann_json
+-      yara
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      darwin.apple_sdk_11_0.frameworks.UniformTypeIdentifiers
+-    ];
++  buildInputs = [
++    capstone
++    curl
++    dbus
++    file
++    fmt
++    glfw3
++    gtk3
++    jansson
++    libGLU
++    mbedtls
++    nlohmann_json
++    yara
++  ];
+ 
+   # autoPatchelfHook only searches for *.so and *.so.*, and won't find *.hexpluglib
+   # however, we will append to RUNPATH ourselves

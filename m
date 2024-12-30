@@ -1,15 +1,15 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2024.04 -> 2024.11
-Date: Mon, 30 Dec 2024 13:50:16 +0000
-Message-ID: <368622.c2565510710@nixpkgs.nixlore.dev>
-In-Reply-To: <368622@nixpkgs.nixlore.dev>
-References: <368622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime-legacy1: init at 24.35.30872.32
+Date: Mon, 30 Dec 2024 13:55:25 +0000
+Message-ID: <368848.c2565516462@nixpkgs.nixlore.dev>
+In-Reply-To: <368848@nixpkgs.nixlore.dev>
+References: <368848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368622#issuecomment-2565510710
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368848#issuecomment-2565516462
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark Thank you for you contribution. I built it and ran koreader on my x86-64 linux laptop. It worked great. Thank you. As for the backport part of your comment, I never backported any nixpkgs package, so I don't know how to do it. Is there any thing I can help?
+Tested and confirmed to be working on Gen9 graphics in a 10th gen i3 (by @fleaz).

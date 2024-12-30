@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.keras: disable failing test
-Date: Mon, 30 Dec 2024 00:54:30 +0000
-Message-ID: <369263.merged.1735520070@nixpkgs.nixlore.dev>
-In-Reply-To: <369263@nixpkgs.nixlore.dev>
-References: <369263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sutils: correct license
+Date: Mon, 30 Dec 2024 00:54:49 +0000
+Message-ID: <369241.r2525093428@nixpkgs.nixlore.dev>
+In-Reply-To: <369241@nixpkgs.nixlore.dev>
+References: <369241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369263
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369241#pullrequestreview-2525093428
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073c239cbecc71ae1580a24e93fa58f3847774af.
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

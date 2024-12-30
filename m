@@ -1,32 +1,30 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/prometheus-pushgateway: remove missing target
-Date: Mon, 30 Dec 2024 10:22:08 +0000
-Message-ID: <369347.patch.fe6c468ecc40@nixpkgs.nixlore.dev>
-In-Reply-To: <369347@nixpkgs.nixlore.dev>
-References: <369347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiocomelit: 0.10.0 -> 0.10.1
+Date: Mon, 30 Dec 2024 10:24:43 +0000
+Message-ID: <369344.c2565290151@nixpkgs.nixlore.dev>
+In-Reply-To: <369344@nixpkgs.nixlore.dev>
+References: <369344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369347/commits/fe6c468ecc4099ad2c100865e0c99fb4e757608a
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369344#issuecomment-2565290151
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-network-online.target isn't wanted by multi-user.target anymore.
----
- nixos/tests/prometheus/pushgateway.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/prometheus/pushgateway.nix b/nixos/tests/prometheus/pushgateway.nix
-index 1b42c965ca50..fb8b6c091aa1 100644
---- a/nixos/tests/prometheus/pushgateway.nix
-+++ b/nixos/tests/prometheus/pushgateway.nix
-@@ -66,8 +66,6 @@ import ../make-test-python.nix (
-         + "jq '.data.result[0].metric.version' | grep '\"${pkgs.prometheus-pushgateway.version}\"'"
-       )
- 
--      client.wait_for_unit("network-online.target")
--
-       # Add a metric and check in Prometheus
-       client.wait_until_succeeds(
-         "echo 'some_metric 3.14' | curl --data-binary @- http://pushgateway:9091/metrics/job/some_job"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369344`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.comelit
+- python312Packages.aiocomelit
+- python312Packages.aiocomelit.dist
+- python313Packages.aiocomelit
+- python313Packages.aiocomelit.dist

@@ -1,28 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
-Date: Mon, 30 Dec 2024 19:48:45 +0000
-Message-ID: <368631.rc1899759077@nixpkgs.nixlore.dev>
-In-Reply-To: <368631.rc1899636461@nixpkgs.nixlore.dev>
-References: <368631@nixpkgs.nixlore.dev> <368631.rc1899636461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.3.0 -> 18.4.0
+Date: Mon, 30 Dec 2024 19:56:48 +0000
+Message-ID: <368682.c2565865017@nixpkgs.nixlore.dev>
+In-Reply-To: <368682@nixpkgs.nixlore.dev>
+References: <368682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#discussion_r1899759077
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368682#issuecomment-2565865017
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
-> @@ -1,63 +1,63 @@
-> [...]
-> +        "x86_64-darwin" = fetchArtifact {
-> +          filename = "Spotube-macos-universal.dmg";
-> +          hash = "sha256-wwIIKY+bmMJZigc2AK/QMg142uvZ+D6LOddzedJM5f8=";
-> +        };
-> +        "aarch64-darwin" = fetchArtifact {
-> +          filename = "Spotube-macos-universal.dmg";
-> +          hash = "sha256-wwIIKY+bmMJZigc2AK/QMg142uvZ+D6LOddzedJM5f8=";
-> +        };
+@adamcstephens are you sure? it's `cargoHash` specifically I'm talking about, not the `fetchFromGitHub` one
 
-`meta` is just metadata, it's not supposed to be directly used by the package itself anywhere.
-I hope that answers your question.
+https://github.com/NixOS/nixpkgs/blob/4ebcf75588254667fce06b1bc31fb3940c9c15e3/pkgs/by-name/at/atuin/package.nix#L23-L27
+
+in my [fork](https://github.com/poopsicles/nixpkgs/blob/atuin/18.4.0/pkgs/by-name/at/atuin/package.nix#L23), the macOS bit is empty, but it builds on my machine because (I assume) it's NixOS
+
+afaik, it's because of #308089 and I mean, I'm sure using `cargoLock` instead would mitigate that, but it's 134KB and #327064 is an issue

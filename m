@@ -1,25 +1,27 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: use tag in src, do not use src in other places
-Date: Mon, 30 Dec 2024 16:47:26 +0000
-Message-ID: <368244.rc1899668798@nixpkgs.nixlore.dev>
-In-Reply-To: <368244.rc1899360519@nixpkgs.nixlore.dev>
-References: <368244@nixpkgs.nixlore.dev> <368244.rc1899360519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-framework: use tag in src, add updater
+Date: Mon, 30 Dec 2024 17:19:19 +0000
+Message-ID: <368237.rc1899686870@nixpkgs.nixlore.dev>
+In-Reply-To: <368237.rc1899355796@nixpkgs.nixlore.dev>
+References: <368237@nixpkgs.nixlore.dev> <368237.rc1899355796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368244#discussion_r1899668798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368237#discussion_r1899686870
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pv/pv-migrate/package.nix b/pkgs/by-name/pv/pv-migrate/package.nix
-> @@ -39,12 +39,12 @@ buildGoModule rec {
->        --zsh <($out/bin/pv-migrate completion zsh)
->    '';
-> 
-> -  meta = with lib; {
-> -    description = "CLI tool to easily migrate Kubernetes persistent volumes";
-> +  meta = {
->      mainProgram = "pv-migrate";
+> diff --git a/pkgs/by-name/co/cook-framework/package.nix b/pkgs/by-name/co/cook-framework/package.nix
+> @@ -11,22 +12,24 @@ buildGoModule rec {
+> [...]
+>    meta = {
+> +    mainProgram = "cook";
+>      description = "Wordlist generator, splitter, merger, finder, saver for security researchers, bug bounty and hackers";
+>      homepage = "https://github.com/glitchedgitz/cook";
+>      changelog = "https://github.com/glitchedgitz/cook/releases/tag/v${version}";
+>      license = lib.licenses.mit;
+> -    mainProgram = "cook";
+>      maintainers = with lib.maintainers; [ tomasajt ];
 
-I did a ripgrep and checked some packages, there is not a standard around that.
+done

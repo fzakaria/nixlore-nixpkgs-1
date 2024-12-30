@@ -1,47 +1,77 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql-workbench: 8.0.38 -> 8.0.40
-Date: Mon, 30 Dec 2024 21:10:41 +0000
-Message-ID: <369489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql-workbench: 8.0.38 -> 8.0.40
+Date: Mon, 30 Dec 2024 21:10:42 +0000
+Message-ID: <369489.patch.d1cd9058fc65@nixpkgs.nixlore.dev>
+In-Reply-To: <369489@nixpkgs.nixlore.dev>
+References: <369489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369489/commits/d1cd9058fc6597e8783ae1013f78c2bb6391306c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Version bump and dependency bump in https://github.com/mysql/mysql-workbench/commit/415543f98235b252d25dd5ec30f620459bfec6c1
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../my/mysql-workbench/dont-search-for-antlr-jar.patch |  2 +-
+ pkgs/by-name/my/mysql-workbench/package.nix            | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369489
-base-commit: 171dfafe3849a8ac5296bed27a27a8f2b569b89d
+diff --git a/pkgs/by-name/my/mysql-workbench/dont-search-for-antlr-jar.patch b/pkgs/by-name/my/mysql-workbench/dont-search-for-antlr-jar.patch
+index 80e4a7620173..2d5c3c648372 100644
+--- a/pkgs/by-name/my/mysql-workbench/dont-search-for-antlr-jar.patch
++++ b/pkgs/by-name/my/mysql-workbench/dont-search-for-antlr-jar.patch
+@@ -6,7 +6,7 @@ index b7320bb..d7169da 100644
+  check_function_exists (strtoimax HAVE_STRTOIMAX)
+  check_function_exists (strtoumax HAVE_STRTOUMAX)
+  
+--set(ANTLR_JAR_FILENAME "antlr-4.11.1-complete.jar")
++-set(ANTLR_JAR_FILENAME "antlr-4.13.2-complete.jar")
+ -get_filename_component(SOURCE_PARENT_DIR ${CMAKE_SOURCE_DIR} DIRECTORY)
+ -set(LINUX_RES_BIN_DIR ${SOURCE_PARENT_DIR}/linux-res/bin)
+ -message("WITH_ANTLR_JAR: ${WITH_ANTLR_JAR}")
+diff --git a/pkgs/by-name/my/mysql-workbench/package.nix b/pkgs/by-name/my/mysql-workbench/package.nix
+index 9828074955f2..d59f60816cea 100644
+--- a/pkgs/by-name/my/mysql-workbench/package.nix
++++ b/pkgs/by-name/my/mysql-workbench/package.nix
+@@ -21,7 +21,7 @@
+   libiodbc,
+   proj,
+ 
+-  antlr4_12,
++  antlr4_13,
+   gtkmm3,
+   libxml2,
+   libmysqlconnectorcpp,
+@@ -52,11 +52,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mysql-workbench";
+-  version = "8.0.38";
++  version = "8.0.40";
+ 
+   src = fetchurl {
+     url = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community-${finalAttrs.version}-src.tar.gz";
+-    hash = "sha256-W2RsA2hIRUaNRK0Q5pN1YODbEiw6HE3cfeisPdUcYPY=";
++    hash = "sha256-/CrjHgZ3IFFvUB1IxeURme8Z6BoZx0b03MWk8QCe0Sg=";
+   };
+ 
+   patches = [
+@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    antlr4_12.runtime.cpp
++    antlr4_13.runtime.cpp
+     gtkmm3
+     (libxml2.override { enableHttp = true; })
+     libmysqlconnectorcpp
+@@ -141,7 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeFeature "MySQL_CONFIG_PATH" (lib.getExe' mysql "mysql_config"))
+     (lib.cmakeFeature "IODBC_CONFIG_PATH" (lib.getExe' libiodbc "iodbc-config"))
+-    (lib.cmakeFeature "ANTLR_JAR_PATH" "${antlr4_12.jarLocation}")
++    (lib.cmakeFeature "ANTLR_JAR_PATH" "${antlr4_13.jarLocation}")
+     # mysql-workbench 8.0.21 depends on libmysqlconnectorcpp 1.1.8.
+     # Newer versions of connector still provide the legacy library when enabled
+     # but the headers are in a different location.

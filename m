@@ -1,34 +1,17 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zcfan: add luftmensch-luftmensch to maintainers
-Date: Mon, 30 Dec 2024 08:33:06 +0000
-Message-ID: <369327.patch.b74ffd6cbcd9@nixpkgs.nixlore.dev>
-In-Reply-To: <369327@nixpkgs.nixlore.dev>
-References: <369327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.smtcoq: don't build currently-broken specific veriT
+Date: Mon, 30 Dec 2024 08:40:12 +0000
+Message-ID: <369217.c2565177069@nixpkgs.nixlore.dev>
+In-Reply-To: <369217@nixpkgs.nixlore.dev>
+References: <369217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369327/commits/b74ffd6cbcd9edb92149277f436dd021749b8b9a
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369217#issuecomment-2565177069
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zc/zcfan/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@vbgl CI green both here and on https://github.com/coq-community/coq-nix-toolbox/pull/307
 
-diff --git a/pkgs/by-name/zc/zcfan/package.nix b/pkgs/by-name/zc/zcfan/package.nix
-index cfc0efac7554..d661199e9a8f 100644
---- a/pkgs/by-name/zc/zcfan/package.nix
-+++ b/pkgs/by-name/zc/zcfan/package.nix
-@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/cdown/zcfan";
-     changelog = "https://github.com/cdown/zcfan/tags/${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ kashw2 ];
-+    maintainers = with lib.maintainers; [
-+      luftmensch-luftmensch
-+      kashw2
-+    ];
-     platforms = lib.platforms.linux;
-   };
- })
+As a longer term solution, we'll probably need an update of https://www.lri.fr/~keller/Documents-recherche/Smtcoq/veriT9f48a98.tar.gz (FWIW `nix-build -A veriT` perfectly works on master, cc @ckeller )

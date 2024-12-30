@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gatus: 5.14.0 -> 5.15.0
-Date: Mon, 30 Dec 2024 17:24:13 +0000
-Message-ID: <369457.patch.22a3cd5735eb@nixpkgs.nixlore.dev>
-In-Reply-To: <369457@nixpkgs.nixlore.dev>
-References: <369457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-appconfiguration: fix typo
+Date: Mon, 30 Dec 2024 17:28:00 +0000
+Message-ID: <369429.c2565743259@nixpkgs.nixlore.dev>
+In-Reply-To: <369429@nixpkgs.nixlore.dev>
+References: <369429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369457/commits/22a3cd5735eb99cf0fb7ad8395b2dee3f7cfb124
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369429#issuecomment-2565743259
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gatus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ga/gatus/package.nix b/pkgs/by-name/ga/gatus/package.nix
-index b069e8f46638..1f28d30a323d 100644
---- a/pkgs/by-name/ga/gatus/package.nix
-+++ b/pkgs/by-name/ga/gatus/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gatus";
--  version = "5.14.0";
-+  version = "5.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "TwiN";
-     repo = "gatus";
-     rev = "v${version}";
--    hash = "sha256-WYD456l1XdyqhBzsMvruvn24DYspCYt9m7rzqd3dSK4=";
-+    hash = "sha256-etML4syyN1fEFewWk0L0p76TTeCMwFG4ifZKPS18CTc=";
-   };
- 
--  vendorHash = "sha256-UeKQwqDHj1DFjlnGAl8asW7OpmClGi9aB/IbMzR9WvU=";
-+  vendorHash = "sha256-o6G4XLgEHI+ey/49+H+F9zTBq6L2shjkrJNnDLYFM+Q=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369429`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- azure-cli
+- python312Packages.azure-appconfiguration
+- python313Packages.azure-appconfiguration
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- azure-cli
+- python312Packages.azure-appconfiguration
+- python313Packages.azure-appconfiguration
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- azure-cli
+- python312Packages.azure-appconfiguration
+- python313Packages.azure-appconfiguration
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- azure-cli
+- python312Packages.azure-appconfiguration
+- python313Packages.azure-appconfiguration

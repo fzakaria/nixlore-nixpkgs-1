@@ -1,28 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 0.3.1 -> 1.7.4
-Date: Tue, 31 Dec 2024 13:59:57 +0000
-Message-ID: <369640.c2566476833@nixpkgs.nixlore.dev>
-In-Reply-To: <369640@nixpkgs.nixlore.dev>
-References: <369640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intentrace: 0.4.1 -> 0.4.2
+Date: Tue, 31 Dec 2024 14:00:28 +0000
+Message-ID: <369676.r2526494482@nixpkgs.nixlore.dev>
+In-Reply-To: <369676@nixpkgs.nixlore.dev>
+References: <369676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369640#issuecomment-2566476833
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369676#pullrequestreview-2526494482
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+works for me on x86_64-linux
 
-Command: `nixpkgs-review pr 369640`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- helmsman
-- mise
-- usage
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,55 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pybugz: migrate from python312Packages.bugz
-Date: Tue, 31 Dec 2024 02:32:09 +0000
-Message-ID: <369439.c2566082086@nixpkgs.nixlore.dev>
-In-Reply-To: <369439@nixpkgs.nixlore.dev>
-References: <369439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/52] treewide/nixos: remove `with lib;` part 10
+Date: Tue, 31 Dec 2024 02:34:50 +0000
+Message-ID: <369233.rc1899886042@nixpkgs.nixlore.dev>
+In-Reply-To: <369233.patch.d9297314fe78@nixpkgs.nixlore.dev>
+References: <369233@nixpkgs.nixlore.dev> <369233.patch.d9297314fe78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369439#issuecomment-2566082086
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233#discussion_r1899886042
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+> @@ -5,10 +5,7 @@
+>    pkgs,
+>    ...
+>  }:
+> -
+>  with builtins;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369439`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- efitools <https://gist.github.com/natsukium/f09c5d2c58b908bccdbf4689411f26bf>
-
-  :white_check_mark: 1 package built:
-
-- pybugz
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- efitools <https://gist.github.com/natsukium/09a8ed9ad8dd3485dce380fb2bff9f7f>
-
-  :white_check_mark: 1 package built:
-
-- pybugz
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pybugz
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pybugz
+Maybe that should be removed too. Out of scope but can be an extra mile.

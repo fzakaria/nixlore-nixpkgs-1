@@ -1,15 +1,18 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simple64: 2024.11.1 -> 2024.12.1; simple64-netplay-server: 2024.10.1 -> 2024.12.2
-Date: Tue, 31 Dec 2024 21:46:43 +0000
-Message-ID: <368988.merged.1735681603@nixpkgs.nixlore.dev>
-In-Reply-To: <368988@nixpkgs.nixlore.dev>
-References: <368988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/build: init
+Date: Tue, 31 Dec 2024 21:54:00 +0000
+Message-ID: <368690.c2566726503@nixpkgs.nixlore.dev>
+In-Reply-To: <368690@nixpkgs.nixlore.dev>
+References: <368690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368988
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368690#issuecomment-2566726503
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb81ab89ca59cc5c3b1dc39724e93a93c9a857c6.
+I did some experiments to run the CI in the github fork instead of the NixOS org.
+Problem is reporting though: https://github.com/Mic92/nixpkgs/blob/main/.github/workflows/build.yml
+
+Otherwise I would also agree that we shouldn't run this in the nixpkgs org since those rebuilds could easily block evaluation runs.

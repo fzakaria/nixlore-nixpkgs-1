@@ -1,27 +1,19 @@
-From: "UnsolvedCypher" <UnsolvedCypher@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Tue, 31 Dec 2024 04:01:49 +0000
-Message-ID: <367229.rc1899904291@nixpkgs.nixlore.dev>
-In-Reply-To: <367229.rc1899874332@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev> <367229.rc1899874332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overturemaps: 0.11.0 -> 0.12.0
+Date: Tue, 31 Dec 2024 04:42:07 +0000
+Message-ID: <367308.r2526158623@nixpkgs.nixlore.dev>
+In-Reply-To: <367308@nixpkgs.nixlore.dev>
+References: <367308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1899904291
-X-GitHub-Login: UnsolvedCypher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367308#pullrequestreview-2526158623
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -1,24 +1,31 @@
-> [...]
-> +  ninja,
->    getent,
->    libiconv,
->    pcre2,
-> +  pkg-config,
-> +  sphinx,
->    gettext,
->    ncurses,
+Approved.
 
-Good catch, thanks!
+LGTM
+
+Reviewed-by: crimeminister <crimeminister@users.noreply.github.com>

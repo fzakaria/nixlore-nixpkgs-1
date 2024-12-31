@@ -1,77 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mathjiajia" <mathjiajia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildHomeAssistantComponent: fix output dirname with manifest in repo root
-Date: Tue, 31 Dec 2024 15:25:22 +0000
-Message-ID: <369696.c2566534392@nixpkgs.nixlore.dev>
-In-Reply-To: <369696@nixpkgs.nixlore.dev>
-References: <369696@nixpkgs.nixlore.dev>
+Subject: Package request: macaulay2
+Date: Tue, 31 Dec 2024 15:26:56 +0000
+Message-ID: <369701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369696#issuecomment-2566534392
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369701
+X-GitHub-Login: mathjiajia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
+Macaulay2 is a software system devoted to supporting research in [algebraic geometry](https://en.wikipedia.org/wiki/Algebraic_geometry) and [commutative algebra](https://en.wikipedia.org/wiki/Commutative_algebra), whose creation has been [funded](https://macaulay2.com/Funding/) by the National Science Foundation since 1992.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Metadata
 
-Command: `nixpkgs-review pr 369696`
+* homepage URL: https://macaulay2.com
+* source URL: https://github.com/Macaulay2/M2
+* license: gpl3
+* platforms: unix, linux, darwin, ...
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Note for maintainers: Please tag this issue in your PR.
 
-- home-assistant-custom-components.dirigera_platform
+---
 
-  :white_check_mark: 48 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- home-assistant-custom-components.adaptive_lighting
-- home-assistant-custom-components.alarmo
-- home-assistant-custom-components.auth-header
-- home-assistant-custom-components.average
-- home-assistant-custom-components.awtrix
-- home-assistant-custom-components.better_thermostat
-- home-assistant-custom-components.bodymiscale
-- home-assistant-custom-components.climate_group
-- home-assistant-custom-components.daikin_onecta
-- home-assistant-custom-components.dwd
-- home-assistant-custom-components.elevenlabs_tts
-- home-assistant-custom-components.emporia_vue
-- home-assistant-custom-components.epex_spot
-- home-assistant-custom-components.frigate
-- home-assistant-custom-components.garmin_connect
-- home-assistant-custom-components.govee-lan
-- home-assistant-custom-components.gpio
-- home-assistant-custom-components.homematicip_local
-- home-assistant-custom-components.indego
-- home-assistant-custom-components.local_luftdaten
-- home-assistant-custom-components.localtuya
-- home-assistant-custom-components.mass
-- home-assistant-custom-components.midea-air-appliances-lan
-- home-assistant-custom-components.midea_ac
-- home-assistant-custom-components.midea_ac_lan
-- home-assistant-custom-components.miele
-- home-assistant-custom-components.moonraker
-- home-assistant-custom-components.nest_protect
-- home-assistant-custom-components.ntfy
-- home-assistant-custom-components.omnik_inverter
-- home-assistant-custom-components.philips_airpurifier_coap
-- home-assistant-custom-components.prometheus_sensor
-- home-assistant-custom-components.samsungtv-smart
-- home-assistant-custom-components.sensi
-- home-assistant-custom-components.smartir
-- home-assistant-custom-components.smartthinq-sensors
-- home-assistant-custom-components.solax_modbus
-- home-assistant-custom-components.solis-sensor
-- home-assistant-custom-components.somweb
-- home-assistant-custom-components.spook
-- home-assistant-custom-components.systemair
-- home-assistant-custom-components.tuya_local
-- home-assistant-custom-components.volkswagen_we_connect_id
-- home-assistant-custom-components.volkswagencarnet
-- home-assistant-custom-components.waste_collection_schedule
-- home-assistant-custom-components.xiaomi_gateway3
-- home-assistant-custom-components.xiaomi_miot
-- home-assistant-custom-components.yassi
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369701

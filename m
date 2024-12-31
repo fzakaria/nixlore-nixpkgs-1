@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.stable: use 'production'
-Date: Tue, 31 Dec 2024 12:09:58 +0000
-Message-ID: <365711.merged.1735646998@nixpkgs.nixlore.dev>
-In-Reply-To: <365711@nixpkgs.nixlore.dev>
-References: <365711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.11.2 -> 4.11.3
+Date: Tue, 31 Dec 2024 13:14:43 +0000
+Message-ID: <365734.c2566446894@nixpkgs.nixlore.dev>
+In-Reply-To: <365734@nixpkgs.nixlore.dev>
+References: <365734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365711
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365734#issuecomment-2566446894
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dcdae9d406614801d0cb8687c1bc5e71fb7a4a5.
+Closed by #367022.

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6.qtdeclarative: re-enable qml caching
-Date: Tue, 31 Dec 2024 11:31:33 +0000
-Message-ID: <339706.merged.1735644693@nixpkgs.nixlore.dev>
-In-Reply-To: <339706@nixpkgs.nixlore.dev>
-References: <339706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib25519: add update script
+Date: Tue, 31 Dec 2024 14:32:16 +0000
+Message-ID: <339581.closed.1735655536@nixpkgs.nixlore.dev>
+In-Reply-To: <339581@nixpkgs.nixlore.dev>
+References: <339581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339706
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339581
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5cb61b863e64fa0eef3badf4e4b260644031abe4.
+Closed without merging.

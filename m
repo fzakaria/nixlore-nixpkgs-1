@@ -1,34 +1,53 @@
-From: "Arne Keller" <2012gdwu+github@posteo.de>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python312Packages.eventlet: disable flaky test
-Date: Tue, 31 Dec 2024 14:36:58 +0000
-Message-ID: <369690.patch.3198e0356ba1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_nixos/lib/test-driver:_fix_linting_after_compat?= =?utf-8?q?ibility_clean=E2=80=90up?=
+Date: Tue, 31 Dec 2024 14:36:59 +0000
+Message-ID: <369690.patch.e7e3dd276d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <369690@nixpkgs.nixlore.dev>
 References: <369690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/3198e0356ba1778e2f971affd12d0721673977f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/e7e3dd276d7ba2669627afc54cbc74d2facde888
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/356996
+The previous commit removed the handling of `dict` arguments, but
+didn’t adjust the type, leading to the following type-checking error:
 
-(cherry picked from commit 94a4343fe4dfb353b17f36992233d55049d65e9a)
+    test_driver/driver.py:216: error: Argument 1 to "NixStartScript" has incompatible type "str | dict[Any, Any]"; expected "str"  [arg-type]
+
+It also left an unused import that Ruff is unhappy about:
+
+    build/lib/test_driver/driver.py:11:22: F401 [*] `colorama.Fore` imported but unused
+    …
+    build/lib/test_driver/driver.py:11:28: F401 [*] `colorama.Style` imported but unused
+
+Fixes: 71306e6b36657f3987214611ec863a891334bf5a
+(cherry picked from commit d490680530a81f77bdd248cbc99aa4878d6d97c7)
 ---
- pkgs/development/python-modules/eventlet/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/lib/test-driver/test_driver/driver.py | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index 88bb8a599aba..6c8c263c8f38 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -63,6 +63,8 @@ buildPythonPackage rec {
-     # Tests requires network access
-     "test_getaddrinfo"
-     "test_hosts_no_network"
-+    # flaky test, depends on builder performance
-+    "test_server_connection_timeout_exception"
-   ];
+diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
+index 50d299788eda..5813966d84d6 100644
+--- a/nixos/lib/test-driver/test_driver/driver.py
++++ b/nixos/lib/test-driver/test_driver/driver.py
+@@ -7,8 +7,6 @@ from contextlib import contextmanager
+ from pathlib import Path
+ from typing import Any, Callable, ContextManager, Dict, Iterator, List, Optional, Union
  
-   pythonImportsCheck = [ "eventlet" ];
+-from colorama import Fore, Style
+-
+ from test_driver.logger import AbstractLogger
+ from test_driver.machine import Machine, NixStartScript, retry
+ from test_driver.polling_condition import PollingCondition
+@@ -205,7 +203,7 @@ class Driver:
+ 
+     def create_machine(
+         self,
+-        start_command: str | dict,
++        start_command: str,
+         *,
+         name: Optional[str] = None,
+         keep_vm_state: bool = False,

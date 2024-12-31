@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.ansible-compat: 24.9.1 -> 24.10.0
-Date: Tue, 31 Dec 2024 13:31:31 +0000
-Message-ID: <369664.c2566458035@nixpkgs.nixlore.dev>
-In-Reply-To: <369664@nixpkgs.nixlore.dev>
-References: <369664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.onvif-zeep-async: 3.1.12 -> 3.1.13
+Date: Tue, 31 Dec 2024 13:31:43 +0000
+Message-ID: <369644.c2566458175@nixpkgs.nixlore.dev>
+In-Reply-To: <369644@nixpkgs.nixlore.dev>
+References: <369644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369664#issuecomment-2566458035
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369644#issuecomment-2566458175
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,74 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369664`
+Command: `nixpkgs-review pr 369644`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- ansible-navigator
-- ansible-navigator.dist
+- gnuk
 
-  :white_check_mark: 8 packages built:
+  :x: 3 packages failed to build:
 
-- ansible-lint
-- ansible-lint.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
+- newlib
+- newlib-nano
+- spike
 
----
-### `aarch64-linux`
+  :white_check_mark: 9 packages built:
 
-  :x: 2 packages failed to build:
-
-- ansible-navigator
-- ansible-navigator.dist
-
-  :white_check_mark: 8 packages built:
-
-- ansible-lint
-- ansible-lint.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
+- armTrustedFirmwareTools
+- fusee-launcher
+- home-assistant-component-tests.onvif
+- pam_ldap
+- prowlarr
+- python312Packages.onvif-zeep-async
+- python312Packages.onvif-zeep-async.dist
+- python313Packages.onvif-zeep-async
+- python313Packages.onvif-zeep-async.dist

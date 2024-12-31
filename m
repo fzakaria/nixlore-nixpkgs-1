@@ -1,15 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf_data_converter: update fixed derivation hash.
-Date: Tue, 31 Dec 2024 09:03:39 +0000
-Message-ID: <367215.closed.1735635819@nixpkgs.nixlore.dev>
-In-Reply-To: <367215@nixpkgs.nixlore.dev>
-References: <367215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overturemaps: 0.11.0 -> 0.12.0
+Date: Tue, 31 Dec 2024 10:15:33 +0000
+Message-ID: <367308.merged.1735640133@nixpkgs.nixlore.dev>
+In-Reply-To: <367308@nixpkgs.nixlore.dev>
+References: <367308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367215
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367308
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 13dc6174b1cb3b47c663dc9fc4b3e42d80a7b80f.

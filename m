@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "urocylus" <urocylus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taproot-assets: 0.4.1 -> 0.5.0
-Date: Tue, 31 Dec 2024 22:41:56 +0000
-Message-ID: <366848.merged.1735684916@nixpkgs.nixlore.dev>
-In-Reply-To: <366848@nixpkgs.nixlore.dev>
-References: <366848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] synergy: drop
+Date: Tue, 31 Dec 2024 22:46:42 +0000
+Message-ID: <366863.c2566741958@nixpkgs.nixlore.dev>
+In-Reply-To: <366863@nixpkgs.nixlore.dev>
+References: <366863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366848
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366863#issuecomment-2566741958
+X-GitHub-Login: urocylus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe04aaa77ab6e22e3aaa3169d844f2b1e46194b9.
+what happened here?

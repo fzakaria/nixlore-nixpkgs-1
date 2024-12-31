@@ -1,26 +1,37 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subtitleedit: 4.0.8 -> 4.0.10
-Date: Tue, 31 Dec 2024 23:12:35 +0000
-Message-ID: <367179.c2566748335@nixpkgs.nixlore.dev>
-In-Reply-To: <367179@nixpkgs.nixlore.dev>
-References: <367179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prusa-slicer: 2.8.0 -> 2.9.0
+Date: Tue, 31 Dec 2024 23:36:31 +0000
+Message-ID: <367376.c2566753746@nixpkgs.nixlore.dev>
+In-Reply-To: <367376@nixpkgs.nixlore.dev>
+References: <367376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367179#issuecomment-2566748335
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367376#issuecomment-2566753746
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+...oh, that's odd. I'm now seeing a build failure as well, which looks like the same build failure as @cbat98 saw. I was building at the tip of my branch, but it looks like the build is broken by something else that's changed since I branched off...
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 367179`
+Command: `nixpkgs-review`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- subtitleedit
+- prusa-slicer
+- prusa-slicer.debug
+
+  :white_check_mark: 5 packages built:
+
+- opencascade-occt_7_6_1
+- super-slicer (super-slicer-latest)
+- super-slicer-beta
+- super-slicer-beta.debug
+- super-slicer.debug (super-slicer-latest.debug)

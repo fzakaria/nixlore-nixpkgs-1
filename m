@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-dash: 4.8.0 -> 4.8.1
-Date: Tue, 31 Dec 2024 02:01:34 +0000
-Message-ID: <369553.patch.ad8fd7ea8066@nixpkgs.nixlore.dev>
-In-Reply-To: <369553@nixpkgs.nixlore.dev>
-References: <369553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
+Date: Tue, 31 Dec 2024 02:03:42 +0000
+Message-ID: <369540.rc1899880088@nixpkgs.nixlore.dev>
+In-Reply-To: <369540@nixpkgs.nixlore.dev>
+References: <369540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369553/commits/ad8fd7ea806643d5bd0072150f226e4541d53138
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r1899880088
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-dash/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sa/satdump/cmake-fix.patch b/pkgs/by-name/sa/satdump/cmake-fix.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +index 46070104..e7aa5a5a 100644
+> +--- a/src-core/CMakeLists.txt
+> ++++ b/src-core/CMakeLists.txt
+> +@@ -34,7 +34,7 @@ if(MSVC OR BUILD_MSVC)
+> +     target_compile_definitions(satdump_core PUBLIC LIBRARIES_PATH="./")
+> + else()
+> +     target_compile_definitions(satdump_core PUBLIC RESOURCES_PATH="${CMAKE_INSTALL_PREFIX}/share/satdump/")
+> +-    target_compile_definitions(satdump_core PUBLIC LIBRARIES_PATH="${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/satdump/")
 
-diff --git a/pkgs/by-name/gh/gh-dash/package.nix b/pkgs/by-name/gh/gh-dash/package.nix
-index 1a267b1ad1bc..4df061439ad3 100644
---- a/pkgs/by-name/gh/gh-dash/package.nix
-+++ b/pkgs/by-name/gh/gh-dash/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "gh-dash";
--  version = "4.8.0";
-+  version = "4.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "gh-dash";
-     rev = "v${version}";
--    hash = "sha256-0LiuEhp1caTdROBvkqEpI80y3s5zW3jIUTEKtY2OD0o=";
-+    hash = "sha256-d6wAyn6Vj4pWnPUmYodSm+SQtBf3EU1vVSCUnfiXRas=";
-   };
- 
-   vendorHash = "sha256-lqmz+6Cr9U5IBoJ5OeSN6HKY/nKSAmszfvifzbxG7NE=";
+Did you try to upstream this patch?

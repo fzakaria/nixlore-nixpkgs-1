@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 4367 -> 4397
-Date: Tue, 31 Dec 2024 20:35:27 +0000
-Message-ID: <369287.r2526693883@nixpkgs.nixlore.dev>
-In-Reply-To: <369287@nixpkgs.nixlore.dev>
-References: <369287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: move package to by-name directory
+Date: Tue, 31 Dec 2024 20:37:03 +0000
+Message-ID: <369466.c2566701215@nixpkgs.nixlore.dev>
+In-Reply-To: <369466@nixpkgs.nixlore.dev>
+References: <369466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369287#pullrequestreview-2526693883
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369466#issuecomment-2566701215
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Yes, this part of the code should not be needed
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Great, thank you! I removed the entry! Builds still under Linux.

@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.prboom: 0-unstable-2024-10-21 -> 0-unstable-2024-12-27
-Date: Tue, 31 Dec 2024 18:14:49 +0000
-Message-ID: <369733.patch.98052b720217@nixpkgs.nixlore.dev>
-In-Reply-To: <369733@nixpkgs.nixlore.dev>
-References: <369733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] nixos/doc: update the status of Intel Graphics
+Date: Tue, 31 Dec 2024 18:15:05 +0000
+Message-ID: <369734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369733/commits/98052b7202179c21cca4e2fd237955ce8611a2fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/prboom.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #365448.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/prboom.nix b/pkgs/applications/emulators/libretro/cores/prboom.nix
-index 64d4e28d286f..30bc6ad2f30a 100644
---- a/pkgs/applications/emulators/libretro/cores/prboom.nix
-+++ b/pkgs/applications/emulators/libretro/cores/prboom.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "prboom";
--  version = "0-unstable-2024-10-21";
-+  version = "0-unstable-2024-12-27";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-prboom";
--    rev = "d25ccfb9739069824d8fff99e3ae78a58a09df01";
--    hash = "sha256-IaMreS2MSkFdZ3Jff2FOZBvKIIa4KIkp41LIg3PLl44=";
-+    rev = "b3e5f8b2e8855f9c6fc7ff7a0036e4e61379177d";
-+    hash = "sha256-FtPn54s/QUu8fjeUBaAQMZ6EWAixV+gawuCv2eM+qrs=";
-   };
- 
-   makefile = "Makefile";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369734
+base-commit: 238e34fd57541a550575c8afea93f018b17c57c1

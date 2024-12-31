@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paper-age: 1.3.3 -> 1.3.4
-Date: Tue, 31 Dec 2024 13:31:52 +0000
-Message-ID: <368127.merged.1735651912@nixpkgs.nixlore.dev>
-In-Reply-To: <368127@nixpkgs.nixlore.dev>
-References: <368127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradm: 3.1-202102241600 -> 3.1-202111052217
+Date: Tue, 31 Dec 2024 14:28:41 +0000
+Message-ID: <368103.r2526512515@nixpkgs.nixlore.dev>
+In-Reply-To: <368103@nixpkgs.nixlore.dev>
+References: <368103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368127
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368103#pullrequestreview-2526512515
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38f20af13a156721a7a2d68a3cd59635ad1e11a1.
+Approved.
+
+Reviewed-by: joachifm <joachifm@users.noreply.github.com>

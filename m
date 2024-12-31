@@ -1,174 +1,62 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgal_4: drop
-Date: Tue, 31 Dec 2024 19:49:29 +0000
-Message-ID: <369761.patch.4e22b5fc6bca@nixpkgs.nixlore.dev>
-In-Reply-To: <369761@nixpkgs.nixlore.dev>
-References: <369761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-web: escape JSON string
+Date: Tue, 31 Dec 2024 19:49:44 +0000
+Message-ID: <369762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369761/commits/4e22b5fc6bca2b55126fd97842d7947814050ae8
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369762
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cgal_4 has no consumers in nixpkgs, last update was 2020-02-25 and has
-since been replaced by cgal 5. remove it from nixpkgs
----
- .../science/misc/gplates/default.nix          |  6 +-
- pkgs/by-name/op/openscad-unstable/package.nix |  4 +-
- pkgs/development/libraries/CGAL/4.nix         | 61 -------------------
- pkgs/top-level/aliases.nix                    |  2 +
- pkgs/top-level/all-packages.nix               |  5 +-
- 5 files changed, 8 insertions(+), 70 deletions(-)
- delete mode 100644 pkgs/development/libraries/CGAL/4.nix
+Previously, if any part of the configuration (either key or value) contained a single quote ('), the build would fail.
 
-diff --git a/pkgs/applications/science/misc/gplates/default.nix b/pkgs/applications/science/misc/gplates/default.nix
-index 33468a311162..2c49536d993d 100644
---- a/pkgs/applications/science/misc/gplates/default.nix
-+++ b/pkgs/applications/science/misc/gplates/default.nix
-@@ -7,7 +7,7 @@
-   doxygen,
-   graphviz,
-   boost,
--  cgal_5,
-+  cgal,
-   gdal,
-   glew,
-   gmp,
-@@ -32,7 +32,7 @@ let
-     enablePython = true;
-     inherit python;
-   };
--  cgal = cgal_5.override {
-+  cgal' = cgal.override {
-     boost = boost';
-   };
- in
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     boost'
--    cgal
-+    cgal'
-     gdal
-     glew
-     gmp
-diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-index 498198473291..d9c612e39ba4 100644
---- a/pkgs/by-name/op/openscad-unstable/package.nix
-+++ b/pkgs/by-name/op/openscad-unstable/package.nix
-@@ -9,7 +9,7 @@
-   bison,
-   boost,
-   cairo,
--  cgal_5,
-+  cgal,
-   clipper2,
-   double-conversion,
-   eigen,
-@@ -83,7 +83,7 @@ clangStdenv.mkDerivation rec {
-       mimalloc
-       boost
-       cairo
--      cgal_5
-+      cgal
-       double-conversion
-       eigen
-       fontconfig
-diff --git a/pkgs/development/libraries/CGAL/4.nix b/pkgs/development/libraries/CGAL/4.nix
-deleted file mode 100644
-index 5d6ca6e89fbe..000000000000
---- a/pkgs/development/libraries/CGAL/4.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  fetchpatch,
--  cmake,
--  boost,
--  gmp,
--  mpfr,
--}:
--
--stdenv.mkDerivation rec {
--  version = "4.14.3";
--  pname = "cgal";
--
--  src = fetchurl {
--    url = "https://github.com/CGAL/cgal/releases/download/releases%2FCGAL-${version}/CGAL-${version}.tar.xz";
--    hash = "sha256-W6/nq+hDW+yhehCCBi02M2jsHj8NZYG7DaiwEPs4n+Q=";
--  };
--
--  patches = [
--    ./cgal_path.patch
--
--    # Pull upstream fix for c++17 (gcc-12):
--    #  https://github.com/CGAL/cgal/pull/6109
--    (fetchpatch {
--      name = "gcc-12-prereq.patch";
--      url = "https://github.com/CGAL/cgal/commit/4581f1b7a8e97d1a136830e64b77cdae3546c4bf.patch";
--      relative = "CGAL_Core"; # Upstream slightly reordered directory structure since.
--      sha256 = "sha256-4+7mzGSBwAv5RHBQPAecPPKNN/LQBgvYq5mq+fHAteo=";
--    })
--    (fetchpatch {
--      name = "gcc-12.patch";
--      url = "https://github.com/CGAL/cgal/commit/6680a6e6f994b2c5b9f068eb3014d12ee1134d53.patch";
--      relative = "CGAL_Core"; # Upstream slightly reordered directory structure since.
--      sha256 = "sha256-8kxJDT47jXI9kQNFI/ARWl9JBNS4AfU57/D0tYlgW0M=";
--    })
--  ];
--
--  # note: optional component libCGAL_ImageIO would need zlib and opengl;
--  #   there are also libCGAL_Qt{3,4} omitted ATM
--  buildInputs = [
--    boost
--    gmp
--    mpfr
--  ];
--  nativeBuildInputs = [ cmake ];
--
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Computational Geometry Algorithms Library";
--    homepage = "http://cgal.org";
--    license = with licenses; [
--      gpl3Plus
--      lgpl3Plus
--    ];
--    platforms = platforms.all;
--    maintainers = [ maintainers.raskin ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9ae158a5ae5a..f0445cf28187 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -201,6 +201,8 @@ mapAliases {
-   cargo-espflash = espflash;
-   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
-   certmgr-selfsigned = certmgr; # Added 2023-11-30
-+  cgal_4 = throw "cgal_4 has been removed as it is obsolete use cgal instead"; # Added 2024-12-30
-+  cgal_5 = cgal; # Added 2024-12-30
-   challenger = taler-challenger; # Added 2024-09-04
-   check_smartmon = nagiosPlugins.check_smartmon; # Added 2024-05-03
-   check_systemd = nagiosPlugins.check_systemd; # Added 2024-05-03
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c69e89c67938..1364b8040f11 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8768,10 +8768,7 @@ with pkgs;
-     certbot-dns-route53
-   ]);
- 
--  # CGAL 5 has API changes
--  cgal_4 = callPackage ../development/libraries/CGAL/4.nix { };
--  cgal_5 = callPackage ../development/libraries/CGAL { };
--  cgal = cgal_5;
-+  cgal = callPackage ../development/libraries/CGAL { };
- 
-   check = callPackage ../development/libraries/check {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
+Example:
+```
+nix-repl> :b pkgs.element-web.override { conf = { brand = "user's element"; }; }
+error: builder for '/nix/store/bd7vbajizar5yd6hd9y3l3kz7ba9mh2c-element-web-wrapped-1.11.89.drv' failed with exit code 2;
+       last 8 log lines:
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > no Makefile or custom buildPhase, doing nothing
+       > Running phase: installPhase
+       > /nix/store/d0gfdcag8bxzvg7ww4s7px4lf8sxisyx-stdenv-linux/setup: eval: line 1730: unexpected EOF while looking for matching `"'
+       For full logs, run 'nix log /nix/store/bd7vbajizar5yd6hd9y3l3kz7ba9mh2c-element-web-wrapped-1.11.89.drv'.
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369762
+base-commit: 18bcb1ef6e5397826e4bfae8ae95f1f88bf59f4f

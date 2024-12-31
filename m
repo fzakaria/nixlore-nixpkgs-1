@@ -1,19 +1,33 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.ansible-compat: 24.9.1 -> 24.10.0
+Subject: Re: [PATCH 0/1] clazy: 1.12 -> 1.13
 Date: Tue, 31 Dec 2024 14:19:58 +0000
-Message-ID: <369664.r2526506802@nixpkgs.nixlore.dev>
-In-Reply-To: <369664@nixpkgs.nixlore.dev>
-References: <369664@nixpkgs.nixlore.dev>
+Message-ID: <369681.c2566489899@nixpkgs.nixlore.dev>
+In-Reply-To: <369681@nixpkgs.nixlore.dev>
+References: <369681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369664#pullrequestreview-2526506802
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369681#issuecomment-2566489899
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Not sure why my review was requested, but LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+Command: `nixpkgs-review pr 369681`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clazy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clazy

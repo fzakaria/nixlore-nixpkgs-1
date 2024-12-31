@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
-Date: Mon, 30 Dec 2024 19:23:28 +0000
-Message-ID: <359984.c2565838765@nixpkgs.nixlore.dev>
-In-Reply-To: <359984@nixpkgs.nixlore.dev>
-References: <359984@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph (on `staging`)
+Date: Tue, 31 Dec 2024 10:43:08 +0000
+Message-ID: <359723.c2566335750@nixpkgs.nixlore.dev>
+In-Reply-To: <359723@nixpkgs.nixlore.dev>
+References: <359723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#issuecomment-2565838765
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359723#issuecomment-2566335750
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is only waiting for reviews, no functional change since the beginning of the month: only rebased to address the merge conflict and squash fixup commits, and moved the release notes entries.  (One further change was tried and reverted, to be done in #369421)
-
-@9999years if you re-review, I think we could get that merged soonish
+I took a stab at this, and quickly got out of my depth. I put together a draft PR here: https://github.com/NixOS/nixpkgs/pull/369622. Perhaps it's a useful starting point for someone.

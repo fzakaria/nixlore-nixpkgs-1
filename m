@@ -1,79 +1,47 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: xdg-desktop-portal-1.18.4 after 354b423fc
-Date: Tue, 31 Dec 2024 23:00:35 +0000
-Message-ID: <369807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp3: 3.9.0 -> 3.10.3
+Date: Tue, 31 Dec 2024 23:05:28 +0000
+Message-ID: <369808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369807
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369808
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Diff: https://github.com/FreeRDP/FreeRDP/compare/3.9.0...3.10.3
 
-Steps to reproduce the behavior:
+## Things done
 
-1. build nixpkgs/master
-
-## Build log
-```
-error: builder for '/nix/store/x1m2cmi9phlz9kgyh9bz5hkkdswrvppn-xdg-desktop-portal-1.18.4.drv' failed with exit code 1;
-       last 25 log lines:
-       > 17/28 xdg-desktop-portal:portals / test-portals-trash                 OK              1.04s   2 subtests passed
-       > 18/28 xdg-desktop-portal:portals / test-portals-wallpaper             OK              1.91s   6 subtests passed
-       > 19/28 xdg-desktop-portal:portals / limited-portals-openfile           OK              2.61s   15 subtests passed
-       > 20/28 xdg-desktop-portal:portals / limited-portals-savefile           OK              1.77s   7 subtests passed
-       > 21/28 xdg-desktop-portal / test-permission-store                      OK              0.05s   14 subtests passed
-       > 22/28 xdg-desktop-portal / test-xdp-utils                             OK              0.01s   6 subtests passed
-       > 23/28 xdg-desktop-portal:pytest / pytest test_trash                   OK              0.63s
-       > 24/28 xdg-desktop-portal:pytest / pytest test_clipboard               OK              4.67s
-       > 25/28 xdg-desktop-portal:pytest / pytest test_inputcapture            OK              6.73s
-       > 26/28 xdg-desktop-portal:pytest / pytest test_email                   OK              6.85s
-       > 27/28 xdg-desktop-portal:pytest / pytest test_remotedesktop           OK              8.45s
-       > 28/28 xdg-desktop-portal:pytest / pytest test_globalshortcuts         OK             13.21s
-       >
-       > Summary of Failures:
-       >
-       > 10/28 xdg-desktop-portal:portals / test-portals-notification  ERROR           0.57s   killed by signal 6 SIGABRT
-       >
-       > Ok:                 26
-       > Expected Fail:      0
-       > Fail:               1
-       > Unexpected Pass:    0
-       > Skipped:            1
-       > Timeout:            0
-       >
-       > Full log written to /build/source/build/meson-logs/testlog.txt
-       For full logs, run 'nix log /nix/store/x1m2cmi9phlz9kgyh9bz5hkkdswrvppn-xdg-desktop-portal-1.18.4.drv'.
-```
-## Additional context
-
-## Metadata
-
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.7, NixOS, 25.05 (Warbler), 25.05.20241231.845ffb4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.3`
- - channels(root): `""`
- - nixpkgs: `/nix/store/lg6pvih04m4sjh52avj22ql2scs23c8j-source`
-
-## Notify maintainers
-
-@jtojnar
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369807
+GitHub: https://github.com/NixOS/nixpkgs/pull/369808
+base-commit: 30216a7db5ef086da107dfd62c29ee3fba533223

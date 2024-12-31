@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "krzysiek4321" <krzysiek4321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xoscope: fix build
-Date: Tue, 31 Dec 2024 18:24:53 +0000
-Message-ID: <369718.c2566644074@nixpkgs.nixlore.dev>
-In-Reply-To: <369718@nixpkgs.nixlore.dev>
-References: <369718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix eBPF skeletons for perf trace
+Date: Tue, 31 Dec 2024 18:29:59 +0000
+Message-ID: <369719.closed.1735669799@nixpkgs.nixlore.dev>
+In-Reply-To: <369719@nixpkgs.nixlore.dev>
+References: <369719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369718#issuecomment-2566644074
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369719
+X-GitHub-Login: krzysiek4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5035
+Closed without merging.

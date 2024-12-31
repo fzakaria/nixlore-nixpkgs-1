@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_util-linux_2.39.4_=E2=86=92_2.40.2?=
-Date: Tue, 31 Dec 2024 11:33:19 +0000
-Message-ID: <367921.closed.1735644799@nixpkgs.nixlore.dev>
-In-Reply-To: <367921@nixpkgs.nixlore.dev>
-References: <367921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.14.3 -> 3.15.2
+Date: Tue, 31 Dec 2024 12:42:56 +0000
+Message-ID: <367907.c2566418597@nixpkgs.nixlore.dev>
+In-Reply-To: <367907@nixpkgs.nixlore.dev>
+References: <367907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367921
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367907#issuecomment-2566418597
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #368914.

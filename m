@@ -1,40 +1,92 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CheezuzCrust" <CheezuzCrust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencomposite: 0-unstable-2024-12-20 -> 0-unstable-2024-12-26
-Date: Tue, 31 Dec 2024 06:53:10 +0000
-Message-ID: <369582.patch.4add44475ab1@nixpkgs.nixlore.dev>
-In-Reply-To: <369582@nixpkgs.nixlore.dev>
-References: <369582@nixpkgs.nixlore.dev>
+Subject: Build failure: firefox-unwrapped on aarch64-darwin
+Date: Tue, 31 Dec 2024 07:07:57 +0000
+Message-ID: <369583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369582/commits/4add44475ab1077805182a06391f4ed77baf34aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369583
+X-GitHub-Login: CheezuzCrust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencomposite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
-index 1ba7112c922b..661b0025359a 100644
---- a/pkgs/by-name/op/opencomposite/package.nix
-+++ b/pkgs/by-name/op/opencomposite/package.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation {
-   pname = "opencomposite";
--  version = "0-unstable-2024-12-20";
-+  version = "0-unstable-2024-12-26";
- 
-   src = fetchFromGitLab {
-     owner = "znixian";
-     repo = "OpenOVR";
--    rev = "b9069698f2ed420a5f1ae783c02b88fbde775fc2";
-+    rev = "effe0a8783937c5a3cfe7a72cf6f81152150b6cb";
-     fetchSubmodules = true;
--    hash = "sha256-ow10yTvZyB5fLTwgxspjS/atxK1QTGcLJtkWpQgYaeQ=";
-+    hash = "sha256-SV8E+4qu5J7MueHmdsdTDKNx4CH085fidgIJyewj8RQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Steps to reproduce the behavior:
+
+1. build firefox-unwrapped on aarch64-darwin
+2. clang throws error and stops
+
+## Build log
+
+Build Log
+```
+building the system configuration...
+error: builder for '/nix/store/hl1w5qy0l6q9l7k45lgxx4fs899lcm1r-firefox-unwrapped-133.0.3.drv' failed with exit code 2;
+       last 25 log lines:
+       >   236 | void MacSandboxInfo::AppendAudioParam(std::vector<std::string>& aParams) const {
+       >       |                      ^~~~~~~~~~~~~~~~
+       > /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/sandbox/mac/Sandbox.mm:242:22: error: out-of-line definition of 'AppendWindowServerParam' does not match any declaration in '_MacSandboxInfo'
+       >   242 | void MacSandboxInfo::AppendWindowServerParam(
+       >       |                      ^~~~~~~~~~~~~~~~~~~~~~~
+       > fatal error: too many errors emitted, stopping now [-ferror-limit=]
+       > 20 errors generated.
+       > make[3]: *** [/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/config/rules.mk:688: Sandbox.o] Error 1
+       > make[3]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/sandbox/mac'
+       > make[2]: *** [/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/config/recurse.mk:72: security/sandbox/mac/target-objects] Error 2
+       > /nix/store/6mjchdcnw42x61k8zddps4wd5mwm56jp-clang-wrapper-19.1.5/bin/clang++ -isysroot /nix/store/m26mkb9aa2bihkkrxl3bl43ik4fc6wq1-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -o pkixnss.o -c  -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DHAVE_BSD_FLOCK -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DDARWIN -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nsprmake[2]: *** Waiting for unfinished jobs....
+       >  -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/private/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include -DMOZILLA_CLIENT -include /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wduplicate-method-arg -Wduplicate-method-match -Wmissing-method-return-type -Wobjc-signed-char-bool -Wsemicolon-before-method-body -Wsuper-class-method-mismatch -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Werror=unguarded-availability-new -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixnss.o.pp   /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix/lib/pkixnss.cpp
+       > /nix/store/6mjchdcnw42x61k8zddps4wd5mwm56jp-clang-wrapper-19.1.5/bin/clang++ -isysroot /nix/store/m26mkb9aa2bihkkrxl3bl43ik4fc6wq1-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -o pkixocsp.o -c  -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DHAVE_BSD_FLOCK -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DDARWIN -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nspr -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/private/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include -DMOZILLA_CLIENT -include /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wduplicate-method-arg -Wduplicate-method-match -Wmissing-method-return-type -Wobjc-signed-char-bool -Wsemicolon-before-method-body -Wsuper-class-method-mismatch -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Werror=unguarded-availability-new -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixocsp.o.pp   /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix/lib/pkixocsp.cpp
+       > /nix/store/6mjchdcnw42x61k8zddps4wd5mwm56jp-clang-wrapper-19.1.5/bin/clang++ -isysroot /nix/store/m26mkb9aa2bihkkrxl3bl43ik4fc6wq1-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -o pkixresult.o -c  -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DHAVE_BSD_FLOCK -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DDARWIN -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nspr -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/private/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include -DMOZILLA_CLIENT -include /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wduplicate-method-arg -Wduplicate-method-match -Wmissing-method-return-type -Wobjc-signed-char-bool -Wsemicolon-before-method-body -Wsuper-class-method-mismatch -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Werror=unguarded-availability-new -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixresult.o.pp   /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix/lib/pkixresult.cpp
+       > /nix/store/6mjchdcnw42x61k8zddps4wd5mwm56jp-clang-wrapper-19.1.5/bin/clang++ -isysroot /nix/store/m26mkb9aa2bihkkrxl3bl43ik4fc6wq1-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -o pkixtime.o -c  -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DHAVE_BSD_FLOCK -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DDARWIN -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nspr -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/private/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include -DMOZILLA_CLIENT -include /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wduplicate-method-arg -Wduplicate-method-match -Wmissing-method-return-type -Wobjc-signed-char-bool -Wsemicolon-before-method-body -Wsuper-class-method-mismatch -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Werror=unguarded-availability-new -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixtime.o.pp   /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix/lib/pkixtime.cpp
+       > /nix/store/6mjchdcnw42x61k8zddps4wd5mwm56jp-clang-wrapper-19.1.5/bin/clang++ -isysroot /nix/store/m26mkb9aa2bihkkrxl3bl43ik4fc6wq1-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.sdk -mmacosx-version-min=11.3 -stdlib=libc++ -o pkixverify.o -c  -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/stl_wrappers -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstrict-flex-arrays=1 -DNDEBUG -DTRIMMED=1 -DNSS_FIPS_DISABLED -DNSS_NO_INIT_SUPPORT -DNSS_USE_64 -DUSE_UTIL_DIRECTLY -DNO_NSPR_10_SUPPORT -DSSL_DISABLE_DEPRECATED_CIPHER_SUITE_NAMES -DHAVE_BSD_FLOCK -DHAVE_STRERROR -DXP_UNIX -D_REENTRANT -DDARWIN -DNSS_DISABLE_DBM -DNSS_DISABLE_LIBPKIX -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nspr -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/private/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include/nss -I/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/dist/include -DMOZILLA_CLIENT -include /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fPIC -gdwarf-4 -O3 -fno-omit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wenum-compare-conditional -Wenum-float-conversion -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-deprecated-this-capture -Wcomma -Wimplicit-fallthrough -Wduplicate-method-arg -Wduplicate-method-match -Wmissing-method-return-type -Wobjc-signed-char-bool -Wsemicolon-before-method-body -Wsuper-class-method-mismatch -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Werror=unguarded-availability-new -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/pkixverify.o.pp   /private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/security/nss/lib/mozpkix/lib/pkixverify.cpp
+       > make[3]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/manager/ssl'
+       > make[3]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/security/nss/lib/mozpkix/mozpkix_mozpkix'
+       > make[3]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/netwerk/protocol/http'
+       > make[3]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/startupcache'
+       > make[3]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir/parser/html'
+       > make[2]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir'
+       > make[1]: *** [/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/config/recurse.mk:34: compile] Error 2
+       > make[1]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/objdir'
+       > make: *** [/private/tmp/nix-build-firefox-unwrapped-133.0.3.drv-0/firefox-133.0.3/config/rules.mk:359: default] Error 2
+       For full logs, run 'nix log /nix/store/hl1w5qy0l6q9l7k45lgxx4fs899lcm1r-firefox-unwrapped-133.0.3.drv'.
+error: 1 dependencies of derivation '/nix/store/ramg8pnmhpfq1yi85kiqq8szgyz9rqk2-system-applications.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/96p6ccbvnrcnk1m0xn28cyx6h2bi3mi2-darwin-system-25.05.20241230.6d97d41+darwin5.71a3a07.drv' failed to build
+
+```
+## Additional context
+
+## Metadata
+```
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/9bdl6wa2qck3q0f7l892plk5lwy3pvx1-source`
+```
+## Notify maintainers
+
+@lovesegfault
+@mweinelt
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+
+Disclaimer: I'm new to this, please comment if you have constructive feedback about this report
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369583

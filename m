@@ -1,15 +1,15 @@
-From: "yttrinis" <yttrinis@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: v-analyzer
-Date: Tue, 31 Dec 2024 13:02:42 +0000
-Message-ID: <368644.closed.1735650162@nixpkgs.nixlore.dev>
-In-Reply-To: <368644@nixpkgs.nixlore.dev>
-References: <368644@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
+Date: Tue, 31 Dec 2024 13:27:56 +0000
+Message-ID: <368631.merged.1735651676@nixpkgs.nixlore.dev>
+In-Reply-To: <368631@nixpkgs.nixlore.dev>
+References: <368631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368644
-X-GitHub-Login: yttrinis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 13c69838b01796383679596062542cc0346aafaa.

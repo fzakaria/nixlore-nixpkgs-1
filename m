@@ -1,22 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genpass: add missing zlib dependency
-Date: Tue, 31 Dec 2024 02:27:10 +0000
-Message-ID: <369535.rc1899884609@nixpkgs.nixlore.dev>
-In-Reply-To: <369535.rc1899880206@nixpkgs.nixlore.dev>
-References: <369535@nixpkgs.nixlore.dev> <369535.rc1899880206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.async-cache: refactor
+Date: Tue, 31 Dec 2024 02:27:34 +0000
+Message-ID: <369425.c2566080163@nixpkgs.nixlore.dev>
+In-Reply-To: <369425@nixpkgs.nixlore.dev>
+References: <369425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369535#discussion_r1899884609
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369425#issuecomment-2566080163
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/genpass/default.nix b/pkgs/tools/security/genpass/default.nix
-> @@ -23,6 +24,7 @@ rustPlatform.buildRustPackage rec {
->      CoreFoundation
->      libiconv
->      Security
-> +    zlib
+isponsorblocktv breakage is due to upstream breakage in tree-sitter (we need to pull in https://github.com/tree-sitter/py-tree-sitter/commit/a85342e16d28c78a1cf1e14c74f4598cd2a5f3e0)
 
-(And all the other dependencies are now unnecessary and do nothing, too, so it can just be `buildInputs = [ zlib ];`.)
+LGTM, thanks for the fixup!

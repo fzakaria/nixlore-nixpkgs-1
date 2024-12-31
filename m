@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-powder-toy: 98.2.365 -> 99.0.377
-Date: Tue, 31 Dec 2024 11:28:17 +0000
-Message-ID: <369313.c2566367980@nixpkgs.nixlore.dev>
-In-Reply-To: <369313@nixpkgs.nixlore.dev>
-References: <369313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.4.11 -> 2.5.0
+Date: Tue, 31 Dec 2024 11:29:59 +0000
+Message-ID: <369210.c2566369135@nixpkgs.nixlore.dev>
+In-Reply-To: <369210@nixpkgs.nixlore.dev>
+References: <369210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369313#issuecomment-2566367980
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369210#issuecomment-2566369135
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucasew , can you have a look at why `nixpkgs-review` reports completely unrelated build failures (and successes) for you? `the-powder-toy` is a leaf package.
+I think keeping an older SBCL for a pin medium-term is fine. I think it is nice to have sbcl.pkgs.stumpwm working for `withPackages`. 
+
+I think it is fine not to have direct profile-installation support which would need other stuff too (hooks for various scenarios). TeXLive also strips a common path prefix and it's fine.
+
+We do have non-quicklisp stuff in `sbcl.pkgs` anyway.

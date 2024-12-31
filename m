@@ -1,52 +1,29 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oelint-adv: 6.1.0 -> 6.6.6
-Date: Tue, 31 Dec 2024 19:38:38 +0000
-Message-ID: <369754.patch.8c6f4ad9d6a4@nixpkgs.nixlore.dev>
-In-Reply-To: <369754@nixpkgs.nixlore.dev>
-References: <369754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 3.1.2 -> 3.1.3
+Date: Tue, 31 Dec 2024 19:39:59 +0000
+Message-ID: <369635.c2566678441@nixpkgs.nixlore.dev>
+In-Reply-To: <369635@nixpkgs.nixlore.dev>
+References: <369635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369754/commits/8c6f4ad9d6a4e677db67265a8fad87239e4bd8fb
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369635#issuecomment-2566678441
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/by-name/oe/oelint-adv/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index 8d9e37bcff9c..4f5984534b43 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "oelint-adv";
--  version = "6.1.0";
-+  version = "6.6.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-adv";
-     tag = version;
--    hash = "sha256-bDttjeHcIK90W7zPrKNAS4B1L9mibaRjQdnUAU2N8as=";
-+    hash = "sha256-vScQzj461Pw4m83581FPSgfQIkfeehCSyFioxEgpSDE=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -41,7 +41,10 @@ python3Packages.buildPythonApplication rec {
-     "TestClassOelintVarsHomepagePing"
-   ];
- 
--  pythonRelaxDeps = [ "argcomplete" ];
-+  pythonRelaxDeps = [
-+    "argcomplete"
-+    "urllib3"
-+  ];
- 
-   pythonImportsCheck = [ "oelint_adv" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369635`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist

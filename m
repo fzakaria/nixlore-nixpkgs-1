@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-socks: 2.6.1 -> 2.7.1
-Date: Tue, 31 Dec 2024 20:10:43 +0000
-Message-ID: <369769.patch.0b308ae9bc39@nixpkgs.nixlore.dev>
-In-Reply-To: <369769@nixpkgs.nixlore.dev>
-References: <369769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] freeimage: unstable-2021-11-01 -> 3.18.0-unstable-2024-04-18
+Date: Tue, 31 Dec 2024 20:11:46 +0000
+Message-ID: <369766.c2566691472@nixpkgs.nixlore.dev>
+In-Reply-To: <369766@nixpkgs.nixlore.dev>
+References: <369766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369769/commits/0b308ae9bc39fb91a2e621ca59549b0eb1fd0480
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369766#issuecomment-2566691472
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-socks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+cc @LeSuisse who I think wanted to try and get rid of this at some point (but I dunno if that’s practical right now or not).
 
-diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
-index 8b2c3a7d59ac..8d0c255cbbc2 100644
---- a/pkgs/development/python-modules/python-socks/default.nix
-+++ b/pkgs/development/python-modules/python-socks/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-socks";
--  version = "2.6.1";
-+  version = "2.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6.2";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "romis2012";
-     repo = "python-socks";
-     tag = "v${version}";
--    hash = "sha256-9Il61XLdO7o2g/6RT5yyO+2MqTDYC9Vr/m4WjJAKJY0=";
-+    hash = "sha256-7BfdyQDfRIPSC3Iv+cDcR0VFHX+l1OPRMElzHGL2x3M=";
-   };
- 
-   build-system = [ setuptools ];
+Thanks for patching a few more of these vulnerabilities; it’s incredible to see how long the CVE list is becoming…

@@ -1,17 +1,22 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] obs-studio: 30.2.3 -> 31.0.1
-Date: Tue, 31 Dec 2024 02:35:56 +0000
-Message-ID: <369193.c2566083557@nixpkgs.nixlore.dev>
-In-Reply-To: <369193@nixpkgs.nixlore.dev>
-References: <369193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-trim: add missing zlib dependency
+Date: Tue, 31 Dec 2024 02:36:04 +0000
+Message-ID: <369536.rc1899886289@nixpkgs.nixlore.dev>
+In-Reply-To: <369536.patch.c05c30a34e40@nixpkgs.nixlore.dev>
+References: <369536@nixpkgs.nixlore.dev> <369536.patch.c05c30a34e40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193#issuecomment-2566083557
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369536#discussion_r1899886289
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Browser sources still work fine for me (my output path is /nix/store/jaw30w2bh6jc52vvxk5bkkzgbbwhm02x-obs-studio-31.0.0, and the drv is `/nix/store/w7nqccjcbaq7s34xafvjv5ndz0z6zfhp-obs-studio-31.0.0.drv`), building at 061bcdaa.
+> diff --git a/pkgs/applications/version-management/git-trim/default.nix b/pkgs/applications/version-management/git-trim/default.nix
+> @@ -46,6 +47,7 @@ rustPlatform.buildRustPackage rec {
+>        IOKit
+>        CoreFoundation
+>        Security
+> +      zlib
 
-WHIP is indeed missing.
+https://github.com/NixOS/nixpkgs/pull/369535#discussion_r1899880206. can make zlib unconditional ( and drop IOKit CoreFoundation and Security -- they are no-ops now as they are part of the stdenv)

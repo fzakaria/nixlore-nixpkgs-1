@@ -1,34 +1,60 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] xfce.xfce4-xkb-plugin: 0.8.3 -> 0.8.5
-Date: Tue, 31 Dec 2024 14:49:59 +0000
-Message-ID: <369692.patch.a2ce386e3e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] xfce.xfconf: Explicitly add perl
+Date: Tue, 31 Dec 2024 14:50:00 +0000
+Message-ID: <369692.patch.d9f318abd0f3@nixpkgs.nixlore.dev>
 In-Reply-To: <369692@nixpkgs.nixlore.dev>
 References: <369692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369692/commits/a2ce386e3e1857e0e61f5aa54703ec0fc6a35d28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369692/commits/d9f318abd0f3dabd13f829c23c339bac8e2cd60a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-xkb-plugin/-/compare/xfce4-xkb-plugin-0.8.3...xfce4-xkb-plugin-0.8.5
+This builds because xfce.xfce4-dev-tools propagates intltool, which
+propagates perl. But since Xfce is actively getting rid of intltool
+let's get ready for it.
 ---
- pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/xfce/core/xfconf/default.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix
-index b4c33dad6701..3bbeeee710d3 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix
-@@ -16,8 +16,8 @@
- mkXfceDerivation {
-   category = "panel-plugins";
-   pname = "xfce4-xkb-plugin";
--  version = "0.8.3";
--  sha256 = "sha256-qWxjULrBpueQS3gxwRg49cQ3ovlQ8iWvYZ6Z/THm+/s=";
-+  version = "0.8.5";
-+  sha256 = "sha256-oG3+OudjJIXfGII16bYaIGy4QMno00HX3kX+8H0VUcU=";
+diff --git a/pkgs/desktops/xfce/core/xfconf/default.nix b/pkgs/desktops/xfce/core/xfconf/default.nix
+index 82a33a4b458e..8ca8990c17b7 100644
+--- a/pkgs/desktops/xfce/core/xfconf/default.nix
++++ b/pkgs/desktops/xfce/core/xfconf/default.nix
+@@ -1,8 +1,11 @@
+-{ lib
+-, mkXfceDerivation
+-, libxfce4util
+-, gobject-introspection
+-, vala
++{
++  lib,
++  mkXfceDerivation,
++  gobject-introspection,
++  perl,
++  vala,
++  libxfce4util,
++  glib,
+ }:
  
-   buildInputs = [
-     garcon
+ mkXfceDerivation {
+@@ -12,10 +15,16 @@ mkXfceDerivation {
+ 
+   sha256 = "sha256-U+Sk7ubBr1ZD1GLQXlxrx0NQdhV/WpVBbnLcc94Tjcw=";
+ 
+-  nativeBuildInputs = [ gobject-introspection vala ];
++  nativeBuildInputs = [
++    gobject-introspection
++    perl
++    vala
++  ];
+ 
+   buildInputs = [ libxfce4util ];
+ 
++  propagatedBuildInputs = [ glib ];
++
+   meta = with lib; {
+     description = "Simple client-server configuration storage and query system for Xfce";
+     mainProgram = "xfconf-query";

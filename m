@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jjui: Add update script using nix-update
-Date: Tue, 31 Dec 2024 14:00:29 +0000
-Message-ID: <366761.merged.1735653629@nixpkgs.nixlore.dev>
-In-Reply-To: <366761@nixpkgs.nixlore.dev>
-References: <366761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rwalk: init at 0.9.0
+Date: Tue, 31 Dec 2024 14:11:26 +0000
+Message-ID: <366586.c2566484612@nixpkgs.nixlore.dev>
+In-Reply-To: <366586@nixpkgs.nixlore.dev>
+References: <366586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366761
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366586#issuecomment-2566484612
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e0fb489de07f4cb845a8d52893ff619ace6efcd.
+The version has been bumped from 0.8.7 to 0.9.0. Should I discard this pr and create a new one as a follow up or this is fine as it is?

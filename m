@@ -1,15 +1,26 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.38.1 -> 1.39.1
-Date: Tue, 31 Dec 2024 15:30:47 +0000
-Message-ID: <366092.merged.1735659047@nixpkgs.nixlore.dev>
-In-Reply-To: <366092@nixpkgs.nixlore.dev>
-References: <366092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.30.0 -> 0.32.0
+Date: Tue, 31 Dec 2024 22:32:58 +0000
+Message-ID: <366192.c2566738193@nixpkgs.nixlore.dev>
+In-Reply-To: <366192@nixpkgs.nixlore.dev>
+References: <366192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366092
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366192#issuecomment-2566738193
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07843cb6ef52a13bf5bf9555e868963da5090735.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366192`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- atlantis

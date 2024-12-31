@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradm: 3.1-202102241600 -> 3.1-202111052217
-Date: Tue, 31 Dec 2024 14:28:41 +0000
-Message-ID: <368103.r2526512515@nixpkgs.nixlore.dev>
-In-Reply-To: <368103@nixpkgs.nixlore.dev>
-References: <368103@nixpkgs.nixlore.dev>
+Subject: Re: Nixos 24.11: services.zfs.autoReplication broken due to incompatible zfs-replicate
+Date: Tue, 31 Dec 2024 14:31:42 +0000
+Message-ID: <368276.closed.1735655502@nixpkgs.nixlore.dev>
+In-Reply-To: <368276@nixpkgs.nixlore.dev>
+References: <368276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368103#pullrequestreview-2526512515
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368276
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: joachifm <joachifm@users.noreply.github.com>
+Closed.

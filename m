@@ -1,15 +1,15 @@
-From: "mochouaaaaa" <mochouaaaaa@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Compilation of the tcl-8_5 package fails under the x86-64 architecture.
-Date: Tue, 31 Dec 2024 12:57:13 +0000
-Message-ID: <369377.closed.1735649833@nixpkgs.nixlore.dev>
-In-Reply-To: <369377@nixpkgs.nixlore.dev>
-References: <369377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minio: introduce rootUser and rootPasswordFile options
+Date: Tue, 31 Dec 2024 12:59:29 +0000
+Message-ID: <369507.c2566435938@nixpkgs.nixlore.dev>
+In-Reply-To: <369507@nixpkgs.nixlore.dev>
+References: <369507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369377
-X-GitHub-Login: mochouaaaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369507#issuecomment-2566435938
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I would be fine to to remove both depracated ways and just print the warning as you did.

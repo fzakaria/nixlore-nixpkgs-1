@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grml-zsh-config: 0.19.8 -> 0.19.11
-Date: Tue, 31 Dec 2024 22:01:31 +0000
-Message-ID: <368020.merged.1735682491@nixpkgs.nixlore.dev>
-In-Reply-To: <368020@nixpkgs.nixlore.dev>
-References: <368020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2024-12-12 -> 0-unstable-2024-12-22
+Date: Tue, 31 Dec 2024 22:02:57 +0000
+Message-ID: <367977.c2566729283@nixpkgs.nixlore.dev>
+In-Reply-To: <367977@nixpkgs.nixlore.dev>
+References: <367977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367977#issuecomment-2566729283
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6bdd937c490e18d02040fc5520a9c0b19c9285b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367977`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- discordo

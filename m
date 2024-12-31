@@ -1,49 +1,79 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "melvyn" <melvyn2@dnsense.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] seafile-server: 11.0.12 -> 12.0.7
-Date: Tue, 31 Dec 2024 01:55:27 +0000
-Message-ID: <369550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] seafile-shared: 9.0.8 -> 9.0.13
+Date: Tue, 31 Dec 2024 01:55:28 +0000
+Message-ID: <369550.patch.706c8fb6e886@nixpkgs.nixlore.dev>
+In-Reply-To: <369550@nixpkgs.nixlore.dev>
+References: <369550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369550/commits/706c8fb6e886753151b249495826a287610d6027
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://manual.seafile.com/12.0/upgrade/upgrade_notes_for_12.0.x/
-
-Fixes #373705 and #373703
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/se/seafile-shared/package.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369550
-base-commit: 50923ed3c53318b6d13b409f77a64021861113ab
+diff --git a/pkgs/by-name/se/seafile-shared/package.nix b/pkgs/by-name/se/seafile-shared/package.nix
+index 4e9f5c40d3f3..f3746c208b16 100644
+--- a/pkgs/by-name/se/seafile-shared/package.nix
++++ b/pkgs/by-name/se/seafile-shared/package.nix
+@@ -1,32 +1,32 @@
+ {
+-  lib,
+   stdenv,
++  lib,
+   fetchFromGitHub,
+   autoreconfHook,
++  pkg-config,
+   curl,
++  libargon2,
+   libevent,
+   libsearpc,
+   libuuid,
+-  pkg-config,
++  libwebsockets,
+   python3,
+   sqlite,
+   vala,
+-  libwebsockets,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "seafile-shared";
+-  version = "9.0.8";
++  version = "9.0.13";
+ 
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile";
+-    rev = "v${version}";
+-    sha256 = "sha256-IpRCgPxYy1El4EEvVEfzAlbxP/osQUb7pCP3/BhkecU=";
++    tag = "v${version}";
++    sha256 = "sha256-QRmm9HqmW9ERoxnuw089yAVp4JMUTGTcl7Dq3yz7YFQ=";
+   };
+ 
+   nativeBuildInputs = [
+-    libwebsockets
+     autoreconfHook
+     vala
+     pkg-config
+@@ -35,11 +35,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    curl
++    libargon2
++    libevent
++    libsearpc
+     libuuid
++    libwebsockets
+     sqlite
+-    libsearpc
+-    libevent
+-    curl
+   ];
+ 
+   configureFlags = [

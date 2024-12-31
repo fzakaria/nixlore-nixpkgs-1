@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 1.21.4-12 -> 1.21.4-15
-Date: Tue, 31 Dec 2024 14:36:12 +0000
-Message-ID: <367367.merged.1735655772@nixpkgs.nixlore.dev>
-In-Reply-To: <367367@nixpkgs.nixlore.dev>
-References: <367367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf-lite: 0.11.0 -> 0.11.1
+Date: Tue, 31 Dec 2024 14:36:29 +0000
+Message-ID: <367374.merged.1735655789@nixpkgs.nixlore.dev>
+In-Reply-To: <367374@nixpkgs.nixlore.dev>
+References: <367374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367374
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4a5f88c12492915ff006c7c58d85b5661ab931d.
+Merged into master as 1ec3c415aa31202cb1b4243c40b16e95090b29e7.

@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] [Backport staging-24.11] pipewire: 1.2.6 -> 1.2.7 (#359287)
-Date: Tue, 31 Dec 2024 14:37:03 +0000
-Message-ID: <369690.patch.5d345aeb972e@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.python-mapnik: mark broken
+Date: Tue, 31 Dec 2024 14:37:04 +0000
+Message-ID: <369690.patch.2ab373b90e39@nixpkgs.nixlore.dev>
 In-Reply-To: <369690@nixpkgs.nixlore.dev>
 References: <369690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/5d345aeb972ed88a8ed9e092cffa09765ef701c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/2ab373b90e391b9f442c3baf6cb760b0fd84b1eb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5d345aeb972ed88a8ed9e092cffa09765ef701c3 is a merge and has no patch of its own.]
+(cherry picked from commit 5647888ffb2277294992e073c857120c0eb964fb)
+---
+ pkgs/development/python-modules/python-mapnik/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
+index c06251663e0b..72f26cde2d95 100644
+--- a/pkgs/development/python-modules/python-mapnik/default.nix
++++ b/pkgs/development/python-modules/python-mapnik/default.nix
+@@ -132,5 +132,6 @@ buildPythonPackage rec {
+     maintainers = [ ];
+     homepage = "https://mapnik.org";
+     license = licenses.lgpl21Plus;
++    broken = true; # At 2024-11-13, test_raster_warping fails.
+   };
+ }

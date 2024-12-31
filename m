@@ -1,49 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clazy: 1.12 -> 1.13
-Date: Tue, 31 Dec 2024 14:12:02 +0000
-Message-ID: <369681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clazy: 1.12 -> 1.13
+Date: Tue, 31 Dec 2024 14:12:03 +0000
+Message-ID: <369681.patch.15332b265d59@nixpkgs.nixlore.dev>
+In-Reply-To: <369681@nixpkgs.nixlore.dev>
+References: <369681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369681/commits/15332b265d59a2517d63528d88a399f0b777775e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/KDE/clazy/compare/v1.12...1.13
 
 Changelog: https://github.com/KDE/clazy/blob/1.13/Changelog
-
-cc @cadkin
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/clazy/default.nix          | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369681
-base-commit: f1c1e0236b05e5bc6e23c2ef38cefb0940512490
+diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
+index b1578dc3f860..ceaa4a8ea65a 100644
+--- a/pkgs/development/tools/analysis/clazy/default.nix
++++ b/pkgs/development/tools/analysis/clazy/default.nix
+@@ -5,17 +5,19 @@
+   llvmPackages,
+   cmake,
+   makeWrapper,
++  versionCheckHook,
++  gitUpdater,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "clazy";
+-  version = "1.12";
++  version = "1.13";
+ 
+   src = fetchFromGitHub {
+     owner = "KDE";
+     repo = "clazy";
+-    rev = "v${version}";
+-    sha256 = "sha256-Fex0BAmCZUYcNJriHHt/QPi5IgSH/yhnpGCFFZMMD/g=";
++    tag = finalAttrs.version;
++    hash = "sha256-cNckRQ3+9HjJ1xYIDkosEP7K66+G0J3K9wt4OWLokLs=";
+   };
+ 
+   buildInputs = [
+@@ -45,12 +47,22 @@ stdenv.mkDerivation rec {
+       --suffix CPLUS_INCLUDE_PATH : "${llvmPackages.clang}/resource-root/include"
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = gitUpdater { };
++  };
++
+   meta = {
+     description = "Qt-oriented static code analyzer based on the Clang framework";
+     homepage = "https://github.com/KDE/clazy";
++    changelog = "https://github.com/KDE/clazy/blob/${finalAttrs.version}/Changelog";
+     license = lib.licenses.lgpl2Plus;
+     maintainers = [ lib.maintainers.cadkin ];
+     platforms = lib.platforms.linux;
+   };
+-
+-}
++})

@@ -1,23 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] More string fixes
-Date: Tue, 31 Dec 2024 14:07:07 +0000
-Message-ID: <367757.rc1900129454@nixpkgs.nixlore.dev>
-In-Reply-To: <367757.rc1900123624@nixpkgs.nixlore.dev>
-References: <367757@nixpkgs.nixlore.dev> <367757.rc1900123624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxmox-backup-client: 3.2.2 -> 3.3.2
+Date: Tue, 31 Dec 2024 14:10:19 +0000
+Message-ID: <368012.merged.1735654219@nixpkgs.nixlore.dev>
+In-Reply-To: <368012@nixpkgs.nixlore.dev>
+References: <368012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367757#discussion_r1900129454
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368012
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
-> @@ -105,27 +105,27 @@ in
->          virtualHosts.${cfg.hostname} = {
->            locations = {
->              # /etc/nginx/includes/ds-docservice.conf
-> -            "~ ^(\/[\d]+\.[\d]+\.[\d]+[\.|-][\d]+)?\/(web-apps\/apps\/api\/documents\/api\.js)$".extraConfig =
-> +            "~ ^(\\/[\\d]+\\.[\\d]+\\.[\\d]+[\\.|-][\\d]+)?\\/(web-apps\\/apps\\/api\\/documents\\/api\\.js)$".extraConfig =
-
-@SuperSandro2000  via https://github.com/NixOS/nixpkgs/pull/181258
+Merged into master as 3d576f6ed379f8a1ba698ce7dc0214a619ba892b.

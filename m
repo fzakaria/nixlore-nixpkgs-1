@@ -1,51 +1,50 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlink: 7.0.0 -> 7.1.1
-Date: Tue, 31 Dec 2024 15:23:12 +0000
-Message-ID: <369700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlink: 7.0.0 -> 7.1.1
+Date: Tue, 31 Dec 2024 15:23:13 +0000
+Message-ID: <369700.patch.d1a62051ae29@nixpkgs.nixlore.dev>
+In-Reply-To: <369700@nixpkgs.nixlore.dev>
+References: <369700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369700/commits/d1a62051ae2900236f90ccda72e8adbfe35f46e4
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes:
-* https://github.com/streamlink/streamlink/releases/tag/7.1.0 
-* https://github.com/streamlink/streamlink/releases/tag/7.1.1
+https://github.com/streamlink/streamlink/releases/tag/7.1.0
+https://github.com/streamlink/streamlink/releases/tag/7.1.1
 
-7.1.0 dropped `typing-extensions` as runtime dependency
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+7.1.0 dropped typing-extensions as runtime dependency
 ---
+ pkgs/by-name/st/streamlink/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369700
-base-commit: 69fb7b8ce1990e6b504fceb685df87ab7c4a2ecd
+diff --git a/pkgs/by-name/st/streamlink/package.nix b/pkgs/by-name/st/streamlink/package.nix
+index 54f951e84751..b9482571febe 100644
+--- a/pkgs/by-name/st/streamlink/package.nix
++++ b/pkgs/by-name/st/streamlink/package.nix
+@@ -8,12 +8,12 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "streamlink";
+-  version = "7.0.0";
++  version = "7.1.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-UaQGKGLmeV1pQEbKbnBUnW0TWDxkDRUFlmgEsOA/7/I=";
++    hash = "sha256-wYge0LulNhLZedmpGLfewFb8k80gKlsHoIDlVo29q0w=";
+   };
+ 
+   patches = [
+@@ -50,7 +50,6 @@ python3Packages.buildPythonApplication rec {
+     requests
+     trio
+     trio-websocket
+-    typing-extensions
+     urllib3
+     websocket-client
+   ];

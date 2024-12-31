@@ -1,31 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: init
-Date: Tue, 31 Dec 2024 19:33:12 +0000
-Message-ID: <369415.rc1900244779@nixpkgs.nixlore.dev>
-In-Reply-To: <369415.rc1899618460@nixpkgs.nixlore.dev>
-References: <369415@nixpkgs.nixlore.dev> <369415.rc1899618460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexget: 3.13.2 -> 3.13.5, add tests
+Date: Tue, 31 Dec 2024 19:41:27 +0000
+Message-ID: <369478.c2566679023@nixpkgs.nixlore.dev>
+In-Reply-To: <369478@nixpkgs.nixlore.dev>
+References: <369478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#discussion_r1900244779
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369478#issuecomment-2566679023
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
-> @@ -0,0 +1,41 @@
-> [...]
-> +        .decode("utf-8")
-> +        .rstrip()
-> +    )
-> +    return sri
-> +
-> +
-> +def update_plugins():
-> +    data = requests.get("https://plugins.dprint.dev/info.json").json()["latest"]
-
-`import name` I tried `import ./${name}` but getting a nixpkgs-vet error. it does work locally on my machine.
-
-I don't know of a way to do it bypassing the nixpkgs-vet, other than generating default.nix in the update-script
-
-Edit: found`./. + "/${name}"` workaround
+Testing on darwin https://github.com/lucasew/nixcfg/actions/runs/12563300621/job/35024957002

@@ -1,26 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 1.5.0 -> 1.6.1
-Date: Tue, 31 Dec 2024 14:50:21 +0000
-Message-ID: <367177.c2566509863@nixpkgs.nixlore.dev>
-In-Reply-To: <367177@nixpkgs.nixlore.dev>
-References: <367177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-tree-sitter-unwrapped: 1.1.2 -> 1.1.3
+Date: Tue, 31 Dec 2024 14:52:29 +0000
+Message-ID: <367076.merged.1735656749@nixpkgs.nixlore.dev>
+In-Reply-To: <367076@nixpkgs.nixlore.dev>
+References: <367076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367177#issuecomment-2566509863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367076
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367177`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cargo-lambda
+Merged into master as 7a2448415df1b9ffba4ef6d84385182dae4c65dd.

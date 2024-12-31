@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gconf-3.2.6 and ORBit2-2.14.19 after staging-next 2024-12-04 #361878
-Date: Tue, 31 Dec 2024 17:18:30 +0000
-Message-ID: <367694.c2566605773@nixpkgs.nixlore.dev>
-In-Reply-To: <367694@nixpkgs.nixlore.dev>
-References: <367694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam: create package sets for multiple versions and minimal variants
+Date: Tue, 31 Dec 2024 17:36:04 +0000
+Message-ID: <367959.c2566617480@nixpkgs.nixlore.dev>
+In-Reply-To: <367959@nixpkgs.nixlore.dev>
+References: <367959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367694#issuecomment-2566605773
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367959#issuecomment-2566617480
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unity Hub is now unfortunately broken too, since gconfi is needed for unity 2019. Not sure if it's viable to drop support for this version.
-
-Unity Hub is also fixed by the linked PR. https://nixpk.gs/pr-tracker.html?pr=368851
+Could you rebase this when you have a moment ? I think its worth trying to merge, we can always revert if needed

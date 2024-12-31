@@ -1,31 +1,49 @@
-From: "fatgoosee" <fatgoosee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemdUkify: Missing dependency cryptography
-Date: Tue, 31 Dec 2024 11:32:53 +0000
-Message-ID: <369633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python312Packages.aiohomeconnect: 0.7.2 -> 0.7.3
+Date: Tue, 31 Dec 2024 11:33:31 +0000
+Message-ID: <369634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369633
-X-GitHub-Login: fatgoosee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When running `ukify genkey --secureboot-private-key=<path>.pam --secureboot-certificate=<path>.pam`: `ModuleNotFoundError: No module named 'cryptography'`, due to missing dependency `cryptography` in [systemd's default.nix](https://github.com/NixOS/nixpkgs/blob/4005c3ff7505313cbc21081776ad0ce5dfd7a3ce/pkgs/os-specific/linux/systemd/default.nix#L374C1-L374C94)
-Discourse link: https://discourse.nixos.org/t/systemdukify-modulenotfounderror-no-module-named-cryptography/57904/12
+Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/refs/tags/v0.7.2...v0.7.3
 
-### Steps to reproduce
-configure `systemdUkify` in `environment.systemPackages`
-run `ukify genkey --secureboot-private-key=PV.pam --secureboot-certificate=CERT.pam`
+Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/refs/tags/v0.7.3/CHANGELOG.md
 
-## Technical details
+## Things done
 
-- system: `"x86_64"`
-- host os: `Linux 6.6.66, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19
-- multi-user?: `no`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.24.11`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369633
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369634
+base-commit: 8a36010652b4571ee6dc9125cec2eaebc30e9400

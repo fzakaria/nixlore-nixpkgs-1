@@ -1,47 +1,34 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
-Date: Tue, 31 Dec 2024 09:40:36 +0000
-Message-ID: <369397.c2566289916@nixpkgs.nixlore.dev>
-In-Reply-To: <369397@nixpkgs.nixlore.dev>
-References: <369397@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2024 09:40:54 +0000
+Message-ID: <369397.rc1900016673@nixpkgs.nixlore.dev>
+In-Reply-To: <369397.patch.aed1103e1ae4@nixpkgs.nixlore.dev>
+References: <369397@nixpkgs.nixlore.dev> <369397.patch.aed1103e1ae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#issuecomment-2566289916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1900016673
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    owner = "Quantco";
+> +    repo = "pixi-pack";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-gzP/01pck14cMN0PopoCO27dxncWz4yIZFAzXU+4IQ0=";
+> +  };
+> +  cargoHash = "sha256-2kr4mFqG8IuRR3XiiGFlEX70c4NIcdF0NICwyrdjhcs=";
+> +  # As the version is updated, the number of failed tests continues to grow.
+> +  doCheck = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  };
 
-Command: `nixpkgs-review pr 369397`
+  cargoHash = "sha256-2kr4mFqG8IuRR3XiiGFlEX70c4NIcdF0NICwyrdjhcs=";
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- pixi-pack
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pixi-pack
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pixi-pack
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pixi-pack
+  # As the version is updated, the number of failed tests continues to grow.
+  doCheck = false;
+```

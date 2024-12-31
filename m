@@ -1,142 +1,32 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.7.1 -> 0.8.1
-Date: Tue, 31 Dec 2024 09:34:34 +0000
-Message-ID: <369324.c2566285364@nixpkgs.nixlore.dev>
-In-Reply-To: <369324@nixpkgs.nixlore.dev>
-References: <369324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agebox: 0.7.2 -> 0.8.0
+Date: Tue, 31 Dec 2024 09:39:45 +0000
+Message-ID: <369390.r2526318171@nixpkgs.nixlore.dev>
+In-Reply-To: <369390@nixpkgs.nixlore.dev>
+References: <369390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369324#issuecomment-2566285364
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369390#pullrequestreview-2526318171
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Change looks fine.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369324`
+Command: `nixpkgs-review pr 369390`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 5 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- gnuk
-- kdePackages.umbrello
-- kdePackages.umbrello.debug
-- kdePackages.umbrello.dev
-- kdePackages.umbrello.devtools
+- agebox
 
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :x: 16 packages failed to build:
-
-- affine
-- ananicy
-- clatd
-- ikiwiki-full
-- libretranslate (python312Packages.libretranslate)
-- libretranslate.dist (python312Packages.libretranslate.dist)
-- looking-glass-client
-- nanoboyadvance
-- python312Packages.ltpycld2
-- python312Packages.ltpycld2.dist
-- python313Packages.ltpycld2
-- python313Packages.ltpycld2.dist
-- schedtool
-- spike
-- tayga
-- weylus
-
-  :white_check_mark: 86 packages built:
-
-- anydesk
-- apacheHttpdPackages.subversion
-- apacheHttpdPackages.subversion.dev
-- apacheHttpdPackages.subversion.man
-- armTrustedFirmwareTools
-- biboumi
-- bonsai
-- cabal2nix
-- circt
-- circt.dev
-- circt.lib
-- dnsdbq
-- easytier
-- fusee-launcher
-- gdu
-- git-doc (git-doc.debug ,git-doc.doc ,gitFull.doc)
-- gitFull
-- gitFull.debug
-- gitSVN
-- gitSVN.debug
-- gitSVN.doc
-- hareThirdParty.hare-ev
-- hydra
-- hydra.doc
-- kdePackages.kdev-php
-- kdePackages.kdev-php.debug
-- kdePackages.kdev-php.dev
-- kdePackages.kdev-php.devtools
-- kdePackages.kdev-python
-- kdePackages.kdev-python.debug
-- kdePackages.kdev-python.dev
-- kdePackages.kdev-python.devtools
-- kdePackages.kdevelop
-- kdePackages.kdevelop.debug
-- kdePackages.kdevelop.dev
-- kdePackages.kdevelop.devtools
-- kdesvn
-- klipper-firmware
-- klipper-flash
-- lazyjournal
-- lgogdownloader
-- livekit-libwebrtc
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- mangojuice
-- nitrokey-trng-rs232-firmware
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-update-source
-- nix-update-source.dist
-- obs-do
-- opencomposite
-- owmods-cli
-- patroni
-- patroni.dist
-- perl538Packages.SVNSimple
-- perl538Packages.SVNSimple.devdoc
-- perl540Packages.SVNSimple
-- perl540Packages.SVNSimple.devdoc
-- pkgsite
-- python312Packages.pysvn
-- ydiff (python312Packages.ydiff)
-- ydiff.dist (python312Packages.ydiff.dist)
-- python313Packages.pysvn
-- python313Packages.ydiff
-- python313Packages.ydiff.dist
-- qmk
-- qmk.dist
-- rapidsvn
-- simavr
-- slackdump
-- subversion
-- subversion.dev
-- subversion.man
-- subversionClient
-- subversionClient.dev
-- subversionClient.man
-- svn-all-fast-export
-- svn2git
-- svnfs
-- television
-- thcrap-steam-proton-wrapper
-- vcstool
-- vcstool.dist
-- wp4nix
-- zed-editor
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

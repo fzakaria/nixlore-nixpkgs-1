@@ -1,29 +1,26 @@
-From: "danialbehzadi" <danialbehzadi@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: carburetor
-Date: Sat, 21 Dec 2024 12:42:58 +0000
-Message-ID: <308739.c2558110386@nixpkgs.nixlore.dev>
-In-Reply-To: <308739@nixpkgs.nixlore.dev>
-References: <308739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pgbouncer: add services.pgbouncer.settings option
+Date: Tue, 31 Dec 2024 01:02:07 +0000
+Message-ID: <308700.c2566048064@nixpkgs.nixlore.dev>
+In-Reply-To: <308700@nixpkgs.nixlore.dev>
+References: <308700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308739#issuecomment-2558110386
-X-GitHub-Login: danialbehzadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308700#issuecomment-2566048064
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I get this error while running it:
->
-> ```
-> Traceback (most recent call last):
->   File "/nix/store/fs3k5s2f2nryipy4d6vgn7qwlijj8l37-carburetor-4.5.1/bin/.carburetor-wrapped", line 6, in <module>
->     from carburetor.carburetor import main
->   File "/nix/store/fs3k5s2f2nryipy4d6vgn7qwlijj8l37-carburetor-4.5.1/lib/python3.11/site-packages/carburetor/carburetor.py", line 13, in <module>
->     gi.require_versions({"Adw": "1", "Gtk": "4.0"})
->   File "/nix/store/40cddha2iiqzbqd6dpal3rlrgvb4p0yc-python3.11-pygobject-3.48.2/lib/python3.11/site-packages/gi/__init__.py", line 145, in require_versions
->     require_version(module_name, module_version)
->   File "/nix/store/40cddha2iiqzbqd6dpal3rlrgvb4p0yc-python3.11-pygobject-3.48.2/lib/python3.11/site-packages/gi/__init__.py", line 122, in require_version
->     raise ValueError('Namespace %s not available' % namespace)
-> ValueError: Namespace Adw not available
-> ```
-It uses `libadwaita`, so you need it to be present.
+Hey, it seems that pgbouncer handles reloads differently. This causes the daemon to hang indefinitely. You can see more details in issue #507 on GitHub: https://github.com/pgbouncer/pgbouncer/issues/507.
+
+Re-adding the following code to my `systemd.services.pgbouncer` definition resolves the issue:
+
+``` 
+serviceConfig = {
+    Type = "notify-reload";
+    ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+}; 
+```
+
+Maybe the removal of the change should be reverted?

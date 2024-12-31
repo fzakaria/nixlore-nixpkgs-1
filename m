@@ -1,49 +1,57 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libspnav: set install_name at link time; fix darwin
-Date: Tue, 31 Dec 2024 08:13:38 +0000
-Message-ID: <369596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libspnav: set install_name at link time; fix darwin
+Date: Tue, 31 Dec 2024 08:13:39 +0000
+Message-ID: <369596.patch.7456e368369a@nixpkgs.nixlore.dev>
+In-Reply-To: <369596@nixpkgs.nixlore.dev>
+References: <369596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369596/commits/7456e368369ab767c42db2688dc250b4378d7178
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-install_name_tool fails due to a lack of space to write the full path name into the library. Set the correct path at link time and eliminate the install_name_tool step.
-
-https://hydra.nixos.org/build/282734388
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+install_name_tool fails due to a lack of space to write the full path
+name into the library. Set the correct path at link time and eliminate
+the install_name_tool step.
 ---
+ pkgs/by-name/li/libspnav/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369596
-base-commit: 84564712e67fd10bcee1650b5fb905150fe43354
+diff --git a/pkgs/by-name/li/libspnav/package.nix b/pkgs/by-name/li/libspnav/package.nix
+index 92d3baa5541c..51a4805581ac 100644
+--- a/pkgs/by-name/li/libspnav/package.nix
++++ b/pkgs/by-name/li/libspnav/package.nix
+@@ -3,7 +3,6 @@
+   lib,
+   fetchFromGitHub,
+   libX11,
+-  fixDarwinDylibNames,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,14 +16,18 @@ stdenv.mkDerivation rec {
+     hash = "sha256-qBewSOiwf5iaGKLGRWOQUoHkUADuH8Q1mJCLiWCXmuQ=";
+   };
+ 
+-  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+   buildInputs = [ libX11 ];
+ 
+   configureFlags = [ "--disable-debug" ];
+-  makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-    "AR=${stdenv.cc.targetPrefix}ar"
+-  ];
++  makeFlags =
++    [
++      "CC=${stdenv.cc.targetPrefix}cc"
++      "AR=${stdenv.cc.targetPrefix}ar"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "shared=-dynamiclib"
++      "shared+=-Wl,-install_name,$(out)/lib/$(lib_so)"
++    ];
+ 
+   preInstall = ''
+     mkdir -p $out/{lib,include}

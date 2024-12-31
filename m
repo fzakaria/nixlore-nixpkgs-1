@@ -1,31 +1,44 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manifold: platforms.linux -> platforms.unix
-Date: Tue, 31 Dec 2024 07:42:27 +0000
-Message-ID: <369590.patch.dd18086a20c9@nixpkgs.nixlore.dev>
-In-Reply-To: <369590@nixpkgs.nixlore.dev>
-References: <369590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_qscintilla_2.13.2_=E2=86=92_2.14.1?=
+Date: Tue, 31 Dec 2024 07:44:30 +0000
+Message-ID: <369591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369590/commits/dd18086a20c98a6afe1b8b75aee6ba53c9e596c0
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369591
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds fine on darwin
----
- pkgs/by-name/ma/manifold/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Package Information
 
-diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
-index e4c0a608a05a..0b185bc3b041 100644
---- a/pkgs/by-name/ma/manifold/package.nix
-+++ b/pkgs/by-name/ma/manifold/package.nix
-@@ -49,6 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
-       hzeller
-       pca006132
-     ];
--    platforms = lib.platforms.linux; # currently issues with Darwin
-+    platforms = lib.platforms.unix;
-   };
- })
+- Package name: qscintilla
+- Latest released version: 2.14.1
+- Current version on the unstable channel: 2.13.2
+- Current version on the stable/release channel: 2.13.2
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@lsix  
+@peterhoeg  
+
+https://riverbankcomputing.com/software/qscintilla/download
+
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369591

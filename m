@@ -1,26 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: fix build
-Date: Tue, 31 Dec 2024 02:35:51 +0000
-Message-ID: <369521.c2566083514@nixpkgs.nixlore.dev>
-In-Reply-To: <369521@nixpkgs.nixlore.dev>
-References: <369521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] obs-studio: 30.2.3 -> 31.0.1
+Date: Tue, 31 Dec 2024 02:35:56 +0000
+Message-ID: <369193.c2566083557@nixpkgs.nixlore.dev>
+In-Reply-To: <369193@nixpkgs.nixlore.dev>
+References: <369193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369521#issuecomment-2566083514
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193#issuecomment-2566083557
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Browser sources still work fine for me (my output path is /nix/store/jaw30w2bh6jc52vvxk5bkkzgbbwhm02x-obs-studio-31.0.0, and the drv is `/nix/store/w7nqccjcbaq7s34xafvjv5ndz0z6zfhp-obs-studio-31.0.0.drv`), building at 061bcdaa.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369521`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bolt-launcher
+WHIP is indeed missing.

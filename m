@@ -1,15 +1,34 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apk-tools: 2.14.5 -> 2.14.7
-Date: Tue, 31 Dec 2024 23:30:40 +0000
-Message-ID: <362963.merged.1735687840@nixpkgs.nixlore.dev>
-In-Reply-To: <362963@nixpkgs.nixlore.dev>
-References: <362963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parsedmarc: 8.15.4 -> 8.16.0
+Date: Tue, 31 Dec 2024 23:36:34 +0000
+Message-ID: <362919.c2566753760@nixpkgs.nixlore.dev>
+In-Reply-To: <362919@nixpkgs.nixlore.dev>
+References: <362919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362919#issuecomment-2566753760
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3203438ebea2b557e07919e2277e7258fb1537e6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362919`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :white_check_mark: 2 packages built:
+
+- parsedmarc
+- parsedmarc.dist

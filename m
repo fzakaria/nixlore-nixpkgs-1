@@ -1,57 +1,36 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libspnav: set install_name at link time; fix darwin
-Date: Tue, 31 Dec 2024 08:13:39 +0000
-Message-ID: <369596.patch.7456e368369a@nixpkgs.nixlore.dev>
-In-Reply-To: <369596@nixpkgs.nixlore.dev>
-References: <369596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib3mf: 2.2.0 -> 2.3.2; openscad: unpin cgal_4; fix darwin
+Date: Tue, 31 Dec 2024 08:15:29 +0000
+Message-ID: <369588.c2566228995@nixpkgs.nixlore.dev>
+In-Reply-To: <369588@nixpkgs.nixlore.dev>
+References: <369588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369596/commits/7456e368369ab767c42db2688dc250b4378d7178
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369588#issuecomment-2566228995
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-install_name_tool fails due to a lack of space to write the full path
-name into the library. Set the correct path at link time and eliminate
-the install_name_tool step.
----
- pkgs/by-name/li/libspnav/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libspnav/package.nix b/pkgs/by-name/li/libspnav/package.nix
-index 92d3baa5541c..51a4805581ac 100644
---- a/pkgs/by-name/li/libspnav/package.nix
-+++ b/pkgs/by-name/li/libspnav/package.nix
-@@ -3,7 +3,6 @@
-   lib,
-   fetchFromGitHub,
-   libX11,
--  fixDarwinDylibNames,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,14 +16,18 @@ stdenv.mkDerivation rec {
-     hash = "sha256-qBewSOiwf5iaGKLGRWOQUoHkUADuH8Q1mJCLiWCXmuQ=";
-   };
- 
--  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-   buildInputs = [ libX11 ];
- 
-   configureFlags = [ "--disable-debug" ];
--  makeFlags = [
--    "CC=${stdenv.cc.targetPrefix}cc"
--    "AR=${stdenv.cc.targetPrefix}ar"
--  ];
-+  makeFlags =
-+    [
-+      "CC=${stdenv.cc.targetPrefix}cc"
-+      "AR=${stdenv.cc.targetPrefix}ar"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      "shared=-dynamiclib"
-+      "shared+=-Wl,-install_name,$(out)/lib/$(lib_so)"
-+    ];
- 
-   preInstall = ''
-     mkdir -p $out/{lib,include}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369588`
+
+---
+### `aarch64-darwin`
+
+  :x: 6 packages failed to build:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- openscad
+- vimPlugins.openscad-nvim
+
+  :white_check_mark: 2 packages built:
+
+- lib3mf
+- lib3mf.dev

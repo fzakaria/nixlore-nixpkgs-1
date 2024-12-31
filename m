@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tayga: fix build with gcc14
-Date: Tue, 31 Dec 2024 08:40:59 +0000
-Message-ID: <368877.merged.1735634459@nixpkgs.nixlore.dev>
-In-Reply-To: <368877@nixpkgs.nixlore.dev>
-References: <368877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libretro.{mame2016,mupen64plus,np2kai}: fix build on GCC14
+Date: Tue, 31 Dec 2024 08:43:02 +0000
+Message-ID: <368916.c2566247134@nixpkgs.nixlore.dev>
+In-Reply-To: <368916@nixpkgs.nixlore.dev>
+References: <368916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368916#issuecomment-2566247134
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d262d1b27f98ab9ced34328e6c40ef00082a4df.
+Done in #368796 and #368955.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "baongoc124" <baongoc124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dingtalk: init at 7.6.25.4122001
-Date: Tue, 31 Dec 2024 16:29:36 +0000
-Message-ID: <365333.c2566575681@nixpkgs.nixlore.dev>
-In-Reply-To: <365333@nixpkgs.nixlore.dev>
-References: <365333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maccy: 0.31.0 -> 2.3.0
+Date: Tue, 31 Dec 2024 16:55:47 +0000
+Message-ID: <365215.c2566590898@nixpkgs.nixlore.dev>
+In-Reply-To: <365215@nixpkgs.nixlore.dev>
+References: <365215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365333#issuecomment-2566575681
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365215#issuecomment-2566590898
+X-GitHub-Login: baongoc124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5034
+@FliegendeWurst Thank you. I changed the commit message.

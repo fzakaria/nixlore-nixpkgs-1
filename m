@@ -1,47 +1,65 @@
 From: "Vladimir Panteleev" <git@cy.md>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/luksroot: Implement keyFileTimeout
-Date: Tue, 31 Dec 2024 11:23:26 +0000
-Message-ID: <369628.patch.2d1e20ec05f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/luksroot: Replace string substitutions with while loops
+Date: Tue, 31 Dec 2024 11:23:27 +0000
+Message-ID: <369628.patch.253d6a4f4dc8@nixpkgs.nixlore.dev>
 In-Reply-To: <369628@nixpkgs.nixlore.dev>
 References: <369628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369628/commits/2d1e20ec05f40828957ed46d095fcc95fa0e9421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369628/commits/253d6a4f4dc8b271106720a6cc3884881eddd9c7
 X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user can then specify a very large timeout if they want to
-e.g. use remote unlocking to provision the key to the machine.
+Avoid a very large string expansion when the "$secs" argument is a
+large number.
 ---
- nixos/modules/system/boot/luksroot.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ nixos/modules/system/boot/luksroot.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index af7362231ea5..c72aa1412000 100644
+index c72aa1412000..678554f332ba 100644
 --- a/nixos/modules/system/boot/luksroot.nix
 +++ b/nixos/modules/system/boot/luksroot.nix
-@@ -260,7 +260,8 @@ let
-           ${
-             if (dev.keyFile != null) then
-               ''
--                if wait_target "key file" ${dev.keyFile}; then
-+                local timeout=${optionalString (dev.keyFileTimeout != null) (toString dev.keyFileTimeout)}
-+                if wait_target "key file" ${dev.keyFile} "$timeout"; then
-                     ${csopen} --key-file=${dev.keyFile} \
-                       ${optionalString (dev.keyFileSize != null) "--keyfile-size=${toString dev.keyFileSize}"} \
-                       ${optionalString (dev.keyFileOffset != null) "--keyfile-offset=${toString dev.keyFileOffset}"}
-@@ -1077,12 +1078,6 @@ in
-         message = "boot.initrd.luks.devices.<name>.bypassWorkqueues is not supported for kernels older than 5.9";
-       }
- 
--      {
--        assertion =
--          !config.boot.initrd.systemd.enable -> all (x: x.keyFileTimeout == null) (attrValues luks.devices);
--        message = "boot.initrd.luks.devices.<name>.keyFileTimeout is only supported for systemd initrd";
--      }
--
-       {
-         assertion =
-           config.boot.initrd.systemd.enable -> all (dev: !dev.fallbackToPassword) (attrValues luks.devices);
+@@ -42,9 +42,11 @@ let
+         if ! dev_exist $target; then
+             echo -n "Waiting $secs seconds for $desc..."
+             local success=false;
+-            for try in $(seq $secs); do
++            local try=0
++            while [ $try -lt $secs ] ; do
+                 echo -n "."
+                 sleep 1
++                try=$((try+1))
+                 if dev_exist $target; then
+                     success=true
+                     break
+@@ -68,9 +70,11 @@ let
+         if [ $? != 0 ]; then
+             echo -n "Waiting $secs seconds for YubiKey to appear..."
+             local success=false
+-            for try in $(seq $secs); do
+-                echo -n .
++            local try=0
++            while [ $try -lt $secs ] ; do
++                echo -n "."
+                 sleep 1
++                try=$((try+1))
+                 ykinfo -v 1>/dev/null 2>&1
+                 if [ $? == 0 ]; then
+                     success=true
+@@ -95,9 +99,11 @@ let
+         if [ $? != 0 ]; then
+             echo -n "Waiting $secs seconds for GPG Card to appear"
+             local success=false
+-            for try in $(seq $secs); do
+-                echo -n .
++            local try=0
++            while [ $try -lt $secs ] ; do
++                echo -n "."
+                 sleep 1
++                try=$((try+1))
+                 gpg --card-status > /dev/null 2> /dev/null
+                 if [ $? == 0 ]; then
+                     success=true

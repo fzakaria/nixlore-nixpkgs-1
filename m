@@ -1,15 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libportal: 0.8.1 -> 0.9.0
-Date: Tue, 31 Dec 2024 21:08:12 +0000
-Message-ID: <367292.c2566711356@nixpkgs.nixlore.dev>
-In-Reply-To: <367292@nixpkgs.nixlore.dev>
-References: <367292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
+Date: Tue, 31 Dec 2024 21:44:23 +0000
+Message-ID: <367107.rc1900275015@nixpkgs.nixlore.dev>
+In-Reply-To: <367107.patch.c3723a32318a@nixpkgs.nixlore.dev>
+References: <367107@nixpkgs.nixlore.dev> <367107.patch.c3723a32318a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367292#issuecomment-2566711356
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#discussion_r1900275015
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged https://github.com/NixOS/nixpkgs/pull/367114 in the meanwhile.
+> diff --git a/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix b/pkgs/development/python-modules/netbox-floorplan-plugin/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  preFixup = ''
+> +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
+> +  '';
+> +
+> +  pythonImportsCheck = [ "netbox_floorplan" ];
+> +
+> +  meta = with lib; {
+> +    description = "A netbox plugin providing floorplan mapping capability for locations and sites";
+
+```suggestion
+    description = "A netbox plugin providing floorplan mapping capability for locations and sites.";
+```

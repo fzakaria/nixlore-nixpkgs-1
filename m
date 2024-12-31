@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invoiceplane: 1.6.1 -> 1.6.2
-Date: Tue, 31 Dec 2024 11:19:21 +0000
-Message-ID: <369411.merged.1735643961@nixpkgs.nixlore.dev>
-In-Reply-To: <369411@nixpkgs.nixlore.dev>
-References: <369411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.60 -> 0.2.61
+Date: Tue, 31 Dec 2024 11:19:41 +0000
+Message-ID: <369493.merged.1735643981@nixpkgs.nixlore.dev>
+In-Reply-To: <369493@nixpkgs.nixlore.dev>
+References: <369493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369411
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f91977732ac5aab901133a998c0d538dc989ffef.
+Merged into master as db166529b2075b317cb82edf5a39a3a92dec558d.

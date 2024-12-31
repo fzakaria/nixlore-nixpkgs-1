@@ -1,19 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: 1.0.0 -> 1.0.1
-Date: Tue, 31 Dec 2024 21:37:02 +0000
-Message-ID: <369782.r2526712066@nixpkgs.nixlore.dev>
-In-Reply-To: <369782@nixpkgs.nixlore.dev>
-References: <369782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 24.05 is unmaintained
+Date: Tue, 31 Dec 2024 21:37:28 +0000
+Message-ID: <369784.merged.1735681048@nixpkgs.nixlore.dev>
+In-Reply-To: <369784@nixpkgs.nixlore.dev>
+References: <369784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369782#pullrequestreview-2526712066
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369784
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Otherwise diff LGTM
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Merged into master as 2489bd626241faec0ecfc344b2bc5c3836523a55.

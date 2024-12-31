@@ -1,79 +1,109 @@
 From: "melvyn" <melvyn2@dnsense.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] seafile-shared: 9.0.8 -> 9.0.13
-Date: Tue, 31 Dec 2024 01:55:28 +0000
-Message-ID: <369550.patch.706c8fb6e886@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] seafile-server: 11.0.12 -> 12.0.11
+Date: Tue, 31 Dec 2024 01:55:29 +0000
+Message-ID: <369550.patch.dc03a3cffb38@nixpkgs.nixlore.dev>
 In-Reply-To: <369550@nixpkgs.nixlore.dev>
 References: <369550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369550/commits/706c8fb6e886753151b249495826a287610d6027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369550/commits/dc03a3cffb38d3246b23540bc68d39e5acd7d17c
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/seafile-shared/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/by-name/se/seafile-server/package.nix | 50 +++++++++-------------
+ 1 file changed, 21 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/by-name/se/seafile-shared/package.nix b/pkgs/by-name/se/seafile-shared/package.nix
-index 4e9f5c40d3f3..f3746c208b16 100644
---- a/pkgs/by-name/se/seafile-shared/package.nix
-+++ b/pkgs/by-name/se/seafile-shared/package.nix
-@@ -1,32 +1,32 @@
- {
--  lib,
+diff --git a/pkgs/by-name/se/seafile-server/package.nix b/pkgs/by-name/se/seafile-server/package.nix
+index c30fa38965a5..6a582f3e682d 100644
+--- a/pkgs/by-name/se/seafile-server/package.nix
++++ b/pkgs/by-name/se/seafile-server/package.nix
+@@ -2,24 +2,23 @@
    stdenv,
-+  lib,
+   lib,
    fetchFromGitHub,
-   autoreconfHook,
-+  pkg-config,
-   curl,
+-  fetchpatch,
++  cmake,
++  autoreconfHook,
+   pkg-config,
+   python3,
+-  autoreconfHook,
+-  libuuid,
+-  libmysqlclient,
+-  sqlite,
++  fuse,
+   glib,
++  libarchive,
 +  libargon2,
    libevent,
++  libjwt,
++  libmysqlclient,
    libsearpc,
-   libuuid,
--  pkg-config,
-+  libwebsockets,
-   python3,
-   sqlite,
++  libuuid,
+   openssl,
+-  fuse,
+-  libarchive,
+-  libjwt,
+-  curl,
+-  which,
++  sqlite,
    vala,
--  libwebsockets,
+-  cmake,
++  which,
+   oniguruma,
+   nixosTests,
  }:
- 
- stdenv.mkDerivation rec {
-   pname = "seafile-shared";
--  version = "9.0.8";
-+  version = "9.0.13";
+@@ -39,13 +38,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "seafile-server";
+-  version = "11.0.12";
++  version = "12.0.11";
  
    src = fetchFromGitHub {
      owner = "haiwen";
-     repo = "seafile";
--    rev = "v${version}";
--    sha256 = "sha256-IpRCgPxYy1El4EEvVEfzAlbxP/osQUb7pCP3/BhkecU=";
-+    tag = "v${version}";
-+    sha256 = "sha256-QRmm9HqmW9ERoxnuw089yAVp4JMUTGTcl7Dq3yz7YFQ=";
+     repo = "seafile-server";
+-    rev = "5e6c0974e6abe5d92b8ba1db41c6ddbc1029f2d5"; # using a fixed revision because upstream may re-tag releases :/
+-    hash = "sha256-BVa4QZiHPkqRB5FvDlCSbEVxdnyxVy2KuCDb2orRMuI=";
++    rev = "fde8864542082f00957a2bb82cbe184a49c39161"; # using a fixed revision because upstream may re-tag releases :/
++    hash = "sha256-FJBlNu6vZswN7Rk+14rZuoU+EmeWLwbgj3vrpjBtrBk=";
    };
  
    nativeBuildInputs = [
--    libwebsockets
-     autoreconfHook
-     vala
-     pkg-config
-@@ -35,11 +35,13 @@ stdenv.mkDerivation rec {
+@@ -58,26 +57,19 @@ stdenv.mkDerivation {
    ];
  
    buildInputs = [
-+    curl
-+    libargon2
-+    libevent
-+    libsearpc
-     libuuid
-+    libwebsockets
-     sqlite
+-    libuuid
+-    libmysqlclient
+-    sqlite
+-    glib
 -    libsearpc
 -    libevent
--    curl
+-    python3
+     fuse
++    glib
+     libarchive
+     libjwt
++    libargon2
++    libevent
+     libevhtp
++    libjwt
++    libmysqlclient
++    libsearpc
++    libuuid
+     oniguruma
+-  ];
+-
+-  patches = [
+-    # https://github.com/haiwen/seafile-server/pull/658
+-    (fetchpatch {
+-      url = "https://github.com/haiwen/seafile-server/commit/8029a11a731bfe142af43f230f47b93811ebaaaa.patch";
+-      hash = "sha256-AWNDXIyrKXgqgq3p0m8+s3YH8dKxWnf7uEMYzSsjmX4=";
+-    })
++    sqlite
    ];
  
-   configureFlags = [
+   postInstall = ''

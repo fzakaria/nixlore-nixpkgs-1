@@ -1,58 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python312Packages.colorlog: 6.8.2 -> 6.9.0
-Date: Tue, 31 Dec 2024 14:09:31 +0000
-Message-ID: <369680.patch.3ee5ecc95bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python312Packages.isodate: 0.6.1 -> 0.7.2
+Date: Tue, 31 Dec 2024 14:09:32 +0000
+Message-ID: <369680.patch.ed0818973867@nixpkgs.nixlore.dev>
 In-Reply-To: <369680@nixpkgs.nixlore.dev>
 References: <369680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369680/commits/3ee5ecc95bcb74d941a5206da2610168fe0302ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369680/commits/ed0818973867f0870d1bbf71289fb8675b7d981d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/borntyping/python-colorlog/compare/v6.8.2...v6.9.0
+https://github.com/gweis/isodate/blob/0.7.2/CHANGES.txt
 ---
- .../python-modules/colorlog/default.nix          | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../python-modules/isodate/default.nix        | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
-index f352096610cf..ab09f5896b4a 100644
---- a/pkgs/development/python-modules/colorlog/default.nix
-+++ b/pkgs/development/python-modules/colorlog/default.nix
-@@ -2,31 +2,21 @@
+diff --git a/pkgs/development/python-modules/isodate/default.nix b/pkgs/development/python-modules/isodate/default.nix
+index e48cdcc0e861..8a5517cd705a 100644
+--- a/pkgs/development/python-modules/isodate/default.nix
++++ b/pkgs/development/python-modules/isodate/default.nix
+@@ -2,32 +2,32 @@
    lib,
    buildPythonPackage,
    fetchPypi,
--  fetchpatch2,
-   setuptools,
-   pytestCheckHook,
+-  unittestCheckHook,
+-  six,
++  setuptools,
++  setuptools-scm,
++  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "colorlog";
--  version = "6.8.2";
-+  version = "6.9.0";
-   pyproject = true;
+   pname = "isodate";
+-  version = "0.6.1";
+-  format = "setuptools";
++  version = "0.7.2";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Pj4HmkH+taG2T5eLXqT0YECpTxHw6Lu4Jh49u+ymTUQ=";
-+    hash = "sha256-v7pUobk7lPVOH0/kg5VyWj2S/SpK9wL2vXCUa9wMasI=";
+-    sha256 = "SMWIHefosKDWSMsCTIBi3ITnuEDtgehkx2FP08Envek=";
++    hash = "sha256-TNGqD0PKdvSmxsApKoX0CzXsLkPjFbWfBubTIXGpU+Y=";
    };
  
--  patches = [
--    (fetchpatch2 {
--      name = "python313-compat.patch";
--      url = "https://github.com/borntyping/python-colorlog/commit/607485def2d60b60c40c0d682574324b47fc30ba.patch";
--      hash = "sha256-oO0efAOq7XIwt40Nq5pn2eXen1+p5FiUMDihn8fYAFg=";
--      includes = [ "colorlog/wrappers.py" ];
--    })
--  ];
+-  propagatedBuildInputs = [ six ];
 -
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  nativeCheckInputs = [ unittestCheckHook ];
+-
+-  unittestFlagsArray = [
+-    "-s"
+-    "src/isodate/tests"
++  build-system = [
++    setuptools
++    setuptools-scm
+   ];
  
-   pythonImportsCheck = [ "colorlog" ];
- 
++  nativeCheckInputs = [ pytestCheckHook ];
++
+   meta = with lib; {
++    changelog = "https://github.com/gweis/isodate/blob/${version}/CHANGES.txt";
+     description = "ISO 8601 date/time parser";
+-    homepage = "http://cheeseshop.python.org/pypi/isodate";
++    homepage = "https://github.com/gweis/isodate/";
+     license = licenses.bsd0;
+   };
+ }

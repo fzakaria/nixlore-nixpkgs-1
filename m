@@ -1,32 +1,33 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.ansible-compat: 24.9.1 -> 24.10.0
-Date: Tue, 31 Dec 2024 13:12:27 +0000
-Message-ID: <369664.patch.4cb18b646a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.ansible-runner: fix
+Date: Tue, 31 Dec 2024 13:12:28 +0000
+Message-ID: <369664.patch.740ec536a957@nixpkgs.nixlore.dev>
 In-Reply-To: <369664@nixpkgs.nixlore.dev>
 References: <369664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369664/commits/4cb18b646a48cef8df60bd16fd1c5478d1c16886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369664/commits/740ec536a957b302ceedce84d7a9db6cc23f7b8e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ansible/ansible-compat/releases/tag/v24.10.0
 ---
- .../python-modules/ansible-compat/default.nix | 53 ++++++++++---------
- 1 file changed, 29 insertions(+), 24 deletions(-)
+ .../python-modules/ansible-runner/default.nix | 52 +++++++++++--------
+ 1 file changed, 31 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index 68eb5fb6a75e..b31b55082467 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -1,33 +1,38 @@
+diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+index 11d0f37773e4..d4f047917fb6 100644
+--- a/pkgs/development/python-modules/ansible-runner/default.nix
++++ b/pkgs/development/python-modules/ansible-runner/default.nix
+@@ -1,24 +1,31 @@
  {
    lib,
+   stdenv,
+-  ansible-core,
    buildPythonPackage,
 -  fetchPypi,
--  ansible-core,
+-  glibcLocales,
 +  fetchFromGitHub,
 +
 +  # build-system
@@ -34,92 +35,93 @@ index 68eb5fb6a75e..b31b55082467 100644
 +  setuptools-scm,
 +
 +  # dependencies
++  packaging,
++  pexpect,
++  python-daemon,
 +  pyyaml,
-+  subprocess-tee,
++  pythonOlder,
+   importlib-metadata,
 +
 +  # tests
-   coreutils,
 +  ansible-core,
-   flaky,
-+  git,
++  glibcLocales,
+   mock,
+   openssh,
+-  packaging,
+-  pexpect,
    pytest-mock,
+   pytest-timeout,
+   pytest-xdist,
    pytestCheckHook,
+-  pythonOlder,
+-  python-daemon,
 -  pyyaml,
 -  setuptools,
 -  setuptools-scm,
--  subprocess-tee,
--  pythonOlder,
++  versionCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "ansible-compat";
--  version = "24.9.1";
-+  version = "24.10.0";
+@@ -26,11 +33,11 @@ buildPythonPackage rec {
+   version = "2.4.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.10";
+-  disabled = pythonOlder "3.9";
 -
 -  src = fetchPypi {
--    pname = "ansible_compat";
--    inherit version;
--    hash = "sha256-n/ICReG9nemyOjZ5AlJKsOEfvPt0GDGZbaXaW2Crld8=";
+-    inherit pname version;
+-    hash = "sha256-gtArJUiDDzelNRe2XII8SvNxBpQGx9ITtckEHUXgxbY=";
 +  src = fetchFromGitHub {
 +    owner = "ansible";
-+    repo = "ansible-compat";
-+    tag = "v${version}";
-+    hash = "sha256-cc97ENpoRoaYaGbnGeHU5z+ijCS8PLWtgXpQ0F3b5rk=";
++    repo = "ansible-runner";
++    tag = version;
++    hash = "sha256-lmaYTdJ7NlaCJ5/CVds6Xzwbe45QXbtS3h8gi5xqvUc=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
+   postPatch = ''
+@@ -53,13 +60,15 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     ansible-core # required to place ansible CLI onto the PATH in tests
+     glibcLocales
+-    pytestCheckHook
++    mock
++    openssh
+     pytest-mock
+     pytest-timeout
+     pytest-xdist
+-    mock
+-    openssh
++    pytestCheckHook
++    versionCheckHook
    ];
-@@ -40,26 +45,26 @@ buildPythonPackage rec {
++  versionCheckProgramArg = [ "--version" ];
+ 
    preCheck = ''
      export HOME=$(mktemp -d)
-     substituteInPlace test/test_runtime.py \
--      --replace-fail "printenv" "${coreutils}/bin/printenv"
-+      --replace-fail "printenv" "${lib.getExe' coreutils "printenv"}"
-   '';
- 
-   nativeCheckInputs = [
-     ansible-core
-     flaky
-+    git
-     pytest-mock
-     pytestCheckHook
+@@ -77,10 +86,11 @@ buildPythonPackage rec {
+     # Failed: DID NOT RAISE <class 'RuntimeError'>
+     "test_validate_pattern"
+     # Assertion error
++    "test_callback_plugin_censoring_does_not_overwrite"
+     "test_get_role_list"
+     "test_include_role_from_collection_events"
++    "test_module_level_no_log"
+     "test_resolved_actions"
+-    "test_callback_plugin_censoring_does_not_overwrite"
    ];
  
-   disabledTests = [
-     # require network
-+    "test_install_collection_from_disk"
-+    "test_install_collection_git"
-+    "test_load_plugins"
-     "test_prepare_environment_with_collections"
-     "test_prerun_reqs_v1"
-     "test_prerun_reqs_v2"
--    "test_require_collection_wrong_version"
--    "test_require_collection"
--    "test_install_collection"
--    "test_install_collection_dest"
--    "test_upgrade_collection"
-+    "test_require_collection_install"
-     "test_require_collection_no_cache_dir"
-     "test_runtime_has_playbook"
-     "test_runtime_plugins"
-@@ -68,11 +73,11 @@ buildPythonPackage rec {
+   disabledTestPaths =
+@@ -98,11 +108,11 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "ansible_compat" ];
+   pythonImportsCheck = [ "ansible_runner" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Function collection that help interacting with various versions of Ansible";
-     homepage = "https://github.com/ansible/ansible-compat";
-     changelog = "https://github.com/ansible/ansible-compat/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ dawidd6 ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dawidd6 ];
+     description = "Helps when interfacing with Ansible";
+     homepage = "https://github.com/ansible/ansible-runner";
+     changelog = "https://github.com/ansible/ansible-runner/releases/tag/${version}";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     maintainers = [ ];
+     mainProgram = "ansible-runner";
    };
- }

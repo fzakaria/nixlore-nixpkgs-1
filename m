@@ -1,27 +1,28 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
-Date: Tue, 31 Dec 2024 10:07:33 +0000
-Message-ID: <369397.rc1900029195@nixpkgs.nixlore.dev>
-In-Reply-To: <369397.rc1900024851@nixpkgs.nixlore.dev>
-References: <369397@nixpkgs.nixlore.dev> <369397.rc1900024851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype 0.81.0 -> 0.86.1
+Date: Tue, 31 Dec 2024 10:12:51 +0000
+Message-ID: <369465.c2566313699@nixpkgs.nixlore.dev>
+In-Reply-To: <369465@nixpkgs.nixlore.dev>
+References: <369465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1900029195
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369465#issuecomment-2566313699
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  stdenv,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  versionCheckHook,
-> +  pkg-config,
-> +  openssl,
-> +  nix-update-script,
-> +  pixi-pack,
+## `nixpkgs-review` result
 
-Is there any lint for parameters order? I may forget these sometimes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369465`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- grype
+- sbomnix
+- sbomnix.dist

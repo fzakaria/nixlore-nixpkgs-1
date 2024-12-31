@@ -1,15 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-qt: 20200403 -> 20200507
-Date: Tue, 31 Dec 2024 05:27:30 +0000
-Message-ID: <369455.closed.1735622850@nixpkgs.nixlore.dev>
-In-Reply-To: <369455@nixpkgs.nixlore.dev>
-References: <369455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easytier: 2.1.0 -> 2.1.1
+Date: Tue, 31 Dec 2024 05:41:35 +0000
+Message-ID: <369513.c2566150569@nixpkgs.nixlore.dev>
+In-Reply-To: <369513@nixpkgs.nixlore.dev>
+References: <369513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369455
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369513#issuecomment-2566150569
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

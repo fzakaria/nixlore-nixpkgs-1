@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl-8_5: fix build
-Date: Tue, 31 Dec 2024 17:48:07 +0000
-Message-ID: <369404.r2526627651@nixpkgs.nixlore.dev>
-In-Reply-To: <369404@nixpkgs.nixlore.dev>
-References: <369404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: bind /etc/dconf
+Date: Tue, 31 Dec 2024 17:53:20 +0000
+Message-ID: <369279.r2526629736@nixpkgs.nixlore.dev>
+In-Reply-To: <369279@nixpkgs.nixlore.dev>
+References: <369279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369404#pullrequestreview-2526627651
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369279#pullrequestreview-2526629736
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Having reviewed the list of current bind entries and read through the usecase, I'm amenable to this, but I'd also like to hear from @NixOS/gnome folks.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

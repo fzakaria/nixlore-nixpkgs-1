@@ -1,44 +1,42 @@
-From: "Samuel Tardieu" <sam@rfc1149.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_001/100]_tree-sitter:_0.24.3_=E2=86=92_0.24.4?=
-Date: Tue, 31 Dec 2024 14:36:41 +0000
-Message-ID: <369690.patch.bd6a973e1664@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] cacert: 3.104 -> 3.107
+Date: Tue, 31 Dec 2024 14:36:42 +0000
+Message-ID: <369690.patch.b50e39dcbd30@nixpkgs.nixlore.dev>
 In-Reply-To: <369690@nixpkgs.nixlore.dev>
 References: <369690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/bd6a973e1664ffc4ffd9f2c1509e29212fa5ffea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/b50e39dcbd30bb963d0b011b59215380c164577d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tree-sitter/tree-sitter/compare/v0.24.3...v0.24.4
-(cherry picked from commit bf92ca56f46baec4f269552d6b0491fa3fb20576)
+https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/WH8hT2HA7RM
+(cherry picked from commit 34887f20f659bf5cd3ab182179a739ba32ba048a)
 ---
- pkgs/development/tools/parsing/tree-sitter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index 87915de31ec4..5ac947c072f8 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -27,8 +27,8 @@ let
-   # 2) nix-build -A tree-sitter.updater.update-all-grammars
-   # 3) Set GITHUB_TOKEN env variable to avoid api rate limit (Use a Personal Access Token from https://github.com/settings/tokens It does not need any permissions)
-   # 4) run the ./result script that is output by that (it updates ./grammars)
--  version = "0.24.3";
--  hash = "sha256-2Pg4D1Pf1Ex6ykXouAJvD1NVfg5CH4rCQcSTAJmYwd4=";
-+  version = "0.24.4";
-+  hash = "sha256-DIlPEz8oTzLm5BZHPjIQCHDHUXdUhL+LRrkld11HzXw=";
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index d98a50f34fe4..2ae890496aff 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -20,7 +20,7 @@ let
+   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
  
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage {
-   pname = "tree-sitter";
-   inherit src version;
+-  srcVersion = "3.104";
++  srcVersion = "3.107";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -37,7 +37,7 @@ let
+       owner = "nss-dev";
+       repo = "nss";
+       rev = "NSS_${lib.replaceStrings ["."] ["_"] version}_RTM";
+-      hash = "sha256-TEGEKocapU5OTqx69n8nrn/X3SZr49d1alHM73UnDJw=";
++      hash = "sha256-c6ks/pBvZHipNkmBy784s96zMYP+D9q3VlVrPVSohLw=";
+     };
  
--  cargoHash = "sha256-0ZoXf0eV3kmHaRoHcWrVEgoWnYNBsY9GiFfy84H+0mc=";
-+  cargoHash = "sha256-32CcOb5op+7QOgLSw+8rvMW3GjJ0jaQsryX5DiW+bIk=";
- 
-   buildInputs =
-     lib.optionals stdenv.hostPlatform.isDarwin [ Security CoreServices ];
+     dontBuild = true;

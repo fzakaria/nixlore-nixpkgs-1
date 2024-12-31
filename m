@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.11] helmsman: only build helmsman subPackage
-Date: Tue, 31 Dec 2024 13:45:59 +0000
-Message-ID: <369671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] helmsman: nixfmt-rfc-style
+Date: Tue, 31 Dec 2024 13:46:00 +0000
+Message-ID: <369671.patch.ccd72d4a3010@nixpkgs.nixlore.dev>
+In-Reply-To: <369671@nixpkgs.nixlore.dev>
+References: <369671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369671/commits/ccd72d4a30103a37296d0f8c0d3990d32dc736e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #355293.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a141face92ff0b03c8d9613178399089b7483aed)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/369671
-base-commit: 3d53b26188c2c9959c37b9059031fcf9aa7128c7
+ pkgs/by-name/he/helmsman/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/he/helmsman/package.nix b/pkgs/by-name/he/helmsman/package.nix
+index ad4fc5edaee0..d477fec2940b 100644
+--- a/pkgs/by-name/he/helmsman/package.nix
++++ b/pkgs/by-name/he/helmsman/package.nix
+@@ -1,4 +1,9 @@
+-{ lib, buildGoModule, fetchFromGitHub, ... }:
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  ...
++}:
+ 
+ buildGoModule rec {
+   pname = "helmsman";

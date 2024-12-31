@@ -1,235 +1,263 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] cudaPackages.saxpy: avoid `lib.fileset`
-Date: Tue, 31 Dec 2024 15:06:25 +0000
-Message-ID: <369694.patch.a38901aa8539@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] release: forbid use of `lib.fileset` in Nixpkgs
+Date: Tue, 31 Dec 2024 15:06:26 +0000
+Message-ID: <369694.patch.8725e466ef2b@nixpkgs.nixlore.dev>
 In-Reply-To: <369694@nixpkgs.nixlore.dev>
 References: <369694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369694/commits/a38901aa8539613589598f59f567b9001199badd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369694/commits/8725e466ef2bcc5be69106c16dbf69b9ef989273
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cuda-modules/saxpy/CMakeLists.txt         | 12 ----
- .../cuda-modules/saxpy/default.nix            |  9 +--
- pkgs/development/cuda-modules/saxpy/saxpy.cu  | 68 -------------------
- .../cuda-modules/saxpy/src/CMakeLists.txt     | 12 ++++
- .../cuda-modules/saxpy/src/saxpy.cu           | 68 +++++++++++++++++++
- 5 files changed, 81 insertions(+), 88 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/saxpy/CMakeLists.txt
- delete mode 100644 pkgs/development/cuda-modules/saxpy/saxpy.cu
- create mode 100644 pkgs/development/cuda-modules/saxpy/src/CMakeLists.txt
- create mode 100644 pkgs/development/cuda-modules/saxpy/src/saxpy.cu
+Due to Nix bug <https://github.com/NixOS/nix/issues/11503>,
+`builtins.filterSource` and chroot stores interact in a confusing
+and broken way that breaks `lib.fileset`. This means that uses of
+the API inside Nixpkgs keep breaking the NixOS installer, blocking
+the channel. The resulting error messages are inscrutable (they look
+like “the installer test is trying to download `curl`…?” and
+eventually bottom out in a derivation that has the wrong `outPath`
+because of the chroot store causing an incorrect `lib.fileset` result).
 
-diff --git a/pkgs/development/cuda-modules/saxpy/CMakeLists.txt b/pkgs/development/cuda-modules/saxpy/CMakeLists.txt
-deleted file mode 100644
-index a6954e6e8bee..000000000000
---- a/pkgs/development/cuda-modules/saxpy/CMakeLists.txt
-+++ /dev/null
-@@ -1,12 +0,0 @@
--cmake_minimum_required(VERSION 3.25)
--project(saxpy LANGUAGES CXX CUDA)
--
--find_package(CUDAToolkit REQUIRED COMPONENTS cudart cublas)
--
--add_executable(saxpy saxpy.cu)
--target_link_libraries(saxpy PUBLIC CUDA::cublas CUDA::cudart m)
--target_compile_features(saxpy PRIVATE cxx_std_14)
--target_compile_options(saxpy PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:
--                                     --expt-relaxed-constexpr>)
--
--install(TARGETS saxpy)
-diff --git a/pkgs/development/cuda-modules/saxpy/default.nix b/pkgs/development/cuda-modules/saxpy/default.nix
-index 57b6120ccea9..c1d1711fc997 100644
---- a/pkgs/development/cuda-modules/saxpy/default.nix
-+++ b/pkgs/development/cuda-modules/saxpy/default.nix
-@@ -18,19 +18,12 @@ let
-     libcublas
-     ;
-   inherit (lib) getDev getLib getOutput;
--  fs = lib.fileset;
- in
- backendStdenv.mkDerivation {
-   pname = "saxpy";
-   version = "unstable-2023-07-11";
+Whenever this happens, someone (well, in practice K900 or I)
+has to bisect the change that introduced it and remove the use of
+`lib.fileset`. This has happened at least three times in the past
+four months (I believe I might actually be missing one here, but
+these are the ones I remember and could easily dig up):
+
+* <https://github.com/NixOS/nixpkgs/pull/340046>
+* <https://github.com/NixOS/nixpkgs/pull/352491>
+* <https://github.com/NixOS/nixpkgs/pull/369459>
+
+The options I see here are:
+
+1. Forbid use of `lib.fileset` within Nixpkgs until the Nix bug is
+   fixed. This is the approach taken here. External users of Nixpkgs
+   can continue to use the API as normal, but using it from within
+   something that affects any release jobset `outPath`s will cause an
+   evaluation failure with a hopefully‐helpful error message.
+
+2. Forbid `lib.fileset` and also all of the other library APIs that use
+   `builtins.filterSource`. I’m happy to do this, but so far none of
+   those have broken the installer, so I decided to start small and
+   worry about the others if they end up causing a problem in practice.
+
+3. Forbid `builtins.filterSource` directly. This is hard and would
+   require more invasive `builtins.scopedImport` crimes to do at
+   evaluation time. I think this would realistically have to be done in
+   something like nixpkgs-vet instead and I didn’t have much luck
+   shoehorning a check like this into that codebase when I tried.
+
+4. Fix the Nix bug. This would be great! But also it doesn’t seem to be
+   happening any time soon, it seems difficult to fix in a way that
+   doesn’t subtly break compatibility with the previous semantics, and
+   arguably the fix would need backporting all the way back to 2.3
+   given our minimum version policy.
+
+5. Do nothing; have people continue to innocuously use `lib.fileset`
+   throughout Nixpkgs, breaking the installer whenever one of them
+   sneaks in to that closure, causing the channel to be blocked and
+   requiring expensive bisections to narrow down the inscrutable test
+   failure to the package using `lib.fileset`, which then needs moving
+   back off it. This sucks for the people who keep having to track it
+   down, holds back important channel bumps, and the criteria for when
+   it’s okay to use `lib.fileset` are not realistically possible to
+   teach to all contributors.
+
+I'd be happy to work on (2) as an alternative; (3) would be difficult
+and seems like overkill, (4) is not really something I trust myself
+to do and wouldn’t address the immediate problem, and (5) isn’t
+sustainable. I think that the current approach here is the best
+trade‐off for now, as `lib.fileset` seems to be the only prominent
+user of the `builtins.filterSource` API that works with full store
+paths, exposing it to the Nix bug. It’s unfortunate to lose the
+nice API, but since we can’t rely on it to produce correct results
+and the channels keep getting blocked as a result, I don’t think
+we really have an alternative right now.
+---
+ pkgs/top-level/default.nix                    | 23 +++++++++++++++++-
+ pkgs/top-level/release-cross.nix              |  5 +++-
+ pkgs/top-level/release-cuda.nix               |  2 ++
+ pkgs/top-level/release-lib.nix                |  5 +++-
+ pkgs/top-level/release-outpaths.nix           |  2 ++
+ pkgs/top-level/release-python.nix             |  2 ++
+ pkgs/top-level/release-small.nix              |  2 ++
+ .../release-unfree-redistributable.nix        |  2 ++
+ pkgs/top-level/release.nix                    | 24 +++++++++++--------
+ 9 files changed, 54 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index 5c224802d5bf..fd443ac773ff 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -27,6 +27,10 @@
+ , # Allow a configuration attribute set to be passed in as an argument.
+   config ? {}
  
--  src = fs.toSource {
--    root = ./.;
--    fileset = fs.unions [
--      ./CMakeLists.txt
--      ./saxpy.cu
++, # Temporary hack to let Nixpkgs forbid internal use of `lib.fileset`
++  # until <https://github.com/NixOS/nix/issues/11503> is fixed.
++  __allowFileset ? true
++
+ , # List of overlays layers used to extend Nixpkgs.
+   overlays ? []
+ 
+@@ -47,7 +51,24 @@ let # Rename the function arguments
+   crossSystem0 = crossSystem;
+ 
+ in let
+-  lib = import ../../lib;
++  pristineLib = import ../../lib;
++
++  lib =
++    if __allowFileset then
++      pristineLib
++    else
++      pristineLib.extend (_: _: {
++        fileset = abort ''
++
++          The use of `lib.fileset` is currently forbidden in Nixpkgs due to the
++          upstream Nix bug <https://github.com/NixOS/nix/issues/11503>. This
++          causes difficult‐to‐debug errors when combined with chroot stores,
++          such as in the NixOS installer.
++
++          For packages that require source to be vendored inside Nixpkgs,
++          please use a subdirectory of the package instead.
++        '';
++      });
+ 
+   inherit (lib) throwIfNot;
+ 
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index 1ce8f8f709e2..492a7503a03d 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -17,7 +17,10 @@
+ , # Strip most of attributes when evaluating to spare memory usage
+   scrubJobs ? true
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+-  nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
++  nixpkgsArgs ? {
++    config = { allowUnfree = false; inHydra = true; };
++    __allowFileset = false;
++  }
+ }:
+ 
+ let
+diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+index 945f0e6d2954..a19bc6f8ecaa 100644
+--- a/pkgs/top-level/release-cuda.nix
++++ b/pkgs/top-level/release-cuda.nix
+@@ -43,6 +43,8 @@ in
+       "${variant}Support" = true;
+       inHydra = true;
+     };
++
++    __allowFileset = false;
+   },
+   ...
+ }@args:
+diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+index c7581c47d341..a2821386ce3e 100644
+--- a/pkgs/top-level/release-lib.nix
++++ b/pkgs/top-level/release-lib.nix
+@@ -3,7 +3,10 @@
+ , packageSet ? (import ../..)
+ , scrubJobs ? true
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+-  nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
++  nixpkgsArgs ? {
++    config = { allowUnfree = false; inHydra = true; };
++    __allowFileset = false;
++  }
+ }:
+ 
+ let
+diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
+index 0b70ea631244..e6caabec04e9 100644
+--- a/pkgs/top-level/release-outpaths.nix
++++ b/pkgs/top-level/release-outpaths.nix
+@@ -57,6 +57,8 @@ let
+ 
+             inHydra = true;
+           };
++
++          __allowFileset = false;
+         };
+       };
+   recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
+diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
+index a6222acaad53..161a6ddb68c3 100644
+--- a/pkgs/top-level/release-python.nix
++++ b/pkgs/top-level/release-python.nix
+@@ -15,6 +15,8 @@
+       allowUnfree = false;
+       inHydra = true;
+     };
++
++    __allowFileset = false;
+   },
+ }:
+ 
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index 42cf6e79b732..511cef6a0d8a 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -19,6 +19,8 @@
+       allowUnfree = false;
+       inHydra = true;
+     };
++
++    __allowFileset = false;
+   },
+ }:
+ 
+diff --git a/pkgs/top-level/release-unfree-redistributable.nix b/pkgs/top-level/release-unfree-redistributable.nix
+index 96384e9fb020..45940c4d02cc 100644
+--- a/pkgs/top-level/release-unfree-redistributable.nix
++++ b/pkgs/top-level/release-unfree-redistributable.nix
+@@ -37,6 +37,8 @@
+       cudaSupport = true;
+       inHydra = true;
+     };
++
++    __allowFileset = false;
+   },
+   # We only build the full package set on infrequently releasing channels.
+   full ? false,
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 0140f0bd9d6a..78bdf1491125 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -28,16 +28,20 @@
+   # Strip most of attributes when evaluating to spare memory usage
+ , scrubJobs ? true
+   # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+-, nixpkgsArgs ? { config = {
+-    allowUnfree = false;
+-    inHydra = true;
+-    # Exceptional unsafe packages that we still build and distribute,
+-    # so users choosing to allow don't have to rebuild them every time.
+-    permittedInsecurePackages = [
+-      "olm-3.2.16" # see PR #347899
+-      "kanidm_1_3-1.3.3"
 -    ];
--  };
-+  src = ./src;
+-  }; }
++, nixpkgsArgs ? {
++    config = {
++      allowUnfree = false;
++      inHydra = true;
++      # Exceptional unsafe packages that we still build and distribute,
++      # so users choosing to allow don't have to rebuild them every time.
++      permittedInsecurePackages = [
++        "olm-3.2.16" # see PR #347899
++        "kanidm_1_3-1.3.3"
++      ];
++    };
++
++    __allowFileset = false;
++  }
  
-   __structuredAttrs = true;
-   strictDeps = true;
-diff --git a/pkgs/development/cuda-modules/saxpy/saxpy.cu b/pkgs/development/cuda-modules/saxpy/saxpy.cu
-deleted file mode 100644
-index 912a6d1647b1..000000000000
---- a/pkgs/development/cuda-modules/saxpy/saxpy.cu
-+++ /dev/null
-@@ -1,68 +0,0 @@
--#include <cublas_v2.h>
--#include <cuda_runtime.h>
--#include <vector>
--
--#include <stdio.h>
--
--static inline void check(cudaError_t err, const char *context) {
--  if (err != cudaSuccess) {
--    fprintf(stderr, "CUDA error at %s: %s\n", context, cudaGetErrorString(err));
--    std::exit(EXIT_FAILURE);
--  }
--}
--
--#define CHECK(x) check(x, #x)
--
--__global__ void saxpy(int n, float a, float *x, float *y) {
--  int i = blockIdx.x * blockDim.x + threadIdx.x;
--  if (i < n)
--    y[i] = a * x[i] + y[i];
--}
--
--int main(void) {
--  setbuf(stderr, NULL);
--  fprintf(stderr, "Start\n");
--
--  int rtVersion, driverVersion;
--  CHECK(cudaRuntimeGetVersion(&rtVersion));
--  CHECK(cudaDriverGetVersion(&driverVersion));
--
--  fprintf(stderr, "Runtime version: %d\n", rtVersion);
--  fprintf(stderr, "Driver version: %d\n", driverVersion);
--
--  constexpr int N = 1 << 10;
--
--  std::vector<float> xHost(N), yHost(N);
--  for (int i = 0; i < N; i++) {
--    xHost[i] = 1.0f;
--    yHost[i] = 2.0f;
--  }
--
--  fprintf(stderr, "Host memory initialized, copying to the device\n");
--  fflush(stderr);
--
--  float *xDevice, *yDevice;
--  CHECK(cudaMalloc(&xDevice, N * sizeof(float)));
--  CHECK(cudaMalloc(&yDevice, N * sizeof(float)));
--
--  CHECK(cudaMemcpy(xDevice, xHost.data(), N * sizeof(float),
--                   cudaMemcpyHostToDevice));
--  CHECK(cudaMemcpy(yDevice, yHost.data(), N * sizeof(float),
--                   cudaMemcpyHostToDevice));
--  fprintf(stderr, "Scheduled a cudaMemcpy, calling the kernel\n");
--
--  saxpy<<<(N + 255) / 256, 256>>>(N, 2.0f, xDevice, yDevice);
--  fprintf(stderr, "Scheduled a kernel call\n");
--  CHECK(cudaGetLastError());
--
--  CHECK(cudaMemcpy(yHost.data(), yDevice, N * sizeof(float),
--                   cudaMemcpyDeviceToHost));
--
--  float maxError = 0.0f;
--  for (int i = 0; i < N; i++)
--    maxError = max(maxError, abs(yHost[i] - 4.0f));
--  fprintf(stderr, "Max error: %f\n", maxError);
--
--  CHECK(cudaFree(xDevice));
--  CHECK(cudaFree(yDevice));
--}
-diff --git a/pkgs/development/cuda-modules/saxpy/src/CMakeLists.txt b/pkgs/development/cuda-modules/saxpy/src/CMakeLists.txt
-new file mode 100644
-index 000000000000..a6954e6e8bee
---- /dev/null
-+++ b/pkgs/development/cuda-modules/saxpy/src/CMakeLists.txt
-@@ -0,0 +1,12 @@
-+cmake_minimum_required(VERSION 3.25)
-+project(saxpy LANGUAGES CXX CUDA)
-+
-+find_package(CUDAToolkit REQUIRED COMPONENTS cudart cublas)
-+
-+add_executable(saxpy saxpy.cu)
-+target_link_libraries(saxpy PUBLIC CUDA::cublas CUDA::cudart m)
-+target_compile_features(saxpy PRIVATE cxx_std_14)
-+target_compile_options(saxpy PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:
-+                                     --expt-relaxed-constexpr>)
-+
-+install(TARGETS saxpy)
-diff --git a/pkgs/development/cuda-modules/saxpy/src/saxpy.cu b/pkgs/development/cuda-modules/saxpy/src/saxpy.cu
-new file mode 100644
-index 000000000000..912a6d1647b1
---- /dev/null
-+++ b/pkgs/development/cuda-modules/saxpy/src/saxpy.cu
-@@ -0,0 +1,68 @@
-+#include <cublas_v2.h>
-+#include <cuda_runtime.h>
-+#include <vector>
-+
-+#include <stdio.h>
-+
-+static inline void check(cudaError_t err, const char *context) {
-+  if (err != cudaSuccess) {
-+    fprintf(stderr, "CUDA error at %s: %s\n", context, cudaGetErrorString(err));
-+    std::exit(EXIT_FAILURE);
-+  }
-+}
-+
-+#define CHECK(x) check(x, #x)
-+
-+__global__ void saxpy(int n, float a, float *x, float *y) {
-+  int i = blockIdx.x * blockDim.x + threadIdx.x;
-+  if (i < n)
-+    y[i] = a * x[i] + y[i];
-+}
-+
-+int main(void) {
-+  setbuf(stderr, NULL);
-+  fprintf(stderr, "Start\n");
-+
-+  int rtVersion, driverVersion;
-+  CHECK(cudaRuntimeGetVersion(&rtVersion));
-+  CHECK(cudaDriverGetVersion(&driverVersion));
-+
-+  fprintf(stderr, "Runtime version: %d\n", rtVersion);
-+  fprintf(stderr, "Driver version: %d\n", driverVersion);
-+
-+  constexpr int N = 1 << 10;
-+
-+  std::vector<float> xHost(N), yHost(N);
-+  for (int i = 0; i < N; i++) {
-+    xHost[i] = 1.0f;
-+    yHost[i] = 2.0f;
-+  }
-+
-+  fprintf(stderr, "Host memory initialized, copying to the device\n");
-+  fflush(stderr);
-+
-+  float *xDevice, *yDevice;
-+  CHECK(cudaMalloc(&xDevice, N * sizeof(float)));
-+  CHECK(cudaMalloc(&yDevice, N * sizeof(float)));
-+
-+  CHECK(cudaMemcpy(xDevice, xHost.data(), N * sizeof(float),
-+                   cudaMemcpyHostToDevice));
-+  CHECK(cudaMemcpy(yDevice, yHost.data(), N * sizeof(float),
-+                   cudaMemcpyHostToDevice));
-+  fprintf(stderr, "Scheduled a cudaMemcpy, calling the kernel\n");
-+
-+  saxpy<<<(N + 255) / 256, 256>>>(N, 2.0f, xDevice, yDevice);
-+  fprintf(stderr, "Scheduled a kernel call\n");
-+  CHECK(cudaGetLastError());
-+
-+  CHECK(cudaMemcpy(yHost.data(), yDevice, N * sizeof(float),
-+                   cudaMemcpyDeviceToHost));
-+
-+  float maxError = 0.0f;
-+  for (int i = 0; i < N; i++)
-+    maxError = max(maxError, abs(yHost[i] - 4.0f));
-+  fprintf(stderr, "Max error: %f\n", maxError);
-+
-+  CHECK(cudaFree(xDevice));
-+  CHECK(cudaFree(yDevice));
-+}
+   # This flag, if set to true, will inhibit the use of `mapTestOn`
+   # and `release-lib.packagePlatforms`.  Generally, it causes the

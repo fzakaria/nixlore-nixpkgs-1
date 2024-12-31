@@ -1,17 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] doc: Add warning for configuration file copy in flake systems
-Date: Tue, 31 Dec 2024 02:54:59 +0000
-Message-ID: <369371.r2526128881@nixpkgs.nixlore.dev>
-In-Reply-To: <369371@nixpkgs.nixlore.dev>
-References: <369371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-trim: add missing zlib dependency
+Date: Tue, 31 Dec 2024 02:55:48 +0000
+Message-ID: <369536.r2526129094@nixpkgs.nixlore.dev>
+In-Reply-To: <369536@nixpkgs.nixlore.dev>
+References: <369536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369371#pullrequestreview-2526128881
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369536#pullrequestreview-2526129094
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+LGTM built on x64 linux and aarch64-darwin
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

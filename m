@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] utpm: init at 0-unstable-2024-12-17
-Date: Tue, 31 Dec 2024 14:27:04 +0000
-Message-ID: <369238.merged.1735655224@nixpkgs.nixlore.dev>
-In-Reply-To: <369238@nixpkgs.nixlore.dev>
-References: <369238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.manifold3d: 3.0.0 -> 3.0.1
+Date: Tue, 31 Dec 2024 14:31:12 +0000
+Message-ID: <369310.merged.1735655472@nixpkgs.nixlore.dev>
+In-Reply-To: <369310@nixpkgs.nixlore.dev>
+References: <369310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369238
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369310
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8d65fc97a7d28ec0caac78ca2b7a87f2072beb66.
+Merged into master as b07e22b9a906749e2c4a944d0b932e287d054757.

@@ -1,42 +1,51 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pylint: 3.3.1 -> 3.3.3
-Date: Tue, 31 Dec 2024 13:43:01 +0000
-Message-ID: <369668.patch.59439ee4f490@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.astroid: 3.3.5 -> 3.3.8
+Date: Tue, 31 Dec 2024 13:43:02 +0000
+Message-ID: <369668.patch.09d6a2f64f37@nixpkgs.nixlore.dev>
 In-Reply-To: <369668@nixpkgs.nixlore.dev>
 References: <369668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369668/commits/59439ee4f490e13b7fb110b5e99983576161c7dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369668/commits/09d6a2f64f370527bc34ac21468fb364b86490ce
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/astroid/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 9b98543b3004..e662589d9621 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index a39b8a395b70..01c25a4c2be6 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "3.3.1";
-+  version = "3.3.3";
+   pname = "astroid";
+-  version = "3.3.5"; # Check whether the version is compatible with pylint
++  version = "3.3.8"; # Check whether the version is compatible with pylint
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -31,8 +31,8 @@ buildPythonPackage rec {
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "pylint-dev";
-     repo = "pylint";
+     owner = "PyCQA";
+     repo = "astroid";
 -    rev = "refs/tags/v${version}";
--    hash = "sha256-cnMYHHtIRxIySfZV0jTn+OFji+72cOReyNNDiJ9pbAg=";
+-    hash = "sha256-IFcBb0BP0FRYCztV3FscBPTDeKrGbr23nxeibSuNRno=";
 +    tag = "v${version}";
-+    hash = "sha256-ldeosRAjh60aB5db/ojtttvevhpKQa3wk7u8MpTq13Q=";
++    hash = "sha256-KKQuLomCHhVYMX1gE9WuqbXOfsf2izGlLE0Ml62gY3k=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ setuptools ];
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/PyCQA/astroid/blob/${src.rev}/ChangeLog";
++    changelog = "https://github.com/PyCQA/astroid/blob/v${version}/ChangeLog";
+     description = "Abstract syntax tree for Python with inference support";
+     homepage = "https://github.com/PyCQA/astroid";
+     license = licenses.lgpl21Plus;

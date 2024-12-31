@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sscg: init at 3.0.5
-Date: Mon, 30 Dec 2024 20:09:52 +0000
-Message-ID: <357346.merged.1735589392@nixpkgs.nixlore.dev>
-In-Reply-To: <357346@nixpkgs.nixlore.dev>
-References: <357346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/build-support: cc-wrapper.sh not detecting c++ files by extension
+Date: Tue, 31 Dec 2024 11:28:08 +0000
+Message-ID: <357527.merged.1735644488@nixpkgs.nixlore.dev>
+In-Reply-To: <357527@nixpkgs.nixlore.dev>
+References: <357527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357346
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4f2bb3f2e143db7a9b117a4727ea33e97d49f9f.
+Merged into staging as af2c2639f19e5bbbde90390b1d1a284553ccc447.

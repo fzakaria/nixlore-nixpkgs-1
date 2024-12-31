@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pydevccu: 0.1.8 -> 0.1.9, python312Packages.hahomematic: 2024.12.5 -> 2024.12.13
-Date: Tue, 31 Dec 2024 03:15:12 +0000
-Message-ID: <369501.c2566097216@nixpkgs.nixlore.dev>
-In-Reply-To: <369501@nixpkgs.nixlore.dev>
-References: <369501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversionClient: remove vendored swig 3 files; fix build
+Date: Tue, 31 Dec 2024 03:15:22 +0000
+Message-ID: <369267.c2566097292@nixpkgs.nixlore.dev>
+In-Reply-To: <369267@nixpkgs.nixlore.dev>
+References: <369267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369501#issuecomment-2566097216
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369267#issuecomment-2566097292
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,29 +16,252 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369501`
+Command: `nixpkgs-review pr 369267`
 
 ---
 ### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- home-assistant-custom-components.homematicip_local
-- isponsorblocktv
-- isponsorblocktv.dist
+- kdePackages.umbrello
+- kdePackages.umbrello.debug
+- kdePackages.umbrello.dev
+- kdePackages.umbrello.devtools
 
-  :white_check_mark: 13 packages built:
+  :x: 1 package failed to build:
 
-- forgejo-cli
-- python312Packages.async-cache
-- python312Packages.async-cache.dist
-- python312Packages.hahomematic
-- python312Packages.hahomematic.dist
-- python312Packages.pydevccu
-- python312Packages.pydevccu.dist
-- python313Packages.async-cache
-- python313Packages.async-cache.dist
-- python313Packages.hahomematic
-- python313Packages.hahomematic.dist
-- python313Packages.pydevccu
-- python313Packages.pydevccu.dist
+- ikiwiki-full
+
+  :white_check_mark: 58 packages built:
+
+- apacheHttpdPackages.subversion (apacheHttpdPackages_2_4.subversion)
+- apacheHttpdPackages.subversion.dev (apacheHttpdPackages_2_4.subversion.dev)
+- apacheHttpdPackages.subversion.man (apacheHttpdPackages_2_4.subversion.man)
+- cabal2nix
+- git-doc (git-doc.debug ,git-doc.doc ,gitFull.doc)
+- gitFull
+- gitFull.debug
+- gitSVN
+- gitSVN.debug
+- gitSVN.doc
+- haskellPackages.cabal2nix-unstable
+- hydra
+- hydra.doc
+- kdePackages.kdev-php
+- kdePackages.kdev-php.debug
+- kdePackages.kdev-php.dev
+- kdePackages.kdev-php.devtools
+- kdePackages.kdev-python
+- kdePackages.kdev-python.debug
+- kdePackages.kdev-python.dev
+- kdePackages.kdev-python.devtools
+- kdePackages.kdevelop
+- kdePackages.kdevelop.debug
+- kdePackages.kdevelop.dev
+- kdePackages.kdevelop.devtools
+- kdesvn
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- nix-update-source.dist
+- patroni
+- patroni.dist
+- perl538Packages.SVNSimple
+- perl538Packages.SVNSimple.devdoc
+- perl540Packages.SVNSimple
+- perl540Packages.SVNSimple.devdoc
+- python312Packages.pysvn
+- ydiff (python312Packages.ydiff)
+- ydiff.dist (python312Packages.ydiff.dist)
+- python313Packages.pysvn
+- python313Packages.ydiff
+- python313Packages.ydiff.dist
+- rapidsvn
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- svn-all-fast-export
+- svn2git
+- svnfs
+- thcrap-steam-proton-wrapper
+- vcstool
+- vcstool.dist
+- wp4nix
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- kdePackages.umbrello
+- kdePackages.umbrello.debug
+- kdePackages.umbrello.dev
+- kdePackages.umbrello.devtools
+
+  :x: 1 package failed to build:
+
+- ikiwiki-full
+
+  :white_check_mark: 58 packages built:
+
+- apacheHttpdPackages.subversion (apacheHttpdPackages_2_4.subversion)
+- apacheHttpdPackages.subversion.dev (apacheHttpdPackages_2_4.subversion.dev)
+- apacheHttpdPackages.subversion.man (apacheHttpdPackages_2_4.subversion.man)
+- cabal2nix
+- git-doc (git-doc.debug ,git-doc.doc ,gitFull.doc)
+- gitFull
+- gitFull.debug
+- gitSVN
+- gitSVN.debug
+- gitSVN.doc
+- haskellPackages.cabal2nix-unstable
+- hydra
+- hydra.doc
+- kdePackages.kdev-php
+- kdePackages.kdev-php.debug
+- kdePackages.kdev-php.dev
+- kdePackages.kdev-php.devtools
+- kdePackages.kdev-python
+- kdePackages.kdev-python.debug
+- kdePackages.kdev-python.dev
+- kdePackages.kdev-python.devtools
+- kdePackages.kdevelop
+- kdePackages.kdevelop.debug
+- kdePackages.kdevelop.dev
+- kdePackages.kdevelop.devtools
+- kdesvn
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- nix-update-source.dist
+- patroni
+- patroni.dist
+- perl538Packages.SVNSimple
+- perl538Packages.SVNSimple.devdoc
+- perl540Packages.SVNSimple
+- perl540Packages.SVNSimple.devdoc
+- python312Packages.pysvn
+- ydiff (python312Packages.ydiff)
+- ydiff.dist (python312Packages.ydiff.dist)
+- python313Packages.pysvn
+- python313Packages.ydiff
+- python313Packages.ydiff.dist
+- rapidsvn
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- svn-all-fast-export
+- svn2git
+- svnfs
+- thcrap-steam-proton-wrapper
+- vcstool
+- vcstool.dist
+- wp4nix
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.pysvn
+- python313Packages.pysvn
+
+  :white_check_mark: 38 packages built:
+
+- apacheHttpdPackages.subversion (apacheHttpdPackages_2_4.subversion)
+- apacheHttpdPackages.subversion.dev (apacheHttpdPackages_2_4.subversion.dev)
+- apacheHttpdPackages.subversion.man (apacheHttpdPackages_2_4.subversion.man)
+- cabal2nix
+- git-doc (git-doc.doc ,gitFull.doc)
+- gitFull
+- gitSVN
+- gitSVN.doc
+- haskellPackages.cabal2nix-unstable
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- nix-update-source.dist
+- patroni
+- patroni.dist
+- perl538Packages.SVNSimple
+- perl538Packages.SVNSimple.devdoc
+- perl540Packages.SVNSimple
+- perl540Packages.SVNSimple.devdoc
+- ydiff (python312Packages.ydiff)
+- ydiff.dist (python312Packages.ydiff.dist)
+- python313Packages.ydiff
+- python313Packages.ydiff.dist
+- rapidsvn
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- svn-all-fast-export
+- svn2git
+- svnfs
+- vcstool
+- vcstool.dist
+- wp4nix
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.pysvn
+- python313Packages.pysvn
+
+  :white_check_mark: 38 packages built:
+
+- apacheHttpdPackages.subversion (apacheHttpdPackages_2_4.subversion)
+- apacheHttpdPackages.subversion.dev (apacheHttpdPackages_2_4.subversion.dev)
+- apacheHttpdPackages.subversion.man (apacheHttpdPackages_2_4.subversion.man)
+- cabal2nix
+- git-doc (git-doc.doc ,gitFull.doc)
+- gitFull
+- gitSVN
+- gitSVN.doc
+- haskellPackages.cabal2nix-unstable
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- nix-update-source.dist
+- patroni
+- patroni.dist
+- perl538Packages.SVNSimple
+- perl538Packages.SVNSimple.devdoc
+- perl540Packages.SVNSimple
+- perl540Packages.SVNSimple.devdoc
+- ydiff (python312Packages.ydiff)
+- ydiff.dist (python312Packages.ydiff.dist)
+- python313Packages.ydiff
+- python313Packages.ydiff.dist
+- rapidsvn
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- svn-all-fast-export
+- svn2git
+- svnfs
+- vcstool
+- vcstool.dist
+- wp4nix

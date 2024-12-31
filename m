@@ -1,43 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
-Date: Tue, 31 Dec 2024 15:26:31 +0000
-Message-ID: <369540.c2566535246@nixpkgs.nixlore.dev>
-In-Reply-To: <369540@nixpkgs.nixlore.dev>
-References: <369540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] font-{alias,util}, gccmakedep, libp{ciacces,threadstub}s: refactor and migrate to pkgs/by-name from xorg namespace
+Date: Tue, 31 Dec 2024 15:36:36 +0000
+Message-ID: <369520.c2566541949@nixpkgs.nixlore.dev>
+In-Reply-To: <369520@nixpkgs.nixlore.dev>
+References: <369520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#issuecomment-2566535246
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369520#issuecomment-2566541949
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369540`
-
----
-### `x86_64-linux`
-
-  :x: 10 packages failed to build:
-
-- python312Packages.nipy
-- python312Packages.nipy.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python312Packages.transforms3d
-- python312Packages.transforms3d.dist
-- python313Packages.nipy
-- python313Packages.nipy.dist
-- python313Packages.transforms3d
-- python313Packages.transforms3d.dist
-
-  :white_check_mark: 5 packages built:
-
-- dotbot
-- dotbot.dist
-- nezha-theme-admin
-- nng
-- satdump
+Would probably be easier to review and merge as separate PRs, rather than one big PR for 20 or whatever packages.

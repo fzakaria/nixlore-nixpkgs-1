@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goocanvas2: fix gcc14 compilation
-Date: Tue, 31 Dec 2024 11:27:22 +0000
-Message-ID: <369348.r2526395596@nixpkgs.nixlore.dev>
-In-Reply-To: <369348@nixpkgs.nixlore.dev>
-References: <369348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-powder-toy: 98.2.365 -> 99.0.377
+Date: Tue, 31 Dec 2024 11:28:17 +0000
+Message-ID: <369313.c2566367980@nixpkgs.nixlore.dev>
+In-Reply-To: <369313@nixpkgs.nixlore.dev>
+References: <369313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369348#pullrequestreview-2526395596
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369313#issuecomment-2566367980
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+@lucasew , can you have a look at why `nixpkgs-review` reports completely unrelated build failures (and successes) for you? `the-powder-toy` is a leaf package.

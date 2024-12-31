@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ltpycld2: fixup build with gcc14
-Date: Tue, 31 Dec 2024 08:07:00 +0000
-Message-ID: <369135.merged.1735632420@nixpkgs.nixlore.dev>
-In-Reply-To: <369135@nixpkgs.nixlore.dev>
-References: <369135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: init
+Date: Tue, 31 Dec 2024 08:08:19 +0000
+Message-ID: <369415.rc1899974077@nixpkgs.nixlore.dev>
+In-Reply-To: <369415.rc1899908021@nixpkgs.nixlore.dev>
+References: <369415@nixpkgs.nixlore.dev> <369415.rc1899908021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369135
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#discussion_r1899974077
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57c41914e18e2467ef5c809b2545c8fc36166d72.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5919,6 +5919,8 @@ with pkgs;
+>  
+>    devpi-server = python3Packages.callPackage ../development/tools/devpi-server { };
+>  
+> +  dprint-plugins = recurseIntoAttrs (callPackage ../by-name/dp/dprint/plugins { });
+
+Well, I get issue when using it with treefmt-nix, looking at it.

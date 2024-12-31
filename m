@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: 1.58.1 -> 1.59.0
-Date: Mon, 30 Dec 2024 21:48:51 +0000
-Message-ID: <368481.c2565947632@nixpkgs.nixlore.dev>
-In-Reply-To: <368481@nixpkgs.nixlore.dev>
-References: <368481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad: fix build
+Date: Tue, 31 Dec 2024 03:06:00 +0000
+Message-ID: <368477.c2566093986@nixpkgs.nixlore.dev>
+In-Reply-To: <368477@nixpkgs.nixlore.dev>
+References: <368477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368481#issuecomment-2565947632
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368477#issuecomment-2566093986
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@gshpychka can you open a new issue for that?  That looks unrelated to the boost update.  Maybe a clang update got rolled into the last staging.  I'm hoping a maintainer more familiar with `aarch64-darwin` will have a better idea.

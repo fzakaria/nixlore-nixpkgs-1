@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_3-gtk: Fix build with GCC 14
-Date: Tue, 31 Dec 2024 17:18:06 +0000
-Message-ID: <369396.merged.1735665486@nixpkgs.nixlore.dev>
-In-Reply-To: <369396@nixpkgs.nixlore.dev>
-References: <369396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] font-{alias,util}, gccmakedep, libp{ciacces,threadstub}s: refactor and migrate to pkgs/by-name from xorg namespace
+Date: Tue, 31 Dec 2024 17:21:35 +0000
+Message-ID: <369520.c2566607752@nixpkgs.nixlore.dev>
+In-Reply-To: <369520@nixpkgs.nixlore.dev>
+References: <369520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369396
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369520#issuecomment-2566607752
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09f55c6a81f425473cc9f0560dd16f129ae40110.
+5001+ rebuilds for the hydra, yummy

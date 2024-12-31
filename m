@@ -1,15 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maccy: 0.31.0 -> 2.3.0
-Date: Tue, 31 Dec 2024 11:20:00 +0000
-Message-ID: <365215.c2566362573@nixpkgs.nixlore.dev>
-In-Reply-To: <365215@nixpkgs.nixlore.dev>
-References: <365215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.3.1 -> 3.3.3
+Date: Tue, 31 Dec 2024 11:51:48 +0000
+Message-ID: <365396.c2566383680@nixpkgs.nixlore.dev>
+In-Reply-To: <365396@nixpkgs.nixlore.dev>
+References: <365396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365215#issuecomment-2566362573
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365396#issuecomment-2566383680
+X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure your second commit message follow CONTRIBUTING.md. LGTM otherwise
+Result of `nixpkgs-review pr 365396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- etesync-dav
+- etesync-dav.dist
+- python312Packages.radicale-infcloud
+- python312Packages.radicale-infcloud.dist
+- python313Packages.radicale-infcloud
+- python313Packages.radicale-infcloud.dist
+- radicale
+- radicale.dist

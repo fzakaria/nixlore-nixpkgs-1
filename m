@@ -1,13 +1,13 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Tue, 31 Dec 2024 16:18:01 +0000
-Message-ID: <367998.rc1900183701@nixpkgs.nixlore.dev>
-In-Reply-To: <367998.patch.0145fac03b41@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev> <367998.patch.0145fac03b41@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2024 16:47:38 +0000
+Message-ID: <367998.rc1900194442@nixpkgs.nixlore.dev>
+In-Reply-To: <367998.rc1900183701@nixpkgs.nixlore.dev>
+References: <367998@nixpkgs.nixlore.dev> <367998.rc1900183701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#discussion_r1900183701
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#discussion_r1900194442
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  sysinfo = overrideCabal (orig: {
 > +    doCheck = true;
 
-There are doCheck / dontCheck helpers in haskell.lib.
-
-Also is this a bitflip? Don’t you want to disable the test?
+I think this should be `sysinfo = dontCheck super.sysinfo` here, as it used to be `doCheck = !…isDarwin`.

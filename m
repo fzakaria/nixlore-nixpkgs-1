@@ -1,18 +1,15 @@
-From: "Tombert" <Tombert@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bigpemu
-Date: Mon, 30 Dec 2024 04:38:23 +0000
-Message-ID: <310593.c2565018422@nixpkgs.nixlore.dev>
-In-Reply-To: <310593@nixpkgs.nixlore.dev>
-References: <310593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwjs: change license to MIT; nwjs: simplify bits check
+Date: Tue, 31 Dec 2024 13:36:19 +0000
+Message-ID: <310936.merged.1735652179@nixpkgs.nixlore.dev>
+In-Reply-To: <310936@nixpkgs.nixlore.dev>
+References: <310936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310593#issuecomment-2565018422
-X-GitHub-Login: Tombert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310936
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keenanweaver FYI, there’s an active PR to add bigpemu to nixpkgs. 
-
-https://github.com/NixOS/nixpkgs/pull/366367
-In the short term, I have a thing to generate Flakes for it that I wrote as an experiment: https://github.com/Tombert/BigPEmuFlakeMake
+Merged into master as 07e108fb0329ec17a837d9f8b9d81ecdfbbabe21.

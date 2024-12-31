@@ -1,64 +1,42 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.rope: fix 3.13 build
-Date: Tue, 31 Dec 2024 13:43:00 +0000
-Message-ID: <369668.patch.2b05b25c3d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pylint: 3.3.1 -> 3.3.3
+Date: Tue, 31 Dec 2024 13:43:01 +0000
+Message-ID: <369668.patch.59439ee4f490@nixpkgs.nixlore.dev>
 In-Reply-To: <369668@nixpkgs.nixlore.dev>
 References: <369668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369668/commits/2b05b25c3d55e3b0352ae38f001f0993d595a228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369668/commits/59439ee4f490e13b7fb110b5e99983576161c7dc
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skip tests that are reported upstream as failing
 ---
- .../python-modules/rope/default.nix           | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pylint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rope/default.nix b/pkgs/development/python-modules/rope/default.nix
-index d3a1408149f7..27ac5a2c32c2 100644
---- a/pkgs/development/python-modules/rope/default.nix
-+++ b/pkgs/development/python-modules/rope/default.nix
-@@ -5,6 +5,7 @@
-   pytoolconfig,
-   pytest-timeout,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   setuptools,
- }:
-@@ -19,7 +20,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 9b98543b3004..e662589d9621 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylint";
+-  version = "3.3.1";
++  version = "3.3.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -31,8 +31,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "python-rope";
-     repo = "rope";
--    rev = "refs/tags/${version}";
-+    tag = version;
-     hash = "sha256-g/fta5gW/xPs3VaVuLtikfLhqCKyy1AKRnOcOXjQ8bA=";
+     owner = "pylint-dev";
+     repo = "pylint";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-cnMYHHtIRxIySfZV0jTn+OFji+72cOReyNNDiJ9pbAg=";
++    tag = "v${version}";
++    hash = "sha256-ldeosRAjh60aB5db/ojtttvevhpKQa3wk7u8MpTq13Q=";
    };
  
-@@ -34,11 +35,18 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    "test_search_submodule"
--    "test_get_package_source_pytest"
--    "test_get_modname_folder"
--  ];
-+  disabledTests =
-+    [
-+      "test_search_submodule"
-+      "test_get_package_source_pytest"
-+      "test_get_modname_folder"
-+    ]
-+    ++ lib.optionals (pythonAtLeast "3.13") [
-+      # https://github.com/python-rope/rope/issues/801
-+      "test_skipping_directories_not_accessible_because_of_permission_error"
-+      "test_hint_parametrized_iterable"
-+      "test_hint_parametrized_iterator"
-+    ];
- 
-   meta = with lib; {
-     description = "Python refactoring library";
+   build-system = [ setuptools ];

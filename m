@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.60 -> 0.2.61
-Date: Tue, 31 Dec 2024 09:51:38 +0000
-Message-ID: <369493.c2566297916@nixpkgs.nixlore.dev>
-In-Reply-To: <369493@nixpkgs.nixlore.dev>
-References: <369493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
+Date: Tue, 31 Dec 2024 09:52:07 +0000
+Message-ID: <369397.rc1900021790@nixpkgs.nixlore.dev>
+In-Reply-To: <369397.rc1900020329@nixpkgs.nixlore.dev>
+References: <369397@nixpkgs.nixlore.dev> <369397.rc1900020329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369493#issuecomment-2566297916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1900021790
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "pixi-pack";
+> +  version = "0.3.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Quantco";
+> +    repo = "pixi-pack";
+> +    rev = "refs/tags/v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369493`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyexploitdb
-- python312Packages.pyexploitdb.dist
-- python313Packages.pyexploitdb
-- python313Packages.pyexploitdb.dist
+No, I can't use it until `https://github.com/Mic92/nix-update/pull/312` is merged

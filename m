@@ -1,30 +1,20 @@
-From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ultrastar-manager: specify mainProgram
-Date: Tue, 31 Dec 2024 13:45:52 +0000
-Message-ID: <369670.patch.9bafcc250731@nixpkgs.nixlore.dev>
-In-Reply-To: <369670@nixpkgs.nixlore.dev>
-References: <369670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] helmsman: only build helmsman subPackage
+Date: Tue, 31 Dec 2024 13:45:59 +0000
+Message-ID: <369671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369670/commits/9bafcc2507315bcdacaf3144cd18e041d2de3c7b
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369671
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ultrastar-manager/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.11`, triggered by a label in #355293.
 
-diff --git a/pkgs/tools/misc/ultrastar-manager/default.nix b/pkgs/tools/misc/ultrastar-manager/default.nix
-index 2c0d3b5d0f8f..8017c5653531 100644
---- a/pkgs/tools/misc/ultrastar-manager/default.nix
-+++ b/pkgs/tools/misc/ultrastar-manager/default.nix
-@@ -139,6 +139,7 @@ mkDerivation {
- 
-   meta = with lib; {
-     description = "Ultrastar karaoke song manager";
-+    mainProgram = "UltraStar-Manager";
-     homepage = "https://github.com/UltraStar-Deluxe/UltraStar-Manager";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ Profpatsch ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369671
+base-commit: 3d53b26188c2c9959c37b9059031fcf9aa7128c7

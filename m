@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] haskellPackages: update stackage and hackage
-Date: Tue, 31 Dec 2024 23:24:04 +0000
-Message-ID: <369373.c2566750996@nixpkgs.nixlore.dev>
-In-Reply-To: <369373@nixpkgs.nixlore.dev>
-References: <369373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] treewide/nixos: remove `with lib;` part 12
+Date: Tue, 31 Dec 2024 23:33:41 +0000
+Message-ID: <369419.c2566753080@nixpkgs.nixlore.dev>
+In-Reply-To: <369419@nixpkgs.nixlore.dev>
+References: <369419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369373#issuecomment-2566750996
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419#issuecomment-2566753080
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this PR notably regresses `echidna` (due to the hevm update). There will be ample time to merge a fix into staging, staging-next and even master eventually since it doesn't have many (any?) reverse dependencies. cc @hellwolf @arcz
+Reverted in https://github.com/NixOS/nixpkgs/pull/369795

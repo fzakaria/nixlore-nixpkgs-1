@@ -1,19 +1,33 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genpass: add missing zlib dependency
-Date: Tue, 31 Dec 2024 14:54:34 +0000
-Message-ID: <369535.r2526530095@nixpkgs.nixlore.dev>
-In-Reply-To: <369535@nixpkgs.nixlore.dev>
-References: <369535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexget: 3.13.2 -> 3.13.5, add tests
+Date: Tue, 31 Dec 2024 14:55:24 +0000
+Message-ID: <369478.c2566513159@nixpkgs.nixlore.dev>
+In-Reply-To: <369478@nixpkgs.nixlore.dev>
+References: <369478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369535#pullrequestreview-2526530095
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369478#issuecomment-2566513159
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-thank you !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: cyplo <cyplo@users.noreply.github.com>
+Command: `nixpkgs-review pr 369478`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- flexget
+- flexget.dist
+- lacus
+- lacus.dist
+- python312Packages.flask-restx
+- python312Packages.flask-restx.dist
+- python313Packages.flask-restx
+- python313Packages.flask-restx.dist

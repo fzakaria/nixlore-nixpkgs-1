@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.aiohomeconnect: 0.7.2 -> 0.7.3
-Date: Tue, 31 Dec 2024 11:33:31 +0000
-Message-ID: <369634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.cyclopts: 3.1.2 -> 3.1.3
+Date: Tue, 31 Dec 2024 11:35:55 +0000
+Message-ID: <369635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369635
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/refs/tags/v0.7.2...v0.7.3
+Diff: https://github.com/BrianPugh/cyclopts/compare/refs/tags/v3.1.2...v3.1.3
 
-Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/refs/tags/v0.7.3/CHANGELOG.md
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.1.3
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/369634
-base-commit: 8a36010652b4571ee6dc9125cec2eaebc30e9400
+GitHub: https://github.com/NixOS/nixpkgs/pull/369635
+base-commit: ba2e291ee041c6b93448a47191ee32bfc3f08592

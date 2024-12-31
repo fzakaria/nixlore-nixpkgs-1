@@ -1,49 +1,59 @@
-From: "Liamolucko" <Liamolucko@users.noreply.github.com>
+From: "Liam Murphy" <liampm32@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sby: 0.47 -> 0.48
-Date: Tue, 31 Dec 2024 00:29:16 +0000
-Message-ID: <369528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sby: 0.47 -> 0.48
+Date: Tue, 31 Dec 2024 00:29:17 +0000
+Message-ID: <369528.patch.2dcf60e6a55a@nixpkgs.nixlore.dev>
+In-Reply-To: <369528@nixpkgs.nixlore.dev>
+References: <369528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369528/commits/2dcf60e6a55a81fca0c3021b908ed7c96e580129
 X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its tag naming was changed the same as Yosys, so r-ryantm couldn't update it either.
+Its tag naming was changed the same as Yosys, so r-ryantm couldn't
+update it either.
 
-This also gets sby working with Yosys 0.48; I didn't notice it being broken in #368946 because I only ran `nixpkgs-review` on macOS where sby doesn't build due to broken dependencies anyway. Sorry!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also gets sby working with Yosys 0.48; I didn't notice it being
+broken in #368946 because I only ran `nixpkgs-review` on macOS where sby
+doesn't build due to broken dependencies anyway. Sorry!
 ---
+ pkgs/by-name/sb/sby/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369528
-base-commit: 9b0737128489e9a23c9570cffce7aae5bf9db899
+diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+index ca9687a2e70d..8cd9215be74d 100644
+--- a/pkgs/by-name/sb/sby/package.nix
++++ b/pkgs/by-name/sb/sby/package.nix
+@@ -19,13 +19,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sby";
+-  version = "0.47";
++  version = "0.48";
+ 
+   src = fetchFromGitHub {
+     owner = "YosysHQ";
+     repo = "sby";
+-    rev = "yosys-${version}";
+-    hash = "sha256-Il2pXw2doaoZrVme2p0dSUUa8dCQtJJrmYitn1MkTD4=";
++    tag = "v${version}";
++    hash = "sha256-icOlWutvajHMCi2YUIGU4v5S63YobXw4fYYUvPoSzo4=";
+   };
+ 
+   nativeBuildInputs = [ bash ];
+@@ -89,12 +89,7 @@ stdenv.mkDerivation rec {
+     runHook postCheck
+   '';
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "yosys-([0-9].*)"
+-    ];
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "SymbiYosys, a front-end for Yosys-based formal verification flows";

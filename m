@@ -1,26 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: 8.22.0 -> 8.22.1
-Date: Tue, 31 Dec 2024 10:41:54 +0000
-Message-ID: <369492.c2566334890@nixpkgs.nixlore.dev>
-In-Reply-To: <369492@nixpkgs.nixlore.dev>
-References: <369492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchgit{,hub,lab}: passthru `rev` based on `tag`
+Date: Tue, 31 Dec 2024 10:55:55 +0000
+Message-ID: <369506.r2526374834@nixpkgs.nixlore.dev>
+In-Reply-To: <369506@nixpkgs.nixlore.dev>
+References: <369506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369492#issuecomment-2566334890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369506#pullrequestreview-2526374834
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nobody should depend on this for any load-bearing code IMHO but it doesn't hurt to expose it like this I guess.
 
-Command: `nixpkgs-review pr 369492`
+I had a glance at the diff and it LGTM.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitleaks
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,26 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhwy: 1.0.7 -> 1.3.0, gcc15: backport aarch64 ICE on vreg split
-Date: Mon, 30 Dec 2024 21:42:41 +0000
-Message-ID: <320616.c2565943727@nixpkgs.nixlore.dev>
-In-Reply-To: <320616@nixpkgs.nixlore.dev>
-References: <320616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot: add boot.tmp.useZram option
+Date: Tue, 31 Dec 2024 17:10:36 +0000
+Message-ID: <320917.rc1900202493@nixpkgs.nixlore.dev>
+In-Reply-To: <320917.patch.af93b70ddccc@nixpkgs.nixlore.dev>
+References: <320917@nixpkgs.nixlore.dev> <320917.patch.af93b70ddccc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-2565943727
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320917#discussion_r1900202493
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg says it still fails. Looks like a `-march=` / target attribute mismatch:
-```
-In file included from /build/source/hwy/tests/test_util-inl.h:28,
-                 from /build/source/hwy/contrib/math/math_test.cc:31,
-                 from /build/source/hwy/foreach_target.h:163,
-                 from /build/source/hwy/contrib/math/math_test.cc:28:
-/build/source/hwy/tests/test_util.h: In function 'std::string hwy::TypeName(T, size_t) [with T = float]':
-/build/source/hwy/tests/test_util.h:152:19: error: this operation requires the SVE ISA extension
-  152 |   detail::TypeName(detail::MakeTypeInfo<T>(), N, string100);
-      |   ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/build/source/hwy/tests/test_util.h:152:19: note: you can enable SVE using the command-line option '-march', or by using the 'target' attribute or pragma
+> diff --git a/nixos/modules/system/boot/zram-as-tmp.nix b/nixos/modules/system/boot/zram-as-tmp.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +           Large Nix builds can fail if the mounted zram device is not large enough.
+> +           In such a case either increase the zramSettings.zram-size or disable this option.
+> +           :::
+> +        '';
+> +      };
+> +
+> +      zramSettings = {
+> +        zram-size = mkOption {
+
+```suggestion
+        zram-size = lib.mkOption {
 ```

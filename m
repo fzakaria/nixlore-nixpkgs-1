@@ -1,17 +1,25 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arpack: use openblas on darwin; fix build; enable eigen
-Date: Tue, 31 Dec 2024 15:27:04 +0000
-Message-ID: <367594.c2566535590@nixpkgs.nixlore.dev>
-In-Reply-To: <367594@nixpkgs.nixlore.dev>
-References: <367594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
+Date: Tue, 31 Dec 2024 16:18:01 +0000
+Message-ID: <367998.rc1900183701@nixpkgs.nixlore.dev>
+In-Reply-To: <367998.patch.0145fac03b41@nixpkgs.nixlore.dev>
+References: <367998@nixpkgs.nixlore.dev> <367998.patch.0145fac03b41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367594#issuecomment-2566535590
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#discussion_r1900183701
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good – is there a reason not to default to Accelerate for Darwin though since apparently it’s what upstream defaults to and tests in CI? (And also maybe the last commit should be squashed into the first one given the different approach?)
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -388,6 +388,10 @@ self: super: ({
+>    http-reverse-proxy = dontCheck super.http-reverse-proxy;
+>    servant-auth-server = dontCheck super.servant-auth-server;
+>  
+> +  sysinfo = overrideCabal (orig: {
+> +    doCheck = true;
 
-I left openblas because it works on linux and that's what this was using before the SDK refactor and we've seen some sketchy Accelerate behavior so it seemed like a safer option. not married to the choice tho
+There are doCheck / dontCheck helpers in haskell.lib.
+
+Also is this a bitflip? Don’t you want to disable the test?

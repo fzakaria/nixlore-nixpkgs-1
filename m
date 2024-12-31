@@ -1,39 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangojuice: 0.7.8 -> 0.7.9 (#369482)
-Date: Tue, 31 Dec 2024 08:46:07 +0000
-Message-ID: <369605.patch.c141fa415e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <369605@nixpkgs.nixlore.dev>
-References: <369605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib3mf: 2.2.0 -> 2.3.2; openscad: unpin cgal_4; fix darwin
+Date: Tue, 31 Dec 2024 08:52:38 +0000
+Message-ID: <369588.c2566253693@nixpkgs.nixlore.dev>
+In-Reply-To: <369588@nixpkgs.nixlore.dev>
+References: <369588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369605/commits/c141fa415e1dc95e96aa01b15ecc66aefe2273cf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369588#issuecomment-2566253693
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0811b5ef998e74664aed81f9dec9e8c5e0be277e)
----
- pkgs/by-name/ma/mangojuice/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This is with `sandbox = relaxed`. I was expecting the build to keep working with my existing nix config.
+> 
+> Build log
 
-diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
-index f60517cea1f4..071230c1feb1 100644
---- a/pkgs/by-name/ma/mangojuice/package.nix
-+++ b/pkgs/by-name/ma/mangojuice/package.nix
-@@ -22,13 +22,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mangojuice";
--  version = "0.7.8";
-+  version = "0.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "radiolamp";
-     repo = "mangojuice";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-EWpXikyO7N2NjONqnTx8+9w16Pt5ne7qX67bYirShjc=";
-+    hash = "sha256-L+wxRmpCAfrvLE9IHAT9g+F/clXlQAkLpbnMJwC8RxY=";
-   };
- 
-   nativeBuildInputs = [
+the 4 failure are due to https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.kicad.aarch64-darwin failing and it appears it never built on darwin.

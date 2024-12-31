@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: readsb
-Date: Mon, 16 Dec 2024 09:47:17 +0000
-Message-ID: <300833.closed.1734342437@nixpkgs.nixlore.dev>
-In-Reply-To: <300833@nixpkgs.nixlore.dev>
-References: <300833@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking issue] remove all `src = ./.` entries that unintentionally include their own `.nix` files
+Date: Tue, 31 Dec 2024 15:25:47 +0000
+Message-ID: <301014.c2566534728@nixpkgs.nixlore.dev>
+In-Reply-To: <301014@nixpkgs.nixlore.dev>
+References: <301014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300833
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301014#issuecomment-2566534728
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think this is done.

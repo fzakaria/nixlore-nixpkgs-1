@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-securitycenter: 1.35.1 -> 1.36.0
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-redis: 2.16.1 -> 2.17.0
 Date: Tue, 31 Dec 2024 12:07:52 +0000
-Message-ID: <365500.closed.1735646872@nixpkgs.nixlore.dev>
-In-Reply-To: <365500@nixpkgs.nixlore.dev>
-References: <365500@nixpkgs.nixlore.dev>
+Message-ID: <365501.closed.1735646872@nixpkgs.nixlore.dev>
+In-Reply-To: <365501@nixpkgs.nixlore.dev>
+References: <365501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365501
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

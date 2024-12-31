@@ -1,50 +1,64 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [python] fix 3.13 support for pylsp and dev tools
-Date: Tue, 31 Dec 2024 13:42:59 +0000
-Message-ID: <369668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.rope: fix 3.13 build
+Date: Tue, 31 Dec 2024 13:43:00 +0000
+Message-ID: <369668.patch.2b05b25c3d55@nixpkgs.nixlore.dev>
+In-Reply-To: <369668@nixpkgs.nixlore.dev>
+References: <369668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369668/commits/2b05b25c3d55e3b0352ae38f001f0993d595a228
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump astroid
-Bump pylint
-Fix tests for pylsp and rope
-Bump mypy
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Skip tests that are reported upstream as failing
 ---
+ .../python-modules/rope/default.nix           | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369668
-base-commit: e12fb0d28f50c18763f2d1742bee27bedceb8902
+diff --git a/pkgs/development/python-modules/rope/default.nix b/pkgs/development/python-modules/rope/default.nix
+index d3a1408149f7..27ac5a2c32c2 100644
+--- a/pkgs/development/python-modules/rope/default.nix
++++ b/pkgs/development/python-modules/rope/default.nix
+@@ -5,6 +5,7 @@
+   pytoolconfig,
+   pytest-timeout,
+   pytestCheckHook,
++  pythonAtLeast,
+   pythonOlder,
+   setuptools,
+ }:
+@@ -19,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "python-rope";
+     repo = "rope";
+-    rev = "refs/tags/${version}";
++    tag = version;
+     hash = "sha256-g/fta5gW/xPs3VaVuLtikfLhqCKyy1AKRnOcOXjQ8bA=";
+   };
+ 
+@@ -34,11 +35,18 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    "test_search_submodule"
+-    "test_get_package_source_pytest"
+-    "test_get_modname_folder"
+-  ];
++  disabledTests =
++    [
++      "test_search_submodule"
++      "test_get_package_source_pytest"
++      "test_get_modname_folder"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # https://github.com/python-rope/rope/issues/801
++      "test_skipping_directories_not_accessible_because_of_permission_error"
++      "test_hint_parametrized_iterable"
++      "test_hint_parametrized_iterator"
++    ];
+ 
+   meta = with lib; {
+     description = "Python refactoring library";

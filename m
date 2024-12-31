@@ -1,45 +1,29 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "theverygaming" <theverygaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: init
-Date: Tue, 31 Dec 2024 03:59:22 +0000
-Message-ID: <369415.c2566112144@nixpkgs.nixlore.dev>
-In-Reply-To: <369415@nixpkgs.nixlore.dev>
-References: <369415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
+Date: Tue, 31 Dec 2024 04:11:53 +0000
+Message-ID: <369540.rc1899906540@nixpkgs.nixlore.dev>
+In-Reply-To: <369540.rc1899880088@nixpkgs.nixlore.dev>
+References: <369540@nixpkgs.nixlore.dev> <369540.rc1899880088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#issuecomment-2566112144
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r1899906540
+X-GitHub-Login: theverygaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my understanding, dprint and the plugins have WASM schema versions. If there is a mismatch between them, dprint CLI does not run the plugin.
+> diff --git a/pkgs/by-name/sa/satdump/cmake-fix.patch b/pkgs/by-name/sa/satdump/cmake-fix.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +index 46070104..e7aa5a5a 100644
+> +--- a/src-core/CMakeLists.txt
+> ++++ b/src-core/CMakeLists.txt
+> +@@ -34,7 +34,7 @@ if(MSVC OR BUILD_MSVC)
+> +     target_compile_definitions(satdump_core PUBLIC LIBRARIES_PATH="./")
+> + else()
+> +     target_compile_definitions(satdump_core PUBLIC RESOURCES_PATH="${CMAKE_INSTALL_PREFIX}/share/satdump/")
+> +-    target_compile_definitions(satdump_core PUBLIC LIBRARIES_PATH="${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/satdump/")
 
-As far as I know, it occurs when `dprint < 0.47` and the plugin uses the crate `dprint-core >= 0.67`.
-For example, when using an old dprint CLI and several latest plugins.
+> Did you try to upstream this patch?
 
-Use https://github.com/dprint/dprint/releases/download/0.46.3/dprint-x86_64-unknown-linux-gnu.zip
-
-With dprint.json as below
-
- ```
- {
-  "biome": {
-  },
-  "plugins": [
-    "https://github.com/dprint/dprint-plugin-biome/releases/download/0.7.1/plugin.wasm"
-  ]
-}
-```
-Then
-```
-> ./dprint check
-Error resolving plugin https://github.com/dprint/dprint-plugin-biome/releases/download/0.7.1/plugin.wasm: Invalid schema version: 4 -- Expected: 3. Upgrade your dprint CLI (/tmp/tmp.0KZQ0xdk2Y/dprint).
-```
-As far as I know, the latest dprint CLI version 0.48.0 supports old schema versions. However, I think it is not a guaranteed specification.
-
-## How to keep the compatibility
-
-A version is listed at https://github.com/dprint/plugins/blob/cc8cd4c35bb0685b0a599b8d3c30923e8f41b0a0/info.json#L2-L3, but it does not mean the JSON result always points correct schema versions.
-
-So I suggest it. Adding a test that includes all packaged plugins in the `dprint.json` enhances the stability of the dprint package in combination with dprint-plugins.
-Ideal state is one where an update-script updates the dprint and the plugins together, but I don't know how to realize it in nixpkgs.
+There is an issue on this, https://github.com/SatDump/SatDump/issues/900 - this patch is likely no longer needed whenever the next release comes out

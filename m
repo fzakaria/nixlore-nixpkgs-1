@@ -1,40 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.11.5 -> 0.11.6
-Date: Tue, 31 Dec 2024 03:22:26 +0000
-Message-ID: <369500.c2566100012@nixpkgs.nixlore.dev>
-In-Reply-To: <369500@nixpkgs.nixlore.dev>
-References: <369500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
+Date: Tue, 31 Dec 2024 03:25:01 +0000
+Message-ID: <369397.rc1899896962@nixpkgs.nixlore.dev>
+In-Reply-To: <369397.rc1899889821@nixpkgs.nixlore.dev>
+References: <369397@nixpkgs.nixlore.dev> <369397.rc1899889821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369500#issuecomment-2566100012
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1899896962
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "pixi-pack";
+> +  version = "0.3.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Quantco";
+> +    repo = "pixi-pack";
+> +    rev = "refs/tags/v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369500`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- isponsorblocktv
-- isponsorblocktv.dist
-
-  :white_check_mark: 10 packages built:
-
-- forgejo-cli
-- home-assistant-component-tests.reolink
-- python312Packages.async-cache
-- python312Packages.async-cache.dist
-- python312Packages.reolink-aio
-- python312Packages.reolink-aio.dist
-- python313Packages.async-cache
-- python313Packages.async-cache.dist
-- python313Packages.reolink-aio
-- python313Packages.reolink-aio.dist
+tag can't using nix-update-script now.

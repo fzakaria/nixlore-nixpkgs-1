@@ -1,27 +1,26 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
-Date: Tue, 31 Dec 2024 02:51:43 +0000
-Message-ID: <369397.rc1899889821@nixpkgs.nixlore.dev>
-In-Reply-To: <369397.patch.aed1103e1ae4@nixpkgs.nixlore.dev>
-References: <369397@nixpkgs.nixlore.dev> <369397.patch.aed1103e1ae4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/taskserver: fix systemd shellcheck warning
+Date: Tue, 31 Dec 2024 02:52:47 +0000
+Message-ID: <369509.c2566089141@nixpkgs.nixlore.dev>
+In-Reply-To: <369509@nixpkgs.nixlore.dev>
+References: <369509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1899889821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369509#issuecomment-2566089141
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "pixi-pack";
-> +  version = "0.3.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Quantco";
-> +    repo = "pixi-pack";
-> +    rev = "refs/tags/v${version}";
+## `nixpkgs-review` result
 
-use tag instead of rev
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369509`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.taskserver

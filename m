@@ -1,16 +1,26 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
-Date: Tue, 31 Dec 2024 22:00:42 +0000
-Message-ID: <367107.c2566728516@nixpkgs.nixlore.dev>
-In-Reply-To: <367107@nixpkgs.nixlore.dev>
-References: <367107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.9.0 -> 1.9.2
+Date: Tue, 31 Dec 2024 22:28:21 +0000
+Message-ID: <367493.c2566736876@nixpkgs.nixlore.dev>
+In-Reply-To: <367493@nixpkgs.nixlore.dev>
+References: <367493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#issuecomment-2566728516
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367493#issuecomment-2566736876
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't used this plugin before but in my netbox instance it doesn't seam to be working as in the demo (see upstream README)... Non of these dialogs (see image) are working. Do they work for you?
-![image](https://github.com/user-attachments/assets/0261be54-246f-4865-96e5-1d86cb2c811d)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367493`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- clusterctl

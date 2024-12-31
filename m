@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chore(mergify): remove not relevant Tag check
-Date: Tue, 31 Dec 2024 11:20:08 +0000
-Message-ID: <365804.c2566362676@nixpkgs.nixlore.dev>
-In-Reply-To: <365804@nixpkgs.nixlore.dev>
-References: <365804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-secret-manager: 2.21.1 -> 2.22.0
+Date: Tue, 31 Dec 2024 12:08:24 +0000
+Message-ID: <365843.closed.1735646904@nixpkgs.nixlore.dev>
+In-Reply-To: <365843@nixpkgs.nixlore.dev>
+References: <365843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365804#issuecomment-2566362676
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365843
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not that I know off. This PR doesn't touch files covered by the existing conventions: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Closed without merging.

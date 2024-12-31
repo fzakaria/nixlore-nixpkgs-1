@@ -1,19 +1,29 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 0.12.0 -> 0.13.0
-Date: Tue, 31 Dec 2024 10:04:02 +0000
-Message-ID: <369538.r2526336551@nixpkgs.nixlore.dev>
-In-Reply-To: <369538@nixpkgs.nixlore.dev>
-References: <369538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
+Date: Tue, 31 Dec 2024 10:04:32 +0000
+Message-ID: <369397.rc1900027711@nixpkgs.nixlore.dev>
+In-Reply-To: <369397.patch.aed1103e1ae4@nixpkgs.nixlore.dev>
+References: <369397@nixpkgs.nixlore.dev> <369397.patch.aed1103e1ae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369538#pullrequestreview-2526336551
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1900027711
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  openssl,
+> +  pkg-config,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +  pixi-pack,
 
-works for me on x86_64-linux
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+```suggestion
+```
+I don't think we need this.

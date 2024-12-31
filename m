@@ -1,15 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 0-unstable-2024-12-15 -> 0-unstable-2024-12-28
-Date: Tue, 31 Dec 2024 09:32:50 +0000
-Message-ID: <369611.merged.1735637570@nixpkgs.nixlore.dev>
-In-Reply-To: <369611@nixpkgs.nixlore.dev>
-References: <369611@nixpkgs.nixlore.dev>
+Subject: Package request: clusterio
+Date: Tue, 31 Dec 2024 09:39:57 +0000
+Message-ID: <369614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369611
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369614
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1817b846ede3180cf9d297777421d8f949599ac9.
+## Project description
+
+Clusterio is a clustered Factorio server manager that provides the tooling for implementing cross server interactions in Factorio.
+
+## Metadata
+
+* homepage URL: https://github.com/clusterio/clusterio
+* source URL: https://github.com/clusterio/clusterio
+* license: mit
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369614

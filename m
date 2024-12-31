@@ -1,227 +1,66 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] libselinux: nixfmt
-Date: Tue, 31 Dec 2024 14:38:03 +0000
-Message-ID: <369690.patch.4bfc77141292@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python311Packages.libselinux: fix build
+Date: Tue, 31 Dec 2024 14:38:04 +0000
+Message-ID: <369690.patch.54667557c0a8@nixpkgs.nixlore.dev>
 In-Reply-To: <369690@nixpkgs.nixlore.dev>
 References: <369690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/4bfc77141292e728b208a9d27589455f7ed65f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/54667557c0a89e0f0eb5efcd701fb9ef96d74b5a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libselinux/package.nix | 188 +++++++++++++++----------
- 1 file changed, 110 insertions(+), 78 deletions(-)
+ pkgs/by-name/li/libselinux/package.nix | 8 ++++----
+ pkgs/top-level/python-packages.nix     | 1 +
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
-index e77c15e7c7ec..57f875fcd855 100644
+index 57f875fcd855..eab59a777709 100644
 --- a/pkgs/by-name/li/libselinux/package.nix
 +++ b/pkgs/by-name/li/libselinux/package.nix
-@@ -1,94 +1,126 @@
--{ lib, stdenv, fetchurl, buildPackages, pcre2, pkg-config, libsepol
--, enablePython ? !stdenv.hostPlatform.isStatic
--, swig ? null, python3 ? null, python3Packages
--, fts
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  buildPackages,
-+  pcre2,
-+  pkg-config,
-+  libsepol,
-+  enablePython ? !stdenv.hostPlatform.isStatic,
-+  swig ? null,
-+  python3 ? null,
-+  python3Packages,
-+  fts,
+@@ -6,10 +6,10 @@
+   pcre2,
+   pkg-config,
+   libsepol,
+-  enablePython ? !stdenv.hostPlatform.isStatic,
++  enablePython ? false,
+   swig ? null,
+   python3 ? null,
+-  python3Packages,
++  python3Packages ? null,
+   fts,
  }:
  
- assert enablePython -> swig != null && python3 != null;
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (
+       # normalizing the patch.
+       (fetchurl {
+         url = "https://lore.kernel.org/selinux/20211113141616.361640-1-hi@alyssa.is/raw";
+-        sha256 = "16a2s2ji9049892i15yyqgp4r20hi1hij4c1s4s8law9jsx65b3n";
++        hash = "sha256-dqxiupaJK4o00YERGWGIEIhM7sPelxBFQomAFKXQQpk=";
+         postFetch = ''
+           mv "$out" $TMPDIR/patch
+           ${buildPackages.patchutils_0_3_3}/bin/filterdiff \
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (
  
--stdenv.mkDerivation (rec {
--  pname = "libselinux";
--  version = "3.7";
--  inherit (libsepol) se_url;
-+stdenv.mkDerivation (
-+  rec {
-+    pname = "libselinux";
-+    version = "3.7";
-+    inherit (libsepol) se_url;
+       (fetchurl {
+         url = "https://git.yoctoproject.org/meta-selinux/plain/recipes-security/selinux/libselinux/0003-libselinux-restore-drop-the-obsolete-LSF-transitiona.patch?id=62b9c816a5000dc01b28e78213bde26b58cbca9d";
+-        sha256 = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
++        hash = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
+       })
+     ];
  
--  outputs = [ "bin" "out" "dev" "man" ] ++ lib.optional enablePython "py";
-+    outputs = [
-+      "bin"
-+      "out"
-+      "dev"
-+      "man"
-+    ] ++ lib.optional enablePython "py";
- 
--  src = fetchurl {
--    url = "${se_url}/${version}/libselinux-${version}.tar.gz";
--    hash = "sha256-6gP0LROk+VdXmX26jPCyYyH6xdLxZEGLTMhWqS0rF70=";
--  };
-+    src = fetchurl {
-+      url = "${se_url}/${version}/libselinux-${version}.tar.gz";
-+      hash = "sha256-6gP0LROk+VdXmX26jPCyYyH6xdLxZEGLTMhWqS0rF70=";
-+    };
- 
--  patches = [
--    # Make it possible to disable shared builds (for pkgsStatic).
--    #
--    # We can't use fetchpatch because it processes includes/excludes
--    # /after/ stripping the prefix, which wouldn't work here because
--    # there would be no way to distinguish between
--    # e.g. libselinux/src/Makefile and libsepol/src/Makefile.
--    #
--    # This is a static email, so we shouldn't have to worry about
--    # normalizing the patch.
--    (fetchurl {
--      url = "https://lore.kernel.org/selinux/20211113141616.361640-1-hi@alyssa.is/raw";
--      sha256 = "16a2s2ji9049892i15yyqgp4r20hi1hij4c1s4s8law9jsx65b3n";
--      postFetch = ''
--        mv "$out" $TMPDIR/patch
--        ${buildPackages.patchutils_0_3_3}/bin/filterdiff \
--            -i 'a/libselinux/*' --strip 1 <$TMPDIR/patch >"$out"
--      '';
--    })
-+    patches = [
-+      # Make it possible to disable shared builds (for pkgsStatic).
-+      #
-+      # We can't use fetchpatch because it processes includes/excludes
-+      # /after/ stripping the prefix, which wouldn't work here because
-+      # there would be no way to distinguish between
-+      # e.g. libselinux/src/Makefile and libsepol/src/Makefile.
-+      #
-+      # This is a static email, so we shouldn't have to worry about
-+      # normalizing the patch.
-+      (fetchurl {
-+        url = "https://lore.kernel.org/selinux/20211113141616.361640-1-hi@alyssa.is/raw";
-+        sha256 = "16a2s2ji9049892i15yyqgp4r20hi1hij4c1s4s8law9jsx65b3n";
-+        postFetch = ''
-+          mv "$out" $TMPDIR/patch
-+          ${buildPackages.patchutils_0_3_3}/bin/filterdiff \
-+              -i 'a/libselinux/*' --strip 1 <$TMPDIR/patch >"$out"
-+        '';
-+      })
- 
--    (fetchurl {
--      url = "https://git.yoctoproject.org/meta-selinux/plain/recipes-security/selinux/libselinux/0003-libselinux-restore-drop-the-obsolete-LSF-transitiona.patch?id=62b9c816a5000dc01b28e78213bde26b58cbca9d";
--      sha256 = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
--    })
--  ];
-+      (fetchurl {
-+        url = "https://git.yoctoproject.org/meta-selinux/plain/recipes-security/selinux/libselinux/0003-libselinux-restore-drop-the-obsolete-LSF-transitiona.patch?id=62b9c816a5000dc01b28e78213bde26b58cbca9d";
-+        sha256 = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
-+      })
-+    ];
- 
--  nativeBuildInputs = [ pkg-config python3 ] ++ lib.optionals enablePython [
--    python3Packages.pip
--    python3Packages.setuptools
--    python3Packages.wheel
--    swig
--  ];
--  buildInputs = [ libsepol pcre2 fts ] ++ lib.optionals enablePython [ python3 ];
-+    nativeBuildInputs =
-+      [
-+        pkg-config
-+        python3
-+      ]
-+      ++ lib.optionals enablePython [
-+        python3Packages.pip
-+        python3Packages.setuptools
-+        python3Packages.wheel
-+        swig
-+      ];
-+    buildInputs = [
-+      libsepol
-+      pcre2
-+      fts
-+    ] ++ lib.optionals enablePython [ python3 ];
- 
--  # drop fortify here since package uses it by default, leading to compile error:
--  # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
--  hardeningDisable = [ "fortify" ];
-+    # drop fortify here since package uses it by default, leading to compile error:
-+    # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
-+    hardeningDisable = [ "fortify" ];
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-error -D_FILE_OFFSET_BITS=64";
-+    env.NIX_CFLAGS_COMPILE = "-Wno-error -D_FILE_OFFSET_BITS=64";
- 
--  makeFlags = [
--    "PREFIX=$(out)"
--    "INCDIR=$(dev)/include/selinux"
--    "INCLUDEDIR=$(dev)/include"
--    "MAN3DIR=$(man)/share/man/man3"
--    "MAN5DIR=$(man)/share/man/man5"
--    "MAN8DIR=$(man)/share/man/man8"
--    "SBINDIR=$(bin)/sbin"
--    "SHLIBDIR=$(out)/lib"
-+    makeFlags =
-+      [
-+        "PREFIX=$(out)"
-+        "INCDIR=$(dev)/include/selinux"
-+        "INCLUDEDIR=$(dev)/include"
-+        "MAN3DIR=$(man)/share/man/man3"
-+        "MAN5DIR=$(man)/share/man/man5"
-+        "MAN8DIR=$(man)/share/man/man8"
-+        "SBINDIR=$(bin)/sbin"
-+        "SHLIBDIR=$(out)/lib"
- 
--    "LIBSEPOLA=${lib.getLib libsepol}/lib/libsepol.a"
--    "ARCH=${stdenv.hostPlatform.linuxArch}"
--  ] ++ lib.optionals (fts != null) [
--    "FTS_LDLIBS=-lfts"
--  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
--    "DISABLE_SHARED=y"
--  ] ++ lib.optionals enablePython [
--    "PYTHON=${python3.pythonOnBuildForHost.interpreter}"
--    "PYTHONLIBDIR=$(py)/${python3.sitePackages}"
--    "PYTHON_SETUP_ARGS=--no-build-isolation"
--  ];
-+        "LIBSEPOLA=${lib.getLib libsepol}/lib/libsepol.a"
-+        "ARCH=${stdenv.hostPlatform.linuxArch}"
-+      ]
-+      ++ lib.optionals (fts != null) [
-+        "FTS_LDLIBS=-lfts"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isStatic [
-+        "DISABLE_SHARED=y"
-+      ]
-+      ++ lib.optionals enablePython [
-+        "PYTHON=${python3.pythonOnBuildForHost.interpreter}"
-+        "PYTHONLIBDIR=$(py)/${python3.sitePackages}"
-+        "PYTHON_SETUP_ARGS=--no-build-isolation"
-+      ];
- 
--  preInstall = lib.optionalString enablePython ''
--    mkdir -p $py/${python3.sitePackages}/selinux
--  '';
-+    preInstall = lib.optionalString enablePython ''
-+      mkdir -p $py/${python3.sitePackages}/selinux
-+    '';
- 
--  installTargets = [ "install" ] ++ lib.optional enablePython "install-pywrap";
-+    installTargets = [ "install" ] ++ lib.optional enablePython "install-pywrap";
- 
--  meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
--    description = "SELinux core library";
--  };
--} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
--  NIX_LDFLAGS = "--undefined-version";
--})
-+    meta = removeAttrs libsepol.meta [ "outputsToInstall" ] // {
-+      description = "SELinux core library";
-+    };
-+  }
-+  //
-+    lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17")
-+      {
-+        NIX_LDFLAGS = "--undefined-version";
-+      }
-+)
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1539ef42426e..56571a4863c3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7310,6 +7310,7 @@ self: super: with self; {
+       p.override {
+         enablePython = true;
+         python3 = python;
++        python3Packages = pythonPackages;
+       })
+     (p: p.py)
+   ];

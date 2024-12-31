@@ -1,15 +1,23 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: blender
-Date: Tue, 31 Dec 2024 02:19:10 +0000
-Message-ID: <369456.closed.1735611550@nixpkgs.nixlore.dev>
-In-Reply-To: <369456@nixpkgs.nixlore.dev>
-References: <369456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: move package to by-name directory
+Date: Tue, 31 Dec 2024 02:20:42 +0000
+Message-ID: <369466.rc1899883300@nixpkgs.nixlore.dev>
+In-Reply-To: <369466.patch.860472df032c@nixpkgs.nixlore.dev>
+References: <369466@nixpkgs.nixlore.dev> <369466.patch.860472df032c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369456
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369466#discussion_r1899883300
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4951,7 +4951,7 @@ with pkgs;
+>  
+>    qosmic = libsForQt5.callPackage ../applications/graphics/qosmic { };
+>  
+> -  qownnotes = qt6Packages.callPackage ../applications/office/qownnotes {
+> +  qownnotes = callPackage ../by-name/qo/qownnotes/package.nix {
+
+AFAIK this should be removed when moving to by-name

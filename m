@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_spotube:_3.8.3_=E2=86=92_3.9.0_|_add_aarch64-li?= =?utf-8?q?nux_support.?=
-Date: Mon, 30 Dec 2024 23:38:55 +0000
-Message-ID: <368631.r2526075639@nixpkgs.nixlore.dev>
-In-Reply-To: <368631@nixpkgs.nixlore.dev>
-References: <368631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: add aarch64-darwin/x68_64-darwin support.
+Date: Tue, 31 Dec 2024 00:00:39 +0000
+Message-ID: <368638.c2566019420@nixpkgs.nixlore.dev>
+In-Reply-To: <368638@nixpkgs.nixlore.dev>
+References: <368638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368631#pullrequestreview-2526075639
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368638#issuecomment-2566019420
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I have a lot (maybe too much) experience packaging electron apps for nixpkgs, so I don't think it's going to take very long to get it working from source. Will open a PR once it's done.

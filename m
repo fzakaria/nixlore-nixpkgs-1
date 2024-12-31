@@ -1,15 +1,15 @@
-From: "Bakan0" <Bakan0@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] immersed: 10.5.0 -> 10.6.0
-Date: Tue, 31 Dec 2024 08:57:38 +0000
-Message-ID: <367765.closed.1735635458@nixpkgs.nixlore.dev>
-In-Reply-To: <367765@nixpkgs.nixlore.dev>
-References: <367765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: 0.4.0-unstable-2024-12-08 -> 0.4.0-unstable-2024-12-23
+Date: Tue, 31 Dec 2024 11:07:23 +0000
+Message-ID: <367749.c2566353433@nixpkgs.nixlore.dev>
+In-Reply-To: <367749@nixpkgs.nixlore.dev>
+References: <367749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765
-X-GitHub-Login: Bakan0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367749#issuecomment-2566353433
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,51 +1,81 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bpftrace: 0.21.2 -> 0.21.3, fix broken build
-Date: Tue, 31 Dec 2024 01:41:59 +0000
-Message-ID: <369546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bpftrace: 0.21.2 -> 0.21.3, fix broken build
+Date: Tue, 31 Dec 2024 01:42:00 +0000
+Message-ID: <369546.patch.8ab44677903d@nixpkgs.nixlore.dev>
+In-Reply-To: <369546@nixpkgs.nixlore.dev>
+References: <369546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369546/commits/8ab44677903d3daa07c2292c9634210bdfaf9b75
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- 0.21.2 -> 0.21.3
-- remove patches included in this version
-- fix build with llvm 19
-
-The upstream patch for this (https://github.com/bpftrace/bpftrace/pull/3433.patch) does not cleanly apply. The only relevant change from that patch has been added as a `substituteInPlace`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bp/bpftrace/package.nix | 27 ++++++---------------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369546
-base-commit: ce61cfaeed655a25319b1dc15d56da37be1e9312
+diff --git a/pkgs/by-name/bp/bpftrace/package.nix b/pkgs/by-name/bp/bpftrace/package.nix
+index 129f62375eed..abca163aa370 100644
+--- a/pkgs/by-name/bp/bpftrace/package.nix
++++ b/pkgs/by-name/bp/bpftrace/package.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bpftrace";
+-  version = "0.21.2";
++  version = "0.21.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bpftrace";
+     repo = "bpftrace";
+     rev = "v${version}";
+-    hash = "sha256-/2m+5iFE7R+ZEc/VcgWAhkLD/jEK88roUUOUyYODi0U=";
++    hash = "sha256-cmKm2g1lzl625t4z7ZM04QgqDubBsCMqtibXmg+3y9w=";
+   };
+ 
+   buildInputs = with llvmPackages; [
+@@ -52,31 +52,15 @@ stdenv.mkDerivation rec {
+     util-linux
+   ];
+ 
+-  # tests aren't built, due to gtest shenanigans. see:
+-  #
+-  #     https://github.com/bpftrace/bpftrace/issues/161#issuecomment-453606728
+-  #     https://github.com/bpftrace/bpftrace/pull/363
+-  #
+   cmakeFlags = [
+-    "-DBUILD_TESTING=FALSE"
+     "-DLIBBCC_INCLUDE_DIRS=${bcc}/include"
+     "-DINSTALL_TOOL_DOCS=OFF"
+     "-DSYSTEM_INCLUDE_PATHS=${glibc.dev}/include"
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "runqlat-bt-no-includes.patch";
+-      url = "https://github.com/bpftrace/bpftrace/pull/3262.patch";
+-      hash = "sha256-9yqaZeG1Uf2cC9Aa40c2QUTQRl8n2NO1nq278hf9P4M=";
+-    })
+-    (fetchpatch {
+-      name = "kheaders-not-found-message-only-on-error.patch";
+-      url = "https://github.com/bpftrace/bpftrace/pull/3265.patch";
+-      hash = "sha256-8AICMzwq5Evy9+hmZhFjccw/HmgZ9t+YIoHApjLv6Uc=";
+-      excludes = [ "CHANGELOG.md" ];
+-    })
+-  ];
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace "set(MAX_LLVM_MAJOR 18)" "set(MAX_LLVM_MAJOR 19)"
++  '';
+ 
+   # Pull BPF scripts into $PATH (next to their bcc program equivalents), but do
+   # not move them to keep `${pkgs.bpftrace}/share/bpftrace/tools/...` working.
+@@ -107,6 +91,7 @@ stdenv.mkDerivation rec {
+       thoughtpolice
+       martinetd
+       mfrw
++      illustris
+     ];
+     platforms = platforms.linux;
+   };

@@ -1,40 +1,97 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] robotframework-tidy: 4.14.0 -> 4.15.0
-Date: Tue, 31 Dec 2024 20:30:10 +0000
-Message-ID: <369775.patch.2a5b75f46986@nixpkgs.nixlore.dev>
-In-Reply-To: <369775@nixpkgs.nixlore.dev>
-References: <369775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.dotty-dict: refactor
+Date: Tue, 31 Dec 2024 20:33:32 +0000
+Message-ID: <369725.c2566700169@nixpkgs.nixlore.dev>
+In-Reply-To: <369725@nixpkgs.nixlore.dev>
+References: <369725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369775/commits/2a5b75f46986c527717fb1a40e932abf8bac9b5b
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369725#issuecomment-2566700169
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/robotframework-tidy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/robotframework-tidy/package.nix b/pkgs/by-name/ro/robotframework-tidy/package.nix
-index f2a0b694ea25..405c41fcb087 100644
---- a/pkgs/by-name/ro/robotframework-tidy/package.nix
-+++ b/pkgs/by-name/ro/robotframework-tidy/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "robotframework-tidy";
--  version = "4.14.0";
-+  version = "4.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MarketSquare";
-     repo = "robotframework-tidy";
--    rev = "refs/tags/${version}";
--    hash = "sha256-FsZraD0Kn9e6J0XzJsm4m0dIXHi86AWGad13ggqm3h4=";
-+    tag = version;
-+    hash = "sha256-PNf0K1+kjijvJ53UCKkC2LyjBJOroDPdtYjcXbRU1VI=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369725`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- lib3mf
+- lib3mf.dev
+- openscad
+- openscad-unstable
+- python312Packages.dotty-dict
+- python313Packages.dotty-dict
+- qmk
+- snis
+- snis-unwrapped
+- vimPlugins.openscad-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- lib3mf
+- lib3mf.dev
+- openscad
+- openscad-unstable
+- python312Packages.dotty-dict
+- python313Packages.dotty-dict
+- qmk
+- snis
+- snis-unwrapped
+- vimPlugins.openscad-nvim
+
+---
+### `x86_64-darwin`
+
+  :x: 8 packages failed to build:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- lib3mf
+- lib3mf.dev
+- openscad
+- openscad-unstable
+- vimPlugins.openscad-nvim
+
+  :white_check_mark: 3 packages built:
+
+- python312Packages.dotty-dict
+- python313Packages.dotty-dict
+- qmk
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- lib3mf
+- lib3mf.dev
+- openscad
+- openscad-unstable
+- vimPlugins.openscad-nvim
+
+  :white_check_mark: 3 packages built:
+
+- python312Packages.dotty-dict
+- python313Packages.dotty-dict
+- qmk

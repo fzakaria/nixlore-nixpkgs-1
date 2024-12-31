@@ -1,15 +1,15 @@
-From: "BlueFox1616" <BlueFox1616@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Fildem
-Date: Mon, 30 Dec 2024 16:08:55 +0000
-Message-ID: <363396.c2565667988@nixpkgs.nixlore.dev>
-In-Reply-To: <363396@nixpkgs.nixlore.dev>
-References: <363396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: 0.24.1 -> 0.25.2
+Date: Tue, 31 Dec 2024 12:57:45 +0000
+Message-ID: <363472.c2566434814@nixpkgs.nixlore.dev>
+In-Reply-To: <363472@nixpkgs.nixlore.dev>
+References: <363472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363396#issuecomment-2565667988
-X-GitHub-Login: BlueFox1616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363472#issuecomment-2566434814
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i made an issue for a supported fork
+Done in #368599.

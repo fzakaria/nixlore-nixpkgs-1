@@ -1,32 +1,26 @@
-From: "Silvan Mosberger" <github@infinisil.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update lib/strings-with-deps.nix
-Date: Tue, 31 Dec 2024 20:40:39 +0000
-Message-ID: <369776.patch.adbc2b154804@nixpkgs.nixlore.dev>
-In-Reply-To: <369776@nixpkgs.nixlore.dev>
-References: <369776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] exhibit: 1.2.0 -> 1.4.1
+Date: Tue, 31 Dec 2024 20:41:02 +0000
+Message-ID: <369684.c2566702534@nixpkgs.nixlore.dev>
+In-Reply-To: <369684@nixpkgs.nixlore.dev>
+References: <369684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369776/commits/adbc2b1548041bc6e6368ab482601c606f2865af
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369684#issuecomment-2566702534
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
----
- lib/strings-with-deps.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
-index e8aa41040992..900827fe0e4b 100644
---- a/lib/strings-with-deps.nix
-+++ b/lib/strings-with-deps.nix
-@@ -124,7 +124,7 @@ rec {
-     - Ordering the dependent phases of `system.activationScripts`
-     - Ordering the dependent phases of `system.userActivationScripts`
- 
--    For further examples see: [NixOS activation script)(https://nixos.org/manual/nixos/stable/#sec-activation-script)
-+    For further examples see: [NixOS activation script](https://nixos.org/manual/nixos/stable/#sec-activation-script)
- 
-   */
-   textClosureList = predefined: arg:
+builds fine now but still seems to miss some dependency.
+When executing I get:
+```sh
+Traceback (most recent call last):
+  File "/nix/store/l122xj8im5zgxjcdw21ifb67n3f0ljav-exhibit-1.4.1/bin/.exhibit-wrapped", line 46, in <module>
+    from exhibit import main
+  File "/nix/store/l122xj8im5zgxjcdw21ifb67n3f0ljav-exhibit-1.4.1/share/exhibit/exhibit/main.py", line 26, in <module>
+    from .window import Viewer3dWindow
+  File "/nix/store/l122xj8im5zgxjcdw21ifb67n3f0ljav-exhibit-1.4.1/share/exhibit/exhibit/window.py", line 29, in <module>
+    from wand.image import Image
+ModuleNotFoundError: No module named 'wand'
+```

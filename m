@@ -1,51 +1,149 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] solc: 0.8.21 -> 0.8.28; fix build
-Date: Tue, 31 Dec 2024 11:50:44 +0000
-Message-ID: <369643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] solc: 0.8.21 -> 0.8.28
+Date: Tue, 31 Dec 2024 11:50:45 +0000
+Message-ID: <369643.patch.df28e19d177a@nixpkgs.nixlore.dev>
+In-Reply-To: <369643@nixpkgs.nixlore.dev>
+References: <369643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369643/commits/df28e19d177abd14270df1e8c88378d2fe410c00
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/ethereum/solidity/compare/v0.8.21...v0.8.28
 
 Changelog: https://github.com/ethereum/solidity/releases/tag/v0.8.28
-
-Fixes #334517
-
-cc @dbrock @akru @lionello @sifmelcara
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/solc/package.nix | 73 ++++++++++++++++----------------
+ 1 file changed, 36 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369643
-base-commit: 513bdc3a9255e373c3249d0a97e4080ebdd30f38
+diff --git a/pkgs/by-name/so/solc/package.nix b/pkgs/by-name/so/solc/package.nix
+index db9dada8db20..d36dc55bb69d 100644
+--- a/pkgs/by-name/so/solc/package.nix
++++ b/pkgs/by-name/so/solc/package.nix
+@@ -9,6 +9,7 @@
+   jq,
+   ncurses,
+   python3,
++  versionCheckHook,
+   z3Support ? true,
+   z3_4_11 ? null,
+   cvc4Support ? gccStdenv.hostPlatform.isLinux,
+@@ -27,34 +28,24 @@ assert z3Support -> z3 != null && lib.versionAtLeast z3.version "4.11.0";
+ assert cvc4Support -> cvc4 != null && cln != null && gmp != null;
+ 
+ let
+-  jsoncppVersion = "1.9.3";
+-  jsoncppUrl = "https://github.com/open-source-parsers/jsoncpp/archive/${jsoncppVersion}.tar.gz";
+-  jsoncpp = fetchzip {
+-    url = jsoncppUrl;
+-    sha256 = "1vbhi503rgwarf275ajfdb8vpdcbn1f7917wjkf8jghqwb1c24lq";
+-  };
++  pname = "solc";
+ 
+-  range3Version = "0.12.0";
+-  range3Url = "https://github.com/ericniebler/range-v3/archive/${range3Version}.tar.gz";
+-  range3 = fetchzip {
+-    url = range3Url;
+-    sha256 = "sha256-bRSX91+ROqG1C3nB9HSQaKgLzOHEFy9mrD2WW3PRBWU=";
+-  };
++  version = "0.8.28";
++  linuxHash = "sha256-kosJ10stylGK5NUtsnMM7I+OfhR40TXPQDvnggOFLLc=";
++  darwinHash = "sha256-gVFbDlPeqiZtVJVFzKrApalubU6CAcd/ZzsscQl22eo=";
+ 
+-  fmtlibVersion = "8.0.1";
+-  fmtlibUrl = "https://github.com/fmtlib/fmt/archive/${fmtlibVersion}.tar.gz";
+-  fmtlib = fetchzip {
+-    url = fmtlibUrl;
+-    sha256 = "1mnvxqsan034d2jiqnw2yvkljl7lwvhakmj5bscwp1fpkn655bbw";
+-  };
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
+ 
+-  pname = "solc";
+-  version = "0.8.21";
+-  meta = with lib; {
++  meta = {
+     description = "Compiler for Ethereum smart contract language Solidity";
+     homepage = "https://github.com/ethereum/solidity";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [
++    changelog = "https://github.com/ethereum/solidity/releases/tag/v${version}";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [
+       dbrock
+       akru
+       lionello
+@@ -65,23 +56,21 @@ let
+   solc =
+     if gccStdenv.hostPlatform.isLinux then
+       gccStdenv.mkDerivation rec {
+-        inherit pname version meta;
++        inherit
++          pname
++          version
++          nativeInstallCheckInputs
++          versionCheckProgramArg
++          doInstallCheck
++          meta
++          ;
+ 
+         # upstream suggests avoid using archive generated by github
+         src = fetchzip {
+           url = "https://github.com/ethereum/solidity/releases/download/v${version}/solidity_${version}.tar.gz";
+-          sha256 = "sha256-6EeRmxAmb1nCQ2FTNtWfQ7HCH0g9nJXC3jnhV0KEOwk=";
++          hash = linuxHash;
+         };
+ 
+-        postPatch = ''
+-          substituteInPlace cmake/jsoncpp.cmake \
+-            --replace "${jsoncppUrl}" ${jsoncpp}
+-          substituteInPlace cmake/range-v3.cmake \
+-            --replace "${range3Url}" ${range3}
+-          substituteInPlace cmake/fmtlib.cmake \
+-            --replace "${fmtlibUrl}" ${fmtlib}
+-        '';
+-
+         cmakeFlags =
+           [
+             "-DBoost_USE_STATIC_LIBS=OFF"
+@@ -143,9 +132,12 @@ let
+           popd
+         '';
+ 
+-        doInstallCheck = true;
+         installCheckPhase = ''
++          runHook preInstallCheck
++
+           $out/bin/solc --version > /dev/null
++
++          runHook postInstallCheck
+         '';
+ 
+         passthru.tests = {
+@@ -156,11 +148,18 @@ let
+       }
+     else
+       gccStdenv.mkDerivation rec {
+-        inherit pname version meta;
++        inherit
++          pname
++          version
++          nativeInstallCheckInputs
++          versionCheckProgramArg
++          doInstallCheck
++          meta
++          ;
+ 
+         src = pkgs.fetchurl {
+           url = "https://github.com/ethereum/solidity/releases/download/v${version}/solc-macos";
+-          sha256 = "sha256-GdBldJ+wjL/097RShKxVhTBjhl9q6GIeTe+l2Ti5pQI=";
++          hash = darwinHash;
+         };
+         dontUnpack = true;
+ 

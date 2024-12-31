@@ -1,17 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsocks: fix build with GCC 14
-Date: Tue, 31 Dec 2024 18:43:35 +0000
-Message-ID: <369474.r2526652313@nixpkgs.nixlore.dev>
-In-Reply-To: <369474@nixpkgs.nixlore.dev>
-References: <369474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexget: 3.13.2 -> 3.13.5, add tests
+Date: Tue, 31 Dec 2024 18:51:30 +0000
+Message-ID: <369478.c2566658317@nixpkgs.nixlore.dev>
+In-Reply-To: <369478@nixpkgs.nixlore.dev>
+References: <369478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369474#pullrequestreview-2526652313
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369478#issuecomment-2566658317
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369478`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- flexget
+- flexget.dist
+- lacus
+- lacus.dist
+- python312Packages.flask-restx
+- python312Packages.flask-restx.dist
+- python313Packages.flask-restx
+- python313Packages.flask-restx.dist

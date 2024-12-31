@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiorussound: 4.2.0 -> 4.3.0
-Date: Tue, 31 Dec 2024 09:15:06 +0000
-Message-ID: <369609.patch.f7487ff50898@nixpkgs.nixlore.dev>
-In-Reply-To: <369609@nixpkgs.nixlore.dev>
-References: <369609@nixpkgs.nixlore.dev>
+Subject: Package request: package-version-server
+Date: Tue, 31 Dec 2024 09:17:47 +0000
+Message-ID: <369610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369609/commits/f7487ff50898a99a9f7d8774cf9e877d846a08ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369610
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiorussound/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/development/python-modules/aiorussound/default.nix b/pkgs/development/python-modules/aiorussound/default.nix
-index 10590636690b..308949f9ea50 100644
---- a/pkgs/development/python-modules/aiorussound/default.nix
-+++ b/pkgs/development/python-modules/aiorussound/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiorussound";
--  version = "4.2.0";
-+  version = "4.3.0";
-   pyproject = true;
- 
-   # requires newer f-strings introduced in 3.12
-@@ -26,8 +26,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "noahhusby";
-     repo = "aiorussound";
--    rev = "refs/tags/${version}";
--    hash = "sha256-NO8FIUaMPZqB+zjMpaCvp/1LMyCH14AhdJMpbt6PwFY=";
-+    tag = version;
-+    hash = "sha256-qHplUG9kzpWOxwDq200LBLiX+VCZfhGpJfGCRd4KdGg=";
-   };
- 
-   build-system = [ poetry-core ];
+https://github.com/zed-industries/package-version-server
+
+package-version-server needs to be stubbed in order to work for zed. zed shows an error whenever you open certain files due to missing a nixpkg version of the language server. i'm unsure if this needs to be part of the zed package but i'd guess it would be.
+
+```
+Language server error: package-version-server
+
+oneshot canceled
+-- stderr--
+Could not start dynamically linked executable: /home/user/.local/share/zed/languages/package-version-server/package-version-server-v0.0.7
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+```
+
+## Metadata
+
+* homepage URL:
+* source URL: https://github.com/zed-industries/package-version-server
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369610

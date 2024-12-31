@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttysvr: 0.3.3 -> 0.3.4
-Date: Tue, 31 Dec 2024 13:50:30 +0000
-Message-ID: <360806.merged.1735653030@nixpkgs.nixlore.dev>
-In-Reply-To: <360806@nixpkgs.nixlore.dev>
-References: <360806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
+Date: Tue, 31 Dec 2024 15:27:57 +0000
+Message-ID: <360835.c2566536145@nixpkgs.nixlore.dev>
+In-Reply-To: <360835@nixpkgs.nixlore.dev>
+References: <360835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360806
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#issuecomment-2566536145
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 293360f189d2f48453632cf4b931ffa51a19e3b9.
+Can you rebase once more? I think I fixed it in #369696.

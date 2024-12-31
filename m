@@ -1,20 +1,27 @@
-From: "yrns" <yrns@users.noreply.github.com>
+From: "weirdrock" <weirdrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dict
-Date: Tue, 31 Dec 2024 19:19:26 +0000
-Message-ID: <368885.c2566670103@nixpkgs.nixlore.dev>
-In-Reply-To: <368885@nixpkgs.nixlore.dev>
-References: <368885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ficsit-cli: init at 0.6.0, maintainers: add weirdrock
+Date: Tue, 31 Dec 2024 19:21:47 +0000
+Message-ID: <368980.rc1900241842@nixpkgs.nixlore.dev>
+In-Reply-To: <368980.rc1899992025@nixpkgs.nixlore.dev>
+References: <368980@nixpkgs.nixlore.dev> <368980.rc1899992025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368885#issuecomment-2566670103
-X-GitHub-Login: yrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368980#discussion_r1900241842
+X-GitHub-Login: weirdrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This](https://github.com/yrns/nixpkgs/commit/18479b84b3e035899b20390105f3494d8f5ca506) works on top of your PR, @sikmir. But not master. I'm not sure why. The archlinux package works with the latest flex. This is pertinent I think:
+> diff --git a/pkgs/by-name/fi/ficsit-cli/package.nix b/pkgs/by-name/fi/ficsit-cli/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  ldflags = [
+> +    "-X=main.version=v${version}"
+> +    "-X=main.commit=${commit}"
+> +  ];
+> +
+> +  doCheck = false;
 
-```
-checking for library containing yywrap... no
-configure: WARNING: yywrap not found; giving up on flex
-```
+Done

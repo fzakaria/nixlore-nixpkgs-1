@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipe: optional support for qvoronoi
-Date: Tue, 31 Dec 2024 14:12:34 +0000
-Message-ID: <361897.merged.1735654354@nixpkgs.nixlore.dev>
-In-Reply-To: <361897@nixpkgs.nixlore.dev>
-References: <361897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] python312: 3.12.7 -> 3.12.8
+Date: Tue, 31 Dec 2024 14:20:19 +0000
+Message-ID: <361838.merged.1735654819@nixpkgs.nixlore.dev>
+In-Reply-To: <361838@nixpkgs.nixlore.dev>
+References: <361838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361897
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361838
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d913eec422c4e6071b8ac613aef9cef8247cbf9.
+Merged into staging-24.11 as 70182632bffec8870e2ce25187a33e8e42b33a10.

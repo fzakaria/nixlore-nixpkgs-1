@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.14.3 -> 3.15.2
-Date: Tue, 31 Dec 2024 12:42:56 +0000
-Message-ID: <367907.closed.1735648976@nixpkgs.nixlore.dev>
-In-Reply-To: <367907@nixpkgs.nixlore.dev>
-References: <367907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlib: 4.3.0.20230120 -> 4.4.0.20231231
+Date: Tue, 31 Dec 2024 13:04:22 +0000
+Message-ID: <368018.r2526459384@nixpkgs.nixlore.dev>
+In-Reply-To: <368018@nixpkgs.nixlore.dev>
+References: <368018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367907
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368018#pullrequestreview-2526459384
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

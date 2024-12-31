@@ -1,47 +1,112 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnufdisk: drop
-Date: Tue, 31 Dec 2024 09:04:48 +0000
-Message-ID: <369608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnufdisk: drop
+Date: Tue, 31 Dec 2024 09:04:49 +0000
+Message-ID: <369608.patch.7c80e7a01220@nixpkgs.nixlore.dev>
+In-Reply-To: <369608@nixpkgs.nixlore.dev>
+References: <369608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369608/commits/7c80e7a012208281f84dbc56e939a825e261dda9
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last release was 13 years ago: https://ftp.gnu.org/gnu/fdisk/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/fdisk/default.nix | 58 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ pkgs/top-level/all-packages.nix     |  4 --
+ 3 files changed, 1 insertion(+), 62 deletions(-)
+ delete mode 100644 pkgs/tools/system/fdisk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369608
-base-commit: 84564712e67fd10bcee1650b5fb905150fe43354
+diff --git a/pkgs/tools/system/fdisk/default.nix b/pkgs/tools/system/fdisk/default.nix
+deleted file mode 100644
+index beb4906d0e49..000000000000
+--- a/pkgs/tools/system/fdisk/default.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  gettext,
+-  guile,
+-  libuuid,
+-  parted,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gnufdisk";
+-  version = "2.0.0a1";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/fdisk/gnufdisk-${version}.tar.gz";
+-    hash = "sha256-yWPYTf8RxBIQ//mUdC6fkKct/csEgbzEtTAiPtNRH7U=";
+-  };
+-
+-  postPatch = ''
+-    sed -i "s/gnufdisk-common.h .*/\n/g" backend/configure
+-  '';
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    gettext
+-    guile
+-  ];
+-
+-  buildInputs = [
+-    guile
+-    libuuid
+-    parted
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
+-    "-I../common/include"
+-    "-I../debug/include"
+-    "-I../exception/include"
+-  ];
+-
+-  doCheck = true;
+-
+-  meta = {
+-    description = "Command-line disk partitioning tool";
+-    longDescription = ''
+-      GNU fdisk provides a GNU version of the common disk partitioning tool
+-      fdisk.  fdisk is used for the creation and manipulation of disk partition
+-      tables, and it understands a variety of different formats.
+-    '';
+-    homepage = "https://www.gnu.org/software/fdisk/";
+-    license = lib.licenses.gpl3Plus;
+-    mainProgram = "gnufdisk";
+-    maintainers = [ lib.maintainers.wegank ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4dc915cde728..3cc8c91eaf63 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -505,6 +505,7 @@ mapAliases {
+   gmock = throw "'gmock' has been renamed to/replaced by 'gtest'"; # Converted to throw 2024-10-17
+ 
+   gnome3 = throw "'gnome3' has been renamed to/replaced by 'gnome'"; # Converted to throw 2024-10-17
++  gnufdisk = throw "'gnufdisk' has been removed due to lack of maintenance upstream"; # Added 2024-12-31
+   gnuradio3_9 = throw "gnuradio3_9 has been removed because it is not compatible with the latest volk and it had no dependent packages which justified it's distribution"; # Added 2024-07-28
+   gnuradio3_9Minimal = throw "gnuradio3_9Minimal has been removed because it is not compatible with the latest volk and it had no dependent packages which justified it's distribution"; # Added 2024-07-28
+   gnuradio3_9Packages = throw "gnuradio3_9Minimal has been removed because it is not compatible with the latest volk and it had no dependent packages which justified it's distribution"; # Added 2024-07-28
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 844ba5a100d6..b415b1c5ee0b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3494,10 +3494,6 @@ with pkgs;
+ 
+   gnucap-full = gnucap.withPlugins(p: [ p.verilog ]);
+ 
+-  gnufdisk = callPackage ../tools/system/fdisk {
+-    guile = guile_1_8;
+-  };
+-
+   gnugrep = callPackage ../tools/text/gnugrep { };
+ 
+   gnupatch = callPackage ../tools/text/gnupatch { };

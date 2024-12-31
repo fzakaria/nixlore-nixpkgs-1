@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clazy: 1.12 -> 1.13
+Subject: [PATCH 013/100] Merge staging-next-24.11 into staging-24.11
 Date: Tue, 31 Dec 2024 14:36:53 +0000
-Message-ID: <369681.rc1900141983@nixpkgs.nixlore.dev>
-In-Reply-To: <369681.rc1900135465@nixpkgs.nixlore.dev>
-References: <369681@nixpkgs.nixlore.dev> <369681.rc1900135465@nixpkgs.nixlore.dev>
+Message-ID: <369690.patch.d254d0337454@nixpkgs.nixlore.dev>
+In-Reply-To: <369690@nixpkgs.nixlore.dev>
+References: <369690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369681#discussion_r1900141983
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/d254d03374547663921eb02e97947790285185fe
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
-> @@ -5,17 +5,19 @@
-> [...]
-> +  version = "1.13";
->  
->    src = fetchFromGitHub {
->      owner = "KDE";
->      repo = "clazy";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-Fex0BAmCZUYcNJriHHt/QPi5IgSH/yhnpGCFFZMMD/g=";
-> +    tag = finalAttrs.version;
-
-Nice!
+[nixlore: commit d254d03374547663921eb02e97947790285185fe is a merge and has no patch of its own.]

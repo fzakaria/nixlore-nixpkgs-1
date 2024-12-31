@@ -1,48 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ollama: 0.4.4 -> 0.4.5
-Date: Tue, 31 Dec 2024 16:17:13 +0000
-Message-ID: <369637.c2566568171@nixpkgs.nixlore.dev>
-In-Reply-To: <369637@nixpkgs.nixlore.dev>
-References: <369637@nixpkgs.nixlore.dev>
+Subject: wxGTK depends on deprecated libsoup 2
+Date: Tue, 31 Dec 2024 16:22:17 +0000
+Message-ID: <369710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369637#issuecomment-2566568171
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369710
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`wxGTK32` depends on `libsoup_2_4` through `webkitgtk_4_0`:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/blob/b4801729f1a1acb33d74b413c1cb0ced0837fb78/pkgs/development/libraries/wxwidgets/wxGTK32.nix#L83
 
-Command: `nixpkgs-review pr 369637`
+libsoup 2 is deprecated and we [want to remove it](https://github.com/NixOS/nixpkgs/issues/360897).
+
+There is a not yet released [upstream patch](https://github.com/wxWidgets/wxWidgets/commit/1b8664426603376b68f8ca3c54de97ec630e5940) allowing to link against `webkitgtk_4_1`  (the same API as `webkitgtk_4_0`, just linked against `libsoup_3` instead of `libsoup_2`). Unfortunately, the way C symbols generally work does not allow having multiple versions of the same library linked so we cannot just switch `webkitgtk_4_0` for `webkitgtk_4_1`. We also need to ensure that `libsoup_2_4` is switched to `libsoup_3` in all (transitive) dependencies.
+
+According to `comm -12 <(rg -l 'wxGTK32|wxGTK\b' | sort) <(rg -l 'libsoup' | sort)`, the `radiotray-ng` is the only derivation that mentions `libsoup`, but it only uses it through GStreamer, which supports [libsoup 3](https://github.com/NixOS/nixpkgs/pull/276408). So it might not be that painful – I assume `libsoup` being pulled in by some transitive dependency is quite unlikely since `libsoup` is mostly used by apps relying on GNOME platform and those do not tend to use GTK directly, not wxWidgets.
+
+cc wxGTK maintainers: @tfmoraes
+
+We also patch `bambu-studio` and `orca-slicer` to use link against `webkitgtk_4_0` but that should probably be easily replaceable with `webkitgtk_4_1`.
+
+https://github.com/NixOS/nixpkgs/blob/5a864f82006d6820cafb35ef6ba7f48ebf936830/pkgs/by-name/ba/bambu-studio/patches/0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch#L26
+https://github.com/NixOS/nixpkgs/blob/5a864f82006d6820cafb35ef6ba7f48ebf936830/pkgs/by-name/or/orca-slicer/patches/0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch#L26
+
+cc slicer maintainers: @zhaofengli, @dsluijk, @ovlach, @pinpox
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- private-gpt
-- private-gpt.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-
-  :x: 3 packages failed to build:
-
-- home-assistant-component-tests.ollama
-- oterm
-- oterm.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.ollama
-- python312Packages.ollama.dist
-- python313Packages.ollama
-- python313Packages.ollama.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/369710

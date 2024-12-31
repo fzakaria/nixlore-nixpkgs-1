@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/taskserver: fix systemd shellcheck warning
-Date: Tue, 31 Dec 2024 12:46:01 +0000
-Message-ID: <369509.merged.1735649161@nixpkgs.nixlore.dev>
-In-Reply-To: <369509@nixpkgs.nixlore.dev>
-References: <369509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pam_ldap: src from GitHub, fix license, add changelog, finalAttrs
+Date: Tue, 31 Dec 2024 12:46:27 +0000
+Message-ID: <369276.rc1900096957@nixpkgs.nixlore.dev>
+In-Reply-To: <369276.rc1900010228@nixpkgs.nixlore.dev>
+References: <369276@nixpkgs.nixlore.dev> <369276.rc1900010228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369509
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369276#discussion_r1900096957
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be53115dd0f35d788b442bcf5478cf888f27fc3d.
+> diff --git a/pkgs/by-name/pa/pam_ldap/package.nix b/pkgs/by-name/pa/pam_ldap/package.nix
+> @@ -1,18 +1,22 @@
+> [...]
+> -    url = "https://www.padl.com/download/pam_ldap-${version}.tar.gz";
+> -    sha256 = "0lv4f7hc02jrd2l3gqxd247qq62z11sp3fafn8lgb8ymb7aj5zn8";
+> +  src = fetchFromGitHub {
+> +    owner = "PADL";
+> +    repo = "pam_ldap";
+> +    rev = "d1c2e08e4b023708648e2d720add19da6caf77d0";
+> +    hash = "sha256-W0n01HqWZaEoVShXJyND3xGe+snClGm+GZRw7P4fX10=";
+> +    # sha256 = "0lv4f7hc02jrd2l3gqxd247qq62z11sp3fafn8lgb8ymb7aj5zn8";
+
+done

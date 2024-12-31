@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprutils: 0.2.6 -> 0.3.0
-Date: Tue, 31 Dec 2024 20:18:16 +0000
-Message-ID: <369768.merged.1735676296@nixpkgs.nixlore.dev>
-In-Reply-To: <369768@nixpkgs.nixlore.dev>
-References: <369768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vecx: 0-unstable-2024-06-28 -> 0-unstable-2024-10-21
+Date: Tue, 31 Dec 2024 20:20:20 +0000
+Message-ID: <369760.c2566695101@nixpkgs.nixlore.dev>
+In-Reply-To: <369760@nixpkgs.nixlore.dev>
+References: <369760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369760#issuecomment-2566695101
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9adee8fd64c4db2f903696d329d05f5c7294b9af.
+Wait, tag job seems to be skipped, for some reason, just like https://github.com/NixOS/nixpkgs/actions/runs/12563534142/job/35025672683 ?

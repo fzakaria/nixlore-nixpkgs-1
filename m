@@ -1,25 +1,77 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: move package to by-name directory
-Date: Tue, 31 Dec 2024 02:21:29 +0000
-Message-ID: <369466.c2566077627@nixpkgs.nixlore.dev>
-In-Reply-To: <369466@nixpkgs.nixlore.dev>
-References: <369466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cjkwrap: refactor
+Date: Tue, 31 Dec 2024 02:22:00 +0000
+Message-ID: <369452.c2566077797@nixpkgs.nixlore.dev>
+In-Reply-To: <369452@nixpkgs.nixlore.dev>
+References: <369452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369466#issuecomment-2566077627
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369452#issuecomment-2566077797
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > pkgs/top-level/all-packages.nix is not in pkgs/by-name/
-> 
-> @wineee, could you help me out? Can this be mitigated? I can't remove the entry from `pkgs/top-level/all-packages.nix` because of the `stdenv` override, can't I?
-> 
-> ```nix
->   qownnotes = callPackage ../by-name/qo/qownnotes/package.nix {
->     stdenv = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
->   };
-> ```
+## `nixpkgs-review` result
 
-You can. Just move the check to the package itself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369452`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- md2gemini
+- python312Packages.md2gemini
+- python313Packages.md2gemini
+
+  :white_check_mark: 3 packages built:
+
+- castero
+- python312Packages.cjkwrap
+- python313Packages.cjkwrap
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- md2gemini
+- python312Packages.md2gemini
+- python313Packages.md2gemini
+
+  :white_check_mark: 3 packages built:
+
+- castero
+- python312Packages.cjkwrap
+- python313Packages.cjkwrap
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- md2gemini
+- python312Packages.md2gemini
+- python313Packages.md2gemini
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cjkwrap
+- python313Packages.cjkwrap
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- md2gemini
+- python312Packages.md2gemini
+- python313Packages.md2gemini
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cjkwrap
+- python313Packages.cjkwrap

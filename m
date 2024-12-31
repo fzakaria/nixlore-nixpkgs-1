@@ -1,15 +1,26 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwuzla: 0.6.1 -> 0.7.0
-Date: Tue, 31 Dec 2024 20:58:45 +0000
-Message-ID: <367999.merged.1735678725@nixpkgs.nixlore.dev>
-In-Reply-To: <367999@nixpkgs.nixlore.dev>
-References: <367999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plumber: 2.8.0 -> 2.9.0
+Date: Tue, 31 Dec 2024 21:51:04 +0000
+Message-ID: <368045.c2566725562@nixpkgs.nixlore.dev>
+In-Reply-To: <368045@nixpkgs.nixlore.dev>
+References: <368045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367999
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368045#issuecomment-2566725562
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0be1ad972115f09dfa8c92daf469be21b63131f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368045`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- plumber

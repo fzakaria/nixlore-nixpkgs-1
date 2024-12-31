@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nukdokplex" <nukdokplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slackdump: 2.6.0 -> 2.6.1
-Date: Tue, 31 Dec 2024 04:27:31 +0000
-Message-ID: <369572.patch.05e7061e2194@nixpkgs.nixlore.dev>
-In-Reply-To: <369572@nixpkgs.nixlore.dev>
-References: <369572@nixpkgs.nixlore.dev>
+Subject: Build failure: transcode
+Date: Tue, 31 Dec 2024 04:53:50 +0000
+Message-ID: <369573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369572/commits/05e7061e219476883cf36f19ee98424be4ceff43
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369573
+X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e1d9c1c2fa68f61761b43ee509d1f424b6073d71)
----
- pkgs/by-name/sl/slackdump/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
-index 734d8de262b6..7f3fd542ed24 100644
---- a/pkgs/by-name/sl/slackdump/package.nix
-+++ b/pkgs/by-name/sl/slackdump/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "slackdump";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "rusq";
-     repo = "slackdump";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hdSsvV1mQet61pWeo5icDhFxAVNP5QU1fdb1YgyXVWU=";
-+    hash = "sha256-szo5n1sVv9PZUW77k/1qLuU0URl0FNB4cO5vqokoZ2c=";
-   };
- 
-   nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.IOKitTools;
-@@ -30,7 +30,7 @@ buildGoModule rec {
-       "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
-     ];
- 
--  vendorHash = "sha256-LjZP00YL0Coc7yY0Bm7AaYoAP37vQVJpVYPxuEnVEp4=";
-+  vendorHash = "sha256-aDLeYi4nsMKxtE59au6I3mSEY0/6Vo0ujWFbLca+0wQ=";
- 
-   meta = {
-     homepage = "https://github.com/rusq/slackdump";
+Steps to reproduce the behavior:
+
+1. build transcode
+
+## Build log
+
+Build Log
+log is too long for github issues so here is file <https://github.com/user-attachments/files/18279339/transcode.log>
+
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.66, NixOS, 25.05 (Warbler), 25.05.20241217.d3c42f1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/6zgbbqlr7nnfxpzkyj7fsl4fpg89jbw0-source`
+
+## Notify maintainers
+
+@infinisil @Aleksanaa
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369573

@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph (on `staging`)
-Date: Tue, 31 Dec 2024 10:43:08 +0000
-Message-ID: <359723.c2566335750@nixpkgs.nixlore.dev>
-In-Reply-To: <359723@nixpkgs.nixlore.dev>
-References: <359723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine64Packages.{unstable,staging}: 9.20 -> 9.22
+Date: Tue, 31 Dec 2024 11:01:09 +0000
+Message-ID: <359908.merged.1735642869@nixpkgs.nixlore.dev>
+In-Reply-To: <359908@nixpkgs.nixlore.dev>
+References: <359908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359723#issuecomment-2566335750
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359908
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a stab at this, and quickly got out of my depth. I put together a draft PR here: https://github.com/NixOS/nixpkgs/pull/369622. Perhaps it's a useful starting point for someone.
+Merged into master as d56677118e8c21487f26ce15283d51a5c03f0591.

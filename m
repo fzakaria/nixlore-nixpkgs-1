@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] home-assistant: Add support for Yoto custom component
-Date: Tue, 31 Dec 2024 14:35:52 +0000
-Message-ID: <368833.rc1900141537@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2024 14:36:35 +0000
+Message-ID: <368833.rc1900141851@nixpkgs.nixlore.dev>
 In-Reply-To: <368833.patch.4efb59aa6e42@nixpkgs.nixlore.dev>
 References: <368833@nixpkgs.nixlore.dev> <368833.patch.4efb59aa6e42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368833#discussion_r1900141537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368833#discussion_r1900141851
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
 > @@ -0,0 +1,35 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "cdnninja";
-> +    repo = "yoto_api";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-wbqeRTYHDpxKqOwTRkkYGtgYOmnyNQY50dnvI0WprwA=";
 > +  };
 > +
 > +  propagatedBuildInputs = [
+> +    pytz
+> +    requests
+> +    paho-mqtt
+> +  ];
+> +
 
-```suggestion
-  build-system = [ setuptools ];
-
-  dependencies = [
 ```
+  nativeCheckInputs = [ unittestCheckHook ];
+```
+
+Run the test suite. Might also be compatible with `pytestCheckHook`.

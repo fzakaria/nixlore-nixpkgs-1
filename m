@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsocks: fix build with GCC 14
-Date: Tue, 31 Dec 2024 18:57:59 +0000
-Message-ID: <369474.c2566660950@nixpkgs.nixlore.dev>
-In-Reply-To: <369474@nixpkgs.nixlore.dev>
-References: <369474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicity: Disable pydrive2 support
+Date: Tue, 31 Dec 2024 19:01:19 +0000
+Message-ID: <369289.merged.1735671679@nixpkgs.nixlore.dev>
+In-Reply-To: <369289@nixpkgs.nixlore.dev>
+References: <369289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369474#issuecomment-2566660950
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369289
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369474`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsocks
+Merged into master as ea6117d6c3c64ea522473a6b7915c67ff7ae36c9.

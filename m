@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] postgresql_15: 15.9 -> 15.10
-Date: Tue, 31 Dec 2024 14:36:47 +0000
-Message-ID: <369690.patch.4cc8cd687326@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] postgresql_16: 16.5 -> 16.6
+Date: Tue, 31 Dec 2024 14:36:48 +0000
+Message-ID: <369690.patch.231d647aef28@nixpkgs.nixlore.dev>
 In-Reply-To: <369690@nixpkgs.nixlore.dev>
 References: <369690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/4cc8cd6873267dda6cb04eddbe507f09f08245e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/231d647aef287628930015bd567a8e788ad7be64
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,21 @@ Content-Transfer-Encoding: 8bit
 Release notes:
 https://www.postgresql.org/about/news/postgresql-172-166-1510-1415-1318-and-1222-released-2965/
 
-(cherry picked from commit 256921e7d3f563376e3eaf44328a65a67181e988)
+(cherry picked from commit f4ef8018ac170ca6dad34b354bfcd5ab91037a7d)
 ---
- pkgs/servers/sql/postgresql/15.nix | 4 ++--
+ pkgs/servers/sql/postgresql/16.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/15.nix b/pkgs/servers/sql/postgresql/15.nix
-index 85a128fbfb13..bf17a088f2bd 100644
---- a/pkgs/servers/sql/postgresql/15.nix
-+++ b/pkgs/servers/sql/postgresql/15.nix
+diff --git a/pkgs/servers/sql/postgresql/16.nix b/pkgs/servers/sql/postgresql/16.nix
+index d8322f42d387..fd1957b89386 100644
+--- a/pkgs/servers/sql/postgresql/16.nix
++++ b/pkgs/servers/sql/postgresql/16.nix
 @@ -1,6 +1,6 @@
  import ./generic.nix {
--  version = "15.9";
--  hash = "sha256-dPLUVlA18M9ynssFmUn6rxECy9k3WbNZgi+Y+CGYx4M=";
-+  version = "15.10";
-+  hash = "sha256-VavnONRB8OWGWLPsb4gJenE7XjtzE59iMNe1xMOJ5XM=";
+-  version = "16.5";
+-  hash = "sha256-psu7cDf5jLivp9OXC3xIBAzwKxFeOSU6DAN6i7jnePA=";
++  version = "16.6";
++  hash = "sha256-Izac2szUUnCsXcww+p2iBdW+M/pQXh8XoEGNLK7KR3s=";
    muslPatches = {
      dont-use-locale-a = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql15/dont-use-locale-a-on-musl.patch?id=f424e934e6d076c4ae065ce45e734aa283eecb9c";
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql16/dont-use-locale-a-on-musl.patch?id=08a24be262339fd093e641860680944c3590238e";

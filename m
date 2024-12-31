@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.tree-sitter-0.23.2
-Date: Tue, 31 Dec 2024 02:10:56 +0000
-Message-ID: <369515.c2566073807@nixpkgs.nixlore.dev>
-In-Reply-To: <369515@nixpkgs.nixlore.dev>
-References: <369515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.38 -> 8.0.40
+Date: Tue, 31 Dec 2024 02:14:27 +0000
+Message-ID: <369504.c2566075030@nixpkgs.nixlore.dev>
+In-Reply-To: <369504@nixpkgs.nixlore.dev>
+References: <369504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369515#issuecomment-2566073807
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369504#issuecomment-2566075030
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to reflect the correct failure.
+Can you do the patches using substituteInPlace?
+
+That way you can generalize the patching procedure and do not need to update patches on bumps and let the machine do the work for you.

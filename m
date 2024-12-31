@@ -1,47 +1,76 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "jacobi petrucciani" <j@cobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-trim: add missing zlib dependency
-Date: Tue, 31 Dec 2024 01:09:26 +0000
-Message-ID: <369536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-trim: add missing zlib dependency
+Date: Tue, 31 Dec 2024 01:09:27 +0000
+Message-ID: <369536.patch.c05c30a34e40@nixpkgs.nixlore.dev>
+In-Reply-To: <369536@nixpkgs.nixlore.dev>
+References: <369536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369536/commits/c05c30a34e408c276dd8d74de099ba14578d120e
 X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to #366745, there appears to be a missing `zlib` dep for this package on darwin. Adding this allows the build to succeed again!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-trim/default.nix   | 20 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 7 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369536
-base-commit: 4a4790f0ffd77c6635d0413ae5944c589f9b50fe
+diff --git a/pkgs/applications/version-management/git-trim/default.nix b/pkgs/applications/version-management/git-trim/default.nix
+index 1827123ebd7e..1f0171acc674 100644
+--- a/pkgs/applications/version-management/git-trim/default.nix
++++ b/pkgs/applications/version-management/git-trim/default.nix
+@@ -1,14 +1,11 @@
+ {
+   lib,
+-  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
+   openssl,
+   libgit2,
+-  IOKit,
+-  CoreFoundation,
+-  Security,
++  zlib,
+   fetchpatch,
+ }:
+ 
+@@ -37,16 +34,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs =
+-    [
+-      openssl
+-      libgit2
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      IOKit
+-      CoreFoundation
+-      Security
+-    ];
++  buildInputs = [
++    openssl
++    libgit2
++    zlib
++  ];
+ 
+   postInstall = ''
+     install -Dm644 -t $out/share/man/man1/ docs/git-trim.1
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 844ba5a100d6..7511a4048e4a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1261,9 +1261,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  git-trim = darwin.apple_sdk_11_0.callPackage ../applications/version-management/git-trim {
+-    inherit (darwin.apple_sdk_11_0.frameworks) IOKit CoreFoundation Security;
+-  };
++  git-trim = callPackage ../applications/version-management/git-trim { };
+ 
+   git-up = callPackage ../applications/version-management/git-up {
+     pythonPackages = python3Packages;

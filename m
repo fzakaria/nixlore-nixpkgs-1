@@ -1,98 +1,51 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] criticality-score: 1.0.8 -> 2.0.4
-Date: Tue, 31 Dec 2024 16:22:37 +0000
-Message-ID: <369711.patch.e6179050ae7f@nixpkgs.nixlore.dev>
-In-Reply-To: <369711@nixpkgs.nixlore.dev>
-References: <369711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tfp-hpa: 5.2 -> 5.2-untagged-2024-06-10
+Date: Tue, 31 Dec 2024 16:26:55 +0000
+Message-ID: <369712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369711/commits/e6179050ae7ff461a2ebf1c1f74f0921654a57a6
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369712
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ossf/criticality_score/compare/v1.0.8...v2.0.4
+Fixes build
 
-Changelog: https://github.com/ossf/criticality_score/releases/tag/v2.0.4
+Fixes #369227
+
+@nipsy do you have an easy way to test this?
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/cr/criticality-score/package.nix | 57 +++++++++++++------
- 1 file changed, 39 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/cr/criticality-score/package.nix b/pkgs/by-name/cr/criticality-score/package.nix
-index c9b79acc2e2e..bec3173c5059 100644
---- a/pkgs/by-name/cr/criticality-score/package.nix
-+++ b/pkgs/by-name/cr/criticality-score/package.nix
-@@ -1,33 +1,54 @@
- {
-   lib,
--  python3Packages,
--  fetchPypi,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
--python3Packages.buildPythonApplication rec {
--  pname = "criticality_score";
--  version = "1.0.8";
-+buildGoModule rec {
-+  pname = "criticality-score";
-+  version = "2.0.4";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-5XkVT0blnLG158a01jDfQl1Rx9U1LMsqaMjTdN7Q4QQ=";
-+  src = fetchFromGitHub {
-+    owner = "ossf";
-+    repo = "criticality_score";
-+    tag = "v${version}";
-+    hash = "sha256-p2ZXNpPFwIKPWDKCdEUZQvt/hvLQS9xjZaaquNTaUB0=";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [
--    pygithub
--    python-gitlab
-+  proxyVendor = true;
-+
-+  vendorHash = "sha256-mKCwyAE/fI9ateKcrTLDAdULbT6pUpV0cMZ0X5bqT1M=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+    "-X=main.commit=${src.tag}"
-+    "-X=main.date=1970-01-01T00:00:00Z"
-   ];
- 
--  doCheck = false;
-+  subPackages = [
-+    "cmd/collect_signals"
-+    "cmd/criticality_score"
-+    "cmd/csv_transfer"
-+    "cmd/enumerate_github"
-+    "cmd/scorer"
-+  ];
- 
--  pythonImportsCheck = [ "criticality_score" ];
-+  doInstallCheck = true;
- 
--  meta = with lib; {
--    description = "Python tool for computing the Open Source Project Criticality Score";
--    mainProgram = "criticality_score";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  meta = {
-+    description = "Gives criticality score for an open source project";
-     homepage = "https://github.com/ossf/criticality_score";
-     changelog = "https://github.com/ossf/criticality_score/releases/tag/v${version}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ wamserma ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ wamserma ];
-+    mainProgram = "criticality_score";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369712
+base-commit: be1bd4b9c5da8ab1cfeadc18222b95a221785f49

@@ -1,41 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GideonWolfe" <GideonWolfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: 2.22.1 -> 2.22.2
-Date: Tue, 31 Dec 2024 01:19:32 +0000
-Message-ID: <369542.patch.41eaecf26352@nixpkgs.nixlore.dev>
-In-Reply-To: <369542@nixpkgs.nixlore.dev>
-References: <369542@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_exhibit_1.2.0_=E2=86=92_1.4.1?=
+Date: Tue, 31 Dec 2024 01:20:50 +0000
+Message-ID: <369543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369542/commits/41eaecf26352d3958b9d84cd2ceec99dbeb49f07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369543
+X-GitHub-Login: GideonWolfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/ginkgo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/gi/ginkgo/package.nix b/pkgs/by-name/gi/ginkgo/package.nix
-index a144aa227444..f1b4acd8d787 100644
---- a/pkgs/by-name/gi/ginkgo/package.nix
-+++ b/pkgs/by-name/gi/ginkgo/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule rec {
-   pname = "ginkgo";
--  version = "2.22.1";
-+  version = "2.22.2";
- 
-   src = fetchFromGitHub {
-     owner = "onsi";
-     repo = "ginkgo";
-     rev = "v${version}";
--    sha256 = "sha256-/AE3LSwX6Cl3Nsa8zUz3ncvuiu+7S4kNRFocQZn1BHs=";
-+    sha256 = "sha256-mm6ZP+NtXp/BfiQuvBOk9VBDiFPfJ636EoAklnsRGSs=";
-   };
--  vendorHash = "sha256-860KUrUc+YJv3xANdR1mT9loZErlCfwYBb6HUxoehMc=";
-+  vendorHash = "sha256-lX/rt2XWAojWBBwGHQk9ZzE6sZU5TZke5pRmOiD3rLw=";
- 
-   # integration tests expect more file changes
-   # types tests are missing CodeLocation
+- Package name: `exhibit`
+- Latest released version: `1.4.1`
+- Current version on the unstable channel: `1.2.0`
+- Current version on the stable/release channel: `1.2.0`
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@Aleksanaa
+
+Developer has added new features which are unavailable in current version:
+https://github.com/Nokse22/Exhibit/issues/43#issuecomment-2565951395
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369543

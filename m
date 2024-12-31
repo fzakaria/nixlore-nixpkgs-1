@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-powder-toy: 98.2.365 -> 99.0.377
-Date: Tue, 31 Dec 2024 12:07:23 +0000
-Message-ID: <369313.c2566394515@nixpkgs.nixlore.dev>
-In-Reply-To: <369313@nixpkgs.nixlore.dev>
-References: <369313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.12.0 -> 0.13.0
+Date: Tue, 31 Dec 2024 12:15:35 +0000
+Message-ID: <369538.merged.1735647335@nixpkgs.nixlore.dev>
+In-Reply-To: <369538@nixpkgs.nixlore.dev>
+References: <369538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369313#issuecomment-2566394515
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369538
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lucasew , can you have a look at why `nixpkgs-review` reports completely unrelated build failures (and successes) for you? `the-powder-toy` is a leaf package.
-
-Can ZFS cause this?
+Merged into master as 6af97ac11fef117a52acf1e079d4a97e3aba4dd7.

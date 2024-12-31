@@ -1,40 +1,47 @@
 From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xoscope
-Date: Tue, 31 Dec 2024 16:47:59 +0000
-Message-ID: <369624.c2566586463@nixpkgs.nixlore.dev>
-In-Reply-To: <369624@nixpkgs.nixlore.dev>
-References: <369624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xoscope: fix build
+Date: Tue, 31 Dec 2024 16:50:30 +0000
+Message-ID: <369718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369624#issuecomment-2566586463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369718
 X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc13 -> 14 wrecks the configure script, makes it unable to run:
-```c
-if test "$ac_cv_lib_comedi_comedi_open" = "yes"; then :
-  { $as_echo "$as_me:${as_lineno-$LINENO}: checking how many arguments comedi_get_cmd_generic_timed takes" >&5
-$as_echo_n "checking how many arguments comedi_get_cmd_generic_timed takes... " >&6; }
-	    cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
+fixes #369624
 
-#include <comedilib.h>
-main() {
-       comedi_get_cmd_generic_timed(NULL, NULL, NULL, 0, 0);
-}
-_ACEOF
-if ac_fn_c_try_compile "$LINENO"; then :
-  comedi_get_cmd_generic_timed=5args
-else
-  comedi_get_cmd_generic_timed=4args
-fi
-```
-which results in `configurePhase` defaulting to "checking how many arguments comedi_get_cmd_generic_timed takes... 4"
+## Things done
 
-(tested by throwing in gcc13 into the `nativeBuildInputs`)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-so either:
-1. tell new gcc to ignore the errors, or
-2. fix the configure script
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369718
+base-commit: 82d084b9146451db448c6c108172242dd9c33a7c

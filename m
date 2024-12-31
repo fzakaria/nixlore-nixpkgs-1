@@ -1,27 +1,33 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
-Date: Tue, 31 Dec 2024 02:03:42 +0000
-Message-ID: <369540.rc1899880088@nixpkgs.nixlore.dev>
-In-Reply-To: <369540@nixpkgs.nixlore.dev>
-References: <369540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efitools: fix build
+Date: Tue, 31 Dec 2024 02:03:50 +0000
+Message-ID: <369551.c2566071440@nixpkgs.nixlore.dev>
+In-Reply-To: <369551@nixpkgs.nixlore.dev>
+References: <369551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#discussion_r1899880088
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369551#issuecomment-2566071440
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/satdump/cmake-fix.patch b/pkgs/by-name/sa/satdump/cmake-fix.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index 46070104..e7aa5a5a 100644
-> +--- a/src-core/CMakeLists.txt
-> ++++ b/src-core/CMakeLists.txt
-> +@@ -34,7 +34,7 @@ if(MSVC OR BUILD_MSVC)
-> +     target_compile_definitions(satdump_core PUBLIC LIBRARIES_PATH="./")
-> + else()
-> +     target_compile_definitions(satdump_core PUBLIC RESOURCES_PATH="${CMAKE_INSTALL_PREFIX}/share/satdump/")
-> +-    target_compile_definitions(satdump_core PUBLIC LIBRARIES_PATH="${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/satdump/")
+## `nixpkgs-review` result
 
-Did you try to upstream this patch?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369551`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- efitools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- efitools

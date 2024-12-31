@@ -1,49 +1,2909 @@
-From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
+From: "ArchercatNEO" <tururu.pompella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luarocks: enable for freebsd and if native net/openbsd
-Date: Tue, 31 Dec 2024 15:48:29 +0000
-Message-ID: <369706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luarocks: enable for freebsd, if native net/openbsd
+Date: Tue, 31 Dec 2024 15:48:30 +0000
+Message-ID: <369706.patch.68a6f8ec580c@nixpkgs.nixlore.dev>
+In-Reply-To: <369706@nixpkgs.nixlore.dev>
+References: <369706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369706/commits/68a6f8ec580c42d81dfeb7ca7c3f0f2d6e02c2c9
 X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to cross-compile neovim for x86_64-freebsd and discovered this package only supports linux/darwin.
-FreeBSD [ports](https://cgit.freebsd.org/ports/tree/devel/lua-luarocks/Makefile) does have luarocks though so I assume there must not be any incompatibility.
-Looking back through the git history the initial commit was linux-only then darwin was enabled, without justification of why other platforms are disabled.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/ISSUE_TEMPLATE/bug_report.md          |    54 +
+ .github/ISSUE_TEMPLATE/build_failure.md       |    53 +
+ .../ISSUE_TEMPLATE/missing_documentation.md   |    41 +
+ .github/ISSUE_TEMPLATE/module_request.md      |    27 +
+ .../out_of_date_package_report.md             |    42 +
+ .github/ISSUE_TEMPLATE/packaging_request.md   |    30 +
+ .github/ISSUE_TEMPLATE/tracking_issue.md      |    39 +
+ .../ISSUE_TEMPLATE/unreproducible_package.md  |   104 +
+ .github/workflows/basic-eval.yml              |    31 +
+ .../workflows/check-maintainers-sorted.yaml   |    29 +
+ .github/workflows/ofborg-pending.yml          |    34 +
+ ci/eval/compare.jq                            |   164 +
+ ci/eval/generate-step-summary.jq              |    15 +
+ ci/request-reviews/get-reviewers.sh           |   126 +
+ ci/request-reviews/request-reviews.sh         |    95 +
+ doc/languages-frameworks/titanium.section.md  |   110 +
+ lib/tests/test-to-plist-expected.plist        |    46 +
+ nixos/lib/test-driver/extract-docstrings.py   |    74 +
+ nixos/lib/test-driver/pyproject.toml          |    43 +
+ nixos/lib/test-driver/test_driver/__init__.py |   160 +
+ nixos/lib/test-driver/test_driver/driver.py   |   280 +
+ nixos/lib/test-driver/test_driver/logger.py   |   309 +
+ nixos/lib/test-driver/test_driver/machine.py  |  1258 +
+ .../test_driver/polling_condition.py          |    95 +
+ nixos/lib/test-driver/test_driver/py.typed    |     0
+ nixos/lib/test-driver/test_driver/qmp.py      |    98 +
+ nixos/lib/test-driver/test_driver/vlan.py     |    65 +
+ nixos/modules/config/pulseaudio.nix           |   319 +
+ .../modules/services/misc/ripple-data-api.nix |   192 +
+ nixos/modules/services/misc/rippled.nix       |   430 +
+ .../modules/tasks/tty-backgrounds-combine.sh  |    32 +
+ nixos/modules/virtualisation/anbox.nix        |   176 +
+ nixos/tests/anbox.nix                         |    36 +
+ nixos/tests/apparmor.nix                      |    85 +
+ nixos/tests/freshrss-extensions.nix           |    19 +
+ nixos/tests/freshrss-http-auth.nix            |    20 +
+ nixos/tests/freshrss-none-auth.nix            |    19 +
+ nixos/tests/freshrss-pgsql.nix                |    46 +
+ nixos/tests/freshrss-sqlite.nix               |    20 +
+ nixos/tests/incus/container.nix               |   154 +
+ nixos/tests/incus/incusd-options.nix          |   140 +
+ nixos/tests/incus/openvswitch.nix             |    78 +
+ nixos/tests/incus/socket-activated.nix        |    41 +
+ nixos/tests/incus/storage.nix                 |    84 +
+ nixos/tests/incus/virtual-machine.nix         |    95 +
+ nixos/tests/mattermost.nix                    |   140 +
+ .../audio/bespokesynth/default.nix            |   158 +
+ pkgs/applications/audio/jamulus/default.nix   |    43 +
+ .../0001-Remove-coherency-checks.patch        |    52 +
+ .../audio/lsp-plugins/default.nix             |   101 +
+ .../audio/milkytracker/default.nix            |    86 +
+ pkgs/applications/audio/openutau/deps.nix     |   246 +
+ .../audio/pocket-casts/default.nix            |    59 +
+ pkgs/applications/audio/snd/default.nix       |    34 +
+ pkgs/applications/audio/termusic/default.nix  |    96 +
+ .../audio/viper4linux-gui/default.nix         |    82 +
+ pkgs/applications/audio/vmpk/default.nix      |    32 +
+ .../blockchains/btcpayserver/default.nix      |    39 +
+ .../blockchains/btcpayserver/deps.nix         |   383 +
+ .../blockchains/btcpayserver/update.sh        |    11 +
+ .../blockchains/polkadot/Cargo.lock           | 24352 ++++++++++++++++
+ .../blockchains/solana-validator/Cargo.lock   |  9147 ++++++
+ .../blockchains/solana-validator/default.nix  |   105 +
+ .../blockchains/solana-validator/pin.json     |     4 +
+ .../blockchains/solana-validator/update.sh    |    33 +
+ .../editors/mindforger/paths.patch            |    42 +
+ .../editors/notepad-next/default.nix          |    44 +
+ .../editors/rstudio/pandoc-nix-path.patch     |    18 +
+ .../editors/rstudio/use-system-node.patch     |    81 +
+ .../editors/rstudio/use-system-quarto.patch   |    46 +
+ .../editors/vim/plugins/blink-cmp/default.nix |    58 +
+ .../patches/aider.nvim/fix-paths.patch        |    26 +
+ .../plugins/patches/sniprun/fix-paths.patch   |    15 +
+ .../editors/vim/plugins/vim-clap/Cargo.lock   |  3900 +++
+ .../editors/vim/plugins/vim-clap/default.nix  |    74 +
+ .../extensions/nvarner.typst-lsp/default.nix  |    39 +
+ .../adapter-output-shared_object.patch        |    22 +
+ .../cmake-build-extension-only.patch          |    50 +
+ .../editors/wxhexeditor/default.nix           |    81 +
+ .../wxhexeditor/missing-semicolon.patch       |    35 +
+ .../ares/001-dont-rebuild-on-install.patch    |    22 +
+ .../emulators/bsnes/ares/002-fix-ruby.diff    |    27 +
+ .../bsnes/ares/003-darwin-specific.patch      |    48 +
+ .../emulators/bsnes/ares/default.nix          |    98 +
+ .../emulators/bsnes/bsnes-hd/default.nix      |    83 +
+ .../bsnes-hd/macos-copy-app-to-prefix.patch   |    18 +
+ .../macos-replace-sips-with-png2icns.patch    |    13 +
+ .../gis/spatialite-gui/default.nix            |    78 +
+ .../applications/graphics/comical/default.nix |    52 +
+ .../graphics/comical/wxgtk-3.2.patch          |   139 +
+ .../graphics/kphotoalbum/default.nix          |    56 +
+ .../graphics/odafileconverter/default.nix     |    50 +
+ .../applications/misc/ArchiSteamFarm/deps.nix |   144 +
+ .../applications/misc/adobe-reader/builder.sh |    43 +
+ .../applications/misc/avalonia-ilspy/deps.nix |   218 +
+ pkgs/applications/misc/gallery-dl/default.nix |    55 +
+ .../0001-Fix-building-with-bison-3.7.patch    |    59 +
+ .../misc/golden-cheetah/default.nix           |    84 +
+ .../check-locale-hasattr-textdomain.patch     |    19 +
+ pkgs/applications/misc/gramps/default.nix     |   111 +
+ .../gramps/disable-gtk-warning-dialog.patch   |    14 +
+ pkgs/applications/misc/librecad/default.nix   |    78 +
+ .../misc/megasync/install-megasync.patch      |    21 +
+ .../megasync/noinstall-distro-version.patch   |    13 +
+ .../misc/mysql-workbench/default.nix          |   200 +
+ .../dont-search-for-antlr-jar.patch           |    30 +
+ .../misc/mysql-workbench/fix-swig-build.patch |    12 +
+ .../misc/mysql-workbench/hardcode-paths.patch |   207 +
+ .../misc/openrgb-plugins/effects/default.nix  |    50 +
+ .../openrgb-plugins/hardwaresync/default.nix  |    53 +
+ pkgs/applications/misc/openrgb/default.nix    |    59 +
+ pkgs/applications/misc/phoc/default.nix       |   100 +
+ .../misc/prusa-slicer/meshboolean-const.patch |    19 +
+ pkgs/applications/misc/workrave/default.nix   |   102 +
+ pkgs/applications/misc/xmrig/default.nix      |    73 +
+ .../misc/xmrig/donate-level.patch             |    12 +
+ pkgs/applications/misc/xmrig/moneroocean.nix  |    25 +
+ pkgs/applications/misc/xmrig/proxy.nix        |    61 +
+ .../cluster/k3s/1_28/chart-versions.nix       |    10 +
+ .../cluster/k3s/1_28/images-versions.json     |    18 +
+ .../networking/cluster/k3s/1_28/versions.nix  |    15 +
+ .../networking/cluster/terraspace/Gemfile     |     2 +
+ .../cluster/terraspace/Gemfile.lock           |   141 +
+ .../networking/cluster/terraspace/default.nix |    33 +
+ .../networking/cluster/terraspace/gemset.nix  |   525 +
+ .../chatterino2/default.nix                   |    49 +
+ .../element/element-desktop.nix               |   160 +
+ .../element/element-web-wrapper.nix           |    30 +
+ .../element/element-web.nix                   |    85 +
+ .../element/keytar/default.nix                |    57 +
+ .../element/keytar/pin.json                   |     5 +
+ .../element/keytar/update.sh                  |    36 +
+ .../instant-messengers/element/pin.nix        |     9 +
+ .../element/seshat/default.nix                |    56 +
+ .../element/seshat/pin.json                   |     6 +
+ .../element/seshat/update.sh                  |    49 +
+ .../instant-messengers/element/update.sh      |    55 +
+ .../instant-messengers/gurk-rs/default.nix    |    57 +
+ .../instant-messengers/slack/default.nix      |   212 +
+ .../instant-messengers/slack/update.sh        |    42 +
+ ...y-copy-dbus-files-into-the-store-dir.patch |    21 +
+ ...e-autostart-entry-do-not-use-an-abso.patch |    24 +
+ .../networking/nextcloud-client/default.nix   |   106 +
+ .../networking/p2p/qbittorrent/default.nix    |   100 +
+ .../configure.ac-fix-failing-IPv6-check.patch |    12 +
+ ...emove-dependency-on-vendored-library.patch |    95 +
+ .../0002-use-pkgcofig-to-find-libraries.patch |    25 +
+ .../office/cutemarked-ng/default.nix          |    57 +
+ pkgs/applications/office/mmex/default.nix     |    92 +
+ .../applications/office/qownnotes/default.nix |    86 +
+ .../office/softmaker/softmaker_office.nix     |    28 +
+ pkgs/applications/radio/freedv/default.nix    |    97 +
+ pkgs/applications/radio/gnuradio/3.8.nix      |   289 +
+ .../science/biology/mmseqs2/default.nix       |    51 +
+ .../science/electronics/flatcam/default.nix   |   104 +
+ ...001-Disable-failing-regression-tests.patch |    83 +
+ .../0002-Ignore-warning-on-stderr.patch       |    41 +
+ .../science/logic/clprover/clprover.nix       |    28 +
+ .../science/math/qalculate-qt/default.nix     |    37 +
+ .../terminal-emulators/st/siduck76-st.nix     |    51 +
+ .../terminal-emulators/wezterm/Cargo.lock     |  7446 +++++
+ .../terminal-emulators/wezterm/default.nix    |   176 +
+ .../git-credential-manager/deps.nix           |    41 +
+ .../git-workspace/default.nix                 |    44 +
+ .../version-management/vcprompt/default.nix   |    31 +
+ .../video/davinci-resolve/default.nix         |   295 +
+ .../video/electronplayer/electronplayer.nix   |    31 +
+ pkgs/applications/video/gyroflow/Cargo.lock   |  4742 +++
+ .../video/gyroflow/lens-profiles.nix          |    19 +
+ .../video/gyroflow/no-static-zlib.patch       |     6 +
+ .../video/kodi/no-python-lib.patch            |    13 +
+ .../video/vokoscreen-ng/default.nix           |    72 +
+ .../virtualization/crosvm/update.py           |    57 +
+ .../guest-additions/no-legacy-xorg.patch      |    45 +
+ pkgs/build-support/replace-vars/default.nix   |    77 +
+ .../patch-registry-deps/pkg-config            |     8 +
+ .../build-rust-package/sysroot/default.nix    |    35 +
+ pkgs/build-support/rust/sysroot/Cargo.lock    |    44 +
+ pkgs/build-support/rust/sysroot/cargo.py      |    47 +
+ pkgs/build-support/rust/sysroot/src.nix       |    26 +
+ .../rust/sysroot/update-lockfile.sh           |    27 +
+ .../testers/shellcheck/example.sh             |     3 +
+ .../aegisub/000-remove-bundled-luajit.patch   |   271 +
+ pkgs/by-name/al/alass/package.nix             |    34 +
+ pkgs/by-name/al/alcom/deps.nix                |    23 +
+ pkgs/by-name/al/alttpr-opentracker/deps.nix   |   215 +
+ .../alttpr-opentracker/remove-project.patch   |    14 +
+ pkgs/by-name/al/alvr/Cargo.lock               |  7328 +++++
+ pkgs/by-name/am/am2rlauncher/deps.nix         |    43 +
+ .../an/ananicy-cpp/reliable-mounts-file.patch |    13 +
+ .../ap/apple-sdk/common/rewrite-sdk-paths.nix |    18 +
+ pkgs/by-name/as/asar/package.json             |    62 +
+ pkgs/by-name/as/async/package.nix             |    29 +
+ pkgs/by-name/at/attic-client/Cargo.lock       |  5559 ++++
+ pkgs/by-name/au/autoadb/package.nix           |    23 +
+ pkgs/by-name/av/avalonia/deps.nix             |  2957 ++
+ .../az/azure-functions-core-tools/deps.nix    |   673 +
+ pkgs/by-name/be/beatsabermodmanager/deps.nix  |   111 +
+ pkgs/by-name/be/beszel/0001-fix-build.patch   |   405 +
+ pkgs/by-name/bi/bicep/deps.nix                |   292 +
+ pkgs/by-name/bi/binwalk/Cargo.lock            |  1394 +
+ pkgs/by-name/bl/blendfarm/deps.nix            |    62 +
+ pkgs/by-name/bo/bolt/0001-skip-mkdir.patch    |    12 +
+ pkgs/by-name/bo/boogie/deps.nix               |   197 +
+ pkgs/by-name/ca/calculix/calculix.patch       |    23 +
+ pkgs/by-name/ca/calculix/package.nix          |    45 +
+ pkgs/by-name/ca/cargo-kcov/package.nix        |    36 +
+ pkgs/by-name/ca/cargo-release/Cargo.lock      |  2898 ++
+ pkgs/by-name/ca/cargo-tauri/Cargo.lock        | 11659 ++++++++
+ pkgs/by-name/ca/cavalier/deps.nix             |    44 +
+ ...sat-compatability-with-the-10.12-SDK.patch |    50 +
+ .../cd/cdrkit/cdrkit-1.1.11-fno-common.patch  |    11 +
+ .../cd/cdrkit/cdrkit-1.1.9-efi-boot.patch     |   204 +
+ pkgs/by-name/cd/cdrkit/include-path.patch     |     9 +
+ pkgs/by-name/ce/celeste64/deps.nix            |    11 +
+ pkgs/by-name/ce/certdump/deps.nix             |   126 +
+ .../cl/clash-verge-rev/Cargo-tauri.lock       |  7579 +++++
+ .../cl/clipper2/0001-fix-pc-paths.patch       |    14 +
+ pkgs/by-name/cl/clps2c-compiler/deps.nix      |    11 +
+ .../005-remove-systemconfiguration-dep.diff   |    35 +
+ .../fix-bash-completion-path.patch            |    11 +
+ .../fix-python-install-path.patch             |    11 +
+ .../string-template-removal-and-jdk23.patch   |   135 +
+ .../curlMinimal/fix-netrc-regression-2.patch  |    31 +
+ .../cu/curlMinimal/fix-netrc-regression.patch |   217 +
+ pkgs/by-name/cv/cvs/CVE-2012-0804.patch       |    16 +
+ pkgs/by-name/cv/cvs/CVE-2017-12836.patch      |    29 +
+ pkgs/by-name/cy/cyclonedx-cli/deps.nix        |   195 +
+ pkgs/by-name/da/dafny/deps.nix                |   175 +
+ .../dante/dante-1.4.3-miniupnpc-2.2.8.patch   |   176 +
+ pkgs/by-name/da/dash-mpd-cli/Cargo.lock       |  4829 +++
+ pkgs/by-name/da/dave/go-modules.patch         |   562 +
+ pkgs/by-name/da/dave/package.nix              |    34 +
+ pkgs/by-name/de/denaro/deps.nix               |   138 +
+ .../di/discordchatexporter-cli/deps.nix       |    23 +
+ pkgs/by-name/di/diskonaut/package.nix         |    26 +
+ pkgs/by-name/do/dotbot/0001-fix-build.patch   |    30 +
+ pkgs/by-name/do/dotnet-outdated/deps.nix      |    42 +
+ pkgs/by-name/do/downonspot/Cargo.lock.patch   |    97 +
+ pkgs/by-name/do/downonspot/package.nix        |    46 +
+ pkgs/by-name/ds/dstat/fix_pluginpath.patch    |    15 +
+ pkgs/by-name/ds/dstat/package.nix             |    43 +
+ pkgs/by-name/dw/dwfv/package.nix              |    21 +
+ ...l-request-3340-from-violetmage-viole.patch |   229 +
+ pkgs/by-name/ew/eww/lockfile.patch            |    37 +
+ pkgs/by-name/fa/famistudio/deps.nix           |     5 +
+ pkgs/by-name/fa/famistudio/update.sh          |    23 +
+ pkgs/by-name/fi/firefoxpwa/Cargo.lock         |  3595 +++
+ .../respect-xml-catalog-files-var.patch       |    15 +
+ pkgs/by-name/fo/formula/nuget.nix             |   111 +
+ pkgs/by-name/fo/fornalder/package.nix         |    30 +
+ pkgs/by-name/fr/fractal/Cargo.lock            |  5908 ++++
+ pkgs/by-name/fs/fsautocomplete/deps.nix       |   270 +
+ pkgs/by-name/ft/ftjam/package.nix             |   117 +
+ pkgs/by-name/ga/galaxy-buds-client/deps.nix   |   294 +
+ pkgs/by-name/ga/garnet/deps.nix               |    48 +
+ pkgs/by-name/gd/gdome2/fno-common.patch       |    11 +
+ pkgs/by-name/gd/gdome2/package.nix            |    34 +
+ pkgs/by-name/gd/gdome2/xml-document.patch     |    11 +
+ pkgs/by-name/ge/genemichaels/Cargo.lock       |   553 +
+ pkgs/by-name/gh/gh-gei/deps.nix               |    37 +
+ pkgs/by-name/gi/git-codeowners/package.nix    |    22 +
+ pkgs/by-name/gi/gitbutler/Cargo.lock          |  8457 ++++++
+ pkgs/by-name/gi/github-runner/deps.nix        |   208 +
+ .../gnome-settings-daemon43/fix-paths.patch   |    15 +
+ .../gn/gnome-settings-daemon43/package.nix    |   128 +
+ pkgs/by-name/go/godot_4/deps.nix              |   264 +
+ pkgs/by-name/go/golem/Cargo.lock              | 11480 ++++++++
+ pkgs/by-name/ha/hacksaw/package.nix           |    26 +
+ pkgs/by-name/ha/halloy/Cargo.lock             |  6089 ++++
+ pkgs/by-name/hd/hdf4/darwin-aarch64.patch     |    11 +
+ pkgs/by-name/hi/higan/001-include-cmath.patch |     8 +
+ .../hi/higan/002-sips-to-png2icns.patch       |    24 +
+ .../ho/homeassistant-satellite/package.nix    |    59 +
+ pkgs/by-name/ho/homer/sass-embedded.patch     |   133 +
+ pkgs/by-name/hp/hpp-fcl/package.nix           |    83 +
+ pkgs/by-name/hy/hyprgui/package.nix           |    59 +
+ pkgs/by-name/hy/hyprlauncher/package.nix      |    47 +
+ pkgs/by-name/hy/hyprwall/package.nix          |    54 +
+ pkgs/by-name/i3/i3nator/package.nix           |    23 +
+ pkgs/by-name/im/imewlconverter/deps.nix       |    21 +
+ pkgs/by-name/in/incus/1377-reverse.patch      |    77 +
+ pkgs/by-name/in/incus/update.py               |    87 +
+ pkgs/by-name/in/inklecate/deps.nix            |     5 +
+ pkgs/by-name/je/jellyfin/nuget-deps.nix       |   256 +
+ pkgs/by-name/ju/juniper/deps.nix              |   203 +
+ .../patches/oauth2-basic-secret-modify.patch  |   308 +
+ .../ka/kanidm/patches/recover-account.patch   |   173 +
+ pkgs/by-name/kn/knossosnet/deps.nix           |   116 +
+ .../kn/knossosnet/targetframework.patch       |    12 +
+ pkgs/by-name/kr/kryptor/deps.nix              |     9 +
+ .../by-name/li/lib3mf/upgrade-to-cpp-14.patch |    18 +
+ pkgs/by-name/li/libation/deps.nix             |   224 +
+ pkgs/by-name/li/libdwg/package.nix            |    32 +
+ .../fix-library-resolving.patch               |   147 +
+ .../libnvidia-container/inline-c-struct.patch |    14 +
+ pkgs/by-name/li/libosmo-sccp/package.nix      |    51 +
+ ...01-test-adding-header-to-fix-warning.patch |    24 +
+ pkgs/by-name/li/librist/darwin.patch          |    16 +
+ pkgs/by-name/li/librist/musl.patch            |    16 +
+ pkgs/by-name/li/libtiff/headers.patch         |    16 +
+ pkgs/by-name/li/libvdpau/installdir.patch     |     9 +
+ pkgs/by-name/li/libviperfx/package.nix        |    31 +
+ .../li/libxplayer-plparser/package.nix        |    44 +
+ pkgs/by-name/li/licensor/package.nix          |    31 +
+ pkgs/by-name/lo/loc/package.nix               |    26 +
+ pkgs/by-name/lo/loop/package.nix              |    23 +
+ pkgs/by-name/lu/lubelogger/deps.nix           |    20 +
+ pkgs/by-name/lu/lumafly/deps.nix              |   729 +
+ pkgs/by-name/ma/manicode/package-lock.json    |   878 +
+ pkgs/by-name/ma/manicode/package.nix          |    34 +
+ pkgs/by-name/ma/manicode/update.sh            |    15 +
+ pkgs/by-name/me/mergiraf/Cargo.lock           |  1601 +
+ .../mo/modrinth-app-unwrapped/Cargo.lock      |  7269 +++++
+ pkgs/by-name/mp/mpack/CVE-2011-4919.patch     |    23 +
+ pkgs/by-name/mp/mpack/build-fix.patch         |    29 +
+ pkgs/by-name/mq/mq-cli/package.nix            |    24 +
+ pkgs/by-name/mq/mqttmultimeter/deps.nix       |   121 +
+ pkgs/by-name/mr/mrkd/package.nix              |    53 +
+ pkgs/by-name/ms/msbuild/deps.nix              |   235 +
+ pkgs/by-name/ms/msgraph-cli/deps.nix          |   220 +
+ pkgs/by-name/mu/mutter43/package.nix          |   201 +
+ pkgs/by-name/my/mycelium/Cargo.lock           |  3449 +++
+ pkgs/by-name/na/naps2/deps.nix                |   180 +
+ pkgs/by-name/nb/nbxplorer/deps.nix            |   220 +
+ pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch      |    13 +
+ pkgs/by-name/ne/netcoredbg/deps.nix           |   122 +
+ pkgs/by-name/ne/networkminer/deps.nix         |     8 +
+ pkgs/by-name/ne/nexusmods-app/deps.nix        |   639 +
+ pkgs/by-name/ni/nim_lk/lock.json              |    39 +
+ pkgs/by-name/ni/nimble/lock.json              |    28 +
+ pkgs/by-name/ni/niri/Cargo.lock               |  5196 ++++
+ .../nixos-firewall-tool.sh                    |    85 +
+ pkgs/by-name/ny/nym/Cargo.lock                | 10899 +++++++
+ pkgs/by-name/ob/oboete/Cargo.lock             |  6803 +++++
+ pkgs/by-name/ol/ollama/rocm.patch             |    13 +
+ pkgs/by-name/om/omnisharp-roslyn/deps.nix     |   148 +
+ pkgs/by-name/op/opentabletdriver/deps.nix     |  1126 +
+ ...1-build-reduce-hardcode-in-asio_path.patch |    46 +
+ ...stallation-directories-customization.patch |   115 +
+ pkgs/by-name/os/oscavmgr/Cargo.lock           |  2228 ++
+ pkgs/by-name/os/osu-lazer/deps.nix            |   331 +
+ pkgs/by-name/pa/pablodraw/deps.nix            |    28 +
+ pkgs/by-name/pa/panopticon/package.nix        |    51 +
+ pkgs/by-name/pa/parabolic/deps.nix            |    52 +
+ pkgs/by-name/pa/parabolic/update.sh           |    18 +
+ pkgs/by-name/pa/pax-rs/package.nix            |    40 +
+ ...003-Search-PATH-for-aria2c-on-darwin.patch |    29 +
+ ...004-Search-PATH-for-ffmpeg-on-darwin.patch |    34 +
+ pkgs/by-name/pi/pinta/deps.nix                |    19 +
+ pkgs/by-name/pi/pio/package.nix               |    28 +
+ pkgs/by-name/pi/pipeline/Cargo.lock           |  2646 ++
+ pkgs/by-name/pi/pixi/Cargo.lock               |  7345 +++++
+ pkgs/by-name/po/poac/package.nix              |    73 +
+ pkgs/by-name/pr/pretix/plugins/default.nix    |    15 +
+ pkgs/by-name/pr/pretix/plugins/pages.nix      |    37 +
+ .../pr/pretix/plugins/passbook-openssl.patch  |    33 +
+ pkgs/by-name/pr/pretix/plugins/passbook.nix   |    59 +
+ .../pr/pretix/plugins/reluctant-stripe.nix    |    37 +
+ .../pr/pretix/plugins/stretchgoals.nix        |    37 +
+ pkgs/by-name/pr/pretix/plugins/zugferd.nix    |    53 +
+ pkgs/by-name/pr/prettierd/package.json        |    45 +
+ .../pr/prometheus-cpp/prometheus-cpp.pc.in    |    10 +
+ ...-docs-Add-target-path-fixup-variable.patch |    33 +
+ pkgs/by-name/ps/ps3-disc-dumper/deps.nix      |   244 +
+ pkgs/by-name/pu/pupdate/deps.nix              |   193 +
+ pkgs/by-name/pu/purescm/.gitignore            |     1 +
+ pkgs/by-name/pu/purescm/package-lock.json     |    20 +
+ pkgs/by-name/pu/purescm/package.json          |     5 +
+ pkgs/by-name/ra/rargs/package.nix             |    25 +
+ pkgs/by-name/rc/rc-9front/path.patch          |    13 +
+ .../disable-sign-for-notarization-test.patch  |    14 +
+ pkgs/by-name/re/recyclarr/deps.nix            |  1226 +
+ pkgs/by-name/re/rerun/rust-version.patch      |   436 +
+ pkgs/by-name/re/rerun/tests.patch             |    16 +
+ pkgs/by-name/re/retrospy/deps.nix             |    71 +
+ pkgs/by-name/ri/river/update.nu               |     9 +
+ pkgs/by-name/rn/rnix-hashes/package.nix       |    31 +
+ pkgs/by-name/ro/roslyn-ls/deps.nix            |   209 +
+ pkgs/by-name/ro/roslyn/deps.nix               |   175 +
+ .../rt/rtfm/enable-write-permissions.patch    |    10 +
+ pkgs/by-name/rt/rtfm/make.patch               |    39 +
+ pkgs/by-name/ru/ruffle/Cargo.lock             |  6959 +++++
+ pkgs/by-name/ru/rustfilt/package.nix          |    26 +
+ pkgs/by-name/ry/rye/Cargo.lock                |  2886 ++
+ pkgs/by-name/ry/ryujinx/deps.nix              |   206 +
+ pkgs/by-name/ry/ryujinx/updater.sh            |    78 +
+ pkgs/by-name/sc/scarab/deps.nix               |   277 +
+ pkgs/by-name/se/seq-cli/deps.nix              |    23 +
+ .../se/serial-unit-testing/package.nix        |    40 +
+ pkgs/by-name/se/servo/Cargo.lock              |  8766 ++++++
+ .../0001-Disable-update-checking.patch        |    30 +
+ .../by-name/sh/shadps4/av_err2str_macro.patch |    28 +
+ pkgs/by-name/sh/shadps4/bloodborne.patch      |    19 +
+ pkgs/by-name/sh/shell-hist/package.nix        |    23 +
+ pkgs/by-name/sh/shopify-cli/package-lock.json |   541 +
+ pkgs/by-name/sh/shopify-cli/package.json      |    11 +
+ pkgs/by-name/sk/skeditor/nuget-deps.nix       |   476 +
+ pkgs/by-name/sl/slimerjs/package.nix          |    52 +
+ pkgs/by-name/sl/slskd/deps.nix                |  1606 +
+ pkgs/by-name/sm/smtp4dev/deps.nix             |  1946 ++
+ pkgs/by-name/so/sonarr/deps.nix               |   353 +
+ pkgs/by-name/sp/splitcode/add-stdint.patch    |    12 +
+ .../sw/swayws/ws-update-Cargo-lock.patch      |    13 +
+ pkgs/by-name/sw/swig3/package.nix             |    56 +
+ pkgs/by-name/sy/syndicate_utils/lock.json     |   142 +
+ pkgs/by-name/sy/syslinux/gcc10.patch          |    33 +
+ pkgs/by-name/ta/tagger/deps.nix               |    50 +
+ pkgs/by-name/td/tdf/Cargo.lock                |  2498 ++
+ .../nuget-deps.nix                            |     5 +
+ .../te/technitium-dns-server/nuget-deps.nix   |     5 +
+ pkgs/by-name/te/termplay/package.nix          |    40 +
+ pkgs/by-name/te/termshot/go-mod.patch         |    12 +
+ pkgs/by-name/te/textpieces/Cargo.lock         |  2493 ++
+ pkgs/by-name/ti/tijolo/package.nix            |    58 +
+ pkgs/by-name/ti/tijolo/shards.nix             |    42 +
+ pkgs/by-name/ti/timelens/package.nix          |    46 +
+ pkgs/by-name/ti/titanium-alloy/package.nix    |    29 +
+ pkgs/by-name/ti/titanium/package.nix          |    29 +
+ pkgs/by-name/to/todiff/package.nix            |    24 +
+ pkgs/by-name/to/tone/nuget-deps.nix           |    54 +
+ pkgs/by-name/to/topiary/Cargo.lock            |  1741 ++
+ pkgs/by-name/to/torrentstream/deps.nix        |    43 +
+ ...01-remove-unifiedtypeidentifiers-framework |    13 +
+ pkgs/by-name/tr/treedome/Cargo.lock           |  5133 ++++
+ pkgs/by-name/ty/typst-lsp/Cargo.lock          |  4339 +++
+ pkgs/by-name/ty/typst-lsp/package.nix         |    84 +
+ pkgs/by-name/ui/uiua/update.sh                |     7 +
+ pkgs/by-name/un/unl0kr/package.nix            |    58 +
+ pkgs/by-name/uq/uq/package.nix                |    26 +
+ pkgs/by-name/uv/uv/Cargo.lock                 |  6076 ++++
+ pkgs/by-name/vi/viper4linux/package.nix       |    60 +
+ pkgs/by-name/vi/vistafonts-chs/no-op.conf     |     9 +
+ pkgs/by-name/vi/vistafonts-chs/package.nix    |    42 +
+ pkgs/by-name/vi/vistafonts-cht/no-op.conf     |     9 +
+ pkgs/by-name/vi/vistafonts-cht/package.nix    |    41 +
+ pkgs/by-name/vi/vistafonts/no-op.conf         |     9 +
+ pkgs/by-name/vi/vistafonts/package.nix        |    42 +
+ pkgs/by-name/vo/void/package.nix              |    26 +
+ pkgs/by-name/vr/vrcadvert/deps.nix            |   396 +
+ pkgs/by-name/wa/wasabibackend/deps.nix        |   188 +
+ pkgs/by-name/wa/wasm-bindgen-cli/package.nix  |    49 +
+ pkgs/by-name/we/webmetro/package.nix          |    30 +
+ pkgs/by-name/wg/wg-bond/package.nix           |    30 +
+ .../by-name/wh/whatsapp-for-linux/package.nix |    79 +
+ pkgs/by-name/wi/wiseunpacker/deps.nix         |    31 +
+ pkgs/by-name/ws/wslu/fix-desktop-item.patch   |    39 +
+ pkgs/by-name/ws/wstunnel/Cargo.lock           |  3479 +++
+ .../by-name/xb/xboxdrv/fix-60-sec-delay.patch |    27 +
+ pkgs/by-name/xb/xboxdrv/package.nix           |    44 +
+ pkgs/by-name/xb/xboxdrv/scons-py3.patch       |    63 +
+ pkgs/by-name/xb/xboxdrv/scons-v4.2.0.patch    |    20 +
+ pkgs/by-name/xb/xboxdrv/xboxdrvctl-py3.patch  |    73 +
+ pkgs/by-name/xi/xivlauncher/deps.nix          |   233 +
+ pkgs/by-name/xp/xplayer/package.nix           |    94 +
+ pkgs/by-name/xx/xxv/package.nix               |    41 +
+ pkgs/by-name/ya/yafc-ce/deps.nix              |   176 +
+ pkgs/by-name/ye/yesplaymusic/package.nix      |   126 +
+ .../0002-disable-livekit-darwin.patch         |    55 +
+ ...ffer-overflow-on-utf8-rh-bug-2165653.patch |    12 +
+ .../by-name/zi/zip/fix-memset-detection.patch |    15 +
+ pkgs/data/fonts/ankacoder/condensed.nix       |    30 +
+ pkgs/data/fonts/ankacoder/default.nix         |    29 +
+ pkgs/data/fonts/arphic/default.nix            |    76 +
+ pkgs/data/fonts/catamaran/default.nix         |    43 +
+ pkgs/data/fonts/fira-code/default.nix         |    34 +
+ pkgs/data/fonts/fira-code/symbols.nix         |    31 +
+ pkgs/data/fonts/hackgen/default.nix           |    27 +
+ pkgs/data/fonts/hackgen/nerdfont.nix          |    27 +
+ pkgs/data/fonts/inconsolata/default.nix       |    25 +
+ pkgs/data/fonts/inconsolata/lgc.nix           |    52 +
+ pkgs/data/fonts/input-fonts/default.nix       |   111 +
+ pkgs/data/fonts/iosevka/bin.nix               |    47 +
+ pkgs/data/fonts/iosevka/default.nix           |   144 +
+ pkgs/data/fonts/iosevka/update-bin.sh         |    28 +
+ pkgs/data/fonts/iosevka/variants.nix          |    93 +
+ pkgs/data/fonts/joypixels/default.nix         |   114 +
+ pkgs/data/fonts/navilu/default.nix            |    28 +
+ pkgs/data/fonts/paratype-pt/mono.nix          |    37 +
+ pkgs/data/fonts/paratype-pt/sans.nix          |    37 +
+ pkgs/data/fonts/paratype-pt/serif.nix         |    37 +
+ pkgs/data/fonts/profont/default.nix           |    43 +
+ pkgs/data/fonts/scheherazade/default.nix      |    55 +
+ pkgs/data/fonts/tai-languages/default.nix     |    34 +
+ .../deepin/apps/deepin-album/default.nix      |    62 +
+ .../deepin/apps/deepin-camera/default.nix     |   111 +
+ .../apps/deepin-camera/dont_use_libPath.diff  |    24 +
+ .../apps/deepin-image-viewer/default.nix      |    63 +
+ .../apps/deepin-movie-reborn/default.nix      |   125 +
+ .../deepin-movie-reborn/dont_use_libPath.diff |   108 +
+ .../apps/deepin-screen-recorder/default.nix   |   105 +
+ .../dont_use_libPath.diff                     |    36 +
+ .../deepin/apps/deepin-voice-note/default.nix |    89 +
+ .../use_v23_dbus_interface.diff               |    13 +
+ .../fix-dock-can-not-show-with-qt6_8.diff     |    20 +
+ .../deepin-ocr-plugin-manager/default.nix     |    59 +
+ .../dtk6declarative/fix-build-on-qt-6.8.patch |   135 +
+ .../deepin/library/image-editor/default.nix   |    57 +
+ .../tophat_at_fflewddur.github.io.patch       |    65 +
+ pkgs/desktops/gnustep/back/default.nix        |    36 +
+ pkgs/desktops/gnustep/base/default.nix        |    79 +
+ pkgs/desktops/gnustep/base/fixup-paths.patch  |   373 +
+ pkgs/desktops/gnustep/default.nix             |    26 +
+ pkgs/desktops/gnustep/gorm/default.nix        |    31 +
+ pkgs/desktops/gnustep/gui/default.nix         |    32 +
+ pkgs/desktops/gnustep/gui/fixup-all.patch     |    56 +
+ pkgs/desktops/gnustep/gworkspace/default.nix  |    36 +
+ pkgs/desktops/gnustep/libobjc2/default.nix    |    33 +
+ pkgs/desktops/gnustep/make/GNUstep.conf       |   126 +
+ pkgs/desktops/gnustep/make/default.nix        |    45 +
+ pkgs/desktops/gnustep/make/fixup-paths.patch  |   197 +
+ pkgs/desktops/gnustep/make/setup-hook.sh      |    71 +
+ .../gnustep/projectcenter/default.nix         |    40 +
+ .../gnustep/systempreferences/default.nix     |    31 +
+ pkgs/desktops/gnustep/wrapGNUstepAppsHook.nix |     8 +
+ pkgs/desktops/gnustep/wrapGNUstepAppsHook.sh  |    96 +
+ .../services/telephony-service/default.nix    |   244 +
+ .../launchers/gala-multitaskingview.dockitem  |     2 +
+ .../io.elementary.appcenter.dockitem          |     2 +
+ .../launchers/io.elementary.calendar.dockitem |     2 +
+ .../launchers/io.elementary.files.dockitem    |     2 +
+ .../launchers/io.elementary.mail.dockitem     |     2 +
+ .../launchers/io.elementary.music.dockitem    |     2 +
+ .../launchers/io.elementary.photos.dockitem   |     2 +
+ .../launchers/io.elementary.settings.dockitem |     2 +
+ .../launchers/io.elementary.tasks.dockitem    |     2 +
+ .../launchers/io.elementary.videos.dockitem   |     2 +
+ .../launchers/org.gnome.Epiphany.dockitem     |     2 +
+ .../plank-dockitems.gschema.override          |     2 +
+ pkgs/desktops/pantheon/granite/7/default.nix  |    66 +
+ pkgs/desktops/pantheon/granite/default.nix    |    66 +
+ .../xfce4-panel/xfce4-panel-datadir.patch     |    24 +
+ pkgs/development/compilers/dotnet/8/deps.nix  |    12 +
+ pkgs/development/compilers/dotnet/9/deps.nix  |    10 +
+ pkgs/development/compilers/fpc/libqt5pas.nix  |    24 +
+ pkgs/development/compilers/ghc/9.4.5.nix      |     6 +
+ pkgs/development/compilers/ghc/9.4.6.nix      |     6 +
+ .../graalvm/community-edition/default.nix     |    22 +
+ .../compilers/heptagon/default.nix            |    56 +
+ .../lldb/cpu_subtype_arm64e_replacement.patch |    12 +
+ .../0001-darwin-10.12-mbstate_t-fix.patch     |    31 +
+ .../common/clang/add-nostdlibinc-flag.patch   |    18 +
+ pkgs/development/compilers/rust/1_82.nix      |   149 +
+ .../zig/0.10/001-0.10-macho-fixes.patch       |   367 +
+ .../compilers/zig/0.10/default.nix            |   111 +
+ pkgs/development/compilers/zig/0.10/hook.nix  |    43 +
+ .../compilers/zig/0.10/setup-hook.sh          |    69 +
+ .../compilers/zig/0.11/default.nix            |   105 +
+ pkgs/development/compilers/zig/0.11/hook.nix  |    43 +
+ .../compilers/zig/0.11/setup-hook.sh          |    69 +
+ .../compilers/zig/0.12/default.nix            |   117 +
+ pkgs/development/compilers/zig/0.12/hook.nix  |    43 +
+ .../compilers/zig/0.12/setup-hook.sh          |    69 +
+ .../compilers/zig/0.13/default.nix            |   117 +
+ pkgs/development/compilers/zig/0.13/hook.nix  |    29 +
+ .../compilers/zig/0.13/setup-hook.sh          |    69 +
+ .../000-0.9-read-dynstr-at-rpath-offset.patch |    39 +
+ ...001-0.9-bump-macos-supported-version.patch |    50 +
+ .../development/compilers/zig/0.9/default.nix |   113 +
+ pkgs/development/compilers/zig/0.9/hook.nix   |    43 +
+ .../compilers/zig/0.9/setup-hook.sh           |    69 +
+ pkgs/development/compilers/zig/stdenv.nix     |     6 +
+ .../cuda-modules/saxpy/CMakeLists.txt         |    12 +
+ pkgs/development/cuda-modules/saxpy/saxpy.cu  |    68 +
+ pkgs/development/embedded/bossa/arduino.nix   |    13 +
+ pkgs/development/embedded/bossa/bin2c.c       |   122 +
+ pkgs/development/embedded/bossa/default.nix   |    85 +
+ .../embedded/elf2uf2-rs/default.nix           |    33 +
+ .../gnuradio-modules/ais/default.nix          |    66 +
+ .../gnuradio-modules/grnet/default.nix        |    97 +
+ .../gnuradio-modules/gsm/default.nix          |    49 +
+ .../gnuradio-modules/limesdr/default.nix      |    63 +
+ .../gnuradio-modules/nacl/default.nix         |    47 +
+ .../gnuradio-modules/rds/default.nix          |    64 +
+ .../interpreters/clisp/gnulib_aarch64.patch   |    13 +
+ pkgs/development/interpreters/elixir/1.10.nix |     9 +
+ pkgs/development/interpreters/elixir/1.11.nix |     9 +
+ pkgs/development/interpreters/elixir/1.12.nix |     9 +
+ pkgs/development/interpreters/elixir/1.13.nix |     9 +
+ .../interpreters/python/rustpython/Cargo.lock |  3523 +++
+ .../python/rustpython/default.nix             |    45 +
+ .../racket/force-cs-variant.patch             |    18 +
+ .../force-remove-codesign-then-add.patch      |    10 +
+ .../interpreters/racket/minimal.nix           |    25 +
+ pkgs/development/libraries/CGAL/4.nix         |    45 +
+ pkgs/development/libraries/boost/1.84.nix     |    14 +
+ pkgs/development/libraries/boost/1.85.nix     |    14 +
+ .../libraries/botan/botan3-macos.patch        |    48 +
+ pkgs/development/libraries/geos/3.11.nix      |    52 +
+ .../libraries/glib/darwin-compilation.patch   |    24 +
+ pkgs/development/libraries/glib/default.nix   |   346 +
+ .../glib/elementary-terminal-support.patch    |    12 +
+ .../libraries/glib/gdb_script.patch           |    23 +
+ .../libraries/glib/glib-appinfo-watch.patch   |    90 +
+ .../glib/gobject_init_on_demand.patch         |    87 +
+ .../libraries/glib/quark_init_on_demand.patch |    33 +
+ .../glib/schema-override-variable.patch       |    14 +
+ pkgs/development/libraries/glib/setup-hook.sh |    34 +
+ .../libraries/glib/split-dev-programs.patch   |   214 +
+ pkgs/development/libraries/gmp/4.3.2.nix      |    78 +
+ .../libraries/gmp/need-size-t.patch           |    18 +
+ .../python-310-312-remove-distutils.patch     |   647 +
+ pkgs/development/libraries/grpc/default.nix   |   123 +
+ .../grpc/dynamic-lookup-darwin.patch          |    11 +
+ .../libraries/gstreamer/rs/Cargo.lock         |  7401 +++++
+ .../libraries/gstreamer/viperfx/default.nix   |    41 +
+ pkgs/development/libraries/isa-l/default.nix  |    64 +
+ .../libraries/lib2geom/default.nix            |   104 +
+ .../libraries/libfreefare/default.nix         |    25 +
+ pkgs/development/libraries/libgcrypt/1.8.nix  |    75 +
+ pkgs/development/libraries/libgda/default.nix |   111 +
+ .../libraries/libjodycode/default.nix         |    43 +
+ .../libraries/libmongocrypt/default.nix       |    59 +
+ .../libraries/memstream/default.nix           |    48 +
+ .../libraries/memstream/setup-hook.sh         |     6 +
+ .../libraries/mesa/darwin-build-fix.patch     |    13 +
+ pkgs/development/libraries/mongoc/default.nix |    62 +
+ .../broken-cmake-zlib-version.patch           |    17 +
+ .../libraries/qt-6/modules/qtbase.nix         |   265 +
+ .../libraries/qt-6/modules/qtdeclarative.nix  |    51 +
+ .../libraries/qt-6/modules/qtmultimedia.nix   |    54 +
+ .../libraries/qt-6/modules/qttools.nix        |    37 +
+ .../libraries/qt-6/modules/qtwebengine.nix    |   271 +
+ ...ays-use-libname-instead-of-absolute-.patch |    32 +
+ ...qtdeclarative-disable-qml-disk-cache.patch |    26 +
+ ...arative-also-use-versioned-qml-paths.patch |    21 +
+ ...x-includedir-in-generated-pkg-config.patch |    23 +
+ ...-qt-cmake-always-use-cmake-from-path.patch |    48 +
+ .../0005-qtbase-find-tools-in-PATH.patch      |    42 +
+ ...mlimportscanner-the-QML2_IMPORT_PATH.patch |    27 +
+ ...se-allow-translations-outside-prefix.patch |    13 +
+ ...mportscanner-in-macdeployqt-via-envi.patch |    32 +
+ ...the-QML-folder-of-this-library-does-.patch |    32 +
+ ...se-derive-plugin-load-path-from-PATH.patch |    29 +
+ .../fix-qtgui-include-incorrect-case.patch    |    13 +
+ ...multimedia-windows-no-uppercase-libs.patch |    13 +
+ ...imedia-windows-resolve-function-name.patch |    30 +
+ .../qt-6/patches/qttools-paths.patch          |    27 +
+ .../patches/qtwebengine-link-pulseaudio.patch |    12 +
+ .../patches/qtwebengine-locales-path.patch    |    41 +
+ .../patches/qtwebengine-xkb-includes.patch    |    12 +
+ .../libraries/science/math/faiss/default.nix  |   120 +
+ pkgs/development/libraries/tbb/2021_5.nix     |    71 +
+ .../libraries/tbb/gcc13-fixes-2021.5.0.patch  |    13 +
+ pkgs/development/libraries/v8/darwin.patch    |    22 +
+ pkgs/development/libraries/v8/default.nix     |   195 +
+ pkgs/development/libraries/v8/update.sh       |    62 +
+ pkgs/development/libraries/wxSVG/default.nix  |    59 +
+ .../libraries/wxsqlite3/default.nix           |    36 +
+ .../libraries/wxsqliteplus/default.nix        |    47 +
+ ...-fix-assertion-using-hide-in-destroy.patch |    43 +
+ .../libraries/wxwidgets/wxGTK31.nix           |   149 +
+ .../libraries/wxwidgets/wxGTK32.nix           |   158 +
+ pkgs/development/libraries/zeromq/4.x.nix     |    96 +
+ .../mobile/titaniumenv/build-app.nix          |   186 +
+ .../mobile/titaniumenv/default.nix            |    20 +
+ .../mobile/titaniumenv/titaniumsdk-8.2.nix    |   113 +
+ .../mobile/titaniumenv/titaniumsdk-8.3.nix    |   102 +
+ .../hacl-star/aligned-alloc.patch             |    14 +
+ .../php-packages/datadog_trace/Cargo.lock     |  3606 +++
+ .../php-codesniffer/composer.lock             |  1758 ++
+ .../python-modules/3to2/default.nix           |    35 +
+ .../python-modules/aeppl/default.nix          |    67 +
+ .../python-modules/aesara/default.nix         |   113 +
+ .../aiohttp-zlib-ng/default.nix               |    49 +
+ .../python-modules/aiolivisi/default.nix      |    48 +
+ .../python-modules/amiibo-py/default.nix      |    37 +
+ .../python-modules/bugz/default.nix           |    27 +
+ .../python-modules/buildout/default.nix       |    39 +
+ .../clang-pointer-substraction-warning.diff   |    11 +
+ .../python-modules/chainer/default.nix        |    76 +
+ .../python-modules/clr-loader/deps.nix        |    36 +
+ .../python-modules/compiledb/default.nix      |    53 +
+ .../connexion/0001-Part-of-1992.patch         |    25 +
+ .../criticality-score/default.nix             |    35 +
+ .../python-modules/dash-renderer/default.nix  |    25 +
+ .../dbt-common/protobuf_5.patch               |   113 +
+ .../python-modules/debian/default.nix         |    35 +
+ .../diagrams/build_poetry.patch               |    12 +
+ .../python-modules/django-q/default.nix       |    91 +
+ .../python-modules/django-q/pep-621.patch     |    32 +
+ .../python-modules/dugong/default.nix         |    38 +
+ .../python-modules/flask-common/default.nix   |    39 +
+ .../python-modules/flask-sockets/default.nix  |    36 +
+ .../python-modules/flet-core/default.nix      |    40 +
+ .../flet-runtime/_setup_runtime.py            |     3 +
+ .../python-modules/flet-runtime/default.nix   |    47 +
+ .../flit/python314-compat.patch               |    41 +
+ .../python-modules/hug/default.nix            |    66 +
+ .../python-modules/hydra-check/default.nix    |    45 +
+ .../python-modules/jaeger-client/default.nix  |    42 +
+ .../keras-applications/default.nix            |    37 +
+ .../keras-preprocessing/default.nix           |    49 +
+ .../python-modules/keyring_24/default.nix     |    81 +
+ .../langchain-standard-tests/default.nix      |    58 +
+ .../python-modules/lazr/config.nix            |    47 +
+ .../python-modules/lazr/delegates.nix         |    37 +
+ .../matrix-api-async/default.nix              |    30 +
+ .../niko-home-control/default.nix             |    42 +
+ .../python-modules/opentracing/default.nix    |    45 +
+ .../pipenv-poetry-migrate/default.nix         |    45 +
+ .../python-modules/prompt-toolkit/1.nix       |    45 +
+ .../pydicom/pillow-10.1.0-compat.patch        |    29 +
+ ...01-locate-libnvidia-ml.so.1-on-NixOS.patch |    17 +
+ .../python-modules/pythonnet/deps.nix         |   141 +
+ .../python-modules/qmk-dotty-dict/default.nix |    35 +
+ .../python-modules/rising/default.nix         |    78 +
+ .../com_google_absl_fix_macos.patch           |    15 +
+ .../torch/pthreadpool-disable-gcd.diff        |    45 +
+ pkgs/development/python-modules/tornado/4.nix |    42 +
+ pkgs/development/python-modules/tornado/5.nix |    42 +
+ .../translation-finder/fix_tests.patch        |    25 +
+ ...setup.py-don-t-ask-for-hipcc-version.patch |    24 +
+ .../python-modules/waitress-django/setup.py   |    12 +
+ .../python-modules/yahooweather/default.nix   |    29 +
+ .../bazel/bazel_7/MODULE.bazel.lock           |  9445 ++++++
+ .../bazel/bazel_7/bazel-repository-cache.nix  |   178 +
+ .../bazel/bazel_7/cpp-test-MODULE.bazel       |     7 +
+ .../bazel/bazel_7/cpp-test-MODULE.bazel.lock  |  3221 ++
+ .../build-managers/bazel/bazel_7/cpp-test.nix |    85 +
+ .../bazel/bazel_7/java-test.nix               |    89 +
+ .../bazel_7/protobuf-test.MODULE.bazel.lock   |  3224 ++
+ .../bazel/bazel_7/protobuf-test.nix           |   166 +
+ .../bazel/bazel_7/strict_proto_deps.patch     |    21 +
+ .../build-managers/bazel/bazel_7/tests.nix    |   173 +
+ .../trim-last-argument-to-gcc-if-empty.patch  |    17 +
+ .../tools/build-managers/buck2/default.nix    |   135 +
+ .../tools/build-managers/buck2/hashes.json    |     7 +
+ .../tools/build-managers/buck2/update.sh      |    51 +
+ .../tools/build-managers/gradle/update.sh     |    55 +
+ .../tools/click/dbus-test-runner.patch        |    23 +
+ pkgs/development/tools/click/default.nix      |    92 +
+ pkgs/development/tools/cocogitto/default.nix  |    38 +
+ .../tools/database/prisma-engines/Cargo.lock  |  6872 +++++
+ .../tools/electron/disable-screen-ai.patch    |    16 +
+ pkgs/development/tools/godot/3/mono/deps.nix  |    34 +
+ pkgs/development/tools/ilspycmd/deps.nix      |    78 +
+ pkgs/development/tools/marksman/deps.nix      |    89 +
+ .../tools/misc/luarocks/default.nix           |    18 +-
+ .../tools/parsing/tree-sitter/fix-paths.patch |    13 +
+ pkgs/development/tools/rebazel/default.nix    |    25 +
+ pkgs/development/tools/reno/default.nix       |    84 +
+ .../tools/rust/cargo-asm/default.nix          |    28 +
+ .../tools/rust/cargo-inspect/default.nix      |    25 +
+ .../tools/rust/cargo-msrv/default.nix         |    55 +
+ .../tools/rust/cargo-outdated/time.patch      |    55 +
+ .../tools/rust/cargo-web/default.nix          |    55 +
+ pkgs/development/tools/yarn-berry/default.nix |    52 +
+ pkgs/development/tools/yarn-berry/update.sh   |    21 +
+ .../yarn2nix-moretea/yarn2nix/default.nix     |   457 +
+ .../yarn2nix/internal/fixup_bin.js            |    53 +
+ .../yarn2nix/internal/fixup_yarn_lock.js      |    49 +
+ .../yarn2nix/nix/expectShFunctions.sh         |    30 +
+ .../tools/yarn2nix-moretea/yarn2nix/yarn.nix  |  3997 +++
+ pkgs/development/web/netlify-cli/default.nix  |    40 +
+ pkgs/development/web/netlify-cli/test.nix     |    42 +
+ pkgs/games/0ad/spidermonkey-cargo-toml.patch  |    15 +
+ pkgs/games/anki/Cargo.lock                    |  7039 +++++
+ ...Cargo.lock-update-time-for-rust-1.80.patch |    40 +
+ pkgs/games/cataclysm-dda/glibc-2.39.diff      |    28 +
+ pkgs/games/ja2-stracciatella/default.nix      |    66 +
+ .../remove-rust-buildstep.patch               |    73 +
+ pkgs/games/manaplus/default.nix               |    33 +
+ pkgs/games/minetest/default.nix               |   150 +
+ pkgs/games/openra/engines/devtest/deps.nix    |   113 +
+ pkgs/games/openra/engines/release/deps.nix    |   113 +
+ pkgs/games/sm64ex/coop.nix                    |    38 +
+ pkgs/games/sm64ex/default.nix                 |     8 +
+ pkgs/games/sm64ex/generic.nix                 |    84 +
+ pkgs/games/sm64ex/sm64ex.nix                  |    18 +
+ pkgs/games/space-station-14-launcher/deps.nix |   143 +
+ pkgs/kde/gear/akonadi-notes/default.nix       |     4 +
+ pkgs/kde/misc/calligra/default.nix            |    76 +
+ pkgs/kde/misc/kunifiedpush/default.nix        |    31 +
+ pkgs/misc/drivers/epsonscan2/build.patch      |    91 +
+ pkgs/misc/drivers/epsonscan2/default.nix      |   162 +
+ pkgs/misc/urbit/default.nix                   |    40 +
+ pkgs/misc/urbit/update-bin.sh                 |    40 +
+ pkgs/os-specific/darwin/apple-sdk/default.nix |   272 +
+ .../adv_cmds/meson.options                    |     1 +
+ ...ck-to-task_read_pid-on-older-systems.patch |    38 +
+ ...tions-of-missing-APIs-for-older-SDKs.patch |   113 +
+ ...tions-of-missing-APIs-for-older-SDKs.patch |   113 +
+ ...lability-checks-to-vm_purgeable_stat.patch |    42 +
+ ...ability-check-for-__collate_lookup_l.patch |    54 +
+ .../darwin/iproute2mac/default.nix            |    55 +
+ ...Use-anbox-from-PATH-in-desktop-files.patch |    34 +
+ ...ixOS-Build-android-emugl-with-cpp-14.patch |    11 +
+ pkgs/os-specific/linux/anbox/default.nix      |   173 +
+ .../linux/anbox/postmarketos-image.nix        |    19 +
+ .../fix-incompatible-pointer-types.patch      |    16 +
+ ...e-NSCD-when-DNSSEC-validation-is-dis.patch |    43 +
+ .../xpadneo/xpadneo-0.9.6-kernel-6.12.patch   |    20 +
+ pkgs/os-specific/linux/zfs/2_1.nix            |    30 +
+ .../don-t-run-tests-requiring-doctest.patch   |   128 +
+ .../patches/fix-open-with-O_CREAT.patch       |    25 +
+ .../custom-components/mass/package.nix        |    45 +
+ .../apexcharts-card/default.nix               |    37 +
+ .../atomic-calendar-revive/default.nix        |    56 +
+ .../bubble-card/default.nix                   |    37 +
+ .../button-card/default.nix                   |    52 +
+ .../card-mod/default.nix                      |    37 +
+ .../decluttering-card/default.nix             |    36 +
+ .../custom-lovelace-modules/default.nix       |    54 +
+ .../hourly-weather/default.nix                |    38 +
+ .../lg-webos-remote-control/default.nix       |    37 +
+ .../light-entity-card/default.nix             |    39 +
+ .../mini-graph-card/default.nix               |    38 +
+ .../mini-media-player/default.nix             |    37 +
+ .../multiple-entity-row/default.nix           |    51 +
+ .../mushroom/default.nix                      |    35 +
+ .../rmv-card/default.nix                      |    39 +
+ .../sankey-chart/default.nix                  |    37 +
+ .../template-entity-row/default.nix           |    37 +
+ .../universal-remote-card/default.nix         |    39 +
+ .../vacuum-card/default.nix                   |    38 +
+ .../valetudo-map-card/default.nix             |    39 +
+ .../weather-card/default.nix                  |    34 +
+ .../zigbee2mqtt-networkmap/default.nix        |    62 +
+ pkgs/servers/jackett/deps.nix                 |   286 +
+ pkgs/servers/jellyseerr/default.nix           |    96 +
+ pkgs/servers/jellyseerr/package.json          |   247 +
+ pkgs/servers/jellyseerr/update.sh             |    16 +
+ .../servers/monitoring/openobserve/Cargo.lock |  9620 ++++++
+ .../monitoring/openobserve/build.rs.patch     |    29 +
+ .../monitoring/openobserve/default.nix        |   144 +
+ pkgs/servers/nextcloud/packages/28.json       |   362 +
+ pkgs/servers/nosql/eventstore/deps.nix        |   315 +
+ pkgs/servers/prowlarr/default.nix             |    74 +
+ pkgs/servers/prowlarr/update.sh               |    45 +
+ .../sql/postgresql/ext/tsearch_extras.nix     |    21 +
+ ...support-newer-miniupnpc-library-2782.patch |   120 +
+ pkgs/servers/sunshine/default.nix             |   216 +
+ pkgs/servers/sunshine/package-lock.json       |   957 +
+ pkgs/servers/sunshine/updater.sh              |    23 +
+ pkgs/servers/web-apps/kavita/nuget-deps.nix   |   394 +
+ pkgs/servers/web-apps/livebook/default.nix    |    42 +
+ pkgs/servers/web-apps/matomo/bootstrap.php    |     6 +
+ .../matomo/change-path-geoip2-4.x.patch       |    10 +
+ .../matomo/change-path-geoip2-5.x.patch       |    10 +
+ pkgs/servers/web-apps/matomo/default.nix      |   125 +
+ ...make-localhost-default-database-host.patch |    13 +
+ .../x11/xorg/use_crocus_and_iris.patch        |    28 +
+ .../dotnet/project-references/nuget-deps.nix  |     5 +
+ .../dotnet/structured-attrs/nuget-deps.nix    |     5 +
+ .../dotnet/use-dotnet-from-env/nuget-deps.nix |     5 +
+ .../haskell/cabalSdist/local/generated.nix    |    12 +
+ pkgs/test/haskell/setBuildTarget/Bar.hs       |     4 +
+ pkgs/test/haskell/setBuildTarget/Foo.hs       |     4 +
+ pkgs/test/haskell/setBuildTarget/Setup.hs     |     2 +
+ .../haskell-setBuildTarget.cabal              |    16 +
+ pkgs/test/make-binary-wrapper/add-flags.c     |    25 +
+ .../make-binary-wrapper/add-flags.cmdline     |     4 +
+ pkgs/test/make-binary-wrapper/add-flags.env   |    10 +
+ pkgs/test/make-binary-wrapper/argv0.c         |     7 +
+ pkgs/test/make-binary-wrapper/argv0.cmdline   |     1 +
+ pkgs/test/make-binary-wrapper/argv0.env       |     2 +
+ pkgs/test/make-binary-wrapper/basic.c         |     7 +
+ pkgs/test/make-binary-wrapper/basic.cmdline   |     0
+ pkgs/test/make-binary-wrapper/basic.env       |     2 +
+ pkgs/test/make-binary-wrapper/chdir.c         |    11 +
+ pkgs/test/make-binary-wrapper/chdir.cmdline   |     1 +
+ pkgs/test/make-binary-wrapper/chdir.env       |     2 +
+ pkgs/test/make-binary-wrapper/combination.c   |    53 +
+ .../make-binary-wrapper/combination.cmdline   |     6 +
+ pkgs/test/make-binary-wrapper/combination.env |     8 +
+ pkgs/test/make-binary-wrapper/env.c           |    14 +
+ pkgs/test/make-binary-wrapper/env.cmdline     |     4 +
+ pkgs/test/make-binary-wrapper/env.env         |     6 +
+ pkgs/test/make-binary-wrapper/inherit-argv0.c |     6 +
+ .../make-binary-wrapper/inherit-argv0.cmdline |     1 +
+ .../make-binary-wrapper/inherit-argv0.env     |     2 +
+ pkgs/test/make-binary-wrapper/invalid-env.c   |    14 +
+ .../make-binary-wrapper/invalid-env.cmdline   |     2 +
+ .../make-binary-wrapper/overlength-strings.c  |    25 +
+ .../overlength-strings.cmdline                |     1 +
+ .../overlength-strings.env                    |     3 +
+ pkgs/test/make-binary-wrapper/prefix.c        |    26 +
+ pkgs/test/make-binary-wrapper/prefix.cmdline  |     2 +
+ pkgs/test/make-binary-wrapper/prefix.env      |     3 +
+ pkgs/test/make-binary-wrapper/suffix.c        |    26 +
+ pkgs/test/make-binary-wrapper/suffix.cmdline  |     2 +
+ pkgs/test/make-binary-wrapper/suffix.env      |     3 +
+ pkgs/tools/X11/kdocker/default.nix            |    56 +
+ pkgs/tools/admin/coldsnap/default.nix         |    31 +
+ .../gsutil-revert-version-constraint.patch    |    21 +
+ pkgs/tools/archivers/arj/default.nix          |   155 +
+ pkgs/tools/archivers/gbl/default.nix          |    57 +
+ .../audio/openai-whisper-cpp/default.nix      |   113 +
+ .../openai-whisper-cpp/download-models.patch  |    53 +
+ pkgs/tools/audio/wyoming/faster-whisper.nix   |    46 +
+ pkgs/tools/audio/wyoming/openwakeword.nix     |    47 +
+ pkgs/tools/audio/wyoming/piper.nix            |    44 +
+ pkgs/tools/backup/zfs-replicate/default.nix   |    46 +
+ pkgs/tools/filesystems/juicefs/default.nix    |    39 +
+ .../goverlay/find-xdg-data-files.patch        |    40 +
+ pkgs/tools/graphics/povray/default.nix        |    84 +
+ pkgs/tools/misc/asciinema-agg/Cargo.lock      |  2062 ++
+ pkgs/tools/misc/asciinema-agg/default.nix     |    33 +
+ pkgs/tools/misc/broot/default.nix             |    99 +
+ pkgs/tools/misc/depotdownloader/deps.nix      |    19 +
+ pkgs/tools/misc/eludris/default.nix           |    33 +
+ pkgs/tools/misc/file/32-bit-time_t.patch      |    38 +
+ pkgs/tools/misc/fontforge/default.nix         |    82 +
+ .../misc/fontforge/fontforge-fonttools.nix    |     1 +
+ .../misc/fontforge/replace-distutils.patch    |    13 +
+ pkgs/tools/misc/powerline-rs/default.nix      |    33 +
+ pkgs/tools/misc/tealdeer/default.nix          |    52 +
+ pkgs/tools/misc/uutils-coreutils/default.nix  |    65 +
+ pkgs/tools/misc/vector/Cargo.lock             | 11863 ++++++++
+ pkgs/tools/misc/vector/default.nix            |   157 +
+ pkgs/tools/networking/anevicon/default.nix    |    44 +
+ pkgs/tools/networking/bandwhich/Cargo.lock    |  2697 ++
+ pkgs/tools/networking/bandwhich/default.nix   |    65 +
+ .../0001-dynamically-patchelf-binaries.patch  |    34 +
+ pkgs/tools/networking/edgedb/Cargo.lock       |  5233 ++++
+ pkgs/tools/networking/edgedb/default.nix      |    93 +
+ pkgs/tools/networking/gping/default.nix       |    46 +
+ pkgs/tools/networking/haguichi/default.nix    |    67 +
+ pkgs/tools/networking/haguichi/update.sh      |    13 +
+ .../networking/magic-wormhole-rs/default.nix  |    46 +
+ .../wireguard-vanity-address/default.nix      |    25 +
+ pkgs/tools/networking/zrok/default.nix        |    56 +
+ pkgs/tools/networking/zrok/update.sh          |    38 +
+ pkgs/tools/nix/nixci/default.nix              |    59 +
+ pkgs/tools/nix/nixos-option/default.nix       |    40 +
+ pkgs/tools/nix/nixos-option/meson.build       |    15 +
+ pkgs/tools/nix/nixos-option/nixos-option.8    |    89 +
+ .../nix/nixos-option/src/libnix-copy-paste.cc |    22 +
+ .../nix/nixos-option/src/libnix-copy-paste.hh |     5 +
+ pkgs/tools/nix/nixos-option/src/meson.build   |    20 +
+ .../nix/nixos-option/src/nixos-option.cc      |   649 +
+ .../package-management/apt-dater/default.nix  |    50 +
+ pkgs/tools/security/amber/default.nix         |    26 +
+ pkgs/tools/security/authoscope/default.nix    |    50 +
+ pkgs/tools/security/badchars/default.nix      |    41 +
+ pkgs/tools/security/cewl/Gemfile              |     8 +
+ pkgs/tools/security/cewl/Gemfile.lock         |    31 +
+ pkgs/tools/security/cewl/default.nix          |    33 +
+ pkgs/tools/security/cewl/gemset.nix           |   104 +
+ pkgs/tools/security/gnupg/1.nix               |    40 +
+ ...reviously-known-keys-even-without-UI.patch |   107 +
+ pkgs/tools/security/gnupg/22.nix              |   106 +
+ ...reviously-known-keys-even-without-UI.patch |   107 +
+ .../gnupg/24-revert-rfc4880bis-defaults.patch |   200 +
+ ...mpressed-signatures-and-certificates.patch |   216 +
+ pkgs/tools/security/jwt-cli/default.nix       |    41 +
+ pkgs/tools/security/keyscope/default.nix      |    50 +
+ pkgs/tools/security/sheesy-cli/default.nix    |    42 +
+ pkgs/tools/system/bottom/default.nix          |    55 +
+ pkgs/tools/system/fdisk/default.nix           |    57 +
+ pkgs/tools/system/zenith/Cargo.lock           |  2172 ++
+ pkgs/tools/system/zenith/default.nix          |    55 +
+ pkgs/tools/text/poedit/default.nix            |    52 +
+ pkgs/tools/text/sd/default.nix                |    40 +
+ pkgs/tools/text/xsv/default.nix               |    25 +
+ pkgs/tools/typesetting/satysfi/default.nix    |    74 +
+ .../multipass/cmake_no_fetch.patch            |    13 +
+ .../multipass/cmake_warning.patch             |    14 +
+ .../virtualization/multipass/default.nix      |   171 +
+ .../multipass/lxd_socket_path.patch           |    13 +
+ .../multipass/test_unreachable_call.patch     |    12 +
+ .../multipass/vcpkg_no_install.patch          |    83 +
+ 963 files changed, 376431 insertions(+), 5 deletions(-)
+ create mode 100644 .github/ISSUE_TEMPLATE/bug_report.md
+ create mode 100644 .github/ISSUE_TEMPLATE/build_failure.md
+ create mode 100644 .github/ISSUE_TEMPLATE/missing_documentation.md
+ create mode 100644 .github/ISSUE_TEMPLATE/module_request.md
+ create mode 100644 .github/ISSUE_TEMPLATE/out_of_date_package_report.md
+ create mode 100644 .github/ISSUE_TEMPLATE/packaging_request.md
+ create mode 100644 .github/ISSUE_TEMPLATE/tracking_issue.md
+ create mode 100644 .github/ISSUE_TEMPLATE/unreproducible_package.md
+ create mode 100644 .github/workflows/basic-eval.yml
+ create mode 100644 .github/workflows/check-maintainers-sorted.yaml
+ create mode 100644 .github/workflows/ofborg-pending.yml
+ create mode 100644 ci/eval/compare.jq
+ create mode 100644 ci/eval/generate-step-summary.jq
+ create mode 100755 ci/request-reviews/get-reviewers.sh
+ create mode 100755 ci/request-reviews/request-reviews.sh
+ create mode 100644 doc/languages-frameworks/titanium.section.md
+ create mode 100644 lib/tests/test-to-plist-expected.plist
+ create mode 100644 nixos/lib/test-driver/extract-docstrings.py
+ create mode 100644 nixos/lib/test-driver/pyproject.toml
+ create mode 100755 nixos/lib/test-driver/test_driver/__init__.py
+ create mode 100644 nixos/lib/test-driver/test_driver/driver.py
+ create mode 100644 nixos/lib/test-driver/test_driver/logger.py
+ create mode 100644 nixos/lib/test-driver/test_driver/machine.py
+ create mode 100644 nixos/lib/test-driver/test_driver/polling_condition.py
+ create mode 100644 nixos/lib/test-driver/test_driver/py.typed
+ create mode 100644 nixos/lib/test-driver/test_driver/qmp.py
+ create mode 100644 nixos/lib/test-driver/test_driver/vlan.py
+ create mode 100644 nixos/modules/config/pulseaudio.nix
+ create mode 100644 nixos/modules/services/misc/ripple-data-api.nix
+ create mode 100644 nixos/modules/services/misc/rippled.nix
+ create mode 100644 nixos/modules/tasks/tty-backgrounds-combine.sh
+ create mode 100644 nixos/modules/virtualisation/anbox.nix
+ create mode 100644 nixos/tests/anbox.nix
+ create mode 100644 nixos/tests/apparmor.nix
+ create mode 100644 nixos/tests/freshrss-extensions.nix
+ create mode 100644 nixos/tests/freshrss-http-auth.nix
+ create mode 100644 nixos/tests/freshrss-none-auth.nix
+ create mode 100644 nixos/tests/freshrss-pgsql.nix
+ create mode 100644 nixos/tests/freshrss-sqlite.nix
+ create mode 100644 nixos/tests/incus/container.nix
+ create mode 100644 nixos/tests/incus/incusd-options.nix
+ create mode 100644 nixos/tests/incus/openvswitch.nix
+ create mode 100644 nixos/tests/incus/socket-activated.nix
+ create mode 100644 nixos/tests/incus/storage.nix
+ create mode 100644 nixos/tests/incus/virtual-machine.nix
+ create mode 100644 nixos/tests/mattermost.nix
+ create mode 100644 pkgs/applications/audio/bespokesynth/default.nix
+ create mode 100644 pkgs/applications/audio/jamulus/default.nix
+ create mode 100644 pkgs/applications/audio/littlegptracker/0001-Remove-coherency-checks.patch
+ create mode 100644 pkgs/applications/audio/lsp-plugins/default.nix
+ create mode 100644 pkgs/applications/audio/milkytracker/default.nix
+ create mode 100644 pkgs/applications/audio/openutau/deps.nix
+ create mode 100644 pkgs/applications/audio/pocket-casts/default.nix
+ create mode 100644 pkgs/applications/audio/snd/default.nix
+ create mode 100644 pkgs/applications/audio/termusic/default.nix
+ create mode 100644 pkgs/applications/audio/viper4linux-gui/default.nix
+ create mode 100644 pkgs/applications/audio/vmpk/default.nix
+ create mode 100644 pkgs/applications/blockchains/btcpayserver/default.nix
+ create mode 100644 pkgs/applications/blockchains/btcpayserver/deps.nix
+ create mode 100755 pkgs/applications/blockchains/btcpayserver/update.sh
+ create mode 100644 pkgs/applications/blockchains/polkadot/Cargo.lock
+ create mode 100644 pkgs/applications/blockchains/solana-validator/Cargo.lock
+ create mode 100644 pkgs/applications/blockchains/solana-validator/default.nix
+ create mode 100644 pkgs/applications/blockchains/solana-validator/pin.json
+ create mode 100755 pkgs/applications/blockchains/solana-validator/update.sh
+ create mode 100644 pkgs/applications/editors/mindforger/paths.patch
+ create mode 100644 pkgs/applications/editors/notepad-next/default.nix
+ create mode 100644 pkgs/applications/editors/rstudio/pandoc-nix-path.patch
+ create mode 100644 pkgs/applications/editors/rstudio/use-system-node.patch
+ create mode 100644 pkgs/applications/editors/rstudio/use-system-quarto.patch
+ create mode 100644 pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
+ create mode 100644 pkgs/applications/editors/vim/plugins/patches/aider.nvim/fix-paths.patch
+ create mode 100644 pkgs/applications/editors/vim/plugins/patches/sniprun/fix-paths.patch
+ create mode 100644 pkgs/applications/editors/vim/plugins/vim-clap/Cargo.lock
+ create mode 100644 pkgs/applications/editors/vim/plugins/vim-clap/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/nvarner.typst-lsp/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter-output-shared_object.patch
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/cmake-build-extension-only.patch
+ create mode 100644 pkgs/applications/editors/wxhexeditor/default.nix
+ create mode 100644 pkgs/applications/editors/wxhexeditor/missing-semicolon.patch
+ create mode 100644 pkgs/applications/emulators/bsnes/ares/001-dont-rebuild-on-install.patch
+ create mode 100644 pkgs/applications/emulators/bsnes/ares/002-fix-ruby.diff
+ create mode 100644 pkgs/applications/emulators/bsnes/ares/003-darwin-specific.patch
+ create mode 100644 pkgs/applications/emulators/bsnes/ares/default.nix
+ create mode 100644 pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
+ create mode 100644 pkgs/applications/emulators/bsnes/bsnes-hd/macos-copy-app-to-prefix.patch
+ create mode 100644 pkgs/applications/emulators/bsnes/bsnes-hd/macos-replace-sips-with-png2icns.patch
+ create mode 100644 pkgs/applications/gis/spatialite-gui/default.nix
+ create mode 100644 pkgs/applications/graphics/comical/default.nix
+ create mode 100644 pkgs/applications/graphics/comical/wxgtk-3.2.patch
+ create mode 100644 pkgs/applications/graphics/kphotoalbum/default.nix
+ create mode 100644 pkgs/applications/graphics/odafileconverter/default.nix
+ create mode 100644 pkgs/applications/misc/ArchiSteamFarm/deps.nix
+ create mode 100644 pkgs/applications/misc/adobe-reader/builder.sh
+ create mode 100644 pkgs/applications/misc/avalonia-ilspy/deps.nix
+ create mode 100644 pkgs/applications/misc/gallery-dl/default.nix
+ create mode 100644 pkgs/applications/misc/golden-cheetah/0001-Fix-building-with-bison-3.7.patch
+ create mode 100644 pkgs/applications/misc/golden-cheetah/default.nix
+ create mode 100644 pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
+ create mode 100644 pkgs/applications/misc/gramps/default.nix
+ create mode 100644 pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
+ create mode 100644 pkgs/applications/misc/librecad/default.nix
+ create mode 100644 pkgs/applications/misc/megasync/install-megasync.patch
+ create mode 100644 pkgs/applications/misc/megasync/noinstall-distro-version.patch
+ create mode 100644 pkgs/applications/misc/mysql-workbench/default.nix
+ create mode 100644 pkgs/applications/misc/mysql-workbench/dont-search-for-antlr-jar.patch
+ create mode 100644 pkgs/applications/misc/mysql-workbench/fix-swig-build.patch
+ create mode 100644 pkgs/applications/misc/mysql-workbench/hardcode-paths.patch
+ create mode 100644 pkgs/applications/misc/openrgb-plugins/effects/default.nix
+ create mode 100644 pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
+ create mode 100644 pkgs/applications/misc/openrgb/default.nix
+ create mode 100644 pkgs/applications/misc/phoc/default.nix
+ create mode 100644 pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
+ create mode 100644 pkgs/applications/misc/workrave/default.nix
+ create mode 100644 pkgs/applications/misc/xmrig/default.nix
+ create mode 100644 pkgs/applications/misc/xmrig/donate-level.patch
+ create mode 100644 pkgs/applications/misc/xmrig/moneroocean.nix
+ create mode 100644 pkgs/applications/misc/xmrig/proxy.nix
+ create mode 100644 pkgs/applications/networking/cluster/k3s/1_28/chart-versions.nix
+ create mode 100644 pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
+ create mode 100644 pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+ create mode 100644 pkgs/applications/networking/cluster/terraspace/Gemfile
+ create mode 100644 pkgs/applications/networking/cluster/terraspace/Gemfile.lock
+ create mode 100644 pkgs/applications/networking/cluster/terraspace/default.nix
+ create mode 100644 pkgs/applications/networking/cluster/terraspace/gemset.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-web-wrapper.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-web.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/keytar/default.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/keytar/pin.json
+ create mode 100755 pkgs/applications/networking/instant-messengers/element/keytar/update.sh
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/pin.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/seshat/pin.json
+ create mode 100755 pkgs/applications/networking/instant-messengers/element/seshat/update.sh
+ create mode 100755 pkgs/applications/networking/instant-messengers/element/update.sh
+ create mode 100644 pkgs/applications/networking/instant-messengers/gurk-rs/default.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/slack/default.nix
+ create mode 100755 pkgs/applications/networking/instant-messengers/slack/update.sh
+ create mode 100644 pkgs/applications/networking/nextcloud-client/0001-Explicitly-copy-dbus-files-into-the-store-dir.patch
+ create mode 100644 pkgs/applications/networking/nextcloud-client/0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
+ create mode 100644 pkgs/applications/networking/nextcloud-client/default.nix
+ create mode 100644 pkgs/applications/networking/p2p/qbittorrent/default.nix
+ create mode 100644 pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
+ create mode 100644 pkgs/applications/office/cutemarked-ng/0001-remove-dependency-on-vendored-library.patch
+ create mode 100644 pkgs/applications/office/cutemarked-ng/0002-use-pkgcofig-to-find-libraries.patch
+ create mode 100644 pkgs/applications/office/cutemarked-ng/default.nix
+ create mode 100644 pkgs/applications/office/mmex/default.nix
+ create mode 100644 pkgs/applications/office/qownnotes/default.nix
+ create mode 100644 pkgs/applications/office/softmaker/softmaker_office.nix
+ create mode 100644 pkgs/applications/radio/freedv/default.nix
+ create mode 100644 pkgs/applications/radio/gnuradio/3.8.nix
+ create mode 100644 pkgs/applications/science/biology/mmseqs2/default.nix
+ create mode 100644 pkgs/applications/science/electronics/flatcam/default.nix
+ create mode 100644 pkgs/applications/science/electronics/openroad/0001-Disable-failing-regression-tests.patch
+ create mode 100644 pkgs/applications/science/electronics/openroad/0002-Ignore-warning-on-stderr.patch
+ create mode 100644 pkgs/applications/science/logic/clprover/clprover.nix
+ create mode 100644 pkgs/applications/science/math/qalculate-qt/default.nix
+ create mode 100644 pkgs/applications/terminal-emulators/st/siduck76-st.nix
+ create mode 100644 pkgs/applications/terminal-emulators/wezterm/Cargo.lock
+ create mode 100644 pkgs/applications/terminal-emulators/wezterm/default.nix
+ create mode 100644 pkgs/applications/version-management/git-credential-manager/deps.nix
+ create mode 100644 pkgs/applications/version-management/git-workspace/default.nix
+ create mode 100644 pkgs/applications/version-management/vcprompt/default.nix
+ create mode 100644 pkgs/applications/video/davinci-resolve/default.nix
+ create mode 100644 pkgs/applications/video/electronplayer/electronplayer.nix
+ create mode 100644 pkgs/applications/video/gyroflow/Cargo.lock
+ create mode 100644 pkgs/applications/video/gyroflow/lens-profiles.nix
+ create mode 100644 pkgs/applications/video/gyroflow/no-static-zlib.patch
+ create mode 100644 pkgs/applications/video/kodi/no-python-lib.patch
+ create mode 100644 pkgs/applications/video/vokoscreen-ng/default.nix
+ create mode 100755 pkgs/applications/virtualization/crosvm/update.py
+ create mode 100644 pkgs/applications/virtualization/virtualbox/guest-additions/no-legacy-xorg.patch
+ create mode 100644 pkgs/build-support/replace-vars/default.nix
+ create mode 100644 pkgs/build-support/rust/build-rust-package/patch-registry-deps/pkg-config
+ create mode 100644 pkgs/build-support/rust/build-rust-package/sysroot/default.nix
+ create mode 100644 pkgs/build-support/rust/sysroot/Cargo.lock
+ create mode 100644 pkgs/build-support/rust/sysroot/cargo.py
+ create mode 100644 pkgs/build-support/rust/sysroot/src.nix
+ create mode 100755 pkgs/build-support/rust/sysroot/update-lockfile.sh
+ create mode 100644 pkgs/build-support/testers/shellcheck/example.sh
+ create mode 100644 pkgs/by-name/ae/aegisub/000-remove-bundled-luajit.patch
+ create mode 100644 pkgs/by-name/al/alass/package.nix
+ create mode 100644 pkgs/by-name/al/alcom/deps.nix
+ create mode 100644 pkgs/by-name/al/alttpr-opentracker/deps.nix
+ create mode 100644 pkgs/by-name/al/alttpr-opentracker/remove-project.patch
+ create mode 100644 pkgs/by-name/al/alvr/Cargo.lock
+ create mode 100644 pkgs/by-name/am/am2rlauncher/deps.nix
+ create mode 100644 pkgs/by-name/an/ananicy-cpp/reliable-mounts-file.patch
+ create mode 100644 pkgs/by-name/ap/apple-sdk/common/rewrite-sdk-paths.nix
+ create mode 100644 pkgs/by-name/as/asar/package.json
+ create mode 100644 pkgs/by-name/as/async/package.nix
+ create mode 100644 pkgs/by-name/at/attic-client/Cargo.lock
+ create mode 100644 pkgs/by-name/au/autoadb/package.nix
+ create mode 100644 pkgs/by-name/av/avalonia/deps.nix
+ create mode 100644 pkgs/by-name/az/azure-functions-core-tools/deps.nix
+ create mode 100644 pkgs/by-name/be/beatsabermodmanager/deps.nix
+ create mode 100644 pkgs/by-name/be/beszel/0001-fix-build.patch
+ create mode 100644 pkgs/by-name/bi/bicep/deps.nix
+ create mode 100644 pkgs/by-name/bi/binwalk/Cargo.lock
+ create mode 100644 pkgs/by-name/bl/blendfarm/deps.nix
+ create mode 100644 pkgs/by-name/bo/bolt/0001-skip-mkdir.patch
+ create mode 100644 pkgs/by-name/bo/boogie/deps.nix
+ create mode 100644 pkgs/by-name/ca/calculix/calculix.patch
+ create mode 100644 pkgs/by-name/ca/calculix/package.nix
+ create mode 100644 pkgs/by-name/ca/cargo-kcov/package.nix
+ create mode 100644 pkgs/by-name/ca/cargo-release/Cargo.lock
+ create mode 100644 pkgs/by-name/ca/cargo-tauri/Cargo.lock
+ create mode 100644 pkgs/by-name/ca/cavalier/deps.nix
+ create mode 100644 pkgs/by-name/cc/cctools/0003-Fix-utimensat-compatability-with-the-10.12-SDK.patch
+ create mode 100644 pkgs/by-name/cd/cdrkit/cdrkit-1.1.11-fno-common.patch
+ create mode 100644 pkgs/by-name/cd/cdrkit/cdrkit-1.1.9-efi-boot.patch
+ create mode 100644 pkgs/by-name/cd/cdrkit/include-path.patch
+ create mode 100644 pkgs/by-name/ce/celeste64/deps.nix
+ create mode 100644 pkgs/by-name/ce/certdump/deps.nix
+ create mode 100644 pkgs/by-name/cl/clash-verge-rev/Cargo-tauri.lock
+ create mode 100644 pkgs/by-name/cl/clipper2/0001-fix-pc-paths.patch
+ create mode 100644 pkgs/by-name/cl/clps2c-compiler/deps.nix
+ create mode 100644 pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
+ create mode 100644 pkgs/by-name/cr/createrepo_c/fix-bash-completion-path.patch
+ create mode 100644 pkgs/by-name/cr/createrepo_c/fix-python-install-path.patch
+ create mode 100644 pkgs/by-name/cr/cryptomator/string-template-removal-and-jdk23.patch
+ create mode 100644 pkgs/by-name/cu/curlMinimal/fix-netrc-regression-2.patch
+ create mode 100644 pkgs/by-name/cu/curlMinimal/fix-netrc-regression.patch
+ create mode 100644 pkgs/by-name/cv/cvs/CVE-2012-0804.patch
+ create mode 100644 pkgs/by-name/cv/cvs/CVE-2017-12836.patch
+ create mode 100644 pkgs/by-name/cy/cyclonedx-cli/deps.nix
+ create mode 100644 pkgs/by-name/da/dafny/deps.nix
+ create mode 100644 pkgs/by-name/da/dante/dante-1.4.3-miniupnpc-2.2.8.patch
+ create mode 100644 pkgs/by-name/da/dash-mpd-cli/Cargo.lock
+ create mode 100644 pkgs/by-name/da/dave/go-modules.patch
+ create mode 100644 pkgs/by-name/da/dave/package.nix
+ create mode 100644 pkgs/by-name/de/denaro/deps.nix
+ create mode 100644 pkgs/by-name/di/discordchatexporter-cli/deps.nix
+ create mode 100644 pkgs/by-name/di/diskonaut/package.nix
+ create mode 100644 pkgs/by-name/do/dotbot/0001-fix-build.patch
+ create mode 100644 pkgs/by-name/do/dotnet-outdated/deps.nix
+ create mode 100644 pkgs/by-name/do/downonspot/Cargo.lock.patch
+ create mode 100644 pkgs/by-name/do/downonspot/package.nix
+ create mode 100644 pkgs/by-name/ds/dstat/fix_pluginpath.patch
+ create mode 100644 pkgs/by-name/ds/dstat/package.nix
+ create mode 100644 pkgs/by-name/dw/dwfv/package.nix
+ create mode 100644 pkgs/by-name/ea/easyeffects/0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch
+ create mode 100644 pkgs/by-name/ew/eww/lockfile.patch
+ create mode 100644 pkgs/by-name/fa/famistudio/deps.nix
+ create mode 100755 pkgs/by-name/fa/famistudio/update.sh
+ create mode 100644 pkgs/by-name/fi/firefoxpwa/Cargo.lock
+ create mode 100644 pkgs/by-name/fl/flatpak/respect-xml-catalog-files-var.patch
+ create mode 100644 pkgs/by-name/fo/formula/nuget.nix
+ create mode 100644 pkgs/by-name/fo/fornalder/package.nix
+ create mode 100644 pkgs/by-name/fr/fractal/Cargo.lock
+ create mode 100644 pkgs/by-name/fs/fsautocomplete/deps.nix
+ create mode 100644 pkgs/by-name/ft/ftjam/package.nix
+ create mode 100644 pkgs/by-name/ga/galaxy-buds-client/deps.nix
+ create mode 100644 pkgs/by-name/ga/garnet/deps.nix
+ create mode 100644 pkgs/by-name/gd/gdome2/fno-common.patch
+ create mode 100644 pkgs/by-name/gd/gdome2/package.nix
+ create mode 100644 pkgs/by-name/gd/gdome2/xml-document.patch
+ create mode 100644 pkgs/by-name/ge/genemichaels/Cargo.lock
+ create mode 100644 pkgs/by-name/gh/gh-gei/deps.nix
+ create mode 100644 pkgs/by-name/gi/git-codeowners/package.nix
+ create mode 100644 pkgs/by-name/gi/gitbutler/Cargo.lock
+ create mode 100644 pkgs/by-name/gi/github-runner/deps.nix
+ create mode 100644 pkgs/by-name/gn/gnome-settings-daemon43/fix-paths.patch
+ create mode 100644 pkgs/by-name/gn/gnome-settings-daemon43/package.nix
+ create mode 100644 pkgs/by-name/go/godot_4/deps.nix
+ create mode 100644 pkgs/by-name/go/golem/Cargo.lock
+ create mode 100644 pkgs/by-name/ha/hacksaw/package.nix
+ create mode 100644 pkgs/by-name/ha/halloy/Cargo.lock
+ create mode 100644 pkgs/by-name/hd/hdf4/darwin-aarch64.patch
+ create mode 100644 pkgs/by-name/hi/higan/001-include-cmath.patch
+ create mode 100644 pkgs/by-name/hi/higan/002-sips-to-png2icns.patch
+ create mode 100644 pkgs/by-name/ho/homeassistant-satellite/package.nix
+ create mode 100644 pkgs/by-name/ho/homer/sass-embedded.patch
+ create mode 100644 pkgs/by-name/hp/hpp-fcl/package.nix
+ create mode 100644 pkgs/by-name/hy/hyprgui/package.nix
+ create mode 100644 pkgs/by-name/hy/hyprlauncher/package.nix
+ create mode 100644 pkgs/by-name/hy/hyprwall/package.nix
+ create mode 100644 pkgs/by-name/i3/i3nator/package.nix
+ create mode 100644 pkgs/by-name/im/imewlconverter/deps.nix
+ create mode 100644 pkgs/by-name/in/incus/1377-reverse.patch
+ create mode 100755 pkgs/by-name/in/incus/update.py
+ create mode 100644 pkgs/by-name/in/inklecate/deps.nix
+ create mode 100644 pkgs/by-name/je/jellyfin/nuget-deps.nix
+ create mode 100644 pkgs/by-name/ju/juniper/deps.nix
+ create mode 100644 pkgs/by-name/ka/kanidm/patches/oauth2-basic-secret-modify.patch
+ create mode 100644 pkgs/by-name/ka/kanidm/patches/recover-account.patch
+ create mode 100644 pkgs/by-name/kn/knossosnet/deps.nix
+ create mode 100644 pkgs/by-name/kn/knossosnet/targetframework.patch
+ create mode 100644 pkgs/by-name/kr/kryptor/deps.nix
+ create mode 100644 pkgs/by-name/li/lib3mf/upgrade-to-cpp-14.patch
+ create mode 100644 pkgs/by-name/li/libation/deps.nix
+ create mode 100644 pkgs/by-name/li/libdwg/package.nix
+ create mode 100644 pkgs/by-name/li/libnvidia-container/fix-library-resolving.patch
+ create mode 100644 pkgs/by-name/li/libnvidia-container/inline-c-struct.patch
+ create mode 100644 pkgs/by-name/li/libosmo-sccp/package.nix
+ create mode 100644 pkgs/by-name/li/libpostal/0001-test-adding-header-to-fix-warning.patch
+ create mode 100644 pkgs/by-name/li/librist/darwin.patch
+ create mode 100644 pkgs/by-name/li/librist/musl.patch
+ create mode 100644 pkgs/by-name/li/libtiff/headers.patch
+ create mode 100644 pkgs/by-name/li/libvdpau/installdir.patch
+ create mode 100644 pkgs/by-name/li/libviperfx/package.nix
+ create mode 100644 pkgs/by-name/li/libxplayer-plparser/package.nix
+ create mode 100644 pkgs/by-name/li/licensor/package.nix
+ create mode 100644 pkgs/by-name/lo/loc/package.nix
+ create mode 100644 pkgs/by-name/lo/loop/package.nix
+ create mode 100644 pkgs/by-name/lu/lubelogger/deps.nix
+ create mode 100644 pkgs/by-name/lu/lumafly/deps.nix
+ create mode 100644 pkgs/by-name/ma/manicode/package-lock.json
+ create mode 100644 pkgs/by-name/ma/manicode/package.nix
+ create mode 100755 pkgs/by-name/ma/manicode/update.sh
+ create mode 100644 pkgs/by-name/me/mergiraf/Cargo.lock
+ create mode 100644 pkgs/by-name/mo/modrinth-app-unwrapped/Cargo.lock
+ create mode 100644 pkgs/by-name/mp/mpack/CVE-2011-4919.patch
+ create mode 100644 pkgs/by-name/mp/mpack/build-fix.patch
+ create mode 100644 pkgs/by-name/mq/mq-cli/package.nix
+ create mode 100644 pkgs/by-name/mq/mqttmultimeter/deps.nix
+ create mode 100644 pkgs/by-name/mr/mrkd/package.nix
+ create mode 100644 pkgs/by-name/ms/msbuild/deps.nix
+ create mode 100644 pkgs/by-name/ms/msgraph-cli/deps.nix
+ create mode 100644 pkgs/by-name/mu/mutter43/package.nix
+ create mode 100644 pkgs/by-name/my/mycelium/Cargo.lock
+ create mode 100644 pkgs/by-name/na/naps2/deps.nix
+ create mode 100644 pkgs/by-name/nb/nbxplorer/deps.nix
+ create mode 100644 pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
+ create mode 100644 pkgs/by-name/ne/netcoredbg/deps.nix
+ create mode 100644 pkgs/by-name/ne/networkminer/deps.nix
+ create mode 100644 pkgs/by-name/ne/nexusmods-app/deps.nix
+ create mode 100644 pkgs/by-name/ni/nim_lk/lock.json
+ create mode 100644 pkgs/by-name/ni/nimble/lock.json
+ create mode 100644 pkgs/by-name/ni/niri/Cargo.lock
+ create mode 100755 pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.sh
+ create mode 100644 pkgs/by-name/ny/nym/Cargo.lock
+ create mode 100644 pkgs/by-name/ob/oboete/Cargo.lock
+ create mode 100644 pkgs/by-name/ol/ollama/rocm.patch
+ create mode 100644 pkgs/by-name/om/omnisharp-roslyn/deps.nix
+ create mode 100644 pkgs/by-name/op/opentabletdriver/deps.nix
+ create mode 100644 pkgs/by-name/op/openvpn3/0001-build-reduce-hardcode-in-asio_path.patch
+ create mode 100644 pkgs/by-name/op/openvpn3/0002-build-allow-installation-directories-customization.patch
+ create mode 100644 pkgs/by-name/os/oscavmgr/Cargo.lock
+ create mode 100644 pkgs/by-name/os/osu-lazer/deps.nix
+ create mode 100644 pkgs/by-name/pa/pablodraw/deps.nix
+ create mode 100644 pkgs/by-name/pa/panopticon/package.nix
+ create mode 100644 pkgs/by-name/pa/parabolic/deps.nix
+ create mode 100755 pkgs/by-name/pa/parabolic/update.sh
+ create mode 100644 pkgs/by-name/pa/pax-rs/package.nix
+ create mode 100644 pkgs/by-name/pe/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
+ create mode 100644 pkgs/by-name/pe/persepolis/0004-Search-PATH-for-ffmpeg-on-darwin.patch
+ create mode 100644 pkgs/by-name/pi/pinta/deps.nix
+ create mode 100644 pkgs/by-name/pi/pio/package.nix
+ create mode 100644 pkgs/by-name/pi/pipeline/Cargo.lock
+ create mode 100644 pkgs/by-name/pi/pixi/Cargo.lock
+ create mode 100644 pkgs/by-name/po/poac/package.nix
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/default.nix
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/pages.nix
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/passbook-openssl.patch
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/passbook.nix
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/reluctant-stripe.nix
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/stretchgoals.nix
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/zugferd.nix
+ create mode 100644 pkgs/by-name/pr/prettierd/package.json
+ create mode 100644 pkgs/by-name/pr/prometheus-cpp/prometheus-cpp.pc.in
+ create mode 100644 pkgs/by-name/pr/proxmox-backup-client/0001-docs-Add-target-path-fixup-variable.patch
+ create mode 100644 pkgs/by-name/ps/ps3-disc-dumper/deps.nix
+ create mode 100644 pkgs/by-name/pu/pupdate/deps.nix
+ create mode 100644 pkgs/by-name/pu/purescm/.gitignore
+ create mode 100644 pkgs/by-name/pu/purescm/package-lock.json
+ create mode 100644 pkgs/by-name/pu/purescm/package.json
+ create mode 100644 pkgs/by-name/ra/rargs/package.nix
+ create mode 100644 pkgs/by-name/rc/rc-9front/path.patch
+ create mode 100644 pkgs/by-name/rc/rcodesign/disable-sign-for-notarization-test.patch
+ create mode 100644 pkgs/by-name/re/recyclarr/deps.nix
+ create mode 100644 pkgs/by-name/re/rerun/rust-version.patch
+ create mode 100644 pkgs/by-name/re/rerun/tests.patch
+ create mode 100644 pkgs/by-name/re/retrospy/deps.nix
+ create mode 100755 pkgs/by-name/ri/river/update.nu
+ create mode 100644 pkgs/by-name/rn/rnix-hashes/package.nix
+ create mode 100644 pkgs/by-name/ro/roslyn-ls/deps.nix
+ create mode 100644 pkgs/by-name/ro/roslyn/deps.nix
+ create mode 100644 pkgs/by-name/rt/rtfm/enable-write-permissions.patch
+ create mode 100644 pkgs/by-name/rt/rtfm/make.patch
+ create mode 100644 pkgs/by-name/ru/ruffle/Cargo.lock
+ create mode 100644 pkgs/by-name/ru/rustfilt/package.nix
+ create mode 100644 pkgs/by-name/ry/rye/Cargo.lock
+ create mode 100644 pkgs/by-name/ry/ryujinx/deps.nix
+ create mode 100755 pkgs/by-name/ry/ryujinx/updater.sh
+ create mode 100644 pkgs/by-name/sc/scarab/deps.nix
+ create mode 100644 pkgs/by-name/se/seq-cli/deps.nix
+ create mode 100644 pkgs/by-name/se/serial-unit-testing/package.nix
+ create mode 100644 pkgs/by-name/se/servo/Cargo.lock
+ create mode 100644 pkgs/by-name/sh/shadps4/0001-Disable-update-checking.patch
+ create mode 100644 pkgs/by-name/sh/shadps4/av_err2str_macro.patch
+ create mode 100644 pkgs/by-name/sh/shadps4/bloodborne.patch
+ create mode 100644 pkgs/by-name/sh/shell-hist/package.nix
+ create mode 100644 pkgs/by-name/sh/shopify-cli/package-lock.json
+ create mode 100644 pkgs/by-name/sh/shopify-cli/package.json
+ create mode 100644 pkgs/by-name/sk/skeditor/nuget-deps.nix
+ create mode 100644 pkgs/by-name/sl/slimerjs/package.nix
+ create mode 100644 pkgs/by-name/sl/slskd/deps.nix
+ create mode 100644 pkgs/by-name/sm/smtp4dev/deps.nix
+ create mode 100644 pkgs/by-name/so/sonarr/deps.nix
+ create mode 100644 pkgs/by-name/sp/splitcode/add-stdint.patch
+ create mode 100644 pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch
+ create mode 100644 pkgs/by-name/sw/swig3/package.nix
+ create mode 100644 pkgs/by-name/sy/syndicate_utils/lock.json
+ create mode 100644 pkgs/by-name/sy/syslinux/gcc10.patch
+ create mode 100644 pkgs/by-name/ta/tagger/deps.nix
+ create mode 100644 pkgs/by-name/td/tdf/Cargo.lock
+ create mode 100644 pkgs/by-name/te/technitium-dns-server-library/nuget-deps.nix
+ create mode 100644 pkgs/by-name/te/technitium-dns-server/nuget-deps.nix
+ create mode 100644 pkgs/by-name/te/termplay/package.nix
+ create mode 100644 pkgs/by-name/te/termshot/go-mod.patch
+ create mode 100644 pkgs/by-name/te/textpieces/Cargo.lock
+ create mode 100644 pkgs/by-name/ti/tijolo/package.nix
+ create mode 100644 pkgs/by-name/ti/tijolo/shards.nix
+ create mode 100644 pkgs/by-name/ti/timelens/package.nix
+ create mode 100644 pkgs/by-name/ti/titanium-alloy/package.nix
+ create mode 100644 pkgs/by-name/ti/titanium/package.nix
+ create mode 100644 pkgs/by-name/to/todiff/package.nix
+ create mode 100644 pkgs/by-name/to/tone/nuget-deps.nix
+ create mode 100644 pkgs/by-name/to/topiary/Cargo.lock
+ create mode 100644 pkgs/by-name/to/torrentstream/deps.nix
+ create mode 100644 pkgs/by-name/tr/tracy/0001-remove-unifiedtypeidentifiers-framework
+ create mode 100644 pkgs/by-name/tr/treedome/Cargo.lock
+ create mode 100644 pkgs/by-name/ty/typst-lsp/Cargo.lock
+ create mode 100644 pkgs/by-name/ty/typst-lsp/package.nix
+ create mode 100755 pkgs/by-name/ui/uiua/update.sh
+ create mode 100644 pkgs/by-name/un/unl0kr/package.nix
+ create mode 100644 pkgs/by-name/uq/uq/package.nix
+ create mode 100644 pkgs/by-name/uv/uv/Cargo.lock
+ create mode 100644 pkgs/by-name/vi/viper4linux/package.nix
+ create mode 100644 pkgs/by-name/vi/vistafonts-chs/no-op.conf
+ create mode 100644 pkgs/by-name/vi/vistafonts-chs/package.nix
+ create mode 100644 pkgs/by-name/vi/vistafonts-cht/no-op.conf
+ create mode 100644 pkgs/by-name/vi/vistafonts-cht/package.nix
+ create mode 100644 pkgs/by-name/vi/vistafonts/no-op.conf
+ create mode 100644 pkgs/by-name/vi/vistafonts/package.nix
+ create mode 100644 pkgs/by-name/vo/void/package.nix
+ create mode 100644 pkgs/by-name/vr/vrcadvert/deps.nix
+ create mode 100644 pkgs/by-name/wa/wasabibackend/deps.nix
+ create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli/package.nix
+ create mode 100644 pkgs/by-name/we/webmetro/package.nix
+ create mode 100644 pkgs/by-name/wg/wg-bond/package.nix
+ create mode 100644 pkgs/by-name/wh/whatsapp-for-linux/package.nix
+ create mode 100644 pkgs/by-name/wi/wiseunpacker/deps.nix
+ create mode 100644 pkgs/by-name/ws/wslu/fix-desktop-item.patch
+ create mode 100644 pkgs/by-name/ws/wstunnel/Cargo.lock
+ create mode 100644 pkgs/by-name/xb/xboxdrv/fix-60-sec-delay.patch
+ create mode 100644 pkgs/by-name/xb/xboxdrv/package.nix
+ create mode 100644 pkgs/by-name/xb/xboxdrv/scons-py3.patch
+ create mode 100644 pkgs/by-name/xb/xboxdrv/scons-v4.2.0.patch
+ create mode 100644 pkgs/by-name/xb/xboxdrv/xboxdrvctl-py3.patch
+ create mode 100644 pkgs/by-name/xi/xivlauncher/deps.nix
+ create mode 100644 pkgs/by-name/xp/xplayer/package.nix
+ create mode 100644 pkgs/by-name/xx/xxv/package.nix
+ create mode 100644 pkgs/by-name/ya/yafc-ce/deps.nix
+ create mode 100644 pkgs/by-name/ye/yesplaymusic/package.nix
+ create mode 100644 pkgs/by-name/ze/zed-editor/0002-disable-livekit-darwin.patch
+ create mode 100644 pkgs/by-name/zi/zip/buffer-overflow-on-utf8-rh-bug-2165653.patch
+ create mode 100644 pkgs/by-name/zi/zip/fix-memset-detection.patch
+ create mode 100644 pkgs/data/fonts/ankacoder/condensed.nix
+ create mode 100644 pkgs/data/fonts/ankacoder/default.nix
+ create mode 100644 pkgs/data/fonts/arphic/default.nix
+ create mode 100644 pkgs/data/fonts/catamaran/default.nix
+ create mode 100644 pkgs/data/fonts/fira-code/default.nix
+ create mode 100644 pkgs/data/fonts/fira-code/symbols.nix
+ create mode 100644 pkgs/data/fonts/hackgen/default.nix
+ create mode 100644 pkgs/data/fonts/hackgen/nerdfont.nix
+ create mode 100644 pkgs/data/fonts/inconsolata/default.nix
+ create mode 100644 pkgs/data/fonts/inconsolata/lgc.nix
+ create mode 100644 pkgs/data/fonts/input-fonts/default.nix
+ create mode 100644 pkgs/data/fonts/iosevka/bin.nix
+ create mode 100644 pkgs/data/fonts/iosevka/default.nix
+ create mode 100755 pkgs/data/fonts/iosevka/update-bin.sh
+ create mode 100644 pkgs/data/fonts/iosevka/variants.nix
+ create mode 100644 pkgs/data/fonts/joypixels/default.nix
+ create mode 100644 pkgs/data/fonts/navilu/default.nix
+ create mode 100644 pkgs/data/fonts/paratype-pt/mono.nix
+ create mode 100644 pkgs/data/fonts/paratype-pt/sans.nix
+ create mode 100644 pkgs/data/fonts/paratype-pt/serif.nix
+ create mode 100644 pkgs/data/fonts/profont/default.nix
+ create mode 100644 pkgs/data/fonts/scheherazade/default.nix
+ create mode 100644 pkgs/data/fonts/tai-languages/default.nix
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-album/default.nix
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-camera/default.nix
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-camera/dont_use_libPath.diff
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-movie-reborn/dont_use_libPath.diff
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff
+ create mode 100644 pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
+ create mode 100644 pkgs/desktops/deepin/library/deepin-ocr-plugin-manager/default.nix
+ create mode 100644 pkgs/desktops/deepin/library/dtk6declarative/fix-build-on-qt-6.8.patch
+ create mode 100644 pkgs/desktops/deepin/library/image-editor/default.nix
+ create mode 100644 pkgs/desktops/gnome/extensions/extensionOverridesPatches/tophat_at_fflewddur.github.io.patch
+ create mode 100644 pkgs/desktops/gnustep/back/default.nix
+ create mode 100644 pkgs/desktops/gnustep/base/default.nix
+ create mode 100644 pkgs/desktops/gnustep/base/fixup-paths.patch
+ create mode 100644 pkgs/desktops/gnustep/default.nix
+ create mode 100644 pkgs/desktops/gnustep/gorm/default.nix
+ create mode 100644 pkgs/desktops/gnustep/gui/default.nix
+ create mode 100644 pkgs/desktops/gnustep/gui/fixup-all.patch
+ create mode 100644 pkgs/desktops/gnustep/gworkspace/default.nix
+ create mode 100644 pkgs/desktops/gnustep/libobjc2/default.nix
+ create mode 100644 pkgs/desktops/gnustep/make/GNUstep.conf
+ create mode 100644 pkgs/desktops/gnustep/make/default.nix
+ create mode 100644 pkgs/desktops/gnustep/make/fixup-paths.patch
+ create mode 100644 pkgs/desktops/gnustep/make/setup-hook.sh
+ create mode 100644 pkgs/desktops/gnustep/projectcenter/default.nix
+ create mode 100644 pkgs/desktops/gnustep/systempreferences/default.nix
+ create mode 100644 pkgs/desktops/gnustep/wrapGNUstepAppsHook.nix
+ create mode 100644 pkgs/desktops/gnustep/wrapGNUstepAppsHook.sh
+ create mode 100644 pkgs/desktops/lomiri/services/telephony-service/default.nix
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/gala-multitaskingview.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.appcenter.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.calendar.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.files.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.mail.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.music.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.photos.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.settings.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.tasks.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.videos.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/org.gnome.Epiphany.dockitem
+ create mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/overrides/plank-dockitems.gschema.override
+ create mode 100644 pkgs/desktops/pantheon/granite/7/default.nix
+ create mode 100644 pkgs/desktops/pantheon/granite/default.nix
+ create mode 100644 pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch
+ create mode 100644 pkgs/development/compilers/dotnet/8/deps.nix
+ create mode 100644 pkgs/development/compilers/dotnet/9/deps.nix
+ create mode 100644 pkgs/development/compilers/fpc/libqt5pas.nix
+ create mode 100644 pkgs/development/compilers/ghc/9.4.5.nix
+ create mode 100644 pkgs/development/compilers/ghc/9.4.6.nix
+ create mode 100644 pkgs/development/compilers/graalvm/community-edition/default.nix
+ create mode 100644 pkgs/development/compilers/heptagon/default.nix
+ create mode 100644 pkgs/development/compilers/llvm/13/lldb/cpu_subtype_arm64e_replacement.patch
+ create mode 100644 pkgs/development/compilers/llvm/18/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
+ create mode 100644 pkgs/development/compilers/llvm/common/clang/add-nostdlibinc-flag.patch
+ create mode 100644 pkgs/development/compilers/rust/1_82.nix
+ create mode 100644 pkgs/development/compilers/zig/0.10/001-0.10-macho-fixes.patch
+ create mode 100644 pkgs/development/compilers/zig/0.10/default.nix
+ create mode 100644 pkgs/development/compilers/zig/0.10/hook.nix
+ create mode 100644 pkgs/development/compilers/zig/0.10/setup-hook.sh
+ create mode 100644 pkgs/development/compilers/zig/0.11/default.nix
+ create mode 100644 pkgs/development/compilers/zig/0.11/hook.nix
+ create mode 100644 pkgs/development/compilers/zig/0.11/setup-hook.sh
+ create mode 100644 pkgs/development/compilers/zig/0.12/default.nix
+ create mode 100644 pkgs/development/compilers/zig/0.12/hook.nix
+ create mode 100644 pkgs/development/compilers/zig/0.12/setup-hook.sh
+ create mode 100644 pkgs/development/compilers/zig/0.13/default.nix
+ create mode 100644 pkgs/development/compilers/zig/0.13/hook.nix
+ create mode 100644 pkgs/development/compilers/zig/0.13/setup-hook.sh
+ create mode 100644 pkgs/development/compilers/zig/0.9/000-0.9-read-dynstr-at-rpath-offset.patch
+ create mode 100644 pkgs/development/compilers/zig/0.9/001-0.9-bump-macos-supported-version.patch
+ create mode 100644 pkgs/development/compilers/zig/0.9/default.nix
+ create mode 100644 pkgs/development/compilers/zig/0.9/hook.nix
+ create mode 100644 pkgs/development/compilers/zig/0.9/setup-hook.sh
+ create mode 100644 pkgs/development/compilers/zig/stdenv.nix
+ create mode 100644 pkgs/development/cuda-modules/saxpy/CMakeLists.txt
+ create mode 100644 pkgs/development/cuda-modules/saxpy/saxpy.cu
+ create mode 100644 pkgs/development/embedded/bossa/arduino.nix
+ create mode 100644 pkgs/development/embedded/bossa/bin2c.c
+ create mode 100644 pkgs/development/embedded/bossa/default.nix
+ create mode 100644 pkgs/development/embedded/elf2uf2-rs/default.nix
+ create mode 100644 pkgs/development/gnuradio-modules/ais/default.nix
+ create mode 100644 pkgs/development/gnuradio-modules/grnet/default.nix
+ create mode 100644 pkgs/development/gnuradio-modules/gsm/default.nix
+ create mode 100644 pkgs/development/gnuradio-modules/limesdr/default.nix
+ create mode 100644 pkgs/development/gnuradio-modules/nacl/default.nix
+ create mode 100644 pkgs/development/gnuradio-modules/rds/default.nix
+ create mode 100644 pkgs/development/interpreters/clisp/gnulib_aarch64.patch
+ create mode 100644 pkgs/development/interpreters/elixir/1.10.nix
+ create mode 100644 pkgs/development/interpreters/elixir/1.11.nix
+ create mode 100644 pkgs/development/interpreters/elixir/1.12.nix
+ create mode 100644 pkgs/development/interpreters/elixir/1.13.nix
+ create mode 100644 pkgs/development/interpreters/python/rustpython/Cargo.lock
+ create mode 100644 pkgs/development/interpreters/python/rustpython/default.nix
+ create mode 100644 pkgs/development/interpreters/racket/force-cs-variant.patch
+ create mode 100644 pkgs/development/interpreters/racket/force-remove-codesign-then-add.patch
+ create mode 100644 pkgs/development/interpreters/racket/minimal.nix
+ create mode 100644 pkgs/development/libraries/CGAL/4.nix
+ create mode 100644 pkgs/development/libraries/boost/1.84.nix
+ create mode 100644 pkgs/development/libraries/boost/1.85.nix
+ create mode 100644 pkgs/development/libraries/botan/botan3-macos.patch
+ create mode 100644 pkgs/development/libraries/geos/3.11.nix
+ create mode 100644 pkgs/development/libraries/glib/darwin-compilation.patch
+ create mode 100644 pkgs/development/libraries/glib/default.nix
+ create mode 100644 pkgs/development/libraries/glib/elementary-terminal-support.patch
+ create mode 100644 pkgs/development/libraries/glib/gdb_script.patch
+ create mode 100644 pkgs/development/libraries/glib/glib-appinfo-watch.patch
+ create mode 100644 pkgs/development/libraries/glib/gobject_init_on_demand.patch
+ create mode 100644 pkgs/development/libraries/glib/quark_init_on_demand.patch
+ create mode 100644 pkgs/development/libraries/glib/schema-override-variable.patch
+ create mode 100644 pkgs/development/libraries/glib/setup-hook.sh
+ create mode 100644 pkgs/development/libraries/glib/split-dev-programs.patch
+ create mode 100644 pkgs/development/libraries/gmp/4.3.2.nix
+ create mode 100644 pkgs/development/libraries/gmp/need-size-t.patch
+ create mode 100644 pkgs/development/libraries/gpgme/python-310-312-remove-distutils.patch
+ create mode 100644 pkgs/development/libraries/grpc/default.nix
+ create mode 100644 pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
+ create mode 100644 pkgs/development/libraries/gstreamer/rs/Cargo.lock
+ create mode 100644 pkgs/development/libraries/gstreamer/viperfx/default.nix
+ create mode 100644 pkgs/development/libraries/isa-l/default.nix
+ create mode 100644 pkgs/development/libraries/lib2geom/default.nix
+ create mode 100644 pkgs/development/libraries/libfreefare/default.nix
+ create mode 100644 pkgs/development/libraries/libgcrypt/1.8.nix
+ create mode 100644 pkgs/development/libraries/libgda/default.nix
+ create mode 100644 pkgs/development/libraries/libjodycode/default.nix
+ create mode 100644 pkgs/development/libraries/libmongocrypt/default.nix
+ create mode 100644 pkgs/development/libraries/memstream/default.nix
+ create mode 100644 pkgs/development/libraries/memstream/setup-hook.sh
+ create mode 100644 pkgs/development/libraries/mesa/darwin-build-fix.patch
+ create mode 100644 pkgs/development/libraries/mongoc/default.nix
+ create mode 100644 pkgs/development/libraries/opencolorio/broken-cmake-zlib-version.patch
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtbase.nix
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qttools.nix
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0001-qtdeclarative-disable-qml-disk-cache.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0002-qtdeclarative-also-use-versioned-qml-paths.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0004-qtbase-qt-cmake-always-use-cmake-from-path.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0005-qtbase-find-tools-in-PATH.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0006-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0007-qtbase-allow-translations-outside-prefix.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0008-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0009-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0010-qtbase-derive-plugin-load-path-from-PATH.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/fix-qtgui-include-incorrect-case.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/qtmultimedia-windows-no-uppercase-libs.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/qtmultimedia-windows-resolve-function-name.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/qttools-paths.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/qtwebengine-link-pulseaudio.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/qtwebengine-locales-path.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/qtwebengine-xkb-includes.patch
+ create mode 100644 pkgs/development/libraries/science/math/faiss/default.nix
+ create mode 100644 pkgs/development/libraries/tbb/2021_5.nix
+ create mode 100644 pkgs/development/libraries/tbb/gcc13-fixes-2021.5.0.patch
+ create mode 100644 pkgs/development/libraries/v8/darwin.patch
+ create mode 100644 pkgs/development/libraries/v8/default.nix
+ create mode 100755 pkgs/development/libraries/v8/update.sh
+ create mode 100644 pkgs/development/libraries/wxSVG/default.nix
+ create mode 100644 pkgs/development/libraries/wxsqlite3/default.nix
+ create mode 100644 pkgs/development/libraries/wxsqliteplus/default.nix
+ create mode 100644 pkgs/development/libraries/wxwidgets/patches/0001-fix-assertion-using-hide-in-destroy.patch
+ create mode 100644 pkgs/development/libraries/wxwidgets/wxGTK31.nix
+ create mode 100644 pkgs/development/libraries/wxwidgets/wxGTK32.nix
+ create mode 100644 pkgs/development/libraries/zeromq/4.x.nix
+ create mode 100644 pkgs/development/mobile/titaniumenv/build-app.nix
+ create mode 100644 pkgs/development/mobile/titaniumenv/default.nix
+ create mode 100644 pkgs/development/mobile/titaniumenv/titaniumsdk-8.2.nix
+ create mode 100644 pkgs/development/mobile/titaniumenv/titaniumsdk-8.3.nix
+ create mode 100644 pkgs/development/ocaml-modules/hacl-star/aligned-alloc.patch
+ create mode 100644 pkgs/development/php-packages/datadog_trace/Cargo.lock
+ create mode 100644 pkgs/development/php-packages/php-codesniffer/composer.lock
+ create mode 100644 pkgs/development/python-modules/3to2/default.nix
+ create mode 100644 pkgs/development/python-modules/aeppl/default.nix
+ create mode 100644 pkgs/development/python-modules/aesara/default.nix
+ create mode 100644 pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
+ create mode 100644 pkgs/development/python-modules/aiolivisi/default.nix
+ create mode 100644 pkgs/development/python-modules/amiibo-py/default.nix
+ create mode 100644 pkgs/development/python-modules/bugz/default.nix
+ create mode 100644 pkgs/development/python-modules/buildout/default.nix
+ create mode 100644 pkgs/development/python-modules/cffi/clang-pointer-substraction-warning.diff
+ create mode 100644 pkgs/development/python-modules/chainer/default.nix
+ create mode 100644 pkgs/development/python-modules/clr-loader/deps.nix
+ create mode 100644 pkgs/development/python-modules/compiledb/default.nix
+ create mode 100644 pkgs/development/python-modules/connexion/0001-Part-of-1992.patch
+ create mode 100644 pkgs/development/python-modules/criticality-score/default.nix
+ create mode 100644 pkgs/development/python-modules/dash-renderer/default.nix
+ create mode 100644 pkgs/development/python-modules/dbt-common/protobuf_5.patch
+ create mode 100644 pkgs/development/python-modules/debian/default.nix
+ create mode 100644 pkgs/development/python-modules/diagrams/build_poetry.patch
+ create mode 100644 pkgs/development/python-modules/django-q/default.nix
+ create mode 100644 pkgs/development/python-modules/django-q/pep-621.patch
+ create mode 100644 pkgs/development/python-modules/dugong/default.nix
+ create mode 100644 pkgs/development/python-modules/flask-common/default.nix
+ create mode 100644 pkgs/development/python-modules/flask-sockets/default.nix
+ create mode 100644 pkgs/development/python-modules/flet-core/default.nix
+ create mode 100644 pkgs/development/python-modules/flet-runtime/_setup_runtime.py
+ create mode 100644 pkgs/development/python-modules/flet-runtime/default.nix
+ create mode 100644 pkgs/development/python-modules/flit/python314-compat.patch
+ create mode 100644 pkgs/development/python-modules/hug/default.nix
+ create mode 100644 pkgs/development/python-modules/hydra-check/default.nix
+ create mode 100644 pkgs/development/python-modules/jaeger-client/default.nix
+ create mode 100644 pkgs/development/python-modules/keras-applications/default.nix
+ create mode 100644 pkgs/development/python-modules/keras-preprocessing/default.nix
+ create mode 100644 pkgs/development/python-modules/keyring_24/default.nix
+ create mode 100644 pkgs/development/python-modules/langchain-standard-tests/default.nix
+ create mode 100644 pkgs/development/python-modules/lazr/config.nix
+ create mode 100644 pkgs/development/python-modules/lazr/delegates.nix
+ create mode 100644 pkgs/development/python-modules/matrix-api-async/default.nix
+ create mode 100644 pkgs/development/python-modules/niko-home-control/default.nix
+ create mode 100644 pkgs/development/python-modules/opentracing/default.nix
+ create mode 100644 pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+ create mode 100644 pkgs/development/python-modules/prompt-toolkit/1.nix
+ create mode 100644 pkgs/development/python-modules/pydicom/pillow-10.1.0-compat.patch
+ create mode 100644 pkgs/development/python-modules/pynvml/0001-locate-libnvidia-ml.so.1-on-NixOS.patch
+ create mode 100644 pkgs/development/python-modules/pythonnet/deps.nix
+ create mode 100644 pkgs/development/python-modules/qmk-dotty-dict/default.nix
+ create mode 100644 pkgs/development/python-modules/rising/default.nix
+ create mode 100644 pkgs/development/python-modules/tensorflow/com_google_absl_fix_macos.patch
+ create mode 100644 pkgs/development/python-modules/torch/pthreadpool-disable-gcd.diff
+ create mode 100644 pkgs/development/python-modules/tornado/4.nix
+ create mode 100644 pkgs/development/python-modules/tornado/5.nix
+ create mode 100644 pkgs/development/python-modules/translation-finder/fix_tests.patch
+ create mode 100644 pkgs/development/python-modules/vllm/0001-setup.py-don-t-ask-for-hipcc-version.patch
+ create mode 100644 pkgs/development/python-modules/waitress-django/setup.py
+ create mode 100644 pkgs/development/python-modules/yahooweather/default.nix
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel.lock
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test.nix
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/java-test.nix
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.MODULE.bazel.lock
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/strict_proto_deps.patch
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/trim-last-argument-to-gcc-if-empty.patch
+ create mode 100644 pkgs/development/tools/build-managers/buck2/default.nix
+ create mode 100644 pkgs/development/tools/build-managers/buck2/hashes.json
+ create mode 100755 pkgs/development/tools/build-managers/buck2/update.sh
+ create mode 100755 pkgs/development/tools/build-managers/gradle/update.sh
+ create mode 100644 pkgs/development/tools/click/dbus-test-runner.patch
+ create mode 100644 pkgs/development/tools/click/default.nix
+ create mode 100644 pkgs/development/tools/cocogitto/default.nix
+ create mode 100644 pkgs/development/tools/database/prisma-engines/Cargo.lock
+ create mode 100644 pkgs/development/tools/electron/disable-screen-ai.patch
+ create mode 100644 pkgs/development/tools/godot/3/mono/deps.nix
+ create mode 100644 pkgs/development/tools/ilspycmd/deps.nix
+ create mode 100644 pkgs/development/tools/marksman/deps.nix
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/fix-paths.patch
+ create mode 100644 pkgs/development/tools/rebazel/default.nix
+ create mode 100644 pkgs/development/tools/reno/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-asm/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-inspect/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-msrv/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-outdated/time.patch
+ create mode 100644 pkgs/development/tools/rust/cargo-web/default.nix
+ create mode 100644 pkgs/development/tools/yarn-berry/default.nix
+ create mode 100755 pkgs/development/tools/yarn-berry/update.sh
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+ create mode 100755 pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_bin.js
+ create mode 100755 pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_yarn_lock.js
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/nix/expectShFunctions.sh
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.nix
+ create mode 100644 pkgs/development/web/netlify-cli/default.nix
+ create mode 100644 pkgs/development/web/netlify-cli/test.nix
+ create mode 100644 pkgs/games/0ad/spidermonkey-cargo-toml.patch
+ create mode 100644 pkgs/games/anki/Cargo.lock
+ create mode 100644 pkgs/games/anki/patches/Cargo.lock-update-time-for-rust-1.80.patch
+ create mode 100644 pkgs/games/cataclysm-dda/glibc-2.39.diff
+ create mode 100644 pkgs/games/ja2-stracciatella/default.nix
+ create mode 100644 pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch
+ create mode 100644 pkgs/games/manaplus/default.nix
+ create mode 100644 pkgs/games/minetest/default.nix
+ create mode 100644 pkgs/games/openra/engines/devtest/deps.nix
+ create mode 100644 pkgs/games/openra/engines/release/deps.nix
+ create mode 100644 pkgs/games/sm64ex/coop.nix
+ create mode 100644 pkgs/games/sm64ex/default.nix
+ create mode 100644 pkgs/games/sm64ex/generic.nix
+ create mode 100644 pkgs/games/sm64ex/sm64ex.nix
+ create mode 100644 pkgs/games/space-station-14-launcher/deps.nix
+ create mode 100644 pkgs/kde/gear/akonadi-notes/default.nix
+ create mode 100644 pkgs/kde/misc/calligra/default.nix
+ create mode 100644 pkgs/kde/misc/kunifiedpush/default.nix
+ create mode 100644 pkgs/misc/drivers/epsonscan2/build.patch
+ create mode 100644 pkgs/misc/drivers/epsonscan2/default.nix
+ create mode 100644 pkgs/misc/urbit/default.nix
+ create mode 100755 pkgs/misc/urbit/update-bin.sh
+ create mode 100644 pkgs/os-specific/darwin/apple-sdk/default.nix
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.options
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/patches/0001-Fall-back-to-task_read_pid-on-older-systems.patch
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0003-Add-implementations-of-missing-APIs-for-older-SDKs.patch
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/mail_cmds/patches/0003-Add-implementations-of-missing-APIs-for-older-SDKs.patch
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/text_cmds/patches/0001-Use-availability-check-for-__collate_lookup_l.patch
+ create mode 100644 pkgs/os-specific/darwin/iproute2mac/default.nix
+ create mode 100644 pkgs/os-specific/linux/anbox/0001-NixOS-Use-anbox-from-PATH-in-desktop-files.patch
+ create mode 100644 pkgs/os-specific/linux/anbox/0002-NixOS-Build-android-emugl-with-cpp-14.patch
+ create mode 100644 pkgs/os-specific/linux/anbox/default.nix
+ create mode 100644 pkgs/os-specific/linux/anbox/postmarketos-image.nix
+ create mode 100644 pkgs/os-specific/linux/ch9344/fix-incompatible-pointer-types.patch
+ create mode 100644 pkgs/os-specific/linux/systemd/0018-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+ create mode 100644 pkgs/os-specific/linux/xpadneo/xpadneo-0.9.6-kernel-6.12.patch
+ create mode 100644 pkgs/os-specific/linux/zfs/2_1.nix
+ create mode 100644 pkgs/servers/foundationdb/patches/don-t-run-tests-requiring-doctest.patch
+ create mode 100644 pkgs/servers/foundationdb/patches/fix-open-with-O_CREAT.patch
+ create mode 100644 pkgs/servers/home-assistant/custom-components/mass/package.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/button-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/decluttering-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/lg-webos-remote-control/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/rmv-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/template-entity-row/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
+ create mode 100755 pkgs/servers/home-assistant/custom-lovelace-modules/vacuum-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/valetudo-map-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix
+ create mode 100644 pkgs/servers/jackett/deps.nix
+ create mode 100644 pkgs/servers/jellyseerr/default.nix
+ create mode 100644 pkgs/servers/jellyseerr/package.json
+ create mode 100755 pkgs/servers/jellyseerr/update.sh
+ create mode 100644 pkgs/servers/monitoring/openobserve/Cargo.lock
+ create mode 100644 pkgs/servers/monitoring/openobserve/build.rs.patch
+ create mode 100644 pkgs/servers/monitoring/openobserve/default.nix
+ create mode 100644 pkgs/servers/nextcloud/packages/28.json
+ create mode 100644 pkgs/servers/nosql/eventstore/deps.nix
+ create mode 100644 pkgs/servers/prowlarr/default.nix
+ create mode 100755 pkgs/servers/prowlarr/update.sh
+ create mode 100644 pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
+ create mode 100644 pkgs/servers/sunshine/0001-fix-upnp-support-newer-miniupnpc-library-2782.patch
+ create mode 100644 pkgs/servers/sunshine/default.nix
+ create mode 100644 pkgs/servers/sunshine/package-lock.json
+ create mode 100755 pkgs/servers/sunshine/updater.sh
+ create mode 100644 pkgs/servers/web-apps/kavita/nuget-deps.nix
+ create mode 100644 pkgs/servers/web-apps/livebook/default.nix
+ create mode 100644 pkgs/servers/web-apps/matomo/bootstrap.php
+ create mode 100644 pkgs/servers/web-apps/matomo/change-path-geoip2-4.x.patch
+ create mode 100644 pkgs/servers/web-apps/matomo/change-path-geoip2-5.x.patch
+ create mode 100644 pkgs/servers/web-apps/matomo/default.nix
+ create mode 100644 pkgs/servers/web-apps/matomo/make-localhost-default-database-host.patch
+ create mode 100644 pkgs/servers/x11/xorg/use_crocus_and_iris.patch
+ create mode 100644 pkgs/test/dotnet/project-references/nuget-deps.nix
+ create mode 100644 pkgs/test/dotnet/structured-attrs/nuget-deps.nix
+ create mode 100644 pkgs/test/dotnet/use-dotnet-from-env/nuget-deps.nix
+ create mode 100644 pkgs/test/haskell/cabalSdist/local/generated.nix
+ create mode 100644 pkgs/test/haskell/setBuildTarget/Bar.hs
+ create mode 100644 pkgs/test/haskell/setBuildTarget/Foo.hs
+ create mode 100644 pkgs/test/haskell/setBuildTarget/Setup.hs
+ create mode 100644 pkgs/test/haskell/setBuildTarget/haskell-setBuildTarget.cabal
+ create mode 100644 pkgs/test/make-binary-wrapper/add-flags.c
+ create mode 100644 pkgs/test/make-binary-wrapper/add-flags.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/add-flags.env
+ create mode 100644 pkgs/test/make-binary-wrapper/argv0.c
+ create mode 100644 pkgs/test/make-binary-wrapper/argv0.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/argv0.env
+ create mode 100644 pkgs/test/make-binary-wrapper/basic.c
+ create mode 100644 pkgs/test/make-binary-wrapper/basic.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/basic.env
+ create mode 100644 pkgs/test/make-binary-wrapper/chdir.c
+ create mode 100644 pkgs/test/make-binary-wrapper/chdir.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/chdir.env
+ create mode 100644 pkgs/test/make-binary-wrapper/combination.c
+ create mode 100644 pkgs/test/make-binary-wrapper/combination.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/combination.env
+ create mode 100644 pkgs/test/make-binary-wrapper/env.c
+ create mode 100644 pkgs/test/make-binary-wrapper/env.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/env.env
+ create mode 100644 pkgs/test/make-binary-wrapper/inherit-argv0.c
+ create mode 100644 pkgs/test/make-binary-wrapper/inherit-argv0.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/inherit-argv0.env
+ create mode 100644 pkgs/test/make-binary-wrapper/invalid-env.c
+ create mode 100644 pkgs/test/make-binary-wrapper/invalid-env.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/overlength-strings.c
+ create mode 100644 pkgs/test/make-binary-wrapper/overlength-strings.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/overlength-strings.env
+ create mode 100644 pkgs/test/make-binary-wrapper/prefix.c
+ create mode 100644 pkgs/test/make-binary-wrapper/prefix.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/prefix.env
+ create mode 100644 pkgs/test/make-binary-wrapper/suffix.c
+ create mode 100644 pkgs/test/make-binary-wrapper/suffix.cmdline
+ create mode 100644 pkgs/test/make-binary-wrapper/suffix.env
+ create mode 100644 pkgs/tools/X11/kdocker/default.nix
+ create mode 100644 pkgs/tools/admin/coldsnap/default.nix
+ create mode 100644 pkgs/tools/admin/google-cloud-sdk/gsutil-revert-version-constraint.patch
+ create mode 100644 pkgs/tools/archivers/arj/default.nix
+ create mode 100644 pkgs/tools/archivers/gbl/default.nix
+ create mode 100644 pkgs/tools/audio/openai-whisper-cpp/default.nix
+ create mode 100644 pkgs/tools/audio/openai-whisper-cpp/download-models.patch
+ create mode 100644 pkgs/tools/audio/wyoming/faster-whisper.nix
+ create mode 100644 pkgs/tools/audio/wyoming/openwakeword.nix
+ create mode 100644 pkgs/tools/audio/wyoming/piper.nix
+ create mode 100644 pkgs/tools/backup/zfs-replicate/default.nix
+ create mode 100644 pkgs/tools/filesystems/juicefs/default.nix
+ create mode 100644 pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
+ create mode 100644 pkgs/tools/graphics/povray/default.nix
+ create mode 100644 pkgs/tools/misc/asciinema-agg/Cargo.lock
+ create mode 100644 pkgs/tools/misc/asciinema-agg/default.nix
+ create mode 100644 pkgs/tools/misc/broot/default.nix
+ create mode 100644 pkgs/tools/misc/depotdownloader/deps.nix
+ create mode 100644 pkgs/tools/misc/eludris/default.nix
+ create mode 100644 pkgs/tools/misc/file/32-bit-time_t.patch
+ create mode 100644 pkgs/tools/misc/fontforge/default.nix
+ create mode 100644 pkgs/tools/misc/fontforge/fontforge-fonttools.nix
+ create mode 100644 pkgs/tools/misc/fontforge/replace-distutils.patch
+ create mode 100644 pkgs/tools/misc/powerline-rs/default.nix
+ create mode 100644 pkgs/tools/misc/tealdeer/default.nix
+ create mode 100644 pkgs/tools/misc/uutils-coreutils/default.nix
+ create mode 100644 pkgs/tools/misc/vector/Cargo.lock
+ create mode 100644 pkgs/tools/misc/vector/default.nix
+ create mode 100644 pkgs/tools/networking/anevicon/default.nix
+ create mode 100644 pkgs/tools/networking/bandwhich/Cargo.lock
+ create mode 100644 pkgs/tools/networking/bandwhich/default.nix
+ create mode 100644 pkgs/tools/networking/edgedb/0001-dynamically-patchelf-binaries.patch
+ create mode 100644 pkgs/tools/networking/edgedb/Cargo.lock
+ create mode 100644 pkgs/tools/networking/edgedb/default.nix
+ create mode 100644 pkgs/tools/networking/gping/default.nix
+ create mode 100644 pkgs/tools/networking/haguichi/default.nix
+ create mode 100755 pkgs/tools/networking/haguichi/update.sh
+ create mode 100644 pkgs/tools/networking/magic-wormhole-rs/default.nix
+ create mode 100644 pkgs/tools/networking/wireguard-vanity-address/default.nix
+ create mode 100644 pkgs/tools/networking/zrok/default.nix
+ create mode 100755 pkgs/tools/networking/zrok/update.sh
+ create mode 100644 pkgs/tools/nix/nixci/default.nix
+ create mode 100644 pkgs/tools/nix/nixos-option/default.nix
+ create mode 100644 pkgs/tools/nix/nixos-option/meson.build
+ create mode 100644 pkgs/tools/nix/nixos-option/nixos-option.8
+ create mode 100644 pkgs/tools/nix/nixos-option/src/libnix-copy-paste.cc
+ create mode 100644 pkgs/tools/nix/nixos-option/src/libnix-copy-paste.hh
+ create mode 100644 pkgs/tools/nix/nixos-option/src/meson.build
+ create mode 100644 pkgs/tools/nix/nixos-option/src/nixos-option.cc
+ create mode 100644 pkgs/tools/package-management/apt-dater/default.nix
+ create mode 100644 pkgs/tools/security/amber/default.nix
+ create mode 100644 pkgs/tools/security/authoscope/default.nix
+ create mode 100644 pkgs/tools/security/badchars/default.nix
+ create mode 100644 pkgs/tools/security/cewl/Gemfile
+ create mode 100644 pkgs/tools/security/cewl/Gemfile.lock
+ create mode 100644 pkgs/tools/security/cewl/default.nix
+ create mode 100644 pkgs/tools/security/cewl/gemset.nix
+ create mode 100644 pkgs/tools/security/gnupg/1.nix
+ create mode 100644 pkgs/tools/security/gnupg/22-allow-import-of-previously-known-keys-even-without-UI.patch
+ create mode 100644 pkgs/tools/security/gnupg/22.nix
+ create mode 100644 pkgs/tools/security/gnupg/24-allow-import-of-previously-known-keys-even-without-UI.patch
+ create mode 100644 pkgs/tools/security/gnupg/24-revert-rfc4880bis-defaults.patch
+ create mode 100644 pkgs/tools/security/gnupg/v3-0001-Disallow-compressed-signatures-and-certificates.patch
+ create mode 100644 pkgs/tools/security/jwt-cli/default.nix
+ create mode 100644 pkgs/tools/security/keyscope/default.nix
+ create mode 100644 pkgs/tools/security/sheesy-cli/default.nix
+ create mode 100644 pkgs/tools/system/bottom/default.nix
+ create mode 100644 pkgs/tools/system/fdisk/default.nix
+ create mode 100644 pkgs/tools/system/zenith/Cargo.lock
+ create mode 100644 pkgs/tools/system/zenith/default.nix
+ create mode 100644 pkgs/tools/text/poedit/default.nix
+ create mode 100644 pkgs/tools/text/sd/default.nix
+ create mode 100644 pkgs/tools/text/xsv/default.nix
+ create mode 100644 pkgs/tools/typesetting/satysfi/default.nix
+ create mode 100644 pkgs/tools/virtualization/multipass/cmake_no_fetch.patch
+ create mode 100644 pkgs/tools/virtualization/multipass/cmake_warning.patch
+ create mode 100644 pkgs/tools/virtualization/multipass/default.nix
+ create mode 100644 pkgs/tools/virtualization/multipass/lxd_socket_path.patch
+ create mode 100644 pkgs/tools/virtualization/multipass/test_unreachable_call.patch
+ create mode 100644 pkgs/tools/virtualization/multipass/vcpkg_no_install.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 12377097 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/.github/ISSUE_TEMPLATE/bug_report.md b/.github/ISSUE_TEMPLATE/bug_report.md
+diff --git a/.github/ISSUE_TEMPLATE/build_failure.md b/.github/ISSUE_TEMPLATE/build_failure.md
+diff --git a/.github/ISSUE_TEMPLATE/missing_documentation.md b/.github/ISSUE_TEMPLATE/missing_documentation.md
+diff --git a/.github/ISSUE_TEMPLATE/module_request.md b/.github/ISSUE_TEMPLATE/module_request.md
+diff --git a/.github/ISSUE_TEMPLATE/out_of_date_package_report.md b/.github/ISSUE_TEMPLATE/out_of_date_package_report.md
+diff --git a/.github/ISSUE_TEMPLATE/packaging_request.md b/.github/ISSUE_TEMPLATE/packaging_request.md
+diff --git a/.github/ISSUE_TEMPLATE/tracking_issue.md b/.github/ISSUE_TEMPLATE/tracking_issue.md
+diff --git a/.github/ISSUE_TEMPLATE/unreproducible_package.md b/.github/ISSUE_TEMPLATE/unreproducible_package.md
+diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
+diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
+diff --git a/.github/workflows/ofborg-pending.yml b/.github/workflows/ofborg-pending.yml
+diff --git a/ci/eval/compare.jq b/ci/eval/compare.jq
+diff --git a/ci/eval/generate-step-summary.jq b/ci/eval/generate-step-summary.jq
+diff --git a/ci/request-reviews/get-reviewers.sh b/ci/request-reviews/get-reviewers.sh
+diff --git a/ci/request-reviews/request-reviews.sh b/ci/request-reviews/request-reviews.sh
+diff --git a/doc/languages-frameworks/titanium.section.md b/doc/languages-frameworks/titanium.section.md
+diff --git a/lib/tests/test-to-plist-expected.plist b/lib/tests/test-to-plist-expected.plist
+diff --git a/nixos/lib/test-driver/extract-docstrings.py b/nixos/lib/test-driver/extract-docstrings.py
+diff --git a/nixos/lib/test-driver/pyproject.toml b/nixos/lib/test-driver/pyproject.toml
+diff --git a/nixos/lib/test-driver/test_driver/__init__.py b/nixos/lib/test-driver/test_driver/__init__.py
+diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
+diff --git a/nixos/lib/test-driver/test_driver/logger.py b/nixos/lib/test-driver/test_driver/logger.py
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+diff --git a/nixos/lib/test-driver/test_driver/polling_condition.py b/nixos/lib/test-driver/test_driver/polling_condition.py
+diff --git a/nixos/lib/test-driver/test_driver/py.typed b/nixos/lib/test-driver/test_driver/py.typed
+diff --git a/nixos/lib/test-driver/test_driver/qmp.py b/nixos/lib/test-driver/test_driver/qmp.py
+diff --git a/nixos/lib/test-driver/test_driver/vlan.py b/nixos/lib/test-driver/test_driver/vlan.py
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+diff --git a/nixos/modules/services/misc/ripple-data-api.nix b/nixos/modules/services/misc/ripple-data-api.nix
+diff --git a/nixos/modules/services/misc/rippled.nix b/nixos/modules/services/misc/rippled.nix
+diff --git a/nixos/modules/tasks/tty-backgrounds-combine.sh b/nixos/modules/tasks/tty-backgrounds-combine.sh
+diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
+diff --git a/nixos/tests/anbox.nix b/nixos/tests/anbox.nix
+diff --git a/nixos/tests/apparmor.nix b/nixos/tests/apparmor.nix
+diff --git a/nixos/tests/freshrss-extensions.nix b/nixos/tests/freshrss-extensions.nix
+diff --git a/nixos/tests/freshrss-http-auth.nix b/nixos/tests/freshrss-http-auth.nix
+diff --git a/nixos/tests/freshrss-none-auth.nix b/nixos/tests/freshrss-none-auth.nix
+diff --git a/nixos/tests/freshrss-pgsql.nix b/nixos/tests/freshrss-pgsql.nix
+diff --git a/nixos/tests/freshrss-sqlite.nix b/nixos/tests/freshrss-sqlite.nix
+diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
+diff --git a/nixos/tests/incus/incusd-options.nix b/nixos/tests/incus/incusd-options.nix
+diff --git a/nixos/tests/incus/openvswitch.nix b/nixos/tests/incus/openvswitch.nix
+diff --git a/nixos/tests/incus/socket-activated.nix b/nixos/tests/incus/socket-activated.nix
+diff --git a/nixos/tests/incus/storage.nix b/nixos/tests/incus/storage.nix
+diff --git a/nixos/tests/incus/virtual-machine.nix b/nixos/tests/incus/virtual-machine.nix
+diff --git a/nixos/tests/mattermost.nix b/nixos/tests/mattermost.nix
+diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
+diff --git a/pkgs/applications/audio/littlegptracker/0001-Remove-coherency-checks.patch b/pkgs/applications/audio/littlegptracker/0001-Remove-coherency-checks.patch
+diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+diff --git a/pkgs/applications/audio/milkytracker/default.nix b/pkgs/applications/audio/milkytracker/default.nix
+diff --git a/pkgs/applications/audio/openutau/deps.nix b/pkgs/applications/audio/openutau/deps.nix
+diff --git a/pkgs/applications/audio/pocket-casts/default.nix b/pkgs/applications/audio/pocket-casts/default.nix
+diff --git a/pkgs/applications/audio/snd/default.nix b/pkgs/applications/audio/snd/default.nix
+diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
+diff --git a/pkgs/applications/audio/viper4linux-gui/default.nix b/pkgs/applications/audio/viper4linux-gui/default.nix
+diff --git a/pkgs/applications/audio/vmpk/default.nix b/pkgs/applications/audio/vmpk/default.nix
+diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+diff --git a/pkgs/applications/blockchains/btcpayserver/deps.nix b/pkgs/applications/blockchains/btcpayserver/deps.nix
+diff --git a/pkgs/applications/blockchains/btcpayserver/update.sh b/pkgs/applications/blockchains/btcpayserver/update.sh
+diff --git a/pkgs/applications/blockchains/polkadot/Cargo.lock b/pkgs/applications/blockchains/polkadot/Cargo.lock
+diff --git a/pkgs/applications/blockchains/solana-validator/Cargo.lock b/pkgs/applications/blockchains/solana-validator/Cargo.lock
+diff --git a/pkgs/applications/blockchains/solana-validator/default.nix b/pkgs/applications/blockchains/solana-validator/default.nix
+diff --git a/pkgs/applications/blockchains/solana-validator/pin.json b/pkgs/applications/blockchains/solana-validator/pin.json
+diff --git a/pkgs/applications/blockchains/solana-validator/update.sh b/pkgs/applications/blockchains/solana-validator/update.sh
+diff --git a/pkgs/applications/editors/mindforger/paths.patch b/pkgs/applications/editors/mindforger/paths.patch
+diff --git a/pkgs/applications/editors/notepad-next/default.nix b/pkgs/applications/editors/notepad-next/default.nix
+diff --git a/pkgs/applications/editors/rstudio/pandoc-nix-path.patch b/pkgs/applications/editors/rstudio/pandoc-nix-path.patch
+diff --git a/pkgs/applications/editors/rstudio/use-system-node.patch b/pkgs/applications/editors/rstudio/use-system-node.patch
+diff --git a/pkgs/applications/editors/rstudio/use-system-quarto.patch b/pkgs/applications/editors/rstudio/use-system-quarto.patch
+diff --git a/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/patches/aider.nvim/fix-paths.patch b/pkgs/applications/editors/vim/plugins/patches/aider.nvim/fix-paths.patch
+diff --git a/pkgs/applications/editors/vim/plugins/patches/sniprun/fix-paths.patch b/pkgs/applications/editors/vim/plugins/patches/sniprun/fix-paths.patch
+diff --git a/pkgs/applications/editors/vim/plugins/vim-clap/Cargo.lock b/pkgs/applications/editors/vim/plugins/vim-clap/Cargo.lock
+diff --git a/pkgs/applications/editors/vim/plugins/vim-clap/default.nix b/pkgs/applications/editors/vim/plugins/vim-clap/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/nvarner.typst-lsp/default.nix b/pkgs/applications/editors/vscode/extensions/nvarner.typst-lsp/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter-output-shared_object.patch b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter-output-shared_object.patch
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/cmake-build-extension-only.patch b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/cmake-build-extension-only.patch
+diff --git a/pkgs/applications/editors/wxhexeditor/default.nix b/pkgs/applications/editors/wxhexeditor/default.nix
+diff --git a/pkgs/applications/editors/wxhexeditor/missing-semicolon.patch b/pkgs/applications/editors/wxhexeditor/missing-semicolon.patch
+diff --git a/pkgs/applications/emulators/bsnes/ares/001-dont-rebuild-on-install.patch b/pkgs/applications/emulators/bsnes/ares/001-dont-rebuild-on-install.patch
+diff --git a/pkgs/applications/emulators/bsnes/ares/002-fix-ruby.diff b/pkgs/applications/emulators/bsnes/ares/002-fix-ruby.diff
+diff --git a/pkgs/applications/emulators/bsnes/ares/003-darwin-specific.patch b/pkgs/applications/emulators/bsnes/ares/003-darwin-specific.patch
+diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
+diff --git a/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix b/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
+diff --git a/pkgs/applications/emulators/bsnes/bsnes-hd/macos-copy-app-to-prefix.patch b/pkgs/applications/emulators/bsnes/bsnes-hd/macos-copy-app-to-prefix.patch
+diff --git a/pkgs/applications/emulators/bsnes/bsnes-hd/macos-replace-sips-with-png2icns.patch b/pkgs/applications/emulators/bsnes/bsnes-hd/macos-replace-sips-with-png2icns.patch
+diff --git a/pkgs/applications/gis/spatialite-gui/default.nix b/pkgs/applications/gis/spatialite-gui/default.nix
+diff --git a/pkgs/applications/graphics/comical/default.nix b/pkgs/applications/graphics/comical/default.nix
+diff --git a/pkgs/applications/graphics/comical/wxgtk-3.2.patch b/pkgs/applications/graphics/comical/wxgtk-3.2.patch
+diff --git a/pkgs/applications/graphics/kphotoalbum/default.nix b/pkgs/applications/graphics/kphotoalbum/default.nix
+diff --git a/pkgs/applications/graphics/odafileconverter/default.nix b/pkgs/applications/graphics/odafileconverter/default.nix
+diff --git a/pkgs/applications/misc/ArchiSteamFarm/deps.nix b/pkgs/applications/misc/ArchiSteamFarm/deps.nix
+diff --git a/pkgs/applications/misc/adobe-reader/builder.sh b/pkgs/applications/misc/adobe-reader/builder.sh
+diff --git a/pkgs/applications/misc/avalonia-ilspy/deps.nix b/pkgs/applications/misc/avalonia-ilspy/deps.nix
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+diff --git a/pkgs/applications/misc/golden-cheetah/0001-Fix-building-with-bison-3.7.patch b/pkgs/applications/misc/golden-cheetah/0001-Fix-building-with-bison-3.7.patch
+diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
+diff --git a/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch b/pkgs/applications/misc/gramps/check-locale-hasattr-textdomain.patch
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+diff --git a/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch b/pkgs/applications/misc/gramps/disable-gtk-warning-dialog.patch
+diff --git a/pkgs/applications/misc/librecad/default.nix b/pkgs/applications/misc/librecad/default.nix
+diff --git a/pkgs/applications/misc/megasync/install-megasync.patch b/pkgs/applications/misc/megasync/install-megasync.patch
+diff --git a/pkgs/applications/misc/megasync/noinstall-distro-version.patch b/pkgs/applications/misc/megasync/noinstall-distro-version.patch
+diff --git a/pkgs/applications/misc/mysql-workbench/default.nix b/pkgs/applications/misc/mysql-workbench/default.nix
+diff --git a/pkgs/applications/misc/mysql-workbench/dont-search-for-antlr-jar.patch b/pkgs/applications/misc/mysql-workbench/dont-search-for-antlr-jar.patch
+diff --git a/pkgs/applications/misc/mysql-workbench/fix-swig-build.patch b/pkgs/applications/misc/mysql-workbench/fix-swig-build.patch
+diff --git a/pkgs/applications/misc/mysql-workbench/hardcode-paths.patch b/pkgs/applications/misc/mysql-workbench/hardcode-paths.patch
+diff --git a/pkgs/applications/misc/openrgb-plugins/effects/default.nix b/pkgs/applications/misc/openrgb-plugins/effects/default.nix
+diff --git a/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix b/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+diff --git a/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch b/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
+diff --git a/pkgs/applications/misc/workrave/default.nix b/pkgs/applications/misc/workrave/default.nix
+diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
+diff --git a/pkgs/applications/misc/xmrig/donate-level.patch b/pkgs/applications/misc/xmrig/donate-level.patch
+diff --git a/pkgs/applications/misc/xmrig/moneroocean.nix b/pkgs/applications/misc/xmrig/moneroocean.nix
+diff --git a/pkgs/applications/misc/xmrig/proxy.nix b/pkgs/applications/misc/xmrig/proxy.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/chart-versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/chart-versions.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+diff --git a/pkgs/applications/networking/cluster/terraspace/Gemfile b/pkgs/applications/networking/cluster/terraspace/Gemfile
+diff --git a/pkgs/applications/networking/cluster/terraspace/Gemfile.lock b/pkgs/applications/networking/cluster/terraspace/Gemfile.lock
+diff --git a/pkgs/applications/networking/cluster/terraspace/default.nix b/pkgs/applications/networking/cluster/terraspace/default.nix
+diff --git a/pkgs/applications/networking/cluster/terraspace/gemset.nix b/pkgs/applications/networking/cluster/terraspace/gemset.nix
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web-wrapper.nix b/pkgs/applications/networking/instant-messengers/element/element-web-wrapper.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/pin.json b/pkgs/applications/networking/instant-messengers/element/keytar/pin.json
+diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/update.sh b/pkgs/applications/networking/instant-messengers/element/keytar/update.sh
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/pin.json b/pkgs/applications/networking/instant-messengers/element/seshat/pin.json
+diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/update.sh b/pkgs/applications/networking/instant-messengers/element/seshat/update.sh
+diff --git a/pkgs/applications/networking/instant-messengers/element/update.sh b/pkgs/applications/networking/instant-messengers/element/update.sh
+diff --git a/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix b/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/slack/update.sh b/pkgs/applications/networking/instant-messengers/slack/update.sh
+diff --git a/pkgs/applications/networking/nextcloud-client/0001-Explicitly-copy-dbus-files-into-the-store-dir.patch b/pkgs/applications/networking/nextcloud-client/0001-Explicitly-copy-dbus-files-into-the-store-dir.patch
+diff --git a/pkgs/applications/networking/nextcloud-client/0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch b/pkgs/applications/networking/nextcloud-client/0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+diff --git a/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch b/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
+diff --git a/pkgs/applications/office/cutemarked-ng/0001-remove-dependency-on-vendored-library.patch b/pkgs/applications/office/cutemarked-ng/0001-remove-dependency-on-vendored-library.patch
+diff --git a/pkgs/applications/office/cutemarked-ng/0002-use-pkgcofig-to-find-libraries.patch b/pkgs/applications/office/cutemarked-ng/0002-use-pkgcofig-to-find-libraries.patch
+diff --git a/pkgs/applications/office/cutemarked-ng/default.nix b/pkgs/applications/office/cutemarked-ng/default.nix
+diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+diff --git a/pkgs/applications/office/softmaker/softmaker_office.nix b/pkgs/applications/office/softmaker/softmaker_office.nix
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
+diff --git a/pkgs/applications/science/biology/mmseqs2/default.nix b/pkgs/applications/science/biology/mmseqs2/default.nix
+diff --git a/pkgs/applications/science/electronics/flatcam/default.nix b/pkgs/applications/science/electronics/flatcam/default.nix
+diff --git a/pkgs/applications/science/electronics/openroad/0001-Disable-failing-regression-tests.patch b/pkgs/applications/science/electronics/openroad/0001-Disable-failing-regression-tests.patch
+diff --git a/pkgs/applications/science/electronics/openroad/0002-Ignore-warning-on-stderr.patch b/pkgs/applications/science/electronics/openroad/0002-Ignore-warning-on-stderr.patch
+diff --git a/pkgs/applications/science/logic/clprover/clprover.nix b/pkgs/applications/science/logic/clprover/clprover.nix
+diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
+diff --git a/pkgs/applications/terminal-emulators/st/siduck76-st.nix b/pkgs/applications/terminal-emulators/st/siduck76-st.nix
+diff --git a/pkgs/applications/terminal-emulators/wezterm/Cargo.lock b/pkgs/applications/terminal-emulators/wezterm/Cargo.lock
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+diff --git a/pkgs/applications/version-management/git-credential-manager/deps.nix b/pkgs/applications/version-management/git-credential-manager/deps.nix
+diff --git a/pkgs/applications/version-management/git-workspace/default.nix b/pkgs/applications/version-management/git-workspace/default.nix
+diff --git a/pkgs/applications/version-management/vcprompt/default.nix b/pkgs/applications/version-management/vcprompt/default.nix
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+diff --git a/pkgs/applications/video/electronplayer/electronplayer.nix b/pkgs/applications/video/electronplayer/electronplayer.nix
+diff --git a/pkgs/applications/video/gyroflow/Cargo.lock b/pkgs/applications/video/gyroflow/Cargo.lock
+diff --git a/pkgs/applications/video/gyroflow/lens-profiles.nix b/pkgs/applications/video/gyroflow/lens-profiles.nix
+diff --git a/pkgs/applications/video/gyroflow/no-static-zlib.patch b/pkgs/applications/video/gyroflow/no-static-zlib.patch
+diff --git a/pkgs/applications/video/kodi/no-python-lib.patch b/pkgs/applications/video/kodi/no-python-lib.patch
+diff --git a/pkgs/applications/video/vokoscreen-ng/default.nix b/pkgs/applications/video/vokoscreen-ng/default.nix
+diff --git a/pkgs/applications/virtualization/crosvm/update.py b/pkgs/applications/virtualization/crosvm/update.py
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/no-legacy-xorg.patch b/pkgs/applications/virtualization/virtualbox/guest-additions/no-legacy-xorg.patch
+diff --git a/pkgs/build-support/replace-vars/default.nix b/pkgs/build-support/replace-vars/default.nix
+diff --git a/pkgs/build-support/rust/build-rust-package/patch-registry-deps/pkg-config b/pkgs/build-support/rust/build-rust-package/patch-registry-deps/pkg-config
+diff --git a/pkgs/build-support/rust/build-rust-package/sysroot/default.nix b/pkgs/build-support/rust/build-rust-package/sysroot/default.nix
+diff --git a/pkgs/build-support/rust/sysroot/Cargo.lock b/pkgs/build-support/rust/sysroot/Cargo.lock
+diff --git a/pkgs/build-support/rust/sysroot/cargo.py b/pkgs/build-support/rust/sysroot/cargo.py
+diff --git a/pkgs/build-support/rust/sysroot/src.nix b/pkgs/build-support/rust/sysroot/src.nix
+diff --git a/pkgs/build-support/rust/sysroot/update-lockfile.sh b/pkgs/build-support/rust/sysroot/update-lockfile.sh
+diff --git a/pkgs/build-support/testers/shellcheck/example.sh b/pkgs/build-support/testers/shellcheck/example.sh
+diff --git a/pkgs/by-name/ae/aegisub/000-remove-bundled-luajit.patch b/pkgs/by-name/ae/aegisub/000-remove-bundled-luajit.patch
+diff --git a/pkgs/by-name/al/alass/package.nix b/pkgs/by-name/al/alass/package.nix
+diff --git a/pkgs/by-name/al/alcom/deps.nix b/pkgs/by-name/al/alcom/deps.nix
+diff --git a/pkgs/by-name/al/alttpr-opentracker/deps.nix b/pkgs/by-name/al/alttpr-opentracker/deps.nix
+diff --git a/pkgs/by-name/al/alttpr-opentracker/remove-project.patch b/pkgs/by-name/al/alttpr-opentracker/remove-project.patch
+diff --git a/pkgs/by-name/al/alvr/Cargo.lock b/pkgs/by-name/al/alvr/Cargo.lock
+diff --git a/pkgs/by-name/am/am2rlauncher/deps.nix b/pkgs/by-name/am/am2rlauncher/deps.nix
+diff --git a/pkgs/by-name/an/ananicy-cpp/reliable-mounts-file.patch b/pkgs/by-name/an/ananicy-cpp/reliable-mounts-file.patch
+diff --git a/pkgs/by-name/ap/apple-sdk/common/rewrite-sdk-paths.nix b/pkgs/by-name/ap/apple-sdk/common/rewrite-sdk-paths.nix
+diff --git a/pkgs/by-name/as/asar/package.json b/pkgs/by-name/as/asar/package.json
+diff --git a/pkgs/by-name/as/async/package.nix b/pkgs/by-name/as/async/package.nix
+diff --git a/pkgs/by-name/at/attic-client/Cargo.lock b/pkgs/by-name/at/attic-client/Cargo.lock
+diff --git a/pkgs/by-name/au/autoadb/package.nix b/pkgs/by-name/au/autoadb/package.nix
+diff --git a/pkgs/by-name/av/avalonia/deps.nix b/pkgs/by-name/av/avalonia/deps.nix
+diff --git a/pkgs/by-name/az/azure-functions-core-tools/deps.nix b/pkgs/by-name/az/azure-functions-core-tools/deps.nix
+diff --git a/pkgs/by-name/be/beatsabermodmanager/deps.nix b/pkgs/by-name/be/beatsabermodmanager/deps.nix
+diff --git a/pkgs/by-name/be/beszel/0001-fix-build.patch b/pkgs/by-name/be/beszel/0001-fix-build.patch
+diff --git a/pkgs/by-name/bi/bicep/deps.nix b/pkgs/by-name/bi/bicep/deps.nix
+diff --git a/pkgs/by-name/bi/binwalk/Cargo.lock b/pkgs/by-name/bi/binwalk/Cargo.lock
+diff --git a/pkgs/by-name/bl/blendfarm/deps.nix b/pkgs/by-name/bl/blendfarm/deps.nix
+diff --git a/pkgs/by-name/bo/bolt/0001-skip-mkdir.patch b/pkgs/by-name/bo/bolt/0001-skip-mkdir.patch
+diff --git a/pkgs/by-name/bo/boogie/deps.nix b/pkgs/by-name/bo/boogie/deps.nix
+diff --git a/pkgs/by-name/ca/calculix/calculix.patch b/pkgs/by-name/ca/calculix/calculix.patch
+diff --git a/pkgs/by-name/ca/calculix/package.nix b/pkgs/by-name/ca/calculix/package.nix
+diff --git a/pkgs/by-name/ca/cargo-kcov/package.nix b/pkgs/by-name/ca/cargo-kcov/package.nix
+diff --git a/pkgs/by-name/ca/cargo-release/Cargo.lock b/pkgs/by-name/ca/cargo-release/Cargo.lock
+diff --git a/pkgs/by-name/ca/cargo-tauri/Cargo.lock b/pkgs/by-name/ca/cargo-tauri/Cargo.lock
+diff --git a/pkgs/by-name/ca/cavalier/deps.nix b/pkgs/by-name/ca/cavalier/deps.nix
+diff --git a/pkgs/by-name/cc/cctools/0003-Fix-utimensat-compatability-with-the-10.12-SDK.patch b/pkgs/by-name/cc/cctools/0003-Fix-utimensat-compatability-with-the-10.12-SDK.patch
+diff --git a/pkgs/by-name/cd/cdrkit/cdrkit-1.1.11-fno-common.patch b/pkgs/by-name/cd/cdrkit/cdrkit-1.1.11-fno-common.patch
+diff --git a/pkgs/by-name/cd/cdrkit/cdrkit-1.1.9-efi-boot.patch b/pkgs/by-name/cd/cdrkit/cdrkit-1.1.9-efi-boot.patch
+diff --git a/pkgs/by-name/cd/cdrkit/include-path.patch b/pkgs/by-name/cd/cdrkit/include-path.patch
+diff --git a/pkgs/by-name/ce/celeste64/deps.nix b/pkgs/by-name/ce/celeste64/deps.nix
+diff --git a/pkgs/by-name/ce/certdump/deps.nix b/pkgs/by-name/ce/certdump/deps.nix
+diff --git a/pkgs/by-name/cl/clash-verge-rev/Cargo-tauri.lock b/pkgs/by-name/cl/clash-verge-rev/Cargo-tauri.lock
+diff --git a/pkgs/by-name/cl/clipper2/0001-fix-pc-paths.patch b/pkgs/by-name/cl/clipper2/0001-fix-pc-paths.patch
+diff --git a/pkgs/by-name/cl/clps2c-compiler/deps.nix b/pkgs/by-name/cl/clps2c-compiler/deps.nix
+diff --git a/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff b/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
+diff --git a/pkgs/by-name/cr/createrepo_c/fix-bash-completion-path.patch b/pkgs/by-name/cr/createrepo_c/fix-bash-completion-path.patch
+diff --git a/pkgs/by-name/cr/createrepo_c/fix-python-install-path.patch b/pkgs/by-name/cr/createrepo_c/fix-python-install-path.patch
+diff --git a/pkgs/by-name/cr/cryptomator/string-template-removal-and-jdk23.patch b/pkgs/by-name/cr/cryptomator/string-template-removal-and-jdk23.patch
+diff --git a/pkgs/by-name/cu/curlMinimal/fix-netrc-regression-2.patch b/pkgs/by-name/cu/curlMinimal/fix-netrc-regression-2.patch
+diff --git a/pkgs/by-name/cu/curlMinimal/fix-netrc-regression.patch b/pkgs/by-name/cu/curlMinimal/fix-netrc-regression.patch
+diff --git a/pkgs/by-name/cv/cvs/CVE-2012-0804.patch b/pkgs/by-name/cv/cvs/CVE-2012-0804.patch
+diff --git a/pkgs/by-name/cv/cvs/CVE-2017-12836.patch b/pkgs/by-name/cv/cvs/CVE-2017-12836.patch
+diff --git a/pkgs/by-name/cy/cyclonedx-cli/deps.nix b/pkgs/by-name/cy/cyclonedx-cli/deps.nix
+diff --git a/pkgs/by-name/da/dafny/deps.nix b/pkgs/by-name/da/dafny/deps.nix
+diff --git a/pkgs/by-name/da/dante/dante-1.4.3-miniupnpc-2.2.8.patch b/pkgs/by-name/da/dante/dante-1.4.3-miniupnpc-2.2.8.patch
+diff --git a/pkgs/by-name/da/dash-mpd-cli/Cargo.lock b/pkgs/by-name/da/dash-mpd-cli/Cargo.lock
+diff --git a/pkgs/by-name/da/dave/go-modules.patch b/pkgs/by-name/da/dave/go-modules.patch
+diff --git a/pkgs/by-name/da/dave/package.nix b/pkgs/by-name/da/dave/package.nix
+diff --git a/pkgs/by-name/de/denaro/deps.nix b/pkgs/by-name/de/denaro/deps.nix
+diff --git a/pkgs/by-name/di/discordchatexporter-cli/deps.nix b/pkgs/by-name/di/discordchatexporter-cli/deps.nix
+diff --git a/pkgs/by-name/di/diskonaut/package.nix b/pkgs/by-name/di/diskonaut/package.nix
+diff --git a/pkgs/by-name/do/dotbot/0001-fix-build.patch b/pkgs/by-name/do/dotbot/0001-fix-build.patch
+diff --git a/pkgs/by-name/do/dotnet-outdated/deps.nix b/pkgs/by-name/do/dotnet-outdated/deps.nix
+diff --git a/pkgs/by-name/do/downonspot/Cargo.lock.patch b/pkgs/by-name/do/downonspot/Cargo.lock.patch
+diff --git a/pkgs/by-name/do/downonspot/package.nix b/pkgs/by-name/do/downonspot/package.nix
+diff --git a/pkgs/by-name/ds/dstat/fix_pluginpath.patch b/pkgs/by-name/ds/dstat/fix_pluginpath.patch
+diff --git a/pkgs/by-name/ds/dstat/package.nix b/pkgs/by-name/ds/dstat/package.nix
+diff --git a/pkgs/by-name/dw/dwfv/package.nix b/pkgs/by-name/dw/dwfv/package.nix
+diff --git a/pkgs/by-name/ea/easyeffects/0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch b/pkgs/by-name/ea/easyeffects/0001-Revert-Merge-pull-request-3340-from-violetmage-viole.patch
+diff --git a/pkgs/by-name/ew/eww/lockfile.patch b/pkgs/by-name/ew/eww/lockfile.patch
+diff --git a/pkgs/by-name/fa/famistudio/deps.nix b/pkgs/by-name/fa/famistudio/deps.nix
+diff --git a/pkgs/by-name/fa/famistudio/update.sh b/pkgs/by-name/fa/famistudio/update.sh
+diff --git a/pkgs/by-name/fi/firefoxpwa/Cargo.lock b/pkgs/by-name/fi/firefoxpwa/Cargo.lock
+diff --git a/pkgs/by-name/fl/flatpak/respect-xml-catalog-files-var.patch b/pkgs/by-name/fl/flatpak/respect-xml-catalog-files-var.patch
+diff --git a/pkgs/by-name/fo/formula/nuget.nix b/pkgs/by-name/fo/formula/nuget.nix
+diff --git a/pkgs/by-name/fo/fornalder/package.nix b/pkgs/by-name/fo/fornalder/package.nix
+diff --git a/pkgs/by-name/fr/fractal/Cargo.lock b/pkgs/by-name/fr/fractal/Cargo.lock
+diff --git a/pkgs/by-name/fs/fsautocomplete/deps.nix b/pkgs/by-name/fs/fsautocomplete/deps.nix
+diff --git a/pkgs/by-name/ft/ftjam/package.nix b/pkgs/by-name/ft/ftjam/package.nix
+diff --git a/pkgs/by-name/ga/galaxy-buds-client/deps.nix b/pkgs/by-name/ga/galaxy-buds-client/deps.nix
+diff --git a/pkgs/by-name/ga/garnet/deps.nix b/pkgs/by-name/ga/garnet/deps.nix
+diff --git a/pkgs/by-name/gd/gdome2/fno-common.patch b/pkgs/by-name/gd/gdome2/fno-common.patch
+diff --git a/pkgs/by-name/gd/gdome2/package.nix b/pkgs/by-name/gd/gdome2/package.nix
+diff --git a/pkgs/by-name/gd/gdome2/xml-document.patch b/pkgs/by-name/gd/gdome2/xml-document.patch
+diff --git a/pkgs/by-name/ge/genemichaels/Cargo.lock b/pkgs/by-name/ge/genemichaels/Cargo.lock
+diff --git a/pkgs/by-name/gh/gh-gei/deps.nix b/pkgs/by-name/gh/gh-gei/deps.nix
+diff --git a/pkgs/by-name/gi/git-codeowners/package.nix b/pkgs/by-name/gi/git-codeowners/package.nix
+diff --git a/pkgs/by-name/gi/gitbutler/Cargo.lock b/pkgs/by-name/gi/gitbutler/Cargo.lock
+diff --git a/pkgs/by-name/gi/github-runner/deps.nix b/pkgs/by-name/gi/github-runner/deps.nix
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon43/fix-paths.patch b/pkgs/by-name/gn/gnome-settings-daemon43/fix-paths.patch
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon43/package.nix b/pkgs/by-name/gn/gnome-settings-daemon43/package.nix
+diff --git a/pkgs/by-name/go/godot_4/deps.nix b/pkgs/by-name/go/godot_4/deps.nix
+diff --git a/pkgs/by-name/go/golem/Cargo.lock b/pkgs/by-name/go/golem/Cargo.lock
+diff --git a/pkgs/by-name/ha/hacksaw/package.nix b/pkgs/by-name/ha/hacksaw/package.nix
+diff --git a/pkgs/by-name/ha/halloy/Cargo.lock b/pkgs/by-name/ha/halloy/Cargo.lock
+diff --git a/pkgs/by-name/hd/hdf4/darwin-aarch64.patch b/pkgs/by-name/hd/hdf4/darwin-aarch64.patch
+diff --git a/pkgs/by-name/hi/higan/001-include-cmath.patch b/pkgs/by-name/hi/higan/001-include-cmath.patch
+diff --git a/pkgs/by-name/hi/higan/002-sips-to-png2icns.patch b/pkgs/by-name/hi/higan/002-sips-to-png2icns.patch
+diff --git a/pkgs/by-name/ho/homeassistant-satellite/package.nix b/pkgs/by-name/ho/homeassistant-satellite/package.nix
+diff --git a/pkgs/by-name/ho/homer/sass-embedded.patch b/pkgs/by-name/ho/homer/sass-embedded.patch
+diff --git a/pkgs/by-name/hp/hpp-fcl/package.nix b/pkgs/by-name/hp/hpp-fcl/package.nix
+diff --git a/pkgs/by-name/hy/hyprgui/package.nix b/pkgs/by-name/hy/hyprgui/package.nix
+diff --git a/pkgs/by-name/hy/hyprlauncher/package.nix b/pkgs/by-name/hy/hyprlauncher/package.nix
+diff --git a/pkgs/by-name/hy/hyprwall/package.nix b/pkgs/by-name/hy/hyprwall/package.nix
+diff --git a/pkgs/by-name/i3/i3nator/package.nix b/pkgs/by-name/i3/i3nator/package.nix
+diff --git a/pkgs/by-name/im/imewlconverter/deps.nix b/pkgs/by-name/im/imewlconverter/deps.nix
+diff --git a/pkgs/by-name/in/incus/1377-reverse.patch b/pkgs/by-name/in/incus/1377-reverse.patch
+diff --git a/pkgs/by-name/in/incus/update.py b/pkgs/by-name/in/incus/update.py
+diff --git a/pkgs/by-name/in/inklecate/deps.nix b/pkgs/by-name/in/inklecate/deps.nix
+diff --git a/pkgs/by-name/je/jellyfin/nuget-deps.nix b/pkgs/by-name/je/jellyfin/nuget-deps.nix
+diff --git a/pkgs/by-name/ju/juniper/deps.nix b/pkgs/by-name/ju/juniper/deps.nix
+diff --git a/pkgs/by-name/ka/kanidm/patches/oauth2-basic-secret-modify.patch b/pkgs/by-name/ka/kanidm/patches/oauth2-basic-secret-modify.patch
+diff --git a/pkgs/by-name/ka/kanidm/patches/recover-account.patch b/pkgs/by-name/ka/kanidm/patches/recover-account.patch
+diff --git a/pkgs/by-name/kn/knossosnet/deps.nix b/pkgs/by-name/kn/knossosnet/deps.nix
+diff --git a/pkgs/by-name/kn/knossosnet/targetframework.patch b/pkgs/by-name/kn/knossosnet/targetframework.patch
+diff --git a/pkgs/by-name/kr/kryptor/deps.nix b/pkgs/by-name/kr/kryptor/deps.nix
+diff --git a/pkgs/by-name/li/lib3mf/upgrade-to-cpp-14.patch b/pkgs/by-name/li/lib3mf/upgrade-to-cpp-14.patch
+diff --git a/pkgs/by-name/li/libation/deps.nix b/pkgs/by-name/li/libation/deps.nix
+diff --git a/pkgs/by-name/li/libdwg/package.nix b/pkgs/by-name/li/libdwg/package.nix
+diff --git a/pkgs/by-name/li/libnvidia-container/fix-library-resolving.patch b/pkgs/by-name/li/libnvidia-container/fix-library-resolving.patch
+diff --git a/pkgs/by-name/li/libnvidia-container/inline-c-struct.patch b/pkgs/by-name/li/libnvidia-container/inline-c-struct.patch
+diff --git a/pkgs/by-name/li/libosmo-sccp/package.nix b/pkgs/by-name/li/libosmo-sccp/package.nix
+diff --git a/pkgs/by-name/li/libpostal/0001-test-adding-header-to-fix-warning.patch b/pkgs/by-name/li/libpostal/0001-test-adding-header-to-fix-warning.patch
+diff --git a/pkgs/by-name/li/librist/darwin.patch b/pkgs/by-name/li/librist/darwin.patch
+diff --git a/pkgs/by-name/li/librist/musl.patch b/pkgs/by-name/li/librist/musl.patch
+diff --git a/pkgs/by-name/li/libtiff/headers.patch b/pkgs/by-name/li/libtiff/headers.patch
+diff --git a/pkgs/by-name/li/libvdpau/installdir.patch b/pkgs/by-name/li/libvdpau/installdir.patch
+diff --git a/pkgs/by-name/li/libviperfx/package.nix b/pkgs/by-name/li/libviperfx/package.nix
+diff --git a/pkgs/by-name/li/libxplayer-plparser/package.nix b/pkgs/by-name/li/libxplayer-plparser/package.nix
+diff --git a/pkgs/by-name/li/licensor/package.nix b/pkgs/by-name/li/licensor/package.nix
+diff --git a/pkgs/by-name/lo/loc/package.nix b/pkgs/by-name/lo/loc/package.nix
+diff --git a/pkgs/by-name/lo/loop/package.nix b/pkgs/by-name/lo/loop/package.nix
+diff --git a/pkgs/by-name/lu/lubelogger/deps.nix b/pkgs/by-name/lu/lubelogger/deps.nix
+diff --git a/pkgs/by-name/lu/lumafly/deps.nix b/pkgs/by-name/lu/lumafly/deps.nix
+diff --git a/pkgs/by-name/ma/manicode/package-lock.json b/pkgs/by-name/ma/manicode/package-lock.json
+diff --git a/pkgs/by-name/ma/manicode/package.nix b/pkgs/by-name/ma/manicode/package.nix
+diff --git a/pkgs/by-name/ma/manicode/update.sh b/pkgs/by-name/ma/manicode/update.sh
+diff --git a/pkgs/by-name/me/mergiraf/Cargo.lock b/pkgs/by-name/me/mergiraf/Cargo.lock
+diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/Cargo.lock b/pkgs/by-name/mo/modrinth-app-unwrapped/Cargo.lock
+diff --git a/pkgs/by-name/mp/mpack/CVE-2011-4919.patch b/pkgs/by-name/mp/mpack/CVE-2011-4919.patch
+diff --git a/pkgs/by-name/mp/mpack/build-fix.patch b/pkgs/by-name/mp/mpack/build-fix.patch
+diff --git a/pkgs/by-name/mq/mq-cli/package.nix b/pkgs/by-name/mq/mq-cli/package.nix
+diff --git a/pkgs/by-name/mq/mqttmultimeter/deps.nix b/pkgs/by-name/mq/mqttmultimeter/deps.nix
+diff --git a/pkgs/by-name/mr/mrkd/package.nix b/pkgs/by-name/mr/mrkd/package.nix
+diff --git a/pkgs/by-name/ms/msbuild/deps.nix b/pkgs/by-name/ms/msbuild/deps.nix
+diff --git a/pkgs/by-name/ms/msgraph-cli/deps.nix b/pkgs/by-name/ms/msgraph-cli/deps.nix
+diff --git a/pkgs/by-name/mu/mutter43/package.nix b/pkgs/by-name/mu/mutter43/package.nix
+diff --git a/pkgs/by-name/my/mycelium/Cargo.lock b/pkgs/by-name/my/mycelium/Cargo.lock
+diff --git a/pkgs/by-name/na/naps2/deps.nix b/pkgs/by-name/na/naps2/deps.nix
+diff --git a/pkgs/by-name/nb/nbxplorer/deps.nix b/pkgs/by-name/nb/nbxplorer/deps.nix
+diff --git a/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch b/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
+diff --git a/pkgs/by-name/ne/netcoredbg/deps.nix b/pkgs/by-name/ne/netcoredbg/deps.nix
+diff --git a/pkgs/by-name/ne/networkminer/deps.nix b/pkgs/by-name/ne/networkminer/deps.nix
+diff --git a/pkgs/by-name/ne/nexusmods-app/deps.nix b/pkgs/by-name/ne/nexusmods-app/deps.nix
+diff --git a/pkgs/by-name/ni/nim_lk/lock.json b/pkgs/by-name/ni/nim_lk/lock.json
+diff --git a/pkgs/by-name/ni/nimble/lock.json b/pkgs/by-name/ni/nimble/lock.json
+diff --git a/pkgs/by-name/ni/niri/Cargo.lock b/pkgs/by-name/ni/niri/Cargo.lock
+diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.sh b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.sh
+diff --git a/pkgs/by-name/ny/nym/Cargo.lock b/pkgs/by-name/ny/nym/Cargo.lock
+diff --git a/pkgs/by-name/ob/oboete/Cargo.lock b/pkgs/by-name/ob/oboete/Cargo.lock
+diff --git a/pkgs/by-name/ol/ollama/rocm.patch b/pkgs/by-name/ol/ollama/rocm.patch
+diff --git a/pkgs/by-name/om/omnisharp-roslyn/deps.nix b/pkgs/by-name/om/omnisharp-roslyn/deps.nix
+diff --git a/pkgs/by-name/op/opentabletdriver/deps.nix b/pkgs/by-name/op/opentabletdriver/deps.nix
+diff --git a/pkgs/by-name/op/openvpn3/0001-build-reduce-hardcode-in-asio_path.patch b/pkgs/by-name/op/openvpn3/0001-build-reduce-hardcode-in-asio_path.patch
+diff --git a/pkgs/by-name/op/openvpn3/0002-build-allow-installation-directories-customization.patch b/pkgs/by-name/op/openvpn3/0002-build-allow-installation-directories-customization.patch
+diff --git a/pkgs/by-name/os/oscavmgr/Cargo.lock b/pkgs/by-name/os/oscavmgr/Cargo.lock
+diff --git a/pkgs/by-name/os/osu-lazer/deps.nix b/pkgs/by-name/os/osu-lazer/deps.nix
+diff --git a/pkgs/by-name/pa/pablodraw/deps.nix b/pkgs/by-name/pa/pablodraw/deps.nix
+diff --git a/pkgs/by-name/pa/panopticon/package.nix b/pkgs/by-name/pa/panopticon/package.nix
+diff --git a/pkgs/by-name/pa/parabolic/deps.nix b/pkgs/by-name/pa/parabolic/deps.nix
+diff --git a/pkgs/by-name/pa/parabolic/update.sh b/pkgs/by-name/pa/parabolic/update.sh
+diff --git a/pkgs/by-name/pa/pax-rs/package.nix b/pkgs/by-name/pa/pax-rs/package.nix
+diff --git a/pkgs/by-name/pe/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch b/pkgs/by-name/pe/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
+diff --git a/pkgs/by-name/pe/persepolis/0004-Search-PATH-for-ffmpeg-on-darwin.patch b/pkgs/by-name/pe/persepolis/0004-Search-PATH-for-ffmpeg-on-darwin.patch
+diff --git a/pkgs/by-name/pi/pinta/deps.nix b/pkgs/by-name/pi/pinta/deps.nix
+diff --git a/pkgs/by-name/pi/pio/package.nix b/pkgs/by-name/pi/pio/package.nix
+diff --git a/pkgs/by-name/pi/pipeline/Cargo.lock b/pkgs/by-name/pi/pipeline/Cargo.lock
+diff --git a/pkgs/by-name/pi/pixi/Cargo.lock b/pkgs/by-name/pi/pixi/Cargo.lock
+diff --git a/pkgs/by-name/po/poac/package.nix b/pkgs/by-name/po/poac/package.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/default.nix b/pkgs/by-name/pr/pretix/plugins/default.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/pages.nix b/pkgs/by-name/pr/pretix/plugins/pages.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/passbook-openssl.patch b/pkgs/by-name/pr/pretix/plugins/passbook-openssl.patch
+diff --git a/pkgs/by-name/pr/pretix/plugins/passbook.nix b/pkgs/by-name/pr/pretix/plugins/passbook.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/reluctant-stripe.nix b/pkgs/by-name/pr/pretix/plugins/reluctant-stripe.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/stretchgoals.nix b/pkgs/by-name/pr/pretix/plugins/stretchgoals.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd.nix b/pkgs/by-name/pr/pretix/plugins/zugferd.nix
+diff --git a/pkgs/by-name/pr/prettierd/package.json b/pkgs/by-name/pr/prettierd/package.json
+diff --git a/pkgs/by-name/pr/prometheus-cpp/prometheus-cpp.pc.in b/pkgs/by-name/pr/prometheus-cpp/prometheus-cpp.pc.in
+diff --git a/pkgs/by-name/pr/proxmox-backup-client/0001-docs-Add-target-path-fixup-variable.patch b/pkgs/by-name/pr/proxmox-backup-client/0001-docs-Add-target-path-fixup-variable.patch
+diff --git a/pkgs/by-name/ps/ps3-disc-dumper/deps.nix b/pkgs/by-name/ps/ps3-disc-dumper/deps.nix
+diff --git a/pkgs/by-name/pu/pupdate/deps.nix b/pkgs/by-name/pu/pupdate/deps.nix
+diff --git a/pkgs/by-name/pu/purescm/.gitignore b/pkgs/by-name/pu/purescm/.gitignore
+diff --git a/pkgs/by-name/pu/purescm/package-lock.json b/pkgs/by-name/pu/purescm/package-lock.json
+diff --git a/pkgs/by-name/pu/purescm/package.json b/pkgs/by-name/pu/purescm/package.json
+diff --git a/pkgs/by-name/ra/rargs/package.nix b/pkgs/by-name/ra/rargs/package.nix
+diff --git a/pkgs/by-name/rc/rc-9front/path.patch b/pkgs/by-name/rc/rc-9front/path.patch
+diff --git a/pkgs/by-name/rc/rcodesign/disable-sign-for-notarization-test.patch b/pkgs/by-name/rc/rcodesign/disable-sign-for-notarization-test.patch
+diff --git a/pkgs/by-name/re/recyclarr/deps.nix b/pkgs/by-name/re/recyclarr/deps.nix
+diff --git a/pkgs/by-name/re/rerun/rust-version.patch b/pkgs/by-name/re/rerun/rust-version.patch
+diff --git a/pkgs/by-name/re/rerun/tests.patch b/pkgs/by-name/re/rerun/tests.patch
+diff --git a/pkgs/by-name/re/retrospy/deps.nix b/pkgs/by-name/re/retrospy/deps.nix
+diff --git a/pkgs/by-name/ri/river/update.nu b/pkgs/by-name/ri/river/update.nu
+diff --git a/pkgs/by-name/rn/rnix-hashes/package.nix b/pkgs/by-name/rn/rnix-hashes/package.nix
+diff --git a/pkgs/by-name/ro/roslyn-ls/deps.nix b/pkgs/by-name/ro/roslyn-ls/deps.nix
+diff --git a/pkgs/by-name/ro/roslyn/deps.nix b/pkgs/by-name/ro/roslyn/deps.nix
+diff --git a/pkgs/by-name/rt/rtfm/enable-write-permissions.patch b/pkgs/by-name/rt/rtfm/enable-write-permissions.patch
+diff --git a/pkgs/by-name/rt/rtfm/make.patch b/pkgs/by-name/rt/rtfm/make.patch
+diff --git a/pkgs/by-name/ru/ruffle/Cargo.lock b/pkgs/by-name/ru/ruffle/Cargo.lock
+diff --git a/pkgs/by-name/ru/rustfilt/package.nix b/pkgs/by-name/ru/rustfilt/package.nix
+diff --git a/pkgs/by-name/ry/rye/Cargo.lock b/pkgs/by-name/ry/rye/Cargo.lock
+diff --git a/pkgs/by-name/ry/ryujinx/deps.nix b/pkgs/by-name/ry/ryujinx/deps.nix
+diff --git a/pkgs/by-name/ry/ryujinx/updater.sh b/pkgs/by-name/ry/ryujinx/updater.sh
+diff --git a/pkgs/by-name/sc/scarab/deps.nix b/pkgs/by-name/sc/scarab/deps.nix
+diff --git a/pkgs/by-name/se/seq-cli/deps.nix b/pkgs/by-name/se/seq-cli/deps.nix
+diff --git a/pkgs/by-name/se/serial-unit-testing/package.nix b/pkgs/by-name/se/serial-unit-testing/package.nix
+diff --git a/pkgs/by-name/se/servo/Cargo.lock b/pkgs/by-name/se/servo/Cargo.lock
+diff --git a/pkgs/by-name/sh/shadps4/0001-Disable-update-checking.patch b/pkgs/by-name/sh/shadps4/0001-Disable-update-checking.patch
+diff --git a/pkgs/by-name/sh/shadps4/av_err2str_macro.patch b/pkgs/by-name/sh/shadps4/av_err2str_macro.patch
+diff --git a/pkgs/by-name/sh/shadps4/bloodborne.patch b/pkgs/by-name/sh/shadps4/bloodborne.patch
+diff --git a/pkgs/by-name/sh/shell-hist/package.nix b/pkgs/by-name/sh/shell-hist/package.nix
+diff --git a/pkgs/by-name/sh/shopify-cli/package-lock.json b/pkgs/by-name/sh/shopify-cli/package-lock.json
+diff --git a/pkgs/by-name/sh/shopify-cli/package.json b/pkgs/by-name/sh/shopify-cli/package.json
+diff --git a/pkgs/by-name/sk/skeditor/nuget-deps.nix b/pkgs/by-name/sk/skeditor/nuget-deps.nix
+diff --git a/pkgs/by-name/sl/slimerjs/package.nix b/pkgs/by-name/sl/slimerjs/package.nix
+diff --git a/pkgs/by-name/sl/slskd/deps.nix b/pkgs/by-name/sl/slskd/deps.nix
+diff --git a/pkgs/by-name/sm/smtp4dev/deps.nix b/pkgs/by-name/sm/smtp4dev/deps.nix
+diff --git a/pkgs/by-name/so/sonarr/deps.nix b/pkgs/by-name/so/sonarr/deps.nix
+diff --git a/pkgs/by-name/sp/splitcode/add-stdint.patch b/pkgs/by-name/sp/splitcode/add-stdint.patch
+diff --git a/pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch b/pkgs/by-name/sw/swayws/ws-update-Cargo-lock.patch
+diff --git a/pkgs/by-name/sw/swig3/package.nix b/pkgs/by-name/sw/swig3/package.nix
+diff --git a/pkgs/by-name/sy/syndicate_utils/lock.json b/pkgs/by-name/sy/syndicate_utils/lock.json
+diff --git a/pkgs/by-name/sy/syslinux/gcc10.patch b/pkgs/by-name/sy/syslinux/gcc10.patch
+diff --git a/pkgs/by-name/ta/tagger/deps.nix b/pkgs/by-name/ta/tagger/deps.nix
+diff --git a/pkgs/by-name/td/tdf/Cargo.lock b/pkgs/by-name/td/tdf/Cargo.lock
+diff --git a/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.nix b/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.nix
+diff --git a/pkgs/by-name/te/technitium-dns-server/nuget-deps.nix b/pkgs/by-name/te/technitium-dns-server/nuget-deps.nix
+diff --git a/pkgs/by-name/te/termplay/package.nix b/pkgs/by-name/te/termplay/package.nix
+diff --git a/pkgs/by-name/te/termshot/go-mod.patch b/pkgs/by-name/te/termshot/go-mod.patch
+diff --git a/pkgs/by-name/te/textpieces/Cargo.lock b/pkgs/by-name/te/textpieces/Cargo.lock
+diff --git a/pkgs/by-name/ti/tijolo/package.nix b/pkgs/by-name/ti/tijolo/package.nix
+diff --git a/pkgs/by-name/ti/tijolo/shards.nix b/pkgs/by-name/ti/tijolo/shards.nix
+diff --git a/pkgs/by-name/ti/timelens/package.nix b/pkgs/by-name/ti/timelens/package.nix
+diff --git a/pkgs/by-name/ti/titanium-alloy/package.nix b/pkgs/by-name/ti/titanium-alloy/package.nix
+diff --git a/pkgs/by-name/ti/titanium/package.nix b/pkgs/by-name/ti/titanium/package.nix
+diff --git a/pkgs/by-name/to/todiff/package.nix b/pkgs/by-name/to/todiff/package.nix
+diff --git a/pkgs/by-name/to/tone/nuget-deps.nix b/pkgs/by-name/to/tone/nuget-deps.nix
+diff --git a/pkgs/by-name/to/topiary/Cargo.lock b/pkgs/by-name/to/topiary/Cargo.lock
+diff --git a/pkgs/by-name/to/torrentstream/deps.nix b/pkgs/by-name/to/torrentstream/deps.nix
+diff --git a/pkgs/by-name/tr/tracy/0001-remove-unifiedtypeidentifiers-framework b/pkgs/by-name/tr/tracy/0001-remove-unifiedtypeidentifiers-framework
+diff --git a/pkgs/by-name/tr/treedome/Cargo.lock b/pkgs/by-name/tr/treedome/Cargo.lock
+diff --git a/pkgs/by-name/ty/typst-lsp/Cargo.lock b/pkgs/by-name/ty/typst-lsp/Cargo.lock
+diff --git a/pkgs/by-name/ty/typst-lsp/package.nix b/pkgs/by-name/ty/typst-lsp/package.nix
+diff --git a/pkgs/by-name/ui/uiua/update.sh b/pkgs/by-name/ui/uiua/update.sh
+diff --git a/pkgs/by-name/un/unl0kr/package.nix b/pkgs/by-name/un/unl0kr/package.nix
+diff --git a/pkgs/by-name/uq/uq/package.nix b/pkgs/by-name/uq/uq/package.nix
+diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
+diff --git a/pkgs/by-name/vi/viper4linux/package.nix b/pkgs/by-name/vi/viper4linux/package.nix
+diff --git a/pkgs/by-name/vi/vistafonts-chs/no-op.conf b/pkgs/by-name/vi/vistafonts-chs/no-op.conf
+diff --git a/pkgs/by-name/vi/vistafonts-chs/package.nix b/pkgs/by-name/vi/vistafonts-chs/package.nix
+diff --git a/pkgs/by-name/vi/vistafonts-cht/no-op.conf b/pkgs/by-name/vi/vistafonts-cht/no-op.conf
+diff --git a/pkgs/by-name/vi/vistafonts-cht/package.nix b/pkgs/by-name/vi/vistafonts-cht/package.nix
+diff --git a/pkgs/by-name/vi/vistafonts/no-op.conf b/pkgs/by-name/vi/vistafonts/no-op.conf
+diff --git a/pkgs/by-name/vi/vistafonts/package.nix b/pkgs/by-name/vi/vistafonts/package.nix
+diff --git a/pkgs/by-name/vo/void/package.nix b/pkgs/by-name/vo/void/package.nix
+diff --git a/pkgs/by-name/vr/vrcadvert/deps.nix b/pkgs/by-name/vr/vrcadvert/deps.nix
+diff --git a/pkgs/by-name/wa/wasabibackend/deps.nix b/pkgs/by-name/wa/wasabibackend/deps.nix
+diff --git a/pkgs/by-name/wa/wasm-bindgen-cli/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli/package.nix
+diff --git a/pkgs/by-name/we/webmetro/package.nix b/pkgs/by-name/we/webmetro/package.nix
+diff --git a/pkgs/by-name/wg/wg-bond/package.nix b/pkgs/by-name/wg/wg-bond/package.nix
+diff --git a/pkgs/by-name/wh/whatsapp-for-linux/package.nix b/pkgs/by-name/wh/whatsapp-for-linux/package.nix
+diff --git a/pkgs/by-name/wi/wiseunpacker/deps.nix b/pkgs/by-name/wi/wiseunpacker/deps.nix
+diff --git a/pkgs/by-name/ws/wslu/fix-desktop-item.patch b/pkgs/by-name/ws/wslu/fix-desktop-item.patch
+diff --git a/pkgs/by-name/ws/wstunnel/Cargo.lock b/pkgs/by-name/ws/wstunnel/Cargo.lock
+diff --git a/pkgs/by-name/xb/xboxdrv/fix-60-sec-delay.patch b/pkgs/by-name/xb/xboxdrv/fix-60-sec-delay.patch
+diff --git a/pkgs/by-name/xb/xboxdrv/package.nix b/pkgs/by-name/xb/xboxdrv/package.nix
+diff --git a/pkgs/by-name/xb/xboxdrv/scons-py3.patch b/pkgs/by-name/xb/xboxdrv/scons-py3.patch
+diff --git a/pkgs/by-name/xb/xboxdrv/scons-v4.2.0.patch b/pkgs/by-name/xb/xboxdrv/scons-v4.2.0.patch
+diff --git a/pkgs/by-name/xb/xboxdrv/xboxdrvctl-py3.patch b/pkgs/by-name/xb/xboxdrv/xboxdrvctl-py3.patch
+diff --git a/pkgs/by-name/xi/xivlauncher/deps.nix b/pkgs/by-name/xi/xivlauncher/deps.nix
+diff --git a/pkgs/by-name/xp/xplayer/package.nix b/pkgs/by-name/xp/xplayer/package.nix
+diff --git a/pkgs/by-name/xx/xxv/package.nix b/pkgs/by-name/xx/xxv/package.nix
+diff --git a/pkgs/by-name/ya/yafc-ce/deps.nix b/pkgs/by-name/ya/yafc-ce/deps.nix
+diff --git a/pkgs/by-name/ye/yesplaymusic/package.nix b/pkgs/by-name/ye/yesplaymusic/package.nix
+diff --git a/pkgs/by-name/ze/zed-editor/0002-disable-livekit-darwin.patch b/pkgs/by-name/ze/zed-editor/0002-disable-livekit-darwin.patch
+diff --git a/pkgs/by-name/zi/zip/buffer-overflow-on-utf8-rh-bug-2165653.patch b/pkgs/by-name/zi/zip/buffer-overflow-on-utf8-rh-bug-2165653.patch
+diff --git a/pkgs/by-name/zi/zip/fix-memset-detection.patch b/pkgs/by-name/zi/zip/fix-memset-detection.patch
+diff --git a/pkgs/data/fonts/ankacoder/condensed.nix b/pkgs/data/fonts/ankacoder/condensed.nix
+diff --git a/pkgs/data/fonts/ankacoder/default.nix b/pkgs/data/fonts/ankacoder/default.nix
+diff --git a/pkgs/data/fonts/arphic/default.nix b/pkgs/data/fonts/arphic/default.nix
+diff --git a/pkgs/data/fonts/catamaran/default.nix b/pkgs/data/fonts/catamaran/default.nix
+diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
+diff --git a/pkgs/data/fonts/fira-code/symbols.nix b/pkgs/data/fonts/fira-code/symbols.nix
+diff --git a/pkgs/data/fonts/hackgen/default.nix b/pkgs/data/fonts/hackgen/default.nix
+diff --git a/pkgs/data/fonts/hackgen/nerdfont.nix b/pkgs/data/fonts/hackgen/nerdfont.nix
+diff --git a/pkgs/data/fonts/inconsolata/default.nix b/pkgs/data/fonts/inconsolata/default.nix
+diff --git a/pkgs/data/fonts/inconsolata/lgc.nix b/pkgs/data/fonts/inconsolata/lgc.nix
+diff --git a/pkgs/data/fonts/input-fonts/default.nix b/pkgs/data/fonts/input-fonts/default.nix
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+diff --git a/pkgs/data/fonts/iosevka/update-bin.sh b/pkgs/data/fonts/iosevka/update-bin.sh
+diff --git a/pkgs/data/fonts/iosevka/variants.nix b/pkgs/data/fonts/iosevka/variants.nix
+diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
+diff --git a/pkgs/data/fonts/navilu/default.nix b/pkgs/data/fonts/navilu/default.nix
+diff --git a/pkgs/data/fonts/paratype-pt/mono.nix b/pkgs/data/fonts/paratype-pt/mono.nix
+diff --git a/pkgs/data/fonts/paratype-pt/sans.nix b/pkgs/data/fonts/paratype-pt/sans.nix
+diff --git a/pkgs/data/fonts/paratype-pt/serif.nix b/pkgs/data/fonts/paratype-pt/serif.nix
+diff --git a/pkgs/data/fonts/profont/default.nix b/pkgs/data/fonts/profont/default.nix
+diff --git a/pkgs/data/fonts/scheherazade/default.nix b/pkgs/data/fonts/scheherazade/default.nix
+diff --git a/pkgs/data/fonts/tai-languages/default.nix b/pkgs/data/fonts/tai-languages/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-album/default.nix b/pkgs/desktops/deepin/apps/deepin-album/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-camera/default.nix b/pkgs/desktops/deepin/apps/deepin-camera/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-camera/dont_use_libPath.diff b/pkgs/desktops/deepin/apps/deepin-camera/dont_use_libPath.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix b/pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-movie-reborn/dont_use_libPath.diff b/pkgs/desktops/deepin/apps/deepin-movie-reborn/dont_use_libPath.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix b/pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff b/pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix b/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff b/pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff
+diff --git a/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff b/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
+diff --git a/pkgs/desktops/deepin/library/deepin-ocr-plugin-manager/default.nix b/pkgs/desktops/deepin/library/deepin-ocr-plugin-manager/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtk6declarative/fix-build-on-qt-6.8.patch b/pkgs/desktops/deepin/library/dtk6declarative/fix-build-on-qt-6.8.patch
+diff --git a/pkgs/desktops/deepin/library/image-editor/default.nix b/pkgs/desktops/deepin/library/image-editor/default.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/tophat_at_fflewddur.github.io.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/tophat_at_fflewddur.github.io.patch
+diff --git a/pkgs/desktops/gnustep/back/default.nix b/pkgs/desktops/gnustep/back/default.nix
+diff --git a/pkgs/desktops/gnustep/base/default.nix b/pkgs/desktops/gnustep/base/default.nix
+diff --git a/pkgs/desktops/gnustep/base/fixup-paths.patch b/pkgs/desktops/gnustep/base/fixup-paths.patch
+diff --git a/pkgs/desktops/gnustep/default.nix b/pkgs/desktops/gnustep/default.nix
+diff --git a/pkgs/desktops/gnustep/gorm/default.nix b/pkgs/desktops/gnustep/gorm/default.nix
+diff --git a/pkgs/desktops/gnustep/gui/default.nix b/pkgs/desktops/gnustep/gui/default.nix
+diff --git a/pkgs/desktops/gnustep/gui/fixup-all.patch b/pkgs/desktops/gnustep/gui/fixup-all.patch
+diff --git a/pkgs/desktops/gnustep/gworkspace/default.nix b/pkgs/desktops/gnustep/gworkspace/default.nix
+diff --git a/pkgs/desktops/gnustep/libobjc2/default.nix b/pkgs/desktops/gnustep/libobjc2/default.nix
+diff --git a/pkgs/desktops/gnustep/make/GNUstep.conf b/pkgs/desktops/gnustep/make/GNUstep.conf
+diff --git a/pkgs/desktops/gnustep/make/default.nix b/pkgs/desktops/gnustep/make/default.nix
+diff --git a/pkgs/desktops/gnustep/make/fixup-paths.patch b/pkgs/desktops/gnustep/make/fixup-paths.patch
+diff --git a/pkgs/desktops/gnustep/make/setup-hook.sh b/pkgs/desktops/gnustep/make/setup-hook.sh
+diff --git a/pkgs/desktops/gnustep/projectcenter/default.nix b/pkgs/desktops/gnustep/projectcenter/default.nix
+diff --git a/pkgs/desktops/gnustep/systempreferences/default.nix b/pkgs/desktops/gnustep/systempreferences/default.nix
+diff --git a/pkgs/desktops/gnustep/wrapGNUstepAppsHook.nix b/pkgs/desktops/gnustep/wrapGNUstepAppsHook.nix
+diff --git a/pkgs/desktops/gnustep/wrapGNUstepAppsHook.sh b/pkgs/desktops/gnustep/wrapGNUstepAppsHook.sh
+diff --git a/pkgs/desktops/lomiri/services/telephony-service/default.nix b/pkgs/desktops/lomiri/services/telephony-service/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/gala-multitaskingview.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/gala-multitaskingview.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.appcenter.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.appcenter.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.calendar.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.calendar.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.files.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.files.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.mail.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.mail.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.music.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.music.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.photos.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.photos.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.settings.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.settings.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.tasks.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.tasks.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.videos.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.videos.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/org.gnome.Epiphany.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/org.gnome.Epiphany.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/overrides/plank-dockitems.gschema.override b/pkgs/desktops/pantheon/desktop/elementary-default-settings/overrides/plank-dockitems.gschema.override
+diff --git a/pkgs/desktops/pantheon/granite/7/default.nix b/pkgs/desktops/pantheon/granite/7/default.nix
+diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch b/pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch
+diff --git a/pkgs/development/compilers/dotnet/8/deps.nix b/pkgs/development/compilers/dotnet/8/deps.nix
+diff --git a/pkgs/development/compilers/dotnet/9/deps.nix b/pkgs/development/compilers/dotnet/9/deps.nix
+diff --git a/pkgs/development/compilers/fpc/libqt5pas.nix b/pkgs/development/compilers/fpc/libqt5pas.nix
+diff --git a/pkgs/development/compilers/ghc/9.4.5.nix b/pkgs/development/compilers/ghc/9.4.5.nix
+diff --git a/pkgs/development/compilers/ghc/9.4.6.nix b/pkgs/development/compilers/ghc/9.4.6.nix
+diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
+diff --git a/pkgs/development/compilers/heptagon/default.nix b/pkgs/development/compilers/heptagon/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/lldb/cpu_subtype_arm64e_replacement.patch b/pkgs/development/compilers/llvm/13/lldb/cpu_subtype_arm64e_replacement.patch
+diff --git a/pkgs/development/compilers/llvm/18/libcxx/0001-darwin-10.12-mbstate_t-fix.patch b/pkgs/development/compilers/llvm/18/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
+diff --git a/pkgs/development/compilers/llvm/common/clang/add-nostdlibinc-flag.patch b/pkgs/development/compilers/llvm/common/clang/add-nostdlibinc-flag.patch
+diff --git a/pkgs/development/compilers/rust/1_82.nix b/pkgs/development/compilers/rust/1_82.nix
+diff --git a/pkgs/development/compilers/zig/0.10/001-0.10-macho-fixes.patch b/pkgs/development/compilers/zig/0.10/001-0.10-macho-fixes.patch
+diff --git a/pkgs/development/compilers/zig/0.10/default.nix b/pkgs/development/compilers/zig/0.10/default.nix
+diff --git a/pkgs/development/compilers/zig/0.10/hook.nix b/pkgs/development/compilers/zig/0.10/hook.nix
+diff --git a/pkgs/development/compilers/zig/0.10/setup-hook.sh b/pkgs/development/compilers/zig/0.10/setup-hook.sh
+diff --git a/pkgs/development/compilers/zig/0.11/default.nix b/pkgs/development/compilers/zig/0.11/default.nix
+diff --git a/pkgs/development/compilers/zig/0.11/hook.nix b/pkgs/development/compilers/zig/0.11/hook.nix
+diff --git a/pkgs/development/compilers/zig/0.11/setup-hook.sh b/pkgs/development/compilers/zig/0.11/setup-hook.sh
+diff --git a/pkgs/development/compilers/zig/0.12/default.nix b/pkgs/development/compilers/zig/0.12/default.nix
+diff --git a/pkgs/development/compilers/zig/0.12/hook.nix b/pkgs/development/compilers/zig/0.12/hook.nix
+diff --git a/pkgs/development/compilers/zig/0.12/setup-hook.sh b/pkgs/development/compilers/zig/0.12/setup-hook.sh
+diff --git a/pkgs/development/compilers/zig/0.13/default.nix b/pkgs/development/compilers/zig/0.13/default.nix
+diff --git a/pkgs/development/compilers/zig/0.13/hook.nix b/pkgs/development/compilers/zig/0.13/hook.nix
+diff --git a/pkgs/development/compilers/zig/0.13/setup-hook.sh b/pkgs/development/compilers/zig/0.13/setup-hook.sh
+diff --git a/pkgs/development/compilers/zig/0.9/000-0.9-read-dynstr-at-rpath-offset.patch b/pkgs/development/compilers/zig/0.9/000-0.9-read-dynstr-at-rpath-offset.patch
+diff --git a/pkgs/development/compilers/zig/0.9/001-0.9-bump-macos-supported-version.patch b/pkgs/development/compilers/zig/0.9/001-0.9-bump-macos-supported-version.patch
+diff --git a/pkgs/development/compilers/zig/0.9/default.nix b/pkgs/development/compilers/zig/0.9/default.nix
+diff --git a/pkgs/development/compilers/zig/0.9/hook.nix b/pkgs/development/compilers/zig/0.9/hook.nix
+diff --git a/pkgs/development/compilers/zig/0.9/setup-hook.sh b/pkgs/development/compilers/zig/0.9/setup-hook.sh
+diff --git a/pkgs/development/compilers/zig/stdenv.nix b/pkgs/development/compilers/zig/stdenv.nix
+diff --git a/pkgs/development/cuda-modules/saxpy/CMakeLists.txt b/pkgs/development/cuda-modules/saxpy/CMakeLists.txt
+diff --git a/pkgs/development/cuda-modules/saxpy/saxpy.cu b/pkgs/development/cuda-modules/saxpy/saxpy.cu
+diff --git a/pkgs/development/embedded/bossa/arduino.nix b/pkgs/development/embedded/bossa/arduino.nix
+diff --git a/pkgs/development/embedded/bossa/bin2c.c b/pkgs/development/embedded/bossa/bin2c.c
+diff --git a/pkgs/development/embedded/bossa/default.nix b/pkgs/development/embedded/bossa/default.nix
+diff --git a/pkgs/development/embedded/elf2uf2-rs/default.nix b/pkgs/development/embedded/elf2uf2-rs/default.nix
+diff --git a/pkgs/development/gnuradio-modules/ais/default.nix b/pkgs/development/gnuradio-modules/ais/default.nix
+diff --git a/pkgs/development/gnuradio-modules/grnet/default.nix b/pkgs/development/gnuradio-modules/grnet/default.nix
+diff --git a/pkgs/development/gnuradio-modules/gsm/default.nix b/pkgs/development/gnuradio-modules/gsm/default.nix
+diff --git a/pkgs/development/gnuradio-modules/limesdr/default.nix b/pkgs/development/gnuradio-modules/limesdr/default.nix
+diff --git a/pkgs/development/gnuradio-modules/nacl/default.nix b/pkgs/development/gnuradio-modules/nacl/default.nix
+diff --git a/pkgs/development/gnuradio-modules/rds/default.nix b/pkgs/development/gnuradio-modules/rds/default.nix
+diff --git a/pkgs/development/interpreters/clisp/gnulib_aarch64.patch b/pkgs/development/interpreters/clisp/gnulib_aarch64.patch
+diff --git a/pkgs/development/interpreters/elixir/1.10.nix b/pkgs/development/interpreters/elixir/1.10.nix
+diff --git a/pkgs/development/interpreters/elixir/1.11.nix b/pkgs/development/interpreters/elixir/1.11.nix
+diff --git a/pkgs/development/interpreters/elixir/1.12.nix b/pkgs/development/interpreters/elixir/1.12.nix
+diff --git a/pkgs/development/interpreters/elixir/1.13.nix b/pkgs/development/interpreters/elixir/1.13.nix
+diff --git a/pkgs/development/interpreters/python/rustpython/Cargo.lock b/pkgs/development/interpreters/python/rustpython/Cargo.lock
+diff --git a/pkgs/development/interpreters/python/rustpython/default.nix b/pkgs/development/interpreters/python/rustpython/default.nix
+diff --git a/pkgs/development/interpreters/racket/force-cs-variant.patch b/pkgs/development/interpreters/racket/force-cs-variant.patch
+diff --git a/pkgs/development/interpreters/racket/force-remove-codesign-then-add.patch b/pkgs/development/interpreters/racket/force-remove-codesign-then-add.patch
+diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
+diff --git a/pkgs/development/libraries/CGAL/4.nix b/pkgs/development/libraries/CGAL/4.nix
+diff --git a/pkgs/development/libraries/boost/1.84.nix b/pkgs/development/libraries/boost/1.84.nix
+diff --git a/pkgs/development/libraries/boost/1.85.nix b/pkgs/development/libraries/boost/1.85.nix
+diff --git a/pkgs/development/libraries/botan/botan3-macos.patch b/pkgs/development/libraries/botan/botan3-macos.patch
+diff --git a/pkgs/development/libraries/geos/3.11.nix b/pkgs/development/libraries/geos/3.11.nix
+diff --git a/pkgs/development/libraries/glib/darwin-compilation.patch b/pkgs/development/libraries/glib/darwin-compilation.patch
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+diff --git a/pkgs/development/libraries/glib/elementary-terminal-support.patch b/pkgs/development/libraries/glib/elementary-terminal-support.patch
+diff --git a/pkgs/development/libraries/glib/gdb_script.patch b/pkgs/development/libraries/glib/gdb_script.patch
+diff --git a/pkgs/development/libraries/glib/glib-appinfo-watch.patch b/pkgs/development/libraries/glib/glib-appinfo-watch.patch
+diff --git a/pkgs/development/libraries/glib/gobject_init_on_demand.patch b/pkgs/development/libraries/glib/gobject_init_on_demand.patch
+diff --git a/pkgs/development/libraries/glib/quark_init_on_demand.patch b/pkgs/development/libraries/glib/quark_init_on_demand.patch
+diff --git a/pkgs/development/libraries/glib/schema-override-variable.patch b/pkgs/development/libraries/glib/schema-override-variable.patch
+diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
+diff --git a/pkgs/development/libraries/glib/split-dev-programs.patch b/pkgs/development/libraries/glib/split-dev-programs.patch
+diff --git a/pkgs/development/libraries/gmp/4.3.2.nix b/pkgs/development/libraries/gmp/4.3.2.nix
+diff --git a/pkgs/development/libraries/gmp/need-size-t.patch b/pkgs/development/libraries/gmp/need-size-t.patch
+diff --git a/pkgs/development/libraries/gpgme/python-310-312-remove-distutils.patch b/pkgs/development/libraries/gpgme/python-310-312-remove-distutils.patch
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+diff --git a/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch b/pkgs/development/libraries/grpc/dynamic-lookup-darwin.patch
+diff --git a/pkgs/development/libraries/gstreamer/rs/Cargo.lock b/pkgs/development/libraries/gstreamer/rs/Cargo.lock
+diff --git a/pkgs/development/libraries/gstreamer/viperfx/default.nix b/pkgs/development/libraries/gstreamer/viperfx/default.nix
+diff --git a/pkgs/development/libraries/isa-l/default.nix b/pkgs/development/libraries/isa-l/default.nix
+diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
+diff --git a/pkgs/development/libraries/libfreefare/default.nix b/pkgs/development/libraries/libfreefare/default.nix
+diff --git a/pkgs/development/libraries/libgcrypt/1.8.nix b/pkgs/development/libraries/libgcrypt/1.8.nix
+diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
+diff --git a/pkgs/development/libraries/libjodycode/default.nix b/pkgs/development/libraries/libjodycode/default.nix
+diff --git a/pkgs/development/libraries/libmongocrypt/default.nix b/pkgs/development/libraries/libmongocrypt/default.nix
+diff --git a/pkgs/development/libraries/memstream/default.nix b/pkgs/development/libraries/memstream/default.nix
+diff --git a/pkgs/development/libraries/memstream/setup-hook.sh b/pkgs/development/libraries/memstream/setup-hook.sh
+diff --git a/pkgs/development/libraries/mesa/darwin-build-fix.patch b/pkgs/development/libraries/mesa/darwin-build-fix.patch
+diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
+diff --git a/pkgs/development/libraries/opencolorio/broken-cmake-zlib-version.patch b/pkgs/development/libraries/opencolorio/broken-cmake-zlib-version.patch
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
+diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+diff --git a/pkgs/development/libraries/qt-6/modules/qttools.nix b/pkgs/development/libraries/qt-6/modules/qttools.nix
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+diff --git a/pkgs/development/libraries/qt-6/patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch b/pkgs/development/libraries/qt-6/patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0001-qtdeclarative-disable-qml-disk-cache.patch b/pkgs/development/libraries/qt-6/patches/0001-qtdeclarative-disable-qml-disk-cache.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0002-qtdeclarative-also-use-versioned-qml-paths.patch b/pkgs/development/libraries/qt-6/patches/0002-qtdeclarative-also-use-versioned-qml-paths.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch b/pkgs/development/libraries/qt-6/patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0004-qtbase-qt-cmake-always-use-cmake-from-path.patch b/pkgs/development/libraries/qt-6/patches/0004-qtbase-qt-cmake-always-use-cmake-from-path.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0005-qtbase-find-tools-in-PATH.patch b/pkgs/development/libraries/qt-6/patches/0005-qtbase-find-tools-in-PATH.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0006-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch b/pkgs/development/libraries/qt-6/patches/0006-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0007-qtbase-allow-translations-outside-prefix.patch b/pkgs/development/libraries/qt-6/patches/0007-qtbase-allow-translations-outside-prefix.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0008-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch b/pkgs/development/libraries/qt-6/patches/0008-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0009-qtbase-check-in-the-QML-folder-of-this-library-does-.patch b/pkgs/development/libraries/qt-6/patches/0009-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/0010-qtbase-derive-plugin-load-path-from-PATH.patch b/pkgs/development/libraries/qt-6/patches/0010-qtbase-derive-plugin-load-path-from-PATH.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/fix-qtgui-include-incorrect-case.patch b/pkgs/development/libraries/qt-6/patches/fix-qtgui-include-incorrect-case.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/qtmultimedia-windows-no-uppercase-libs.patch b/pkgs/development/libraries/qt-6/patches/qtmultimedia-windows-no-uppercase-libs.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/qtmultimedia-windows-resolve-function-name.patch b/pkgs/development/libraries/qt-6/patches/qtmultimedia-windows-resolve-function-name.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/qttools-paths.patch b/pkgs/development/libraries/qt-6/patches/qttools-paths.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/qtwebengine-link-pulseaudio.patch b/pkgs/development/libraries/qt-6/patches/qtwebengine-link-pulseaudio.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/qtwebengine-locales-path.patch b/pkgs/development/libraries/qt-6/patches/qtwebengine-locales-path.patch
+diff --git a/pkgs/development/libraries/qt-6/patches/qtwebengine-xkb-includes.patch b/pkgs/development/libraries/qt-6/patches/qtwebengine-xkb-includes.patch
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+diff --git a/pkgs/development/libraries/tbb/2021_5.nix b/pkgs/development/libraries/tbb/2021_5.nix
+diff --git a/pkgs/development/libraries/tbb/gcc13-fixes-2021.5.0.patch b/pkgs/development/libraries/tbb/gcc13-fixes-2021.5.0.patch
+diff --git a/pkgs/development/libraries/v8/darwin.patch b/pkgs/development/libraries/v8/darwin.patch
+diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
+diff --git a/pkgs/development/libraries/v8/update.sh b/pkgs/development/libraries/v8/update.sh
+diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
+diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
+diff --git a/pkgs/development/libraries/wxsqliteplus/default.nix b/pkgs/development/libraries/wxsqliteplus/default.nix
+diff --git a/pkgs/development/libraries/wxwidgets/patches/0001-fix-assertion-using-hide-in-destroy.patch b/pkgs/development/libraries/wxwidgets/patches/0001-fix-assertion-using-hide-in-destroy.patch
+diff --git a/pkgs/development/libraries/wxwidgets/wxGTK31.nix b/pkgs/development/libraries/wxwidgets/wxGTK31.nix
+diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+diff --git a/pkgs/development/mobile/titaniumenv/build-app.nix b/pkgs/development/mobile/titaniumenv/build-app.nix
+diff --git a/pkgs/development/mobile/titaniumenv/default.nix b/pkgs/development/mobile/titaniumenv/default.nix
+diff --git a/pkgs/development/mobile/titaniumenv/titaniumsdk-8.2.nix b/pkgs/development/mobile/titaniumenv/titaniumsdk-8.2.nix
+diff --git a/pkgs/development/mobile/titaniumenv/titaniumsdk-8.3.nix b/pkgs/development/mobile/titaniumenv/titaniumsdk-8.3.nix
+diff --git a/pkgs/development/ocaml-modules/hacl-star/aligned-alloc.patch b/pkgs/development/ocaml-modules/hacl-star/aligned-alloc.patch
+diff --git a/pkgs/development/php-packages/datadog_trace/Cargo.lock b/pkgs/development/php-packages/datadog_trace/Cargo.lock
+diff --git a/pkgs/development/php-packages/php-codesniffer/composer.lock b/pkgs/development/php-packages/php-codesniffer/composer.lock
+diff --git a/pkgs/development/python-modules/3to2/default.nix b/pkgs/development/python-modules/3to2/default.nix
+diff --git a/pkgs/development/python-modules/aeppl/default.nix b/pkgs/development/python-modules/aeppl/default.nix
+diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
+diff --git a/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix b/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
+diff --git a/pkgs/development/python-modules/aiolivisi/default.nix b/pkgs/development/python-modules/aiolivisi/default.nix
+diff --git a/pkgs/development/python-modules/amiibo-py/default.nix b/pkgs/development/python-modules/amiibo-py/default.nix
+diff --git a/pkgs/development/python-modules/bugz/default.nix b/pkgs/development/python-modules/bugz/default.nix
+diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
+diff --git a/pkgs/development/python-modules/cffi/clang-pointer-substraction-warning.diff b/pkgs/development/python-modules/cffi/clang-pointer-substraction-warning.diff
+diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
+diff --git a/pkgs/development/python-modules/clr-loader/deps.nix b/pkgs/development/python-modules/clr-loader/deps.nix
+diff --git a/pkgs/development/python-modules/compiledb/default.nix b/pkgs/development/python-modules/compiledb/default.nix
+diff --git a/pkgs/development/python-modules/connexion/0001-Part-of-1992.patch b/pkgs/development/python-modules/connexion/0001-Part-of-1992.patch
+diff --git a/pkgs/development/python-modules/criticality-score/default.nix b/pkgs/development/python-modules/criticality-score/default.nix
+diff --git a/pkgs/development/python-modules/dash-renderer/default.nix b/pkgs/development/python-modules/dash-renderer/default.nix
+diff --git a/pkgs/development/python-modules/dbt-common/protobuf_5.patch b/pkgs/development/python-modules/dbt-common/protobuf_5.patch
+diff --git a/pkgs/development/python-modules/debian/default.nix b/pkgs/development/python-modules/debian/default.nix
+diff --git a/pkgs/development/python-modules/diagrams/build_poetry.patch b/pkgs/development/python-modules/diagrams/build_poetry.patch
+diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
+diff --git a/pkgs/development/python-modules/django-q/pep-621.patch b/pkgs/development/python-modules/django-q/pep-621.patch
+diff --git a/pkgs/development/python-modules/dugong/default.nix b/pkgs/development/python-modules/dugong/default.nix
+diff --git a/pkgs/development/python-modules/flask-common/default.nix b/pkgs/development/python-modules/flask-common/default.nix
+diff --git a/pkgs/development/python-modules/flask-sockets/default.nix b/pkgs/development/python-modules/flask-sockets/default.nix
+diff --git a/pkgs/development/python-modules/flet-core/default.nix b/pkgs/development/python-modules/flet-core/default.nix
+diff --git a/pkgs/development/python-modules/flet-runtime/_setup_runtime.py b/pkgs/development/python-modules/flet-runtime/_setup_runtime.py
+diff --git a/pkgs/development/python-modules/flet-runtime/default.nix b/pkgs/development/python-modules/flet-runtime/default.nix
+diff --git a/pkgs/development/python-modules/flit/python314-compat.patch b/pkgs/development/python-modules/flit/python314-compat.patch
+diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
+diff --git a/pkgs/development/python-modules/hydra-check/default.nix b/pkgs/development/python-modules/hydra-check/default.nix
+diff --git a/pkgs/development/python-modules/jaeger-client/default.nix b/pkgs/development/python-modules/jaeger-client/default.nix
+diff --git a/pkgs/development/python-modules/keras-applications/default.nix b/pkgs/development/python-modules/keras-applications/default.nix
+diff --git a/pkgs/development/python-modules/keras-preprocessing/default.nix b/pkgs/development/python-modules/keras-preprocessing/default.nix
+diff --git a/pkgs/development/python-modules/keyring_24/default.nix b/pkgs/development/python-modules/keyring_24/default.nix
+diff --git a/pkgs/development/python-modules/langchain-standard-tests/default.nix b/pkgs/development/python-modules/langchain-standard-tests/default.nix
+diff --git a/pkgs/development/python-modules/lazr/config.nix b/pkgs/development/python-modules/lazr/config.nix
+diff --git a/pkgs/development/python-modules/lazr/delegates.nix b/pkgs/development/python-modules/lazr/delegates.nix
+diff --git a/pkgs/development/python-modules/matrix-api-async/default.nix b/pkgs/development/python-modules/matrix-api-async/default.nix
+diff --git a/pkgs/development/python-modules/niko-home-control/default.nix b/pkgs/development/python-modules/niko-home-control/default.nix
+diff --git a/pkgs/development/python-modules/opentracing/default.nix b/pkgs/development/python-modules/opentracing/default.nix
+diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+diff --git a/pkgs/development/python-modules/prompt-toolkit/1.nix b/pkgs/development/python-modules/prompt-toolkit/1.nix
+diff --git a/pkgs/development/python-modules/pydicom/pillow-10.1.0-compat.patch b/pkgs/development/python-modules/pydicom/pillow-10.1.0-compat.patch
+diff --git a/pkgs/development/python-modules/pynvml/0001-locate-libnvidia-ml.so.1-on-NixOS.patch b/pkgs/development/python-modules/pynvml/0001-locate-libnvidia-ml.so.1-on-NixOS.patch
+diff --git a/pkgs/development/python-modules/pythonnet/deps.nix b/pkgs/development/python-modules/pythonnet/deps.nix
+diff --git a/pkgs/development/python-modules/qmk-dotty-dict/default.nix b/pkgs/development/python-modules/qmk-dotty-dict/default.nix
+diff --git a/pkgs/development/python-modules/rising/default.nix b/pkgs/development/python-modules/rising/default.nix
+diff --git a/pkgs/development/python-modules/tensorflow/com_google_absl_fix_macos.patch b/pkgs/development/python-modules/tensorflow/com_google_absl_fix_macos.patch
+diff --git a/pkgs/development/python-modules/torch/pthreadpool-disable-gcd.diff b/pkgs/development/python-modules/torch/pthreadpool-disable-gcd.diff
+diff --git a/pkgs/development/python-modules/tornado/4.nix b/pkgs/development/python-modules/tornado/4.nix
+diff --git a/pkgs/development/python-modules/tornado/5.nix b/pkgs/development/python-modules/tornado/5.nix
+diff --git a/pkgs/development/python-modules/translation-finder/fix_tests.patch b/pkgs/development/python-modules/translation-finder/fix_tests.patch
+diff --git a/pkgs/development/python-modules/vllm/0001-setup.py-don-t-ask-for-hipcc-version.patch b/pkgs/development/python-modules/vllm/0001-setup.py-don-t-ask-for-hipcc-version.patch
+diff --git a/pkgs/development/python-modules/waitress-django/setup.py b/pkgs/development/python-modules/waitress-django/setup.py
+diff --git a/pkgs/development/python-modules/yahooweather/default.nix b/pkgs/development/python-modules/yahooweather/default.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel b/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test-MODULE.bazel.lock
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/cpp-test.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/java-test.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/java-test.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.MODULE.bazel.lock
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/strict_proto_deps.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/strict_proto_deps.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/trim-last-argument-to-gcc-if-empty.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/trim-last-argument-to-gcc-if-empty.patch
+diff --git a/pkgs/development/tools/build-managers/buck2/default.nix b/pkgs/development/tools/build-managers/buck2/default.nix
+diff --git a/pkgs/development/tools/build-managers/buck2/hashes.json b/pkgs/development/tools/build-managers/buck2/hashes.json
+diff --git a/pkgs/development/tools/build-managers/buck2/update.sh b/pkgs/development/tools/build-managers/buck2/update.sh
+diff --git a/pkgs/development/tools/build-managers/gradle/update.sh b/pkgs/development/tools/build-managers/gradle/update.sh
+diff --git a/pkgs/development/tools/click/dbus-test-runner.patch b/pkgs/development/tools/click/dbus-test-runner.patch
+diff --git a/pkgs/development/tools/click/default.nix b/pkgs/development/tools/click/default.nix
+diff --git a/pkgs/development/tools/cocogitto/default.nix b/pkgs/development/tools/cocogitto/default.nix
+diff --git a/pkgs/development/tools/database/prisma-engines/Cargo.lock b/pkgs/development/tools/database/prisma-engines/Cargo.lock
+diff --git a/pkgs/development/tools/electron/disable-screen-ai.patch b/pkgs/development/tools/electron/disable-screen-ai.patch
+diff --git a/pkgs/development/tools/godot/3/mono/deps.nix b/pkgs/development/tools/godot/3/mono/deps.nix
+diff --git a/pkgs/development/tools/ilspycmd/deps.nix b/pkgs/development/tools/ilspycmd/deps.nix
+diff --git a/pkgs/development/tools/marksman/deps.nix b/pkgs/development/tools/marksman/deps.nix
+diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
+diff --git a/pkgs/development/tools/parsing/tree-sitter/fix-paths.patch b/pkgs/development/tools/parsing/tree-sitter/fix-paths.patch
+diff --git a/pkgs/development/tools/rebazel/default.nix b/pkgs/development/tools/rebazel/default.nix
+diff --git a/pkgs/development/tools/reno/default.nix b/pkgs/development/tools/reno/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-asm/default.nix b/pkgs/development/tools/rust/cargo-asm/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-inspect/default.nix b/pkgs/development/tools/rust/cargo-inspect/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-msrv/default.nix b/pkgs/development/tools/rust/cargo-msrv/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-outdated/time.patch b/pkgs/development/tools/rust/cargo-outdated/time.patch
+diff --git a/pkgs/development/tools/rust/cargo-web/default.nix b/pkgs/development/tools/rust/cargo-web/default.nix
+diff --git a/pkgs/development/tools/yarn-berry/default.nix b/pkgs/development/tools/yarn-berry/default.nix
+diff --git a/pkgs/development/tools/yarn-berry/update.sh b/pkgs/development/tools/yarn-berry/update.sh
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_bin.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_bin.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_yarn_lock.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_yarn_lock.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/nix/expectShFunctions.sh b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/nix/expectShFunctions.sh
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.nix
+diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+diff --git a/pkgs/development/web/netlify-cli/test.nix b/pkgs/development/web/netlify-cli/test.nix
+diff --git a/pkgs/games/0ad/spidermonkey-cargo-toml.patch b/pkgs/games/0ad/spidermonkey-cargo-toml.patch
+diff --git a/pkgs/games/anki/Cargo.lock b/pkgs/games/anki/Cargo.lock
+diff --git a/pkgs/games/anki/patches/Cargo.lock-update-time-for-rust-1.80.patch b/pkgs/games/anki/patches/Cargo.lock-update-time-for-rust-1.80.patch
+diff --git a/pkgs/games/cataclysm-dda/glibc-2.39.diff b/pkgs/games/cataclysm-dda/glibc-2.39.diff
+diff --git a/pkgs/games/ja2-stracciatella/default.nix b/pkgs/games/ja2-stracciatella/default.nix
+diff --git a/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch b/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch
+diff --git a/pkgs/games/manaplus/default.nix b/pkgs/games/manaplus/default.nix
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+diff --git a/pkgs/games/openra/engines/devtest/deps.nix b/pkgs/games/openra/engines/devtest/deps.nix
+diff --git a/pkgs/games/openra/engines/release/deps.nix b/pkgs/games/openra/engines/release/deps.nix
+diff --git a/pkgs/games/sm64ex/coop.nix b/pkgs/games/sm64ex/coop.nix
+diff --git a/pkgs/games/sm64ex/default.nix b/pkgs/games/sm64ex/default.nix
+diff --git a/pkgs/games/sm64ex/generic.nix b/pkgs/games/sm64ex/generic.nix
+diff --git a/pkgs/games/sm64ex/sm64ex.nix b/pkgs/games/sm64ex/sm64ex.nix
+diff --git a/pkgs/games/space-station-14-launcher/deps.nix b/pkgs/games/space-station-14-launcher/deps.nix
+diff --git a/pkgs/kde/gear/akonadi-notes/default.nix b/pkgs/kde/gear/akonadi-notes/default.nix
+diff --git a/pkgs/kde/misc/calligra/default.nix b/pkgs/kde/misc/calligra/default.nix
+diff --git a/pkgs/kde/misc/kunifiedpush/default.nix b/pkgs/kde/misc/kunifiedpush/default.nix
+diff --git a/pkgs/misc/drivers/epsonscan2/build.patch b/pkgs/misc/drivers/epsonscan2/build.patch
+diff --git a/pkgs/misc/drivers/epsonscan2/default.nix b/pkgs/misc/drivers/epsonscan2/default.nix
+diff --git a/pkgs/misc/urbit/default.nix b/pkgs/misc/urbit/default.nix
+diff --git a/pkgs/misc/urbit/update-bin.sh b/pkgs/misc/urbit/update-bin.sh
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.options b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.options
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/patches/0001-Fall-back-to-task_read_pid-on-older-systems.patch b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/patches/0001-Fall-back-to-task_read_pid-on-older-systems.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0003-Add-implementations-of-missing-APIs-for-older-SDKs.patch b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0003-Add-implementations-of-missing-APIs-for-older-SDKs.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/mail_cmds/patches/0003-Add-implementations-of-missing-APIs-for-older-SDKs.patch b/pkgs/os-specific/darwin/apple-source-releases/mail_cmds/patches/0003-Add-implementations-of-missing-APIs-for-older-SDKs.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/0001-Add-availability-checks-to-vm_purgeable_stat.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/patches/0001-Use-availability-check-for-__collate_lookup_l.patch b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/patches/0001-Use-availability-check-for-__collate_lookup_l.patch
+diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
+diff --git a/pkgs/os-specific/linux/anbox/0001-NixOS-Use-anbox-from-PATH-in-desktop-files.patch b/pkgs/os-specific/linux/anbox/0001-NixOS-Use-anbox-from-PATH-in-desktop-files.patch
+diff --git a/pkgs/os-specific/linux/anbox/0002-NixOS-Build-android-emugl-with-cpp-14.patch b/pkgs/os-specific/linux/anbox/0002-NixOS-Build-android-emugl-with-cpp-14.patch
+diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
+diff --git a/pkgs/os-specific/linux/anbox/postmarketos-image.nix b/pkgs/os-specific/linux/anbox/postmarketos-image.nix
+diff --git a/pkgs/os-specific/linux/ch9344/fix-incompatible-pointer-types.patch b/pkgs/os-specific/linux/ch9344/fix-incompatible-pointer-types.patch
+diff --git a/pkgs/os-specific/linux/systemd/0018-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch b/pkgs/os-specific/linux/systemd/0018-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+diff --git a/pkgs/os-specific/linux/xpadneo/xpadneo-0.9.6-kernel-6.12.patch b/pkgs/os-specific/linux/xpadneo/xpadneo-0.9.6-kernel-6.12.patch
+diff --git a/pkgs/os-specific/linux/zfs/2_1.nix b/pkgs/os-specific/linux/zfs/2_1.nix
+diff --git a/pkgs/servers/foundationdb/patches/don-t-run-tests-requiring-doctest.patch b/pkgs/servers/foundationdb/patches/don-t-run-tests-requiring-doctest.patch
+diff --git a/pkgs/servers/foundationdb/patches/fix-open-with-O_CREAT.patch b/pkgs/servers/foundationdb/patches/fix-open-with-O_CREAT.patch
+diff --git a/pkgs/servers/home-assistant/custom-components/mass/package.nix b/pkgs/servers/home-assistant/custom-components/mass/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/decluttering-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/decluttering-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/hourly-weather/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/lg-webos-remote-control/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/lg-webos-remote-control/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/light-entity-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/rmv-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/rmv-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/template-entity-row/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/template-entity-row/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/vacuum-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/vacuum-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/valetudo-map-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/valetudo-map-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix
+diff --git a/pkgs/servers/jackett/deps.nix b/pkgs/servers/jackett/deps.nix
+diff --git a/pkgs/servers/jellyseerr/default.nix b/pkgs/servers/jellyseerr/default.nix
+diff --git a/pkgs/servers/jellyseerr/package.json b/pkgs/servers/jellyseerr/package.json
+diff --git a/pkgs/servers/jellyseerr/update.sh b/pkgs/servers/jellyseerr/update.sh
+diff --git a/pkgs/servers/monitoring/openobserve/Cargo.lock b/pkgs/servers/monitoring/openobserve/Cargo.lock
+diff --git a/pkgs/servers/monitoring/openobserve/build.rs.patch b/pkgs/servers/monitoring/openobserve/build.rs.patch
+diff --git a/pkgs/servers/monitoring/openobserve/default.nix b/pkgs/servers/monitoring/openobserve/default.nix
+diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
+diff --git a/pkgs/servers/nosql/eventstore/deps.nix b/pkgs/servers/nosql/eventstore/deps.nix
+diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
+diff --git a/pkgs/servers/prowlarr/update.sh b/pkgs/servers/prowlarr/update.sh
+diff --git a/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix b/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
+diff --git a/pkgs/servers/sunshine/0001-fix-upnp-support-newer-miniupnpc-library-2782.patch b/pkgs/servers/sunshine/0001-fix-upnp-support-newer-miniupnpc-library-2782.patch
+diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
+diff --git a/pkgs/servers/sunshine/package-lock.json b/pkgs/servers/sunshine/package-lock.json
+diff --git a/pkgs/servers/sunshine/updater.sh b/pkgs/servers/sunshine/updater.sh
+diff --git a/pkgs/servers/web-apps/kavita/nuget-deps.nix b/pkgs/servers/web-apps/kavita/nuget-deps.nix
+diff --git a/pkgs/servers/web-apps/livebook/default.nix b/pkgs/servers/web-apps/livebook/default.nix
+diff --git a/pkgs/servers/web-apps/matomo/bootstrap.php b/pkgs/servers/web-apps/matomo/bootstrap.php
+diff --git a/pkgs/servers/web-apps/matomo/change-path-geoip2-4.x.patch b/pkgs/servers/web-apps/matomo/change-path-geoip2-4.x.patch
+diff --git a/pkgs/servers/web-apps/matomo/change-path-geoip2-5.x.patch b/pkgs/servers/web-apps/matomo/change-path-geoip2-5.x.patch
+diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+diff --git a/pkgs/servers/web-apps/matomo/make-localhost-default-database-host.patch b/pkgs/servers/web-apps/matomo/make-localhost-default-database-host.patch
+diff --git a/pkgs/servers/x11/xorg/use_crocus_and_iris.patch b/pkgs/servers/x11/xorg/use_crocus_and_iris.patch
+diff --git a/pkgs/test/dotnet/project-references/nuget-deps.nix b/pkgs/test/dotnet/project-references/nuget-deps.nix
+diff --git a/pkgs/test/dotnet/structured-attrs/nuget-deps.nix b/pkgs/test/dotnet/structured-attrs/nuget-deps.nix
+diff --git a/pkgs/test/dotnet/use-dotnet-from-env/nuget-deps.nix b/pkgs/test/dotnet/use-dotnet-from-env/nuget-deps.nix
+diff --git a/pkgs/test/haskell/cabalSdist/local/generated.nix b/pkgs/test/haskell/cabalSdist/local/generated.nix
+diff --git a/pkgs/test/haskell/setBuildTarget/Bar.hs b/pkgs/test/haskell/setBuildTarget/Bar.hs
+diff --git a/pkgs/test/haskell/setBuildTarget/Foo.hs b/pkgs/test/haskell/setBuildTarget/Foo.hs
+diff --git a/pkgs/test/haskell/setBuildTarget/Setup.hs b/pkgs/test/haskell/setBuildTarget/Setup.hs
+diff --git a/pkgs/test/haskell/setBuildTarget/haskell-setBuildTarget.cabal b/pkgs/test/haskell/setBuildTarget/haskell-setBuildTarget.cabal
+diff --git a/pkgs/test/make-binary-wrapper/add-flags.c b/pkgs/test/make-binary-wrapper/add-flags.c
+diff --git a/pkgs/test/make-binary-wrapper/add-flags.cmdline b/pkgs/test/make-binary-wrapper/add-flags.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/add-flags.env b/pkgs/test/make-binary-wrapper/add-flags.env
+diff --git a/pkgs/test/make-binary-wrapper/argv0.c b/pkgs/test/make-binary-wrapper/argv0.c
+diff --git a/pkgs/test/make-binary-wrapper/argv0.cmdline b/pkgs/test/make-binary-wrapper/argv0.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/argv0.env b/pkgs/test/make-binary-wrapper/argv0.env
+diff --git a/pkgs/test/make-binary-wrapper/basic.c b/pkgs/test/make-binary-wrapper/basic.c
+diff --git a/pkgs/test/make-binary-wrapper/basic.cmdline b/pkgs/test/make-binary-wrapper/basic.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/basic.env b/pkgs/test/make-binary-wrapper/basic.env
+diff --git a/pkgs/test/make-binary-wrapper/chdir.c b/pkgs/test/make-binary-wrapper/chdir.c
+diff --git a/pkgs/test/make-binary-wrapper/chdir.cmdline b/pkgs/test/make-binary-wrapper/chdir.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/chdir.env b/pkgs/test/make-binary-wrapper/chdir.env
+diff --git a/pkgs/test/make-binary-wrapper/combination.c b/pkgs/test/make-binary-wrapper/combination.c
+diff --git a/pkgs/test/make-binary-wrapper/combination.cmdline b/pkgs/test/make-binary-wrapper/combination.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/combination.env b/pkgs/test/make-binary-wrapper/combination.env
+diff --git a/pkgs/test/make-binary-wrapper/env.c b/pkgs/test/make-binary-wrapper/env.c
+diff --git a/pkgs/test/make-binary-wrapper/env.cmdline b/pkgs/test/make-binary-wrapper/env.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/env.env b/pkgs/test/make-binary-wrapper/env.env
+diff --git a/pkgs/test/make-binary-wrapper/inherit-argv0.c b/pkgs/test/make-binary-wrapper/inherit-argv0.c
+diff --git a/pkgs/test/make-binary-wrapper/inherit-argv0.cmdline b/pkgs/test/make-binary-wrapper/inherit-argv0.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/inherit-argv0.env b/pkgs/test/make-binary-wrapper/inherit-argv0.env
+diff --git a/pkgs/test/make-binary-wrapper/invalid-env.c b/pkgs/test/make-binary-wrapper/invalid-env.c
+diff --git a/pkgs/test/make-binary-wrapper/invalid-env.cmdline b/pkgs/test/make-binary-wrapper/invalid-env.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/overlength-strings.c b/pkgs/test/make-binary-wrapper/overlength-strings.c
+diff --git a/pkgs/test/make-binary-wrapper/overlength-strings.cmdline b/pkgs/test/make-binary-wrapper/overlength-strings.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/overlength-strings.env b/pkgs/test/make-binary-wrapper/overlength-strings.env
+diff --git a/pkgs/test/make-binary-wrapper/prefix.c b/pkgs/test/make-binary-wrapper/prefix.c
+diff --git a/pkgs/test/make-binary-wrapper/prefix.cmdline b/pkgs/test/make-binary-wrapper/prefix.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/prefix.env b/pkgs/test/make-binary-wrapper/prefix.env
+diff --git a/pkgs/test/make-binary-wrapper/suffix.c b/pkgs/test/make-binary-wrapper/suffix.c
+diff --git a/pkgs/test/make-binary-wrapper/suffix.cmdline b/pkgs/test/make-binary-wrapper/suffix.cmdline
+diff --git a/pkgs/test/make-binary-wrapper/suffix.env b/pkgs/test/make-binary-wrapper/suffix.env
+diff --git a/pkgs/tools/X11/kdocker/default.nix b/pkgs/tools/X11/kdocker/default.nix
+diff --git a/pkgs/tools/admin/coldsnap/default.nix b/pkgs/tools/admin/coldsnap/default.nix
+diff --git a/pkgs/tools/admin/google-cloud-sdk/gsutil-revert-version-constraint.patch b/pkgs/tools/admin/google-cloud-sdk/gsutil-revert-version-constraint.patch
+diff --git a/pkgs/tools/archivers/arj/default.nix b/pkgs/tools/archivers/arj/default.nix
+diff --git a/pkgs/tools/archivers/gbl/default.nix b/pkgs/tools/archivers/gbl/default.nix
+diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+diff --git a/pkgs/tools/audio/openai-whisper-cpp/download-models.patch b/pkgs/tools/audio/openai-whisper-cpp/download-models.patch
+diff --git a/pkgs/tools/audio/wyoming/faster-whisper.nix b/pkgs/tools/audio/wyoming/faster-whisper.nix
+diff --git a/pkgs/tools/audio/wyoming/openwakeword.nix b/pkgs/tools/audio/wyoming/openwakeword.nix
+diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
+diff --git a/pkgs/tools/backup/zfs-replicate/default.nix b/pkgs/tools/backup/zfs-replicate/default.nix
+diff --git a/pkgs/tools/filesystems/juicefs/default.nix b/pkgs/tools/filesystems/juicefs/default.nix
+diff --git a/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch b/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
+diff --git a/pkgs/tools/graphics/povray/default.nix b/pkgs/tools/graphics/povray/default.nix
+diff --git a/pkgs/tools/misc/asciinema-agg/Cargo.lock b/pkgs/tools/misc/asciinema-agg/Cargo.lock
+diff --git a/pkgs/tools/misc/asciinema-agg/default.nix b/pkgs/tools/misc/asciinema-agg/default.nix
+diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+diff --git a/pkgs/tools/misc/depotdownloader/deps.nix b/pkgs/tools/misc/depotdownloader/deps.nix
+diff --git a/pkgs/tools/misc/eludris/default.nix b/pkgs/tools/misc/eludris/default.nix
+diff --git a/pkgs/tools/misc/file/32-bit-time_t.patch b/pkgs/tools/misc/file/32-bit-time_t.patch
+diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+diff --git a/pkgs/tools/misc/fontforge/fontforge-fonttools.nix b/pkgs/tools/misc/fontforge/fontforge-fonttools.nix
+diff --git a/pkgs/tools/misc/fontforge/replace-distutils.patch b/pkgs/tools/misc/fontforge/replace-distutils.patch
+diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
+diff --git a/pkgs/tools/misc/tealdeer/default.nix b/pkgs/tools/misc/tealdeer/default.nix
+diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+diff --git a/pkgs/tools/misc/vector/Cargo.lock b/pkgs/tools/misc/vector/Cargo.lock
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+diff --git a/pkgs/tools/networking/anevicon/default.nix b/pkgs/tools/networking/anevicon/default.nix
+diff --git a/pkgs/tools/networking/bandwhich/Cargo.lock b/pkgs/tools/networking/bandwhich/Cargo.lock
+diff --git a/pkgs/tools/networking/bandwhich/default.nix b/pkgs/tools/networking/bandwhich/default.nix
+diff --git a/pkgs/tools/networking/edgedb/0001-dynamically-patchelf-binaries.patch b/pkgs/tools/networking/edgedb/0001-dynamically-patchelf-binaries.patch
+diff --git a/pkgs/tools/networking/edgedb/Cargo.lock b/pkgs/tools/networking/edgedb/Cargo.lock
+diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
+diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
+diff --git a/pkgs/tools/networking/haguichi/default.nix b/pkgs/tools/networking/haguichi/default.nix
+diff --git a/pkgs/tools/networking/haguichi/update.sh b/pkgs/tools/networking/haguichi/update.sh
+diff --git a/pkgs/tools/networking/magic-wormhole-rs/default.nix b/pkgs/tools/networking/magic-wormhole-rs/default.nix
+diff --git a/pkgs/tools/networking/wireguard-vanity-address/default.nix b/pkgs/tools/networking/wireguard-vanity-address/default.nix
+diff --git a/pkgs/tools/networking/zrok/default.nix b/pkgs/tools/networking/zrok/default.nix
+diff --git a/pkgs/tools/networking/zrok/update.sh b/pkgs/tools/networking/zrok/update.sh
+diff --git a/pkgs/tools/nix/nixci/default.nix b/pkgs/tools/nix/nixci/default.nix
+diff --git a/pkgs/tools/nix/nixos-option/default.nix b/pkgs/tools/nix/nixos-option/default.nix
+diff --git a/pkgs/tools/nix/nixos-option/meson.build b/pkgs/tools/nix/nixos-option/meson.build
+diff --git a/pkgs/tools/nix/nixos-option/nixos-option.8 b/pkgs/tools/nix/nixos-option/nixos-option.8
+diff --git a/pkgs/tools/nix/nixos-option/src/libnix-copy-paste.cc b/pkgs/tools/nix/nixos-option/src/libnix-copy-paste.cc
+diff --git a/pkgs/tools/nix/nixos-option/src/libnix-copy-paste.hh b/pkgs/tools/nix/nixos-option/src/libnix-copy-paste.hh
+diff --git a/pkgs/tools/nix/nixos-option/src/meson.build b/pkgs/tools/nix/nixos-option/src/meson.build
+diff --git a/pkgs/tools/nix/nixos-option/src/nixos-option.cc b/pkgs/tools/nix/nixos-option/src/nixos-option.cc
+diff --git a/pkgs/tools/package-management/apt-dater/default.nix b/pkgs/tools/package-management/apt-dater/default.nix
+diff --git a/pkgs/tools/security/amber/default.nix b/pkgs/tools/security/amber/default.nix
+diff --git a/pkgs/tools/security/authoscope/default.nix b/pkgs/tools/security/authoscope/default.nix
+diff --git a/pkgs/tools/security/badchars/default.nix b/pkgs/tools/security/badchars/default.nix
+diff --git a/pkgs/tools/security/cewl/Gemfile b/pkgs/tools/security/cewl/Gemfile
+diff --git a/pkgs/tools/security/cewl/Gemfile.lock b/pkgs/tools/security/cewl/Gemfile.lock
+diff --git a/pkgs/tools/security/cewl/default.nix b/pkgs/tools/security/cewl/default.nix
+diff --git a/pkgs/tools/security/cewl/gemset.nix b/pkgs/tools/security/cewl/gemset.nix
+diff --git a/pkgs/tools/security/gnupg/1.nix b/pkgs/tools/security/gnupg/1.nix
+diff --git a/pkgs/tools/security/gnupg/22-allow-import-of-previously-known-keys-even-without-UI.patch b/pkgs/tools/security/gnupg/22-allow-import-of-previously-known-keys-even-without-UI.patch
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+diff --git a/pkgs/tools/security/gnupg/24-allow-import-of-previously-known-keys-even-without-UI.patch b/pkgs/tools/security/gnupg/24-allow-import-of-previously-known-keys-even-without-UI.patch
+diff --git a/pkgs/tools/security/gnupg/24-revert-rfc4880bis-defaults.patch b/pkgs/tools/security/gnupg/24-revert-rfc4880bis-defaults.patch
+diff --git a/pkgs/tools/security/gnupg/v3-0001-Disallow-compressed-signatures-and-certificates.patch b/pkgs/tools/security/gnupg/v3-0001-Disallow-compressed-signatures-and-certificates.patch
+diff --git a/pkgs/tools/security/jwt-cli/default.nix b/pkgs/tools/security/jwt-cli/default.nix
+diff --git a/pkgs/tools/security/keyscope/default.nix b/pkgs/tools/security/keyscope/default.nix
+diff --git a/pkgs/tools/security/sheesy-cli/default.nix b/pkgs/tools/security/sheesy-cli/default.nix
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+diff --git a/pkgs/tools/system/fdisk/default.nix b/pkgs/tools/system/fdisk/default.nix
+diff --git a/pkgs/tools/system/zenith/Cargo.lock b/pkgs/tools/system/zenith/Cargo.lock
+diff --git a/pkgs/tools/system/zenith/default.nix b/pkgs/tools/system/zenith/default.nix
+diff --git a/pkgs/tools/text/poedit/default.nix b/pkgs/tools/text/poedit/default.nix
+diff --git a/pkgs/tools/text/sd/default.nix b/pkgs/tools/text/sd/default.nix
+diff --git a/pkgs/tools/text/xsv/default.nix b/pkgs/tools/text/xsv/default.nix
+diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
+diff --git a/pkgs/tools/virtualization/multipass/cmake_no_fetch.patch b/pkgs/tools/virtualization/multipass/cmake_no_fetch.patch
+diff --git a/pkgs/tools/virtualization/multipass/cmake_warning.patch b/pkgs/tools/virtualization/multipass/cmake_warning.patch
+diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
+diff --git a/pkgs/tools/virtualization/multipass/lxd_socket_path.patch b/pkgs/tools/virtualization/multipass/lxd_socket_path.patch
+diff --git a/pkgs/tools/virtualization/multipass/test_unreachable_call.patch b/pkgs/tools/virtualization/multipass/test_unreachable_call.patch
+diff --git a/pkgs/tools/virtualization/multipass/vcpkg_no_install.patch b/pkgs/tools/virtualization/multipass/vcpkg_no_install.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369706
-base-commit: ae662f07c7fc97c5b3945a146521f1ef2f90b3f1
+The whole patch: https://github.com/NixOS/nixpkgs/commit/68a6f8ec580c42d81dfeb7ca7c3f0f2d6e02c2c9.patch

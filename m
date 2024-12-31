@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jasonkwh" <jasonkwh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.11.2 -> 4.11.3
-Date: Tue, 31 Dec 2024 13:14:43 +0000
-Message-ID: <365734.closed.1735650883@nixpkgs.nixlore.dev>
-In-Reply-To: <365734@nixpkgs.nixlore.dev>
-References: <365734@nixpkgs.nixlore.dev>
+Subject: Re: Microphone not working on NixOS 24.11
+Date: Tue, 31 Dec 2024 13:16:59 +0000
+Message-ID: <365577.c2566448392@nixpkgs.nixlore.dev>
+In-Reply-To: <365577@nixpkgs.nixlore.dev>
+References: <365577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365734
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365577#issuecomment-2566448392
+X-GitHub-Login: jasonkwh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Guys, seems like the issue has been resolved in the recent Nix release with kernel 6.12.7.

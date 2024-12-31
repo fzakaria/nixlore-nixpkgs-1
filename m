@@ -1,15 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "UnsolvedCypher" <UnsolvedCypher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.voicemacs: 0-unstable-2024-10-11 -> 0-unstable-2024-12-11
-Date: Tue, 31 Dec 2024 00:56:55 +0000
-Message-ID: <367354.merged.1735606615@nixpkgs.nixlore.dev>
-In-Reply-To: <367354@nixpkgs.nixlore.dev>
-References: <367354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
+Date: Tue, 31 Dec 2024 01:35:03 +0000
+Message-ID: <367229.rc1899874332@nixpkgs.nixlore.dev>
+In-Reply-To: <367229.patch.dd33ae51e1fc@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev> <367229.patch.dd33ae51e1fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367354
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1899874332
+X-GitHub-Login: UnsolvedCypher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c49743669a58a01d5978bf5cab134d2ae717696c.
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -1,24 +1,31 @@
+> [...]
+> +  ninja,
+>    getent,
+>    libiconv,
+>    pcre2,
+> +  pkg-config,
+> +  sphinx,
+>    gettext,
+>    ncurses,
+
+I believe ncurses is no longer a compile-time dependency, see [the current build instructions](https://github.com/fish-shell/fish-shell/?tab=readme-ov-file#dependencies-1) (vs [those of 3.7.1](https://github.com/fish-shell/fish-shell/blob/3.7.1/README.rst#dependencies-1)).

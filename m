@@ -1,24 +1,33 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceph: fix python build
-Date: Tue, 31 Dec 2024 10:42:00 +0000
-Message-ID: <369622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: fix python build
+Date: Tue, 31 Dec 2024 10:42:01 +0000
+Message-ID: <369622.patch.c314e80587f9@nixpkgs.nixlore.dev>
+In-Reply-To: <369622@nixpkgs.nixlore.dev>
+References: <369622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369622/commits/c314e80587f9617258be0225497473fbdcc34ae4
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`trustme` 1.2+ doesn't work with the old pinned version of `cryptography` that `ceph` needs. This vendors the previous version of `trustme`, which does work. How I got this:
+`trustme` 1.2+ doesn't work with the old pinned version of
+`cryptography` that `ceph` needs. This vendors the previous version of
+`trustme`, which does work. How I got this:
+
 ```shell
 git show fd30f2796b08596646c9a43fd439c4177f53c0ac~:pkgs/development/python-modules/trustme/default.nix > pkgs/tools/filesystems/ceph/old-python-packages/trustme.nix
 ```
-I then added a warning on the top of the file, and updated the maintiner to myself.
 
-This fixes https://github.com/NixOS/nixpkgs/issues/359723.
+I then added a warning on the top of the file, and updated the maintiner
+to myself.
 
-Unfortunately, the build goes on to fail trying to compile ceph itself. I see a bunch of errors that look like this. Hopefully someone more familiar with C++ can help figure this out:
+This fixes https://github.com/NixOS/nixpkgs/issues/359723
+
+Unfortunately, the build goes on to fail trying to compile ceph itself.
+I see a bunch of errors that look like this. Hopefully someone more
+familiar with C++ can help figure this out:
 
     /build/ceph-19.2.0/src/osd/osd_types.h: In lambda function:
     /build/ceph-19.2.0/src/common/dout.h:196:73: error: call to non-'constexpr' function 'virtual unsigned int DoutPrefixProvider::get_subsys() const'
@@ -34,38 +43,103 @@ Unfortunately, the build goes on to fail trying to compile ceph itself. I see a 
        63 |   virtual unsigned get_subsys() const = 0;
           |                    ^~~~~~~~~~
 
-I've filed https://github.com/NixOS/nixpkgs/issues/369777 so we can fix this in a follow up PR.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I've filed https://github.com/NixOS/nixpkgs/issues/369777 so we can fix
+this in a follow up PR.
 ---
+ pkgs/tools/filesystems/ceph/default.nix       | 12 +++--
+ .../ceph/old-python-packages/trustme.nix      | 52 +++++++++++++++++++
+ 2 files changed, 60 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/tools/filesystems/ceph/old-python-packages/trustme.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369622
-base-commit: 845ffb4cfaf4271acf1a0c6b7d53a31f4009ecd2
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 5fde26dee5bc..ddaa688be613 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -240,13 +240,12 @@ let
+         });
+ 
+         # We pin the older `cryptography` 40 here;
+-        # this also forces us to pin an older `pyopenssl` because the current one
+-        # is not compatible with older `cryptography`, see:
+-        #     https://github.com/pyca/pyopenssl/blob/d9752e44127ba36041b045417af8a0bf16ec4f1e/CHANGELOG.rst#2320-2023-05-30
++        # this also forces us to pin other packages, see below
+         cryptography = self.callPackage ./old-python-packages/cryptography.nix { };
+ 
+         # This is the most recent version of `pyopenssl` that's still compatible with `cryptography` 40.
+         # See https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1899358602
++        # and https://github.com/pyca/pyopenssl/blob/d9752e44127ba36041b045417af8a0bf16ec4f1e/CHANGELOG.rst#2320-2023-05-30
+         pyopenssl = super.pyopenssl.overridePythonAttrs (old: rec {
+           version = "23.1.1";
+           src = fetchPypi {
+@@ -262,7 +261,12 @@ let
+           ];
+         });
+ 
+-        fastapi = super.fastapi.overridePythonAttrs (old: rec {
++        # This is the most recent version of `trustme` that's still compatible with `cryptography` 40.
++        # See https://github.com/NixOS/nixpkgs/issues/359723
++        # and https://github.com/python-trio/trustme/commit/586f7759d5c27beb44da60615a71848eb2a5a490
++        trustme = self.callPackage ./old-python-packages/trustme.nix { };
++
++        fastapi = super.fastapi.overridePythonAttrs (old: {
+           # Flaky test:
+           #     ResourceWarning: Unclosed <MemoryObjectSendStream>
+           # Unclear whether it's flaky in general or only in this overridden package set.
+diff --git a/pkgs/tools/filesystems/ceph/old-python-packages/trustme.nix b/pkgs/tools/filesystems/ceph/old-python-packages/trustme.nix
+new file mode 100644
+index 000000000000..31578bcb8d7d
+--- /dev/null
++++ b/pkgs/tools/filesystems/ceph/old-python-packages/trustme.nix
+@@ -0,0 +1,52 @@
++# This older version only exists because `ceph` needs it, see its package.
++{
++  lib,
++  buildPythonPackage,
++  cryptography,
++  fetchPypi,
++  idna,
++  pyopenssl,
++  pytestCheckHook,
++  pythonOlder,
++  service-identity,
++}:
++
++buildPythonPackage rec {
++  pname = "trustme";
++  version = "1.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-U3Wtf7QnB0vslWWS4NTuKkz02miTThukvPQhcSa8ReY=";
++  };
++
++  propagatedBuildInputs = [
++    cryptography
++    idna
++  ];
++
++  nativeCheckInputs = [
++    pyopenssl
++    pytestCheckHook
++    service-identity
++  ];
++
++  # Some of the tests use localhost networking.
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "trustme" ];
++
++  meta = with lib; {
++    description = "High quality TLS certs while you wait, for the discerning tester";
++    homepage = "https://github.com/python-trio/trustme";
++    changelog = "https://trustme.readthedocs.io/en/latest/#change-history";
++    license = with licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with maintainers; [ jfly ];
++  };
++}

@@ -1,38 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solc: fix build on GCC 14
-Date: Tue, 31 Dec 2024 11:50:46 +0000
-Message-ID: <369643.patch.3b085fd66da9@nixpkgs.nixlore.dev>
-In-Reply-To: <369643@nixpkgs.nixlore.dev>
-References: <369643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.onvif-zeep-async: 3.1.12 -> 3.1.13
+Date: Tue, 31 Dec 2024 11:53:08 +0000
+Message-ID: <369644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369643/commits/3b085fd66da985920f650ddb625497620cfc8748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369644
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solc/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/openvideolibs/python-onvif-zeep-async/compare/refs/tags/v3.1.12...v3.1.13
 
-diff --git a/pkgs/by-name/so/solc/package.nix b/pkgs/by-name/so/solc/package.nix
-index d36dc55bb69d..b104d8130f37 100644
---- a/pkgs/by-name/so/solc/package.nix
-+++ b/pkgs/by-name/so/solc/package.nix
-@@ -71,6 +71,15 @@ let
-           hash = linuxHash;
-         };
- 
-+        # Fix build with GCC 14
-+        # Submitted upstream: https://github.com/ethereum/solidity/pull/15685
-+        postPatch = ''
-+          substituteInPlace test/yulPhaser/Chromosome.cpp \
-+            --replace-fail \
-+              "BOOST_TEST(abs" \
-+              "BOOST_TEST(fabs"
-+        '';
-+
-         cmakeFlags =
-           [
-             "-DBoost_USE_STATIC_LIBS=OFF"
+Changelog: https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/v3.1.13
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369644
+base-commit: 2332ceb46e74f5198623f0b5fdcf311fd93f3446

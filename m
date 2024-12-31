@@ -1,26 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.chainer: remove
-Date: Tue, 31 Dec 2024 06:15:07 +0000
-Message-ID: <369449.c2566164917@nixpkgs.nixlore.dev>
-In-Reply-To: <369449@nixpkgs.nixlore.dev>
-References: <369449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: move package to by-name directory
+Date: Tue, 31 Dec 2024 06:52:11 +0000
+Message-ID: <369466.c2566182432@nixpkgs.nixlore.dev>
+In-Reply-To: <369466@nixpkgs.nixlore.dev>
+References: <369466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369449#issuecomment-2566164917
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369466#issuecomment-2566182432
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @NixOS/nixpkgs-merge-bot merge
+> > @pbek merge not permitted (https://github.com/NixOS/nixpkgs/issues/305350):
+> > pkgs/top-level/all-packages.nix is not in pkgs/by-name/
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369449`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- easytier
+Ah, the error message came just because I'm not permitted to merge myself (as maintainer of qownnotes), because I had to touch `pkgs/top-level/all-packages.nix`. All is good. Silly me, just realized when I woke up today. 😊

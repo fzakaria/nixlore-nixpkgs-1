@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equicord: 1.10.6 -> 1.10.8; add update script
-Date: Mon, 30 Dec 2024 07:23:14 +0000
-Message-ID: <364064.c2565114507@nixpkgs.nixlore.dev>
-In-Reply-To: <364064@nixpkgs.nixlore.dev>
-References: <364064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Plausible Analytics: Support for Google Cloud Integration
+Date: Tue, 31 Dec 2024 21:10:47 +0000
+Message-ID: <364065.c2566712150@nixpkgs.nixlore.dev>
+In-Reply-To: <364065@nixpkgs.nixlore.dev>
+References: <364065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364064#issuecomment-2565114507
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364065#issuecomment-2566712150
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-364064-to-release-24.11 origin/release-24.11
-cd .worktree/backport-364064-to-release-24.11
-git switch --create backport-364064-to-release-24.11
-git cherry-pick -x 7cd8111802d989f514ce61ea91151477ef5d134a 930c4ea2d7a9fce9fff266692befabd515ea4069
-```
+This PR is closed as part of the NixOS 24.05 EOL Cleanup: https://nixos.github.io/release-wiki/EOL-Cleanup.html

@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tree-sitter: fix failing test
-Date: Tue, 31 Dec 2024 13:57:11 +0000
-Message-ID: <369669.c2566474893@nixpkgs.nixlore.dev>
-In-Reply-To: <369669@nixpkgs.nixlore.dev>
-References: <369669@nixpkgs.nixlore.dev>
+Subject: Re: Paperless thinks that consumption dir doesn't exist
+Date: Tue, 31 Dec 2024 13:59:43 +0000
+Message-ID: <369663.c2566476672@nixpkgs.nixlore.dev>
+In-Reply-To: <369663@nixpkgs.nixlore.dev>
+References: <369663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369669#issuecomment-2566474893
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369663#issuecomment-2566476672
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.tree-sitter
+Can you share the result of running `namei -l /mnt/data/share`?

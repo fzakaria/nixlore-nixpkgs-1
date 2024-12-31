@@ -1,48 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] music-assistant: 2.3.2 -> 2.3.4
-Date: Tue, 31 Dec 2024 14:09:29 +0000
-Message-ID: <369680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python312Packages.aiorun: 2024.5.1 -> 2024.8.1
+Date: Tue, 31 Dec 2024 14:09:30 +0000
+Message-ID: <369680.patch.24fc6ed5fb59@nixpkgs.nixlore.dev>
+In-Reply-To: <369680@nixpkgs.nixlore.dev>
+References: <369680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369680/commits/24fc6ed5fb597e49e0b9365c1e7b87a546ff0ac8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/server/releases/tag/2.3.3
-https://github.com/music-assistant/server/releases/tag/2.3.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/cjrh/aiorun/blob/v2024.8.1/CHANGES
 ---
+ pkgs/development/python-modules/aiorun/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369680
-base-commit: 8a1acc97d100121bbc0e91130d2f682dd9390a31
+diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
+index 53cfadb2118a..b088c6db2ccf 100644
+--- a/pkgs/development/python-modules/aiorun/default.nix
++++ b/pkgs/development/python-modules/aiorun/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiorun";
+-  version = "2024.5.1";
++  version = "2024.8.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "cjrh";
+     repo = "aiorun";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7wgsj44sX2Be/QyvG7KgQ/xSgsr+WPh7eeROeICSHGw=";
++    hash = "sha256-D+4IceCdPg1Akq1YgPuSGF7yAOhDe8PmioNBE5X7yuQ=";
+   };
+ 
+   build-system = [ flit-core ];

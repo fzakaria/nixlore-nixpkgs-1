@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.hanabi: init at 0-unstable-2024-12-01
-Date: Tue, 31 Dec 2024 11:20:55 +0000
-Message-ID: <366915.c2566363177@nixpkgs.nixlore.dev>
-In-Reply-To: <366915@nixpkgs.nixlore.dev>
-References: <366915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.26.1.4844 -> 1.28.2.4885
+Date: Tue, 31 Dec 2024 12:51:17 +0000
+Message-ID: <366659.c2566423838@nixpkgs.nixlore.dev>
+In-Reply-To: <366659@nixpkgs.nixlore.dev>
+References: <366659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366915#issuecomment-2566363177
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366659#issuecomment-2566423838
+X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5033
+Looks good to me, deployed to my home lab and working fine.

@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.7.1 -> 0.8.1
-Date: Tue, 31 Dec 2024 14:16:09 +0000
-Message-ID: <369324.c2566487515@nixpkgs.nixlore.dev>
-In-Reply-To: <369324@nixpkgs.nixlore.dev>
-References: <369324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.manifold3d: 3.0.0 -> 3.0.1
+Date: Tue, 31 Dec 2024 14:18:08 +0000
+Message-ID: <369310.c2566488757@nixpkgs.nixlore.dev>
+In-Reply-To: <369310@nixpkgs.nixlore.dev>
+References: <369310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369324#issuecomment-2566487515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369310#issuecomment-2566488757
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #369683
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369310`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist

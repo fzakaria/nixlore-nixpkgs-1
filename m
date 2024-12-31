@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owmods-gui: init at 0.15.0
-Date: Tue, 31 Dec 2024 21:38:48 +0000
-Message-ID: <369213.r2526712697@nixpkgs.nixlore.dev>
-In-Reply-To: <369213@nixpkgs.nixlore.dev>
-References: <369213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: move package to by-name directory
+Date: Tue, 31 Dec 2024 21:39:14 +0000
+Message-ID: <369466.merged.1735681154@nixpkgs.nixlore.dev>
+In-Reply-To: <369466@nixpkgs.nixlore.dev>
+References: <369466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369213#pullrequestreview-2526712697
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369466
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into master as 54dee7a9c42a79ab8ec0ada4e3526683ca21a104.

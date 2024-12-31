@@ -1,50 +1,77 @@
-From: "Dee Anzorge" <d.anzorge@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink: 7.0.0 -> 7.1.1
-Date: Tue, 31 Dec 2024 15:23:13 +0000
-Message-ID: <369700.patch.d1a62051ae29@nixpkgs.nixlore.dev>
-In-Reply-To: <369700@nixpkgs.nixlore.dev>
-References: <369700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildHomeAssistantComponent: fix output dirname with manifest in repo root
+Date: Tue, 31 Dec 2024 15:25:22 +0000
+Message-ID: <369696.c2566534392@nixpkgs.nixlore.dev>
+In-Reply-To: <369696@nixpkgs.nixlore.dev>
+References: <369696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369700/commits/d1a62051ae2900236f90ccda72e8adbfe35f46e4
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369696#issuecomment-2566534392
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://github.com/streamlink/streamlink/releases/tag/7.1.0
-https://github.com/streamlink/streamlink/releases/tag/7.1.1
+## `nixpkgs-review` result
 
-7.1.0 dropped typing-extensions as runtime dependency
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369696`
+
 ---
- pkgs/by-name/st/streamlink/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/st/streamlink/package.nix b/pkgs/by-name/st/streamlink/package.nix
-index 54f951e84751..b9482571febe 100644
---- a/pkgs/by-name/st/streamlink/package.nix
-+++ b/pkgs/by-name/st/streamlink/package.nix
-@@ -8,12 +8,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "streamlink";
--  version = "7.0.0";
-+  version = "7.1.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UaQGKGLmeV1pQEbKbnBUnW0TWDxkDRUFlmgEsOA/7/I=";
-+    hash = "sha256-wYge0LulNhLZedmpGLfewFb8k80gKlsHoIDlVo29q0w=";
-   };
- 
-   patches = [
-@@ -50,7 +50,6 @@ python3Packages.buildPythonApplication rec {
-     requests
-     trio
-     trio-websocket
--    typing-extensions
-     urllib3
-     websocket-client
-   ];
+  :fast_forward: 1 package marked as broken and skipped:
+
+- home-assistant-custom-components.dirigera_platform
+
+  :white_check_mark: 48 packages built:
+
+- home-assistant-custom-components.adaptive_lighting
+- home-assistant-custom-components.alarmo
+- home-assistant-custom-components.auth-header
+- home-assistant-custom-components.average
+- home-assistant-custom-components.awtrix
+- home-assistant-custom-components.better_thermostat
+- home-assistant-custom-components.bodymiscale
+- home-assistant-custom-components.climate_group
+- home-assistant-custom-components.daikin_onecta
+- home-assistant-custom-components.dwd
+- home-assistant-custom-components.elevenlabs_tts
+- home-assistant-custom-components.emporia_vue
+- home-assistant-custom-components.epex_spot
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.garmin_connect
+- home-assistant-custom-components.govee-lan
+- home-assistant-custom-components.gpio
+- home-assistant-custom-components.homematicip_local
+- home-assistant-custom-components.indego
+- home-assistant-custom-components.local_luftdaten
+- home-assistant-custom-components.localtuya
+- home-assistant-custom-components.mass
+- home-assistant-custom-components.midea-air-appliances-lan
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.midea_ac_lan
+- home-assistant-custom-components.miele
+- home-assistant-custom-components.moonraker
+- home-assistant-custom-components.nest_protect
+- home-assistant-custom-components.ntfy
+- home-assistant-custom-components.omnik_inverter
+- home-assistant-custom-components.philips_airpurifier_coap
+- home-assistant-custom-components.prometheus_sensor
+- home-assistant-custom-components.samsungtv-smart
+- home-assistant-custom-components.sensi
+- home-assistant-custom-components.smartir
+- home-assistant-custom-components.smartthinq-sensors
+- home-assistant-custom-components.solax_modbus
+- home-assistant-custom-components.solis-sensor
+- home-assistant-custom-components.somweb
+- home-assistant-custom-components.spook
+- home-assistant-custom-components.systemair
+- home-assistant-custom-components.tuya_local
+- home-assistant-custom-components.volkswagen_we_connect_id
+- home-assistant-custom-components.volkswagencarnet
+- home-assistant-custom-components.waste_collection_schedule
+- home-assistant-custom-components.xiaomi_gateway3
+- home-assistant-custom-components.xiaomi_miot
+- home-assistant-custom-components.yassi

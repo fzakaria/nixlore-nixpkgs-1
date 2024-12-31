@@ -1,175 +1,50 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.aiohomeconnect: 0.7.2 -> 0.7.3
-Date: Tue, 31 Dec 2024 15:14:11 +0000
-Message-ID: <369634.c2566526199@nixpkgs.nixlore.dev>
-In-Reply-To: <369634@nixpkgs.nixlore.dev>
-References: <369634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glances: 4.2.1 -> 4.3.0.6
+Date: Tue, 31 Dec 2024 15:20:23 +0000
+Message-ID: <369699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369634#issuecomment-2566526199
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369699
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+fixes #361545
+closes #368794
+Changelog: https://github.com/nicolargo/glances/blob/v4.3.0.6/NEWS.rst
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@primeos @k0ral
+## Things done
 
-Command: `nixpkgs-review pr 369634`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gnuk
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :x: 66 packages failed to build:
-
-- almanah
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ciscoPacketTracer8
-- etherape
-- glom
-- glom.dev
-- glom.devdoc
-- glom.doc
-- glom.lib
-- gnome-inform7
-- goocanvas2
-- goocanvas2.dev
-- goocanvas2.devdoc
-- goocanvasmm2
-- goocanvasmm2.dev
-- gpredict
-- gscan2pdf
-- gscan2pdf.man
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- newlib
-- newlib-nano
-- ocrfeeder
-- pdf-quench
-- perl538Packages.GooCanvas2
-- perl538Packages.GooCanvas2.devdoc
-- perl538Packages.GooCanvas2CairoTypes
-- perl538Packages.GooCanvas2CairoTypes.devdoc
-- perl540Packages.GooCanvas2
-- perl540Packages.GooCanvas2.devdoc
-- perl540Packages.GooCanvas2CairoTypes
-- perl540Packages.GooCanvas2CairoTypes.devdoc
-- php81Extensions.yaml
-- php82Extensions.yaml
-- php83Extensions.yaml
-- php84Extensions.yaml
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.goocalendar
-- python312Packages.goocalendar.dist
-- python312Packages.manifold3d
-- python312Packages.manifold3d.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python313Packages.aiohomeconnect
-- python313Packages.aiohomeconnect.dist
-- python313Packages.goocalendar
-- python313Packages.goocalendar.dist
-- python313Packages.notify-py
-- python313Packages.notify-py.dist
-- python313Packages.toggl-cli
-- python313Packages.toggl-cli.dist
-- shutter
-- sm64ex
-- sm64ex-coop
-- spike
-- tandoor-recipes
-- tryton
-- tryton.dist
-
-  :white_check_mark: 73 packages built:
-
-- MMA
-- alpaca
-- alsa-scarlett-gui
-- alsa-utils
-- ani-cli
-- armTrustedFirmwareTools
-- clash-verge-rev
-- dwm-status
-- ente-auth
-- ente-auth.debug
-- ente-auth.pubcache
-- famistudio
-- fusee-launcher
-- healthchecks
-- helmsman
-- home-assistant-component-tests.knx
-- i3blocks-gaps
-- jan
-- jellyfin-media-player
-- jjui
-- keyguard
-- koreader
-- lcm
-- lcm.dev
-- lcm.man
-- lug-helper
-- moon
-- nagios
-- nicotine-plus
-- nicotine-plus.dist
-- nostr-rs-relay
-- open-vm-tools
-- open-vm-tools-headless
-- open-vm-tools-headless.dev
-- open-vm-tools.dev
-- opencpn
-- package-project-cmake
-- pam_ldap
-- paper-age
-- pgmodeler
-- playonlinux
-- prometheus-nextcloud-exporter
-- proxmox-backup-client
-- python312Packages.aiohomeconnect
-- python312Packages.aiohomeconnect.dist
-- python312Packages.knx-frontend
-- python312Packages.knx-frontend.dist
-- python312Packages.notify-py
-- python312Packages.notify-py.dist
-- python312Packages.py3status
-- python312Packages.py3status.dist
-- python312Packages.toggl-cli
-- python312Packages.toggl-cli.dist
-- python313Packages.knx-frontend
-- python313Packages.knx-frontend.dist
-- python313Packages.py3status
-- python313Packages.py3status.dist
-- rakarrack
-- roon-bridge
-- roon-server
-- safeeyes
-- safeeyes.dist
-- snis
-- snis-unwrapped
-- solfege
-- spotube
-- supabase-cli
-- teams-for-linux
-- television
-- ttysvr
-- vscode-extensions.timonwong.shellcheck
-- xsnow
-- zsh-you-should-use
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369699
+base-commit: 2d0cdde9f7bea62ca00871adb2cba91dfe1d1b29

@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mediawiki: 1.42.4 -> 1.43.0
-Date: Tue, 31 Dec 2024 11:48:09 +0000
-Message-ID: <369641.patch.dc93e326f620@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mediawiki: make changes for 1.43.0
+Date: Tue, 31 Dec 2024 11:48:10 +0000
+Message-ID: <369641.patch.19a38ac73284@nixpkgs.nixlore.dev>
 In-Reply-To: <369641@nixpkgs.nixlore.dev>
 References: <369641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369641/commits/dc93e326f620705a830d6dec450eb160a532c4ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369641/commits/19a38ac73284335c11bd667541840954a318cadb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mediawiki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/mediawiki.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
-index 780fe7b9fa3d..a36df115a4ca 100644
---- a/pkgs/by-name/me/mediawiki/package.nix
-+++ b/pkgs/by-name/me/mediawiki/package.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index a9ad02bdd60d..d775080a130b 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -623,7 +623,7 @@ in
+           tr -dc A-Za-z0-9 </dev/urandom 2>/dev/null | head -c 64 > ${stateDir}/secret.key
+         fi
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.42.4";
-+  version = "1.43.0";
- 
-   src = fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
--    hash = "sha256-jiCXmH1Nu6fASFP2LNo338M4GeACjKSALSXzRM/o5yc=";
-+    hash = "sha256-VuCn/i/3jlC5yHs9WJ8tjfW8qwAY5FSypKI5yFhr2O4=";
-   };
- 
-   postPatch = ''
+-        echo "exit( wfGetDB( DB_MASTER )->tableExists( 'user' ) ? 1 : 0 );" | \
++        echo "exit( wfGetDB( DB_PRIMARY )->tableExists( 'user' ) ? 1 : 0 );" | \
+         ${php}/bin/php ${pkg}/share/mediawiki/maintenance/eval.php --conf ${mediawikiConfig} && \
+         ${php}/bin/php ${pkg}/share/mediawiki/maintenance/install.php \
+           --confpath /tmp \

@@ -1,65 +1,50 @@
-From: "genga" <genga898@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] os-agent: init at 1.6.0
-Date: Tue, 31 Dec 2024 16:27:33 +0000
-Message-ID: <369713.patch.2b3db55d5a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <369713@nixpkgs.nixlore.dev>
-References: <369713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.dash-renderer: remove
+Date: Tue, 31 Dec 2024 16:32:50 +0000
+Message-ID: <369714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369713/commits/2b3db55d5a6e201d4a71a806fd146105bec6b3d9
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369714
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-os-agent: update src and ldFlags
+dash-renderer has been removed since it is abandoned
+https://github.com/plotly/dash-renderer
 
-os-agent: add passthru scripts
+cc @antoinerg
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/os/os-agent/package.nix | 37 ++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/os/os-agent/package.nix
 
-diff --git a/pkgs/by-name/os/os-agent/package.nix b/pkgs/by-name/os/os-agent/package.nix
-new file mode 100644
-index 000000000000..921443d97d23
---- /dev/null
-+++ b/pkgs/by-name/os/os-agent/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  nix-update-script,
-+}:
-+
-+buildGoModule rec {
-+  pname = "os-agent";
-+  version = "1.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "home-assistant";
-+    repo = "os-agent";
-+    tag = "${version}";
-+    hash = "sha256-euBoRlgYtQmuYyIxD3yxbvXc4Zcke2JXGOlBmY0mRZU=";
-+  };
-+
-+  vendorHash = "sha256-zWvvQsEBtGX2qa6HoG2sYv8q5fi/wM0eDQa8jLjh4+A=";
-+
-+  ldFlags = [
-+    "-X main.version="
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Daemon allowing to control OS features through D-Bus";
-+    homepage = "https://github.com/home-assistant/os-agent";
-+    changelog = "https://github.com/home-assistant/os-agent/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ genga898 ];
-+    mainProgram = "os-agent";
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369714
+base-commit: a2c878df507a14a866923dece6043bcb591ae3d1

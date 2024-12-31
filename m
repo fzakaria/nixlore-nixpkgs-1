@@ -1,24 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: init
-Date: Tue, 31 Dec 2024 09:25:08 +0000
-Message-ID: <369415.rc1900008894@nixpkgs.nixlore.dev>
-In-Reply-To: <369415.patch.c772c5333bec@nixpkgs.nixlore.dev>
-References: <369415@nixpkgs.nixlore.dev> <369415.patch.c772c5333bec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblas: fix build with boost 1.86
+Date: Tue, 31 Dec 2024 09:26:51 +0000
+Message-ID: <369334.c2566279656@nixpkgs.nixlore.dev>
+In-Reply-To: <369334@nixpkgs.nixlore.dev>
+References: <369334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369415#discussion_r1900008894
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369334#issuecomment-2566279656
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5919,6 +5919,8 @@ with pkgs;
->  
->    devpi-server = python3Packages.callPackage ../development/tools/devpi-server { };
->  
-> +  dprint.plugins = recurseIntoAttrs (callPackage ../by-name/dp/dprint/plugins { });
+Result of `nixpkgs-review pr 369334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hydra will not find the plugins when attached like this. Because recurseIntoAttrs isn't applied to dprint itself, it won't know to go one level deeper.
+  1 package built:
 
-Instead, expose the plugins as dprint-plugins, and then re-expose them in the dprint package passthru.plugins.
+- libLAS

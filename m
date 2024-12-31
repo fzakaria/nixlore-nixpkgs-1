@@ -1,43 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] mesa: 24.2.6 -> 24.2.7
-Date: Tue, 31 Dec 2024 14:37:10 +0000
-Message-ID: <369690.patch.f3dce37fde2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] [Backport staging-24.11] mesa: 24.2.6 -> 24.2.7 (#359750)
+Date: Tue, 31 Dec 2024 14:37:11 +0000
+Message-ID: <369690.patch.5013f85d6df1@nixpkgs.nixlore.dev>
 In-Reply-To: <369690@nixpkgs.nixlore.dev>
 References: <369690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/f3dce37fde2e3a29af76cff52b3a093640194364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369690/commits/5013f85d6df1a508a2100e3e3ca5320228a7e562
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/mesa/mesa/-/compare/mesa-24.2.6...mesa-24.2.7
-
-Changelog: https://docs.mesa3d.org/relnotes/24.2.7.html
-(cherry picked from commit 459a925026a28f5a762d648108c4d21068d080e3)
----
- pkgs/development/libraries/mesa/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/mesa/common.nix b/pkgs/development/libraries/mesa/common.nix
-index 6c349d679871..4aecdcc2c450 100644
---- a/pkgs/development/libraries/mesa/common.nix
-+++ b/pkgs/development/libraries/mesa/common.nix
-@@ -5,14 +5,14 @@
- # nix build .#legacyPackages.x86_64-darwin.mesa .#legacyPackages.aarch64-darwin.mesa
- rec {
-   pname = "mesa";
--  version = "24.2.6";
-+  version = "24.2.7";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = "mesa";
-     rev = "mesa-${version}";
--    hash = "sha256-yoX2DvinzqrG+rekiqO/iG6F6Zn63WC+ZaathimxO1g=";
-+    hash = "sha256-AM9npUnf/Cl/kPahqeK4Vt6piHv8gKOqrTkE36RIMlg=";
-   };
- 
-   meta = {
+[nixlore: commit 5013f85d6df1a508a2100e3e3ca5320228a7e562 is a merge and has no patch of its own.]

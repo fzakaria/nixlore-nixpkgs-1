@@ -1,49 +1,47 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "Vladimir Panteleev" <git@cy.md>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/luksroot: Implement keyFileTimeout (for non-systemd initrd)
-Date: Tue, 31 Dec 2024 11:23:25 +0000
-Message-ID: <369628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/luksroot: Implement keyFileTimeout
+Date: Tue, 31 Dec 2024 11:23:26 +0000
+Message-ID: <369628.patch.2d1e20ec05f4@nixpkgs.nixlore.dev>
+In-Reply-To: <369628@nixpkgs.nixlore.dev>
+References: <369628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369628/commits/2d1e20ec05f40828957ed46d095fcc95fa0e9421
 X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user can then specify a very large timeout if they want to e.g. use remote unlocking to provision the key to the machine.
-
-Also change the `for try in $(seq $secs)` loops to while loops to avoid very large string expansions when passing in a large number.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The user can then specify a very large timeout if they want to
+e.g. use remote unlocking to provision the key to the machine.
 ---
+ nixos/modules/system/boot/luksroot.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369628
-base-commit: 650e71cbf76de8dd16f5648a96981b726c4ef8fe
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index af7362231ea5..c72aa1412000 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -260,7 +260,8 @@ let
+           ${
+             if (dev.keyFile != null) then
+               ''
+-                if wait_target "key file" ${dev.keyFile}; then
++                local timeout=${optionalString (dev.keyFileTimeout != null) (toString dev.keyFileTimeout)}
++                if wait_target "key file" ${dev.keyFile} "$timeout"; then
+                     ${csopen} --key-file=${dev.keyFile} \
+                       ${optionalString (dev.keyFileSize != null) "--keyfile-size=${toString dev.keyFileSize}"} \
+                       ${optionalString (dev.keyFileOffset != null) "--keyfile-offset=${toString dev.keyFileOffset}"}
+@@ -1077,12 +1078,6 @@ in
+         message = "boot.initrd.luks.devices.<name>.bypassWorkqueues is not supported for kernels older than 5.9";
+       }
+ 
+-      {
+-        assertion =
+-          !config.boot.initrd.systemd.enable -> all (x: x.keyFileTimeout == null) (attrValues luks.devices);
+-        message = "boot.initrd.luks.devices.<name>.keyFileTimeout is only supported for systemd initrd";
+-      }
+-
+       {
+         assertion =
+           config.boot.initrd.systemd.enable -> all (dev: !dev.fallbackToPassword) (attrValues luks.devices);

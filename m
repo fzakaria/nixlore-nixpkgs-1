@@ -1,17 +1,47 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.yaml: 2.2.3 -> 2.2.4
-Date: Tue, 31 Dec 2024 08:40:49 +0000
-Message-ID: <369593.r2526274593@nixpkgs.nixlore.dev>
-In-Reply-To: <369593@nixpkgs.nixlore.dev>
-References: <369593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-do: 0.1.5 -> 0.1.6
+Date: Tue, 31 Dec 2024 08:41:08 +0000
+Message-ID: <369599.c2566245830@nixpkgs.nixlore.dev>
+In-Reply-To: <369599@nixpkgs.nixlore.dev>
+References: <369599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369593#pullrequestreview-2526274593
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369599#issuecomment-2566245830
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369599`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do

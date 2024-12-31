@@ -1,41 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python312Packages.pyblu: 1.0.4 -> 2.0.0
-Date: Tue, 31 Dec 2024 14:09:34 +0000
-Message-ID: <369680.patch.7a7e377c9146@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python312Packages.music-assistant-models: 1.1.3 -> 1.1.4
+Date: Tue, 31 Dec 2024 14:09:35 +0000
+Message-ID: <369680.patch.dc7d134fcaa0@nixpkgs.nixlore.dev>
 In-Reply-To: <369680@nixpkgs.nixlore.dev>
 References: <369680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369680/commits/7a7e377c9146597fd5e725693920d06e8792f7e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369680/commits/dc7d134fcaa0f4040998d45b3e0732326ba72bf6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LouisChrist/pyblu/releases/tag/v2.0.0
+https://github.com/music-assistant/models/blob/1.1.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyblu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/music-assistant-models/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyblu/default.nix b/pkgs/development/python-modules/pyblu/default.nix
-index c149661969ea..583618944f91 100644
---- a/pkgs/development/python-modules/pyblu/default.nix
-+++ b/pkgs/development/python-modules/pyblu/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
+index 58e4348622b0..edd4c041095e 100644
+--- a/pkgs/development/python-modules/music-assistant-models/default.nix
++++ b/pkgs/development/python-modules/music-assistant-models/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "pyblu";
--  version = "1.0.4";
-+  version = "2.0.0";
+   pname = "music-assistant-models";
+-  version = "1.1.3";
++  version = "1.1.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "LouisChrist";
-     repo = "pyblu";
+     owner = "music-assistant";
+     repo = "models";
 -    rev = "refs/tags/v${version}";
--    hash = "sha256-BDuptBC72XG+q/5MlbPMjYDIhWKg4gfEo2pLOflwQaM=";
-+    tag = "v${version}";
-+    hash = "sha256-Y/9mPaOgynQock8nakjQHCs9VUs7w7EysYsGsDOM87Y=";
+-    hash = "sha256-FbnwUfAwCwwBKqEUtb2ZBxHehFwJdr9YkuWKox018BY=";
++    tag = version;
++    hash = "sha256-keig18o32X53q/QcoaPO0o9AT4XTEZ+dQ3L6u6BVkLU=";
    };
  
-   pythonRelaxDeps = [ "aiohttp" ];
+   postPatch = ''
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Models used by Music Assistant (shared by client and server";
+     homepage = "https://github.com/music-assistant/models";
+-    changelog = "https://github.com/music-assistant/models/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/music-assistant/models/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ ];
+   };

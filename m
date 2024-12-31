@@ -1,49 +1,211 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lomiri.*: Add mesa.llvmpipeHook, re-allow affected test(s)
-Date: Tue, 31 Dec 2024 00:14:52 +0000
-Message-ID: <369525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lomiri.lomiri-ui-toolkit: Add mesa.llvmpipeHook, re-allow many tests
+Date: Tue, 31 Dec 2024 00:14:53 +0000
+Message-ID: <369525.patch.73750c2c08dc@nixpkgs.nixlore.dev>
+In-Reply-To: <369525@nixpkgs.nixlore.dev>
+References: <369525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369525/commits/73750c2c08dc222fda30b90927965dcb0fb4617b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, we were unable to run various tests because `lomiri-ui-toolkit` only *mostly* works without an OpenGL context: Anything that would initialise `ShapeMaterial` would cause a segfault of the process, due to `QOpenGLContext::currentContext()` returning `NULL` and missing handling for this situation: https://gitlab.com/ubports/development/core/lomiri-ui-toolkit/-/issues/35
-
-With `mesa.llvmpipeHook` introduced in https://github.com/NixOS/nixpkgs/commit/b0a82fe902ac966c231389c5c42ad4271c28fb1e, we can provide a software OpenGL setup to the tests. This allows us to stop patching out those tests. :partying_face:
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+mesa.llvmpipeHook makes https://gitlab.com/ubports/development/core/lomiri-ui-toolkit/-/issues/35 not a critical issue anymore
 ---
+ .../2001-Mark-problematic-tests.patch         | 155 ------------------
+ .../lomiri/qml/lomiri-ui-toolkit/default.nix  |   4 +-
+ 2 files changed, 2 insertions(+), 157 deletions(-)
+ delete mode 100644 pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369525
-base-commit: 9b0737128489e9a23c9570cffce7aae5bf9db899
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
+deleted file mode 100644
+index 7f2a4daab565..000000000000
+--- a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
++++ /dev/null
+@@ -1,155 +0,0 @@
+-From c71d5fed4ef1f0b6d56400cddf02d8ac438168c8 Mon Sep 17 00:00:00 2001
+-From: OPNA2608 <opna2608@protonmail.com>
+-Date: Wed, 17 Apr 2024 16:18:23 +0200
+-Subject: [PATCH] Mark problematic tests
+-
+-- ShapeMaterial requires a Qt OpenGL context, doesn't work in our sandbox
+-- SignalSpy on QML shaders compilers don't see changes
+-- TypeError on some properties with Qt 5.15
+-  https://gitlab.com/ubports/development/core/lomiri-ui-toolkit/-/issues/9
+----
+- tests/checkresults.sh | 88 ++++++++++++++++++++++++++++++++++++++++---
+- 1 file changed, 82 insertions(+), 6 deletions(-)
+-
+-diff --git a/tests/checkresults.sh b/tests/checkresults.sh
+-index fc498985e..b5d204d0d 100755
+---- a/tests/checkresults.sh
+-+++ b/tests/checkresults.sh
+-@@ -22,6 +22,7 @@ ERRORS_PATTERN='<failure'
+- 
+- FAILURES=0
+- FATAL_WARNINGS=0
+-+EXCEPTED_FAILURES=0
+- EXCEPTED=0
+- for _XML in $*; do
+-     _TESTNAME=$(basename $_XML | sed -r 's@(.+)\.xml@\1@' -)
+-@@ -31,7 +32,71 @@ for _XML in $*; do
+-       exit 1
+-     fi
+- 
+--    EXCEPTIONS='components_benchmark \
+-+    ERROR_EXCEPTIONS='\
+-+                tst_actionbar.13.qml \
+-+                tst_actionlist.13.qml \
+-+                tst_adaptivepagelayout.13.qml \
+-+                tst_adaptivepagelayout_configuration.13.qml \
+-+                tst_combobutton.11.qml \
+-+                tst_combobutton.13.qml \
+-+                tst_contextual_actions.13.qml \
+-+                tst_focus.13.qml \
+-+                tst_header.13.qml \
+-+                tst_hide_chrome.11.qml \
+-+                tst_listitem.12.qml \
+-+                tst_listitem.13.qml \
+-+                tst_listitem_actions_breaks_selectmode.12.qml \
+-+                tst_listitem_extras.13.qml \
+-+                tst_listitem_focus.13.qml \
+-+                tst_listitem_horizontal_navigation.13.qml \
+-+                tst_listitem_selectmode.12.qml \
+-+                tst_listitem_selectmode.13.qml \
+-+                tst_listitems_itemselector.11.qml \
+-+                tst_listitems_standard.11.qml \
+-+                tst_listitems_standard.13.qml \
+-+                tst_lomirilistview.11.qml \
+-+                tst_lomiritestcase.qml \
+-+                tst_multicolumnheader.13.qml \
+-+                tst_optionselector.11.qml \
+-+                tst_optionselector.13.qml \
+-+                tst_page_with_header.13.qml \
+-+                tst_pagehead_back_action.13.qml \
+-+                tst_pagehead_contents_width.13.qml \
+-+                tst_pagehead_sections.13.qml \
+-+                tst_pagehead_visible.13.qml \
+-+                tst_pageheader.13.qml \
+-+                tst_pagestack.13.qml \
+-+                tst_pagestack.DEPRECATED_APPHEADER_TABS.13.qml \
+-+                tst_picker.11.qml \
+-+                tst_picker.13.qml \
+-+                tst_popover.12.qml \
+-+                tst_popover.13.qml \
+-+                tst_popups_dialog.13.qml \
+-+                tst_popups_pagestack.13.qml \
+-+                tst_pulltorefresh_pagestack_topmargin.13.qml \
+-+                tst_slider.11.qml \
+-+                tst_slider.13.qml \
+-+                tst_switch_bug1510919.13.qml \
+-+                tst_tabs.11.qml \
+-+                tst_tabs.13.qml \
+-+                tst_tabs.DEPRECATED_TOOLBAR.11.qml \
+-+                tst_textarea.11.qml \
+-+                tst_textarea_in_flickable.11.qml \
+-+                tst_textfield.11.qml \
+-+                tst_textinput_common.12.qml \
+-+                tst_textinput_common.13.qml \
+-+                tst_toggles.13.qml \
+-+                inversemousearea \
+-+                layouts \
+-+                recreateview \
+-+                subtheming \
+-+                swipearea \
+-+                tst_icon.11.qml \
+-+                tst_icon.13.qml \
+-+                '
+-+
+-+    EXCEPTIONS='\
+-+                components_benchmark \
+-                 tst_tabbar.11.qml \
+-                 tst_datepicker.bug1567840.SEGFAULT.12.qml \
+-                 tst_datepicker.bug1567840.SEGFAULT.13.qml \
+-@@ -49,22 +114,28 @@ for _XML in $*; do
+-                 inversemousearea \
+-                 tst_listitem_focus_bug.13.qml \
+-                 tst_shortcuts.13.qml \
+-+                tst_pagestack.DEPRECATED_TOOLBAR.11.qml \
+-                 '
+- 
+-     WARNINGS=$(grep -c -P "$WARNINGS_PATTERN" $_XML)
+-     ERRORS=$(grep -c -P "$ERRORS_PATTERN" $_XML)
+-     if [ $ERRORS -ne 0 ]; then
+--      FAILURES_FILES="${FAILURES_FILES}  ${_TESTNAME}\n"
+--      ((FAILURES+=$ERRORS))
+-+      if [[ " $ERROR_EXCEPTIONS " == *" $_TESTNAME "* ]]; then
+-+        EXCEPTED_FAILURES_FILES="${EXCEPTED_FAILURES_FILES}  ${_TESTNAME}\n"
+-+        ((EXCEPTED_FAILURES+=$ERRORS))
+-+      else
+-+        FAILURES_FILES="${FAILURES_FILES}  ${_TESTNAME}\n"
+-+        ((FAILURES+=$ERRORS))
+-+      fi
+-     elif [ $WARNINGS -ne 0 ]; then
+--      if [[ $EXCEPTIONS == *$_TESTNAME* ]]; then
+-+      if [[ " $EXCEPTIONS " == *" $_TESTNAME "* ]]; then
+-         EXCEPTED_FILES="${EXCEPTED_FILES}  ${_TESTNAME}\n"
+-         ((EXCEPTED+=$WARNINGS))
+-       else
+-         FATAL_WARNINGS_FILES="${FATAL_WARNINGS_FILES}  ${_TESTNAME}\n"
+-         ((FATAL_WARNINGS+=$WARNINGS))
+-       fi
+--    elif [[ $EXCEPTIONS == *$_TESTNAME* ]]; then
+-+    elif [[ " $ERROR_EXCEPTIONS " == *" $_TESTNAME "* || " $EXCEPTIONS " == *" $_TESTNAME "* ]]; then
+-       WOOT_FILES="${WOOT_FILES}  ${_TESTNAME}\n"
+-     fi
+- done
+-@@ -82,6 +153,11 @@ if [ -n "$FATAL_WARNINGS_FILES" ]; then
+-     echo -e "$FATAL_WARNINGS_FILES"
+- fi
+- 
+-+if [ -n "$EXCEPTED_FAILURES_FILES" ]; then
+-+    echo The following tests issued $EXCEPTED_FAILURES expected failures:
+-+    echo -e "$EXCEPTED_FAILURES_FILES"
+-+fi
+-+
+- if [ -n "$EXCEPTED_FILES" ]; then
+-     echo The following tests issued $EXCEPTED expected warnings:
+-     echo -e "$EXCEPTED_FILES"
+-@@ -89,7 +165,7 @@ fi
+- 
+- if [ -n "$WOOT_FILES" ]; then
+-     echo Woot! Known problematic tests passed!
+--    echo Consider removing these from EXCEPTIONS in ${0#$(pwd)/}!
+-+    echo Consider removing these from ERROR_EXCEPTIONS/EXCEPTIONS in ${0#$(pwd)/}!
+-     echo -e "$WOOT_FILES"
+- fi
+- 
+--- 
+-2.42.0
+-
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
+index d0bedb67bd52..831b8850b02a 100644
+--- a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
++++ b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
+@@ -10,6 +10,7 @@
+   gdb,
+   glib,
+   lttng-ust,
++  mesa,
+   perl,
+   pkg-config,
+   python3,
+@@ -60,8 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   patches = [
+-    ./2001-Mark-problematic-tests.patch
+-
+     (substituteAll {
+       src = ./2002-Nixpkgs-versioned-QML-path.patch.in;
+       name = "2002-Nixpkgs-versioned-QML-path.patch";
+@@ -149,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
+     dbus-test-runner
+     dpkg # `dpkg-architecture -qDEB_HOST_ARCH` response decides how tests are run
+     gdb
++    mesa.llvmpipeHook # ShapeMaterial needs an OpenGL context: https://gitlab.com/ubports/development/core/lomiri-ui-toolkit/-/issues/35
+     xvfb-run
+   ];
+ 

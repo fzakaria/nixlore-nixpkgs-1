@@ -1,22 +1,32 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login fails with `security.enableWrappers = false`
-Date: Tue, 31 Dec 2024 22:14:44 +0000
-Message-ID: <369441.c2566733000@nixpkgs.nixlore.dev>
-In-Reply-To: <369441@nixpkgs.nixlore.dev>
-References: <369441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos-option: rewrite as a nix script, 2nd try
+Date: Tue, 31 Dec 2024 22:31:47 +0000
+Message-ID: <369151.c2566737887@nixpkgs.nixlore.dev>
+In-Reply-To: <369151@nixpkgs.nixlore.dev>
+References: <369151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369441#issuecomment-2566733000
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369151#issuecomment-2566737887
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libpam` is a popular dependency. You would need to rebuild all reverse dependencies that lead up to `login` (at least `shadow` itself) if the patch to be made conditional.
+Yea, it's the `toString ./nixos-option.nix`.
+```
+$ nix-instantiate -I nixpkgs=flake:git+file://$(pwd) --store /mnt '<nixpkgs>' -A nixos-option 
+/nix/store/h3y1dif8kjrqsvqm8j29s3psw3bfd0v8-nixos-option.drv
 
-I see a few options here:
-1. you can build `shadow` without `pam` support: untested `shadow = prev.shadow.override { pam = null; }` overlay could do the trick
-2. `nixpkgs` could expose a knob for `libpam` to make the patch application optional. That way an overlay with `libpam = prev.libpam.override { withNixosWrapper = false; }`. could do the trick.
-3. something else
-
-It feels like none of those would be reasonable for `security.enableWrappers = false;` knob. It could be easier to provide `/run/wrappers/bin/unix_chkpwd` as a symlinks to the binary directly.
+$ nix-instantiate -I nixpkgs=flake:git+file://$(pwd) '<nixpkgs>' -A nixos-option 
+/nix/store/ls4jvp80zh5xypkc2qfal8khchn88r23-nixos-option.drv
+```
+```
+$ nix-diff /nix/store/ls4jvp80zh5xypkc2qfal8khchn88r23-nixos-option.drv /nix/store/h3y1dif8kjrqsvqm8j29s3psw3bfd0v8-nixos-option.drv
+- /nix/store/ls4jvp80zh5xypkc2qfal8khchn88r23-nixos-option.drv:{out}
++ /nix/store/h3y1dif8kjrqsvqm8j29s3psw3bfd0v8-nixos-option.drv:{out}
+• The environments do not match:
+    nixosOptionNix=''
+    /nix/store/lf4022bpwbw98fl4jk8rd82p454kmfv1-source/pkgs/by-name/ni/nixos-option/nixos-option.nix/mnt/nix/store/lf4022bpwbw98fl4jk8rd82p454kmfv1-source/pkgs/by-name/ni/nixos-option/nixos-option.nix
+''
+```
+This is *sort of* a variant of the chroot bug that afflicts filesets, because I used flakes and `toString ./nixos-option.nix` in a flake ought to return the `/nix/store` path, not the `/mnt/nix/store` path. But if I weren't using flakes, `toString` would have resulted in something like `/home/will/nixpkgs/...` anyway, which is of course wrong. So even ignoring the chroot bug this code is wrong.

@@ -1,31 +1,15 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.collectModules: improve readability by replacing implication
-Date: Tue, 31 Dec 2024 21:47:38 +0000
-Message-ID: <369792.patch.e51cc8a2a6d3@nixpkgs.nixlore.dev>
-In-Reply-To: <369792@nixpkgs.nixlore.dev>
-References: <369792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "ghostty: add darwin package"
+Date: Tue, 31 Dec 2024 21:55:19 +0000
+Message-ID: <369788.merged.1735682119@nixpkgs.nixlore.dev>
+In-Reply-To: <369788@nixpkgs.nixlore.dev>
+References: <369788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369792/commits/e51cc8a2a6d3e8d1919ab6766b8ffd3d2a9ddbe2
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369788
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/lib/modules.nix b/lib/modules.nix
-index f5b8af0e9858..79b8f25c2f43 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -364,7 +364,7 @@ let
-         if class != null
-         then
-           m:
--            if m._class != null -> m._class == class
-+            if m._class == null || m._class == class
-             then m
-             else
-               throw "The module ${m._file or m.key} was imported into ${class} instead of ${m._class}."
+Merged into master as 7a581bf7bf15a177d94d36197d158156543e4776.

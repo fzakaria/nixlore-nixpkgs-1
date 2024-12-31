@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.1.3 -> 2.2.1
-Date: Tue, 31 Dec 2024 14:10:38 +0000
-Message-ID: <369557.c2566484109@nixpkgs.nixlore.dev>
-In-Reply-To: <369557@nixpkgs.nixlore.dev>
-References: <369557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpu-screen-recorder-ui: init at 1.12.2
+Date: Tue, 31 Dec 2024 14:10:46 +0000
+Message-ID: <369574.rc1900131002@nixpkgs.nixlore.dev>
+In-Reply-To: <369574@nixpkgs.nixlore.dev>
+References: <369574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369557#issuecomment-2566484109
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#discussion_r1900131002
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-notification.nix b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-notification.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  version = "1.0.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://dec05eba.com/snapshot/${pname}.git.${version}.tar.gz";
+> +    hash = "sha256-cyM3y1MYZNEHKyiyAqYXcSwZe0tcnPNukxErm/dIo6Y=";
+> +  };
+> +
+> +  sourceRoot = ".";
+
+No need for this

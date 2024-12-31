@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Bakan0" <Bakan0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devtoys: init at 2.0.8.0
-Date: Tue, 31 Dec 2024 06:52:06 +0000
-Message-ID: <368003.closed.1735627926@nixpkgs.nixlore.dev>
-In-Reply-To: <368003@nixpkgs.nixlore.dev>
-References: <368003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] immersed: 10.5.0 -> 10.6.0
+Date: Tue, 31 Dec 2024 08:57:38 +0000
+Message-ID: <367765.closed.1735635458@nixpkgs.nixlore.dev>
+In-Reply-To: <367765@nixpkgs.nixlore.dev>
+References: <367765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368003
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367765
+X-GitHub-Login: Bakan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

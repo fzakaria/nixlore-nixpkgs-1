@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] python312Packages.jinja2: 3.1.4 -> 3.1.5
-Date: Tue, 31 Dec 2024 14:24:44 +0000
-Message-ID: <367829.merged.1735655084@nixpkgs.nixlore.dev>
-In-Reply-To: <367829@nixpkgs.nixlore.dev>
-References: <367829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] arpack: use openblas on darwin; fix build; enable eigen
+Date: Tue, 31 Dec 2024 15:12:32 +0000
+Message-ID: <367594.r2526541874@nixpkgs.nixlore.dev>
+In-Reply-To: <367594@nixpkgs.nixlore.dev>
+References: <367594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367829
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367594#pullrequestreview-2526541874
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as 7370cb4676440885d4eb311904fd018aba2e1848.
+Approved.
+
+Looks good – is there a reason not to default to Accelerate for Darwin though since apparently it’s what upstream defaults to and tests in CI? (And also maybe the last commit should be squashed into the first one given the different approach?)
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

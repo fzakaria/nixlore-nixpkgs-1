@@ -1,20 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] haskellPackages: update stackage and hackage
-Date: Tue, 31 Dec 2024 21:06:23 +0000
-Message-ID: <369373.c2566710759@nixpkgs.nixlore.dev>
-In-Reply-To: <369373@nixpkgs.nixlore.dev>
-References: <369373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ghostty: improve darwin expression
+Date: Tue, 31 Dec 2024 21:09:27 +0000
+Message-ID: <369529.c2566711724@nixpkgs.nixlore.dev>
+In-Reply-To: <369529@nixpkgs.nixlore.dev>
+References: <369529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369373#issuecomment-2566710759
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369529#issuecomment-2566711724
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages that will fix themselves in the next iteration:
+> which has yet to come out after the vulnerability being public for more than a day
 
-- [ ] hasktorch and friends
-- [x] hsc3
-- [x] gi-nm possibly (or in Stackage LTS 23?)
-- [x] libremidi
+FWIW AFAICT it was not fully public, just available to beta testers. It was published a few minutes ago. (But there are admittedly a lot of beta testers.)
+
+(Reverting seems reasonable. We will hopefully be able to build for Darwin from source at some point fairly soon.)

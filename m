@@ -1,27 +1,40 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
-Date: Tue, 31 Dec 2024 03:25:01 +0000
-Message-ID: <369397.rc1899896962@nixpkgs.nixlore.dev>
-In-Reply-To: <369397.rc1899889821@nixpkgs.nixlore.dev>
-References: <369397@nixpkgs.nixlore.dev> <369397.rc1899889821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiomealie: 0.9.4 -> 0.9.5
+Date: Tue, 31 Dec 2024 03:29:32 +0000
+Message-ID: <369499.c2566102269@nixpkgs.nixlore.dev>
+In-Reply-To: <369499@nixpkgs.nixlore.dev>
+References: <369499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1899896962
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369499#issuecomment-2566102269
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "pixi-pack";
-> +  version = "0.3.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Quantco";
-> +    repo = "pixi-pack";
-> +    rev = "refs/tags/v${version}";
+## `nixpkgs-review` result
 
-tag can't using nix-update-script now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369499`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- isponsorblocktv
+- isponsorblocktv.dist
+
+  :white_check_mark: 10 packages built:
+
+- forgejo-cli
+- home-assistant-component-tests.mealie
+- python312Packages.aiomealie
+- python312Packages.aiomealie.dist
+- python312Packages.async-cache
+- python312Packages.async-cache.dist
+- python313Packages.aiomealie
+- python313Packages.aiomealie.dist
+- python313Packages.async-cache
+- python313Packages.async-cache.dist

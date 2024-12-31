@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-powder-toy: 98.2.365 -> 99.0.377
-Date: Tue, 31 Dec 2024 18:34:59 +0000
-Message-ID: <369313.c2566650463@nixpkgs.nixlore.dev>
-In-Reply-To: <369313@nixpkgs.nixlore.dev>
-References: <369313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] treewide/nixos: remove `with lib;` part 12
+Date: Tue, 31 Dec 2024 18:41:40 +0000
+Message-ID: <369419.c2566653830@nixpkgs.nixlore.dev>
+In-Reply-To: <369419@nixpkgs.nixlore.dev>
+References: <369419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369313#issuecomment-2566650463
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419#issuecomment-2566653830
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369313`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- the-powder-toy
+Damn it! Ugh. I'm not merging any more of these because I can't verify correctness if I can't trust the tool to mutate the right areas. I checked on the commit that introduced the error (4b798ee63e85e8607a6e61ea7f755121737ac84c). It's within a "with pkgs" context and I suspect that's what caused the issue, but I can't tell.

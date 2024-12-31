@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: goocanvas2
-Date: Tue, 31 Dec 2024 14:21:13 +0000
-Message-ID: <369621.c2566490835@nixpkgs.nixlore.dev>
-In-Reply-To: <369621@nixpkgs.nixlore.dev>
-References: <369621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clazy: 1.12 -> 1.13
+Date: Tue, 31 Dec 2024 14:22:00 +0000
+Message-ID: <369681.rc1900135465@nixpkgs.nixlore.dev>
+In-Reply-To: <369681.patch.15332b265d59@nixpkgs.nixlore.dev>
+References: <369681@nixpkgs.nixlore.dev> <369681.patch.15332b265d59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369621#issuecomment-2566490835
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369681#discussion_r1900135465
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed via https://github.com/NixOS/nixpkgs/pull/369348
+> diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
+> @@ -5,17 +5,19 @@
+> [...]
+> +  version = "1.13";
+>  
+>    src = fetchFromGitHub {
+>      owner = "KDE";
+>      repo = "clazy";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-Fex0BAmCZUYcNJriHHt/QPi5IgSH/yhnpGCFFZMMD/g=";
+> +    tag = finalAttrs.version;
+
+Missing v prefix

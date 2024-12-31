@@ -1,15 +1,70 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.orbax-checkpoint: 0.10.3 -> 0.11.0
-Date: Tue, 31 Dec 2024 01:37:23 +0000
-Message-ID: <369467.merged.1735609043@nixpkgs.nixlore.dev>
-In-Reply-To: <369467@nixpkgs.nixlore.dev>
-References: <369467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lomiri.*: Add mesa.llvmpipeHook, re-allow affected test(s)
+Date: Tue, 31 Dec 2024 01:41:34 +0000
+Message-ID: <369525.c2566062283@nixpkgs.nixlore.dev>
+In-Reply-To: <369525@nixpkgs.nixlore.dev>
+References: <369525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369467
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369525#issuecomment-2566062283
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce61cfaeed655a25319b1dc15d56da37be1e9312.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369525`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- ayatana-indicator-sound
+
+  :white_check_mark: 41 packages built:
+
+- ayatana-indicator-bluetooth
+- ayatana-indicator-datetime
+- ayatana-indicator-display
+- ayatana-indicator-power
+- ayatana-indicator-session
+- deltatouch
+- libayatana-common
+- lomiri.lomiri
+- lomiri.lomiri-calculator-app
+- lomiri.lomiri-camera-app
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-content-hub
+- lomiri.lomiri-content-hub.dev
+- lomiri.lomiri-content-hub.doc
+- lomiri.lomiri-content-hub.examples
+- lomiri.lomiri-docviewer-app
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-gallery-app
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-indicator-network.dev
+- lomiri.lomiri-indicator-network.doc
+- lomiri.lomiri-mediaplayer-app
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-terminal-app
+- lomiri.lomiri-ui-extras
+- lomiri.lomiri-ui-toolkit
+- lomiri.lomiri-ui-toolkit.dev
+- lomiri.lomiri-ui-toolkit.doc
+- lomiri.lomiri-url-dispatcher
+- lomiri.lomiri-url-dispatcher.dev
+- lomiri.lomiri-url-dispatcher.lib
+- lomiri.morph-browser
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lomiri.telephony-service
+- lomiri.teleports
+- sqlitestudio

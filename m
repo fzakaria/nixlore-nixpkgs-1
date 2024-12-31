@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epubcheck: 5.1.0 -> 5.2.0
-Date: Tue, 31 Dec 2024 00:51:02 +0000
-Message-ID: <369532.patch.a1436e5414bb@nixpkgs.nixlore.dev>
-In-Reply-To: <369532@nixpkgs.nixlore.dev>
-References: <369532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sby: 0.47 -> 0.48
+Date: Tue, 31 Dec 2024 00:53:53 +0000
+Message-ID: <369528.c2566045000@nixpkgs.nixlore.dev>
+In-Reply-To: <369528@nixpkgs.nixlore.dev>
+References: <369528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369532/commits/a1436e5414bb84c75a11f498e4e8c8cae30c9574
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369528#issuecomment-2566045000
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ep/epubcheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ep/epubcheck/package.nix b/pkgs/by-name/ep/epubcheck/package.nix
-index d3426983efa1..1619d621f0e0 100644
---- a/pkgs/by-name/ep/epubcheck/package.nix
-+++ b/pkgs/by-name/ep/epubcheck/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epubcheck";
--  version = "5.1.0";
-+  version = "5.2.0";
- 
-   src = fetchzip {
-     url = "https://github.com/w3c/epubcheck/releases/download/v${version}/epubcheck-${version}.zip";
--    sha256 = "sha256-gskQ02lGka3nBHSDXO3TpKSQzaoaJUQY9AvWG7L+1YM=";
-+    sha256 = "sha256-7Vfbs0lqrm/YDSfvMxaQu9IsYx1PugpbsDYLU2fIC6U=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369528`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+- python312Packages.luna-soc
+- python312Packages.luna-soc.dist
+- python312Packages.luna-usb
+- python312Packages.luna-usb.dist
+- python313Packages.luna-soc
+- python313Packages.luna-soc.dist
+- python313Packages.luna-usb
+- python313Packages.luna-usb.dist
+
+  :x: 2 packages failed to build:
+
+- cynthion
+- cynthion.dist
+
+  :white_check_mark: 15 packages built:
+
+- glasgow
+- glasgow.dist
+- python312Packages.amaranth
+- python312Packages.amaranth-boards
+- python312Packages.amaranth-boards.dist
+- python312Packages.amaranth-soc
+- python312Packages.amaranth-soc.dist
+- python312Packages.amaranth.dist
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-boards.dist
+- python313Packages.amaranth-soc
+- python313Packages.amaranth-soc.dist
+- python313Packages.amaranth.dist
+- sby

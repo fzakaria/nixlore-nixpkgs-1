@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
-Date: Tue, 31 Dec 2024 15:56:44 +0000
-Message-ID: <363449.rc1900175832@nixpkgs.nixlore.dev>
-In-Reply-To: <363449.patch.41b14024d24b@nixpkgs.nixlore.dev>
-References: <363449@nixpkgs.nixlore.dev> <363449.patch.41b14024d24b@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2024 20:26:08 +0000
+Message-ID: <363449.rc1900258236@nixpkgs.nixlore.dev>
+In-Reply-To: <363449.rc1900175832@nixpkgs.nixlore.dev>
+References: <363449@nixpkgs.nixlore.dev> <363449.rc1900175832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1900175832
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1900258236
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      useLLVM = final.isFreeBSD || final.isOpenBSD;
 > +      useLLVM = final.isFreeBSD || final.isOpenBSD || final.isLLVMLibc;
 
-OOC does it make sense to ever use LLVM libc with GCC?
+Hard to say based on whether GCC supports the naked attribute for specific targets. I was thinking the LLVM abi which means to use the libc that it'd make sense to use the entire toolchain. That's what the team upstream thinks as well.

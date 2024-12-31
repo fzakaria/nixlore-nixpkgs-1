@@ -1,15 +1,15 @@
-From: "jasonkwh" <jasonkwh@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microphone not working on NixOS 24.11
-Date: Tue, 31 Dec 2024 13:16:59 +0000
-Message-ID: <365577.c2566448392@nixpkgs.nixlore.dev>
-In-Reply-To: <365577@nixpkgs.nixlore.dev>
-References: <365577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nicotine-plus: 3.3.6 -> 3.3.7
+Date: Tue, 31 Dec 2024 13:56:02 +0000
+Message-ID: <365648.merged.1735653362@nixpkgs.nixlore.dev>
+In-Reply-To: <365648@nixpkgs.nixlore.dev>
+References: <365648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365577#issuecomment-2566448392
-X-GitHub-Login: jasonkwh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365648
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guys, seems like the issue has been resolved in the recent Nix release with kernel 6.12.7.
+Merged into master as dac634bfca1da1836dcc119db69ba0aef71a2482.

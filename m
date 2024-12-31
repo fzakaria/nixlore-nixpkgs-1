@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprutils: 0.2.6 -> 0.3.0
-Date: Tue, 31 Dec 2024 20:08:52 +0000
-Message-ID: <369768.patch.325d741a06f0@nixpkgs.nixlore.dev>
-In-Reply-To: <369768@nixpkgs.nixlore.dev>
-References: <369768@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.nbmake
+Date: Tue, 31 Dec 2024 20:10:04 +0000
+Message-ID: <369767.c2566690757@nixpkgs.nixlore.dev>
+In-Reply-To: <369767@nixpkgs.nixlore.dev>
+References: <369767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369768/commits/325d741a06f08db843d44fb376ab39d457d5309a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369767#issuecomment-2566690757
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hyprutils/package.nix b/pkgs/by-name/hy/hyprutils/package.nix
-index de29c5adcf52..fec3042b5a4d 100644
---- a/pkgs/by-name/hy/hyprutils/package.nix
-+++ b/pkgs/by-name/hy/hyprutils/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprutils";
--  version = "0.2.6";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprutils";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-+JeO9gevnXannQxMfR5xzZtF4sYmSlWkX/BPmPx0mWk=";
-+    hash = "sha256-5Wvsn+0/Hu6eUUToK9hBWwRlbg1i++lc9or4yPYBUuk=";
-   };
- 
-   nativeBuildInputs = [
+Try `  pytestFlagsArray = [ "--maxprocesses=1" ];`

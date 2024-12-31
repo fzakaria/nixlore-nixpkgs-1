@@ -1,63 +1,89 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] flattenReferencesGraph: avoid `lib.fileset`
-Date: Tue, 31 Dec 2024 15:06:14 +0000
-Message-ID: <369694.patch.3c65f3d84651@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nixpkgs-manual: avoid `lib.fileset`
+Date: Tue, 31 Dec 2024 15:06:15 +0000
+Message-ID: <369694.patch.2eae7d63e29c@nixpkgs.nixlore.dev>
 In-Reply-To: <369694@nixpkgs.nixlore.dev>
 References: <369694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369694/commits/3c65f3d84651fd1b120db0d26bc140f6275aafec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369694/commits/2eae7d63e29c74afb9bca17746528dc62ba5486d
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure `nix-gitignore.gitignoreSource` fares any better
-with chroot stores, but so far it’s always been `lib.fileset`
-that has caused issues with the installer ISO, and a blanket ban on
-`lib.fileset` seems like the simplest remedy unless it turns out that
-one of the other source filtering helpers causes issues.
+I don’t love this, and I’m not convinced it doesn’t have the
+same pitfalls as filesets, but see the `flattenReferencesGraph`
+commit for reasoning.
 
-This could probably be omitted entirely as it’s just an aid for
-development convenience, anyway.
-
-This reverts commit ba5a5fac7bb68edfb1de329ca037ebe0d4094560.
-This reverts commit 9ae0f7757760d269c0f3865aed98a3dfaafd6d3d.
+It may be better to ban the relevant builtins entirely and just move
+things into subdirectories when needed, but I didn’t want to do
+more surgery to this part of the tree than necessary to solve the
+immediate problem.
 ---
- pkgs/by-name/fl/flattenReferencesGraph/package.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ doc/doc-support/lib-function-docs.nix |  7 +++----
+ doc/doc-support/package.nix           | 26 ++++++++++++++++----------
+ 2 files changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flattenReferencesGraph/package.nix b/pkgs/by-name/fl/flattenReferencesGraph/package.nix
-index 9adb9a320e0c..c3c7edb17609 100644
---- a/pkgs/by-name/fl/flattenReferencesGraph/package.nix
-+++ b/pkgs/by-name/fl/flattenReferencesGraph/package.nix
-@@ -1,25 +1,19 @@
- {
-   callPackage,
--  lib,
-+  nix-gitignore,
-   python3Packages,
- }:
- let
--  inherit (lib) fileset;
-   helpers = callPackage ./helpers.nix { };
-   pythonPackages = python3Packages;
-+
- in
- pythonPackages.buildPythonApplication {
-   version = "0.1.0";
-   pname = "flatten-references-graph";
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+index 51b4601975c3..9a2f0667dd60 100644
+--- a/doc/doc-support/lib-function-docs.nix
++++ b/doc/doc-support/lib-function-docs.nix
+@@ -90,10 +90,7 @@
+ stdenvNoCC.mkDerivation {
+   name = "nixpkgs-lib-docs";
  
--  src = fileset.toSource {
--    root = ./src;
--    fileset = fileset.unions [
--      ./src/.flake8
--      ./src/flatten_references_graph
--      ./src/setup.py
--    ];
+-  src = lib.fileset.toSource {
+-    root = ../..;
+-    fileset = ../../lib;
 -  };
-+  # Note: this uses only ./src/.gitignore
-+  src = nix-gitignore.gitignoreSource [ ] ./src;
++  src = ../../lib;
  
-   propagatedBuildInputs = with pythonPackages; [
-     igraph
+   nativeBuildInputs = [
+     nixdoc
+@@ -101,6 +98,8 @@ stdenvNoCC.mkDerivation {
+   ];
+ 
+   installPhase = ''
++    cd ..
++
+     export NIX_STATE_DIR=$(mktemp -d)
+     nix-instantiate --eval --strict --json ${./lib-function-locations.nix} \
+       --arg nixpkgsPath "./." \
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index c2bbdf09e533..bc5566f3cbd3 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -25,16 +25,22 @@ stdenvNoCC.mkDerivation (
+ 
+     nativeBuildInputs = [ nixos-render-docs ];
+ 
+-    src = lib.fileset.toSource {
+-      root = ../.;
+-      fileset = lib.fileset.unions [
+-        (lib.fileset.fileFilter (file: file.hasExt "md" || file.hasExt "md.in") ../.)
+-        ../style.css
+-        ../anchor-use.js
+-        ../anchor.min.js
+-        ../manpage-urls.json
+-        ../redirects.json
+-      ];
++    src = lib.cleanSourceWith {
++      src = ../.;
++      filter =
++        path: type:
++        type == "directory"
++        || lib.hasSuffix ".md" path
++        || lib.hasSuffix ".md.in" path
++        || lib.elem path (
++          map toString [
++            ../style.css
++            ../anchor-use.js
++            ../anchor.min.js
++            ../manpage-urls.json
++            ../redirects.json
++          ]
++        );
+     };
+ 
+     postPatch = ''

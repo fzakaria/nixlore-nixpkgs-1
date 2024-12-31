@@ -1,51 +1,45 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xfce: fix after #369419 removed with lib
-Date: Tue, 31 Dec 2024 18:52:59 +0000
-Message-ID: <369745.patch.bef289e3d0bf@nixpkgs.nixlore.dev>
-In-Reply-To: <369745@nixpkgs.nixlore.dev>
-References: <369745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
+Date: Tue, 31 Dec 2024 18:54:24 +0000
+Message-ID: <369746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369745/commits/bef289e3d0bf103d7ebd21ce3f8f5c45ebd346c8
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/xfce.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
-index e5d23ab2259b..32c41449a248 100644
---- a/nixos/modules/services/x11/desktop-managers/xfce.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
-@@ -127,22 +127,22 @@ in
-       xfce.xfce4-taskmanager
-       xfce.xfce4-terminal
-     ] # TODO: NetworkManager doesn't belong here
--      ++ optional config.networking.networkmanager.enable networkmanagerapplet
--      ++ optional config.powerManagement.enable xfce.xfce4-power-manager
--      ++ optionals (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) [
-+      ++ lib.optional config.networking.networkmanager.enable networkmanagerapplet
-+      ++ lib.optional config.powerManagement.enable xfce.xfce4-power-manager
-+      ++ lib.optionals (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) [
-         pavucontrol
-         # volume up/down keys support:
-         # xfce4-pulseaudio-plugin includes all the functionalities of xfce4-volumed-pulse
-         # but can only be used with xfce4-panel, so for no-desktop usage we still include
-         # xfce4-volumed-pulse
-         (if cfg.noDesktop then xfce.xfce4-volumed-pulse else xfce.xfce4-pulseaudio-plugin)
--      ] ++ optionals cfg.enableXfwm [
-+      ] ++ lib.optionals cfg.enableXfwm [
-         xfce.xfwm4
-         xfce.xfwm4-themes
--      ] ++ optionals (!cfg.noDesktop) [
-+      ] ++ lib.optionals (!cfg.noDesktop) [
-         xfce.xfce4-panel
-         xfce.xfdesktop
--      ] ++ optional cfg.enableScreensaver xfce.xfce4-screensaver) excludePackages;
-+      ] ++ lib.optional cfg.enableScreensaver xfce.xfce4-screensaver) excludePackages;
- 
-     programs.gnupg.agent.pinentryPackage = lib.mkDefault pkgs.pinentry-gtk2;
-     programs.xfconf.enable = true;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369746
+base-commit: dfed2d48c1a83cc67cc4e59db455ddb3e8180d25

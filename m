@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi-pack: init at 0.3.1
-Date: Tue, 31 Dec 2024 10:17:55 +0000
-Message-ID: <369397.rc1900035274@nixpkgs.nixlore.dev>
-In-Reply-To: <369397.rc1900024851@nixpkgs.nixlore.dev>
-References: <369397@nixpkgs.nixlore.dev> <369397.rc1900024851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-dash: 4.8.0 -> 4.8.1
+Date: Tue, 31 Dec 2024 10:18:11 +0000
+Message-ID: <369553.r2526348134@nixpkgs.nixlore.dev>
+In-Reply-To: <369553@nixpkgs.nixlore.dev>
+References: <369553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369397#discussion_r1900035274
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369553#pullrequestreview-2526348134
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  stdenv,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  versionCheckHook,
-> +  pkg-config,
-> +  openssl,
-> +  nix-update-script,
-> +  pixi-pack,
+Approved.
 
-Unfortunately no :/
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

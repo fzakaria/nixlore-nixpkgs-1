@@ -1,15 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ivyterm: 1.0.0 -> 1.0.4
-Date: Tue, 31 Dec 2024 15:59:54 +0000
-Message-ID: <369549.c2566556849@nixpkgs.nixlore.dev>
+Date: Tue, 31 Dec 2024 16:00:02 +0000
+Message-ID: <369549.merged.1735660802@nixpkgs.nixlore.dev>
 In-Reply-To: <369549@nixpkgs.nixlore.dev>
 References: <369549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369549#issuecomment-2566556849
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369549
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as fb6283f94314a3977277930f7a3307fcc8343e2b.

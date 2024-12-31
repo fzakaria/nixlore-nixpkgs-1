@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-mongodb-exporter: 0.43.0 -> 0.43.1
-Date: Tue, 31 Dec 2024 22:46:15 +0000
-Message-ID: <367861.merged.1735685175@nixpkgs.nixlore.dev>
-In-Reply-To: <367861@nixpkgs.nixlore.dev>
-References: <367861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 32.2.1 -> 32.3.0
+Date: Tue, 31 Dec 2024 22:48:24 +0000
+Message-ID: <367928.c2566742408@nixpkgs.nixlore.dev>
+In-Reply-To: <367928@nixpkgs.nixlore.dev>
+References: <367928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367928#issuecomment-2566742408
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faa4ab144bdc40cc21f979d58cf1a22e5bce4539.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367928`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- iosevka-bin

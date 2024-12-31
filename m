@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tootik:_0.13.0_=E2=86=92_0.14.0?=
-Date: Tue, 31 Dec 2024 15:56:52 +0000
-Message-ID: <368620.merged.1735660612@nixpkgs.nixlore.dev>
-In-Reply-To: <368620@nixpkgs.nixlore.dev>
-References: <368620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.gogol{,*}: unbreak
+Date: Tue, 31 Dec 2024 16:09:04 +0000
+Message-ID: <368578.c2566563027@nixpkgs.nixlore.dev>
+In-Reply-To: <368578@nixpkgs.nixlore.dev>
+References: <368578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368620
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368578#issuecomment-2566563027
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ca0164573cc7538784f09a11ed41a2cea99138a.
+This override business is very unfortunate. Is there an explanation why there are no hackage releases? Can we please nudge upstream to do them? Maybe we can also add an assert that this override can be removed when a new release happens?
+
+Besides that I don’t see any problems with this PR. Thank you for the contribution.

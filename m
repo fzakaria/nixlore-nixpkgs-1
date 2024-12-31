@@ -1,45 +1,44 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ceph
-Date: Tue, 31 Dec 2024 20:50:36 +0000
-Message-ID: <369777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] GNOME staging updates 2024-12-31
+Date: Tue, 31 Dec 2024 20:54:25 +0000
+Message-ID: <369753.r2526699801@nixpkgs.nixlore.dev>
+In-Reply-To: <369753@nixpkgs.nixlore.dev>
+References: <369753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369777
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369753#pullrequestreview-2526699801
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+- [x] Ran `sysprof`
+- [x] Reviewed upstream changelogs.
+- [x] Successfully built each commit based on `nixos-unstable` with:
 
-Steps to reproduce the behavior:
-
-1. `nix build .#ceph` with the changes in this https://github.com/NixOS/nixpkgs/pull/369622
-
-## Build log
-
-`nix build .#ceph`
+```patch
+--- a/pkgs/development/tools/profiling/sysprof/capture.nix
++++ b/pkgs/development/tools/profiling/sysprof/capture.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   lib,
++  fetchurl,
+   meson,
+   ninja,
+   sysprof,
+@@ -8,8 +9,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "libsysprof-capture";
++  version = "47.0";
+ 
+-  inherit (sysprof) src version;
++  src = fetchurl {
++    url = "mirror://gnome/sources/sysprof/47/sysprof-47.0.tar.xz";
++    hash = "sha256-dCTGKUNGYGVCiMBCSJmMNX0c6H7hVZ/UTfGYCZLvXfU=";
++  };
+ 
+   nativeBuildInputs = [
+     meson
 ```
-$ nix build .#ceph
-...
-/build/ceph-19.2.0/src/osd/osd_types.h: In lambda function:
-/build/ceph-19.2.0/src/common/dout.h:196:73: error: call to non-'constexpr' function 'virtual unsigned int DoutPrefixProvider::get_subsys() const'
-  196 |     dout_impl(pdpp->get_cct(), ceph::dout::need_dynamic(pdpp->get_subsys()), v) \
-      |                                                         ~~~~~~~~~~~~~~~~^~
-/build/ceph-19.2.0/src/common/dout.h:167:58: note: in definition of macro 'dout_impl'
-  167 |       return (cctX->_conf->subsys.template should_gather<sub, v>());    \
-      |                                                          ^~~
-/build/ceph-19.2.0/src/osd/osd_types.h:3704:3: note: in expansion of macro 'ldpp_dout'
- 3704 |   ldpp_dout(dpp, 10) << "build_prior all_probe " << all_probe << dendl;
-      |   ^~~~~~~~~
-/build/ceph-19.2.0/src/common/dout.h:63:20: note: 'virtual unsigned int DoutPrefixProvider::get_subsys() const' declared here
-   63 |   virtual unsigned get_subsys() const = 0;
-      |                    ^~~~~~~~~~
-...
-```
-## Additional context
-
-See https://github.com/NixOS/nixpkgs/pull/369622#issue-2764230927. @emilazy says this might be related to GCC 14: https://github.com/NixOS/nixpkgs/pull/369622#issuecomment-2566454379.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369777

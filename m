@@ -1,45 +1,112 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pygithub3: refactor
-Date: Tue, 31 Dec 2024 17:33:57 +0000
-Message-ID: <369730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pygithub3: refactor
+Date: Tue, 31 Dec 2024 17:33:58 +0000
+Message-ID: <369730.patch.c62ac197df55@nixpkgs.nixlore.dev>
+In-Reply-To: <369730@nixpkgs.nixlore.dev>
+References: <369730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369730/commits/c62ac197df55ed119b1d9b6b12bfe4202222d205
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/github3-py/default.nix     | 51 ++++++++-----------
+ 1 file changed, 22 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369730
-base-commit: b9272eeef6c80859d9be01b19e7c820678838d15
+diff --git a/pkgs/development/python-modules/github3-py/default.nix b/pkgs/development/python-modules/github3-py/default.nix
+index 59535eb25a70..893508c56043 100644
+--- a/pkgs/development/python-modules/github3-py/default.nix
++++ b/pkgs/development/python-modules/github3-py/default.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchPypi,
+   requests,
+   uritemplate,
+   python-dateutil,
+   pyjwt,
++  pytest-xdist,
+   pytestCheckHook,
+   betamax,
+   betamax-matchers,
+@@ -15,54 +15,47 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "github3.py";
++  pname = "github3-py";
+   version = "4.0.1";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.6";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "github3.py";
++    inherit version;
+     hash = "sha256-MNVxB2dT78OJ7cf5qu8zik/LJLVNiWjV85sTQvRd3TY=";
+   };
+ 
+-  nativeBuildInputs = [ hatchling ];
++  patches = [
++    (fetchpatch {
++      # disable tests with "AttributeError: 'MockHTTPResponse' object has no attribute 'close'", due to betamax
++      url = "https://github.com/sigmavirus24/github3.py/commit/9d6124c09b0997b5e83579549bcf22b3e901d7e5.patch";
++      hash = "sha256-8Z4vN7iKl/sOcEJptsH5jsqijZgvL6jS7kymZ8+m6bY=";
++    })
++  ];
++
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     pyjwt
+     python-dateutil
+     requests
+     uritemplate
+   ] ++ pyjwt.optional-dependencies.crypto;
+ 
++  pythonImportsCheck = [ "github3" ];
++
+   nativeCheckInputs = [
++    pytest-xdist
+     pytestCheckHook
+     betamax
+     betamax-matchers
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      # disable tests with "AttributeError: 'MockHTTPResponse' object has no attribute 'close'", due to betamax
+-      url = "https://github.com/sigmavirus24/github3.py/commit/9d6124c09b0997b5e83579549bcf22b3e901d7e5.patch";
+-      hash = "sha256-8Z4vN7iKl/sOcEJptsH5jsqijZgvL6jS7kymZ8+m6bY=";
+-    })
+-  ];
+-
+-  # Solves "__main__.py: error: unrecognized arguments: -nauto"
+-  preCheck = ''
+-    rm tox.ini
+-  '';
+-
+-  disabledTests = [
+-    # FileNotFoundError: [Errno 2] No such file or directory: 'tests/id_rsa.pub'
+-    "test_delete_key"
+-  ];
+-
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github3py.readthedocs.org/en/master/";
+     description = "Wrapper for the GitHub API written in python";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ pSub ];
++    changelog = "https://github.com/sigmavirus24/github3.py/blob/${version}/docs/source/release-notes/${version}.rst";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ pSub ];
+   };
+ }

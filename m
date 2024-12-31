@@ -1,114 +1,53 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] tests.testers.shellcheck: avoid `lib.fileset`
-Date: Tue, 31 Dec 2024 15:06:20 +0000
-Message-ID: <369694.patch.44475aafe3c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] yarn2nix-moretea: avoid `lib.fileset`
+Date: Tue, 31 Dec 2024 15:06:21 +0000
+Message-ID: <369694.patch.ba42e09bf2dc@nixpkgs.nixlore.dev>
 In-Reply-To: <369694@nixpkgs.nixlore.dev>
 References: <369694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369694/commits/44475aafe3c1f67f7a1f304632c9271c61589a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369694/commits/ba42e09bf2dca362e84500f1169b921164bbb8de
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/testers/shellcheck/example.sh     |  3 ---
- pkgs/build-support/testers/shellcheck/src/example.sh |  3 +++
- pkgs/build-support/testers/shellcheck/tester.nix     | 11 ++++++-----
- pkgs/build-support/testers/shellcheck/tests.nix      | 12 ++----------
- 4 files changed, 11 insertions(+), 18 deletions(-)
- delete mode 100644 pkgs/build-support/testers/shellcheck/example.sh
- create mode 100644 pkgs/build-support/testers/shellcheck/src/example.sh
+ .../tools/yarn2nix-moretea/default.nix        |  449 ++
+ .../yarn2nix-moretea/internal/fixup_bin.js    |   53 +
+ .../internal/fixup_yarn_lock.js               |   49 +
+ .../yarn2nix-moretea/nix/expectShFunctions.sh |   30 +
+ .../tools/yarn2nix-moretea/yarn.nix           | 4004 +++++++++++++++++
+ .../yarn2nix-moretea/yarn2nix/default.nix     |  457 --
+ .../yarn2nix/internal/fixup_bin.js            |   53 -
+ .../yarn2nix/internal/fixup_yarn_lock.js      |   49 -
+ .../yarn2nix/nix/expectShFunctions.sh         |   30 -
+ .../tools/yarn2nix-moretea/yarn2nix/yarn.nix  | 4004 -----------------
+ pkgs/top-level/all-packages.nix               |    2 +-
+ 11 files changed, 4586 insertions(+), 4594 deletions(-)
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/default.nix
+ create mode 100755 pkgs/development/tools/yarn2nix-moretea/internal/fixup_bin.js
+ create mode 100755 pkgs/development/tools/yarn2nix-moretea/internal/fixup_yarn_lock.js
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/nix/expectShFunctions.sh
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn.nix
+ delete mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+ delete mode 100755 pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_bin.js
+ delete mode 100755 pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_yarn_lock.js
+ delete mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/nix/expectShFunctions.sh
+ delete mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.nix
 
-diff --git a/pkgs/build-support/testers/shellcheck/example.sh b/pkgs/build-support/testers/shellcheck/example.sh
-deleted file mode 100644
-index 7e89bf37d3cc..000000000000
---- a/pkgs/build-support/testers/shellcheck/example.sh
-+++ /dev/null
-@@ -1,3 +0,0 @@
--#!/usr/bin/env bash
--
--echo $@
-diff --git a/pkgs/build-support/testers/shellcheck/src/example.sh b/pkgs/build-support/testers/shellcheck/src/example.sh
-new file mode 100644
-index 000000000000..7e89bf37d3cc
---- /dev/null
-+++ b/pkgs/build-support/testers/shellcheck/src/example.sh
-@@ -0,0 +1,3 @@
-+#!/usr/bin/env bash
-+
-+echo $@
-diff --git a/pkgs/build-support/testers/shellcheck/tester.nix b/pkgs/build-support/testers/shellcheck/tester.nix
-index 131a64a85157..caa4f51f9927 100644
---- a/pkgs/build-support/testers/shellcheck/tester.nix
-+++ b/pkgs/build-support/testers/shellcheck/tester.nix
-@@ -2,6 +2,7 @@
- {
-   lib,
-   stdenv,
-+  runCommand,
-   shellcheck,
- }:
- 
-@@ -10,7 +11,7 @@
- # Tests: ./tests.nix
- { src }:
- let
--  inherit (lib) fileset pathType isPath;
-+  inherit (lib) pathType isPath;
- in
- stdenv.mkDerivation {
-   name = "run-shellcheck";
-@@ -18,10 +19,10 @@ stdenv.mkDerivation {
-     if
-       isPath src && pathType src == "regular" # note that for strings this would have been IFD, which we prefer to avoid
-     then
--      fileset.toSource {
--        root = dirOf src;
--        fileset = src;
--      }
-+      runCommand "testers-shellcheck-src" { } ''
-+        mkdir $out
-+        cp ${src} $out
-+      ''
-     else
-       src;
-   nativeBuildInputs = [ shellcheck ];
-diff --git a/pkgs/build-support/testers/shellcheck/tests.nix b/pkgs/build-support/testers/shellcheck/tests.nix
-index 0128670dbe70..4a9ebdf9ffb1 100644
---- a/pkgs/build-support/testers/shellcheck/tests.nix
-+++ b/pkgs/build-support/testers/shellcheck/tests.nix
-@@ -6,9 +6,6 @@
-   testers,
-   runCommand,
- }:
--let
--  inherit (lib) fileset;
--in
- lib.recurseIntoAttrs {
- 
-   example-dir =
-@@ -16,12 +13,7 @@ lib.recurseIntoAttrs {
-       {
-         failure = testers.testBuildFailure (
-           testers.shellcheck {
--            src = fileset.toSource {
--              root = ./.;
--              fileset = fileset.unions [
--                ./example.sh
--              ];
--            };
-+            src = ./src;
-           }
-         );
-       }
-@@ -37,7 +29,7 @@ lib.recurseIntoAttrs {
-       {
-         failure = testers.testBuildFailure (
-           testers.shellcheck {
--            src = ./example.sh;
-+            src = ./src/example.sh;
-           }
-         );
-       }
+[nixlore: this patch is 369554 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/default.nix b/pkgs/development/tools/yarn2nix-moretea/default.nix
+diff --git a/pkgs/development/tools/yarn2nix-moretea/internal/fixup_bin.js b/pkgs/development/tools/yarn2nix-moretea/internal/fixup_bin.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/internal/fixup_yarn_lock.js b/pkgs/development/tools/yarn2nix-moretea/internal/fixup_yarn_lock.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/nix/expectShFunctions.sh b/pkgs/development/tools/yarn2nix-moretea/nix/expectShFunctions.sh
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn.nix b/pkgs/development/tools/yarn2nix-moretea/yarn.nix
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_bin.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_bin.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_yarn_lock.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/internal/fixup_yarn_lock.js
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/nix/expectShFunctions.sh b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/nix/expectShFunctions.sh
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ba42e09bf2dca362e84500f1169b921164bbb8de.patch

@@ -1,19 +1,27 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intentrace: 0.4.1 -> 0.4.2
-Date: Tue, 31 Dec 2024 14:00:28 +0000
-Message-ID: <369676.r2526494482@nixpkgs.nixlore.dev>
-In-Reply-To: <369676@nixpkgs.nixlore.dev>
-References: <369676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 0.3.1 -> 1.7.4
+Date: Tue, 31 Dec 2024 14:01:44 +0000
+Message-ID: <369640.rc1900127357@nixpkgs.nixlore.dev>
+In-Reply-To: <369640.patch.4dbb65b75875@nixpkgs.nixlore.dev>
+References: <369640@nixpkgs.nixlore.dev> <369640.patch.4dbb65b75875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369676#pullrequestreview-2526494482
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369640#discussion_r1900127357
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/us/usage/package.nix b/pkgs/by-name/us/usage/package.nix
+> @@ -2,23 +2,29 @@
+> [...]
+> +  stdenv,
+>    nix-update-script,
+>    usage,
+>    testers,
+>  }:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "jdx";
 
-works for me on x86_64-linux
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+change pname to usage

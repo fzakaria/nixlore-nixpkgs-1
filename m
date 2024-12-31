@@ -1,25 +1,20 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: 0-unstable-2024-12-17 -> 2.3.2-unstable-2024-12-22
-Date: Tue, 31 Dec 2024 01:29:53 +0000
-Message-ID: <369544.rc1899873418@nixpkgs.nixlore.dev>
-In-Reply-To: <369544.patch.15f7cc28f994@nixpkgs.nixlore.dev>
-References: <369544@nixpkgs.nixlore.dev> <369544.patch.15f7cc28f994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] pdfstudio: fix hash mismatch
+Date: Tue, 31 Dec 2024 01:32:50 +0000
+Message-ID: <369545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369544#discussion_r1899873418
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
-> @@ -7,19 +7,19 @@
->    vimUtils,
->  }:
->  let
-> -  version = "0-unstable-2024-12-17";
-> +  version = "2.3.2-unstable-2024-12-22";
+Bot-based backport to `release-24.11`, triggered by a label in #360194.
 
-We should use latest release instead of latest commit
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-https://github.com/vyfor/cord.nvim/releases
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369545
+base-commit: 45d5d08a58d023743d8920354179ed3bffb853f8

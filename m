@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.7.16 -> 0.7.17
-Date: Tue, 31 Dec 2024 15:10:59 +0000
-Message-ID: <366196.merged.1735657859@nixpkgs.nixlore.dev>
-In-Reply-To: <366196@nixpkgs.nixlore.dev>
-References: <366196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: 1.71 -> 1.72
+Date: Tue, 31 Dec 2024 15:28:57 +0000
+Message-ID: <366171.merged.1735658937@nixpkgs.nixlore.dev>
+In-Reply-To: <366171@nixpkgs.nixlore.dev>
+References: <366171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366171
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78b56cdf3732758b79edfab7b6fec6091de948bd.
+Merged into master as f1f75e6c163e028efb50e2fb771852073a6fd12e.

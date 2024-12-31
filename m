@@ -1,17 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocm-llvm-compiler-rt-6.0.2
-Date: Tue, 31 Dec 2024 15:37:13 +0000
-Message-ID: <369433.c2566542282@nixpkgs.nixlore.dev>
-In-Reply-To: <369433@nixpkgs.nixlore.dev>
-References: <369433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: fix splicing for rust hooks
+Date: Tue, 31 Dec 2024 15:38:22 +0000
+Message-ID: <369424.c2566543043@nixpkgs.nixlore.dev>
+In-Reply-To: <369424@nixpkgs.nixlore.dev>
+References: <369424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369433#issuecomment-2566542282
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369424#issuecomment-2566543043
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley 
-@lovesegfault 
-@NixOS/rocm-maintainers
+The diff is very big and hard to review. Can you please break this up into multiple commits, especially the reformatting?

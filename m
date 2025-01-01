@@ -1,30 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] restate: init at 1.1.6
-Date: Wed, 01 Jan 2025 01:16:24 +0000
-Message-ID: <367466.rc1900303607@nixpkgs.nixlore.dev>
-In-Reply-To: <367466.patch.f837172930e0@nixpkgs.nixlore.dev>
-References: <367466@nixpkgs.nixlore.dev> <367466.patch.f837172930e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.fakeredis: 2.26.1 -> 2.26.2
+Date: Wed, 01 Jan 2025 04:32:16 +0000
+Message-ID: <367207.rc1900319915@nixpkgs.nixlore.dev>
+In-Reply-To: <367207.patch.a41de3ac5346@nixpkgs.nixlore.dev>
+References: <367207@nixpkgs.nixlore.dev> <367207.patch.a41de3ac5346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367466#discussion_r1900303607
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367207#discussion_r1900319915
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  cargoHash = "sha256-z7VAKU4bi6pX2z4jCKWDfQt8FFLN7ugnW2LOy6IHz/w=";
-> +
-> +  env = {
-> +    PROTOC = lib.getExe protobuf;
-> +    PROTOC_INCLUDE = "${protobuf}/include";
-> +
-> +    VERGEN_GIT_COMMIT_DATE = "2024-12-23";
-> +    VERGEN_GIT_SHA = src.tag;
+> diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
+> @@ -18,16 +18,16 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "fakeredis";
+> -  version = "2.26.1";
+> +  version = "2.26.2";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
 
 ```suggestion
-    VERGEN_GIT_SHA = "v${version}";
+  disabled = pythonOlder "3.9";
 ```
-It's better not to rely on `src` fields as they might not be available when overriding `src`.

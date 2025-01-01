@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-api-python-client: 2.147.0 -> 2.158.0
-Date: Wed, 01 Jan 2025 10:55:34 +0000
-Message-ID: <369922.patch.2d5b408830b8@nixpkgs.nixlore.dev>
-In-Reply-To: <369922@nixpkgs.nixlore.dev>
-References: <369922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyrun: 0-unstable-2024-11-08 -> 0-unstable-2024-12-27
+Date: Wed, 01 Jan 2025 10:57:11 +0000
+Message-ID: <369731.c2566957077@nixpkgs.nixlore.dev>
+In-Reply-To: <369731@nixpkgs.nixlore.dev>
+References: <369731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369922/commits/2d5b408830b80d35c60aeefebef66d254692fede
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369731#issuecomment-2566957077
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-api-python-client/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
-index 90cbc2f43753..6fbaaea499cb 100644
---- a/pkgs/development/python-modules/google-api-python-client/default.nix
-+++ b/pkgs/development/python-modules/google-api-python-client/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-api-python-client";
--  version = "2.147.0";
-+  version = "2.158.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_api_python_client";
-     inherit version;
--    hash = "sha256-6GTCz2HTTADwUni4vbcrk7b6NPDenq1R0gQ187Zfkb4=";
-+    hash = "sha256-tmZFl6mVXgSXemJ1LjP+RMs1xYDhkMHLCKBBiTFyvWc=";
-   };
- 
-   build-system = [ setuptools ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-369731-to-release-24.11 origin/release-24.11
+cd .worktree/backport-369731-to-release-24.11
+git switch --create backport-369731-to-release-24.11
+git cherry-pick -x 7d780b94f30f8398762707614deea081f2b393ad
+```

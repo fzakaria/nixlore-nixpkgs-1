@@ -1,19 +1,20 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: only include used optional dependencies in check
-Date: Wed, 01 Jan 2025 08:09:15 +0000
-Message-ID: <369859.c2566900758@nixpkgs.nixlore.dev>
-In-Reply-To: <369859@nixpkgs.nixlore.dev>
-References: <369859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] skim: 0.15.5 -> 0.15.7
+Date: Wed, 01 Jan 2025 08:30:23 +0000
+Message-ID: <369890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369859#issuecomment-2566900758
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I agree that we should override pyopenssl to a previous version.
+Bot-based backport to `release-24.11`, triggered by a label in #369842.
 
-Correct me if I'm wrong, but I think this will only require a rebuild for those who override extras in the wrapper, as the default wrapper will be cached by hydra? 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Will keep this open for a bit to see if anyone has other thoughts.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369890
+base-commit: 69d73692cf69f45390b77c98982618b01ba94d1d

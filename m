@@ -1,74 +1,89 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [24.11] release: forbid use of `lib.fileset` in Nixpkgs
-Date: Wed, 01 Jan 2025 15:17:17 +0000
-Message-ID: <369977@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] nixpkgs-manual: avoid `lib.fileset`
+Date: Wed, 01 Jan 2025 15:17:18 +0000
+Message-ID: <369977.patch.abee2c992aac@nixpkgs.nixlore.dev>
+In-Reply-To: <369977@nixpkgs.nixlore.dev>
+References: <369977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369977/commits/abee2c992aaced29f4d748216d0f586a5b0f0923
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/369694.
+I don’t love this, and I’m not convinced it doesn’t have the
+same pitfalls as filesets, but see the `flattenReferencesGraph`
+commit for reasoning.
 
-## `nixpkgs-review` result
+It may be better to ban the relevant builtins entirely and just move
+things into subdirectories when needed, but I didn’t want to do
+more surgery to this part of the tree than necessary to solve the
+immediate problem.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
+(cherry picked from commit 2eae7d63e29c74afb9bca17746528dc62ba5486d)
 ---
-### `x86_64-linux`
+ doc/doc-support/lib-function-docs.nix |  7 +++----
+ doc/doc-support/package.nix           | 24 +++++++++++++++---------
+ 2 files changed, 18 insertions(+), 13 deletions(-)
 
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 11 packages built:
-
-- cudaPackages.saxpy
-- cudaPackages_10.saxpy
-- cudaPackages_11.saxpy
-- nixpkgs-manual
-- purescm
-- python311Packages.waitress-django
-- python311Packages.waitress-django.dist
-- python312Packages.waitress-django
-- python312Packages.waitress-django.dist
-- shopify-cli
-- yarn2nix
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369977
-base-commit: db2e161e001e1a476f72f399cf683698a4d13cb3
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+index 61671bd39059..7685dca9d5ad 100644
+--- a/doc/doc-support/lib-function-docs.nix
++++ b/doc/doc-support/lib-function-docs.nix
+@@ -90,10 +90,7 @@
+ stdenvNoCC.mkDerivation {
+   name = "nixpkgs-lib-docs";
+ 
+-  src = lib.fileset.toSource {
+-    root = ../..;
+-    fileset = ../../lib;
+-  };
++  src = ../../lib;
+ 
+   buildInputs = [
+     nixdoc
+@@ -101,6 +98,8 @@ stdenvNoCC.mkDerivation {
+   ];
+ 
+   installPhase = ''
++    cd ..
++
+     export NIX_STATE_DIR=$(mktemp -d)
+     nix-instantiate --eval --strict --json ${./lib-function-locations.nix} \
+       --arg nixpkgsPath "./." \
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index e763f82efd7c..80733eb8dd8f 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -23,15 +23,21 @@ stdenvNoCC.mkDerivation (
+ 
+     nativeBuildInputs = [ nixos-render-docs ];
+ 
+-    src = lib.fileset.toSource {
+-      root = ../.;
+-      fileset = lib.fileset.unions [
+-        (lib.fileset.fileFilter (file: file.hasExt "md" || file.hasExt "md.in") ../.)
+-        ../style.css
+-        ../anchor-use.js
+-        ../anchor.min.js
+-        ../manpage-urls.json
+-      ];
++    src = lib.cleanSourceWith {
++      src = ../.;
++      filter =
++        path: type:
++        type == "directory"
++        || lib.hasSuffix ".md" path
++        || lib.hasSuffix ".md.in" path
++        || lib.elem path (
++          map toString [
++            ../style.css
++            ../anchor-use.js
++            ../anchor.min.js
++            ../manpage-urls.json
++          ]
++        );
+     };
+ 
+     postPatch = ''

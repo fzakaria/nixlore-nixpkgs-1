@@ -1,63 +1,49 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor: undefined variable 'flatten'
-Date: Wed, 01 Jan 2025 19:22:27 +0000
-Message-ID: <369847.c2567118778@nixpkgs.nixlore.dev>
-In-Reply-To: <369847@nixpkgs.nixlore.dev>
-References: <369847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-review: suffix PATH rather than prefix
+Date: Wed, 01 Jan 2025 19:26:26 +0000
+Message-ID: <370022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369847#issuecomment-2567118778
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370022
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tor module is still broken:
+This prefers using the required binaries from the user's env if present which should be preferred unless there are specific requirements on the binaries given at build time.
 
-```
-❯ nixos-rebuild build --flake ./
-building the system configuration...
-error:
-       … while calling the 'head' builtin
-         at /nix/store/xbjq4chs0ssjkvv2v3111pmw63wxfmkr-source/lib/attrsets.nix:1574:11:
-         1573|         || pred here (elemAt values 1) (head values) then
-         1574|           head values
-             |           ^
-         1575|         else
+This allows using e.g. Lix without needing to overlay the nix package.
 
-       … while evaluating the attribute 'value'
-         at /nix/store/xbjq4chs0ssjkvv2v3111pmw63wxfmkr-source/lib/modules.nix:846:9:
-          845|     in warnDeprecation opt //
-          846|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value
-;
-             |         ^
-          847|         inherit (res.defsFinal') highestPrio;
+## Things done
 
-       … while evaluating the option `system.build.toplevel':
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while evaluating definitions from `/nix/store/xbjq4chs0ssjkvv2v3111pmw63wxfmkr-source/nixos/mo
-dules/system/activation/top-level.nix':
+---
 
-       … while evaluating the option `warnings':
+Add a :+1: [reaction] to [pull requests you find important].
 
-       … while evaluating definitions from `/nix/store/xbjq4chs0ssjkvv2v3111pmw63wxfmkr-source/nixos/mo
-dules/services/security/tor.nix':
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: undefined variable 'optional'
-       at /nix/store/xbjq4chs0ssjkvv2v3111pmw63wxfmkr-source/nixos/modules/services/security/tor.nix:12
-07:14:
-         1206|           ++ lib.optionals (o.settings.HiddenServiceVersion != 2) [
-         1207|             (optional (o.settings.HiddenServiceAuthorizeClient != null) ''
-             |              ^
-         1208|               HiddenServiceAuthorizeClient is used in the HiddenService: ${n}
-
-```
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.10, NixOS, 25.05 (Warbler), 25.05.20241127.de7c32b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `346617354cd68deadd2d2a1bcda7831fa13d733b`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370022
+base-commit: 31a7f1ecdf8e6fd4952b65797147e72ca841014b

@@ -1,1198 +1,173 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] shopify-cli: avoid `lib.fileset`
-Date: Wed, 01 Jan 2025 15:17:25 +0000
-Message-ID: <369977.patch.60f2647188bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] purescm: avoid `lib.fileset`
+Date: Wed, 01 Jan 2025 15:17:26 +0000
+Message-ID: <369977.patch.966e96ba53fe@nixpkgs.nixlore.dev>
 In-Reply-To: <369977@nixpkgs.nixlore.dev>
 References: <369977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369977/commits/60f2647188bb62193ffe0a5ae75d0df5e58dde53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369977/commits/966e96ba53fe185c4daab5c3d41a7da381830e43
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e30014c062cec5059552c0dfc4a4656d7d59dd4)
+(cherry picked from commit 34a6c331e79081db4d133fc6692105552bbeb52b)
 ---
- .../shopify-cli/manifests/package-lock.json   | 541 ++++++++++++++++++
- .../sh/shopify-cli/manifests/package.json     |  11 +
- pkgs/by-name/sh/shopify-cli/package-lock.json | 541 ------------------
- pkgs/by-name/sh/shopify-cli/package.json      |  11 -
- pkgs/by-name/sh/shopify-cli/package.nix       |   8 +-
- pkgs/by-name/sh/shopify-cli/update.sh         |   5 +
- 6 files changed, 558 insertions(+), 559 deletions(-)
- create mode 100644 pkgs/by-name/sh/shopify-cli/manifests/package-lock.json
- create mode 100644 pkgs/by-name/sh/shopify-cli/manifests/package.json
- delete mode 100644 pkgs/by-name/sh/shopify-cli/package-lock.json
- delete mode 100644 pkgs/by-name/sh/shopify-cli/package.json
+ pkgs/by-name/pu/purescm/.gitignore            |  1 -
+ pkgs/by-name/pu/purescm/README.rst            |  4 ++--
+ pkgs/by-name/pu/purescm/manifests/.gitignore  |  1 +
+ .../pu/purescm/manifests/package-lock.json    | 20 +++++++++++++++++++
+ .../by-name/pu/purescm/manifests/package.json |  5 +++++
+ pkgs/by-name/pu/purescm/package-lock.json     | 20 -------------------
+ pkgs/by-name/pu/purescm/package.json          |  5 -----
+ pkgs/by-name/pu/purescm/package.nix           | 19 +++---------------
+ 8 files changed, 31 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/pu/purescm/.gitignore
+ create mode 100644 pkgs/by-name/pu/purescm/manifests/.gitignore
+ create mode 100644 pkgs/by-name/pu/purescm/manifests/package-lock.json
+ create mode 100644 pkgs/by-name/pu/purescm/manifests/package.json
+ delete mode 100644 pkgs/by-name/pu/purescm/package-lock.json
+ delete mode 100644 pkgs/by-name/pu/purescm/package.json
 
-diff --git a/pkgs/by-name/sh/shopify-cli/manifests/package-lock.json b/pkgs/by-name/sh/shopify-cli/manifests/package-lock.json
+diff --git a/pkgs/by-name/pu/purescm/.gitignore b/pkgs/by-name/pu/purescm/.gitignore
+deleted file mode 100644
+index c2658d7d1b31..000000000000
+--- a/pkgs/by-name/pu/purescm/.gitignore
++++ /dev/null
+@@ -1 +0,0 @@
+-node_modules/
+diff --git a/pkgs/by-name/pu/purescm/README.rst b/pkgs/by-name/pu/purescm/README.rst
+index 635d4b46d811..ff34f3913009 100644
+--- a/pkgs/by-name/pu/purescm/README.rst
++++ b/pkgs/by-name/pu/purescm/README.rst
+@@ -14,6 +14,6 @@ Suggested additional ``buildInputs``
+ To update this package
+ ======================
+ 
+-#. Bump the ``./package.json`` version pin
+-#. Run ``nix-shell -p nodejs --command "npm i --package-lock-only"``
++#. Bump the ``./manifests/package.json`` version pin
++#. Run ``(cd manifests && nix-shell -p nodejs --command "npm i --package-lock-only")``
+ #. Update ``npmDeps.hash`` in the ``package.nix``
+diff --git a/pkgs/by-name/pu/purescm/manifests/.gitignore b/pkgs/by-name/pu/purescm/manifests/.gitignore
 new file mode 100644
-index 000000000000..7ed9710de6eb
+index 000000000000..c2658d7d1b31
 --- /dev/null
-+++ b/pkgs/by-name/sh/shopify-cli/manifests/package-lock.json
-@@ -0,0 +1,541 @@
++++ b/pkgs/by-name/pu/purescm/manifests/.gitignore
+@@ -0,0 +1 @@
++node_modules/
+diff --git a/pkgs/by-name/pu/purescm/manifests/package-lock.json b/pkgs/by-name/pu/purescm/manifests/package-lock.json
+new file mode 100644
+index 000000000000..979e42ae62fd
+--- /dev/null
++++ b/pkgs/by-name/pu/purescm/manifests/package-lock.json
+@@ -0,0 +1,20 @@
 +{
-+  "name": "shopify",
-+  "version": "3.69.3",
++  "name": "purescm",
 +  "lockfileVersion": 3,
 +  "requires": true,
 +  "packages": {
 +    "": {
-+      "name": "shopify",
-+      "version": "3.69.3",
 +      "dependencies": {
-+        "@shopify/cli": "3.69.3"
-+      },
++        "purescm": "1.8.2"
++      }
++    },
++    "node_modules/purescm": {
++      "version": "1.8.2",
++      "resolved": "https://registry.npmjs.org/purescm/-/purescm-1.8.2.tgz",
++      "integrity": "sha512-r+iaiRagOO2rHxGIke391l+pMlpE85vOVpQA32pdftJTdKeUVGIYy0UAs1nOkQSNxdHMXsNIkrskAwOSiyX3PA==",
 +      "bin": {
-+        "shopify": "node_modules/@shopify/cli/bin/run.js"
-+      }
-+    },
-+    "node_modules/@ast-grep/napi": {
-+      "version": "0.11.0",
-+      "resolved": "https://registry.npmjs.org/@ast-grep/napi/-/napi-0.11.0.tgz",
-+      "integrity": "sha512-b+R8h20+ClsYZBJqcyguLy4THfGmg2a54HgfZ0a1vdCkfe9ftjblALiZf2DsOc0+Si8BDWd09TMNn2psUuibJA==",
-+      "license": "MIT",
-+      "engines": {
-+        "node": ">= 10"
-+      },
-+      "optionalDependencies": {
-+        "@ast-grep/napi-darwin-arm64": "0.11.0",
-+        "@ast-grep/napi-darwin-x64": "0.11.0",
-+        "@ast-grep/napi-linux-x64-gnu": "0.11.0",
-+        "@ast-grep/napi-win32-arm64-msvc": "0.11.0",
-+        "@ast-grep/napi-win32-ia32-msvc": "0.11.0",
-+        "@ast-grep/napi-win32-x64-msvc": "0.11.0"
-+      }
-+    },
-+    "node_modules/@ast-grep/napi-darwin-arm64": {
-+      "version": "0.11.0",
-+      "resolved": "https://registry.npmjs.org/@ast-grep/napi-darwin-arm64/-/napi-darwin-arm64-0.11.0.tgz",
-+      "integrity": "sha512-IxY3b102tNNm+cYLngZvUKzM1fNKCpDDWz69Yt+QnKCZNx10Hvd7mqrYE2aXTtkaNalmg/p1n6kMA8KmshGgCA==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@ast-grep/napi-darwin-x64": {
-+      "version": "0.11.0",
-+      "resolved": "https://registry.npmjs.org/@ast-grep/napi-darwin-x64/-/napi-darwin-x64-0.11.0.tgz",
-+      "integrity": "sha512-6afu1fNUwTkyE7tknVx8+d+BPKVL3623QLI9uJbJ0SZQShzSb1+dRegT4NpzPaPtFdPkflh6KfvOQ4chTw8hUg==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@ast-grep/napi-linux-x64-gnu": {
-+      "version": "0.11.0",
-+      "resolved": "https://registry.npmjs.org/@ast-grep/napi-linux-x64-gnu/-/napi-linux-x64-gnu-0.11.0.tgz",
-+      "integrity": "sha512-Rm0biBfIxg14tL9yAMxW6RngAEA2vYLIq1guff6Uc9Vb7yQ3HE8dnW8WAysyieIqXdVkraTTV2ZwfoUqeKfc1Q==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@ast-grep/napi-win32-arm64-msvc": {
-+      "version": "0.11.0",
-+      "resolved": "https://registry.npmjs.org/@ast-grep/napi-win32-arm64-msvc/-/napi-win32-arm64-msvc-0.11.0.tgz",
-+      "integrity": "sha512-TfX6KXxtXGQS/sWzJ1wWwWbpm3OJWpqiWGttpifSGs6DJmzfwuK0b63yX5JlhNXeUVqXkZyfYqIh5RPIPOtXSA==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "win32"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@ast-grep/napi-win32-ia32-msvc": {
-+      "version": "0.11.0",
-+      "resolved": "https://registry.npmjs.org/@ast-grep/napi-win32-ia32-msvc/-/napi-win32-ia32-msvc-0.11.0.tgz",
-+      "integrity": "sha512-oQGbxYYfQn6LPbMKQ1T2cjQ+DelYDO06w/gFPmdWrE6M/YUIv+KfKdEscBkr3ehJyvXZW5h3vmxuApiMuCyfAQ==",
-+      "cpu": [
-+        "ia32"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "win32"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@ast-grep/napi-win32-x64-msvc": {
-+      "version": "0.11.0",
-+      "resolved": "https://registry.npmjs.org/@ast-grep/napi-win32-x64-msvc/-/napi-win32-x64-msvc-0.11.0.tgz",
-+      "integrity": "sha512-qrXI4+S8W7IF6e1nlDYX2KfdzxGHyAOj5kGvWk+TqBuAnA0rWQ513hJzdviiGpbB5VPnJkEhOVsDets8acKd6w==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "win32"
-+      ],
-+      "engines": {
-+        "node": ">= 10"
-+      }
-+    },
-+    "node_modules/@esbuild/android-arm": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.19.8.tgz",
-+      "integrity": "sha512-31E2lxlGM1KEfivQl8Yf5aYU/mflz9g06H6S15ITUFQueMFtFjESRMoDSkvMo8thYvLBax+VKTPlpnx+sPicOA==",
-+      "cpu": [
-+        "arm"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/android-arm64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.19.8.tgz",
-+      "integrity": "sha512-B8JbS61bEunhfx8kasogFENgQfr/dIp+ggYXwTqdbMAgGDhRa3AaPpQMuQU0rNxDLECj6FhDzk1cF9WHMVwrtA==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/android-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.19.8.tgz",
-+      "integrity": "sha512-rdqqYfRIn4jWOp+lzQttYMa2Xar3OK9Yt2fhOhzFXqg0rVWEfSclJvZq5fZslnz6ypHvVf3CT7qyf0A5pM682A==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/darwin-arm64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.19.8.tgz",
-+      "integrity": "sha512-RQw9DemMbIq35Bprbboyf8SmOr4UXsRVxJ97LgB55VKKeJOOdvsIPy0nFyF2l8U+h4PtBx/1kRf0BelOYCiQcw==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/darwin-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.19.8.tgz",
-+      "integrity": "sha512-3sur80OT9YdeZwIVgERAysAbwncom7b4bCI2XKLjMfPymTud7e/oY4y+ci1XVp5TfQp/bppn7xLw1n/oSQY3/Q==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/freebsd-arm64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.19.8.tgz",
-+      "integrity": "sha512-WAnPJSDattvS/XtPCTj1tPoTxERjcTpH6HsMr6ujTT+X6rylVe8ggxk8pVxzf5U1wh5sPODpawNicF5ta/9Tmw==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "freebsd"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/freebsd-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.19.8.tgz",
-+      "integrity": "sha512-ICvZyOplIjmmhjd6mxi+zxSdpPTKFfyPPQMQTK/w+8eNK6WV01AjIztJALDtwNNfFhfZLux0tZLC+U9nSyA5Zg==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "freebsd"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-arm": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.19.8.tgz",
-+      "integrity": "sha512-H4vmI5PYqSvosPaTJuEppU9oz1dq2A7Mr2vyg5TF9Ga+3+MGgBdGzcyBP7qK9MrwFQZlvNyJrvz6GuCaj3OukQ==",
-+      "cpu": [
-+        "arm"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-arm64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.19.8.tgz",
-+      "integrity": "sha512-z1zMZivxDLHWnyGOctT9JP70h0beY54xDDDJt4VpTX+iwA77IFsE1vCXWmprajJGa+ZYSqkSbRQ4eyLCpCmiCQ==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-ia32": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.19.8.tgz",
-+      "integrity": "sha512-1a8suQiFJmZz1khm/rDglOc8lavtzEMRo0v6WhPgxkrjcU0LkHj+TwBrALwoz/OtMExvsqbbMI0ChyelKabSvQ==",
-+      "cpu": [
-+        "ia32"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-loong64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.19.8.tgz",
-+      "integrity": "sha512-fHZWS2JJxnXt1uYJsDv9+b60WCc2RlvVAy1F76qOLtXRO+H4mjt3Tr6MJ5l7Q78X8KgCFudnTuiQRBhULUyBKQ==",
-+      "cpu": [
-+        "loong64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-mips64el": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.19.8.tgz",
-+      "integrity": "sha512-Wy/z0EL5qZYLX66dVnEg9riiwls5IYnziwuju2oUiuxVc+/edvqXa04qNtbrs0Ukatg5HEzqT94Zs7J207dN5Q==",
-+      "cpu": [
-+        "mips64el"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-ppc64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.19.8.tgz",
-+      "integrity": "sha512-ETaW6245wK23YIEufhMQ3HSeHO7NgsLx8gygBVldRHKhOlD1oNeNy/P67mIh1zPn2Hr2HLieQrt6tWrVwuqrxg==",
-+      "cpu": [
-+        "ppc64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-riscv64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.19.8.tgz",
-+      "integrity": "sha512-T2DRQk55SgoleTP+DtPlMrxi/5r9AeFgkhkZ/B0ap99zmxtxdOixOMI570VjdRCs9pE4Wdkz7JYrsPvsl7eESg==",
-+      "cpu": [
-+        "riscv64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-s390x": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.19.8.tgz",
-+      "integrity": "sha512-NPxbdmmo3Bk7mbNeHmcCd7R7fptJaczPYBaELk6NcXxy7HLNyWwCyDJ/Xx+/YcNH7Im5dHdx9gZ5xIwyliQCbg==",
-+      "cpu": [
-+        "s390x"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/linux-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.19.8.tgz",
-+      "integrity": "sha512-lytMAVOM3b1gPypL2TRmZ5rnXl7+6IIk8uB3eLsV1JwcizuolblXRrc5ShPrO9ls/b+RTp+E6gbsuLWHWi2zGg==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/netbsd-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.19.8.tgz",
-+      "integrity": "sha512-hvWVo2VsXz/8NVt1UhLzxwAfo5sioj92uo0bCfLibB0xlOmimU/DeAEsQILlBQvkhrGjamP0/el5HU76HAitGw==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "netbsd"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/openbsd-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.19.8.tgz",
-+      "integrity": "sha512-/7Y7u77rdvmGTxR83PgaSvSBJCC2L3Kb1M/+dmSIvRvQPXXCuC97QAwMugBNG0yGcbEGfFBH7ojPzAOxfGNkwQ==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "openbsd"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/sunos-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.19.8.tgz",
-+      "integrity": "sha512-9Lc4s7Oi98GqFA4HzA/W2JHIYfnXbUYgekUP/Sm4BG9sfLjyv6GKKHKKVs83SMicBF2JwAX6A1PuOLMqpD001w==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "sunos"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/win32-arm64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.19.8.tgz",
-+      "integrity": "sha512-rq6WzBGjSzihI9deW3fC2Gqiak68+b7qo5/3kmB6Gvbh/NYPA0sJhrnp7wgV4bNwjqM+R2AApXGxMO7ZoGhIJg==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "win32"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/win32-ia32": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.19.8.tgz",
-+      "integrity": "sha512-AIAbverbg5jMvJznYiGhrd3sumfwWs8572mIJL5NQjJa06P8KfCPWZQ0NwZbPQnbQi9OWSZhFVSUWjjIrn4hSw==",
-+      "cpu": [
-+        "ia32"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "win32"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@esbuild/win32-x64": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.19.8.tgz",
-+      "integrity": "sha512-bfZ0cQ1uZs2PqpulNL5j/3w+GDhP36k1K5c38QdQg+Swy51jFZWWeIkteNsufkQxp986wnqRRsb/bHbY1WQ7TA==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "win32"
-+      ],
-+      "engines": {
-+        "node": ">=12"
-+      }
-+    },
-+    "node_modules/@shopify/cli": {
-+      "version": "3.69.3",
-+      "resolved": "https://registry.npmjs.org/@shopify/cli/-/cli-3.69.3.tgz",
-+      "integrity": "sha512-tc7gH5EOgDvAuSGazTP4zl0Yj4547gwypyDzmUfxb15PExMpj7lMyIQujKyAGwEfu1+LRF3K13Hfgib1sqvUUQ==",
-+      "license": "MIT",
-+      "os": [
-+        "darwin",
-+        "linux",
-+        "win32"
-+      ],
-+      "dependencies": {
-+        "@ast-grep/napi": "0.11.0",
-+        "esbuild": "0.19.8"
-+      },
-+      "bin": {
-+        "shopify": "bin/run.js"
-+      },
-+      "engines": {
-+        "node": "^18.20.0 || >=20.10.0"
-+      }
-+    },
-+    "node_modules/esbuild": {
-+      "version": "0.19.8",
-+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.19.8.tgz",
-+      "integrity": "sha512-l7iffQpT2OrZfH2rXIp7/FkmaeZM0vxbxN9KfiCwGYuZqzMg/JdvX26R31Zxn/Pxvsrg3Y9N6XTcnknqDyyv4w==",
-+      "hasInstallScript": true,
-+      "license": "MIT",
-+      "bin": {
-+        "esbuild": "bin/esbuild"
-+      },
-+      "engines": {
-+        "node": ">=12"
-+      },
-+      "optionalDependencies": {
-+        "@esbuild/android-arm": "0.19.8",
-+        "@esbuild/android-arm64": "0.19.8",
-+        "@esbuild/android-x64": "0.19.8",
-+        "@esbuild/darwin-arm64": "0.19.8",
-+        "@esbuild/darwin-x64": "0.19.8",
-+        "@esbuild/freebsd-arm64": "0.19.8",
-+        "@esbuild/freebsd-x64": "0.19.8",
-+        "@esbuild/linux-arm": "0.19.8",
-+        "@esbuild/linux-arm64": "0.19.8",
-+        "@esbuild/linux-ia32": "0.19.8",
-+        "@esbuild/linux-loong64": "0.19.8",
-+        "@esbuild/linux-mips64el": "0.19.8",
-+        "@esbuild/linux-ppc64": "0.19.8",
-+        "@esbuild/linux-riscv64": "0.19.8",
-+        "@esbuild/linux-s390x": "0.19.8",
-+        "@esbuild/linux-x64": "0.19.8",
-+        "@esbuild/netbsd-x64": "0.19.8",
-+        "@esbuild/openbsd-x64": "0.19.8",
-+        "@esbuild/sunos-x64": "0.19.8",
-+        "@esbuild/win32-arm64": "0.19.8",
-+        "@esbuild/win32-ia32": "0.19.8",
-+        "@esbuild/win32-x64": "0.19.8"
++        "purescm": "index.js"
 +      }
 +    }
 +  }
 +}
-diff --git a/pkgs/by-name/sh/shopify-cli/manifests/package.json b/pkgs/by-name/sh/shopify-cli/manifests/package.json
+diff --git a/pkgs/by-name/pu/purescm/manifests/package.json b/pkgs/by-name/pu/purescm/manifests/package.json
 new file mode 100644
-index 000000000000..d4515de77622
+index 000000000000..96b51c2d5e1d
 --- /dev/null
-+++ b/pkgs/by-name/sh/shopify-cli/manifests/package.json
-@@ -0,0 +1,11 @@
++++ b/pkgs/by-name/pu/purescm/manifests/package.json
+@@ -0,0 +1,5 @@
 +{
-+  "name": "shopify",
-+  "version": "3.69.3",
-+  "private": true,
-+  "bin": {
-+    "shopify": "node_modules/@shopify/cli/bin/run.js"
-+  },
 +  "dependencies": {
-+    "@shopify/cli": "3.69.3"
++    "purescm": "1.8.2"
 +  }
 +}
-diff --git a/pkgs/by-name/sh/shopify-cli/package-lock.json b/pkgs/by-name/sh/shopify-cli/package-lock.json
+diff --git a/pkgs/by-name/pu/purescm/package-lock.json b/pkgs/by-name/pu/purescm/package-lock.json
 deleted file mode 100644
-index 7ed9710de6eb..000000000000
---- a/pkgs/by-name/sh/shopify-cli/package-lock.json
+index 979e42ae62fd..000000000000
+--- a/pkgs/by-name/pu/purescm/package-lock.json
 +++ /dev/null
-@@ -1,541 +0,0 @@
+@@ -1,20 +0,0 @@
 -{
--  "name": "shopify",
--  "version": "3.69.3",
+-  "name": "purescm",
 -  "lockfileVersion": 3,
 -  "requires": true,
 -  "packages": {
 -    "": {
--      "name": "shopify",
--      "version": "3.69.3",
 -      "dependencies": {
--        "@shopify/cli": "3.69.3"
--      },
+-        "purescm": "1.8.2"
+-      }
+-    },
+-    "node_modules/purescm": {
+-      "version": "1.8.2",
+-      "resolved": "https://registry.npmjs.org/purescm/-/purescm-1.8.2.tgz",
+-      "integrity": "sha512-r+iaiRagOO2rHxGIke391l+pMlpE85vOVpQA32pdftJTdKeUVGIYy0UAs1nOkQSNxdHMXsNIkrskAwOSiyX3PA==",
 -      "bin": {
--        "shopify": "node_modules/@shopify/cli/bin/run.js"
--      }
--    },
--    "node_modules/@ast-grep/napi": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@ast-grep/napi/-/napi-0.11.0.tgz",
--      "integrity": "sha512-b+R8h20+ClsYZBJqcyguLy4THfGmg2a54HgfZ0a1vdCkfe9ftjblALiZf2DsOc0+Si8BDWd09TMNn2psUuibJA==",
--      "license": "MIT",
--      "engines": {
--        "node": ">= 10"
--      },
--      "optionalDependencies": {
--        "@ast-grep/napi-darwin-arm64": "0.11.0",
--        "@ast-grep/napi-darwin-x64": "0.11.0",
--        "@ast-grep/napi-linux-x64-gnu": "0.11.0",
--        "@ast-grep/napi-win32-arm64-msvc": "0.11.0",
--        "@ast-grep/napi-win32-ia32-msvc": "0.11.0",
--        "@ast-grep/napi-win32-x64-msvc": "0.11.0"
--      }
--    },
--    "node_modules/@ast-grep/napi-darwin-arm64": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@ast-grep/napi-darwin-arm64/-/napi-darwin-arm64-0.11.0.tgz",
--      "integrity": "sha512-IxY3b102tNNm+cYLngZvUKzM1fNKCpDDWz69Yt+QnKCZNx10Hvd7mqrYE2aXTtkaNalmg/p1n6kMA8KmshGgCA==",
--      "cpu": [
--        "arm64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "darwin"
--      ],
--      "engines": {
--        "node": ">= 10"
--      }
--    },
--    "node_modules/@ast-grep/napi-darwin-x64": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@ast-grep/napi-darwin-x64/-/napi-darwin-x64-0.11.0.tgz",
--      "integrity": "sha512-6afu1fNUwTkyE7tknVx8+d+BPKVL3623QLI9uJbJ0SZQShzSb1+dRegT4NpzPaPtFdPkflh6KfvOQ4chTw8hUg==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "darwin"
--      ],
--      "engines": {
--        "node": ">= 10"
--      }
--    },
--    "node_modules/@ast-grep/napi-linux-x64-gnu": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@ast-grep/napi-linux-x64-gnu/-/napi-linux-x64-gnu-0.11.0.tgz",
--      "integrity": "sha512-Rm0biBfIxg14tL9yAMxW6RngAEA2vYLIq1guff6Uc9Vb7yQ3HE8dnW8WAysyieIqXdVkraTTV2ZwfoUqeKfc1Q==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">= 10"
--      }
--    },
--    "node_modules/@ast-grep/napi-win32-arm64-msvc": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@ast-grep/napi-win32-arm64-msvc/-/napi-win32-arm64-msvc-0.11.0.tgz",
--      "integrity": "sha512-TfX6KXxtXGQS/sWzJ1wWwWbpm3OJWpqiWGttpifSGs6DJmzfwuK0b63yX5JlhNXeUVqXkZyfYqIh5RPIPOtXSA==",
--      "cpu": [
--        "arm64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "win32"
--      ],
--      "engines": {
--        "node": ">= 10"
--      }
--    },
--    "node_modules/@ast-grep/napi-win32-ia32-msvc": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@ast-grep/napi-win32-ia32-msvc/-/napi-win32-ia32-msvc-0.11.0.tgz",
--      "integrity": "sha512-oQGbxYYfQn6LPbMKQ1T2cjQ+DelYDO06w/gFPmdWrE6M/YUIv+KfKdEscBkr3ehJyvXZW5h3vmxuApiMuCyfAQ==",
--      "cpu": [
--        "ia32"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "win32"
--      ],
--      "engines": {
--        "node": ">= 10"
--      }
--    },
--    "node_modules/@ast-grep/napi-win32-x64-msvc": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@ast-grep/napi-win32-x64-msvc/-/napi-win32-x64-msvc-0.11.0.tgz",
--      "integrity": "sha512-qrXI4+S8W7IF6e1nlDYX2KfdzxGHyAOj5kGvWk+TqBuAnA0rWQ513hJzdviiGpbB5VPnJkEhOVsDets8acKd6w==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "win32"
--      ],
--      "engines": {
--        "node": ">= 10"
--      }
--    },
--    "node_modules/@esbuild/android-arm": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.19.8.tgz",
--      "integrity": "sha512-31E2lxlGM1KEfivQl8Yf5aYU/mflz9g06H6S15ITUFQueMFtFjESRMoDSkvMo8thYvLBax+VKTPlpnx+sPicOA==",
--      "cpu": [
--        "arm"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "android"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/android-arm64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.19.8.tgz",
--      "integrity": "sha512-B8JbS61bEunhfx8kasogFENgQfr/dIp+ggYXwTqdbMAgGDhRa3AaPpQMuQU0rNxDLECj6FhDzk1cF9WHMVwrtA==",
--      "cpu": [
--        "arm64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "android"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/android-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.19.8.tgz",
--      "integrity": "sha512-rdqqYfRIn4jWOp+lzQttYMa2Xar3OK9Yt2fhOhzFXqg0rVWEfSclJvZq5fZslnz6ypHvVf3CT7qyf0A5pM682A==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "android"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/darwin-arm64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.19.8.tgz",
--      "integrity": "sha512-RQw9DemMbIq35Bprbboyf8SmOr4UXsRVxJ97LgB55VKKeJOOdvsIPy0nFyF2l8U+h4PtBx/1kRf0BelOYCiQcw==",
--      "cpu": [
--        "arm64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "darwin"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/darwin-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.19.8.tgz",
--      "integrity": "sha512-3sur80OT9YdeZwIVgERAysAbwncom7b4bCI2XKLjMfPymTud7e/oY4y+ci1XVp5TfQp/bppn7xLw1n/oSQY3/Q==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "darwin"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/freebsd-arm64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.19.8.tgz",
--      "integrity": "sha512-WAnPJSDattvS/XtPCTj1tPoTxERjcTpH6HsMr6ujTT+X6rylVe8ggxk8pVxzf5U1wh5sPODpawNicF5ta/9Tmw==",
--      "cpu": [
--        "arm64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "freebsd"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/freebsd-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.19.8.tgz",
--      "integrity": "sha512-ICvZyOplIjmmhjd6mxi+zxSdpPTKFfyPPQMQTK/w+8eNK6WV01AjIztJALDtwNNfFhfZLux0tZLC+U9nSyA5Zg==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "freebsd"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-arm": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.19.8.tgz",
--      "integrity": "sha512-H4vmI5PYqSvosPaTJuEppU9oz1dq2A7Mr2vyg5TF9Ga+3+MGgBdGzcyBP7qK9MrwFQZlvNyJrvz6GuCaj3OukQ==",
--      "cpu": [
--        "arm"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-arm64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.19.8.tgz",
--      "integrity": "sha512-z1zMZivxDLHWnyGOctT9JP70h0beY54xDDDJt4VpTX+iwA77IFsE1vCXWmprajJGa+ZYSqkSbRQ4eyLCpCmiCQ==",
--      "cpu": [
--        "arm64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-ia32": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.19.8.tgz",
--      "integrity": "sha512-1a8suQiFJmZz1khm/rDglOc8lavtzEMRo0v6WhPgxkrjcU0LkHj+TwBrALwoz/OtMExvsqbbMI0ChyelKabSvQ==",
--      "cpu": [
--        "ia32"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-loong64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.19.8.tgz",
--      "integrity": "sha512-fHZWS2JJxnXt1uYJsDv9+b60WCc2RlvVAy1F76qOLtXRO+H4mjt3Tr6MJ5l7Q78X8KgCFudnTuiQRBhULUyBKQ==",
--      "cpu": [
--        "loong64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-mips64el": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.19.8.tgz",
--      "integrity": "sha512-Wy/z0EL5qZYLX66dVnEg9riiwls5IYnziwuju2oUiuxVc+/edvqXa04qNtbrs0Ukatg5HEzqT94Zs7J207dN5Q==",
--      "cpu": [
--        "mips64el"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-ppc64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.19.8.tgz",
--      "integrity": "sha512-ETaW6245wK23YIEufhMQ3HSeHO7NgsLx8gygBVldRHKhOlD1oNeNy/P67mIh1zPn2Hr2HLieQrt6tWrVwuqrxg==",
--      "cpu": [
--        "ppc64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-riscv64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.19.8.tgz",
--      "integrity": "sha512-T2DRQk55SgoleTP+DtPlMrxi/5r9AeFgkhkZ/B0ap99zmxtxdOixOMI570VjdRCs9pE4Wdkz7JYrsPvsl7eESg==",
--      "cpu": [
--        "riscv64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-s390x": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.19.8.tgz",
--      "integrity": "sha512-NPxbdmmo3Bk7mbNeHmcCd7R7fptJaczPYBaELk6NcXxy7HLNyWwCyDJ/Xx+/YcNH7Im5dHdx9gZ5xIwyliQCbg==",
--      "cpu": [
--        "s390x"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/linux-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.19.8.tgz",
--      "integrity": "sha512-lytMAVOM3b1gPypL2TRmZ5rnXl7+6IIk8uB3eLsV1JwcizuolblXRrc5ShPrO9ls/b+RTp+E6gbsuLWHWi2zGg==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "linux"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/netbsd-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.19.8.tgz",
--      "integrity": "sha512-hvWVo2VsXz/8NVt1UhLzxwAfo5sioj92uo0bCfLibB0xlOmimU/DeAEsQILlBQvkhrGjamP0/el5HU76HAitGw==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "netbsd"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/openbsd-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.19.8.tgz",
--      "integrity": "sha512-/7Y7u77rdvmGTxR83PgaSvSBJCC2L3Kb1M/+dmSIvRvQPXXCuC97QAwMugBNG0yGcbEGfFBH7ojPzAOxfGNkwQ==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "openbsd"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/sunos-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.19.8.tgz",
--      "integrity": "sha512-9Lc4s7Oi98GqFA4HzA/W2JHIYfnXbUYgekUP/Sm4BG9sfLjyv6GKKHKKVs83SMicBF2JwAX6A1PuOLMqpD001w==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "sunos"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/win32-arm64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.19.8.tgz",
--      "integrity": "sha512-rq6WzBGjSzihI9deW3fC2Gqiak68+b7qo5/3kmB6Gvbh/NYPA0sJhrnp7wgV4bNwjqM+R2AApXGxMO7ZoGhIJg==",
--      "cpu": [
--        "arm64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "win32"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/win32-ia32": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.19.8.tgz",
--      "integrity": "sha512-AIAbverbg5jMvJznYiGhrd3sumfwWs8572mIJL5NQjJa06P8KfCPWZQ0NwZbPQnbQi9OWSZhFVSUWjjIrn4hSw==",
--      "cpu": [
--        "ia32"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "win32"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@esbuild/win32-x64": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.19.8.tgz",
--      "integrity": "sha512-bfZ0cQ1uZs2PqpulNL5j/3w+GDhP36k1K5c38QdQg+Swy51jFZWWeIkteNsufkQxp986wnqRRsb/bHbY1WQ7TA==",
--      "cpu": [
--        "x64"
--      ],
--      "license": "MIT",
--      "optional": true,
--      "os": [
--        "win32"
--      ],
--      "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/@shopify/cli": {
--      "version": "3.69.3",
--      "resolved": "https://registry.npmjs.org/@shopify/cli/-/cli-3.69.3.tgz",
--      "integrity": "sha512-tc7gH5EOgDvAuSGazTP4zl0Yj4547gwypyDzmUfxb15PExMpj7lMyIQujKyAGwEfu1+LRF3K13Hfgib1sqvUUQ==",
--      "license": "MIT",
--      "os": [
--        "darwin",
--        "linux",
--        "win32"
--      ],
--      "dependencies": {
--        "@ast-grep/napi": "0.11.0",
--        "esbuild": "0.19.8"
--      },
--      "bin": {
--        "shopify": "bin/run.js"
--      },
--      "engines": {
--        "node": "^18.20.0 || >=20.10.0"
--      }
--    },
--    "node_modules/esbuild": {
--      "version": "0.19.8",
--      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.19.8.tgz",
--      "integrity": "sha512-l7iffQpT2OrZfH2rXIp7/FkmaeZM0vxbxN9KfiCwGYuZqzMg/JdvX26R31Zxn/Pxvsrg3Y9N6XTcnknqDyyv4w==",
--      "hasInstallScript": true,
--      "license": "MIT",
--      "bin": {
--        "esbuild": "bin/esbuild"
--      },
--      "engines": {
--        "node": ">=12"
--      },
--      "optionalDependencies": {
--        "@esbuild/android-arm": "0.19.8",
--        "@esbuild/android-arm64": "0.19.8",
--        "@esbuild/android-x64": "0.19.8",
--        "@esbuild/darwin-arm64": "0.19.8",
--        "@esbuild/darwin-x64": "0.19.8",
--        "@esbuild/freebsd-arm64": "0.19.8",
--        "@esbuild/freebsd-x64": "0.19.8",
--        "@esbuild/linux-arm": "0.19.8",
--        "@esbuild/linux-arm64": "0.19.8",
--        "@esbuild/linux-ia32": "0.19.8",
--        "@esbuild/linux-loong64": "0.19.8",
--        "@esbuild/linux-mips64el": "0.19.8",
--        "@esbuild/linux-ppc64": "0.19.8",
--        "@esbuild/linux-riscv64": "0.19.8",
--        "@esbuild/linux-s390x": "0.19.8",
--        "@esbuild/linux-x64": "0.19.8",
--        "@esbuild/netbsd-x64": "0.19.8",
--        "@esbuild/openbsd-x64": "0.19.8",
--        "@esbuild/sunos-x64": "0.19.8",
--        "@esbuild/win32-arm64": "0.19.8",
--        "@esbuild/win32-ia32": "0.19.8",
--        "@esbuild/win32-x64": "0.19.8"
+-        "purescm": "index.js"
 -      }
 -    }
 -  }
 -}
-diff --git a/pkgs/by-name/sh/shopify-cli/package.json b/pkgs/by-name/sh/shopify-cli/package.json
+diff --git a/pkgs/by-name/pu/purescm/package.json b/pkgs/by-name/pu/purescm/package.json
 deleted file mode 100644
-index d4515de77622..000000000000
---- a/pkgs/by-name/sh/shopify-cli/package.json
+index 96b51c2d5e1d..000000000000
+--- a/pkgs/by-name/pu/purescm/package.json
 +++ /dev/null
-@@ -1,11 +0,0 @@
+@@ -1,5 +0,0 @@
 -{
--  "name": "shopify",
--  "version": "3.69.3",
--  "private": true,
--  "bin": {
--    "shopify": "node_modules/@shopify/cli/bin/run.js"
--  },
 -  "dependencies": {
--    "@shopify/cli": "3.69.3"
+-    "purescm": "1.8.2"
 -  }
 -}
-diff --git a/pkgs/by-name/sh/shopify-cli/package.nix b/pkgs/by-name/sh/shopify-cli/package.nix
-index b49e430de8be..a45f65ce7506 100644
---- a/pkgs/by-name/sh/shopify-cli/package.nix
-+++ b/pkgs/by-name/sh/shopify-cli/package.nix
-@@ -6,13 +6,7 @@ buildNpmPackage {
-   pname = "shopify";
-   version = version;
+diff --git a/pkgs/by-name/pu/purescm/package.nix b/pkgs/by-name/pu/purescm/package.nix
+index faee196e3eb9..9dd16d489a0c 100644
+--- a/pkgs/by-name/pu/purescm/package.nix
++++ b/pkgs/by-name/pu/purescm/package.nix
+@@ -8,7 +8,7 @@
+ let
+   inherit (lib) fileset;
  
--  src = lib.fileset.toSource {
--    root = ./.;
--    fileset = with lib.fileset; unions [
--      ./package.json
--      ./package-lock.json
--    ];
--  };
-+  src = ./manifests;
+-  packageLock = builtins.fromJSON (builtins.readFile ./package-lock.json);
++  packageLock = builtins.fromJSON (builtins.readFile ./manifests/package-lock.json);
  
-   npmDepsHash = "sha256-QhbOKOs/0GEOeySG4uROzgtD4o7C+6tS/TAaPcmC3xk=";
-   dontNpmBuild = true;
-diff --git a/pkgs/by-name/sh/shopify-cli/update.sh b/pkgs/by-name/sh/shopify-cli/update.sh
-index 6421f59a3a17..a63a81b59057 100755
---- a/pkgs/by-name/sh/shopify-cli/update.sh
-+++ b/pkgs/by-name/sh/shopify-cli/update.sh
-@@ -18,6 +18,8 @@ if [[ "$UPDATE_NIX_OLD_VERSION" == "$version" ]]; then
-     exit 0
- fi
+   pname = "purescm";
+   version = packageLock.packages."node_modules/${pname}".version;
+@@ -16,24 +16,11 @@ let
+   package = buildNpmPackage {
+     inherit pname version;
  
-+pushd manifests
-+
- # Update the package.json
- sed -i "s|$UPDATE_NIX_OLD_VERSION|$version|g" package.json
+-    src = fileset.toSource {
+-      root = ./.;
+-      fileset = fileset.unions [
+-        ./package.json
+-        ./package-lock.json
+-        ./.gitignore
+-      ];
+-    };
++    src = ./manifests;
+     dontNpmBuild = true;
  
-@@ -25,6 +27,9 @@ sed -i "s|$UPDATE_NIX_OLD_VERSION|$version|g" package.json
- rm -f package-lock.json
- npm i --package-lock-only
- npm_hash=$(prefetch-npm-deps package-lock.json)
-+
-+popd
-+
- sed -i "s|npmDepsHash = \".*\";|npmDepsHash = \"$npm_hash\";|" package.nix
+     npmDeps = fetchNpmDeps {
+-      src = fileset.toSource {
+-        root = ./.;
+-        fileset = fileset.unions [
+-          ./package-lock.json
+-          ./package.json
+-        ];
+-      };
++      src = ./manifests;
+       hash = "sha256-ljeFcLvIET77Q0OR6O5Ok1fGnaxaKaoywpcy2aHq/6o=";
+     };
  
- popd

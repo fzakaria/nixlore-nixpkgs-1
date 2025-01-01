@@ -1,45 +1,130 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wallpaper-compat-hook: init
-Date: Wed, 01 Jan 2025 05:09:31 +0000
-Message-ID: <369862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wallpaper-compat-hook: init
+Date: Wed, 01 Jan 2025 05:09:32 +0000
+Message-ID: <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
+In-Reply-To: <369862@nixpkgs.nixlore.dev>
+References: <369862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369862/commits/e010d76621e01bb1fc1d53231ebcf5901f55fdac
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../wa/wallpaper-compat-hook/package.nix      | 21 +++++
+ .../wa/wallpaper-compat-hook/setup-hook.sh    | 76 +++++++++++++++++++
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wallpaper-compat-hook/package.nix
+ create mode 100644 pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369862
-base-commit: 82d084b9146451db448c6c108172242dd9c33a7c
+diff --git a/pkgs/by-name/wa/wallpaper-compat-hook/package.nix b/pkgs/by-name/wa/wallpaper-compat-hook/package.nix
+new file mode 100644
+index 000000000000..a6a0bdca80f3
+--- /dev/null
++++ b/pkgs/by-name/wa/wallpaper-compat-hook/package.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  makeSetupHook,
++  imagemagick,
++  libsForQt5,
++}:
++
++makeSetupHook {
++  name = "wallpaper-compat-hook";
++
++  propagatedBuildInputs = [
++    imagemagick
++    libsForQt5.kcoreaddons
++  ];
++
++  meta = {
++    description = "Setup hook for ensuring wallpaper compatibility between desktop environments";
++    maintainers = with lib.maintainers; [ pandapip1 ];
++    platforms = lib.platforms.all;
++  };
++} ./setup-hook.sh
+diff --git a/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh b/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
+new file mode 100644
+index 000000000000..c1d92085c749
+--- /dev/null
++++ b/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
+@@ -0,0 +1,76 @@
++wallpaperCompatHook() {
++  echo "Running wallpaperCompatHook"
++
++  local backgrounds_dir="$out/share/backgrounds"
++  local wallpapers_dir="$out/share/wallpapers"
++
++  # Default name, if there isn't already one that we can use
++  local default_wallpaper_name=$(echo "$pname" | sed 's/wallpapers\?//i' | sed 's/^-//' | sed 's/-$//')
++  # Detect if there is an existing directory in $backgrounds_dir that we can co-opt. If there are multiple, keep the default name.
++  local existing_wallpaper_dirs=($(find "$backgrounds_dir" -mindepth 1 -maxdepth 1 -type d))
++  if [[ ${#existing_wallpaper_dirs[@]} -eq 1 ]]; then
++    default_wallpaper_name=$(basename "${existing_wallpaper_dirs[0]}")
++  fi
++  echo "wallpaperCompatHook: default_wallpaper_name=$default_wallpaper_name"
++
++  local added_wallpapers=()
++
++  for dir in "$backgrounds_dir"/*/; do
++    local wallpaper_name=$(basename "$dir")
++
++    for image_file in "$dir"/*; do
++      local image=$(basename "$image_file")
++      local image_no_ext="${image%.*}"
++      local image_ext="${image##*.}"
++
++      # Search wallpapers_dir for same image. If not found, create a wallpaper called $wallpaper_name-$image (without extension)
++      if [[ ! -f "$wallpapers_dir/$wallpaper_name/contents/images/$image" ]]; then
++        echo "wallpaperCompatHook: Creating wallpaper $wallpaper_name-$image"
++        mkdir -p "$wallpapers_dir/$wallpaper_name-$image_no_ext/contents/images"
++        ln -s "$image_file" "$wallpapers_dir/$wallpaper_name-$image_no_ext/contents/images/$(identify -format "%wx%h" "$image_file").$image_ext"
++        added_wallpapers+=($(basename "$wallpapers_dir/$wallpaper_name-$image_no_ext"))
++        cat >> $wallpapers_dir/$wallpaper_name-$image_no_ext/metadata.desktop <<_EOF
++[Desktop Entry]
++Name=$image_no_ext
++X-KDE-PluginInfo-Name=$wallpaper_name-$image_no_ext
++_EOF
++        cat >> $wallpapers_dir/$wallpaper_name-$image_no_ext/metadata.json <<_EOF
++{
++  "KPlugin": {
++    "Id": "$wallpaper_name-$image_no_ext",
++    "Name": "$image_no_ext",
++  }
++}
++_EOF
++      fi
++    done
++  done
++
++  for wallpaper_dir in "$wallpapers_dir"/*/; do
++    wallpaper_name=$(basename "$wallpaper_dir")
++    # If we added it ourselves, skip
++    if [[ " ${added_wallpapers[@]} " =~ "$wallpaper_name" ]]; then
++      echo "wallpaperCompatHook: Skipping $wallpaper_name as it was added by us"
++      continue
++    fi
++    # Else, create a symlink to the wallpaper in backgrounds_dir
++    echo "wallpaperCompatHook: Creating background $wallpaper_name with default directory $default_wallpaper_name"
++    local best_image=$(find "$wallpaper_dir/contents/images" -type f -name '*.jpg' -o -name '*.png' -o -name '*.jpeg' -o -name '*.svg' -o -name '*.webp' | xargs identify -format "%w %h %i\n" | awk '{print $1/$2, $1, $2, $3}' | sort -n | tail -n 1 | cut -d' ' -f4)
++    echo "wallpaperCompatHook: Best image for $wallpaper_name is $best_image with resolution $(identify -format "%wx%h" "$best_image")"
++    mkdir -p "$backgrounds_dir/$default_wallpaper_name"
++    ln -s "$best_image" "$backgrounds_dir/$default_wallpaper_name/$(basename "$best_image")"
++    echo "wallpaperCompatHook: Created symlink $backgrounds_dir/$default_wallpaper_name/$(basename "$best_image") -> $best_image"
++  done
++
++  # Run desktoptojson on every $wallpapers_dir/*/metadata.desktop that doesn't have a corresponding .json file
++  for metadata_file in "$wallpapers_dir"/*/metadata.desktop; do
++    local wallpaper_name=$(basename "$(dirname "$metadata_file")")
++    local json_file="$wallpapers_dir/$wallpaper_name/metadata.json"
++    if [[ ! -f "$json_file" ]]; then
++      echo "wallpaperCompatHook: Running desktoptojson on $metadata_file"
++      desktoptojson --input "$metadata_file" --output "$json_file"
++    fi
++  done
++}
++
++fixupOutputHooks+=('wallpaperCompatHook')

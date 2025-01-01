@@ -1,17 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utf8proc: 2.9.0 -> 2.10.0
-Date: Wed, 01 Jan 2025 11:32:54 +0000
-Message-ID: <369874.r2526838559@nixpkgs.nixlore.dev>
-In-Reply-To: <369874@nixpkgs.nixlore.dev>
-References: <369874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.onvif-zeep-async: 3.1.12 -> 3.1.13
+Date: Wed, 01 Jan 2025 11:33:19 +0000
+Message-ID: <369644.c2566969548@nixpkgs.nixlore.dev>
+In-Reply-To: <369644@nixpkgs.nixlore.dev>
+References: <369644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369874#pullrequestreview-2526838559
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369644#issuecomment-2566969548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369644`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.onvif
+- python312Packages.onvif-zeep-async
+- python312Packages.onvif-zeep-async.dist
+- python313Packages.onvif-zeep-async
+- python313Packages.onvif-zeep-async.dist

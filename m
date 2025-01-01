@@ -1,45 +1,42 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kmonad: make sure new config is used after nixos-rebuild switch
-Date: Wed, 01 Jan 2025 04:31:42 +0000
-Message-ID: <369853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kmonad: make sure new config is used after nixos-rebuild switch
+Date: Wed, 01 Jan 2025 04:31:43 +0000
+Message-ID: <369853.patch.280715cf39ac@nixpkgs.nixlore.dev>
+In-Reply-To: <369853@nixpkgs.nixlore.dev>
+References: <369853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369853/commits/280715cf39ac9a8b8aec31bb99bd7950b39b5d91
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/kmonad.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369853
-base-commit: e243c2f4600f0127ebaf96a1ad4a83eabe18e012
+diff --git a/nixos/modules/services/hardware/kmonad.nix b/nixos/modules/services/hardware/kmonad.nix
+index fc548d51603e..acbb202b19a1 100644
+--- a/nixos/modules/services/hardware/kmonad.nix
++++ b/nixos/modules/services/hardware/kmonad.nix
+@@ -155,6 +155,19 @@ let
+           config.users.groups.uinput.name
+         ] ++ keyboard.extraGroups;
+       };
++      # make sure the new config is used after nixos-rebuild switch
++      # stopIfChanged controls[0] how a service is "restarted" during
++      # nixos-rebuild switch.  By default, stopIfChanged is true, which stops
++      # the old service and then starts the new service after config updates.
++      # Since we use path-based activation[1] here, the service unit will
++      # immediately[2] be started by the path unit.  Probably that start is
++      # before config updates, whcih causes the service unit to use the old
++      # config after nixos-rebuild switch.  Setting stopIfChanged to false works
++      # around this issue by restarting the service after config updates.
++      # [0]: https://nixos.org/manual/nixos/unstable/#sec-switching-systems
++      # [1]: man 7 daemon
++      # [2]: man 5 systemd.path
++      stopIfChanged = false;
+     };
+ in
+ {

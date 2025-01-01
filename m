@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sview: init at 20_08
-Date: Wed, 01 Jan 2025 17:50:42 +0000
-Message-ID: <344922.rc1900438287@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 17:50:51 +0000
+Message-ID: <344922.rc1900438296@nixpkgs.nixlore.dev>
 In-Reply-To: <344922.rc1885749962@nixpkgs.nixlore.dev>
 References: <344922@nixpkgs.nixlore.dev> <344922.rc1885749962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344922#discussion_r1900438287
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344922#discussion_r1900438296
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "sview";
 > +    rev = version;
 
-The argument was added in #355973. Basically it is just a wrapper for `rev = "refs/tags/$tag"`.
+Yes, `tag` is new, see #355973.

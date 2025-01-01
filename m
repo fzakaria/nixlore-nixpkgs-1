@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] exhibit: 1.2.0 -> 1.4.1
-Date: Wed, 01 Jan 2025 20:40:54 +0000
-Message-ID: <369684.rc1900458342@nixpkgs.nixlore.dev>
-In-Reply-To: <369684.rc1900439574@nixpkgs.nixlore.dev>
-References: <369684@nixpkgs.nixlore.dev> <369684.rc1900439574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovn: fix missing scripts and wrong paths
+Date: Wed, 01 Jan 2025 20:41:41 +0000
+Message-ID: <369993.merged.1735764101@nixpkgs.nixlore.dev>
+In-Reply-To: <369993@nixpkgs.nixlore.dev>
+References: <369993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369684#discussion_r1900458342
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369993
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exhibit/package.nix b/pkgs/by-name/ex/exhibit/package.nix
-> @@ -9,24 +9,31 @@
-> [...]
-> +    hash = "sha256-/dug7U8ei+gSdepILLqhnoIBhZ5QZePkREtCUl4p1Hs=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace src/logger_lib.py src/window.py \
-> +      --replace-warn 'os.environ["XDG_DATA_HOME"]' 'os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))'
-> +  '';
-> +
-
-Basically, r-ryantm only notifies you when everything went right.
+Merged into master as e3971d53ab8229477aca688b45a94d8c4babf5d8.

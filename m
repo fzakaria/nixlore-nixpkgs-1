@@ -1,21 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nbmake: disable parallelism
-Date: Wed, 01 Jan 2025 14:58:27 +0000
-Message-ID: <369950.c2567040387@nixpkgs.nixlore.dev>
-In-Reply-To: <369950@nixpkgs.nixlore.dev>
-References: <369950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost{177,178,179,180,181,182,183}: conditionalize stacktrace flag
+Date: Wed, 01 Jan 2025 14:59:26 +0000
+Message-ID: <369964.merged.1735743566@nixpkgs.nixlore.dev>
+In-Reply-To: <369964@nixpkgs.nixlore.dev>
+References: <369964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369950#issuecomment-2567040387
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369964
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (by the way where do you see that table with eval columns and package rows? What I did before is go on hydra.nixos.org -> nixpkgs -> trunk -> choose an eval -> search for package)
-
-Instead of choosing an eval, select the jobs tab and search there across multiple evals.
-
-> I think we should keep https://github.com/NixOS/nixpkgs/commit/c8cc094c305b2408f69f92e3b60150501466f740 for local builds, it would only cost us about an extra minute of build time.
-
-Can we drop the pytest-xdist dependency instead?
+Merged into master as d836f2ab504c221483accfb6e7d25fa08161b12c.

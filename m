@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc_cli: 1.68.2 -> 1.69.0
-Date: Wed, 01 Jan 2025 20:47:58 +0000
-Message-ID: <369125.merged.1735764478@nixpkgs.nixlore.dev>
-In-Reply-To: <369125@nixpkgs.nixlore.dev>
-References: <369125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchgit{,hub,lab}: passthru `rev` based on `tag`
+Date: Wed, 01 Jan 2025 21:13:46 +0000
+Message-ID: <369506.c2567148219@nixpkgs.nixlore.dev>
+In-Reply-To: <369506@nixpkgs.nixlore.dev>
+References: <369506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369125
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369506#issuecomment-2567148219
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 420a828f9c5b3ce78265b8838d564fedf8ee6ae7.
+Then i leave the merge decision to the committers who are subscribed

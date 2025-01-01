@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.import-expression: 2.1.0.post1 -> 2.2.1.post1
-Date: Wed, 01 Jan 2025 02:15:25 +0000
-Message-ID: <362026.c2566807435@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 02:16:14 +0000
+Message-ID: <362026.c2566807699@nixpkgs.nixlore.dev>
 In-Reply-To: <362026@nixpkgs.nixlore.dev>
 References: <362026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362026#issuecomment-2566807435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362026#issuecomment-2566807699
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 362026`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
   :fast_forward: 4 packages marked as broken and skipped:
 

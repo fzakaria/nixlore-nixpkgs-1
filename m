@@ -1,27 +1,23 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] exhibit: 1.2.0 -> 1.4.1
-Date: Wed, 01 Jan 2025 20:04:34 +0000
-Message-ID: <369684.rc1900454164@nixpkgs.nixlore.dev>
-In-Reply-To: <369684.rc1900439574@nixpkgs.nixlore.dev>
-References: <369684@nixpkgs.nixlore.dev> <369684.rc1900439574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs30.pkgs.aio: Fix build
+Date: Wed, 01 Jan 2025 20:04:47 +0000
+Message-ID: <370021.rc1900454191@nixpkgs.nixlore.dev>
+In-Reply-To: <370021.rc1900450067@nixpkgs.nixlore.dev>
+References: <370021@nixpkgs.nixlore.dev> <370021.rc1900450067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369684#discussion_r1900454164
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370021#discussion_r1900454191
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exhibit/package.nix b/pkgs/by-name/ex/exhibit/package.nix
-> @@ -9,24 +9,31 @@
-> [...]
-> +    hash = "sha256-/dug7U8ei+gSdepILLqhnoIBhZ5QZePkREtCUl4p1Hs=";
->    };
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -146,6 +146,9 @@ let
+>            '';
+>          });
 >  
-> +  postPatch = ''
-> +    substituteInPlace src/logger_lib.py src/window.py \
-> +      --replace-warn 'os.environ["XDG_DATA_HOME"]' 'os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))'
-> +  '';
-> +
+> +        # native compilation error
+> +        aio = ignoreCompilationError super.aio;
 
-Patch is too hardcoded and replace-fail would become a build failure if eventually upstream fixes that.
+Let's wait for upstream a bit.  Maybe there is an easy patch we can add instead.

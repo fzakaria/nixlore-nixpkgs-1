@@ -1,34 +1,44 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] workflows/check-nix-format: Improve error message
-Date: Wed, 01 Jan 2025 09:49:55 +0000
-Message-ID: <369914.patch.887ea689dac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] build(deps): bump korthout/backport-action from 3.0.2 to 3.1.0
+Date: Wed, 01 Jan 2025 09:49:56 +0000
+Message-ID: <369914.patch.1388b51a482e@nixpkgs.nixlore.dev>
 In-Reply-To: <369914@nixpkgs.nixlore.dev>
 References: <369914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/887ea689dac5a7bda1b8068576fd5b6234eaae12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/1388b51a482ea907675a25cc7ccbc506e6380cae
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the error message could be a bit clearer still: https://github.com/NixOS/nixpkgs/pull/337109#issuecomment-2311175326
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 3.0.2 to 3.1.0.
+- [Release notes](https://github.com/korthout/backport-action/releases)
+- [Commits](https://github.com/korthout/backport-action/compare/bd410d37cdcae80be6d969823ff5a225fe5c833f...be567af183754f6a5d831ae90f648954763f17f5)
 
-(cherry picked from commit 249d4a97d51c33b94fb2653c3bfd2659d45f9889)
 ---
- .github/workflows/check-nix-format.yml | 2 +-
+updated-dependencies:
+- dependency-name: korthout/backport-action
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit 8ba961591c8591212d171b74a803ad89e9117c57)
+---
+ .github/workflows/backport.yml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-index 501f1823b3a8..19f80085c5cc 100644
---- a/.github/workflows/check-nix-format.yml
-+++ b/.github/workflows/check-nix-format.yml
-@@ -87,7 +87,7 @@ jobs:
- 
-           if (( "${#unformattedFiles[@]}" > 0 )); then
-             echo "Some new/changed Nix files are not properly formatted"
--            echo "Please go to the Nixpkgs root directory, run \`nix-shell\`, then:"
-+            echo "Please format them using the Nixpkgs-specific \`nixfmt\` by going to the Nixpkgs root directory, running \`nix-shell\`, then:"
-             echo "nixfmt ${unformattedFiles[*]@Q}"
-             echo "Make sure your branch is up to date with master, rebase if not."
-             echo "If you're having trouble, please ping @NixOS/nix-formatting"
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 36db5d7cf0ac..159175ceb634 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -28,7 +28,7 @@ jobs:
+           ref: ${{ github.event.pull_request.head.sha }}
+           token: ${{ steps.app-token.outputs.token }}
+       - name: Create backport PRs
+-        uses: korthout/backport-action@bd410d37cdcae80be6d969823ff5a225fe5c833f # v3.0.2
++        uses: korthout/backport-action@be567af183754f6a5d831ae90f648954763f17f5 # v3.1.0
+         with:
+           # Config README: https://github.com/korthout/backport-action#backport-action
+           copy_labels_pattern: 'severity:\ssecurity'

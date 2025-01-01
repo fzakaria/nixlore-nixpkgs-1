@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marimo: 0.9.27 -> 0.10.5
-Date: Tue, 31 Dec 2024 23:34:44 +0000
-Message-ID: <363372.merged.1735688084@nixpkgs.nixlore.dev>
-In-Reply-To: <363372@nixpkgs.nixlore.dev>
-References: <363372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tex-fmt: 0.4.7 -> 0.5.1
+Date: Wed, 01 Jan 2025 00:29:29 +0000
+Message-ID: <363212.r2526743206@nixpkgs.nixlore.dev>
+In-Reply-To: <363212@nixpkgs.nixlore.dev>
+References: <363212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363372
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363212#pullrequestreview-2526743206
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f89f5fbaa7b2b50ceecd0f330c0de2c5f1d3cc6.
+Approved.
+
+Nice project
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

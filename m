@@ -1,86 +1,51 @@
-From: "Emily" <vcs@emily.moe>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] python312Packages.waitress-django: avoid `lib.fileset`
+Subject: [PATCH 0/1] flint3: 3.0.1 -> 3.1.2, import C99 compliance patch
 Date: Wed, 01 Jan 2025 15:17:27 +0000
-Message-ID: <369977.patch.0b746726a005@nixpkgs.nixlore.dev>
-In-Reply-To: <369977@nixpkgs.nixlore.dev>
-References: <369977@nixpkgs.nixlore.dev>
+Message-ID: <369978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369977/commits/0b746726a005c97ca589be72f1ae2a3d5562e0cb
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369978
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc419f5949c49e1779da9ffecb201e42fc819b71)
----
- .../python-modules/waitress-django/default.nix       | 12 +-----------
- .../python-modules/waitress-django/setup.py          | 12 ------------
- .../python-modules/waitress-django/src/setup.py      | 11 +++++++++++
- 3 files changed, 12 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/development/python-modules/waitress-django/setup.py
- create mode 100644 pkgs/development/python-modules/waitress-django/src/setup.py
+https://github.com/flintlib/flint/pull/2027
 
-diff --git a/pkgs/development/python-modules/waitress-django/default.nix b/pkgs/development/python-modules/waitress-django/default.nix
-index 9358f20e1a33..cb0c46abb611 100644
---- a/pkgs/development/python-modules/waitress-django/default.nix
-+++ b/pkgs/development/python-modules/waitress-django/default.nix
-@@ -6,22 +6,12 @@
-   waitress,
- }:
- 
--let
--  fs = lib.fileset;
--in
--
- buildPythonPackage {
-   pname = "waitress-django";
-   version = "1.0.0";
-   pyproject = true;
- 
--  src = fs.toSource {
--    root = ./.;
--    fileset = fs.unions [
--      ./setup.py
--      ./src
--    ];
--  };
-+  src = ./src;
- 
-   build-system = [ setuptools ];
- 
-diff --git a/pkgs/development/python-modules/waitress-django/setup.py b/pkgs/development/python-modules/waitress-django/setup.py
-deleted file mode 100644
-index 16fde78f42a9..000000000000
---- a/pkgs/development/python-modules/waitress-django/setup.py
-+++ /dev/null
-@@ -1,12 +0,0 @@
--#!/usr/bin/env python
--
--from distutils.core import setup
--
--setup( name         = "waitress-django"
--     , version      = "1.0.0"
--     , description  = "A waitress WSGI server serving django"
--     , author       = "Bas van Dijk"
--     , author_email = "v.dijk.bas@gmail.com"
--     , package_dir  = {"" : "src"}
--     , scripts      = ["src/waitress-serve-django"]
--     )
-diff --git a/pkgs/development/python-modules/waitress-django/src/setup.py b/pkgs/development/python-modules/waitress-django/src/setup.py
-new file mode 100644
-index 000000000000..65f51237b589
---- /dev/null
-+++ b/pkgs/development/python-modules/waitress-django/src/setup.py
-@@ -0,0 +1,11 @@
-+#!/usr/bin/env python
-+
-+from distutils.core import setup
-+
-+setup( name         = "waitress-django"
-+     , version      = "1.0.0"
-+     , description  = "A waitress WSGI server serving django"
-+     , author       = "Bas van Dijk"
-+     , author_email = "v.dijk.bas@gmail.com"
-+     , scripts      = ["waitress-serve-django"]
-+     )
+This is an incompatibility between NumPy 2 and FLINT which is currently breaking Sage builds.
+
+cc @paparodeo
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369978
+base-commit: 4d91cc9ed4ff5655aa71723b289b1ee4359e27ec

@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] envision: autopatchelf after build
-Date: Tue, 31 Dec 2024 17:17:03 +0000
-Message-ID: <359156.c2566604858@nixpkgs.nixlore.dev>
-In-Reply-To: <359156@nixpkgs.nixlore.dev>
-References: <359156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pygerber: init at 2.4.2, pytest-lsp: init at 0.4.3
+Date: Wed, 01 Jan 2025 11:51:36 +0000
+Message-ID: <359437.rc1900382143@nixpkgs.nixlore.dev>
+In-Reply-To: <359437.patch.a7229e079357@nixpkgs.nixlore.dev>
+References: <359437@nixpkgs.nixlore.dev> <359437.patch.a7229e079357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359156#issuecomment-2566604858
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359437#discussion_r1900382143
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/pygerber/default.nix b/pkgs/development/python-modules/pygerber/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +
+> +  disabled = pythonOlder "3.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Argmaster";
+> +    repo = pname;
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-+s89tHNTNP+0VMilfDczbOBG/e3DuUBu0113US69KKM=";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.11
-git worktree add -d .worktree/backport-359156-to-staging-24.11 origin/staging-24.11
-cd .worktree/backport-359156-to-staging-24.11
-git switch --create backport-359156-to-staging-24.11
-git cherry-pick -x 504c876ec6e152569049838ad6d738e1d00deee3 62b63369425bdede6d6f9a4092f39d8283dfcc46 cb45ad8681f07c57ebff47a7b827cb9927f6d028
+```suggestion
+    hash = "sha256-N+9I59WiWXSXr7RrPzb7GFSqfjrd0q51AzalNFV4xEQ=";
 ```

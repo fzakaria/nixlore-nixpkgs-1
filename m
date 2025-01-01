@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Emery Hemingway" <emery@slow.janky.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] littlefs-fuse: 2.7.9 -> 2.7.10
-Date: Wed, 01 Jan 2025 23:24:21 +0000
-Message-ID: <370068.patch.72d8f6a34bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] littlefs-fuse: remove emery as maintainer
+Date: Wed, 01 Jan 2025 23:24:22 +0000
+Message-ID: <370068.patch.7edc4f645f66@nixpkgs.nixlore.dev>
 In-Reply-To: <370068@nixpkgs.nixlore.dev>
 References: <370068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370068/commits/72d8f6a34bc19a09e45000015f7fb018d4b7b859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370068/commits/7edc4f645f660ef5a6d7371a4ee2eac09385beae
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I do not want to maintain projects that don't provide an easily
+accessible and understandable history of changes.
 ---
- pkgs/by-name/li/littlefs-fuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/littlefs-fuse/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/littlefs-fuse/package.nix b/pkgs/by-name/li/littlefs-fuse/package.nix
-index 8793f3d792ec..8b6570466bfb 100644
+index 8b6570466bfb..3bbaefc31cb9 100644
 --- a/pkgs/by-name/li/littlefs-fuse/package.nix
 +++ b/pkgs/by-name/li/littlefs-fuse/package.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "littlefs-fuse";
--  version = "2.7.9";
-+  version = "2.7.10";
-   src = fetchFromGitHub {
-     owner = "littlefs-project";
-     repo = "littlefs-fuse";
-     rev = "v${version}";
--    hash = "sha256-77bm3cnigMewmCywp1ivT/a9PCc6fKmavcKysJvYrSc=";
-+    hash = "sha256-O9fzwN2qItsmDwqtNCsnU76PR/cYx00eeHjuD1HU5X4=";
-   };
-   buildInputs = [ fuse ];
-   installPhase = ''
+@@ -25,7 +25,6 @@ stdenv.mkDerivation rec {
+   meta = src.meta // {
+     description = "FUSE wrapper that puts the littlefs in user-space";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ ehmry ];
+     mainProgram = "littlefs-fuse";
+     inherit (fuse.meta) platforms;
+     # fatal error: 'linux/fs.h' file not found

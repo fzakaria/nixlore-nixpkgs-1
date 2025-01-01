@@ -1,29 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pimsync: init at 0.1.0
-Date: Wed, 01 Jan 2025 14:52:47 +0000
-Message-ID: <369933.rc1900412828@nixpkgs.nixlore.dev>
-In-Reply-To: <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
-References: <369933@nixpkgs.nixlore.dev> <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost{177,178,179,180,181,182,183}: conditionalize stacktrace flag
+Date: Wed, 01 Jan 2025 14:53:36 +0000
+Message-ID: <369964.r2526879672@nixpkgs.nixlore.dev>
+In-Reply-To: <369964@nixpkgs.nixlore.dev>
+References: <369964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369933#discussion_r1900412828
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369964#pullrequestreview-2526879672
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "pimsync";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromSourcehut {
-> +    owner = "~whynothugo";
-> +    repo = pname;
-> +    rev = "v${version}";
+Approved.
 
-```suggestion
-    tag = "v${version}";
-```
+whoops :sweat_smile: .
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>

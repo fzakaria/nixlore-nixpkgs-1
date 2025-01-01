@@ -1,22 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nbmake: disable parallelism
-Date: Wed, 01 Jan 2025 14:52:15 +0000
-Message-ID: <369950.c2567038396@nixpkgs.nixlore.dev>
-In-Reply-To: <369950@nixpkgs.nixlore.dev>
-References: <369950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pimsync: init at 0.1.0
+Date: Wed, 01 Jan 2025 14:52:40 +0000
+Message-ID: <369933.rc1900412807@nixpkgs.nixlore.dev>
+In-Reply-To: <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
+References: <369933@nixpkgs.nixlore.dev> <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369950#issuecomment-2567038396
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369933#discussion_r1900412807
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Now the python311 version is cached for me too, but when rebuilding on nixos-unstable 1-2 days ago, it attempted to build locally:
+> diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "pimsync";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~whynothugo";
+> +    repo = pname;
 
-![2025-01-01_15-29](https://github.com/user-attachments/assets/c82b188f-d1be-4b8f-aaa5-11b4343bf80b)
-
-If this failure is so rare it shouldn't happen in the future (or at least the package will be cached), then I'm fine without disabling the tests as they can be useful to catch other failures. I think we should keep https://github.com/NixOS/nixpkgs/pull/369950/commits/c8cc094c305b2408f69f92e3b60150501466f740 for local builds, it would only cost us about an extra minute of build time.
-
-
-(by the way where do you see that table with eval columns and package rows? What I did before is go on hydra.nixos.org -> nixpkgs -> trunk -> choose an eval -> search for package)
+- #277994
+```suggestion
+    repo = "pimsync";
+```

@@ -1,15 +1,27 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.8.2 -> 1.9.0
-Date: Wed, 01 Jan 2025 16:07:10 +0000
-Message-ID: <369983.closed.1735747630@nixpkgs.nixlore.dev>
-In-Reply-To: <369983@nixpkgs.nixlore.dev>
-References: <369983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pimsync: init at 0.1.0
+Date: Wed, 01 Jan 2025 16:08:40 +0000
+Message-ID: <369933.rc1900424544@nixpkgs.nixlore.dev>
+In-Reply-To: <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
+References: <369933@nixpkgs.nixlore.dev> <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369983
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369933#discussion_r1900424544
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  python3,
+> +  conda,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "miniforge";
+
+whole file looks off . it should be pimsync, not miniforge ? `git reflog` to find commits with lost refs

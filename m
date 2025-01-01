@@ -1,30 +1,15 @@
-From: "Lin Jian" <me@linj.tech>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-haskell.nix: add kmonad nixos test
-Date: Wed, 01 Jan 2025 19:08:19 +0000
-Message-ID: <370020.patch.88b009d76d28@nixpkgs.nixlore.dev>
-In-Reply-To: <370020@nixpkgs.nixlore.dev>
-References: <370020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] update aardvark-dns to version 1.13.1
+Date: Wed, 01 Jan 2025 19:09:26 +0000
+Message-ID: <369948.merged.1735758566@nixpkgs.nixlore.dev>
+In-Reply-To: <369948@nixpkgs.nixlore.dev>
+References: <369948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370020/commits/88b009d76d2801b8aa16fd67210c47c2473d19a6
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369948
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-haskell.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 0751f936d355..811af101d371 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -263,6 +263,7 @@ let
-       nixosTests = {
-         inherit (packagePlatforms pkgs.nixosTests)
-           agda
-+          kmonad
-           xmonad
-           xmonad-xdg-autostart
-           ;
+Merged into release-24.11 as 8d4daa70fe9dfd9ce4a22b95bbb74055d0b42bb3.

@@ -1,45 +1,62 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.re-assert: refactor
-Date: Wed, 01 Jan 2025 06:50:04 +0000
-Message-ID: <369879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.re-assert: refactor
+Date: Wed, 01 Jan 2025 06:50:05 +0000
+Message-ID: <369879.patch.a6910e210f03@nixpkgs.nixlore.dev>
+In-Reply-To: <369879@nixpkgs.nixlore.dev>
+References: <369879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369879/commits/a6910e210f038b198cac9542e88789edf036bca7
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/re-assert/default.nix      | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369879
-base-commit: b69e95ce66969dc549405776e0d5d706d23f1037
+diff --git a/pkgs/development/python-modules/re-assert/default.nix b/pkgs/development/python-modules/re-assert/default.nix
+index 5dc156b15053..497908e994c2 100644
+--- a/pkgs/development/python-modules/re-assert/default.nix
++++ b/pkgs/development/python-modules/re-assert/default.nix
+@@ -1,23 +1,31 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
+   regex,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "re_assert";
++  pname = "re-assert";
+   version = "1.1.0";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "5172dfbd2047a15dff2347735dea7e495479cc7e58841199a4a4973256b20464";
++  src = fetchFromGitHub {
++    owner = "asottile";
++    repo = "re-assert";
++    tag = "v${version}";
++    hash = "sha256-UTXFTD3QOKIzjq05J9Ontv5h9aClOwlPYKFXfDnBWuc=";
+   };
+ 
+-  # No tests in archive
+-  doCheck = false;
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [ regex ];
++  dependencies = [ regex ];
++
++  pythonImportsCheck = [ "re_assert" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   meta = {
+     description = "Show where your regex match assertion failed";

@@ -1,32 +1,35 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] ci/editorconfig-v2: useless use of cat
-Date: Wed, 01 Jan 2025 09:49:50 +0000
-Message-ID: <369914.patch.f80ecb0fdd59@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] ci/check-nixf-tidy: replace sed with variable substitution
+Date: Wed, 01 Jan 2025 09:49:51 +0000
+Message-ID: <369914.patch.934a91c9b741@nixpkgs.nixlore.dev>
 In-Reply-To: <369914@nixpkgs.nixlore.dev>
 References: <369914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/f80ecb0fdd593550a1db3afb7bca9a1a08270b0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/934a91c9b741546fa0734a1a9bfa2804eb6e4a19
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b998723321461f1edfc373702dc57897d1cb6e44)
+Update .github/workflows/check-nixf-tidy.yml
+
+Co-authored-by: Zhong Jianxin <azuwis@users.noreply.github.com>
+(cherry picked from commit 2adf40958121195ad7adb5d1926a876977fe7faa)
 ---
- .github/workflows/editorconfig-v2.yml | 2 +-
+ .github/workflows/check-nixf-tidy.yml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/editorconfig-v2.yml b/.github/workflows/editorconfig-v2.yml
-index 99bee8b30122..07afb60bc3ae 100644
---- a/.github/workflows/editorconfig-v2.yml
-+++ b/.github/workflows/editorconfig-v2.yml
-@@ -42,7 +42,7 @@ jobs:
-         nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/c473cc8714710179df205b153f4e9fa007107ff9.tar.gz
-     - name: Checking EditorConfig
-       run: |
--        cat "$HOME/changed_files" | nix-shell -p editorconfig-checker --run 'xargs -r editorconfig-checker -disable-indent-size'
-+        < "$HOME/changed_files" nix-shell -p editorconfig-checker --run 'xargs -r editorconfig-checker -disable-indent-size'
-     - if: ${{ failure() }}
-       run: |
-         echo "::error :: Hey! It looks like your changes don't follow our editorconfig settings. Read https://editorconfig.org/#download to configure your editor so you never see this error again."
+diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+index de74ae8b5372..481ae2df4c31 100644
+--- a/.github/workflows/check-nixf-tidy.yml
++++ b/.github/workflows/check-nixf-tidy.yml
+@@ -107,7 +107,7 @@ jobs:
+                   echo "$errors"
+                 else
+                   # just print in plain text
+-                  echo "$errors" | sed 's/^:://'
++                  echo "${errors/::/}"
+                   echo # add one empty line
+                 fi
+                 failedFiles+=("$dest")

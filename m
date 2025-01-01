@@ -1,27 +1,27 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: init at 4.8.2.3; nixos/programs/amnezia-vpn: init
-Date: Wed, 01 Jan 2025 15:17:17 +0000
-Message-ID: <367972.rc1900416622@nixpkgs.nixlore.dev>
-In-Reply-To: <367972.rc1900235886@nixpkgs.nixlore.dev>
-References: <367972@nixpkgs.nixlore.dev> <367972.rc1900235886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
+Date: Wed, 01 Jan 2025 15:20:13 +0000
+Message-ID: <367695.rc1900417199@nixpkgs.nixlore.dev>
+In-Reply-To: <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev> <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367972#discussion_r1900416622
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1900417199
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
-> @@ -0,0 +1,133 @@
+> diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+> @@ -135,88 +158,140 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  postPatch = ''
-> +    # fix amneziaWG protocol
-> +    substituteInPlace client/platforms/linux/daemon/wireguardutilslinux.cpp \
-> +      --replace-fail 'm_tunnel.start(appPath.filePath("../../client/bin/wireguard-go"), wgArgs);' 'm_tunnel.start("${amneziawg-go}/bin/amneziawg-go", wgArgs);'
-> +
-> +    # fix service dns flush
-> +    substituteInPlace service/server/router_linux.cpp \
-> +      --replace-fail '|| QFileInfo::exists("/usr/lib/systemd/system/nscd.service"))' '|| QFileInfo::exists("/run/systemd/propagate/nscd.service"))'
+> +        ((CORE_LIM = CORE_LIM >= 3 ? 3 : CORE_LIM))
+> +    fi
+> +    CORE_LIM=$(( ''${NIX_LOAD_LIMIT:-''${CORE_LIM:-$(nproc)}} / 2 ))
+> +    # Set HIPCC_JOBS with min and max constraints
+> +    export HIPCC_JOBS=$CORE_LIM
+> +    export HIPCC_JOBS_LINK=$CORE_LIM
+> +    export CFLAGS="''${CFLAGS:-} -parallel-jobs=$CORE_LIM"
+> +    export CXXFLAGS="''${CXXFLAGS:-} -parallel-jobs=$CORE_LIM"
 
-done using `systemctl list-units`
+I assume `-parallel-jobs=$CORE_LIM` is just for testing purposes for now?

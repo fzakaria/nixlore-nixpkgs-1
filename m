@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-utils: 3.9.0 -> 3.9.1
-Date: Wed, 01 Jan 2025 14:15:02 +0000
-Message-ID: <364457.merged.1735740902@nixpkgs.nixlore.dev>
-In-Reply-To: <364457@nixpkgs.nixlore.dev>
-References: <364457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: 4.0.0 -> 4.1.0
+Date: Wed, 01 Jan 2025 14:31:12 +0000
+Message-ID: <364551.c2567031448@nixpkgs.nixlore.dev>
+In-Reply-To: <364551@nixpkgs.nixlore.dev>
+References: <364551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364551#issuecomment-2567031448
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19305d94dacca226ca048b78e6de00f599c65858.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364551`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- commitizen (python312Packages.commitizen)
+- commitizen.dist (python312Packages.commitizen.dist)
+- python311Packages.commitizen
+- python311Packages.commitizen.dist

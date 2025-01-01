@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] restate: init at 1.1.6
-Date: Wed, 01 Jan 2025 20:45:25 +0000
-Message-ID: <367466.c2567141106@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 21:53:56 +0000
+Message-ID: <367466.c2567157950@nixpkgs.nixlore.dev>
 In-Reply-To: <367466@nixpkgs.nixlore.dev>
 References: <367466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367466#issuecomment-2567141106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367466#issuecomment-2567157950
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,13 +28,13 @@ Command: `nixpkgs-review pr 367466`
 ---
 ### `x86_64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - restate
 
 ---
 ### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - restate

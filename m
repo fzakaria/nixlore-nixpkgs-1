@@ -1,45 +1,75 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firebase-tools: patch dependencies for Node 22 compatibility
-Date: Wed, 01 Jan 2025 16:51:01 +0000
-Message-ID: <369998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firebase-tools: patch dependencies for Node 22 compatibility
+Date: Wed, 01 Jan 2025 16:51:02 +0000
+Message-ID: <369998.patch.97f52b4bcb6b@nixpkgs.nixlore.dev>
+In-Reply-To: <369998@nixpkgs.nixlore.dev>
+References: <369998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369998/commits/97f52b4bcb6bec8bbf009c16428579b35e98855e
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fi/firebase-tools/node_22_nan.patch       | 31 +++++++++++++++++++
+ pkgs/by-name/fi/firebase-tools/package.nix    |  7 ++++-
+ 2 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/fi/firebase-tools/node_22_nan.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369998
-base-commit: 3772f3c9943368c742175b177d224b05df47ae5f
+diff --git a/pkgs/by-name/fi/firebase-tools/node_22_nan.patch b/pkgs/by-name/fi/firebase-tools/node_22_nan.patch
+new file mode 100644
+index 000000000000..14ea3ac5aa77
+--- /dev/null
++++ b/pkgs/by-name/fi/firebase-tools/node_22_nan.patch
+@@ -0,0 +1,31 @@
++diff --git a/npm-shrinkwrap.json b/npm-shrinkwrap.json
++index 81d46da..56787ef 100644
++--- a/npm-shrinkwrap.json
+++++ b/npm-shrinkwrap.json
++@@ -14646,9 +14646,10 @@
++       }
++     },
++     "node_modules/nan": {
++-      "version": "2.17.0",
++-      "resolved": "https://registry.npmjs.org/nan/-/nan-2.17.0.tgz",
++-      "integrity": "sha512-2ZTgtl0nJsO0KQCjEpxcIr5D+Yv90plTitZt9JBfQvVJDS5seMl3FOvsh3+9CoYWXf/1l5OaZzzF6nDm4cagaQ==",
+++      "version": "2.22.0",
+++      "resolved": "https://registry.npmjs.org/nan/-/nan-2.22.0.tgz",
+++      "integrity": "sha512-nbajikzWTMwsW+eSsNm3QwlOs7het9gGJU5dDZzRTQGk03vyBOauxgI4VakDzE0PtsGTmXPsXTbbjVhRwR5mpw==",
+++      "license": "MIT",
++       "optional": true
++     },
++     "node_modules/nanoid": {
++@@ -31921,9 +31922,9 @@
++       }
++     },
++     "nan": {
++-      "version": "2.17.0",
++-      "resolved": "https://registry.npmjs.org/nan/-/nan-2.17.0.tgz",
++-      "integrity": "sha512-2ZTgtl0nJsO0KQCjEpxcIr5D+Yv90plTitZt9JBfQvVJDS5seMl3FOvsh3+9CoYWXf/1l5OaZzzF6nDm4cagaQ==",
+++      "version": "2.22.0",
+++      "resolved": "https://registry.npmjs.org/nan/-/nan-2.22.0.tgz",
+++      "integrity": "sha512-nbajikzWTMwsW+eSsNm3QwlOs7het9gGJU5dDZzRTQGk03vyBOauxgI4VakDzE0PtsGTmXPsXTbbjVhRwR5mpw==",
++       "optional": true
++     },
++     "nanoid": {
+diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
+index c76310cec6d3..6b485609b6fb 100644
+--- a/pkgs/by-name/fi/firebase-tools/package.nix
++++ b/pkgs/by-name/fi/firebase-tools/package.nix
+@@ -20,7 +20,12 @@ buildNpmPackage {
+   pname = "firebase-tools";
+   inherit version src;
+ 
+-  npmDepsHash = "sha256-3+XeXK3VGIs4Foi9iW9Kho/Y0JsTQZ7p+582MPgdH1A=";
++  npmDepsHash = "sha256-ZBeUb1syVWkEv/EmbiCm/ZnQC0yC7nnVvR5DwQ/qKFo=";
++
++  patches = [
++    # Upgrade `nan`, a transitive dependency of `firebase-tools`, to a version compatible with Node.js 22
++    ./node_22_nan.patch
++  ];
+ 
+   postPatch = ''
+     ln -s npm-shrinkwrap.json package-lock.json

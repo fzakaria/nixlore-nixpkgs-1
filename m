@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.26.10 -> 0.26.11
-Date: Wed, 01 Jan 2025 22:57:55 +0000
-Message-ID: <370040.c2567173152@nixpkgs.nixlore.dev>
-In-Reply-To: <370040@nixpkgs.nixlore.dev>
-References: <370040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: 4.5.3 -> 4.6.0
+Date: Wed, 01 Jan 2025 23:05:42 +0000
+Message-ID: <369908.merged.1735772742@nixpkgs.nixlore.dev>
+In-Reply-To: <369908@nixpkgs.nixlore.dev>
+References: <369908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370040#issuecomment-2567173152
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369908
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as da40c76ea86bbe3da85e8bb52390c1f6805e1e3d.

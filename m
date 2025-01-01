@@ -1,19 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Tue, 31 Dec 2024 20:29:19 +0000
-Message-ID: <355847.c2566698631@nixpkgs.nixlore.dev>
-In-Reply-To: <355847@nixpkgs.nixlore.dev>
-References: <355847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ndppd: 0.2.5 -> 0.2.6
+Date: Wed, 01 Jan 2025 14:56:46 +0000
+Message-ID: <355605.rc1900413564@nixpkgs.nixlore.dev>
+In-Reply-To: <355605.patch.fa6b546013cc@nixpkgs.nixlore.dev>
+References: <355605@nixpkgs.nixlore.dev> <355605.patch.fa6b546013cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2566698631
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355605#discussion_r1900413564
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/actions/runs/12563383510/job/35025186249
-> 
-> out of memory (push to master -- subsequent count calculations will fail)
+> diff --git a/nixos/modules/services/networking/ndppd.nix b/nixos/modules/services/networking/ndppd.nix
+> @@ -91,7 +100,7 @@ let
+>            auto: Same as iface, but instead of manually specifying the outgoing
+>              interface, check for a matching route in /proc/net/ipv6_route.
+>          '';
+> -        default = "auto";
+> +        default = "static";
 
-@paparodeo Perhaps we need to increase the swap size/add a swap. https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1844925984
+I think this change should be documented in the 25.05 release notes.

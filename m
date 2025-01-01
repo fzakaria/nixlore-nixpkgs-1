@@ -1,29 +1,21 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucc: CUDA fixups
-Date: Wed, 01 Jan 2025 20:15:42 +0000
-Message-ID: <369956.rc1900455313@nixpkgs.nixlore.dev>
-In-Reply-To: <369956.rc1900432782@nixpkgs.nixlore.dev>
-References: <369956@nixpkgs.nixlore.dev> <369956.rc1900432782@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firebase-tools
+Date: Wed, 01 Jan 2025 20:16:51 +0000
+Message-ID: <369813.c2567133323@nixpkgs.nixlore.dev>
+In-Reply-To: <369813@nixpkgs.nixlore.dev>
+References: <369813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#discussion_r1900455313
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369813#issuecomment-2567133323
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
-> @@ -33,43 +56,55 @@ stdenv.mkDerivation rec {
-> [...]
-> +      cuda_nvml_dev
-> +      nccl
->      ];
->  
->    preConfigure =
-> +    # Fake libnvidia-ml.so (the real one is deployed impurely)
-> +    optionalString enableCuda ''
-> +      addToSearchPath LDFLAGS "-L${getLib cuda_nvml_dev}/lib/stubs"
+Triage notes:
+1. The build errors are coming from ancient versions of node-re2 and node-gyp, imported by a four year old `ajv`, see https://github.com/firebase/firebase-tools/blob/774d3f0580c8fa91c8e95378f79f28e60e1b867d/npm-shrinkwrap.json#L16C1-L17C1
+2. But `@angular-devkit/core` imports ajv@8.1.1
 
-I also tried exporting it through `LD_LIBRARY_PATH` but was unsuccessful.
-I didn’t try modifying Nix’s equivalent `LDFLAGS` variables, would that be worth a try?
-Stubs currently aren’t picked up by most hooks because they’re nested inside the `stubs` subdirectory of `lib`. In the work I’ve done out of tree I add symlinks in the stub output’s `lib` directory to the `stubs` subdirectory so they’re properly detected.
+We should be able to patch the ajv dependency to be 8.1.1 without harm. Ideally this should happen upstream.
+
+P.S. See also https://github.com/firebase/firebase-tools/blob/774d3f0580c8fa91c8e95378f79f28e60e1b867d/firebase-vscode/webpack.common.js#L159-L165

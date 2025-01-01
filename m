@@ -1,42 +1,20 @@
-From: =?utf-8?q?Gabriel_N=C3=BCtzi?= <gnuetzi@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGoModule: remove some unnecessary quotes
-Date: Wed, 01 Jan 2025 17:29:39 +0000
-Message-ID: <370005.patch.3b0d5f365e1b@nixpkgs.nixlore.dev>
-In-Reply-To: <370005@nixpkgs.nixlore.dev>
-References: <370005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] angie: 1.8.0 -> 1.8.1
+Date: Wed, 01 Jan 2025 17:30:36 +0000
+Message-ID: <370006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370005/commits/3b0d5f365e1b3ba3c648ed4cd321388f7901ceed
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370006
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/go/module.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #368863.
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 3a3ae71de508..35bc2a0b42a2 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -130,7 +130,7 @@ in
- 
-       export GIT_SSL_CAINFO=$NIX_SSL_CERT_FILE
-       ${if finalAttrs.proxyVendor then ''
--        mkdir -p "''${GOPATH}/pkg/mod/cache/download"
-+        mkdir -p "$GOPATH/pkg/mod/cache/download"
-         go mod download
-       '' else ''
-         if (( "''${NIX_DEBUG:-0}" >= 1 )); then
-@@ -148,8 +148,8 @@ in
-       runHook preInstall
- 
-       ${if finalAttrs.proxyVendor then ''
--        rm -rf "''${GOPATH}/pkg/mod/cache/download/sumdb"
--        cp -r --reflink=auto "''${GOPATH}/pkg/mod/cache/download" $out
-+        rm -rf "$GOPATH/pkg/mod/cache/download/sumdb"
-+        cp -r --reflink=auto "$GOPATH/pkg/mod/cache/download" $out
-       '' else ''
-         cp -r --reflink=auto vendor $out
-       ''}
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370006
+base-commit: 77afe775471c3cbecb41db5c25b38df95ebc33b9

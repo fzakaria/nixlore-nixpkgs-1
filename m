@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sirius902" <Sirius902@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.snowflake: 0.99.0 -> 1.0.2
-Date: Wed, 01 Jan 2025 22:22:18 +0000
-Message-ID: <370060.patch.d7c66c8a51e7@nixpkgs.nixlore.dev>
-In-Reply-To: <370060@nixpkgs.nixlore.dev>
-References: <370060@nixpkgs.nixlore.dev>
+Subject: Build failure: openmw
+Date: Wed, 01 Jan 2025 22:24:22 +0000
+Message-ID: <370061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370060/commits/d7c66c8a51e760a079c545332f358266589764aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370061
+X-GitHub-Login: Sirius902
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 875dd13d8c74..ab9960a13ba6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1165,13 +1165,13 @@
-     "vendorHash": "sha256-F1AuO/dkldEDRvkwrbq2EjByxjg3K2rohZAM4DzKPUw="
-   },
-   "snowflake": {
--    "hash": "sha256-ImQcECv0fRGbOQvoG8rwQAb4jV7Ly72c6r6TlCMWdA0=",
-+    "hash": "sha256-PzZ5vLAyJYT5UZ6C5mTzyoJTcru9JXu/Xy+cPJu4IB0=",
-     "homepage": "https://registry.terraform.io/providers/Snowflake-Labs/snowflake",
-     "owner": "Snowflake-Labs",
-     "repo": "terraform-provider-snowflake",
--    "rev": "v0.99.0",
-+    "rev": "v1.0.2",
-     "spdx": "MIT",
--    "vendorHash": "sha256-ZHwHYUk2JntdWWH4sqU63Ud/Zb86YNLTrPmJrwcuWDQ="
-+    "vendorHash": "sha256-Nf3MBMjsGDOdxTrhHo72NxIXx2xYCU/SEmYGHO6C/3s="
-   },
-   "sops": {
-     "hash": "sha256-MdsWKV98kWpZpTK5qC7x6vN6cODxeeiVVc+gtlh1s88=",
+Steps to reproduce the behavior:
+
+1. Build `openmw` for nixpkgs master (currently e3971d53ab8229477aca688b45a94d8c4babf5d8) using the following.
+
+`nix build 'github:nixos/nixpkgs?rev=e3971d53ab8229477aca688b45a94d8c4babf5d8#openmw'`
+
+## Build log
+
+Had to upload to hastebin due to `Comment is too long (maximum is 65536 characters)`.
+
+https://hastebin.com/share/uxumuridaw.bash
+
+## Additional context
+
+Currently in the process of `git bisect`-ing to find out when this issue was introduced. I think this was probably due to a compiler upgrade at some point and the `algorithm` header was included by chance but now it isn't. I noticed the `algorithm` header is included explicitly in openmw master but not in the release the nix package is currently based on so I suspect using a newer version of the openmw source would probably work.
+
+https://github.com/OpenMW/openmw/blob/6ac0880cf367de07a1c7a8218a94f31c13902f12/components/bsa/bsa_file.cpp#L29
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.11, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+```
+## Notify maintainers
+
+@abbradar @marius851000
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370061

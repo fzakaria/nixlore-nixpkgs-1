@@ -1,171 +1,54 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_gnome-robots:_40.0_=E2=86=92_41.1?=
-Date: Wed, 01 Jan 2025 02:39:11 +0000
-Message-ID: <369838.patch.d6891b326ed2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_gxml:_0.20.3_=E2=86=92_0.20.4?=
+Date: Wed, 01 Jan 2025 02:39:12 +0000
+Message-ID: <369838.patch.4875bab70521@nixpkgs.nixlore.dev>
 In-Reply-To: <369838@nixpkgs.nixlore.dev>
 References: <369838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369838/commits/d6891b326ed2c30ca3704aee27bc6968bf620617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369838/commits/4875bab70521b8bba347b3ee2500080d07033c8a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-robots/-/compare/40.0...41.1
+https://gitlab.gnome.org/GNOME/gxml/-/compare/0.20.3...0.20.4
 ---
- pkgs/by-name/gn/gnome-robots/package.nix | 105 ++++++++++++++++-------
- 1 file changed, 74 insertions(+), 31 deletions(-)
+ pkgs/by-name/gx/gxml/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-robots/package.nix b/pkgs/by-name/gn/gnome-robots/package.nix
-index dfe37b8dff4c..72b8725d3da6 100644
---- a/pkgs/by-name/gn/gnome-robots/package.nix
-+++ b/pkgs/by-name/gn/gnome-robots/package.nix
-@@ -1,73 +1,116 @@
- {
-   lib,
-   stdenv,
-+  cargo,
-+  desktop-file-utils,
-   fetchurl,
--  pkg-config,
-+  glib,
-   gnome,
--  gtk3,
--  wrapGAppsHook3,
--  librsvg,
--  gsound,
--  gettext,
-+  gtk4,
-   itstool,
-+  libadwaita,
-+  librsvg,
-   libxml2,
--  libgnome-games-support,
--  libgee,
-+  gst_all_1,
-   meson,
-   ninja,
--  vala,
--  python3,
--  desktop-file-utils,
--  adwaita-icon-theme,
-+  pkg-config,
-+  rustc,
-+  rustPlatform,
-+  wrapGAppsHook4,
-+  _experimental-update-script-combinators,
-+  common-updater-scripts,
- }:
+diff --git a/pkgs/by-name/gx/gxml/package.nix b/pkgs/by-name/gx/gxml/package.nix
+index dc9a8b2f53b9..771c4f6039ea 100644
+--- a/pkgs/by-name/gx/gxml/package.nix
++++ b/pkgs/by-name/gx/gxml/package.nix
+@@ -15,7 +15,7 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-robots";
--  version = "40.0";
-+  version = "41.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gxml";
+-  version = "0.20.3";
++  version = "0.20.4";
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/gnome-robots/${lib.versions.major version}/gnome-robots-${version}.tar.xz";
--    hash = "sha256-b78viFdQ8aURCnJPjzWt3ZvGEYTuMc8MDLiZU+T0yxE=";
-+    url = "mirror://gnome/sources/gnome-robots/${lib.versions.major finalAttrs.version}/gnome-robots-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-K4BQcFrIPpOL56iREyYB62XHk/IJzX6RDGzWQphzBHg=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit (finalAttrs) src;
-+    name = "gnome-robots-${finalAttrs.version}";
-+    hash = "sha256-rn/rs0D2qKDYf8oxpegQalPQIVuT8rSrHTzeZqWGn44=";
+   outputs = [
+     "out"
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "GNOME";
+     repo = "gxml";
+     rev = finalAttrs.version;
+-    hash = "sha256-GlctGxsLyQ2kPV3oBmusRiouG4PPncBTh3vgxhVaQOo=";
++    hash = "sha256-/gaWuUytBsvAsC95ee6MtTW6g3ltGbkD+JWqrAjJLDc=";
    };
  
    nativeBuildInputs = [
-     pkg-config
-     meson
-     ninja
--    vala
--    python3
--    libxml2
--    wrapGAppsHook3
--    gettext
-+    cargo
-+    rustc
-+    rustPlatform.cargoSetupHook
-+    gtk4 # for gtk4-update-icon-cache
-+    wrapGAppsHook4
-     itstool
-     desktop-file-utils
-   ];
- 
-   buildInputs = [
--    gtk3
-+    glib
-+    gtk4
-+    libadwaita
-     librsvg
--    gsound
--    libgnome-games-support
--    libgee
--    adwaita-icon-theme
-+    libxml2
-+    # Sound playback, not checked at build time.
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-   ];
+@@ -47,8 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
  
    postPatch = ''
--    chmod +x build-aux/meson_post_install.py
--    patchShebangs build-aux/meson_post_install.py
-+    # https://gitlab.gnome.org/GNOME/gnome-robots/-/merge_requests/38
-+    substituteInPlace data/icons/meson.build \
-+      --replace-fail 'gtk-update-icon-cache' 'gtk4-update-icon-cache'
-+  '';
-+
-+  preFixup = ''
-+    # Seal GStreamer plug-ins so that we can notice when they are missing.
-+    gappsWrapperArgs+=(--set "GST_PLUGIN_SYSTEM_PATH_1_0" "$GST_PLUGIN_SYSTEM_PATH_1_0")
-+    unset GST_PLUGIN_SYSTEM_PATH_1_0
+     # https://gitlab.gnome.org/GNOME/gxml/-/merge_requests/24
++    # https://gitlab.gnome.org/GNOME/gxml/-/merge_requests/28
+     substituteInPlace gxml/gxml.pc.in \
+-      --replace-fail "includedir=@prefix@/include" "includedir=${placeholder "dev"}/include"
++      --replace-fail "includedir=@prefix@/include" "includedir=${placeholder "dev"}/include" \
++      --replace-fail ">=2" ">= 2" \
++      --replace-fail ">=0" ">= 0"
    '';
  
-   passthru = {
--    updateScript = gnome.updateScript { packageName = "gnome-robots"; };
-+    updateScript =
-+      let
-+        updateSource = gnome.updateScript {
-+          packageName = "gnome-robots";
-+        };
-+
-+        updateLockfile = {
-+          command = [
-+            "sh"
-+            "-c"
-+            ''
-+              PATH=${
-+                lib.makeBinPath [
-+                  common-updater-scripts
-+                ]
-+              }
-+              update-source-version gnome-robots --ignore-same-version --source-key=cargoDeps > /dev/null
-+            ''
-+          ];
-+          # Experimental feature: do not copy!
-+          supportedFeatures = [ "silent" ];
-+        };
-+      in
-+      _experimental-update-script-combinators.sequence [
-+        updateSource
-+        updateLockfile
-+      ];
-   };
- 
-   meta = with lib; {
-     homepage = "https://gitlab.gnome.org/GNOME/gnome-robots";
--    changelog = "https://gitlab.gnome.org/GNOME/gnome-robots/-/blob/${version}/NEWS?ref_type=tags";
-+    changelog = "https://gitlab.gnome.org/GNOME/gnome-robots/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
-     description = "Avoid the robots and make them crash into each other";
-     mainProgram = "gnome-robots";
-     maintainers = teams.gnome.members;
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-   };
--}
-+})
+   doCheck = true;

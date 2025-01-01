@@ -1,15 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc: 1.29.0 -> 1.29.1
-Date: Tue, 31 Dec 2024 15:49:09 +0000
-Message-ID: <364710.merged.1735660149@nixpkgs.nixlore.dev>
-In-Reply-To: <364710@nixpkgs.nixlore.dev>
-References: <364710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coursier: 2.1.19 -> 2.1.22
+Date: Wed, 01 Jan 2025 03:52:24 +0000
+Message-ID: <365017.c2566832523@nixpkgs.nixlore.dev>
+In-Reply-To: <365017@nixpkgs.nixlore.dev>
+References: <365017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364710
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365017#issuecomment-2566832523
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bda3c82fdbda92f294077c5a7df7e0d2e062e3de.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365017`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- coursier
+- pre-commit
+- pre-commit.dist
+- scala-runners

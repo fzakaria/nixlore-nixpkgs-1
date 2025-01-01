@@ -1,28 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.bandit: 1.7.10 -> 1.8.0
-Date: Wed, 01 Jan 2025 01:11:25 +0000
-Message-ID: <361136.rc1900303264@nixpkgs.nixlore.dev>
-In-Reply-To: <361136.patch.4b72571dcc6e@nixpkgs.nixlore.dev>
-References: <361136@nixpkgs.nixlore.dev> <361136.patch.4b72571dcc6e@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 02:16:05 +0000
+Message-ID: <361136.c2566807650@nixpkgs.nixlore.dev>
+In-Reply-To: <361136@nixpkgs.nixlore.dev>
+References: <361136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361136#discussion_r1900303264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361136#issuecomment-2566807650
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
-> @@ -12,14 +12,14 @@
->  
->  buildPythonPackage rec {
->    pname = "bandit";
-> -  version = "1.7.10";
-> +  version = "1.8.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+## `nixpkgs-review` result
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361136`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- bandit (python312Packages.bandit)
+- bandit.dist (python312Packages.bandit.dist)
+- python313Packages.bandit
+- python313Packages.bandit.dist

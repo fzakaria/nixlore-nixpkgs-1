@@ -1,80 +1,105 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.scikits-odes-sundials: init at 3.1.0
-Date: Wed, 01 Jan 2025 03:45:13 +0000
-Message-ID: <369846.patch.2f6cfef5fbe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.scikits-odes: 2.7.0 -> 3.1.0
+Date: Wed, 01 Jan 2025 03:45:14 +0000
+Message-ID: <369846.patch.122e9e824678@nixpkgs.nixlore.dev>
 In-Reply-To: <369846@nixpkgs.nixlore.dev>
 References: <369846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369846/commits/2f6cfef5fbe298ac699025421db0d61253d2b821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369846/commits/122e9e824678d17d9a771f3acebe2f2c829c5d1c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../scikits-odes-sundials/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/scikits-odes-sundials/default.nix
+ .../python-modules/scikits-odes/default.nix   | 63 +++++++------------
+ 1 file changed, 23 insertions(+), 40 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikits-odes-sundials/default.nix b/pkgs/development/python-modules/scikits-odes-sundials/default.nix
-new file mode 100644
-index 000000000000..42deba278c19
---- /dev/null
-+++ b/pkgs/development/python-modules/scikits-odes-sundials/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  buildPythonPackage,
-+  sundials,
-+  cython,
-+  numpy,
-+  pkgconfig,
+diff --git a/pkgs/development/python-modules/scikits-odes/default.nix b/pkgs/development/python-modules/scikits-odes/default.nix
+index f9695701602c..43da95710011 100644
+--- a/pkgs/development/python-modules/scikits-odes/default.nix
++++ b/pkgs/development/python-modules/scikits-odes/default.nix
+@@ -1,59 +1,42 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+-  fetchPypi,
+-  pythonAtLeast,
+-  cython,
+-  enum34,
+-  gfortran,
+-  isPy27,
+-  isPy3k,
+-  numpy,
+-  pytest,
+-  python,
 +  setuptools,
+   scipy,
+-  sundials,
 +  scikits-odes-core,
++  scikits-odes-daepack,
++  scikits-odes-sundials,
 +  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
+ }:
+ 
+ buildPythonPackage rec {
 +  inherit (scikits-odes-core) version src;
-+  pname = "scikits-odes-sundials";
+   pname = "scikits.odes";
+-  version = "2.7.0";
 +  pyproject = true;
-+
-+  sourceRoot = "${src.name}/packages/scikits-odes-sundials";
-+
-+  build-system = [
-+    cython
-+    numpy
-+    pkgconfig
-+    setuptools
-+  ];
-+
-+  buildInputs = [ sundials ];
-+
+ 
+-  # https://github.com/bmcage/odes/issues/130
+-  disabled = isPy27 || pythonAtLeast "3.12";
++  sourceRoot = "${src.name}/packages/scikits-odes";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-px4Z4UhYk3VK6MBQZoIy/MaU8XuDYC51++v3v5+XXh4=";
+-  };
++  build-system = [ setuptools ];
+ 
+-  nativeBuildInputs = [
+-    gfortran
+-    cython
 +  dependencies = [
-+    numpy
++    scipy
 +    scikits-odes-core
-+  ];
-+
-+  pythonImportsCheck = [ "scikits_odes_sundials" ];
-+
++    scikits-odes-daepack
++    scikits-odes-sundials
+   ];
+ 
+-  propagatedBuildInputs = [
+-    numpy
+-    sundials
+-    scipy
+-  ] ++ lib.optionals (!isPy3k) [ enum34 ];
++  pythonImportsCheck = [ "scikits_odes" ];
+ 
+-  nativeCheckInputs = [ pytest ];
 +  nativeCheckInputs = [ pytestCheckHook ];
-+
+ 
+-  checkPhase = ''
+-    cd $out/${python.sitePackages}/scikits/odes/tests
+-    pytest
+-  '';
++  disabledTests = lib.optionals stdenv.hostPlatform.isAarch64 [
++    # skip on aarch64, see https://github.com/bmcage/odes/issues/101
++    "test_lsodi"
++  ];
+ 
+-  meta = with lib; {
 +  meta = scikits-odes-core.meta // {
-+    description = "Sundials wrapper module for scikits-odes";
-+    homepage = "https://github.com/bmcage/odes/blob/master/packages/scikits-odes-sundials";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e0697449bad..69550a444fd5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14460,6 +14460,8 @@ self: super: with self; {
- 
-   scikits-odes-daepack = callPackage ../development/python-modules/scikits-odes-daepack { };
- 
-+  scikits-odes-sundials = callPackage ../development/python-modules/scikits-odes-sundials { };
-+
-   scikit-tda = callPackage ../development/python-modules/scikit-tda { };
- 
-   scipy = callPackage ../development/python-modules/scipy { };
+     description = "Scikit offering extra ode/dae solvers, as an extension to what is available in scipy";
+-    homepage = "https://github.com/bmcage/odes";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ idontgetoutmuch ];
+-    platforms = [
+-      "aarch64-linux"
+-      "x86_64-linux"
+-      "x86_64-darwin"
+-    ];
++    homepage = "https://github.com/bmcage/odes/blob/master/packages/scikits-odes";
+   };
+ }

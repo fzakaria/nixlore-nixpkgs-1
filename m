@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flint3: 3.0.1 -> 3.1.2, import C99 compliance patch
-Date: Wed, 01 Jan 2025 18:18:58 +0000
-Message-ID: <369978.merged.1735755538@nixpkgs.nixlore.dev>
-In-Reply-To: <369978@nixpkgs.nixlore.dev>
-References: <369978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.localtuya: init at 2024.12.1
+Date: Wed, 01 Jan 2025 18:19:07 +0000
+Message-ID: <369945.c2567101236@nixpkgs.nixlore.dev>
+In-Reply-To: <369945@nixpkgs.nixlore.dev>
+References: <369945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369978
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369945#issuecomment-2567101236
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85d6d1b15ad9a07ec578a1e49ba34c9e377d9176.
+I'll test later today if i the services migrates without issues. I'm in favor of using a more maintained package.

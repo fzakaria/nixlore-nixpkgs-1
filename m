@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.playwrightcapture: 1.27.4 -> 1.27.5
-Date: Wed, 01 Jan 2025 11:23:53 +0000
-Message-ID: <369645.merged.1735730633@nixpkgs.nixlore.dev>
-In-Reply-To: <369645@nixpkgs.nixlore.dev>
-References: <369645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-env-json: 0.9.2 -> 0.10.0
+Date: Wed, 01 Jan 2025 11:29:14 +0000
+Message-ID: <369926.c2566967909@nixpkgs.nixlore.dev>
+In-Reply-To: <369926@nixpkgs.nixlore.dev>
+References: <369926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369645
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369926#issuecomment-2566967909
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b223c367464e34dec7e71b16de99eaa9b36ae3e2.
+Result of `nixpkgs-review pr 369926` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bash-env-json

@@ -1,15 +1,15 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kestra: init at 0.20.0
-Date: Wed, 01 Jan 2025 19:48:46 +0000
-Message-ID: <365630.c2567125885@nixpkgs.nixlore.dev>
-In-Reply-To: <365630@nixpkgs.nixlore.dev>
-References: <365630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bitsandbytes: 0.44.1 -> 0.45.0
+Date: Wed, 01 Jan 2025 22:03:53 +0000
+Message-ID: <365616.merged.1735769033@nixpkgs.nixlore.dev>
+In-Reply-To: <365616@nixpkgs.nixlore.dev>
+References: <365616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365630#issuecomment-2567125885
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365616
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! Any news from a maintainer with write permission ^^?
+Merged into master as 9a0b250ef819e506e21117928cfccbb0faaeb9a0.

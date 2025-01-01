@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] television: 0.7.1 -> 0.8.1
-Date: Wed, 01 Jan 2025 08:31:27 +0000
-Message-ID: <369683.merged.1735720287@nixpkgs.nixlore.dev>
-In-Reply-To: <369683@nixpkgs.nixlore.dev>
-References: <369683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pack: 0.36.1 -> 0.36.2
+Date: Wed, 01 Jan 2025 08:31:34 +0000
+Message-ID: <369888.merged.1735720294@nixpkgs.nixlore.dev>
+In-Reply-To: <369888@nixpkgs.nixlore.dev>
+References: <369888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369683
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369888
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 91b74971f4c6e2cae06af84ddcf5f31c3a26713e.
+Merged into master as cebdf83ec67ec3c58aef26b35570b922ef31635a.

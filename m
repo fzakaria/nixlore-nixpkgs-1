@@ -1,35 +1,128 @@
 From: "Carter Davis" <carterd1016@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add orvitpng
-Date: Wed, 01 Jan 2025 10:01:14 +0000
-Message-ID: <369915.patch.fa9d8e191402@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] polymc-unwrapped: init at 7.0
+Date: Wed, 01 Jan 2025 10:01:15 +0000
+Message-ID: <369915.patch.36a57b4eb836@nixpkgs.nixlore.dev>
 In-Reply-To: <369915@nixpkgs.nixlore.dev>
 References: <369915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915/commits/fa9d8e19140289343a260b39039295a714f7caf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915/commits/36a57b4eb83663ffe8d61723967dca9cfc7f31b2
 X-GitHub-Login: orvitpng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/po/polymc-unwrapped/package.nix | 103 +++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+ create mode 100644 pkgs/by-name/po/polymc-unwrapped/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3d5ce0f4d991..459b393071a1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17577,6 +17577,12 @@
-     githubId = 7820716;
-     name = "orthros";
-   };
-+  orvitpng = {
-+    name = "Carter Davis";
-+    email = "carterd1016@gmail.com";
-+    githubId = 55005263;
-+    keys = [ { fingerprint = "8745 5F03 93C6 45FA 5E22  8CCE 8885 4F72 6DDF 8373"; } ];
+diff --git a/pkgs/by-name/po/polymc-unwrapped/package.nix b/pkgs/by-name/po/polymc-unwrapped/package.nix
+new file mode 100644
+index 000000000000..6c980fe75ab8
+--- /dev/null
++++ b/pkgs/by-name/po/polymc-unwrapped/package.nix
+@@ -0,0 +1,103 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  cmark,
++  extra-cmake-modules,
++  gamemode,
++  ghc_filesystem,
++  jdk8,
++  kdePackages,
++  ninja,
++  nix-update-script,
++  stripJavaArchivesHook,
++  tomlplusplus,
++  zlib,
++
++  msaClientID ? null,
++  gamemodeSupport ? stdenv.hostPlatform.isLinux,
++}:
++
++let
++  libnbtplusplus = fetchFromGitHub {
++    owner = "PolyMC";
++    repo = "libnbtplusplus";
++    rev = "2203af7eeb48c45398139b583615134efd8d407f";
++    hash = "sha256-TvVOjkUobYJD9itQYueELJX3wmecvEdCbJ0FinW2mL4=";
 +  };
-   orzklv = {
-     email = "sakhib@orzklv.uz";
-     github = "orzklv";
++in
++
++assert lib.assertMsg (
++  gamemodeSupport -> stdenv.hostPlatform.isLinux
++) "gamemodeSupport is only available on Linux.";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "polymc-unwrapped";
++  version = "7.0";
++
++  src = fetchFromGitHub {
++    owner = "PolyMC";
++    repo = "PolyMC";
++    tag = finalAttrs.version;
++    hash = "sha256-d6Npu21iC5JUhWOM2DMn7gtzOj/Oo+ZoB36birHxzyA=";
++  };
++
++  postUnpack = ''
++    rm -rf source/libraries/libnbtplusplus
++    ln -s ${libnbtplusplus} source/libraries/libnbtplusplus
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    extra-cmake-modules
++    jdk8
++    stripJavaArchivesHook
++  ];
++
++  buildInputs = [
++    cmark
++    ghc_filesystem
++    kdePackages.qtbase
++    kdePackages.qtcharts
++    kdePackages.quazip
++    tomlplusplus
++    zlib
++  ] ++ lib.optional gamemodeSupport gamemode;
++
++  hardeningEnable = lib.optionals stdenv.hostPlatform.isLinux [ "pie" ];
++
++  cmakeFlags =
++    [
++      (lib.cmakeFeature "Launcher_BUILD_PLATFORM" "nixpkgs")
++      (lib.cmakeFeature "Launcher_QT_VERSION_MAJOR" (lib.versions.major kdePackages.qtbase.version))
++    ]
++    ++ lib.optionals (msaClientID != null) [
++      (lib.cmakeFeature "Launcher_MSA_CLIENT_ID" (toString msaClientID))
++    ];
++
++  doCheck = true;
++
++  dontWrapQtApps = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    homepage = "https://polymc.org/";
++    downloadPage = "https://polymc.org/download/";
++    changelog = "https://github.com/PolyMC/PolyMC/releases/tag/${finalAttrs.version}";
++    description = "A free, open source launcher for Minecraft";
++    longDescription = ''
++      Allows you to have multiple, separate instances of Minecraft (each with
++      their own mods, texture packs, saves, etc) and helps you manage them and
++      their associated options with a simple interface.
++    '';
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl3Only;
++    mainProgram = "polymc";
++    maintainers = [ lib.maintainers.orvitpng ];
++  };
++})

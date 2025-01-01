@@ -1,24 +1,86 @@
-From: "caiigee" <caiigee@users.noreply.github.com>
+From: "DrTeagle" <DrTeagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "Enable Flakes" installation option
-Date: Wed, 01 Jan 2025 18:28:28 +0000
-Message-ID: <370013@nixpkgs.nixlore.dev>
+Subject: Build failure: electron
+Date: Wed, 01 Jan 2025 18:44:54 +0000
+Message-ID: <370014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370013
-X-GitHub-Login: caiigee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370014
+X-GitHub-Login: DrTeagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would really like if there was an dedicated ISO or, even better, some option in the installer which would "activate" flakes (have the experimental features line for flakes in `configuration.nix` by default), create a system flake in `/etc/nixos` and remove all nix-channels by default.
+## Steps To Reproduce
 
-The main reason I want something like this is because I want to recommend NixOS to my friends and flakes being something you have to manually set up is a big problem with that idea. Using [Nix software center](https://github.com/snowfallorg/nix-software-center) (although it is very broken) or just imperatively installing packages using `nix profile` really should be no issue to new Linux or new NixOS users (with minimal guidance).
+update to latest nixos-unstable
 
-NixOS is a genius distro and it's imperative features are equally important as it's declarative. New users expect their operating system to work in a simple, imperative way. Whenever they want to delve deeper into the declarative approach there is always a whole world of powerful features for them to discover.
+1. build  electron
 
-I understand most NixOS users are power users and developers but I still think there is great potential here for new Linux users to begin their journey. I mean just compare setting up, for example VMs, Nvidia GPU drivers/configuration, waydroid or something else on Arch vs NixOS, on Arch it is a whole endevour with all the commands you have to execute and all the files you have to edit (altough it is all well documented). While on NixOS it is just adding a few lines to a text file and executing one command. I would imagine that new Linux users would prefer the latter approach.
+## Build log
 
-A Flake enabled ISO or installer option would simplify their experience so they don't have to set up Flakes manually. Also, investing in projects like Nix Software Center so new users have a proper app store would also greatly improve the new user experience. Couple that with a general focus on expanding [the wiki](https://wiki.nixos.org/wiki/NixOS_Wiki) or creating/promoting guide videos and we can seriously start considering NixOS as a genuine Linux beginner distro (with it also being the best developer/power user distro).
+Build Log
+```
+error: builder for '/nix/store/3xmv4rw48h2dfl4ij77dmqjzhiq4rli4-electron-unwrapped-31.7.6.drv' failed with exit code 1;
+       last 25 log lines:
+       >       |                    ^
+       > ../../third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h:337:20: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+       >   337 |     Base::template CallIfEnabled(
+       >       |                    ^
+       > ../../third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h:352:20: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+       >   352 |     Base::template Trace([&](typename Base::TraceContext ctx) {
+       >       |                    ^
+       > ../../third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h:499:20: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+       >   499 |     Base::template Trace([&](typename Base::TraceContext ctx) {
+       >       |                    ^
+       > ../../third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h:1050:22: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+       >  1050 |       Base::template TraceWithInstances(instances, std::move(lambda));
+       >       |                      ^
+       > ../../third_party/perfetto/include/perfetto/tracing/internal/track_event_data_source.h:1064:20: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+       >  1064 |     Base::template Trace([&](typename Base::TraceContext ctx) {
+       >       |                    ^
+       > 6 errors generated.
+       > [2641/50420] CXX obj/third_party/perfetto/src/tracing/client_api_without_backends/tracing.o
+       > [2642/50420] CXX obj/third_party/perfetto/src/trace_processor/importers/proto/minimal/track_event_tracker.o
+       > [2643/50420] CXX obj/third_party/perfetto/src/tracing/client_api_without_backends/track_event_state_tracker.o
+       > [2644/50420] CXX obj/third_party/perfetto/src/trace_processor/importers/proto/minimal/track_event_parser.o
+       > [2645/50420] CXX obj/third_party/perfetto/src/tracing/ipc/producer/producer/producer_ipc_client_impl.o
+       > [2646/50420] CXX obj/third_party/perfetto/src/tracing/ipc/consumer/consumer/consumer_ipc_client_impl.o
+       > [2647/50420] CXX obj/third_party/perfetto/src/tracing/client_api_without_backends/tracing_muxer_impl.o
+       > ninja: build stopped: subcommand failed.
+       For full logs, run 'nix log /nix/store/3xmv4rw48h2dfl4ij77dmqjzhiq4rli4-electron-unwrapped-31.7.6.drv'.
+error: 1 dependencies of derivation '/nix/store/gdv223k0cfmci49q0pp722wg8fpxra7s-electron-31.7.6.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/hwwh4l0hxsgi9nbm5s3bybdg35cbj7zi-heroic-unwrapped-2.15.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/746b01m81nl2npmk6q5mgv5wl5f5zggc-heroic-2.15.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/fs0p6iagica20pir6j3669g84469n10w-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/w3c523j9zk12qy2bjd4byi6bhllphpxb-nixos-system-nixos-25.05.20241229.88195a9.drv' failed to build
+```
+and here is the full log:
+[log.txt](https://github.com/user-attachments/files/18286334/log.txt)
+
+## Additional context
+
+## Metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.7, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+## Notify maintainers
+
+@yayayayaka @teutat3s
+---
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370013
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370014

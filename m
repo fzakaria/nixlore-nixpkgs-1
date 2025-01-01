@@ -1,15 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: 0.12.16 -> 0.13.2
-Date: Sun, 29 Dec 2024 23:12:30 +0000
-Message-ID: <347819.c2564862748@nixpkgs.nixlore.dev>
-In-Reply-To: <347819@nixpkgs.nixlore.dev>
-References: <347819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: stop depending on gnome-settings-daemon at runtime
+Date: Wed, 01 Jan 2025 20:10:55 +0000
+Message-ID: <347739.rc1900454904@nixpkgs.nixlore.dev>
+In-Reply-To: <347739.rc1795977363@nixpkgs.nixlore.dev>
+References: <347739@nixpkgs.nixlore.dev> <347739.rc1795977363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347819#issuecomment-2564862748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347739#discussion_r1900454904
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/355366
+> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
+> @@ -36,8 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    (runCommand "gnome-settings-daemon-${gnome-settings-daemon.version}-gsettings-schemas" {} ''
+> +      mkdir -p $out/share
+> +      cp -r ${gnome-settings-daemon}/share/gsettings-schemas/ $out/share/
+> +    '')
+> +  ];
+> +
+> +  mesonFlags = [
+> +    # only useful on Gnome which uses xdg-desktop-portal-gnome
+
+Then we will be back where we started (before https://github.com/NixOS/nixpkgs/pull/345979) – conflicting packages when multiple DEs are installed.

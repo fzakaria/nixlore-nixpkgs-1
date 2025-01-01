@@ -1,36 +1,39 @@
-From: "xaltsc" <xaltsc@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pimsync
-Date: Wed, 01 Jan 2025 11:02:48 +0000
-Message-ID: <369924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: 4.5.3 -> 4.6.0
+Date: Wed, 01 Jan 2025 11:03:24 +0000
+Message-ID: <369908.r2526832772@nixpkgs.nixlore.dev>
+In-Reply-To: <369908@nixpkgs.nixlore.dev>
+References: <369908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369924
-X-GitHub-Login: xaltsc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369908#pullrequestreview-2526832772
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Approved.
 
-Successor to `vdirsyncer`, by the same team.
+@NixOS/nixpkgs-merge-bot merge
 
-## Metadata
+Result of `nixpkgs-review pr 369908` run on aarch64-darwin
 
-* homepage URL: https://git.sr.ht/~whynothugo/pimsync
-* source URL: https://git.sr.ht/~whynothugo/pimsync
-* license: EUPL-1.2
-* platforms: unix
+  :white_check_mark: 3 packages built:
 
----
+- affine
+- tilt
+- yarn-berry
 
-Note for maintainers: Please tag this issue in your PR.
+All good! Tested with the following commands on `aarch64-darwin`:
+```sh
+cd /tmp
+nix build github:r-ryantm/nixpkgs/7e5f439281110fdb6f68c45a773bb2c7ba20372f#yarn-berry
+mkdir test-package
+cd test-package
+../result/bin/yarn -v
+../result/bin/yarn init
+../result/bin/yarn add express
+../result/bin/yarn node -p "require('express/package.json').version"
+```
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369924
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>

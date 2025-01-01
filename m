@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.tree-sitter-0.23.2
-Date: Wed, 01 Jan 2025 12:35:16 +0000
-Message-ID: <369515.closed.1735734916@nixpkgs.nixlore.dev>
-In-Reply-To: <369515@nixpkgs.nixlore.dev>
-References: <369515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss: 0-unstable-2024-12-20 -> 0-unstable-2024-12-22
+Date: Wed, 01 Jan 2025 12:42:21 +0000
+Message-ID: <369448.c2566993406@nixpkgs.nixlore.dev>
+In-Reply-To: <369448@nixpkgs.nixlore.dev>
+References: <369448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369515
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369448#issuecomment-2566993406
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Maybe #369448 would be interesting to get in first, which would allow automated merging.

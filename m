@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn-berry: 4.5.3 -> 4.6.0
-Date: Wed, 01 Jan 2025 09:30:32 +0000
-Message-ID: <369908.patch.7e5f43928111@nixpkgs.nixlore.dev>
-In-Reply-To: <369908@nixpkgs.nixlore.dev>
-References: <369908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gh-contribs: 0.9.0 -> 0.10.1
+Date: Wed, 01 Jan 2025 09:30:37 +0000
+Message-ID: <369909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369908/commits/7e5f439281110fdb6f68c45a773bb2c7ba20372f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369909
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yarn-berry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #369589.
 
-diff --git a/pkgs/development/tools/yarn-berry/default.nix b/pkgs/development/tools/yarn-berry/default.nix
-index 25cfdab64ad7..2454f163958d 100644
---- a/pkgs/development/tools/yarn-berry/default.nix
-+++ b/pkgs/development/tools/yarn-berry/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yarn-berry";
--  version = "4.5.3";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "yarnpkg";
-     repo = "berry";
-     rev = "@yarnpkg/cli/${finalAttrs.version}";
--    hash = "sha256-ywg+SYjFlWUMQftw1eZE5UY3nfxn6xy1NIawgmH/4vY=";
-+    hash = "sha256-POo/VPKC4mPZD73WUJOn5b7fo3ya41ic64iRCscjQ3w=";
-   };
- 
-   buildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369909
+base-commit: 5a251dd319d398abe52c1e949cf26bac84c56caa

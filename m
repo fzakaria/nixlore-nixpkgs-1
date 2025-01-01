@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydata-sphinx-theme: 0.16.0 -> 0.16.1
-Date: Wed, 01 Jan 2025 04:41:23 +0000
-Message-ID: <365962.merged.1735706483@nixpkgs.nixlore.dev>
-In-Reply-To: <365962@nixpkgs.nixlore.dev>
-References: <365962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: fix desktop icon
+Date: Wed, 01 Jan 2025 10:34:18 +0000
+Message-ID: <365780.merged.1735727658@nixpkgs.nixlore.dev>
+In-Reply-To: <365780@nixpkgs.nixlore.dev>
+References: <365780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365962
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365780
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58e9f7beaa4594d845dc1bf922c4dff46199663a.
+Merged into master as 81c855536775d54e439f7efe761c724cd3e3026b.

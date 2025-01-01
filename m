@@ -1,19 +1,21 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/coturn: set up sandboxing
-Date: Tue, 31 Dec 2024 23:48:08 +0000
-Message-ID: <348396.c2566756936@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 00:23:58 +0000
+Message-ID: <348396.c2566769375@nixpkgs.nixlore.dev>
 In-Reply-To: <348396@nixpkgs.nixlore.dev>
 References: <348396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#issuecomment-2566756936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348396#issuecomment-2566769375
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, I'm sorry if I broke anything here.
+Dropping `no-stdout-log`, `syslog` and adding `verbose` gives a more interesting log at least.
 
-I think the lack of a proper log could also be due to the hardcoded `no-stdout-log`.
+If you have the the time/motivation, my suggestions is to copy and modify the module a la
 
-I tested a few element calls in different network scenarios and all seem to have worked without any turn usage on my end.
+```nix
+  disabledModules = [ "services/networking/coturn.nix" ];
+  imports = [ ./module.nix ];

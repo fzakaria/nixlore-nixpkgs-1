@@ -1,17 +1,26 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gauntlet
-Date: Mon, 30 Dec 2024 19:30:07 +0000
-Message-ID: <364534.c2565843773@nixpkgs.nixlore.dev>
-In-Reply-To: <364534@nixpkgs.nixlore.dev>
-References: <364534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo-lang: 2.8.5 -> 2.9.2
+Date: Wed, 01 Jan 2025 04:29:22 +0000
+Message-ID: <364240.c2566841483@nixpkgs.nixlore.dev>
+In-Reply-To: <364240@nixpkgs.nixlore.dev>
+References: <364240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364534#issuecomment-2565843773
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364240#issuecomment-2566841483
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @genga898 Honestly I don't know. I didn't have that issue on any of my systems. I have encountered ulimit problems before with nix but they all required different fixes. Have you tried anything in #101459? Also I'll try to get the PR up here for Gauntlet in the next couple days.
+## `nixpkgs-review` result
 
-Rebuild it again today with the latest commit and it was ok, took 2 and a half hours to fetch dependencies and build though
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364240`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cairo-lang

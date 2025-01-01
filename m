@@ -1,15 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] helmsman: only build helmsman subPackage
-Date: Wed, 01 Jan 2025 09:58:27 +0000
-Message-ID: <369671.merged.1735725507@nixpkgs.nixlore.dev>
-In-Reply-To: <369671@nixpkgs.nixlore.dev>
-References: <369671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asak: 0.3.4 -> 0.3.5
+Date: Wed, 01 Jan 2025 10:00:55 +0000
+Message-ID: <369785.merged.1735725655@nixpkgs.nixlore.dev>
+In-Reply-To: <369785@nixpkgs.nixlore.dev>
+References: <369785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369785
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 2dd3254fdc213bc0f3c8f05b6f0c610e0c1b3bdc.
+Merged into master as 60fe39e1c7a03b6a514ee6ade897b711ec520ff0.

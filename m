@@ -1,27 +1,33 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 0.3.1 -> 1.7.4
-Date: Wed, 01 Jan 2025 11:18:12 +0000
-Message-ID: <369640.rc1900376251@nixpkgs.nixlore.dev>
-In-Reply-To: <369640.rc1900127357@nixpkgs.nixlore.dev>
-References: <369640@nixpkgs.nixlore.dev> <369640.rc1900127357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.playwrightcapture: 1.27.4 -> 1.27.5
+Date: Wed, 01 Jan 2025 11:23:20 +0000
+Message-ID: <369645.c2566965841@nixpkgs.nixlore.dev>
+In-Reply-To: <369645@nixpkgs.nixlore.dev>
+References: <369645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369640#discussion_r1900376251
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369645#issuecomment-2566965841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usage/package.nix b/pkgs/by-name/us/usage/package.nix
-> @@ -2,23 +2,29 @@
-> [...]
-> +  stdenv,
->    nix-update-script,
->    usage,
->    testers,
->  }:
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "jdx";
+## `nixpkgs-review` result
 
-ha, nice catch, updated now
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369645`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- lacus
+- lacus.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist
+- python313Packages.playwrightcapture
+- python313Packages.playwrightcapture.dist

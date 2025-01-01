@@ -1,23 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs30.pkgs.aio: Fix build
-Date: Wed, 01 Jan 2025 20:04:47 +0000
-Message-ID: <370021.rc1900454191@nixpkgs.nixlore.dev>
-In-Reply-To: <370021.rc1900450067@nixpkgs.nixlore.dev>
-References: <370021@nixpkgs.nixlore.dev> <370021.rc1900450067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/osquery: fix database_path + logger_path opts per systemd docs
+Date: Wed, 01 Jan 2025 20:05:38 +0000
+Message-ID: <370003.r2526922572@nixpkgs.nixlore.dev>
+In-Reply-To: <370003@nixpkgs.nixlore.dev>
+References: <370003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370021#discussion_r1900454191
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370003#pullrequestreview-2526922572
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-> @@ -146,6 +146,9 @@ let
->            '';
->          });
->  
-> +        # native compilation error
-> +        aio = ignoreCompilationError super.aio;
+Approved.
 
-Let's wait for upstream a bit.  Maybe there is an easy patch we can add instead.
+Reviewed-by: squalus <squalus@users.noreply.github.com>

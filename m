@@ -1,15 +1,26 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nping
-Date: Wed, 01 Jan 2025 14:50:19 +0000
-Message-ID: <369851.c2567037780@nixpkgs.nixlore.dev>
-In-Reply-To: <369851@nixpkgs.nixlore.dev>
-References: <369851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tome4: add ``Wno-error``s to fix compilation
+Date: Wed, 01 Jan 2025 14:50:25 +0000
+Message-ID: <369773.c2567037814@nixpkgs.nixlore.dev>
+In-Reply-To: <369773@nixpkgs.nixlore.dev>
+References: <369773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369851#issuecomment-2567037780
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369773#issuecomment-2567037814
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lol well good thing I got distracted and also didn't package this
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369773`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tome4

@@ -1,15 +1,19 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_navidrome_0.53.3_=E2=86=92_0.54.2?=
-Date: Wed, 01 Jan 2025 20:57:37 +0000
-Message-ID: <367990.c2567143888@nixpkgs.nixlore.dev>
-In-Reply-To: <367990@nixpkgs.nixlore.dev>
-References: <367990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.curl: 5.2.1 -> 6.0.1
+Date: Wed, 01 Jan 2025 21:12:21 +0000
+Message-ID: <367838.r2526929451@nixpkgs.nixlore.dev>
+In-Reply-To: <367838@nixpkgs.nixlore.dev>
+References: <367838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367990#issuecomment-2567143888
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367838#pullrequestreview-2526929451
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by #369995
+Approved.
+
+Confirm this fixes aarch64-darwin build error. Needs a rebase to fix merge conflicts, though.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>

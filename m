@@ -1,22 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosml: pass -fpermissive to C compiler
-Date: Wed, 01 Jan 2025 22:33:13 +0000
-Message-ID: <370050.rc1900470523@nixpkgs.nixlore.dev>
-In-Reply-To: <370050.patch.27a515f9dd89@nixpkgs.nixlore.dev>
-References: <370050@nixpkgs.nixlore.dev> <370050.patch.27a515f9dd89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jax: reenable cuda support
+Date: Wed, 01 Jan 2025 22:33:36 +0000
+Message-ID: <369920.c2567167315@nixpkgs.nixlore.dev>
+In-Reply-To: <369920@nixpkgs.nixlore.dev>
+References: <369920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370050#discussion_r1900470523
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369920#issuecomment-2567167315
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mosml/package.nix b/pkgs/by-name/mo/mosml/package.nix
-> @@ -4,6 +4,7 @@
->    fetchFromGitHub,
->    gmp,
->    perl,
-> +  gcc13,
+## `nixpkgs-review` result
 
-you should switch from stdenv to gcc13Stdenv instead adding gcc13
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369920`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.jax-cuda12-pjrt
+- python312Packages.jax-cuda12-plugin
+- python313Packages.jax-cuda12-pjrt
+- python313Packages.jax-cuda12-plugin

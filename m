@@ -1,47 +1,54 @@
-From: "ja1den" <ja1den@users.noreply.github.com>
+From: "Jaiden Douglas" <contact@ja1den.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] include-what-you-use: 0.22 -> 0.23
-Date: Wed, 01 Jan 2025 04:54:18 +0000
-Message-ID: <369857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] include-what-you-use: 0.22 -> 0.23
+Date: Wed, 01 Jan 2025 04:54:19 +0000
+Message-ID: <369857.patch.1fef95235334@nixpkgs.nixlore.dev>
+In-Reply-To: <369857@nixpkgs.nixlore.dev>
+References: <369857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369857/commits/1fef9523533413b81b2df57ca4d6fa9d2c6b7487
 X-GitHub-Login: ja1den
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/include-what-you-use/include-what-you-use/releases/tag/0.23
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/include-what-you-use/default.nix        | 7 ++++---
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369857
-base-commit: a9ac4deac7a95e6aa081be68b0d1c7facc1e2cf6
+diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+index dab9eb7504ab..8f713b8dca1c 100644
+--- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
++++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+@@ -9,12 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "include-what-you-use";
+-  # Also bump llvmPackages in all-packages.nix to the supported version!
+-  version = "0.22";
++  # Make sure to bump `llvmPackages` in "pkgs/top-level/all-packages.nix" to the supported version:
++  # https://github.com/include-what-you-use/include-what-you-use?tab=readme-ov-file#clang-compatibility
++  version = "0.23";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
+-    hash = "sha256-hZB0tGHqS4MlpzQYwgfKM7XmVmsI5rWH65FkQWVppt0=";
++    hash = "sha256-AATVqRaXF6zy9IEkilv8FcfVXdwrnNx/RhsG6T1Jxz8=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c0d74d6790d..1a56668005fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7989,7 +7989,7 @@ with pkgs;
+   };
+ 
+   include-what-you-use = callPackage ../development/tools/analysis/include-what-you-use {
+-    llvmPackages = llvmPackages_18;
++    llvmPackages = llvmPackages_19;
+   };
+ 
+   inherit (callPackage ../applications/misc/inochi2d { })

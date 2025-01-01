@@ -1,44 +1,23 @@
-From: "punkeel" <punkeel@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_curl-impersonate_0.8.0_=E2=86=92_0.8.2?=
-Date: Wed, 01 Jan 2025 14:46:36 +0000
-Message-ID: <369972@nixpkgs.nixlore.dev>
+Subject: Re: nixos/osquery: Fails to start
+Date: Wed, 01 Jan 2025 14:47:09 +0000
+Message-ID: <369765.c2567036704@nixpkgs.nixlore.dev>
+In-Reply-To: <369765@nixpkgs.nixlore.dev>
+References: <369765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369972
-X-GitHub-Login: punkeel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369765#issuecomment-2567036704
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+Looks like this is because the module sets LogsDirectory in the systemd unit to an absolute path rather than relative to `/var/log`.
+According to the systemd docs: 'The specified directory names must be relative, and may not include "..".'
+and the LogsDirectory should be relative to /var/log/
+Therefore, the module needs to be modified to strip /var/log/ from the cfg.flags.logger_path
+The same applies to StateDirectory
 
-- Package name: `curl-impersonate`, `curl-impersonate-chrome`
-- Latest released version: 0.8.2 (https://github.com/lexiforest/curl-impersonate/releases/tag/v0.8.2)
-- Current version on the unstable channel: 0.8.0
-- Current version on the stable/release channel: 0.8.0
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-cc @GGG-KILLER @r-ryantm
-
----
-
-I'm opening this issue because the Nix code points to https://github.com/yifeikong/curl-impersonate. This repo now redirects to https://github.com/lexiforest/curl-impersonate. I assume that's why updates didn't get picked up automatically?
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/369972
+Relevant logs:
+`[...] systemd[1]: /etc/systemd/system/osqueryd.service:10: LogsDirectory= path is absolute, ignoring: /var/log/osquery`
+`[...] systemd[1]: /etc/systemd/system/osqueryd.service:13: StateDirectory= path is absolute, ignoring: /var/lib/osquery`

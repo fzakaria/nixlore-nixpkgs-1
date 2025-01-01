@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] dxvk_1: fix build compatibility with GCC 14
-Date: Wed, 01 Jan 2025 17:52:49 +0000
-Message-ID: <368719.merged.1735753969@nixpkgs.nixlore.dev>
-In-Reply-To: <368719@nixpkgs.nixlore.dev>
-References: <368719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] triton-llvm: skip failing tests
+Date: Wed, 01 Jan 2025 18:06:19 +0000
+Message-ID: <368790.c2567097826@nixpkgs.nixlore.dev>
+In-Reply-To: <368790@nixpkgs.nixlore.dev>
+References: <368790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368719
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368790#issuecomment-2567097826
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as eac821e9d9d7669545dddb16a67df9a5cbaea8f6.
+> > Does the issue have been reported upstream?
+> 
+> I don't think so yet. I'll wait for @SomeoneSerge 's opinion
+
+I haven't seen it reported upstream and we don't have an explanation for these failures, so yes, we should? I'll try to get to that.
+
+@GaetanLepage thank you so much for the initiative... mhmm well you know how it is
+
+P.S. I'm going to be offline on matrix for up to a week, there's been an outage with my home server

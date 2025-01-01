@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "dyfrgi" <dyfrgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchgit{,hub,lab}: passthru `rev` based on `tag`
-Date: Wed, 01 Jan 2025 21:21:56 +0000
-Message-ID: <369506.merged.1735766516@nixpkgs.nixlore.dev>
-In-Reply-To: <369506@nixpkgs.nixlore.dev>
-References: <369506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11] hwdata: 0.388 -> 0.390
+Date: Wed, 01 Jan 2025 22:03:12 +0000
+Message-ID: <369230.c2567160113@nixpkgs.nixlore.dev>
+In-Reply-To: <369230@nixpkgs.nixlore.dev>
+References: <369230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369506
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369230#issuecomment-2567160113
+X-GitHub-Login: dyfrgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c74c7dfda48903702d7b9085e759c0695895b3d5.
+> Seems like this should target `staging-24.11` due to the number of rebuilds?
+
+Thanks for the tip. This is my first PR to this repo, so I'm following the instructions from https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes which say to use release-YY.MM. Reading again now, I see that further down there's some description of the staging- branches. I'll retarget this PR.

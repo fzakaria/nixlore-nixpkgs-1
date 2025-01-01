@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elf2uf2-rs: 2.0.0 -> 2.1.1
-Date: Wed, 01 Jan 2025 00:32:28 +0000
-Message-ID: <368805.r2526743619@nixpkgs.nixlore.dev>
-In-Reply-To: <368805@nixpkgs.nixlore.dev>
-References: <368805@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Build_failure:_avro-cpp_(Also_update_request:_1.11.3_?= =?utf-8?q?=E2=86=92_1.12.0)?=
+Date: Wed, 01 Jan 2025 00:48:51 +0000
+Message-ID: <368981.closed.1735692531@nixpkgs.nixlore.dev>
+In-Reply-To: <368981@nixpkgs.nixlore.dev>
+References: <368981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368805#pullrequestreview-2526743619
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368981
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixfmt` and `by-name` changes should be separate commits so the diff is easier to read
+Closed.

@@ -1,69 +1,32 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] [Backport release-24.11] GitHub Actions PRs
-Date: Wed, 01 Jan 2025 09:49:49 +0000
-Message-ID: <369914@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] ci/editorconfig-v2: useless use of cat
+Date: Wed, 01 Jan 2025 09:49:50 +0000
+Message-ID: <369914.patch.f80ecb0fdd59@nixpkgs.nixlore.dev>
+In-Reply-To: <369914@nixpkgs.nixlore.dev>
+References: <369914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/f80ecb0fdd593550a1db3afb7bca9a1a08270b0d
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar in vein to https://github.com/NixOS/nixpkgs/pull/361168 and https://github.com/NixOS/nixpkgs/pull/362513, this is a backport of the QoL changes, fixes, and improvements to our CI from `master`
-
-Most importantly, this backports the new `rebuildsByPlatform` comparison artifact schema that `nixpkgs-review` expects -- which the lack of currently makes it fail on all PRs targeting stable :(
-
-And here's the obligatory big list of original PRs (feel free to double check I didn't miss anything!):
-
-- https://github.com/NixOS/nixpkgs/pull/358087
-- https://github.com/NixOS/nixpkgs/pull/360249
-- https://github.com/NixOS/nixpkgs/pull/360283
-- https://github.com/NixOS/nixpkgs/pull/337577
-- https://github.com/NixOS/nixpkgs/pull/337448
-- https://github.com/NixOS/nixpkgs/pull/362844
-- https://github.com/NixOS/nixpkgs/pull/363851
-- https://github.com/NixOS/nixpkgs/pull/363751
-- https://github.com/NixOS/nixpkgs/pull/365244
-- https://github.com/NixOS/nixpkgs/pull/364308
-- https://github.com/NixOS/nixpkgs/pull/364565
-- https://github.com/NixOS/nixpkgs/pull/366049
-- https://github.com/NixOS/nixpkgs/pull/365366
-- https://github.com/NixOS/nixpkgs/pull/367108
-- https://github.com/NixOS/nixpkgs/pull/367609
-- https://github.com/NixOS/nixpkgs/pull/367610
-- https://github.com/NixOS/nixpkgs/pull/369102
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b998723321461f1edfc373702dc57897d1cb6e44)
 ---
+ .github/workflows/editorconfig-v2.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369914
-base-commit: 9ff05aa0a56e5e92be0bac48e62d34c670bbd83c
+diff --git a/.github/workflows/editorconfig-v2.yml b/.github/workflows/editorconfig-v2.yml
+index 99bee8b30122..07afb60bc3ae 100644
+--- a/.github/workflows/editorconfig-v2.yml
++++ b/.github/workflows/editorconfig-v2.yml
+@@ -42,7 +42,7 @@ jobs:
+         nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/c473cc8714710179df205b153f4e9fa007107ff9.tar.gz
+     - name: Checking EditorConfig
+       run: |
+-        cat "$HOME/changed_files" | nix-shell -p editorconfig-checker --run 'xargs -r editorconfig-checker -disable-indent-size'
++        < "$HOME/changed_files" nix-shell -p editorconfig-checker --run 'xargs -r editorconfig-checker -disable-indent-size'
+     - if: ${{ failure() }}
+       run: |
+         echo "::error :: Hey! It looks like your changes don't follow our editorconfig settings. Read https://editorconfig.org/#download to configure your editor so you never see this error again."

@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tor-browser: fix desktop icon
-Date: Wed, 01 Jan 2025 10:34:49 +0000
-Message-ID: <369919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser: fix desktop icon
+Date: Wed, 01 Jan 2025 10:34:50 +0000
+Message-ID: <369919.patch.aeb13111910d@nixpkgs.nixlore.dev>
+In-Reply-To: <369919@nixpkgs.nixlore.dev>
+References: <369919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369919/commits/aeb13111910d29be65fb2e5ba7081f7d2bd15fc8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #365780.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1ea74e68c8024ac8a316164e2991c0a1dd99cf5f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/369919
-base-commit: 2dd3254fdc213bc0f3c8f05b6f0c610e0c1b3bdc
+ pkgs/by-name/to/tor-browser/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index 8803c3a05704..fb77c43d3066 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -199,6 +199,7 @@ lib.warnIf (useHardenedMalloc != null)
+             "x-scheme-handler/http"
+             "x-scheme-handler/https"
+           ];
++          startupWMClass = "Tor Browser";
+         })
+       ];
+ 

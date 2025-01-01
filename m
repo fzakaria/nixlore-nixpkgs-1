@@ -1,54 +1,41 @@
 From: "Adriano Caloiaro" <code@adriano.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] di-tui: init at 1.11.1
-Date: Wed, 01 Jan 2025 16:56:04 +0000
-Message-ID: <370001.patch.48d96f4be3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add acaloiaro
+Date: Wed, 01 Jan 2025 16:56:05 +0000
+Message-ID: <370001.patch.5f7b18b5af51@nixpkgs.nixlore.dev>
 In-Reply-To: <370001@nixpkgs.nixlore.dev>
 References: <370001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370001/commits/48d96f4be3f39712e0f416d0eb5e5a3794a5cacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370001/commits/5f7b18b5af51a615080d60d39f3ffcd38e5bae68
 X-GitHub-Login: acaloiaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/di-tui/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/di/di-tui/package.nix
+ maintainers/maintainer-list.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/by-name/di/di-tui/package.nix b/pkgs/by-name/di/di-tui/package.nix
-new file mode 100644
-index 000000000000..439237d27497
---- /dev/null
-+++ b/pkgs/by-name/di/di-tui/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  nix-update-script,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule rec {
-+  pname = "di-tui";
-+  version = "1.11.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "acaloiaro";
-+    repo = "di-tui";
-+    rev = "v${version}";
-+    hash = "sha256-jX+2wdnkJPEtCWoMNbwgn3c+LsEktYa5lIfSXY0Wsew=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 694ac60eb114..7c395ae9121a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -499,6 +499,18 @@
+     githubId = 1517066;
+     name = "Aiken Cairncross";
+   };
++  acaloiaro = {
++    email = "code@adriano.fyi";
++    githubId = 3331648;
++    github = "acaloiaro";
++    matrix = "@adriano@beeper.com";
++    name = "Adriano Caloiaro";
++    keys = [
++      {
++        fingerprint = "DCBD 2175 8A30 9C1F 41D7  A0FC 890F FDB1 1860 FE1C";
++      }
++    ];
 +  };
-+
-+  vendorHash = "sha256-b7dG0nSjPQpjWUbOlIxWudPZWKqtq96sQaJxKvsQT9I=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A simple terminal UI player for di.fm";
-+    homepage = "https://github.com/acaloiaro/di-tui";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.acaloiaro ];
-+    mainProgram = "di-tui";
-+  };
-+}
+   a-camarillo = {
+     name = "Anthony Camarillo";
+     email = "anthony.camarillo.96@gmail.com";

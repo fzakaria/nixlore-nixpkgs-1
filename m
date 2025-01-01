@@ -1,41 +1,22 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "outfoxxed" <outfoxxed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manga-ocr: relax 'numpy<2' constraint
-Date: Wed, 01 Jan 2025 12:12:59 +0000
-Message-ID: <369936.patch.3bdf9dd812b5@nixpkgs.nixlore.dev>
-In-Reply-To: <369936@nixpkgs.nixlore.dev>
-References: <369936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breakpad: gcc-14 fix
+Date: Wed, 01 Jan 2025 12:19:47 +0000
+Message-ID: <369787.rc1900386773@nixpkgs.nixlore.dev>
+In-Reply-To: <369787.patch.ce7b7b0c6389@nixpkgs.nixlore.dev>
+References: <369787@nixpkgs.nixlore.dev> <369787.patch.ce7b7b0c6389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369936/commits/3bdf9dd812b5d8d2e2b14a98dd4b5d964eeeda2b
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369787#discussion_r1900386773
+X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build failure in #369935
+> diff --git a/pkgs/by-name/br/breakpad/package.nix b/pkgs/by-name/br/breakpad/package.nix
+> @@ -22,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-8AkC/8oX4OWAcV21laJ0AeMRB9G04rFc6UJFy7Wus4A=";
+>    };
+>  
+> +  patches = lib.optional (finalAttrs.version == "2023.06.01") (fetchpatch {
 
-I'll also create an upstream PR for the same.
-
-As best I can tell, relaxing this constraint gives us a perfectly
-working package. I've verified the application launches, and basic OCR
-functionality works.
----
- pkgs/development/python-modules/manga-ocr/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
-index 892e3b43a20c..3c8ea272b7a5 100644
---- a/pkgs/development/python-modules/manga-ocr/default.nix
-+++ b/pkgs/development/python-modules/manga-ocr/default.nix
-@@ -37,6 +37,11 @@ buildPythonPackage rec {
-     unidic-lite
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "numpy<2" "numpy"
-+  '';
-+
-   meta = with lib; {
-     description = "Optical character recognition for Japanese text, with the main focus being Japanese manga";
-     homepage = "https://github.com/kha-white/manga-ocr";
+This affects older breakpad versions as well. The stdenv bump specifically broke it.

@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qtile-bonsai: 0.4.0 -> 0.5.0
-Date: Wed, 01 Jan 2025 10:01:39 +0000
-Message-ID: <369481.merged.1735725699@nixpkgs.nixlore.dev>
-In-Reply-To: <369481@nixpkgs.nixlore.dev>
-References: <369481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] haskellPackages: update stackage and hackage
+Date: Wed, 01 Jan 2025 10:35:40 +0000
+Message-ID: <369373.c2566949905@nixpkgs.nixlore.dev>
+In-Reply-To: <369373@nixpkgs.nixlore.dev>
+References: <369373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369481
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369373#issuecomment-2566949905
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06b0a16e22fe0080a9f4794ca18166541d12ec74.
+Thanks @sternenseemann for tagging. I will look into it the next cycles.

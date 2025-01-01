@@ -1,26 +1,47 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix cross build for various python packages
-Date: Wed, 01 Jan 2025 05:56:31 +0000
-Message-ID: <369631.c2566862109@nixpkgs.nixlore.dev>
-In-Reply-To: <369631@nixpkgs.nixlore.dev>
-References: <369631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/services.tor: remove with lib;
+Date: Wed, 01 Jan 2025 05:57:11 +0000
+Message-ID: <369869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369631#issuecomment-2566862109
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369869
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This regresses #355051
+Closes https://github.com/NixOS/nixpkgs/issues/369847 by correctly applying https://github.com/NixOS/nixpkgs/pull/369233 to `nixos/services.tor`.
 
-Fixed
+## Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+---
 
-> I'm surprised you could cross compile chip at all. The list of python dependencies mixes build and runtime dependencies. Also TIL about genricClosure, thanks.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Hm, not sure. At least it does build now. We can still push more fixes later in case it doesn't work in practice. I don't use matter as of now.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Another weird thing is, when evaluating chip for a cross system, it takes very long and uses around 50GB or ram. I had to enable zram in order to build it. I wonder if such performance impact is expected because of cross, or if this has to do with this manual dependency juggling going on here.
-I was hoping introducing `genericClosure` would fix the performance here, but it only improved it a little bit.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369869
+base-commit: 82d084b9146451db448c6c108172242dd9c33a7c

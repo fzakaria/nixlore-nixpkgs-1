@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torzu: init at unstable 12.15.24
-Date: Wed, 01 Jan 2025 22:32:36 +0000
-Message-ID: <368370.merged.1735770756@nixpkgs.nixlore.dev>
-In-Reply-To: <368370@nixpkgs.nixlore.dev>
-References: <368370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastrlock: 0.8.2 -> 0.8.3
+Date: Wed, 01 Jan 2025 22:42:05 +0000
+Message-ID: <368188.merged.1735771325@nixpkgs.nixlore.dev>
+In-Reply-To: <368188@nixpkgs.nixlore.dev>
+References: <368188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368370
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368188
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55f5553543be636354fbe26926d6d30aa49c61f9.
+Merged into master as 3fc66d5c68370e8d176ff92218b5ded4bccf660d.

@@ -1,15 +1,15 @@
-From: "bstanderline" <bstanderline@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/osquery: fix database_path + logger_path opts per systemd docs
-Date: Wed, 01 Jan 2025 21:15:04 +0000
-Message-ID: <370003.c2567148546@nixpkgs.nixlore.dev>
-In-Reply-To: <370003@nixpkgs.nixlore.dev>
-References: <370003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antora-ui-default: update hash
+Date: Wed, 01 Jan 2025 21:16:09 +0000
+Message-ID: <369703.c2567148877@nixpkgs.nixlore.dev>
+In-Reply-To: <369703@nixpkgs.nixlore.dev>
+References: <369703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370003#issuecomment-2567148546
-X-GitHub-Login: bstanderline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369703#issuecomment-2567148877
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemctl start doesn't throw an error but the service enters a failed state afterwards. I wonder if there's a different unit configuration that could be used to make systemd recognise the failure?
+thanks for following up on this! I should also have caught it, but i now see that the attribute order in the fetcher may played a part in tripping me up. Could you order the attributes: `owner, repo, rev, hash`?

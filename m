@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.53 -> 0.3.56
-Date: Wed, 01 Jan 2025 20:10:47 +0000
-Message-ID: <370028.patch.2756e29d887d@nixpkgs.nixlore.dev>
-In-Reply-To: <370028@nixpkgs.nixlore.dev>
-References: <370028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] exhibit: 1.2.0 -> 1.4.1
+Date: Wed, 01 Jan 2025 20:11:34 +0000
+Message-ID: <369684.rc1900454979@nixpkgs.nixlore.dev>
+In-Reply-To: <369684.rc1900439574@nixpkgs.nixlore.dev>
+References: <369684@nixpkgs.nixlore.dev> <369684.rc1900439574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370028/commits/2756e29d887d9358ce2ad4a92dbf0af8a4d7a8fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369684#discussion_r1900454979
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ex/exhibit/package.nix b/pkgs/by-name/ex/exhibit/package.nix
+> @@ -9,24 +9,31 @@
+> [...]
+> +    hash = "sha256-/dug7U8ei+gSdepILLqhnoIBhZ5QZePkREtCUl4p1Hs=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace src/logger_lib.py src/window.py \
+> +      --replace-warn 'os.environ["XDG_DATA_HOME"]' 'os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))'
+> +  '';
+> +
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index d8ce4a9f323b..51fbf03d9172 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.53";
-+  version = "0.3.56";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-B6Qku84vUy2KtAWQ3mpbOd1G14xAw0FFuB02fDvFE84=";
-+    hash = "sha256-l413128FjVflVKHAYJspK63UP8IomNimIeJi3xyYmxw=";
-   };
- 
--  vendorHash = "sha256-B7COrPKxTBDdFehBcNKt47I1ZslBHjWc+ibPiCpIocU=";
-+  vendorHash = "sha256-/YP9qx6OS2OcPSF1BgEZ4l+nSwg+T5rKOHjdDHlNy+k=";
- 
-   subPackages = [ "." ];
- 
+Yes that's the point.

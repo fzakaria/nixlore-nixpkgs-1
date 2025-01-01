@@ -1,47 +1,80 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pyviz-comms: 2.2.1 -> 3.0.3
-Date: Wed, 01 Jan 2025 05:31:23 +0000
-Message-ID: <369866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pyviz-comms: 2.2.1 -> 3.0.3
+Date: Wed, 01 Jan 2025 05:31:24 +0000
+Message-ID: <369866.patch.eb8171e4d1ee@nixpkgs.nixlore.dev>
+In-Reply-To: <369866@nixpkgs.nixlore.dev>
+References: <369866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369866/commits/eb8171e4d1ee7baa54ec6556d75977d09578d31f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/holoviz/pyviz_comms/compare/v2.2.1...v3.0.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyviz-comms/default.nix    | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369866
-base-commit: b1162df0ae0e53160eb63354b83f2ec68ddcc60e
+diff --git a/pkgs/development/python-modules/pyviz-comms/default.nix b/pkgs/development/python-modules/pyviz-comms/default.nix
+index a83c27077965..5588b7b5ea14 100644
+--- a/pkgs/development/python-modules/pyviz-comms/default.nix
++++ b/pkgs/development/python-modules/pyviz-comms/default.nix
+@@ -1,21 +1,37 @@
+ {
+   buildPythonPackage,
+   fetchPypi,
++  hatch-jupyter-builder,
++  hatch-nodejs-version,
++  hatchling,
+   lib,
+   param,
+   panel,
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "pyviz_comms";
+-  version = "2.2.1";
++  pname = "pyviz-comms";
++  version = "3.0.3";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-omFFuM5D0tk0s8aCbXe5E84QXFKOsuSUyJCz41Jd3zM=";
++    pname = "pyviz_comms";
++    inherit version;
++    hash = "sha256-/eSgF8IhPs7mOppnQUMchF5CpcexWI5Ke6LkNwxYNyg=";
+   };
+ 
+-  propagatedBuildInputs = [ param ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"jupyterlab>=4.0.0,<5",' ""
++  '';
++
++  build-system = [
++    hatch-jupyter-builder
++    hatch-nodejs-version
++    hatchling
++  ];
++
++  dependencies = [ param ];
+ 
+   # there are not tests with the package
+   doCheck = false;
+@@ -26,10 +42,10 @@ buildPythonPackage rec {
+     inherit panel;
+   };
+ 
+-  meta = with lib; {
+-    description = "Launch jobs, organize the output, and dissect the results";
++  meta = {
++    description = "Bidirectional communication for the HoloViz ecosystem";
+     homepage = "https://pyviz.org/";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+ }

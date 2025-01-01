@@ -1,41 +1,49 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "fail600time" <fail600time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Reapply "libportal: 0.8.1 -> 0.9.0"
-Date: Wed, 01 Jan 2025 06:05:17 +0000
-Message-ID: <369870.patch.10cf3a858876@nixpkgs.nixlore.dev>
-In-Reply-To: <369870@nixpkgs.nixlore.dev>
-References: <369870@nixpkgs.nixlore.dev>
+Subject: Build failure: kakasi
+Date: Wed, 01 Jan 2025 06:17:21 +0000
+Message-ID: <369871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369870/commits/10cf3a858876d92338e56b9a66b3e455efa81f0e
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369871
+X-GitHub-Login: fail600time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1f23900df0c9cca61c1b2270df340d6afffce81f.
----
- pkgs/by-name/li/libportal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/li/libportal/package.nix b/pkgs/by-name/li/libportal/package.nix
-index 832146707d16..5b76dc8ccdcd 100644
---- a/pkgs/by-name/li/libportal/package.nix
-+++ b/pkgs/by-name/li/libportal/package.nix
-@@ -21,7 +21,7 @@ assert
- 
- stdenv.mkDerivation rec {
-   pname = "libportal" + lib.optionalString (variant != null) "-${variant}";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     owner = "flatpak";
-     repo = "libportal";
-     rev = version;
--    sha256 = "sha256-NAkD5pAQpmAtVxsFZt74PwURv+RbGBfqENIwyxEEUSc=";
-+    sha256 = "sha256-uKblVaJB3s01En/T3ofT8uZHHarPKAO1qyLidLZ/b/g=";
-   };
- 
-   depsBuildBuild = [
+Steps to reproduce the behavior:
+
+1. build ```kakasi``` on unstable
+
+## Build log
+
+see https://hydra.nixos.org/build/282557314
+
+## Additional context
+
+kakasi is dependecy for quodlibet-full
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.2-zen1, NixOS, 25.05 (Warbler), 25.05.20241229.88195a9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/8vz84mqgnm1gz5yk7hgnnb5gir5hjxas-source`
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369871

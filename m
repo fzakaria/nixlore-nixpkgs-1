@@ -1,48 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xdg-desktop-portal: Disable test failing with libportal 0.9.0
-Date: Wed, 01 Jan 2025 06:05:16 +0000
-Message-ID: <369870.patch.49fed21a03f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Reapply "libportal: 0.8.1 -> 0.9.0"
+Date: Wed, 01 Jan 2025 06:05:17 +0000
+Message-ID: <369870.patch.10cf3a858876@nixpkgs.nixlore.dev>
 In-Reply-To: <369870@nixpkgs.nixlore.dev>
 References: <369870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369870/commits/49fed21a03f52725a28efd4504896ab789c329bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369870/commits/10cf3a858876d92338e56b9a66b3e455efa81f0e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libportal before version 0.9.0 used to pass the notification GVariant
-directly to the x-d-p D-Bus API. When the test tried to add a notification
-with an unsupported property, the x-d-p D-Bus API would return an error
-and libportal would report it.
-
-libportal 0.9.0 started to filter out unsupported properties so the test is now pointless:
-https://github.com/flatpak/libportal/commit/ca6f8e3593bd1f1f25983ac6f63d1e0f6e48a47e
-
-Though the next x-d-p version will actually start to filter the unsupported properties as well.
-The test will then be modified to check the filtering happens:
-https://github.com/flatpak/xdg-desktop-portal/commit/bf29961854a2b8a6dee3f054aa0fd16a6a66486c
+This reverts commit 1f23900df0c9cca61c1b2270df340d6afffce81f.
 ---
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/li/libportal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 52a78442e84c..79c7633a5576 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -147,6 +147,14 @@ stdenv.mkDerivation (finalAttrs: {
-     # until/unless bubblewrap ships a pkg-config file, meson has no way to find it when cross-compiling.
-     substituteInPlace meson.build \
-       --replace-fail "find_program('bwrap'"  "find_program('${lib.getExe bubblewrap}'"
-+
-+    # Disable test failing with libportal 0.9.0
-+    ${
-+      assert (lib.versionOlder finalAttrs.version "1.20.0");
-+      "# TODO: Remove when updating to x-d-p 1.20.0"
-+    }
-+    substituteInPlace tests/test-portals.c \
-+      --replace-fail 'g_test_add_func ("/portal/notification/bad-arg", test_notification_bad_arg);' ""
-   '';
+diff --git a/pkgs/by-name/li/libportal/package.nix b/pkgs/by-name/li/libportal/package.nix
+index 832146707d16..5b76dc8ccdcd 100644
+--- a/pkgs/by-name/li/libportal/package.nix
++++ b/pkgs/by-name/li/libportal/package.nix
+@@ -21,7 +21,7 @@ assert
  
-   preCheck = ''
+ stdenv.mkDerivation rec {
+   pname = "libportal" + lib.optionalString (variant != null) "-${variant}";
+-  version = "0.8.1";
++  version = "0.9.0";
+ 
+   outputs = [
+     "out"
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     owner = "flatpak";
+     repo = "libportal";
+     rev = version;
+-    sha256 = "sha256-NAkD5pAQpmAtVxsFZt74PwURv+RbGBfqENIwyxEEUSc=";
++    sha256 = "sha256-uKblVaJB3s01En/T3ofT8uZHHarPKAO1qyLidLZ/b/g=";
+   };
+ 
+   depsBuildBuild = [

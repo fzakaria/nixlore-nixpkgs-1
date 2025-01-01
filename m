@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pack: 0.36.1 -> 0.36.2
-Date: Wed, 01 Jan 2025 08:31:34 +0000
-Message-ID: <369888.merged.1735720294@nixpkgs.nixlore.dev>
-In-Reply-To: <369888@nixpkgs.nixlore.dev>
-References: <369888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] television: 0.8.1 -> 0.8.5
+Date: Wed, 01 Jan 2025 08:31:37 +0000
+Message-ID: <369891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369888
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369891
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cebdf83ec67ec3c58aef26b35570b922ef31635a.
+Bot-based backport to `release-24.11`, triggered by a label in #369881.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369891
+base-commit: 91b74971f4c6e2cae06af84ddcf5f31c3a26713e

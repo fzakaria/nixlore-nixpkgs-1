@@ -1,71 +1,40 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] build(deps): bump actions/upload-artifact from 4.4.3 to 4.5.0
-Date: Wed, 01 Jan 2025 09:50:07 +0000
-Message-ID: <369914.patch.fddbd3e9800c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] ci: Label 10.rebuild-*-stdenv (#369102)
+Date: Wed, 01 Jan 2025 09:50:08 +0000
+Message-ID: <369914.patch.db5a0ad7746e@nixpkgs.nixlore.dev>
 In-Reply-To: <369914@nixpkgs.nixlore.dev>
 References: <369914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/fddbd3e9800c214f83674791a883716c168a8539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/db5a0ad7746e5d07aafa4a262ff1bf49858a4a1e
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 4.4.3 to 4.5.0.
-- [Release notes](https://github.com/actions/upload-artifact/releases)
-- [Commits](https://github.com/actions/upload-artifact/compare/b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882...6f51ac03b9356f520e9adb1b1b7802705f340c2b)
+Currently ofborg does this, but there is actually no real reason this
+shouldn't be done by CI
 
+(cherry picked from commit 6d96c9a21e56eefbf7d6e9890fa2905daad5c1be)
 ---
-updated-dependencies:
-- dependency-name: actions/upload-artifact
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+ ci/eval/compare/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit abd256e12b2ed5ea4ae515806dd0fceda0dee8d5)
----
- .github/workflows/eval.yml | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 34f4d07d47cf..06cff2b878d3 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -53,7 +53,7 @@ jobs:
-           echo "systems=$(<result/systems.json)" >> "$GITHUB_OUTPUT"
- 
-       - name: Upload the list of all attributes
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: paths
-           path: result/*
-@@ -111,7 +111,7 @@ jobs:
-           # If it uses too much memory, slightly decrease chunkSize
- 
-       - name: Upload the output paths and eval stats
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: intermediate-${{ matrix.system }}
-           path: result/*
-@@ -145,7 +145,7 @@ jobs:
-             -o prResult
- 
-       - name: Upload the combined results
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: result
-           path: prResult/*
-@@ -203,7 +203,7 @@ jobs:
- 
-       - name: Upload the combined results
-         if: steps.baseRunId.outputs.baseRunId
--        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
-+        uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
-         with:
-           name: comparison
-           path: comparison/*
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index 4f3b943a5a13..cfcdd3c1a217 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -96,7 +96,12 @@ let
+           rebuildsByKernel
+           rebuildCountByKernel
+           ;
+-        labels = getLabels rebuildCountByKernel;
++        labels =
++          (getLabels rebuildCountByKernel)
++          # Adds "10.rebuild-*-stdenv" label if the "stdenv" attribute was changed
++          ++ lib.mapAttrsToList (kernel: _: "10.rebuild-${kernel}-stdenv") (
++            lib.filterAttrs (_: kernelRebuilds: kernelRebuilds ? "stdenv") rebuildsByKernel
++          );
+       }
+     );
+ in

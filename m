@@ -1,54 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_gxml:_0.20.3_=E2=86=92_0.20.4?=
-Date: Wed, 01 Jan 2025 02:39:12 +0000
-Message-ID: <369838.patch.4875bab70521@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_gom:_0.4_=E2=86=92_0.5.3?=
+Date: Wed, 01 Jan 2025 02:39:13 +0000
+Message-ID: <369838.patch.eb77e057322f@nixpkgs.nixlore.dev>
 In-Reply-To: <369838@nixpkgs.nixlore.dev>
 References: <369838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369838/commits/4875bab70521b8bba347b3ee2500080d07033c8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369838/commits/eb77e057322f01494c4c77e5da565b679faf25ec
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gxml/-/compare/0.20.3...0.20.4
+https://gitlab.gnome.org/GNOME/gom/-/compare/0.4...0.5.3
 ---
- pkgs/by-name/gx/gxml/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/gom/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gx/gxml/package.nix b/pkgs/by-name/gx/gxml/package.nix
-index dc9a8b2f53b9..771c4f6039ea 100644
---- a/pkgs/by-name/gx/gxml/package.nix
-+++ b/pkgs/by-name/gx/gxml/package.nix
+diff --git a/pkgs/by-name/go/gom/package.nix b/pkgs/by-name/go/gom/package.nix
+index 7d902ec5ee24..11b7745baf60 100644
+--- a/pkgs/by-name/go/gom/package.nix
++++ b/pkgs/by-name/go/gom/package.nix
 @@ -15,7 +15,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gxml";
--  version = "0.20.3";
-+  version = "0.20.4";
+ stdenv.mkDerivation rec {
+   pname = "gom";
+-  version = "0.4";
++  version = "0.5.3";
  
    outputs = [
      "out"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "gxml";
-     rev = finalAttrs.version;
--    hash = "sha256-GlctGxsLyQ2kPV3oBmusRiouG4PPncBTh3vgxhVaQOo=";
-+    hash = "sha256-/gaWuUytBsvAsC95ee6MtTW6g3ltGbkD+JWqrAjJLDc=";
+@@ -23,8 +23,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "17ca07hpg7dqxjn0jpqim3xqcmplk2a87wbwrrlq3dd3m8381l38";
++    url = "mirror://gnome/sources/gom/${lib.versions.majorMinor version}/gom-${version}.tar.xz";
++    sha256 = "Bp0JCfvca00n7feoeTZhlOOrUIsDVIv1uJ/2NUbSAXc=";
    };
  
-   nativeBuildInputs = [
-@@ -47,8 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+@@ -54,8 +54,7 @@ stdenv.mkDerivation rec {
  
-   postPatch = ''
-     # https://gitlab.gnome.org/GNOME/gxml/-/merge_requests/24
-+    # https://gitlab.gnome.org/GNOME/gxml/-/merge_requests/28
-     substituteInPlace gxml/gxml.pc.in \
--      --replace-fail "includedir=@prefix@/include" "includedir=${placeholder "dev"}/include"
-+      --replace-fail "includedir=@prefix@/include" "includedir=${placeholder "dev"}/include" \
-+      --replace-fail ">=2" ">= 2" \
-+      --replace-fail ">=0" ">= 0"
-   '';
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
+-      versionPolicy = "odd-unstable";
++      packageName = "gom";
+     };
+   };
  
-   doCheck = true;

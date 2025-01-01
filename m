@@ -1,17 +1,17 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] colorls: 1.4.6 -> 1.5.0
-Date: Wed, 01 Jan 2025 16:01:49 +0000
-Message-ID: <361657.c2567061408@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 16:03:31 +0000
+Message-ID: <361657.c2567062023@nixpkgs.nixlore.dev>
 In-Reply-To: <361657@nixpkgs.nixlore.dev>
 References: <361657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361657#issuecomment-2567061408
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361657#issuecomment-2567062023
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank `avdv` is listed as a maintainer of `colorls` 
-https://github.com/NixOS/nixpkgs/blob/229982d354b015665a46a61fed8991a1ec87b4a5/pkgs/tools/system/colorls/default.nix#L23
-https://github.com/NixOS/nixpkgs/blob/229982d354b015665a46a61fed8991a1ec87b4a5/maintainers/maintainer-list.nix#L3808-L3813
+There probably is a bug in the check: https://gist.github.com/GrahamcOfBorg/dda579f31e58c3125e06cb949ecbaa8b
+
+LGTM anyway.

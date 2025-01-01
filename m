@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nadrog" <nadrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-redis: 4.6.0.20240903 -> 4.6.0.20241004
-Date: Wed, 01 Jan 2025 02:45:13 +0000
-Message-ID: <361179.merged.1735699513@nixpkgs.nixlore.dev>
-In-Reply-To: <361179@nixpkgs.nixlore.dev>
-References: <361179@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Settings no longer shows the Remote Desktop settings
+Date: Wed, 01 Jan 2025 17:42:06 +0000
+Message-ID: <361163.c2567091082@nixpkgs.nixlore.dev>
+In-Reply-To: <361163@nixpkgs.nixlore.dev>
+References: <361163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361179
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361163#issuecomment-2567091082
+X-GitHub-Login: nadrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 369d4d5cfb49790813117b586e719a183b4e5096.
+> In the meanwhile, you should be able to set it up using `grdctl` CLI program.
+
+If by "using grdctl", one should use `sudo grdctl --system rdp enable`, then this can't work as it would need to change readonly files. I get the following:
+
+```
+Could not enable system service:
+Failed to enable gnome-remote-desktop.service: GDBus.Error:System.Error.EROFS: File /etc/systemd/system/graphical.target.wants/gnome-remote-desktop.service: Read-only file system
+```
+
+Am I doing something wrong?

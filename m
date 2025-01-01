@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gh-contribs: 0.9.0 -> 0.10.1
-Date: Wed, 01 Jan 2025 09:57:52 +0000
-Message-ID: <369909.merged.1735725472@nixpkgs.nixlore.dev>
-In-Reply-To: <369909@nixpkgs.nixlore.dev>
-References: <369909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/taskserver: fix systemd shellcheck warning
+Date: Wed, 01 Jan 2025 09:58:09 +0000
+Message-ID: <369656.merged.1735725489@nixpkgs.nixlore.dev>
+In-Reply-To: <369656@nixpkgs.nixlore.dev>
+References: <369656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369909
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369656
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 51270eec41ddafe6b93900eda61063bd5f1f3a65.
+Merged into release-24.11 as 237cd9d0c3fba9d080815beea663288cec774630.

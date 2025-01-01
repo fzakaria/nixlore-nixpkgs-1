@@ -1,15 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kmonad: make sure new config is used after nixos-rebuild switch
-Date: Wed, 01 Jan 2025 17:39:54 +0000
-Message-ID: <369853.merged.1735753194@nixpkgs.nixlore.dev>
-In-Reply-To: <369853@nixpkgs.nixlore.dev>
-References: <369853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/kmonad: make sure new config is used after nixos-rebuild switch
+Date: Wed, 01 Jan 2025 17:40:24 +0000
+Message-ID: <370008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369853
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ad057e991e4ef42ffbec185924ad81331b540d.
+Bot-based backport to `release-24.11`, triggered by a label in #369853.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370008
+base-commit: 77afe775471c3cbecb41db5c25b38df95ebc33b9

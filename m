@@ -1,8 +1,8 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
-Date: Wed, 01 Jan 2025 00:20:24 +0000
-Message-ID: <301666.closed.1735690824@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 00:20:27 +0000
+Message-ID: <301666.reopened.1735690827@nixpkgs.nixlore.dev>
 In-Reply-To: <301666@nixpkgs.nixlore.dev>
 References: <301666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

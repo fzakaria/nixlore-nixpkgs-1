@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.githubkit: 0.12.1 -> 0.12.3
-Date: Wed, 01 Jan 2025 02:42:52 +0000
-Message-ID: <366463.merged.1735699372@nixpkgs.nixlore.dev>
-In-Reply-To: <366463@nixpkgs.nixlore.dev>
-References: <366463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-pglock: 1.7.0 -> 1.7.1
+Date: Wed, 01 Jan 2025 04:11:44 +0000
+Message-ID: <366446.c2566837379@nixpkgs.nixlore.dev>
+In-Reply-To: <366446@nixpkgs.nixlore.dev>
+References: <366446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366446#issuecomment-2566837379
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed77ad8ffd4b0815f2df3aaaa174198ec7a05b7e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366446`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.django-pglock
+- python311Packages.django-pglock.dist
+- python312Packages.django-pglock
+- python312Packages.django-pglock.dist

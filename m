@@ -1,20 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python3Packages.web3_6.5.0_=E2=86=92_7.6.0?=
-Date: Wed, 01 Jan 2025 12:00:50 +0000
-Message-ID: <360674.c2566978393@nixpkgs.nixlore.dev>
-In-Reply-To: <360674@nixpkgs.nixlore.dev>
-References: <360674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: 8.14 -> 8.15
+Date: Wed, 01 Jan 2025 12:33:07 +0000
+Message-ID: <360765.c2566990130@nixpkgs.nixlore.dev>
+In-Reply-To: <360765@nixpkgs.nixlore.dev>
+References: <360765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360674#issuecomment-2566978393
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360765#issuecomment-2566990130
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben Hi! Thanks for pushing for these. I have yet come to this topic. My interest is to keep these packages built on unstable:
-
-- echidna (which has a run-time depency on slither)
-- slither (which depends on web3)
-
-If you have a PR for web3 update ready, I can help to review and push community to merge. Otherwise, I will need a few more days to come to this.
+If both this and #365194 fail to build on Darwin (sorry I don't have a Apple device and can't test them myself; and Ofberg has dead), `racket[-minimal]` should be marked broken on Darwin as it updates.

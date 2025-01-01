@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovn: fix missing scripts and wrong paths
-Date: Wed, 01 Jan 2025 16:17:50 +0000
-Message-ID: <369993.c2567066879@nixpkgs.nixlore.dev>
-In-Reply-To: <369993@nixpkgs.nixlore.dev>
-References: <369993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flint3: 3.0.1 -> 3.1.2, import C99 compliance patch
+Date: Wed, 01 Jan 2025 16:24:05 +0000
+Message-ID: <369978.c2567068860@nixpkgs.nixlore.dev>
+In-Reply-To: <369978@nixpkgs.nixlore.dev>
+References: <369978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369993#issuecomment-2567066879
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369978#issuecomment-2567068860
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good but you'll need to format the files with `nixfmt-rfc-style`
+Ah, but that one has `--disable-debug`, and the configure bug requires debugging enabled (the default) and `--with-ntl`. Should we really be shipping FLINT with debugging enabled by default?

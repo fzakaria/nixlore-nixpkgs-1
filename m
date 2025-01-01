@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox: 4.1.3 -> 4.1.7
-Date: Wed, 01 Jan 2025 22:19:48 +0000
-Message-ID: <359270.c2567164053@nixpkgs.nixlore.dev>
-In-Reply-To: <359270@nixpkgs.nixlore.dev>
-References: <359270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: add additional tools
+Date: Wed, 01 Jan 2025 22:25:18 +0000
+Message-ID: <359089.merged.1735770318@nixpkgs.nixlore.dev>
+In-Reply-To: <359089@nixpkgs.nixlore.dev>
+References: <359089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359270#issuecomment-2567164053
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359089
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #370059
+Merged into master as 63b08ef5d83166c9274eafc924452cd9524c56b5.

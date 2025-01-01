@@ -1,22 +1,39 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breakpad: gcc-14 fix
-Date: Wed, 01 Jan 2025 12:19:47 +0000
-Message-ID: <369787.rc1900386773@nixpkgs.nixlore.dev>
-In-Reply-To: <369787.patch.ce7b7b0c6389@nixpkgs.nixlore.dev>
-References: <369787@nixpkgs.nixlore.dev> <369787.patch.ce7b7b0c6389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK3{1,2}: use new darwin sdk pattern
+Date: Wed, 01 Jan 2025 12:20:25 +0000
+Message-ID: <369685.c2566985694@nixpkgs.nixlore.dev>
+In-Reply-To: <369685@nixpkgs.nixlore.dev>
+References: <369685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369787#discussion_r1900386773
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369685#issuecomment-2566985694
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/breakpad/package.nix b/pkgs/by-name/br/breakpad/package.nix
-> @@ -22,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-8AkC/8oX4OWAcV21laJ0AeMRB9G04rFc6UJFy7Wus4A=";
->    };
->  
-> +  patches = lib.optional (finalAttrs.version == "2023.06.01") (fetchpatch {
+Adding `libpng` to `buildInputs` seems to fix the `wxGTK31`
+```diff
+diff --git a/pkgs/development/libraries/wxwidgets/wxGTK31.nix b/pkgs/development/libraries/wxwidgets/wxGTK31.nix
+index fdc8c6703848..267f1f720787 100644
+--- a/pkgs/development/libraries/wxwidgets/wxGTK31.nix
++++ b/pkgs/development/libraries/wxwidgets/wxGTK31.nix
+@@ -11,6 +11,7 @@
+   libXinerama,
+   libXtst,
+   libXxf86vm,
++  libpng,
+   pkg-config,
+   xorgproto,
+   compat28 ? false,
+@@ -61,6 +62,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withMesa libGLU
+     ++ lib.optional (withWebKit && !stdenv.hostPlatform.isDarwin) webkitgtk_4_0
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      libpng
+       setfile
+     ];
 
-This affects older breakpad versions as well. The stdenv bump specifically broke it.
+```
+
+https://hydra.nixos.org/build/282153675/nixlog/3

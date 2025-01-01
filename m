@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] homer: 24.11.4 -> 24.12.1
-Date: Wed, 01 Jan 2025 18:17:22 +0000
-Message-ID: <370004.merged.1735755442@nixpkgs.nixlore.dev>
-In-Reply-To: <370004@nixpkgs.nixlore.dev>
-References: <370004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flint3: 3.0.1 -> 3.1.2, import C99 compliance patch
+Date: Wed, 01 Jan 2025 18:18:58 +0000
+Message-ID: <369978.merged.1735755538@nixpkgs.nixlore.dev>
+In-Reply-To: <369978@nixpkgs.nixlore.dev>
+References: <369978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370004
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369978
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2dd9c89c7e371cfec91ab3c059a612304c1ff51.
+Merged into master as 85d6d1b15ad9a07ec578a1e49ba34c9e377d9176.

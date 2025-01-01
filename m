@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustus: 0.7.6-unstable -> 0.7.6
-Date: Tue, 31 Dec 2024 12:29:20 +0000
-Message-ID: <358838.closed.1735648160@nixpkgs.nixlore.dev>
-In-Reply-To: <358838@nixpkgs.nixlore.dev>
-References: <358838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] `nixVersions.{git,nix_2_25_meson}`: init
+Date: Wed, 01 Jan 2025 04:23:01 +0000
+Message-ID: <359030.c2566840048@nixpkgs.nixlore.dev>
+In-Reply-To: <359030@nixpkgs.nixlore.dev>
+References: <359030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358838
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359030#issuecomment-2566840048
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Wha the status of this

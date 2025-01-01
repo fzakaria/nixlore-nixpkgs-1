@@ -1,51 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plone-testing: 9.0.1 -> 9.0.3
-Date: Wed, 01 Jan 2025 07:22:51 +0000
-Message-ID: <369863.c2566886697@nixpkgs.nixlore.dev>
-In-Reply-To: <369863@nixpkgs.nixlore.dev>
-References: <369863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: only include used optional dependencies in check
+Date: Wed, 01 Jan 2025 07:23:06 +0000
+Message-ID: <369859.c2566886768@nixpkgs.nixlore.dev>
+In-Reply-To: <369859@nixpkgs.nixlore.dev>
+References: <369859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369863#issuecomment-2566886697
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369859#issuecomment-2566886768
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think this is the wrong approach.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+AIUI this makes it so that everyone uses a customized package and therefore can't rely on the cached package.
 
-Command: `nixpkgs-review pr 369863`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.plone-testing
-- python313Packages.plone-testing
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.plone-testing
-- python313Packages.plone-testing
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.plone-testing
-- python313Packages.plone-testing
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.plone-testing
-- python313Packages.plone-testing
+What should be done instead is most likely to override pyopenssl to fix pysaml2 for synapse.

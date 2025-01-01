@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libpq: init at 17.2
-Date: Wed, 01 Jan 2025 15:43:15 +0000
-Message-ID: <359659.c2567055317@nixpkgs.nixlore.dev>
-In-Reply-To: <359659@nixpkgs.nixlore.dev>
-References: <359659@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph (on `staging`)
+Date: Wed, 01 Jan 2025 16:16:25 +0000
+Message-ID: <359723.c2567066384@nixpkgs.nixlore.dev>
+In-Reply-To: <359723@nixpkgs.nixlore.dev>
+References: <359723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2567055317
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359723#issuecomment-2567066384
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflicts.
+> what tool generates this nested dependency list?
+
+I think it is [nix-output-monitor](https://code.maralorn.de/maralorn/nix-output-monitor)

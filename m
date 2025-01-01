@@ -1,38 +1,20 @@
-From: "Jacob Moody" <moody@posixcafe.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsclient: 1.6.5 -> 1.6.6
-Date: Wed, 01 Jan 2025 21:29:42 +0000
-Message-ID: <370046.patch.2390809980a2@nixpkgs.nixlore.dev>
-In-Reply-To: <370046@nixpkgs.nixlore.dev>
-References: <370046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] xapian: 1.4.26 -> 1.4.27
+Date: Wed, 01 Jan 2025 21:34:37 +0000
+Message-ID: <370047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370046/commits/2390809980a276226c53e3e07d169fdc45de7c13
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370047
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlsclient/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #363485.
 
-diff --git a/pkgs/by-name/tl/tlsclient/package.nix b/pkgs/by-name/tl/tlsclient/package.nix
-index 20bbacd0c27a..2d829c518a68 100644
---- a/pkgs/by-name/tl/tlsclient/package.nix
-+++ b/pkgs/by-name/tl/tlsclient/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tlsclient";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   src = fetchFromSourcehut {
-     owner = "~moody";
-     repo = "tlsclient";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Ff41LZ5jbrqni2ptsUlI3L17SCHnGo4utg8etFubRNI=";
-+    hash = "sha256-nUvOmEwdMKuPM9KaMGxmW0Lvo3968wjDc95pLB17YnM=";
-   };
- 
-   strictDeps = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370047
+base-commit: c50b7cd87050f56ea9ab684f106d030c37000ad4

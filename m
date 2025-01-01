@@ -1,38 +1,140 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wxsqlite3: 4.9.12 -> 4.10.0
-Date: Wed, 01 Jan 2025 15:42:36 +0000
-Message-ID: <369985.patch.3ee3f3a7ad39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wxsqlite3: use new apple sdk pattern
+Date: Wed, 01 Jan 2025 15:42:37 +0000
+Message-ID: <369985.patch.df747b08648d@nixpkgs.nixlore.dev>
 In-Reply-To: <369985@nixpkgs.nixlore.dev>
 References: <369985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369985/commits/3ee3f3a7ad3950480063d3b87536bf895eb0c3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369985/commits/df747b08648dc96d5fc2845f41a84ef63422a427
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wxsqlite3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wx/wxsqlite3/package.nix         | 40 +++++++++++++++
+ .../libraries/wxsqlite3/default.nix           | 49 -------------------
+ pkgs/top-level/all-packages.nix               |  6 ---
+ 3 files changed, 40 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/wx/wxsqlite3/package.nix
+ delete mode 100644 pkgs/development/libraries/wxsqlite3/default.nix
 
-diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
-index d2c019b43ae2..c92c1113a1b2 100644
---- a/pkgs/development/libraries/wxsqlite3/default.nix
-+++ b/pkgs/development/libraries/wxsqlite3/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wxsqlite3";
--  version = "4.9.12";
+diff --git a/pkgs/by-name/wx/wxsqlite3/package.nix b/pkgs/by-name/wx/wxsqlite3/package.nix
+new file mode 100644
+index 000000000000..c88d1b68cab4
+--- /dev/null
++++ b/pkgs/by-name/wx/wxsqlite3/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  wxGTK32,
++  sqlite,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wxsqlite3";
 +  version = "4.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "utelle";
-     repo = "wxsqlite3";
-     rev = "v${version}";
--    hash = "sha256-WiOAF1yg18W4Vyyy+rzRe87GQTemvn32bexit4M/HjE=";
++
++  src = fetchFromGitHub {
++    owner = "utelle";
++    repo = "wxsqlite3";
++    rev = "v${version}";
 +    hash = "sha256-1U8UF5FYKoigOLDMq1/nlchAdb8NeJhC6JluFDWNQ2M=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    sqlite
++    wxGTK32
++  ];
++
++  meta = with lib; {
++    homepage = "https://utelle.github.io/wxsqlite3/";
++    description = "C++ wrapper around the public domain SQLite 3.x for wxWidgets";
++    platforms = platforms.unix;
++    maintainers = [ ];
++    license = with licenses; [
++      lgpl3Plus
++      gpl3Plus
++    ];
++  };
++}
+diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
+deleted file mode 100644
+index c92c1113a1b2..000000000000
+--- a/pkgs/development/libraries/wxsqlite3/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  wxGTK,
+-  sqlite,
+-  Cocoa,
+-  setfile,
+-  rez,
+-  derez,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "wxsqlite3";
+-  version = "4.10.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "utelle";
+-    repo = "wxsqlite3";
+-    rev = "v${version}";
+-    hash = "sha256-1U8UF5FYKoigOLDMq1/nlchAdb8NeJhC6JluFDWNQ2M=";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook ];
+-
+-  buildInputs =
+-    [
+-      sqlite
+-      wxGTK
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+-      Cocoa
+-      setfile
+-      rez
+-      derez
+-    ];
+-
+-  meta = with lib; {
+-    homepage = "https://utelle.github.io/wxsqlite3/";
+-    description = "C++ wrapper around the public domain SQLite 3.x for wxWidgets";
+-    platforms = platforms.unix;
+-    maintainers = [ ];
+-    license = with licenses; [
+-      lgpl3Plus
+-      gpl3Plus
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70ef2c82c1c6..07c3224f3b03 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18234,12 +18234,6 @@ with pkgs;
+     openssl = openssl_1_1;
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+-  wxsqlite3 = callPackage ../development/libraries/wxsqlite3 {
+-    wxGTK = wxGTK32;
+-    inherit (darwin.apple_sdk.frameworks) Cocoa;
+-    inherit (darwin.stubs) setfile rez derez;
+-  };
+-
+   wxsqliteplus = callPackage ../development/libraries/wxsqliteplus {
+     wxGTK = wxGTK32;
+     inherit (darwin.apple_sdk.frameworks) Cocoa;

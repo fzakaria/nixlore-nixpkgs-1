@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pimsync: init at 0.1.0
-Date: Wed, 01 Jan 2025 14:52:40 +0000
-Message-ID: <369933.rc1900412807@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jan 2025 14:52:47 +0000
+Message-ID: <369933.rc1900412828@nixpkgs.nixlore.dev>
 In-Reply-To: <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
 References: <369933@nixpkgs.nixlore.dev> <369933.patch.e4e35bba8503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369933#discussion_r1900412807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369933#discussion_r1900412828
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +
 > +rustPlatform.buildRustPackage rec {
 > +  pname = "pimsync";
 > +  version = "0.1.0";
@@ -23,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromSourcehut {
 > +    owner = "~whynothugo";
 > +    repo = pname;
+> +    rev = "v${version}";
 
-- #277994
 ```suggestion
-    repo = "pimsync";
+    tag = "v${version}";
 ```

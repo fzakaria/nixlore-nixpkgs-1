@@ -1,27 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daisydisk: init at 4.30
-Date: Wed, 01 Jan 2025 15:06:25 +0000
-Message-ID: <368602.rc1900414997@nixpkgs.nixlore.dev>
-In-Reply-To: <368602.patch.88d1dc0d4901@nixpkgs.nixlore.dev>
-References: <368602@nixpkgs.nixlore.dev> <368602.patch.88d1dc0d4901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.3.0 -> 18.4.0
+Date: Wed, 01 Jan 2025 15:32:35 +0000
+Message-ID: <368682.c2567052170@nixpkgs.nixlore.dev>
+In-Reply-To: <368682@nixpkgs.nixlore.dev>
+References: <368682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368602#discussion_r1900414997
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368682#issuecomment-2567052170
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/daisydisk/package.nix b/pkgs/by-name/da/daisydisk/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "daisydisk";
-> +  version = "4.30";
-> +
-> +  src = fetchurl {
-> +    url = "https://daisydiskapp.com/download/DaisyDisk.zip";
+I updated both hashes and they are sill different, unfortunately. I'm not sure why exactly, that's probably outside of nixpkgs' control.
 
-Shouldn't you use `fetchzip` for this?
+I don't think vendoring the lock file is a desirable solution.

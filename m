@@ -1,53 +1,61 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_gom:_0.4_=E2=86=92_0.5.3?=
-Date: Wed, 01 Jan 2025 02:39:13 +0000
-Message-ID: <369838.patch.eb77e057322f@nixpkgs.nixlore.dev>
-In-Reply-To: <369838@nixpkgs.nixlore.dev>
-References: <369838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.12 -> 1.39.13
+Date: Wed, 01 Jan 2025 02:47:18 +0000
+Message-ID: <369820.c2566816650@nixpkgs.nixlore.dev>
+In-Reply-To: <369820@nixpkgs.nixlore.dev>
+References: <369820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369838/commits/eb77e057322f01494c4c77e5da565b679faf25ec
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369820#issuecomment-2566816650
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gom/-/compare/0.4...0.5.3
----
- pkgs/by-name/go/gom/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gom/package.nix b/pkgs/by-name/go/gom/package.nix
-index 7d902ec5ee24..11b7745baf60 100644
---- a/pkgs/by-name/go/gom/package.nix
-+++ b/pkgs/by-name/go/gom/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gom";
--  version = "0.4";
-+  version = "0.5.3";
- 
-   outputs = [
-     "out"
-@@ -23,8 +23,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "17ca07hpg7dqxjn0jpqim3xqcmplk2a87wbwrrlq3dd3m8381l38";
-+    url = "mirror://gnome/sources/gom/${lib.versions.majorMinor version}/gom-${version}.tar.xz";
-+    sha256 = "Bp0JCfvca00n7feoeTZhlOOrUIsDVIv1uJ/2NUbSAXc=";
-   };
- 
-   patches = [
-@@ -54,8 +54,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
--      versionPolicy = "odd-unstable";
-+      packageName = "gom";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369820`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python312Packages.orange3
+- python312Packages.orange3.dist
+- python313Packages.orange3
+- python313Packages.orange3.dist
+- python313Packages.recordlinkage
+- python313Packages.recordlinkage.dist
+
+  :white_check_mark: 27 packages built:
+
+- bandit (python312Packages.bandit)
+- bandit.dist (python312Packages.bandit.dist)
+- netexec
+- netexec.dist
+- omnisharp-roslyn
+- python312Packages.bottleneck
+- python312Packages.bottleneck.dist
+- python312Packages.dploot
+- python312Packages.dploot.dist
+- python312Packages.linode-api
+- python312Packages.linode-api.dist
+- python312Packages.mkdocs-git-authors-plugin
+- python312Packages.mkdocs-git-authors-plugin.dist
+- python312Packages.recordlinkage
+- python312Packages.recordlinkage.dist
+- python312Packages.sphinxawesome-theme
+- python312Packages.sphinxawesome-theme.dist
+- python313Packages.bandit
+- python313Packages.bandit.dist
+- python313Packages.bottleneck
+- python313Packages.bottleneck.dist
+- python313Packages.linode-api
+- python313Packages.linode-api.dist
+- python313Packages.mkdocs-git-authors-plugin
+- python313Packages.mkdocs-git-authors-plugin.dist
+- python313Packages.sphinxawesome-theme
+- python313Packages.sphinxawesome-theme.dist

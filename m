@@ -1,23 +1,47 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Ivorforce" <Ivorforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kmonad: make sure new config is used after nixos-rebuild switch
-Date: Wed, 01 Jan 2025 17:26:20 +0000
-Message-ID: <369853.c2567086344@nixpkgs.nixlore.dev>
-In-Reply-To: <369853@nixpkgs.nixlore.dev>
-References: <369853@nixpkgs.nixlore.dev>
+Subject: Re: Question: Multiple python versions collision
+Date: Wed, 01 Jan 2025 17:26:39 +0000
+Message-ID: <369997.c2567086439@nixpkgs.nixlore.dev>
+In-Reply-To: <369997@nixpkgs.nixlore.dev>
+References: <369997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369853#issuecomment-2567086344
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369997#issuecomment-2567086439
+X-GitHub-Login: Ivorforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-vdp I have updated the comment.  It should be more clear now.
+> > 1. Add both `pkgs.python39` and `pkgs.python312` to a build environment (`home-manager` for me).
+> 
+> I mean... don't do that? Use dev shells instead.
 
-> I have noticed that often my keyboard doesn't work when I switch config after modifying the kmonad config, so presumably this addresses that?
+I don't think "don't do that" is always applicable as dev setups can get very complicated :)
+While I agree that's not a good situation to be in, all we can do in the industry is work around it. Having multiple non-competing python versions in the standard shell is a very normal thing to have when working with python. Using nix to install them, as opposed to other python version managers, would be one less problem to have, even if it's not ideal from nix's perspective.
 
-If by "does't work", you mean the old config is still used, then yes, this PR addresses that.
+That being said, shells were able to solve the problem in the specific repository I am working with. For posterity, this is my (luckily very simple) setup:
 
-> Are path units treated specially by s-t-c?
+`shell.nix`
+```nix
+let
+  nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+  pkgs = import nixpkgs { config = {}; overlays = []; };
+in
 
-Yes, path units are ignored by s-t-c.  But it is orthogonal to the issue here.
+pkgs.mkShellNoCC {
+  packages = with pkgs; [
+    python39
+  ];
+}
+```
+
+`set up by`
+```bash
+❯ nix-shell
+❯ poetry install
+```
+
+_(henceforth usable as per poetry workflow, nix-shell no longer needed)_
+
+### Verdict
+I'll keep the issue open to track it, since it may come up again. I propose installing `python` from nix to only link version-specific binaries (e.g. `python3.9`) and none that could cause collisions (like `python3`). This should be pretty sane, and is unlikely to cause problems. If this is not possible by default, perhaps it is possible to have an option that does that?

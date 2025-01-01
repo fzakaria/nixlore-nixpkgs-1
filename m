@@ -1,82 +1,46 @@
-From: "glenernstrom" <glenernstrom@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fiji/ImageJ crashing with File > Open
-Date: Wed, 01 Jan 2025 20:30:42 +0000
-Message-ID: <370030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heroic: fix packaging
+Date: Wed, 01 Jan 2025 20:32:43 +0000
+Message-ID: <370031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370030
-X-GitHub-Login: glenernstrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370031
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Make this package closer to the upstream release build by running the electron-build task.
 
-The package **fiji**, a package for scientific image analysis, crashes after launching the application when using File > Open. 
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Install fiji by either nix-env -i  or including pkgs.fiji in configuration.nix following a rebuild.
-2.  Launch fiji by clicking on the fijji .desktop icon (in the KDE Plasma launcher)  or via the command line: $ fiji
-3. The application launches, and the main toolbar appears.
-4. Attempt to load an image from the toolbar menu: File > Open
-5. Application crashes.
-
-## Expected behavior
-
-A file open dialog appear and does not unexpectedly quit.
-
-## Screenshots
-
-command line information that appears after launching:
-
-[WARNING] 4 exceptions occurred during plugin discovery.
-WARNING: An illegal reflective access operation has occurred
-WARNING: Illegal reflective access by net.imagej.patcher.LegacyInjector (file:/nix/store/m8xsm1872jpjbl638j59kb8a8xhsbx03-fiji-20240614-2117/fiji/jars/ij1-patcher-1.2.6.jar) to method java.lang.ClassLoader.findLoadedClass(java.lang.String)
-WARNING: Please consider reporting this to the maintainers of net.imagej.patcher.LegacyInjector
-WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
-WARNING: All illegal access operations will be denied in a future release
-
-and the error message after attempting to use File > Open:
-
-(java:25755): GLib-GIO-ERROR **: 15:24:38.900: No GSettings schemas are installed on the system
-Trace/breakpoint trap (core dumped)
-
-
-
-## Additional context
-
-- Running NixOS 24.11 with Plasma 6.2.4 x86_64 laptop with 32 GB RAM
-- The crash occurs when running X11 or Wayland
-- Other toolbar menu items appear to running working, except for File > Import, File > Open
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.68, NixOS, 24.11 (Vicuna), 24.11.20241230.3ffbbdb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/nj8ah8wp5sxbah6qmqarv8cg7yrg7f0b-source`
-
-
-## Notify maintainers
-
-@davisrichard437
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370030
+GitHub: https://github.com/NixOS/nixpkgs/pull/370031
+base-commit: 88d03c1bbe4b7f201ec4bc888768c4205faf7fd2

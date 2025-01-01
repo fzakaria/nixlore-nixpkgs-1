@@ -1,19 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] jellyfin-media-player: fix broken UI
-Date: Wed, 01 Jan 2025 17:01:55 +0000
-Message-ID: <369687.r2526899917@nixpkgs.nixlore.dev>
-In-Reply-To: <369687@nixpkgs.nixlore.dev>
-References: <369687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pimsync: init at 0.1.0
+Date: Wed, 01 Jan 2025 17:02:21 +0000
+Message-ID: <369933.c2567079545@nixpkgs.nixlore.dev>
+In-Reply-To: <369933@nixpkgs.nixlore.dev>
+References: <369933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369687#pullrequestreview-2526899917
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369933#issuecomment-2567079545
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds & runs on x86_64-linux.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+less goo

@@ -1,18 +1,40 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irust: 1.71.29 -> 1.71.30
-Date: Wed, 01 Jan 2025 20:22:50 +0000
-Message-ID: <369778.c2567134937@nixpkgs.nixlore.dev>
-In-Reply-To: <369778@nixpkgs.nixlore.dev>
-References: <369778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.12 -> 1.39.13
+Date: Wed, 01 Jan 2025 20:25:06 +0000
+Message-ID: <369820.c2567135589@nixpkgs.nixlore.dev>
+In-Reply-To: <369820@nixpkgs.nixlore.dev>
+References: <369820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369778#issuecomment-2567134937
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369820#issuecomment-2567135589
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lelgenio merge failed:
-```
-405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369820`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- omnisharp-roslyn
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- omnisharp-roslyn
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- omnisharp-roslyn

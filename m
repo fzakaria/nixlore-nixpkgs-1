@@ -1,94 +1,57 @@
-From: "bencef" <bencef@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ocamlPackages.posixat
-Date: Wed, 01 Jan 2025 15:51:17 +0000
-Message-ID: <369987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ld64: 951.9 -> 954.16
+Date: Wed, 01 Jan 2025 15:51:55 +0000
+Message-ID: <369988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369987
-X-GitHub-Login: bencef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369988
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Instead of maintaining the patch set locally, I’ve moved it to a branch at https://github.com/reckenrode/ld64. This PR switches ld64 to vendor its patch set based on the ld64-954.16-nixpkgs branch. This branch does a few things beyond what the old patch set did:
 
-Steps to reproduce the behavior:
+- It reorganizes the ld64 folder structure a bit to make working on it easier;
+- It also follows common Meson practices (such as putting `meson.build` in each folder, naming conventions, etc);
+- It vendors a reduced libtapi that links against LLVM. This allows libtapi to be dropped as a requirement;
+- It uses LLVM headers instead of Darwin headers, which should aid portability in the future;
+- It uses C23 features (such as `#embed`) because Clang 19 supports C23;
+- It replaces the corecrypto stubs with direct OpenSSL usage; and
+- It no longer builds a prefixed version of ld64. It is a cross-linker by default and can link both platforms. Prefixing is handled in the darwin.binutils package.
 
-1. create a shell that has ocaml, findlib and posixat
-2. try to `#require` posixat
-3. require fails with undefined symbol in shared object
+This PR also updates ld64 to 954.16, which should hopefully eliminate some of the crash problems it was having.
 
-## Build log
+## Things done
 
-Build Log
-```sh
-$ nix-shell --pure -p 'with ocaml-ng.ocamlPackages_5_1; [findlib posixat ocaml]'
-
-$ ocaml -I ${OCAMLPATH%%:*}
-OCaml version 5.1.1
-Enter #help;; for help.
-
-# #use "topfind";;
-- : unit = ()
-Findlib has been successfully loaded. Additional directives:
-  #require "package";;      to load a package
-  #list;;                   to list the available packages
-  #camlp4o;;                to load camlp4 (standard syntax)
-  #camlp4r;;                to load camlp4 (revised syntax)
-  #predicates "p,q,...";;   to set these predicates
-  Topfind.reset();;         to force that packages will be reloaded
-  #thread;;                 to enable threads
-
-- : unit = ()
-# #require "posixat";;
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base/base_internalhash_types: added to search path
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base/base_internalhash_types/base_internalhash_types.cma: loaded
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base/caml: added to search path
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base/caml/caml.cma: loaded
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base/shadow_stdlib: added to search path
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base/shadow_stdlib/shadow_stdlib.cma: loaded
-/nix/store/bsmalpd5r7m6gghd038i7xjr8d8sxpx5-ocaml5.1.1-sexplib0-0.16.0/lib/ocaml/5.1.1/site-lib/sexplib0: added to search path
-/nix/store/bsmalpd5r7m6gghd038i7xjr8d8sxpx5-ocaml5.1.1-sexplib0-0.16.0/lib/ocaml/5.1.1/site-lib/sexplib0/sexplib0.cma: loaded
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base: added to search path
-/nix/store/l1mp7q1y979wsbs8nx68a60n1pglj35f-ocaml5.1.1-base-0.16.2/lib/ocaml/5.1.1/site-lib/base/base.cma: loaded
-/nix/store/95zr08kq2k3ywiyjc8xlsb9hiwipwfw3-ocaml5.1.1-ppx_sexp_conv-0.16.0/lib/ocaml/5.1.1/site-lib/ppx_sexp_conv/runtime-lib: added to search path
-/nix/store/95zr08kq2k3ywiyjc8xlsb9hiwipwfw3-ocaml5.1.1-ppx_sexp_conv-0.16.0/lib/ocaml/5.1.1/site-lib/ppx_sexp_conv/runtime-lib/ppx_sexp_conv_lib.cma: loaded
-/nix/store/m5ka8anq106ama40j1hv72sfva8j90f1-ocaml-5.1.1/lib/ocaml/unix: added to search path
-/nix/store/m5ka8anq106ama40j1hv72sfva8j90f1-ocaml-5.1.1/lib/ocaml/unix/unix.cma: loaded
-/nix/store/w4xly6j5dmy2gdmsn3pcmfxagfp78fpi-ocaml5.1.1-posixat-0.16.0/lib/ocaml/5.1.1/site-lib/posixat: added to search path
-/nix/store/w4xly6j5dmy2gdmsn3pcmfxagfp78fpi-ocaml5.1.1-posixat-0.16.0/lib/ocaml/5.1.1/site-lib/posixat/posixat.cma: loaded
-Cannot load required shared library dllposixat_stubs.
-Reason: /nix/store/w4xly6j5dmy2gdmsn3pcmfxagfp78fpi-ocaml5.1.1-posixat-0.16.0/lib/ocaml/5.1.1/site-lib/stublibs/dllposixat_stubs.so: /nix/store/w4xly6j5dmy2gdmsn3pcmfxagfp78fpi-ocaml5.1.1-posixat-0.16.0/lib/ocaml/5.1.1/site-lib/stublibs/dllposixat_stubs.so: undefined symbol: cst_to_constr.
-# 
-```
-## Additional context
-
-The package builds but it is unusable
-
-## Metadata
-```sh
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.61, NixOS, 24.05 (Uakari), 24.05.6668.e8c38b73aeb2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"musnix, nixos-24.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-## Notify maintainers
-
-Not sure who to tag.  Maybe @vbgl ?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369987
+GitHub: https://github.com/NixOS/nixpkgs/pull/369988
+base-commit: a48c44eb1d36ac8c5342ac9c0764365bccdccc2a

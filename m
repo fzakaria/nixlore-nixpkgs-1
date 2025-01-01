@@ -1,19 +1,22 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
-Date: Wed, 01 Jan 2025 16:40:25 +0000
-Message-ID: <368048.c2567073417@nixpkgs.nixlore.dev>
-In-Reply-To: <368048@nixpkgs.nixlore.dev>
-References: <368048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam: create package sets for multiple versions and minimal variants
+Date: Wed, 01 Jan 2025 16:41:46 +0000
+Message-ID: <367959.c2567073765@nixpkgs.nixlore.dev>
+In-Reply-To: <367959@nixpkgs.nixlore.dev>
+References: <367959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#issuecomment-2567073417
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367959#issuecomment-2567073765
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lucasew, if you have time, could you help me write an update script for this package? It looks to be considerably complicated as we have to manually update all the hashes in `pkg-hashes.json`, which the stock update script(s) don't seem to understand.
+Done. I've been continuing to think about these and have some other ideas that I'd like feedback on for future improvements. For this PR, we can proceed as-is.
 
-For npm, at least, there is a bug where it doesn't update the package-lock.json hashes in some packages and some upstreams didn't care enough about the issue to fix, or let us fix it, then I setup a tool to update them at fetch time. Basically a postFetch in src. IDK how it would look for yarn tho.
+Should we encourage the use of these new package sets (`beam27Packages`) for specific erlang versions instead of the alternatives (e.g. `beam.packages.erlang_27`). This would align with other package sets in nixpkgs, such as python312Packages.
 
-How do you generate this JSON file? I found a way to run a specific script on a update script, which I use in flet-client-flutter to update the json lockfile.
+Should we create similar package sets for elixir? e.g. `elixir117Packages`
+If so, we could move some packages under the elixir set, such as `mixRelease`. So we could have `elixir117Packages.mixRelease` which would avoid some of the extending/overriding necessary.
+
+Is `beam27Packages.elixir117Packages.mixRelease` too awkward? Or an improvement? :)

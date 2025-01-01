@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httptoolkit-server: 1.19.0 -> 1.19.1
-Date: Wed, 01 Jan 2025 00:54:14 +0000
-Message-ID: <352532.closed.1735692854@nixpkgs.nixlore.dev>
-In-Reply-To: <352532@nixpkgs.nixlore.dev>
-References: <352532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] megasync: 4.9.1.0 -> 5.6.1.0
+Date: Wed, 01 Jan 2025 12:06:45 +0000
+Message-ID: <352162.merged.1735733205@nixpkgs.nixlore.dev>
+In-Reply-To: <352162@nixpkgs.nixlore.dev>
+References: <352162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352532
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352162
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c1372d0bde5db4baf2545d0c8a3bdf1917379970.

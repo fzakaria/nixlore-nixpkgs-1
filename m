@@ -1,51 +1,27 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] numbat: refactor meta
-Date: Wed, 01 Jan 2025 15:31:26 +0000
-Message-ID: <369982.patch.1514589aa6f0@nixpkgs.nixlore.dev>
-In-Reply-To: <369982@nixpkgs.nixlore.dev>
-References: <369982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2024.1224.1 -> 2025.101.0
+Date: Wed, 01 Jan 2025 15:34:19 +0000
+Message-ID: <369925.c2567052695@nixpkgs.nixlore.dev>
+In-Reply-To: <369925@nixpkgs.nixlore.dev>
+References: <369925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369982/commits/1514589aa6f001b1214afee2df9283fc06cdcd91
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369925#issuecomment-2567052695
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numbat/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
-index 2b3c0ddea189..da0e75d1a3a6 100644
---- a/pkgs/by-name/nu/numbat/package.nix
-+++ b/pkgs/by-name/nu/numbat/package.nix
-@@ -38,8 +38,9 @@ rustPlatform.buildRustPackage rec {
-   doInstallCheck = true;
-   versionCheckProgramArg = [ "--version" ];
- 
--  meta = with lib; {
-   passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     description = "High precision scientific calculator with full support for physical units";
-     longDescription = ''
-       A statically typed programming language for scientific computations
-@@ -47,14 +48,14 @@ rustPlatform.buildRustPackage rec {
-     '';
-     homepage = "https://numbat.dev";
-     changelog = "https://github.com/sharkdp/numbat/releases/tag/v${version}";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       asl20
-       mit
-     ];
--    mainProgram = "numbat";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       giomf
-       atemu
-     ];
-+    mainProgram = "numbat";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369925`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin

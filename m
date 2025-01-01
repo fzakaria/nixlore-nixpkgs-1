@@ -1,34 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/coturn: restore logging functionality
-Date: Wed, 01 Jan 2025 01:34:51 +0000
-Message-ID: <369828.patch.269d5969703a@nixpkgs.nixlore.dev>
-In-Reply-To: <369828@nixpkgs.nixlore.dev>
-References: <369828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Wed, 01 Jan 2025 01:37:31 +0000
+Message-ID: <369729.rc1900305533@nixpkgs.nixlore.dev>
+In-Reply-To: <369729.patch.aa1203429f56@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev> <369729.patch.aa1203429f56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369828/commits/269d5969703af08909447eb39d442ac5aa08b4d8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#discussion_r1900305533
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to undetermined hardening changes logging to syslog does not work
-anymore, but we don't need it. We're running in a systemd unit so allow
-logging to stdout instead.
----
- nixos/modules/services/networking/coturn.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+> @@ -15,6 +16,8 @@ bambu-studio.overrideAttrs (
+>        hash = "sha256-h+cHWhrp894KEbb3ic2N4fNTn13WlOSYoMsaof0RvRI=";
+>      };
+>  
+> +    nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [ gcc13 ];
 
-diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-index b50aad89871b..8a0d08f6d9cb 100644
---- a/nixos/modules/services/networking/coturn.nix
-+++ b/nixos/modules/services/networking/coturn.nix
-@@ -36,8 +36,6 @@ let
-     ${lib.optionalString (cfg.cert != null) "cert=${cfg.cert}"}
-     ${lib.optionalString (cfg.pkey != null) "pkey=${cfg.pkey}"}
-     ${lib.optionalString (cfg.dh-file != null) "dh-file=${cfg.dh-file}"}
--    no-stdout-log
--    syslog
-     pidfile=${pidfile}
-     ${lib.optionalString cfg.secure-stun "secure-stun"}
-     ${lib.optionalString cfg.no-cli "no-cli"}
+I'm not sure what the implications of this are. I think it might be cleaner to just override the stdenv with `gcc13Stdenv`.

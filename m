@@ -1,58 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant-custom-components.homematicip_local: 1.75.0 -> 1.76.1
-Date: Wed, 01 Jan 2025 18:54:13 +0000
-Message-ID: <370018.patch.1e0b0c05f708@nixpkgs.nixlore.dev>
-In-Reply-To: <370018@nixpkgs.nixlore.dev>
-References: <370018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspf2: fix build
+Date: Wed, 01 Jan 2025 18:55:31 +0000
+Message-ID: <370009.c2567111674@nixpkgs.nixlore.dev>
+In-Reply-To: <370009@nixpkgs.nixlore.dev>
+References: <370009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370018/commits/1e0b0c05f70808d6f56375e7e91455c740ec1068
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370009#issuecomment-2567111674
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/refs/tags/1.75.0...1.76.1
+```
+libspf2> /nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash ../../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I../..     -Wall -c -o __ns_initparse.lo __ns_initparse.c
+libspf2> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I../.. -Wall -c __ns_initparse.c  -fPIC -DPIC -o .libs/__ns_initparse.o
+libspf2> __ns_initparse.c: In function '__ns_parserr':
+libspf2> __ns_initparse.c:165:13: error: implicit declaration of function 'dn_expand' []
+libspf2>   165 |         b = dn_expand(handle->_msg, handle->_eom,
+libspf2>       |             ^~~~~~~~~
+libspf2> __ns_initparse.c: At top level:
+libspf2> __ns_initparse.c:19:19: warning: 'rcsid' defined but not used []
+libspf2>    19 | static const char rcsid[] = "$Id: ns_parse.c,v 1.3.2.1 2003/06/27 03:51:42 marka Exp $";
+libspf2>       |                   ^~~~~
+libspf2> make[4]: *** [Makefile:448: __ns_initparse.lo] Error 1
+libspf2> make[4]: Leaving directory '/build/source/src/libreplace'
+libspf2> make[3]: *** [Makefile:463: all-recursive] Error 1
+libspf2> make[3]: Leaving directory '/build/source/src/libreplace'
+libspf2> make[2]: *** [Makefile:357: all-recursive] Error 1
+libspf2> make[2]: Leaving directory '/build/source/src'
+libspf2> make[1]: *** [Makefile:413: all-recursive] Error 1
+libspf2> make[1]: Leaving directory '/build/source'
+libspf2> make: *** [Makefile:343: all] Error 2
+error: builder for '/nix/store/zbd5kwpsg9m491czhf4jccmwhsf686rq-libspf2-2.2.13.drv' failed with exit code 2
+```
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/1.76.1/changelog.md
----
- .../homematicip_local/package.nix                  | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index 29fd801e38aa..643b58e3ae7d 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -7,15 +7,15 @@
- }:
- 
- buildHomeAssistantComponent rec {
--  owner = "danielperna84";
-+  owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "1.75.0";
-+  version = "1.76.1";
- 
-   src = fetchFromGitHub {
--    owner = "danielperna84";
-+    owner = "SukramJ";
-     repo = "custom_homematic";
--    rev = "refs/tags/${version}";
--    hash = "sha256-H5Gf09C9/s2JYVTjgiYNe28mV18mqTiJ0ZDR6rnuojo=";
-+    tag = version;
-+    hash = "sha256-dBNZFYoi6tA9waV/yPCkgLu+ADxq09UKsOBHWOOBRJY=";
-   };
- 
-   postPatch = ''
-@@ -30,9 +30,9 @@ buildHomeAssistantComponent rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/danielperna84/custom_homematic/blob/${version}/changelog.md";
-+    changelog = "https://github.com/SukramJ/custom_homematic/blob/${src.tag}/changelog.md";
-     description = "Custom Home Assistant Component for HomeMatic";
--    homepage = "https://github.com/danielperna84/custom_homematic";
-+    homepage = "https://github.com/SukramJ/custom_homematic";
-     maintainers = with lib.maintainers; [ dotlambda ];
-     license = lib.licenses.mit;
-   };
+this was the error before this "fix"

@@ -1,26 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.32.1 -> 0.33.1
-Date: Wed, 01 Jan 2025 20:46:57 +0000
-Message-ID: <367830.c2567141531@nixpkgs.nixlore.dev>
-In-Reply-To: <367830@nixpkgs.nixlore.dev>
-References: <367830@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_navidrome_0.53.3_=E2=86=92_0.54.2?=
+Date: Wed, 01 Jan 2025 20:57:37 +0000
+Message-ID: <367990.c2567143888@nixpkgs.nixlore.dev>
+In-Reply-To: <367990@nixpkgs.nixlore.dev>
+References: <367990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367830#issuecomment-2567141531
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367990#issuecomment-2567143888
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367830`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rattler-build
+Fixed by #369995

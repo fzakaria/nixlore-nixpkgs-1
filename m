@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
-Date: Sat, 21 Dec 2024 21:58:10 +0000
-Message-ID: <296769.c2558250875@nixpkgs.nixlore.dev>
-In-Reply-To: <296769@nixpkgs.nixlore.dev>
-References: <296769@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tinymist
+Date: Wed, 01 Jan 2025 15:39:41 +0000
+Message-ID: <296943.c2567054221@nixpkgs.nixlore.dev>
+In-Reply-To: <296943@nixpkgs.nixlore.dev>
+References: <296943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2558250875
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296943#issuecomment-2567054221
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Shell completion is missing:
 
-https://discourse.nixos.org/t/community-team-updates/56458/11
+```sh
+tinymist completion bash/zsh/fish
+```
+
+Same bug as Archlinux: https://gitlab.archlinux.org/archlinux/packaging/packages/tinymist/-/issues/1
+
+@GaetanLepage
+@lampros

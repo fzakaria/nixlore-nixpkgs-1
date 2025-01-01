@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmware-horizon-client: 2406 ->
-Date: Wed, 01 Jan 2025 12:08:11 +0000
-Message-ID: <369934.patch.da689abfb45e@nixpkgs.nixlore.dev>
-In-Reply-To: <369934@nixpkgs.nixlore.dev>
-References: <369934@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.manga-ocr
+Date: Wed, 01 Jan 2025 12:08:26 +0000
+Message-ID: <369935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369934/commits/da689abfb45ee7b8e94ad7e6b67958bee52bb516
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369935
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/remote/vmware-horizon-client/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-index bfbcd8a8ab50..95222b49c10b 100644
---- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-+++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-@@ -11,7 +11,7 @@
- , configText ? ""
- }:
- let
--  version = "2406";
-+  version = "";
- 
-   sysArch =
-     if stdenv.hostPlatform.system == "x86_64-linux" then "x64"
-@@ -37,7 +37,7 @@ let
-     inherit version;
-     src = fetchurl {
-       url = "https://download3.omnissa.com/software/CART25FQ2_LIN_2406_TARBALL/VMware-Horizon-Client-Linux-2406-8.13.0-9995429239.tar.gz";
--      sha256 = "d6bae5cea83c418bf3a9cb884a7d8351d8499f1858a1ac282fd79dc0c64e83f6";
-+      sha256 = "1rrlzqg8QYvzqcuISn2DUdhJnxhYoawoL9edwMZOg/Y=";
-     };
-     nativeBuildInputs = [ makeWrapper ];
-     installPhase = ''
+## Build log
+```
+$ nix build '.#python3Packages.manga-ocr'
+```
+Build Log
+```
+Successfully built manga_ocr-0.1.13-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for manga_ocr-0.1.13-py3-none-any.whl
+  - numpy<2 not satisfied by version 2.2.0
+```
+## Additional context
+
+Looks like the `numpy<2` [constraint](https://github.com/kha-white/manga-ocr/blob/c5c76c320ec29a355adb5c66dea665a380965ea1/pyproject.toml#L20) is causing issues.
+
+I tried swapping in `numpy_1`, and that by itself wasn't enough to fix it, and I'm unsure if numpy2 actually causes real runtime issues or just a build failure.
+
+`numpy_1` didn't fix it because pytorch pulls in numpy2, so they conflict if we swap only the direct dependency to numpy_1.
+
+## Notify maintainers
+
+@Laurent2916
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369935

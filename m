@@ -1,17 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] termshot: 0.2.12 -> 0.3.0 and refactor
-Date: Wed, 01 Jan 2025 01:37:53 +0000
-Message-ID: <369168.r2526750665@nixpkgs.nixlore.dev>
-In-Reply-To: <369168@nixpkgs.nixlore.dev>
-References: <369168@nixpkgs.nixlore.dev>
+Subject: Re: Login fails with `security.enableWrappers = false`
+Date: Wed, 01 Jan 2025 01:49:38 +0000
+Message-ID: <369441.c2566797530@nixpkgs.nixlore.dev>
+In-Reply-To: <369441@nixpkgs.nixlore.dev>
+References: <369441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369168#pullrequestreview-2526750665
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369441#issuecomment-2566797530
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Is there a reason we don't just take `unix_chkpwd` from `$PATH`? That way it'd work both ways without modifications necessary.

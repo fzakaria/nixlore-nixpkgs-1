@@ -1,128 +1,154 @@
 From: "Carter Davis" <carterd1016@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] polymc-unwrapped: init at 7.0
-Date: Wed, 01 Jan 2025 10:01:15 +0000
-Message-ID: <369915.patch.36a57b4eb836@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] polymc: init at 7.0
+Date: Wed, 01 Jan 2025 10:01:16 +0000
+Message-ID: <369915.patch.c057d91dd697@nixpkgs.nixlore.dev>
 In-Reply-To: <369915@nixpkgs.nixlore.dev>
 References: <369915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915/commits/36a57b4eb83663ffe8d61723967dca9cfc7f31b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915/commits/c057d91dd697b1152b512ba2a2adbb4daa5f9b0f
 X-GitHub-Login: orvitpng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/polymc-unwrapped/package.nix | 103 +++++++++++++++++++
- 1 file changed, 103 insertions(+)
- create mode 100644 pkgs/by-name/po/polymc-unwrapped/package.nix
+ pkgs/by-name/po/polymc/package.nix | 129 +++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/po/polymc/package.nix
 
-diff --git a/pkgs/by-name/po/polymc-unwrapped/package.nix b/pkgs/by-name/po/polymc-unwrapped/package.nix
+diff --git a/pkgs/by-name/po/polymc/package.nix b/pkgs/by-name/po/polymc/package.nix
 new file mode 100644
-index 000000000000..6c980fe75ab8
+index 000000000000..2e3584259b1f
 --- /dev/null
-+++ b/pkgs/by-name/po/polymc-unwrapped/package.nix
-@@ -0,0 +1,103 @@
++++ b/pkgs/by-name/po/polymc/package.nix
+@@ -0,0 +1,129 @@
 +{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  cmark,
-+  extra-cmake-modules,
++  addDriverRunpath,
++  alsa-lib,
++  flite,
 +  gamemode,
-+  ghc_filesystem,
++  glfw3-minecraft,
++  jdk17,
++  jdk21,
 +  jdk8,
 +  kdePackages,
-+  ninja,
-+  nix-update-script,
-+  stripJavaArchivesHook,
-+  tomlplusplus,
-+  zlib,
++  lib,
++  libGL,
++  libX11,
++  libXcursor,
++  libXext,
++  libXrandr,
++  libXxf86vm,
++  libjack2,
++  libpulseaudio,
++  libusb1,
++  mangohud,
++  mesa-demos,
++  openal,
++  pciutils,
++  pipewire,
++  polymc-unwrapped,
++  stdenv,
++  symlinkJoin,
++  udev,
++  vulkan-loader,
++  wayland,
++  xrandr,
 +
-+  msaClientID ? null,
++  jdks ? [
++    jdk21
++    jdk17
++    jdk8
++  ],
 +  gamemodeSupport ? stdenv.hostPlatform.isLinux,
++  mangohudSupport ? stdenv.hostPlatform.isLinux,
++  additionalLibs ? [ ],
++  additionalPrograms ? [ ],
++  msaClientID ? null,
 +}:
-+
-+let
-+  libnbtplusplus = fetchFromGitHub {
-+    owner = "PolyMC";
-+    repo = "libnbtplusplus";
-+    rev = "2203af7eeb48c45398139b583615134efd8d407f";
-+    hash = "sha256-TvVOjkUobYJD9itQYueELJX3wmecvEdCbJ0FinW2mL4=";
-+  };
-+in
 +
 +assert lib.assertMsg (
 +  gamemodeSupport -> stdenv.hostPlatform.isLinux
 +) "gamemodeSupport is only available on Linux.";
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "polymc-unwrapped";
-+  version = "7.0";
++assert lib.assertMsg (
++  mangohudSupport -> stdenv.hostPlatform.isLinux
++) "mangohudSupport is only available on Linux.";
 +
-+  src = fetchFromGitHub {
-+    owner = "PolyMC";
-+    repo = "PolyMC";
-+    tag = finalAttrs.version;
-+    hash = "sha256-d6Npu21iC5JUhWOM2DMn7gtzOj/Oo+ZoB36birHxzyA=";
++let
++  polymc' = polymc-unwrapped.override {
++    inherit gamemodeSupport msaClientID;
 +  };
++  mangohud-lib = symlinkJoin {
++    name = "mangohud-lib";
++    paths = [ mangohud ];
++    postBuild = ''
++      mv $out/lib/mangohud/* $out/lib
++      rmdir $out/lib/mangohud
++    '';
++  };
++in
 +
-+  postUnpack = ''
-+    rm -rf source/libraries/libnbtplusplus
-+    ln -s ${libnbtplusplus} source/libraries/libnbtplusplus
-+  '';
++symlinkJoin {
++  pname = "polymc";
++  inherit (polymc') version;
 +
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    extra-cmake-modules
-+    jdk8
-+    stripJavaArchivesHook
-+  ];
++  paths = [ polymc' ];
 +
-+  buildInputs = [
-+    cmark
-+    ghc_filesystem
-+    kdePackages.qtbase
-+    kdePackages.qtcharts
-+    kdePackages.quazip
-+    tomlplusplus
-+    zlib
-+  ] ++ lib.optional gamemodeSupport gamemode;
++  nativeBuildInputs = [ kdePackages.wrapQtAppsHook ];
 +
-+  hardeningEnable = lib.optionals stdenv.hostPlatform.isLinux [ "pie" ];
++  buildInputs =
++    [ kdePackages.qtbase ]
++    ++ lib.optional (
++      lib.versionAtLeast kdePackages.qtbase.version "6" && stdenv.hostPlatform.isLinux
++    ) kdePackages.qtwayland;
 +
-+  cmakeFlags =
++  postBuild = "wrapQtAppsHook";
++
++  qtWrapperArgs =
++    let
++      runtimeLibs =
++        [
++          (lib.getLib stdenv.cc.cc)
++          glfw3-minecraft
++          openal
++          libpulseaudio
++          alsa-lib
++          libjack2
++          pipewire
++
++          # glfw
++          libGL
++          libX11
++          libXcursor
++          libXext
++          libXrandr
++          libXxf86vm
++
++          udev # oshi
++
++          vulkan-loader # VulkanMod's lwjgl
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isLinux [
++          flite
++          libusb1
++        ]
++        ++ lib.optional gamemodeSupport gamemode.lib
++        ++ lib.optional mangohudSupport mangohud-lib
++        ++ additionalLibs;
++
++      runtimePrograms = [
++        xrandr
++        mesa-demos # glxinfo
++        pciutils # lspci
++      ] ++ additionalPrograms;
++    in
 +    [
-+      (lib.cmakeFeature "Launcher_BUILD_PLATFORM" "nixpkgs")
-+      (lib.cmakeFeature "Launcher_QT_VERSION_MAJOR" (lib.versions.major kdePackages.qtbase.version))
-+    ]
-+    ++ lib.optionals (msaClientID != null) [
-+      (lib.cmakeFeature "Launcher_MSA_CLIENT_ID" (toString msaClientID))
++      "--set LD_LIBRARY_PATH ${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}"
++      "--prefix POLYMC_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}"
++      "--prefix PATH : ${lib.makeBinPath runtimePrograms}"
 +    ];
 +
-+  doCheck = true;
-+
-+  dontWrapQtApps = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    homepage = "https://polymc.org/";
-+    downloadPage = "https://polymc.org/download/";
-+    changelog = "https://github.com/PolyMC/PolyMC/releases/tag/${finalAttrs.version}";
-+    description = "A free, open source launcher for Minecraft";
-+    longDescription = ''
-+      Allows you to have multiple, separate instances of Minecraft (each with
-+      their own mods, texture packs, saves, etc) and helps you manage them and
-+      their associated options with a simple interface.
-+    '';
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "polymc";
-+    maintainers = [ lib.maintainers.orvitpng ];
-+  };
-+})
++  inherit (polymc') meta;
++}

@@ -1,41 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: pin ollama at 0.3.3
-Date: Wed, 01 Jan 2025 16:56:48 +0000
-Message-ID: <370002.patch.08ee1fe844ef@nixpkgs.nixlore.dev>
-In-Reply-To: <370002@nixpkgs.nixlore.dev>
-References: <370002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: update prometheus-client-mmap gem to fix aarch64
+Date: Wed, 01 Jan 2025 16:57:25 +0000
+Message-ID: <369636.rc1900431807@nixpkgs.nixlore.dev>
+In-Reply-To: <369636.patch.34a0c1438c6e@nixpkgs.nixlore.dev>
+References: <369636@nixpkgs.nixlore.dev> <369636.patch.34a0c1438c6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370002/commits/08ee1fe844ef2f48d04931229c4925d62f37db18
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369636#discussion_r1900431807
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last version before pydantic 2.0 dependency was added.
----
- pkgs/servers/home-assistant/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -322,8 +322,11 @@ in
+>          '';
+>        };
+>        hash = if lib.versionAtLeast attrs.version "1.1.1"
+> -        then "sha256-RsN5XWX7Mj2ORccM0eczY+44WXsbXNTnJVcCMvnOATk="
+> -        else "sha256-XuQZPbFWqPHlrJvllkvLl1FjKeoAUbi8oKDrS2rY1KM=";
+> +        then "sha256-pNzW2fQZDcuqu8apv3GU7lUC/H1cX5WRifBBQlbE8+s="
+> +        else
+> +          if lib.versionAtLeast attrs.version "1.1.1"
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index c49ceef951eb..f8b3d3f88bfd 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -122,6 +122,17 @@ let
-         ];
-       });
- 
-+      ollama = super.ollama.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.3.3";
-+        src = fetchFromGitHub {
-+          owner = "ollama";
-+          repo = "ollama-python";
-+          tag = "v${version}";
-+          hash = "sha256-27OJwPvHBxCdaiHk8EQ2s1OeBzgsrzp1MjgKHNgvz+A=";
-+        };
-+        dependencies = with self; [ httpx ];
-+      });
-+
-       openhomedevice = super.openhomedevice.overridePythonAttrs (oldAttrs: rec {
-         version = "2.2";
-         src = fetchFromGitHub {
+Huh? Does this make sense? This `then` block is never reached.

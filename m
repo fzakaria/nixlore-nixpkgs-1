@@ -1,30 +1,125 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.libtorch-ffi: Fix the link to libtorch
-Date: Wed, 01 Jan 2025 17:57:35 +0000
-Message-ID: <367998.rc1900439213@nixpkgs.nixlore.dev>
-In-Reply-To: <367998.rc1897431500@nixpkgs.nixlore.dev>
-References: <367998@nixpkgs.nixlore.dev> <367998.rc1897431500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20241122 -> 20241222
+Date: Wed, 01 Jan 2025 18:09:15 +0000
+Message-ID: <367906.c2567098747@nixpkgs.nixlore.dev>
+In-Reply-To: <367906@nixpkgs.nixlore.dev>
+References: <367906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367998#discussion_r1900439213
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367906#issuecomment-2567098747
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -144090,275 +144090,89 @@ self: {
-> [...]
-> +     }) ({
-> +       c10 = pkgs.libtorch-bin;
-> +       torch_cpu = pkgs.libtorch-bin;
-> +       torch = pkgs.libtorch-bin;
-> +     } // lib.optionalAttrs (pkgs.config.cudaSupport) {
-> +       torch_cuda = pkgs.libtorch-bin;
-> +     });
-> +
+## `nixpkgs-review` result
 
-> AFAIK python3Packages.torch uses pre-cxx11 ABI. It needs the extra option for compiling and linking.
-So it uses the libtorch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Huh. I wonder if we should introduce another attribute for cxx11-abi source-built torch, or just make cxx11-abi the default. "There are no stupid questions", but: could the latter cause symbol collisions with other native extensions? The new attribute, otoh, could be named `libtorch` to contrast it with `libtorch-bin`. We definitely should do one of the two, but not in this PR
+Command: `nixpkgs-review pr 367906`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- kicad-testing
+- kicad-unstable
+- tebreak
+- tebreak.dist
+
+  :white_check_mark: 24 packages built:
+
+- adapta-gtk-theme
+- bash-preexec
+- bats
+- devmode
+- image_optim
+- jpeg-archive
+- kicad
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- last
+- locate-dominating-file
+- packcc
+- parallel
+- parallel-full
+- parallel-full.doc
+- parallel-full.man
+- parallel.doc
+- parallel.man
+- plata-theme
+- profile-cleaner
+- sonic-pi
+- wikiman
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- kicad
+- kicad-testing
+- kicad-unstable
+
+  :x: 5 packages failed to build:
+
+- devmode
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+
+  :white_check_mark: 15 packages built:
+
+- bash-preexec
+- bats
+- image_optim
+- jpeg-archive
+- last
+- locate-dominating-file
+- packcc
+- parallel
+- parallel-full
+- parallel-full.doc
+- parallel-full.man
+- parallel.doc
+- parallel.man
+- profile-cleaner
+- wikiman
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- kicad
+- kicad-testing
+- kicad-unstable
+
+  :x: 4 packages failed to build:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+
+  :white_check_mark: 15 packages built:
+
+- bash-preexec
+- bats
+- devmode
+- image_optim
+- jpeg-archive
+- locate-dominating-file
+- packcc
+- parallel
+- parallel-full
+- parallel-full.doc
+- parallel-full.man
+- parallel.doc
+- parallel.man
+- profile-cleaner
+- wikiman

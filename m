@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.linode-api: 5.22.0 -> 5.25.0
-Date: Wed, 01 Jan 2025 02:09:25 +0000
-Message-ID: <362748.merged.1735697365@nixpkgs.nixlore.dev>
-In-Reply-To: <362748@nixpkgs.nixlore.dev>
-References: <362748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mkdocs-git-authors-plugin: 0.9.0 -> 0.9.2
+Date: Wed, 01 Jan 2025 02:10:04 +0000
+Message-ID: <362702.c2566805945@nixpkgs.nixlore.dev>
+In-Reply-To: <362702@nixpkgs.nixlore.dev>
+References: <362702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362702#issuecomment-2566805945
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 660115a9090e37277d41f95fa61497795ac64f8e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362702`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mkdocs-git-authors-plugin
+- python312Packages.mkdocs-git-authors-plugin.dist
+- python313Packages.mkdocs-git-authors-plugin
+- python313Packages.mkdocs-git-authors-plugin.dist

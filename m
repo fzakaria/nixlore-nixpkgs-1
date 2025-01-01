@@ -1,32 +1,15 @@
-From: "Lin Jian" <me@linj.tech>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/kmonad: use lib.getExe
-Date: Wed, 01 Jan 2025 17:53:41 +0000
-Message-ID: <370010.patch.058a665d0c4e@nixpkgs.nixlore.dev>
-In-Reply-To: <370010@nixpkgs.nixlore.dev>
-References: <370010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flint3: 3.0.1 -> 3.1.2, import C99 compliance patch
+Date: Wed, 01 Jan 2025 17:54:23 +0000
+Message-ID: <369978.c2567094593@nixpkgs.nixlore.dev>
+In-Reply-To: <369978@nixpkgs.nixlore.dev>
+References: <369978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370010/commits/058a665d0c4e688b6d14171a110c0601432e5cee
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369978#issuecomment-2567094593
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8463300edfea65e290d17babd35ab50ab2c06a41)
----
- nixos/modules/services/hardware/kmonad.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/hardware/kmonad.nix b/nixos/modules/services/hardware/kmonad.nix
-index cea9aafb377f..db526eb506b8 100644
---- a/nixos/modules/services/hardware/kmonad.nix
-+++ b/nixos/modules/services/hardware/kmonad.nix
-@@ -96,7 +96,7 @@ let
-     pkgs.writeTextFile {
-       name = "${mkName keyboard.name}.kbd";
-       text = lib.optionalString keyboard.defcfg.enable (defcfg + "\n") + keyboard.config;
--      checkPhase = "${cfg.package}/bin/kmonad -d $out";
-+      checkPhase = "${lib.getExe cfg.package} -d $out";
-     };
- 
-   # Build a systemd path config that starts the service below when a
+I'm going to merge this soon to fix the Linux build, then. Feel free to tag me on Darwin follow-ups if you find the time to continue investigating. Thanks!

@@ -1,130 +1,45 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wallpaper-compat-hook: init
-Date: Wed, 01 Jan 2025 05:09:32 +0000
-Message-ID: <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cosmic-wallpapers: use wallpaper-compat-hook
+Date: Wed, 01 Jan 2025 05:09:33 +0000
+Message-ID: <369862.patch.0d459797b78c@nixpkgs.nixlore.dev>
 In-Reply-To: <369862@nixpkgs.nixlore.dev>
 References: <369862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369862/commits/e010d76621e01bb1fc1d53231ebcf5901f55fdac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369862/commits/0d459797b78c4af0da20908e327ebb5f0462a833
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wa/wallpaper-compat-hook/package.nix      | 21 +++++
- .../wa/wallpaper-compat-hook/setup-hook.sh    | 76 +++++++++++++++++++
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/by-name/wa/wallpaper-compat-hook/package.nix
- create mode 100644 pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
+ pkgs/by-name/co/cosmic-wallpapers/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wallpaper-compat-hook/package.nix b/pkgs/by-name/wa/wallpaper-compat-hook/package.nix
-new file mode 100644
-index 000000000000..a6a0bdca80f3
---- /dev/null
-+++ b/pkgs/by-name/wa/wallpaper-compat-hook/package.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  makeSetupHook,
-+  imagemagick,
-+  libsForQt5,
-+}:
-+
-+makeSetupHook {
-+  name = "wallpaper-compat-hook";
-+
-+  propagatedBuildInputs = [
-+    imagemagick
-+    libsForQt5.kcoreaddons
-+  ];
-+
-+  meta = {
-+    description = "Setup hook for ensuring wallpaper compatibility between desktop environments";
-+    maintainers = with lib.maintainers; [ pandapip1 ];
-+    platforms = lib.platforms.all;
-+  };
-+} ./setup-hook.sh
-diff --git a/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh b/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
-new file mode 100644
-index 000000000000..c1d92085c749
---- /dev/null
-+++ b/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
-@@ -0,0 +1,76 @@
-+wallpaperCompatHook() {
-+  echo "Running wallpaperCompatHook"
-+
-+  local backgrounds_dir="$out/share/backgrounds"
-+  local wallpapers_dir="$out/share/wallpapers"
-+
-+  # Default name, if there isn't already one that we can use
-+  local default_wallpaper_name=$(echo "$pname" | sed 's/wallpapers\?//i' | sed 's/^-//' | sed 's/-$//')
-+  # Detect if there is an existing directory in $backgrounds_dir that we can co-opt. If there are multiple, keep the default name.
-+  local existing_wallpaper_dirs=($(find "$backgrounds_dir" -mindepth 1 -maxdepth 1 -type d))
-+  if [[ ${#existing_wallpaper_dirs[@]} -eq 1 ]]; then
-+    default_wallpaper_name=$(basename "${existing_wallpaper_dirs[0]}")
-+  fi
-+  echo "wallpaperCompatHook: default_wallpaper_name=$default_wallpaper_name"
-+
-+  local added_wallpapers=()
-+
-+  for dir in "$backgrounds_dir"/*/; do
-+    local wallpaper_name=$(basename "$dir")
-+
-+    for image_file in "$dir"/*; do
-+      local image=$(basename "$image_file")
-+      local image_no_ext="${image%.*}"
-+      local image_ext="${image##*.}"
-+
-+      # Search wallpapers_dir for same image. If not found, create a wallpaper called $wallpaper_name-$image (without extension)
-+      if [[ ! -f "$wallpapers_dir/$wallpaper_name/contents/images/$image" ]]; then
-+        echo "wallpaperCompatHook: Creating wallpaper $wallpaper_name-$image"
-+        mkdir -p "$wallpapers_dir/$wallpaper_name-$image_no_ext/contents/images"
-+        ln -s "$image_file" "$wallpapers_dir/$wallpaper_name-$image_no_ext/contents/images/$(identify -format "%wx%h" "$image_file").$image_ext"
-+        added_wallpapers+=($(basename "$wallpapers_dir/$wallpaper_name-$image_no_ext"))
-+        cat >> $wallpapers_dir/$wallpaper_name-$image_no_ext/metadata.desktop <<_EOF
-+[Desktop Entry]
-+Name=$image_no_ext
-+X-KDE-PluginInfo-Name=$wallpaper_name-$image_no_ext
-+_EOF
-+        cat >> $wallpapers_dir/$wallpaper_name-$image_no_ext/metadata.json <<_EOF
-+{
-+  "KPlugin": {
-+    "Id": "$wallpaper_name-$image_no_ext",
-+    "Name": "$image_no_ext",
-+  }
-+}
-+_EOF
-+      fi
-+    done
-+  done
-+
-+  for wallpaper_dir in "$wallpapers_dir"/*/; do
-+    wallpaper_name=$(basename "$wallpaper_dir")
-+    # If we added it ourselves, skip
-+    if [[ " ${added_wallpapers[@]} " =~ "$wallpaper_name" ]]; then
-+      echo "wallpaperCompatHook: Skipping $wallpaper_name as it was added by us"
-+      continue
-+    fi
-+    # Else, create a symlink to the wallpaper in backgrounds_dir
-+    echo "wallpaperCompatHook: Creating background $wallpaper_name with default directory $default_wallpaper_name"
-+    local best_image=$(find "$wallpaper_dir/contents/images" -type f -name '*.jpg' -o -name '*.png' -o -name '*.jpeg' -o -name '*.svg' -o -name '*.webp' | xargs identify -format "%w %h %i\n" | awk '{print $1/$2, $1, $2, $3}' | sort -n | tail -n 1 | cut -d' ' -f4)
-+    echo "wallpaperCompatHook: Best image for $wallpaper_name is $best_image with resolution $(identify -format "%wx%h" "$best_image")"
-+    mkdir -p "$backgrounds_dir/$default_wallpaper_name"
-+    ln -s "$best_image" "$backgrounds_dir/$default_wallpaper_name/$(basename "$best_image")"
-+    echo "wallpaperCompatHook: Created symlink $backgrounds_dir/$default_wallpaper_name/$(basename "$best_image") -> $best_image"
-+  done
-+
-+  # Run desktoptojson on every $wallpapers_dir/*/metadata.desktop that doesn't have a corresponding .json file
-+  for metadata_file in "$wallpapers_dir"/*/metadata.desktop; do
-+    local wallpaper_name=$(basename "$(dirname "$metadata_file")")
-+    local json_file="$wallpapers_dir/$wallpaper_name/metadata.json"
-+    if [[ ! -f "$json_file" ]]; then
-+      echo "wallpaperCompatHook: Running desktoptojson on $metadata_file"
-+      desktoptojson --input "$metadata_file" --output "$json_file"
-+    fi
-+  done
-+}
-+
-+fixupOutputHooks+=('wallpaperCompatHook')
+diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+index 26c64b5f5738..339760e59432 100644
+--- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
++++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
+-  fetchpatch,
++  wallpaper-compat-hook,
+   nix-update-script,
+ }:
+ 
+@@ -19,12 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-Exrps3DicL/G/g0kbSsCvoFhiJn1k3v8I09GhW7EwNM=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/pop-os/cosmic-wallpapers/pull/2/commits/4d17ebe69335f8ffa80fd1c48baa7f3d3efa4dbe.patch";
+-      hash = "sha256-4QRtX5dbN6C/ZKU3pvV7mTT7EDrMWvRCFB4004RMylM=";
+-    })
+-  ];
++  nativeBuildInputs = [ wallpaper-compat-hook ];
+ 
+   makeFlags = [ "prefix=$(out)" ];
+ 

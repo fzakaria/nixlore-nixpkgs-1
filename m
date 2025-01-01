@@ -1,49 +1,29 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gimpPlugins.gimplensfun: fix clang build
-Date: Wed, 01 Jan 2025 01:15:39 +0000
-Message-ID: <369822.patch.517eb6898aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <369822@nixpkgs.nixlore.dev>
-References: <369822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [python] fix 3.13 support for pylsp and dev tools
+Date: Wed, 01 Jan 2025 01:17:10 +0000
+Message-ID: <369668.rc1900303678@nixpkgs.nixlore.dev>
+In-Reply-To: <369668.patch.3e51ea925301@nixpkgs.nixlore.dev>
+References: <369668@nixpkgs.nixlore.dev> <369668.patch.3e51ea925301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369822/commits/517eb6898aaad862174349c4ca8119997456cfaa
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369668#discussion_r1900303678
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gimp/plugins/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
+> @@ -127,9 +128,14 @@ buildPythonPackage rec {
+> [...]
+> -  '';
+> +  preCheck =
+> +    ''
+> +      export HOME=$(mktemp -d);
+> +    ''
+> +    # https://github.com/python-lsp/python-lsp-server/issues/605
+> +    + lib.optionalString (pythonAtLeast "3.13") ''
+> +      substituteInPlace test/conftest.py --replace logging.DEBUG logging.INFO
 
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index 258f53977937..b237c5f1bcf1 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -306,10 +306,14 @@ lib.makeScope pkgs.newScope (
-         sha256 = "1jj3n7spkjc63aipwdqsvq9gi07w13bb1v8iqzvxwzld2kxa3c8w";
-       };
- 
--      buildInputs = with pkgs; [
--        lensfun
--        gexiv2
--      ];
-+      buildInputs = (
-+        with pkgs;
-+        [
-+          lensfun
-+          gexiv2
-+        ]
-+        ++ lib.optional stdenv.cc.isClang llvmPackages.openmp
-+      );
- 
-       installPhase = "
-       installPlugin gimp-lensfun
-@@ -322,7 +326,6 @@ lib.makeScope pkgs.newScope (
- 
-         license = lib.licenses.gpl3Plus;
-         maintainers = [ ];
--        platforms = lib.platforms.gnu ++ lib.platforms.linux;
-       };
-     };
- 
+```suggestion
+      substituteInPlace test/conftest.py --replace-fail logging.DEBUG logging.INFO
+```

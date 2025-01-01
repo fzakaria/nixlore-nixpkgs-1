@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.raylib: init at 1.4.0
-Date: Wed, 01 Jan 2025 14:29:14 +0000
-Message-ID: <368926.merged.1735741754@nixpkgs.nixlore.dev>
-In-Reply-To: <368926@nixpkgs.nixlore.dev>
-References: <368926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-leap: Backport fix for crash on qt6.8
+Date: Wed, 01 Jan 2025 14:32:11 +0000
+Message-ID: <368841.r2526875808@nixpkgs.nixlore.dev>
+In-Reply-To: <368841@nixpkgs.nixlore.dev>
+References: <368841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368926
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368841#pullrequestreview-2526875808
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cba4de366a2f936225691e0b85c5832749f24a09.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

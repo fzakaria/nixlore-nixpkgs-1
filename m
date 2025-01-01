@@ -1,15 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] ghostty: init at 1.0.1
-Date: Wed, 01 Jan 2025 08:37:56 +0000
-Message-ID: <369046.merged.1735720676@nixpkgs.nixlore.dev>
-In-Reply-To: <369046@nixpkgs.nixlore.dev>
-References: <369046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] elf2uf2-rs: 2.0.0 -> 2.1.1
+Date: Wed, 01 Jan 2025 11:17:09 +0000
+Message-ID: <368805.rc1900375999@nixpkgs.nixlore.dev>
+In-Reply-To: <368805.patch.963ab09401a2@nixpkgs.nixlore.dev>
+References: <368805@nixpkgs.nixlore.dev> <368805.patch.963ab09401a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369046
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368805#discussion_r1900375999
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5a251dd319d398abe52c1e949cf26bac84c56caa.
+> diff --git a/pkgs/by-name/el/elf2uf2-rs/package.nix b/pkgs/by-name/el/elf2uf2-rs/package.nix
+> @@ -1,33 +1,38 @@
+> [...]
+> +  fetchCrate,
+> +  pkg-config,
+> +  udev,
+> +}:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "elf2uf2-rs";
+>    version = "2.0.0";
+
+```suggestion
+  version = "2.1.1";
+```
+Everything else LGTM

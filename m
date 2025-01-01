@@ -1,28 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyperf: 2.7.0 -> 2.8.1
-Date: Wed, 01 Jan 2025 02:57:55 +0000
-Message-ID: <362364.rc1900312212@nixpkgs.nixlore.dev>
-In-Reply-To: <362364.patch.4d5a570267de@nixpkgs.nixlore.dev>
-References: <362364@nixpkgs.nixlore.dev> <362364.patch.4d5a570267de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.simplemma: 1.1.1 -> 1.1.2
+Date: Wed, 01 Jan 2025 03:07:37 +0000
+Message-ID: <362492.c2566821701@nixpkgs.nixlore.dev>
+In-Reply-To: <362492@nixpkgs.nixlore.dev>
+References: <362492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362364#discussion_r1900312212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362492#issuecomment-2566821701
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyperf/default.nix b/pkgs/development/python-modules/pyperf/default.nix
-> @@ -10,14 +10,14 @@
->  
->  buildPythonPackage rec {
->    pname = "pyperf";
-> -  version = "2.7.0";
-> +  version = "2.8.1";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+## `nixpkgs-review` result
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362492`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.simplemma
+- python312Packages.simplemma.dist
+- python313Packages.simplemma
+- python313Packages.simplemma.dist

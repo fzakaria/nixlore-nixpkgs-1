@@ -1,45 +1,73 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.visualjj.visualjj: switch to VSCode marketplace
-Date: Wed, 01 Jan 2025 21:44:25 +0000
-Message-ID: <370049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.visualjj.visualjj: switch to VSCode marketplace
+Date: Wed, 01 Jan 2025 21:44:26 +0000
+Message-ID: <370049.patch.0b22020d8841@nixpkgs.nixlore.dev>
+In-Reply-To: <370049@nixpkgs.nixlore.dev>
+References: <370049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370049/commits/0b22020d8841d3b2e342567bdabfb6c5575edfa1
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../extensions/visualjj.visualjj/default.nix  | 38 +------------------
+ 1 file changed, 2 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370049
-base-commit: ba75e22f72d62fea63d0815757d57da856c2aa9e
+diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
+index 9d2dd8d9ba28..2950e7ab0006 100644
+--- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
+@@ -1,48 +1,14 @@
+ {
+   lib,
+-  stdenv,
+   vscode-utils,
+-  fetchurl,
+ }:
+ 
+-let
+-  version = "0.13.4";
+-
+-  sources = {
+-    "x86_64-linux" = {
+-      arch = "linux-x64";
+-      url = "https://download.visualjj.com/visualjj-linux-x64-${version}.vsix";
+-      hash = "sha256-q9ubYkhrV28sB9CV1dyBEIFEkTrkGHRXdz5+4xjeVzI=";
+-    };
+-    "x86_64-darwin" = {
+-      arch = "darwin-x64";
+-      url = "https://download.visualjj.com/visualjj-darwin-x64-${version}.vsix";
+-      hash = "sha256-vV5u1QBICz3GIYRgH9UWM38a8YXtvW0u8r7c1SaKwxM=";
+-    };
+-    "aarch64-linux" = {
+-      arch = "linux-arm64";
+-      url = "https://download.visualjj.com/visualjj-linux-arm64-${version}.vsix";
+-      hash = "sha256-fgT4brIhHI6gNCcsbHpz+v4/diyox2VoFlvCnhPIbPM=";
+-    };
+-    "aarch64-darwin" = {
+-      arch = "darwin-arm64";
+-      url = "https://download.visualjj.com/visualjj-darwin-arm64-${version}.vsix";
+-      hash = "sha256-/uuLRkEY430R5RS7B6972iginpA3pWpApjI6RUTxcHM=";
+-    };
+-  };
+-in
+ vscode-utils.buildVscodeMarketplaceExtension {
+-  vsix = fetchurl {
+-    url = sources.${stdenv.hostPlatform.system}.url;
+-    hash = sources.${stdenv.hostPlatform.system}.hash;
+-    name = "visualjj-visualjj-${version}.zip";
+-  };
+-
+   mktplcRef = {
+-    inherit version;
+     name = "visualjj";
+     publisher = "visualjj";
+-    arch = sources.${stdenv.hostPlatform.system}.arch;
++    version = "0.13.4";
++    hash = "sha256-/uuLRkEY430R5RS7B6972iginpA3pWpApjI6RUTxcHM=";
+   };
+ 
+   meta = {

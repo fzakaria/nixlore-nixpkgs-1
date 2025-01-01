@@ -1,140 +1,175 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wxsqlite3: use new apple sdk pattern
-Date: Wed, 01 Jan 2025 15:42:37 +0000
-Message-ID: <369985.patch.df747b08648d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wxsqliteplus: 0.3.6 -> 0.4.0
+Date: Wed, 01 Jan 2025 15:42:38 +0000
+Message-ID: <369985.patch.cc1db9a63829@nixpkgs.nixlore.dev>
 In-Reply-To: <369985@nixpkgs.nixlore.dev>
 References: <369985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369985/commits/df747b08648dc96d5fc2845f41a84ef63422a427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369985/commits/cc1db9a638298517b7e844907b6b90583a7620d5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wx/wxsqlite3/package.nix         | 40 +++++++++++++++
- .../libraries/wxsqlite3/default.nix           | 49 -------------------
- pkgs/top-level/all-packages.nix               |  6 ---
- 3 files changed, 40 insertions(+), 55 deletions(-)
- create mode 100644 pkgs/by-name/wx/wxsqlite3/package.nix
- delete mode 100644 pkgs/development/libraries/wxsqlite3/default.nix
+ pkgs/by-name/wx/wxsqliteplus/package.nix      | 58 ++++++++++++++++
+ .../libraries/wxsqliteplus/default.nix        | 66 -------------------
+ pkgs/top-level/all-packages.nix               |  6 --
+ 3 files changed, 58 insertions(+), 72 deletions(-)
+ create mode 100644 pkgs/by-name/wx/wxsqliteplus/package.nix
+ delete mode 100644 pkgs/development/libraries/wxsqliteplus/default.nix
 
-diff --git a/pkgs/by-name/wx/wxsqlite3/package.nix b/pkgs/by-name/wx/wxsqlite3/package.nix
+diff --git a/pkgs/by-name/wx/wxsqliteplus/package.nix b/pkgs/by-name/wx/wxsqliteplus/package.nix
 new file mode 100644
-index 000000000000..c88d1b68cab4
+index 000000000000..8a64e7fec2b8
 --- /dev/null
-+++ b/pkgs/by-name/wx/wxsqlite3/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/wx/wxsqliteplus/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  autoreconfHook,
++  cmake,
++  pkg-config,
++  makeWrapper,
 +  wxGTK32,
++  wxsqlite3,
 +  sqlite,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "wxsqlite3";
-+  version = "4.10.0";
++  pname = "wxsqliteplus";
++  version = "0.4.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "utelle";
-+    repo = "wxsqlite3";
++    owner = "guanlisheng";
++    repo = "wxsqliteplus";
 +    rev = "v${version}";
-+    hash = "sha256-1U8UF5FYKoigOLDMq1/nlchAdb8NeJhC6JluFDWNQ2M=";
++    hash = "sha256-gyH1Wlmg9xQy7xm7rhKZa7BFTFFN4JQHp3CHmzMkVOg=";
 +  };
 +
 +  nativeBuildInputs = [
-+    autoreconfHook
++    cmake
++    pkg-config
++    makeWrapper
 +  ];
 +
 +  buildInputs = [
-+    sqlite
 +    wxGTK32
++    wxsqlite3
++    sqlite
 +  ];
 +
++  cmakeFlags = [
++    "-DWXSQLITE3_HAVE_CODEC=1"
++  ];
++
++  installPhase =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p $out/{Applications,bin}
++      mv wxSQLitePlus.app $out/Applications
++      makeWrapper $out/{Applications/wxSQLitePlus.app/Contents/MacOS,bin}/wxSQLitePlus
++    ''
++    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++      install -Dm755 wxSQLitePlus $out/bin/wxSQLitePlus
++    '';
++
 +  meta = with lib; {
-+    homepage = "https://utelle.github.io/wxsqlite3/";
-+    description = "C++ wrapper around the public domain SQLite 3.x for wxWidgets";
-+    platforms = platforms.unix;
++    description = "Simple SQLite database browser built with wxWidgets";
++    mainProgram = "wxSQLitePlus";
++    homepage = "https://github.com/guanlisheng/wxsqliteplus";
++    license = licenses.gpl3Plus;
 +    maintainers = [ ];
-+    license = with licenses; [
-+      lgpl3Plus
-+      gpl3Plus
-+    ];
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
+diff --git a/pkgs/development/libraries/wxsqliteplus/default.nix b/pkgs/development/libraries/wxsqliteplus/default.nix
 deleted file mode 100644
-index c92c1113a1b2..000000000000
---- a/pkgs/development/libraries/wxsqlite3/default.nix
+index 4b02de59fadb..000000000000
+--- a/pkgs/development/libraries/wxsqliteplus/default.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
+@@ -1,66 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  autoreconfHook,
 -  wxGTK,
+-  wxsqlite3,
 -  sqlite,
 -  Cocoa,
 -  setfile,
--  rez,
--  derez,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "wxsqlite3";
--  version = "4.10.0";
+-  pname = "wxsqliteplus";
+-  version = "0.3.6";
 -
 -  src = fetchFromGitHub {
--    owner = "utelle";
--    repo = "wxsqlite3";
+-    owner = "guanlisheng";
+-    repo = "wxsqliteplus";
 -    rev = "v${version}";
--    hash = "sha256-1U8UF5FYKoigOLDMq1/nlchAdb8NeJhC6JluFDWNQ2M=";
+-    sha256 = "0mgfq813pli56mar7pdxlhwjf5k10j196rs3jd0nc8b6dkzkzlnf";
 -  };
 -
--  nativeBuildInputs = [ autoreconfHook ];
+-  postPatch = ''
+-    sed -i '/WX_CLEAR_ARRAY/s/$/;/' src/{createtable,sqlite3table}.cpp
+-  '';
 -
--  buildInputs =
+-  buildInputs = [
+-    wxGTK
+-    wxsqlite3
+-    sqlite
+-  ] ++ lib.optional stdenv.hostPlatform.isDarwin Cocoa;
+-
+-  makeFlags =
 -    [
--      sqlite
--      wxGTK
+-      "LDFLAGS=-L${wxsqlite3}/lib"
 -    ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
--      Cocoa
--      setfile
--      rez
--      derez
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "SETFILE=${setfile}/bin/SetFile"
 -    ];
+-
+-  preBuild = ''
+-    sed -i -e 's|all: $(LIBPREFIX)wxsqlite$(LIBEXT)|all: |g' Makefile
+-    sed -i -e 's|wxsqliteplus$(EXEEXT): $(WXSQLITEPLUS_OBJECTS) $(LIBPREFIX)wxsqlite$(LIBEXT)|wxsqliteplus$(EXEEXT):  $(WXSQLITEPLUS_OBJECTS) |g' Makefile
+-    sed -i -e 's|-lwxsqlite |-lwxcode_${
+-      if stdenv.hostPlatform.isDarwin then "osx_cocoau_wxsqlite3-3.2.0" else "gtk3u_wxsqlite3-3.2"
+-    } |g' Makefile
+-  '';
+-
+-  installPhase =
+-    ''
+-      install -D ${lib.optionalString stdenv.hostPlatform.isDarwin "wxsqliteplus.app/Contents/MacOS/"}wxsqliteplus $out/bin/wxsqliteplus
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      mkdir -p $out/Applications
+-      mv wxsqliteplus.app $out/Applications/
+-    '';
 -
 -  meta = with lib; {
--    homepage = "https://utelle.github.io/wxsqlite3/";
--    description = "C++ wrapper around the public domain SQLite 3.x for wxWidgets";
--    platforms = platforms.unix;
+-    description = "Simple SQLite database browser built with wxWidgets";
+-    mainProgram = "wxsqliteplus";
+-    homepage = "https://github.com/guanlisheng/wxsqliteplus";
+-    license = licenses.gpl3Plus;
 -    maintainers = [ ];
--    license = with licenses; [
--      lgpl3Plus
--      gpl3Plus
--    ];
+-    platforms = platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70ef2c82c1c6..07c3224f3b03 100644
+index 07c3224f3b03..147cb5007b5d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -18234,12 +18234,6 @@ with pkgs;
      openssl = openssl_1_1;
    };
  
--  wxsqlite3 = callPackage ../development/libraries/wxsqlite3 {
+-  wxsqliteplus = callPackage ../development/libraries/wxsqliteplus {
 -    wxGTK = wxGTK32;
 -    inherit (darwin.apple_sdk.frameworks) Cocoa;
--    inherit (darwin.stubs) setfile rez derez;
+-    inherit (darwin.stubs) setfile;
 -  };
 -
-   wxsqliteplus = callPackage ../development/libraries/wxsqliteplus {
-     wxGTK = wxGTK32;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   xhyve = callPackage ../applications/virtualization/xhyve {
+     inherit (darwin.apple_sdk.frameworks) Hypervisor vmnet;
+     inherit (darwin.apple_sdk.libs) xpc;

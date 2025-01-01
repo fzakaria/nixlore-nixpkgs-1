@@ -1,34 +1,67 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] workflows/eval: evaluate all systems to completion on failure
-Date: Wed, 01 Jan 2025 09:50:05 +0000
-Message-ID: <369914.patch.bf9c1332ee20@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] build(deps): bump actions/create-github-app-token from 1.11.0 to 1.11.1
+Date: Wed, 01 Jan 2025 09:50:06 +0000
+Message-ID: <369914.patch.fc3d9f32e24e@nixpkgs.nixlore.dev>
 In-Reply-To: <369914@nixpkgs.nixlore.dev>
 References: <369914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/bf9c1332ee20c5fd5cf3d25aa84f5d6fd738069d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914/commits/fc3d9f32e24ec17ac59b7b8c95c29b40dcec4737
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing fast hides system-specific evaluation failures, because all of
-the currently 4 jobs appear as failed.
+Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 1.11.0 to 1.11.1.
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Commits](https://github.com/actions/create-github-app-token/compare/5d869da34e18e7287c1daad50e0b8ea0f506ce69...c1a285145b9d317df6ced56c09f525b5c2b6f755)
 
-(cherry picked from commit a9dbb26f48d0075ffb3b4aa776c7e9728c42ff55)
 ---
- .github/workflows/eval.yml | 1 +
- 1 file changed, 1 insertion(+)
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 97130b8be323..34f4d07d47cf 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -81,6 +81,7 @@ jobs:
-     runs-on: ubuntu-latest
-     needs: [ attrs, get-merge-commit ]
-     strategy:
-+      fail-fast: false
-       matrix:
-         system: ${{ fromJSON(needs.attrs.outputs.systems) }}
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit 4c4e9337fa950cb18002df187ad25d907d3894c0)
+---
+ .github/workflows/backport.yml      | 2 +-
+ .github/workflows/codeowners-v2.yml | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 159175ceb634..1e5a1a229d54 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -18,7 +18,7 @@ jobs:
      steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69 # v1.11.0
++      - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+         id: app-token
+         with:
+           app-id: ${{ vars.BACKPORT_APP_ID }}
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index 5cfeafa8489e..6329e1d9ea11 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -62,7 +62,7 @@ jobs:
+     - name: Build codeowners validator
+       run: nix-build base/ci -A codeownersValidator
+ 
+-    - uses: actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69 # v1.11.0
++    - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+       id: app-token
+       with:
+         app-id: ${{ vars.OWNER_RO_APP_ID }}
+@@ -94,7 +94,7 @@ jobs:
+     # This is intentional, because we need to request the review of owners as declared in the base branch.
+     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+ 
+-    - uses: actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69 # v1.11.0
++    - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+       id: app-token
+       with:
+         app-id: ${{ vars.OWNER_APP_ID }}

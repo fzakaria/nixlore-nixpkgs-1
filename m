@@ -1,21 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: firebase-tools
-Date: Wed, 01 Jan 2025 20:16:51 +0000
-Message-ID: <369813.c2567133323@nixpkgs.nixlore.dev>
-In-Reply-To: <369813@nixpkgs.nixlore.dev>
-References: <369813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ucc: CUDA fixups
+Date: Wed, 01 Jan 2025 20:22:29 +0000
+Message-ID: <369956.rc1900456075@nixpkgs.nixlore.dev>
+In-Reply-To: <369956.rc1900433130@nixpkgs.nixlore.dev>
+References: <369956@nixpkgs.nixlore.dev> <369956.rc1900433130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369813#issuecomment-2567133323
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#discussion_r1900456075
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triage notes:
-1. The build errors are coming from ancient versions of node-re2 and node-gyp, imported by a four year old `ajv`, see https://github.com/firebase/firebase-tools/blob/774d3f0580c8fa91c8e95378f79f28e60e1b867d/npm-shrinkwrap.json#L16C1-L17C1
-2. But `@angular-devkit/core` imports ajv@8.1.1
+> diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
+> @@ -1,28 +1,51 @@
+> [...]
+> +  effectiveStdenv = if enableCuda then cudaPackages.backendStdenv else inputs.stdenv;
+> +in
+> +effectiveStdenv.mkDerivation (finalAttrs: {
+> +  __structuredAttrs = true;
+> +  # TODO: The M4 file requires a unified CUDA installation and doesn't support splayed outputs:
+> +  # https://github.com/openucx/ucc/blob/0c0fc21559835044ab107199e334f7157d6a0d3d/config/m4/cuda.m4
+> +  # Enabling strictDeps will break the build when CUDA is enabled.
+> +  strictDeps = false;
 
-We should be able to patch the ajv dependency to be 8.1.1 without harm. Ideally this should happen upstream.
-
-P.S. See also https://github.com/firebase/firebase-tools/blob/774d3f0580c8fa91c8e95378f79f28e60e1b867d/firebase-vscode/webpack.common.js#L159-L165
+Good point! I need to reword it. 
+Something is going on I don’t fully understand with `strictDeps`. When it is disabled, `configurePhase` succeeds and when it is enabled, `configurePhase` fails.
+I believe it succeeds due to the non-separation of build/host dependencies, but need to find out whether that’s substantiated.

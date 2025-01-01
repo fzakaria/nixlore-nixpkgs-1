@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nping-rs: init at 0.2.0-beta.2
-Date: Wed, 01 Jan 2025 12:50:18 +0000
-Message-ID: <369943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nping-rs: init at 0.2.0-beta.2
+Date: Wed, 01 Jan 2025 12:50:19 +0000
+Message-ID: <369943.patch.a4bf8b2515b8@nixpkgs.nixlore.dev>
+In-Reply-To: <369943@nixpkgs.nixlore.dev>
+References: <369943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369943/commits/a4bf8b2515b8f5523d319b29abfe11802d67ae9e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,47 @@ Content-Transfer-Encoding: 8bit
 Ping tool with real-time bata and visualizations
 
 https://github.com/hanshuaikang/Nping
-
-Closes #369851
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/np/nping-rs/package.nix | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/np/nping-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369943
-base-commit: 831eb3618dd71835c60e2b7b72f1978cd7c32f60
+diff --git a/pkgs/by-name/np/nping-rs/package.nix b/pkgs/by-name/np/nping-rs/package.nix
+new file mode 100644
+index 000000000000..fa22cbb2e822
+--- /dev/null
++++ b/pkgs/by-name/np/nping-rs/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "nping-rs";
++  version = "0.2.0-beta.2";
++
++  src = fetchFromGitHub {
++    owner = "hanshuaikang";
++    repo = "Nping";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sXCADiwaKW1bi4lInRcMeOHDLo4ikLKk6ujATPL2OWU=";
++  };
++
++  cargoHash = "sha256-cUfEUK3VNvbd/JFsmY9mnhjLygHPTLn1CaBQe9F/X3U=";
++
++  postInstall = ''
++    # Avoid name clash
++    mv $out/bin/nping $out/bin/nping-rs
++  '';
++
++  meta = {
++    description = "Ping tool with real-time bata and visualizations";
++    homepage = "https://github.com/hanshuaikang/Nping";
++    changelog = "https://github.com/hanshuaikang/Nping/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "nping-rs";
++  };
++}

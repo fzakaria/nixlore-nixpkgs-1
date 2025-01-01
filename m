@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: generate shell completion
-Date: Wed, 01 Jan 2025 21:14:10 +0000
-Message-ID: <370033.merged.1735766050@nixpkgs.nixlore.dev>
-In-Reply-To: <370033@nixpkgs.nixlore.dev>
-References: <370033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/osquery: fix database_path + logger_path opts per systemd docs
+Date: Wed, 01 Jan 2025 21:15:04 +0000
+Message-ID: <370003.c2567148546@nixpkgs.nixlore.dev>
+In-Reply-To: <370003@nixpkgs.nixlore.dev>
+References: <370003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370033
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370003#issuecomment-2567148546
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ef77d2fdc332de284d997777d220f48ee95ee32.
+systemctl start doesn't throw an error but the service enters a failed state afterwards. I wonder if there's a different unit configuration that could be used to make systemd recognise the failure?

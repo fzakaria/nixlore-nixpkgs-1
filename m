@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] evdi: 1.14.7 -> 1.14.8
-Date: Wed, 01 Jan 2025 19:51:51 +0000
-Message-ID: <369473.merged.1735761111@nixpkgs.nixlore.dev>
-In-Reply-To: <369473@nixpkgs.nixlore.dev>
-References: <369473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actions/no-channel-pr: re run when base branch is updated
+Date: Wed, 01 Jan 2025 20:21:06 +0000
+Message-ID: <369179.c2567134463@nixpkgs.nixlore.dev>
+In-Reply-To: <369179@nixpkgs.nixlore.dev>
+References: <369179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369473
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369179#issuecomment-2567134463
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 96296a0efa4cceb0218ed8a77bcd3bb04e97e4d0.
+@ofborg eval

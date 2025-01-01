@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pylamarzocco: 1.4.5 -> 1.4.6
-Date: Wed, 01 Jan 2025 09:50:51 +0000
-Message-ID: <369900.merged.1735725051@nixpkgs.nixlore.dev>
-In-Reply-To: <369900@nixpkgs.nixlore.dev>
-References: <369900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wafw00f: 2.2.0 -> 2.3.1
+Date: Wed, 01 Jan 2025 09:51:40 +0000
+Message-ID: <369898.c2566934486@nixpkgs.nixlore.dev>
+In-Reply-To: <369898@nixpkgs.nixlore.dev>
+References: <369898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369898#issuecomment-2566934486
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8947a3597c73e16a2d88b6027a277701fd8682e8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369898`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wafw00f
+- wafw00f.dist

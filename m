@@ -1,173 +1,86 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] purescm: avoid `lib.fileset`
-Date: Wed, 01 Jan 2025 15:17:26 +0000
-Message-ID: <369977.patch.966e96ba53fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python312Packages.waitress-django: avoid `lib.fileset`
+Date: Wed, 01 Jan 2025 15:17:27 +0000
+Message-ID: <369977.patch.0b746726a005@nixpkgs.nixlore.dev>
 In-Reply-To: <369977@nixpkgs.nixlore.dev>
 References: <369977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369977/commits/966e96ba53fe185c4daab5c3d41a7da381830e43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369977/commits/0b746726a005c97ca589be72f1ae2a3d5562e0cb
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34a6c331e79081db4d133fc6692105552bbeb52b)
+(cherry picked from commit bc419f5949c49e1779da9ffecb201e42fc819b71)
 ---
- pkgs/by-name/pu/purescm/.gitignore            |  1 -
- pkgs/by-name/pu/purescm/README.rst            |  4 ++--
- pkgs/by-name/pu/purescm/manifests/.gitignore  |  1 +
- .../pu/purescm/manifests/package-lock.json    | 20 +++++++++++++++++++
- .../by-name/pu/purescm/manifests/package.json |  5 +++++
- pkgs/by-name/pu/purescm/package-lock.json     | 20 -------------------
- pkgs/by-name/pu/purescm/package.json          |  5 -----
- pkgs/by-name/pu/purescm/package.nix           | 19 +++---------------
- 8 files changed, 31 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/by-name/pu/purescm/.gitignore
- create mode 100644 pkgs/by-name/pu/purescm/manifests/.gitignore
- create mode 100644 pkgs/by-name/pu/purescm/manifests/package-lock.json
- create mode 100644 pkgs/by-name/pu/purescm/manifests/package.json
- delete mode 100644 pkgs/by-name/pu/purescm/package-lock.json
- delete mode 100644 pkgs/by-name/pu/purescm/package.json
+ .../python-modules/waitress-django/default.nix       | 12 +-----------
+ .../python-modules/waitress-django/setup.py          | 12 ------------
+ .../python-modules/waitress-django/src/setup.py      | 11 +++++++++++
+ 3 files changed, 12 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/waitress-django/setup.py
+ create mode 100644 pkgs/development/python-modules/waitress-django/src/setup.py
 
-diff --git a/pkgs/by-name/pu/purescm/.gitignore b/pkgs/by-name/pu/purescm/.gitignore
+diff --git a/pkgs/development/python-modules/waitress-django/default.nix b/pkgs/development/python-modules/waitress-django/default.nix
+index 9358f20e1a33..cb0c46abb611 100644
+--- a/pkgs/development/python-modules/waitress-django/default.nix
++++ b/pkgs/development/python-modules/waitress-django/default.nix
+@@ -6,22 +6,12 @@
+   waitress,
+ }:
+ 
+-let
+-  fs = lib.fileset;
+-in
+-
+ buildPythonPackage {
+   pname = "waitress-django";
+   version = "1.0.0";
+   pyproject = true;
+ 
+-  src = fs.toSource {
+-    root = ./.;
+-    fileset = fs.unions [
+-      ./setup.py
+-      ./src
+-    ];
+-  };
++  src = ./src;
+ 
+   build-system = [ setuptools ];
+ 
+diff --git a/pkgs/development/python-modules/waitress-django/setup.py b/pkgs/development/python-modules/waitress-django/setup.py
 deleted file mode 100644
-index c2658d7d1b31..000000000000
---- a/pkgs/by-name/pu/purescm/.gitignore
+index 16fde78f42a9..000000000000
+--- a/pkgs/development/python-modules/waitress-django/setup.py
 +++ /dev/null
-@@ -1 +0,0 @@
--node_modules/
-diff --git a/pkgs/by-name/pu/purescm/README.rst b/pkgs/by-name/pu/purescm/README.rst
-index 635d4b46d811..ff34f3913009 100644
---- a/pkgs/by-name/pu/purescm/README.rst
-+++ b/pkgs/by-name/pu/purescm/README.rst
-@@ -14,6 +14,6 @@ Suggested additional ``buildInputs``
- To update this package
- ======================
- 
--#. Bump the ``./package.json`` version pin
--#. Run ``nix-shell -p nodejs --command "npm i --package-lock-only"``
-+#. Bump the ``./manifests/package.json`` version pin
-+#. Run ``(cd manifests && nix-shell -p nodejs --command "npm i --package-lock-only")``
- #. Update ``npmDeps.hash`` in the ``package.nix``
-diff --git a/pkgs/by-name/pu/purescm/manifests/.gitignore b/pkgs/by-name/pu/purescm/manifests/.gitignore
+@@ -1,12 +0,0 @@
+-#!/usr/bin/env python
+-
+-from distutils.core import setup
+-
+-setup( name         = "waitress-django"
+-     , version      = "1.0.0"
+-     , description  = "A waitress WSGI server serving django"
+-     , author       = "Bas van Dijk"
+-     , author_email = "v.dijk.bas@gmail.com"
+-     , package_dir  = {"" : "src"}
+-     , scripts      = ["src/waitress-serve-django"]
+-     )
+diff --git a/pkgs/development/python-modules/waitress-django/src/setup.py b/pkgs/development/python-modules/waitress-django/src/setup.py
 new file mode 100644
-index 000000000000..c2658d7d1b31
+index 000000000000..65f51237b589
 --- /dev/null
-+++ b/pkgs/by-name/pu/purescm/manifests/.gitignore
-@@ -0,0 +1 @@
-+node_modules/
-diff --git a/pkgs/by-name/pu/purescm/manifests/package-lock.json b/pkgs/by-name/pu/purescm/manifests/package-lock.json
-new file mode 100644
-index 000000000000..979e42ae62fd
---- /dev/null
-+++ b/pkgs/by-name/pu/purescm/manifests/package-lock.json
-@@ -0,0 +1,20 @@
-+{
-+  "name": "purescm",
-+  "lockfileVersion": 3,
-+  "requires": true,
-+  "packages": {
-+    "": {
-+      "dependencies": {
-+        "purescm": "1.8.2"
-+      }
-+    },
-+    "node_modules/purescm": {
-+      "version": "1.8.2",
-+      "resolved": "https://registry.npmjs.org/purescm/-/purescm-1.8.2.tgz",
-+      "integrity": "sha512-r+iaiRagOO2rHxGIke391l+pMlpE85vOVpQA32pdftJTdKeUVGIYy0UAs1nOkQSNxdHMXsNIkrskAwOSiyX3PA==",
-+      "bin": {
-+        "purescm": "index.js"
-+      }
-+    }
-+  }
-+}
-diff --git a/pkgs/by-name/pu/purescm/manifests/package.json b/pkgs/by-name/pu/purescm/manifests/package.json
-new file mode 100644
-index 000000000000..96b51c2d5e1d
---- /dev/null
-+++ b/pkgs/by-name/pu/purescm/manifests/package.json
-@@ -0,0 +1,5 @@
-+{
-+  "dependencies": {
-+    "purescm": "1.8.2"
-+  }
-+}
-diff --git a/pkgs/by-name/pu/purescm/package-lock.json b/pkgs/by-name/pu/purescm/package-lock.json
-deleted file mode 100644
-index 979e42ae62fd..000000000000
---- a/pkgs/by-name/pu/purescm/package-lock.json
-+++ /dev/null
-@@ -1,20 +0,0 @@
--{
--  "name": "purescm",
--  "lockfileVersion": 3,
--  "requires": true,
--  "packages": {
--    "": {
--      "dependencies": {
--        "purescm": "1.8.2"
--      }
--    },
--    "node_modules/purescm": {
--      "version": "1.8.2",
--      "resolved": "https://registry.npmjs.org/purescm/-/purescm-1.8.2.tgz",
--      "integrity": "sha512-r+iaiRagOO2rHxGIke391l+pMlpE85vOVpQA32pdftJTdKeUVGIYy0UAs1nOkQSNxdHMXsNIkrskAwOSiyX3PA==",
--      "bin": {
--        "purescm": "index.js"
--      }
--    }
--  }
--}
-diff --git a/pkgs/by-name/pu/purescm/package.json b/pkgs/by-name/pu/purescm/package.json
-deleted file mode 100644
-index 96b51c2d5e1d..000000000000
---- a/pkgs/by-name/pu/purescm/package.json
-+++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  "dependencies": {
--    "purescm": "1.8.2"
--  }
--}
-diff --git a/pkgs/by-name/pu/purescm/package.nix b/pkgs/by-name/pu/purescm/package.nix
-index faee196e3eb9..9dd16d489a0c 100644
---- a/pkgs/by-name/pu/purescm/package.nix
-+++ b/pkgs/by-name/pu/purescm/package.nix
-@@ -8,7 +8,7 @@
- let
-   inherit (lib) fileset;
- 
--  packageLock = builtins.fromJSON (builtins.readFile ./package-lock.json);
-+  packageLock = builtins.fromJSON (builtins.readFile ./manifests/package-lock.json);
- 
-   pname = "purescm";
-   version = packageLock.packages."node_modules/${pname}".version;
-@@ -16,24 +16,11 @@ let
-   package = buildNpmPackage {
-     inherit pname version;
- 
--    src = fileset.toSource {
--      root = ./.;
--      fileset = fileset.unions [
--        ./package.json
--        ./package-lock.json
--        ./.gitignore
--      ];
--    };
-+    src = ./manifests;
-     dontNpmBuild = true;
- 
-     npmDeps = fetchNpmDeps {
--      src = fileset.toSource {
--        root = ./.;
--        fileset = fileset.unions [
--          ./package-lock.json
--          ./package.json
--        ];
--      };
-+      src = ./manifests;
-       hash = "sha256-ljeFcLvIET77Q0OR6O5Ok1fGnaxaKaoywpcy2aHq/6o=";
-     };
- 
++++ b/pkgs/development/python-modules/waitress-django/src/setup.py
+@@ -0,0 +1,11 @@
++#!/usr/bin/env python
++
++from distutils.core import setup
++
++setup( name         = "waitress-django"
++     , version      = "1.0.0"
++     , description  = "A waitress WSGI server serving django"
++     , author       = "Bas van Dijk"
++     , author_email = "v.dijk.bas@gmail.com"
++     , scripts      = ["waitress-serve-django"]
++     )

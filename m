@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-secrets: 10.3 -> 10.4
-Date: Wed, 01 Jan 2025 08:34:50 +0000
-Message-ID: <369598.c2566908802@nixpkgs.nixlore.dev>
-In-Reply-To: <369598@nixpkgs.nixlore.dev>
-References: <369598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-contribs: 0.9.0 -> 0.10.1
+Date: Wed, 01 Jan 2025 08:55:26 +0000
+Message-ID: <369589.r2526805059@nixpkgs.nixlore.dev>
+In-Reply-To: <369589@nixpkgs.nixlore.dev>
+References: <369589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369598#issuecomment-2566908802
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369589#pullrequestreview-2526805059
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #369892
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>

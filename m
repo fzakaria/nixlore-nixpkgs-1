@@ -1,29 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-pglock: 1.7.0 -> 1.7.1
-Date: Wed, 01 Jan 2025 04:11:44 +0000
-Message-ID: <366446.c2566837379@nixpkgs.nixlore.dev>
-In-Reply-To: <366446@nixpkgs.nixlore.dev>
-References: <366446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] procps: 4.0.4 -> 4.0.5
+Date: Wed, 01 Jan 2025 04:25:56 +0000
+Message-ID: <366521.c2566840749@nixpkgs.nixlore.dev>
+In-Reply-To: <366521@nixpkgs.nixlore.dev>
+References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366446#issuecomment-2566837379
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521#issuecomment-2566840749
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366446`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.django-pglock
-- python311Packages.django-pglock.dist
-- python312Packages.django-pglock
-- python312Packages.django-pglock.dist
+The PR's base branch is set to staging, but 144 commits from the haskell-updates branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the haskell-updates branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to haskell-updates
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/haskell-updates HEAD)
+  git rebase --onto ffd125e27fecc4e5b935413276143a97449fcfd8 644fe64e60876b98c59a32c865464f36bd3fd237
+  git push --force-with-lease
+  ```

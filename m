@@ -1,15 +1,15 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: clusterio
-Date: Wed, 01 Jan 2025 16:42:37 +0000
-Message-ID: <369614.c2567073976@nixpkgs.nixlore.dev>
-In-Reply-To: <369614@nixpkgs.nixlore.dev>
-References: <369614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus: fix virtual-machines with qemu 9.2
+Date: Wed, 01 Jan 2025 16:43:15 +0000
+Message-ID: <369996.merged.1735749795@nixpkgs.nixlore.dev>
+In-Reply-To: <369996@nixpkgs.nixlore.dev>
+References: <369996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369614#issuecomment-2567073976
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369996
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awaiting upstream response to add a lockfile. https://github.com/clusterio/clusterio/issues/728
+Merged into master as 7298e13c041fee3db2b271827d60126ebc6c1b40.

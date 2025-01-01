@@ -1,27 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucc: CUDA fixups
-Date: Wed, 01 Jan 2025 21:03:40 +0000
-Message-ID: <369956.rc1900460868@nixpkgs.nixlore.dev>
-In-Reply-To: <369956.rc1900433130@nixpkgs.nixlore.dev>
-References: <369956@nixpkgs.nixlore.dev> <369956.rc1900433130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos: fix various modules after `with lib` removal
+Date: Wed, 01 Jan 2025 21:03:50 +0000
+Message-ID: <370042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#discussion_r1900460868
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370042
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
-> @@ -1,28 +1,51 @@
-> [...]
-> +  effectiveStdenv = if enableCuda then cudaPackages.backendStdenv else inputs.stdenv;
-> +in
-> +effectiveStdenv.mkDerivation (finalAttrs: {
-> +  __structuredAttrs = true;
-> +  # TODO: The M4 file requires a unified CUDA installation and doesn't support splayed outputs:
-> +  # https://github.com/openucx/ucc/blob/0c0fc21559835044ab107199e334f7157d6a0d3d/config/m4/cuda.m4
-> +  # Enabling strictDeps will break the build when CUDA is enabled.
-> +  strictDeps = false;
+I ran through `NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_INSECURE=1 NIXPKGS_ALLOW_BROKEN=1 nix-eval-jobs --workers 20 --force-recurse --impure --flake .#legacyPackages.x86_64-linux.nixosTests` to look for eval errors due to `undefined variable`. These were introduced in recent `with lib` removals.
 
-So either some of the buildInputs or some of the nativeBuildInputs are missing. I guess we don't have to debug and fix this right away, but maybe make the phrasing more explicit
+There may still be some errors due to modules not covered by a NixOS test.
+
+Resolves #369847.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370042
+base-commit: c5aaf462f0f6a0d7d71752a8c7a473a961a15206

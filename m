@@ -1,46 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.diff-cover: 9.2.0 -> 9.2.1
-Date: Wed, 01 Jan 2025 04:38:04 +0000
-Message-ID: <365543.c2566843497@nixpkgs.nixlore.dev>
-In-Reply-To: <365543@nixpkgs.nixlore.dev>
-References: <365543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: link against Nix dependencies, fix Darwin builds, and add NixOS module
+Date: Wed, 01 Jan 2025 09:14:22 +0000
+Message-ID: <365493.rc1900356116@nixpkgs.nixlore.dev>
+In-Reply-To: <365493.patch.3366b27e594b@nixpkgs.nixlore.dev>
+References: <365493@nixpkgs.nixlore.dev> <365493.patch.3366b27e594b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365543#issuecomment-2566843497
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365493#discussion_r1900356116
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
+> @@ -1,83 +1,145 @@
+> [...]
+> -    # Assumes GNU version of strerror_r, and the posix version has an
+> -    # incompatible return type.
+> -    ++ lib.optionals (!stdenv.hostPlatform.isGnu) [ "-Wno-int-conversion" ]
+> -  );
+> +  cmakeFlags =
+> +    [
+> +      "-DFLB_RELEASE=Yes"
+> +      "-DFLB_PREFER_SYSTEM_LIBS=Yes"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365543`
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- python313Packages.diff-cover
-- python313Packages.diff-cover.dist
-- python313Packages.pipdeptree
-- python313Packages.pipdeptree.dist
-- python313Packages.reflex
-- python313Packages.reflex-hosting-cli
-- python313Packages.reflex-hosting-cli.dist
-- python313Packages.reflex.dist
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.diff-cover
-- python312Packages.diff-cover.dist
-- python312Packages.pipdeptree
-- python312Packages.pipdeptree.dist
-- python312Packages.reflex
-- python312Packages.reflex-hosting-cli
-- python312Packages.reflex-hosting-cli.dist
-- python312Packages.reflex.dist
-- sqlfluff
-- sqlfluff.dist
+nit:
+```suggestion
+      (lib.cmakeBool "FLB_RELEASE" true)
+      (lib.cmakeBool "FLB_PREFER_SYSTEM_LIBS" true)
+```

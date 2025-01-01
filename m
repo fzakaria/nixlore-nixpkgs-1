@@ -1,31 +1,31 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixos/certmgr: fix eval
-Date: Wed, 01 Jan 2025 21:03:51 +0000
-Message-ID: <370042.patch.555208ae092b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/cfssl: fix eval
+Date: Wed, 01 Jan 2025 21:03:52 +0000
+Message-ID: <370042.patch.ef596173f89f@nixpkgs.nixlore.dev>
 In-Reply-To: <370042@nixpkgs.nixlore.dev>
 References: <370042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370042/commits/555208ae092b808d9bd5008468537bc3f5bdd743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370042/commits/ef596173f89fb0af8864074cbfd8816c1e056e4b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/certmgr.nix | 2 +-
+ nixos/modules/services/security/cfssl.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
-index 4a156539b438..84f17bf87d51 100644
---- a/nixos/modules/services/security/certmgr.nix
-+++ b/nixos/modules/services/security/certmgr.nix
-@@ -130,7 +130,7 @@ in
-                 type = addCheck str (
-                   x:
-                   cfg.svcManager == "command"
--                  || elem x [
-+                  || lib.elem x [
-                     "restart"
-                     "reload"
-                     "nop"
+diff --git a/nixos/modules/services/security/cfssl.nix b/nixos/modules/services/security/cfssl.nix
+index 574649de75a9..2d0465d6a0b8 100644
+--- a/nixos/modules/services/security/cfssl.nix
++++ b/nixos/modules/services/security/cfssl.nix
+@@ -193,7 +193,7 @@ in
+           ExecStart =
+             with cfg;
+             let
+-              opt = n: v: optionalString (v != null) ''-${n}="${v}"'';
++              opt = n: v: lib.optionalString (v != null) ''-${n}="${v}"'';
+             in
+             lib.concatStringsSep " \\\n" [
+               "${pkgs.cfssl}/bin/cfssl serve"

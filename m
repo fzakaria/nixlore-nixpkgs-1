@@ -1,15 +1,15 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pimsync: init at 0.1.0
-Date: Wed, 01 Jan 2025 17:02:21 +0000
-Message-ID: <369933.c2567079545@nixpkgs.nixlore.dev>
-In-Reply-To: <369933@nixpkgs.nixlore.dev>
-References: <369933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ollama: 0.4.4 -> 0.4.5
+Date: Wed, 01 Jan 2025 17:04:30 +0000
+Message-ID: <369637.c2567080157@nixpkgs.nixlore.dev>
+In-Reply-To: <369637@nixpkgs.nixlore.dev>
+References: <369637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369933#issuecomment-2567079545
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369637#issuecomment-2567080157
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-less goo
+![grafik](https://github.com/user-attachments/assets/696ae04b-3b0f-43ad-8992-cb0414b5ab31)

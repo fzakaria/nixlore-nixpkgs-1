@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-fuota-server: 3.0.0-test.4-unstable-2024-04-02 -> 3.0.0-test.4
-Date: Wed, 01 Jan 2025 20:39:11 +0000
-Message-ID: <370035.patch.af9941a4041a@nixpkgs.nixlore.dev>
-In-Reply-To: <370035@nixpkgs.nixlore.dev>
-References: <370035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] exhibit: 1.2.0 -> 1.4.1
+Date: Wed, 01 Jan 2025 20:40:24 +0000
+Message-ID: <369684.rc1900458197@nixpkgs.nixlore.dev>
+In-Reply-To: <369684.rc1900439574@nixpkgs.nixlore.dev>
+References: <369684@nixpkgs.nixlore.dev> <369684.rc1900439574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370035/commits/af9941a4041a4fce633a67956885470723990bf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369684#discussion_r1900458197
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-fuota-server/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ex/exhibit/package.nix b/pkgs/by-name/ex/exhibit/package.nix
+> @@ -9,24 +9,31 @@
+> [...]
+> +    hash = "sha256-/dug7U8ei+gSdepILLqhnoIBhZ5QZePkREtCUl4p1Hs=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace src/logger_lib.py src/window.py \
+> +      --replace-warn 'os.environ["XDG_DATA_HOME"]' 'os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))'
+> +  '';
+> +
 
-diff --git a/pkgs/by-name/ch/chirpstack-fuota-server/package.nix b/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-index d81d9ccb284e..ec181404a610 100644
---- a/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule rec {
-   pname = "chirpstack-fuota-server";
--  version = "3.0.0-test.4-unstable-2024-04-02";
-+  version = "3.0.0-test.4";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
+And bot bumps fail silently

@@ -1,15 +1,15 @@
-From: "tijso" <tijso@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-trustme-1.2.0
-Date: Wed, 01 Jan 2025 12:34:54 +0000
-Message-ID: <369359.c2566990765@nixpkgs.nixlore.dev>
-In-Reply-To: <369359@nixpkgs.nixlore.dev>
-References: <369359@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.tree-sitter-0.23.2
+Date: Wed, 01 Jan 2025 12:35:16 +0000
+Message-ID: <369515.c2566990909@nixpkgs.nixlore.dev>
+In-Reply-To: <369515@nixpkgs.nixlore.dev>
+References: <369515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369359#issuecomment-2566990765
-X-GitHub-Login: tijso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369515#issuecomment-2566990909
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same  here. Been going crazy trying to figure out what's causing it.
+Fixed in https://github.com/NixOS/nixpkgs/pull/369190

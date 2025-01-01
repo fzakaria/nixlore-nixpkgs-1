@@ -1,24 +1,82 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] release: forbid use of `lib.fileset` in Nixpkgs
-Date: Wed, 01 Jan 2025 05:52:22 +0000
-Message-ID: <369694.c2566861278@nixpkgs.nixlore.dev>
-In-Reply-To: <369694@nixpkgs.nixlore.dev>
-References: <369694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flask-sockets: remove
+Date: Wed, 01 Jan 2025 05:53:00 +0000
+Message-ID: <369854.c2566861428@nixpkgs.nixlore.dev>
+In-Reply-To: <369854@nixpkgs.nixlore.dev>
+References: <369854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369694#issuecomment-2566861278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369854#issuecomment-2566861428
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-369694-to-release-24.11 origin/release-24.11
-cd .worktree/backport-369694-to-release-24.11
-git switch --create backport-369694-to-release-24.11
-git cherry-pick -x 3c65f3d84651fd1b120db0d26bc140f6275aafec 2eae7d63e29c74afb9bca17746528dc62ba5486d f6ce575a03505ef90dbb864009058ac8d1392c3f 6ff076b1b121970ed13a38ffee0f58b540d417e8 f6cc18e0e46a4d3c9cace01eb698ac9c26cbed78 77def225cb60ae7c35ae9c82034aababed016f50 44475aafe3c1f67f7a1f304632c9271c61589a02 ba42e09bf2dca362e84500f1169b921164bbb8de 4e30014c062cec5059552c0dfc4a4656d7d59dd4 34a6c331e79081db4d133fc6692105552bbeb52b bc419f5949c49e1779da9ffecb201e42fc819b71 a38901aa8539613589598f59f567b9001199badd 8725e466ef2bcc5be69106c16dbf69b9ef989273
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369854`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- krr
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python312Packages.slack-bolt
+- python312Packages.slack-sdk
+- python313Packages.slack-bolt
+- python313Packages.slack-sdk
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- krr
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python312Packages.slack-bolt
+- python312Packages.slack-sdk
+- python313Packages.slack-bolt
+- python313Packages.slack-sdk
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- krr
+
+  :x: 5 packages failed to build:
+
+- prowler
+- python312Packages.slack-bolt
+- python312Packages.slack-sdk <https://gist.github.com/natsukium/c558f2adbc6bf25c1b772baf1ab7cbf3>
+- python313Packages.slack-bolt
+- python313Packages.slack-sdk <https://gist.github.com/natsukium/9e3fcd4abf4fcc367ea38beb8272df79>
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- krr
+
+  :x: 1 package failed to build:
+
+- python312Packages.slack-bolt <https://gist.github.com/natsukium/ea76c12facd1f7c4007fed3106478b3d>
+
+  :white_check_mark: 4 packages built:
+
+- prowler
+- python312Packages.slack-sdk
+- python313Packages.slack-bolt
+- python313Packages.slack-sdk

@@ -1,17 +1,27 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/osquery: fix database_path + logger_path opts per systemd docs
-Date: Wed, 01 Jan 2025 20:09:11 +0000
-Message-ID: <370003.c2567131199@nixpkgs.nixlore.dev>
-In-Reply-To: <370003@nixpkgs.nixlore.dev>
-References: <370003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ucc: CUDA fixups
+Date: Wed, 01 Jan 2025 20:09:58 +0000
+Message-ID: <369956.rc1900454741@nixpkgs.nixlore.dev>
+In-Reply-To: <369956.rc1900428977@nixpkgs.nixlore.dev>
+References: <369956@nixpkgs.nixlore.dev> <369956.rc1900428977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370003#issuecomment-2567131199
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#discussion_r1900454741
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed the problem and confirmed that this fixes it.
+> diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
+> @@ -33,43 +56,55 @@ stdenv.mkDerivation rec {
+> [...]
+>    postPatch = ''
+> -
+>      for comp in $(find src/components -name Makefile.am); do
+> -      substituteInPlace $comp \
+> -        --replace "/bin/bash" "${stdenv.shell}"
+> +      if ! grep -q "/bin/bash" "$comp"; then
+> +        continue
+> +      fi
 
-It would be nice if the NixOS test had detected this situation. Right now it succeeds even though the unit is in a exit loop. `wait_for_unit` apparently succeeds. Maybe because it comes up successful, then only exits a moment later.
+Some of the files don’t have `/bin/bash` in them so replacement would fail, so we skip them if they don’t match.

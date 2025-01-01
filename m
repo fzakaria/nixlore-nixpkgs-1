@@ -1,42 +1,35 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] homer: add nix-update-script
-Date: Wed, 01 Jan 2025 17:13:07 +0000
-Message-ID: <370004.patch.aa1a7cc873d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] homer: add myself as maintainer
+Date: Wed, 01 Jan 2025 17:13:08 +0000
+Message-ID: <370004.patch.0cc72de8e164@nixpkgs.nixlore.dev>
 In-Reply-To: <370004@nixpkgs.nixlore.dev>
 References: <370004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370004/commits/aa1a7cc873d18d83e2b8245c76b8909fa53aa25d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370004/commits/0cc72de8e1643d2dcc294bfa47714f8d4311cb81
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For automated updates in the future.
-
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/by-name/ho/homer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ho/homer/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ho/homer/package.nix b/pkgs/by-name/ho/homer/package.nix
-index 38c31aa492b2..b97ffb1678c9 100644
+index b97ffb1678c9..221c015814b2 100644
 --- a/pkgs/by-name/ho/homer/package.nix
 +++ b/pkgs/by-name/ho/homer/package.nix
-@@ -5,6 +5,7 @@
-   pnpm,
-   nodejs,
-   dart-sass,
-+  nix-update-script,
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "homer";
-@@ -53,6 +54,8 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "A very simple static homepage for your server.";
+@@ -61,7 +61,10 @@ stdenvNoCC.mkDerivation rec {
      homepage = "https://homer-demo.netlify.app/";
+     changelog = "https://github.com/bastienwirtz/homer/releases";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ stunkymonkey ];
++    maintainers = with maintainers; [
++      stunkymonkey
++      christoph-heiss
++    ];
+     platforms = platforms.all;
+   };
+ }

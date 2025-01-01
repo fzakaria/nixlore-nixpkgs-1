@@ -1,26 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tome4: add ``Wno-error``s to fix compilation
-Date: Wed, 01 Jan 2025 14:50:25 +0000
-Message-ID: <369773.c2567037814@nixpkgs.nixlore.dev>
-In-Reply-To: <369773@nixpkgs.nixlore.dev>
-References: <369773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dam: init at 0-unstable-2024-11-10
+Date: Wed, 01 Jan 2025 14:50:45 +0000
+Message-ID: <369971.rc1900412589@nixpkgs.nixlore.dev>
+In-Reply-To: <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
+References: <369971@nixpkgs.nixlore.dev> <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369773#issuecomment-2567037814
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369971#discussion_r1900412589
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/da/dam/package.nix b/pkgs/by-name/da/dam/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    pixman
+> +  ];
+> +
+> +  makeFlags = [
+> +    "PREFIX=${placeholder "out"}"
+> +  ];
+> +
+> +  meta = with lib; {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369773`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tome4
+- #208242

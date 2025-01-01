@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos/Opensnitch: Module fails to evaluate if `services.opensnitch.settings.ProcMonitorMethod` is not `ebpf`
-Date: Wed, 01 Jan 2025 20:01:01 +0000
-Message-ID: <368315.closed.1735761661@nixpkgs.nixlore.dev>
-In-Reply-To: <368315@nixpkgs.nixlore.dev>
-References: <368315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvpl: 2.13.0 -> 2.14.0
+Date: Wed, 01 Jan 2025 20:21:24 +0000
+Message-ID: <368064.merged.1735762884@nixpkgs.nixlore.dev>
+In-Reply-To: <368064@nixpkgs.nixlore.dev>
+References: <368064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368315
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368064
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ddee9936d02c082fef5ad5914d7f463293ad500e.

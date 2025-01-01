@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] COPYING: 2024 -> 2025
-Date: Wed, 01 Jan 2025 17:20:35 +0000
-Message-ID: <369852.merged.1735752035@nixpkgs.nixlore.dev>
-In-Reply-To: <369852@nixpkgs.nixlore.dev>
-References: <369852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numbat: 1.14.0 -> 1.15.0
+Date: Wed, 01 Jan 2025 17:20:46 +0000
+Message-ID: <369982.c2567084916@nixpkgs.nixlore.dev>
+In-Reply-To: <369982@nixpkgs.nixlore.dev>
+References: <369982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369852
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369982#issuecomment-2567084916
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55e50b978e92eefd49671d43cf416195f77a19e8.
+Can we close #369961?

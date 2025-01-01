@@ -1,15 +1,15 @@
-From: "h-banii" <h-banii@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 3.6.2 -> 3.7.1
-Date: Wed, 01 Jan 2025 08:01:10 +0000
-Message-ID: <368436.c2566897528@nixpkgs.nixlore.dev>
-In-Reply-To: <368436@nixpkgs.nixlore.dev>
-References: <368436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.133 -> 9.2.134
+Date: Wed, 01 Jan 2025 09:17:23 +0000
+Message-ID: <368085.merged.1735723043@nixpkgs.nixlore.dev>
+In-Reply-To: <368085@nixpkgs.nixlore.dev>
+References: <368085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368436#issuecomment-2566897528
-X-GitHub-Login: h-banii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 , sure I'll open a PR as soon as I get back home
+Merged into master as 7a9149bfd08ec0b8e3de8cb556a14ca94ad19562.

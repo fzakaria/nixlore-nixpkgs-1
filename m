@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] serie: 0.4.0 -> 0.4.1
-Date: Wed, 01 Jan 2025 12:58:43 +0000
-Message-ID: <369947.patch.b092762836cd@nixpkgs.nixlore.dev>
-In-Reply-To: <369947@nixpkgs.nixlore.dev>
-References: <369947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] update aardvark-dns to version 1.13.1
+Date: Wed, 01 Jan 2025 13:00:28 +0000
+Message-ID: <369948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369947/commits/b092762836cd6ce10f684a4d6df9e803d68136a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369948
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f682765563b9488ac85155fcb127ca6f67451307)
----
- pkgs/by-name/se/serie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357557.
 
-diff --git a/pkgs/by-name/se/serie/package.nix b/pkgs/by-name/se/serie/package.nix
-index e59723c24ec7..b891cff95f45 100644
---- a/pkgs/by-name/se/serie/package.nix
-+++ b/pkgs/by-name/se/serie/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "serie";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "lusingander";
-     repo = "serie";
-     rev = "v${version}";
--    hash = "sha256-RP9Tv6IrDfawjXCQp0nB0nd7b6IwkdykHcEfGEguFHo=";
-+    hash = "sha256-F7AlDuvRYCMhOXyzg9/oTukAEaDJENG0ZEhIlNe+Cic=";
-   };
- 
--  cargoHash = "sha256-HxIyWlFKDRod5nSENZguNYz/vn+E9Ux0K3dMhX7I/zQ=";
-+  cargoHash = "sha256-Ug4dB3Xx0bm4brztpBbf55QdWc+7nyShMYP8kPC/82k=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
-     with darwin.apple_sdk.frameworks;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369948
+base-commit: d93f68c60c75d64b6c1d5cda857df63aa5d77181

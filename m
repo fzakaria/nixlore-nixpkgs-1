@@ -1,47 +1,49 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "fumnanya" <fmowete@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.CryptDES: fix build
-Date: Wed, 01 Jan 2025 06:39:33 +0000
-Message-ID: <369877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.CryptDES: fix build for gcc14
+Date: Wed, 01 Jan 2025 06:39:34 +0000
+Message-ID: <369877.patch.66abdfbfc468@nixpkgs.nixlore.dev>
+In-Reply-To: <369877@nixpkgs.nixlore.dev>
+References: <369877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369877/commits/66abdfbfc468ab0bdf8d5f555d84b77d11a65a7a
 X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #369726 by adding some function defs to the `_des.h` file
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/perl-modules/CryptDES-gcc14.patch | 8 ++++++++
+ pkgs/top-level/perl-packages.nix                   | 4 ++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/CryptDES-gcc14.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369877
-base-commit: 619b5adb2ef46bf84c362fede3650f7dc450d835
+diff --git a/pkgs/development/perl-modules/CryptDES-gcc14.patch b/pkgs/development/perl-modules/CryptDES-gcc14.patch
+new file mode 100644
+index 000000000000..10b161c247e2
+--- /dev/null
++++ b/pkgs/development/perl-modules/CryptDES-gcc14.patch
+@@ -0,0 +1,8 @@
++--- a/_des.h
+++++ b/_des.h
++@@ -4,4 +4,6 @@
++ 
++ void _des_crypt( des_cblock in, des_cblock out, des_ks key, int encrypt );
++ void _des_expand_key( des_user_key userKey, des_ks key );
+++void perl_des_expand_key( des_user_key userKey, des_ks key );
+++void perl_des_crypt( des_cblock input, des_cblock output, des_ks ks, int encrypt );
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 93935cb39d2d..e99d073f23c3 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5018,6 +5018,10 @@ with self; {
+       url = "mirror://cpan/authors/id/D/DP/DPARIS/Crypt-DES-2.07.tar.gz";
+       hash = "sha256-LbHrtYN7TLIAUcDuW3M7RFPjE33wqSMGA0yGdiHt1+c=";
+     };
++    patches = [
++      # add extra definitions in header to please -Werror=implicit-function-declaration
++      ../development/perl-modules/CryptDES-gcc14.patch
++    ];
+     meta = {
+       description = "Perl DES encryption module";
+       license = with lib.licenses; [ bsdOriginalShortened ];

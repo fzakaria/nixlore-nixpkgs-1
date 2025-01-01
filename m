@@ -1,81 +1,45 @@
-From: "tomsrobots" <tomsrobots@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Minimal Plasma setup
-Date: Wed, 01 Jan 2025 00:09:36 +0000
-Message-ID: <369811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xnee: fix build
+Date: Wed, 01 Jan 2025 00:09:55 +0000
+Message-ID: <369812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369811
-X-GitHub-Login: tomsrobots
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369812
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Minimal configuration.nix
+## Things done
 
-```
-{ config, pkgs, ... }:
-
-{
-  imports =
-    [
-      ./hardware-configuration.nix
-    ];
-
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-  };
-
-  networking.hostName = "mycomputer"; # Define your hostname.
-
-  # Set your time zone.
-  time.timeZone = "America/Denver";
-
-  networking.useDHCP = false;
-  networking.interfaces.enp0s3.useDHCP = true;
-
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
-  # Enable kde plasma desktop environment
-  services.displayManager.sddm.enable = true;
-  services.xserver.desktopManager.plasma5.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb.layout = "us";
-  services.xserver.xkb.options = "eurosign:e";
-
-  users.users.myuser = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-  };
-
-   environment.systemPackages = with pkgs; [
-     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
-     firefox
-   ];
-
-  system.stateVersion = "23.05";
-
-}
-```
-
-## After nixos-rebuild switch --flake .#myuser
-```
-building the system configuration...
-error: builder for '/nix/store/vn76130y5jglifxrifb2fz5kghxrza0d-system-path.drv' failed with exit code 1;
-       last 2 log lines:
-       > created 32791 symlinks in user environment
-       > install-info: No such file or directory for gzip -d
-       For full logs, run 'nix log /nix/store/vn76130y5jglifxrifb2fz5kghxrza0d-system-path.drv'.
-error: 1 dependencies of derivation '/nix/store/dn1zd5hw65c4bir97bxpbx503fywilqc-nixos-system-mycomputer-25.05.20241229.88195a9.drv' failed to build
-```
-
-The full log only contains the error shown.
-
-## Connected to other issue
-There is another issue located at [[Build failure: x11-fonts gunzip: cannot execute: required file not found](https://github.com/NixOS/nixpkgs/issues/355634#top)](https://github.com/NixOS/nixpkgs/issues/355634). This looks to be the same issue, but appears on a minimal setup.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/369811
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/369812
+base-commit: 644fe64e60876b98c59a32c865464f36bd3fd237

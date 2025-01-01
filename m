@@ -1,29 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] exhibit: 1.2.0 -> 1.4.1
-Date: Wed, 01 Jan 2025 19:53:35 +0000
-Message-ID: <369684.rc1900452773@nixpkgs.nixlore.dev>
-In-Reply-To: <369684.rc1900439574@nixpkgs.nixlore.dev>
-References: <369684@nixpkgs.nixlore.dev> <369684.rc1900439574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: suffix PATH rather than prefix
+Date: Wed, 01 Jan 2025 19:56:53 +0000
+Message-ID: <370022.c2567128013@nixpkgs.nixlore.dev>
+In-Reply-To: <370022@nixpkgs.nixlore.dev>
+References: <370022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369684#discussion_r1900452773
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370022#issuecomment-2567128013
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exhibit/package.nix b/pkgs/by-name/ex/exhibit/package.nix
-> @@ -9,24 +9,31 @@
-> [...]
-> +    hash = "sha256-/dug7U8ei+gSdepILLqhnoIBhZ5QZePkREtCUl4p1Hs=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace src/logger_lib.py src/window.py \
-> +      --replace-warn 'os.environ["XDG_DATA_HOME"]' 'os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))'
-> +  '';
-> +
-
-Ah, I read it wrong.
-
-I'd prefer a patch or at least replace-fail.
+I think I would prefer if user would just override the package because it's sneaky if the nix version changes without the user knowing and there might be subtle differences between versions. The re-build of this package is very fast.

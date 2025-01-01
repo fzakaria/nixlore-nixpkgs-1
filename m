@@ -1,28 +1,36 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.lvm2: drop 4.19 kernel, test on 6.6, skip failing test
-Date: Wed, 01 Jan 2025 23:40:29 +0000
-Message-ID: <370069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTest.lvm2: remove 4.19 kernel, test on 6.6
+Date: Wed, 01 Jan 2025 23:40:30 +0000
+Message-ID: <370069.patch.0c160da06c20@nixpkgs.nixlore.dev>
+In-Reply-To: <370069@nixpkgs.nixlore.dev>
+References: <370069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370069/commits/0c160da06c202aa7a1a4614c52f6582f30dd50ff
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When investigating tests that fail to eval, I ran across these. Kernel 4.19 has been removed from Nixpkgs, so let's not test it; kernel 6.6 is an LTS, so let's add it to the LTS list.
-
-The test `nixosTests.lvm2.lvm-raid-sd-stage-1-linux-5_15` fails due to not having some kernel module turned on in that version. It passes on every other version, so I just skipped it in the list. No need to pay an old kernel any more mind.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+All tests continue to pass except for `nixosTests.lvm2.lvm-raid-sd-stage-1-linux-5_15` which continues to fail due to not having a kernel with the appropriate options configured.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/370069
-base-commit: 231fed345479dad0c0acedda009d15a57a2e5d53
+ nixos/tests/lvm2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/lvm2/default.nix b/nixos/tests/lvm2/default.nix
+index 0e4ec8d27fda..4d6fc3bac5c3 100644
+--- a/nixos/tests/lvm2/default.nix
++++ b/nixos/tests/lvm2/default.nix
+@@ -4,11 +4,11 @@
+   pkgs ? import ../../.. { inherit system config; },
+   lib ? pkgs.lib,
+   kernelVersionsToTest ? [
+-    "4.19"
+     "5.4"
+     "5.10"
+     "5.15"
+     "6.1"
++    "6.6"
+     "latest"
+   ],
+ }:

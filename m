@@ -1,27 +1,35 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucc: CUDA fixups
-Date: Wed, 01 Jan 2025 20:09:58 +0000
-Message-ID: <369956.rc1900454741@nixpkgs.nixlore.dev>
-In-Reply-To: <369956.rc1900428977@nixpkgs.nixlore.dev>
-References: <369956@nixpkgs.nixlore.dev> <369956.rc1900428977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs30.pkgs.aio: Fix build
+Date: Wed, 01 Jan 2025 20:10:02 +0000
+Message-ID: <370021.c2567131389@nixpkgs.nixlore.dev>
+In-Reply-To: <370021@nixpkgs.nixlore.dev>
+References: <370021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#discussion_r1900454741
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370021#issuecomment-2567131389
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
-> @@ -33,43 +56,55 @@ stdenv.mkDerivation rec {
-> [...]
->    postPatch = ''
-> -
->      for comp in $(find src/components -name Makefile.am); do
-> -      substituteInPlace $comp \
-> -        --replace "/bin/bash" "${stdenv.shell}"
-> +      if ! grep -q "/bin/bash" "$comp"; then
-> +        continue
-> +      fi
+## `nixpkgs-review` result
 
-Some of the files don’t have `/bin/bash` in them so replacement would fail, so we skip them if they don’t match.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370021`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- emacsPackages.aio
+- emacsPackages.docker
+- emacsPackages.elfeed-tube
+- emacsPackages.elfeed-tube-mpv
+- emacsPackages.gsnip
+- emacsPackages.leetcode
+- emacsPackages.oauth2-auto
+- emacsPackages.org-gcal
+- emacsPackages.paimon
+- emacsPackages.xenops

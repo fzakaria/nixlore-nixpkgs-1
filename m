@@ -1,15 +1,32 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nbsphinx: 0.9.5 -> 0.9.6
-Date: Wed, 01 Jan 2025 16:15:41 +0000
-Message-ID: <368167.merged.1735748141@nixpkgs.nixlore.dev>
-In-Reply-To: <368167@nixpkgs.nixlore.dev>
-References: <368167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytask: 0.5.1 -> 0.5.2
+Date: Wed, 01 Jan 2025 16:27:42 +0000
+Message-ID: <368135.c2567069812@nixpkgs.nixlore.dev>
+In-Reply-To: <368135@nixpkgs.nixlore.dev>
+References: <368135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368135#issuecomment-2567069812
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aec2e6f5e1de1f233c6448664780d37d6a76910.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368135`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.pytask
+- python313Packages.pytask.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pytask
+- python312Packages.pytask.dist

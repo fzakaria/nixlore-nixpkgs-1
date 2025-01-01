@@ -1,49 +1,35 @@
-From: "orvitpng" <orvitpng@users.noreply.github.com>
+From: "Carter Davis" <carterd1016@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] polymc-unwrapped: init at 7.0, polymc: init at 7.0
-Date: Wed, 01 Jan 2025 10:01:13 +0000
-Message-ID: <369915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add orvitpng
+Date: Wed, 01 Jan 2025 10:01:14 +0000
+Message-ID: <369915.patch.fa9d8e191402@nixpkgs.nixlore.dev>
+In-Reply-To: <369915@nixpkgs.nixlore.dev>
+References: <369915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915/commits/fa9d8e19140289343a260b39039295a714f7caf9
 X-GitHub-Login: orvitpng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds myself as a maintainer and initializes polymc-unwrapped and polymc as packages. I tried to roughly follow what the prismlauncher derivation looked like while still sticking to what PolyMC itself uses in its own derivation, so hopefully it is kind of the best of both worlds.
-
-Closes #365781.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/369915
-base-commit: 673e19dd21f82850203ae726e4a120d9241b304a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3d5ce0f4d991..459b393071a1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17577,6 +17577,12 @@
+     githubId = 7820716;
+     name = "orthros";
+   };
++  orvitpng = {
++    name = "Carter Davis";
++    email = "carterd1016@gmail.com";
++    githubId = 55005263;
++    keys = [ { fingerprint = "8745 5F03 93C6 45FA 5E22  8CCE 8885 4F72 6DDF 8373"; } ];
++  };
+   orzklv = {
+     email = "sakhib@orzklv.uz";
+     github = "orzklv";

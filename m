@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doublonmousse" <Doublonmousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numbat: 1.14.0 -> 1.15.0
-Date: Wed, 01 Jan 2025 13:50:52 +0000
-Message-ID: <369961.patch.c55307bfd9ce@nixpkgs.nixlore.dev>
-In-Reply-To: <369961@nixpkgs.nixlore.dev>
-References: <369961@nixpkgs.nixlore.dev>
+Subject: Rnote package : settings are not saved
+Date: Wed, 01 Jan 2025 13:57:11 +0000
+Message-ID: <369962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369961/commits/c55307bfd9cefb0fa4c2d9bc462f2598ccd25bae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369962
+X-GitHub-Login: Doublonmousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numbat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
-index bb0424d357e3..dbbcdfcaaf80 100644
---- a/pkgs/by-name/nu/numbat/package.nix
-+++ b/pkgs/by-name/nu/numbat/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "numbat";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "sharkdp";
-     repo = "numbat";
-     rev = "v${version}";
--    hash = "sha256-TmzM541S2W5Cy8zHEWKRE2Zj2bSgrM4vbsWw3zbi3LQ=";
-+    hash = "sha256-5XsrOAvBrmCG6k7YRwGZZtBP/o1jVVtBBTrwIT5CDX8=";
-   };
- 
--  cargoHash = "sha256-exvJJsGIj6KhmMcwhPjXMELvisuUtl17BAO6XEJSJmI=";
-+  cargoHash = "sha256-RMON7JThY6Ad1QHQFiNbTb2PUsfviR2t+55k1ZtlOd8=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+From https://github.com/flxzt/rnote/issues/1339
+The NixOS package does not save settings
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Launch rnote
+2. Change settings (pen size, colors, page format ...) 
+3. Close rnote, open it up again and see settings revert to previous defaults
+
+## Expected behavior
+
+The settings should be saved and persist between sessions.
+
+## Additional context
+
+See the linked issue on the main rnote repository
+
+## Metadata
+
+For now I'm reporting from the rnote issue, should I ask for this info ?
+
+## Notify maintainers
+
+@dotlambda
+@gepbird
+@yrd
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369962

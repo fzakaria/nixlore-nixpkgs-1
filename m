@@ -1,23 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] treewide/nixos: remove `with lib;` part 10
-Date: Wed, 01 Jan 2025 17:44:00 +0000
-Message-ID: <369233.rc1900437421@nixpkgs.nixlore.dev>
-In-Reply-To: <369233.rc1899886042@nixpkgs.nixlore.dev>
-References: <369233@nixpkgs.nixlore.dev> <369233.rc1899886042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lm4flash: init at 0.1.3
+Date: Wed, 01 Jan 2025 17:47:59 +0000
+Message-ID: <369386.r2526905827@nixpkgs.nixlore.dev>
+In-Reply-To: <369386@nixpkgs.nixlore.dev>
+References: <369386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369233#discussion_r1900437421
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369386#pullrequestreview-2526905827
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -5,10 +5,7 @@
->    pkgs,
->    ...
->  }:
-> -
->  with builtins;
+Approved.
 
-could have prevented #369869.
+LGTM
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

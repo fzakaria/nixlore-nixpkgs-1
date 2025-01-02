@@ -1,17 +1,20 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: add patch for Boost 1.86
+Subject: [PATCH 0/2] [Backport release-24.11] regripper: fix perl libs not in path; 0-unstable-2024-11-02 -> 0-unstable-2024-12-12
 Date: Thu, 02 Jan 2025 23:09:54 +0000
-Message-ID: <370391.r2528403297@nixpkgs.nixlore.dev>
-In-Reply-To: <370391@nixpkgs.nixlore.dev>
-References: <370391@nixpkgs.nixlore.dev>
+Message-ID: <370415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370391#pullrequestreview-2528403297
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370415
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #366270.
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370415
+base-commit: c1df670defed20aa0135b2232f08915d647ee4b1

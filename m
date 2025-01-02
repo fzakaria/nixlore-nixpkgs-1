@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.20.14 -> 0.20.15
-Date: Thu, 02 Jan 2025 09:09:24 +0000
-Message-ID: <370131.r2527226643@nixpkgs.nixlore.dev>
-In-Reply-To: <370131@nixpkgs.nixlore.dev>
-References: <370131@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rspamd (on aarch64-linux)
+Date: Thu, 02 Jan 2025 09:19:11 +0000
+Message-ID: <370123.c2567473651@nixpkgs.nixlore.dev>
+In-Reply-To: <370123@nixpkgs.nixlore.dev>
+References: <370123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370131#pullrequestreview-2527226643
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370123#issuecomment-2567473651
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I suppose we could also look into packaging vectorscan (the portable fork of hyperscan). The patch is still needed for users who prefer to not use either.

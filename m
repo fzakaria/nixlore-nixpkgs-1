@@ -1,23 +1,39 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.textual: 0.86.1 -> 1.0.0
-Date: Thu, 02 Jan 2025 07:20:42 +0000
-Message-ID: <370103.rc1900597002@nixpkgs.nixlore.dev>
-In-Reply-To: <370103.patch.34ba1df71353@nixpkgs.nixlore.dev>
-References: <370103@nixpkgs.nixlore.dev> <370103.patch.34ba1df71353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 10.1.0 -> 10.2.0
+Date: Thu, 02 Jan 2025 07:21:06 +0000
+Message-ID: <370083.rc1900597187@nixpkgs.nixlore.dev>
+In-Reply-To: <370083.patch.ea75ad05741a@nixpkgs.nixlore.dev>
+References: <370083@nixpkgs.nixlore.dev> <370083.patch.ea75ad05741a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370103#discussion_r1900597002
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370083#discussion_r1900597187
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-> @@ -68,10 +69,16 @@ buildPythonPackage rec {
->    disabledTests = [
->      # Assertion issues
->      "test_textual_env_var"
-> +    "test_cursor_page_down"
-> +    "test_cursor_page_up"
+> diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
+> @@ -33,14 +34,15 @@ stdenv.mkDerivation rec {
+> [...]
+>      lazarus
+>      fpc
+>    ];
+>  
+>    buildInputs = [
+>      xorg.libX11
+> -    libsForQt5.libqtpas
+> +    qt6.qtbase
 
-Tests don't change when I remove these two on `x86_64-linux`. Did the assertion issues happen on other platforms or can we safely remove these?
+Could be in a:
+
+```nix
+] ++ (with qt6Packages; [
+```
+
+…together with the `libqtpas` to save the repeated `qt6Packages`, but:
+
+```suggestion
+    qt6Packages.qtbase
+```
+
+…is fine.

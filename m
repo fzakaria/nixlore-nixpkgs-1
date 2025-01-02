@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: switch to openexr_3
-Date: Thu, 02 Jan 2025 10:03:20 +0000
-Message-ID: <366939.c2567526278@nixpkgs.nixlore.dev>
-In-Reply-To: <366939@nixpkgs.nixlore.dev>
-References: <366939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: kubelet.extraConfig should be `attrsOf json.type`
+Date: Thu, 02 Jan 2025 13:47:19 +0000
+Message-ID: <366592.r2527599424@nixpkgs.nixlore.dev>
+In-Reply-To: <366592@nixpkgs.nixlore.dev>
+References: <366592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366939#issuecomment-2567526278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366592#pullrequestreview-2527599424
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #370170
+Approved.
+
+Yes, that looked like an oversight on my part. Thanks!
+
+tests.kubernetes.rbac.multinode succeeds
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>

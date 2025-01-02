@@ -1,43 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-trevJ-lua: init at 2024-12-23
-Date: Thu, 02 Jan 2025 21:45:39 +0000
-Message-ID: <370384.c2568419644@nixpkgs.nixlore.dev>
-In-Reply-To: <370384@nixpkgs.nixlore.dev>
-References: <370384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] lock: 1.3.6 -> 1.3.7
+Date: Thu, 02 Jan 2025 21:45:43 +0000
+Message-ID: <370388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370384#issuecomment-2568419644
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370388
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #370016.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370384`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.nvim-trevJ-lua
-- vimPluginsUpdater
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.nvim-trevJ-lua
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.nvim-trevJ-lua
-- vimPluginsUpdater
+GitHub: https://github.com/NixOS/nixpkgs/pull/370388
+base-commit: c1df670defed20aa0135b2232f08915d647ee4b1

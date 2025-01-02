@@ -1,95 +1,66 @@
-From: "hardfau1t" <hardfau1t@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Freecad wayland missing ifcopenshell dependency
-Date: Thu, 02 Jan 2025 04:40:20 +0000
-Message-ID: <370121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solaar: 1.1.13 -> 1.1.14 and enable tests
+Date: Thu, 02 Jan 2025 04:41:02 +0000
+Message-ID: <370122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370121
-X-GitHub-Login: hardfau1t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370122
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-Upon opening BIM workspace, freecad throws error
-```
-Running the Python command 'BIM_Project' failed:
-Traceback (most recent call last):
-  File "/nix/store/ffq5vq0vxc5py7id8nkh72vxq6bplid7-freecad-1.0.0/Mod/BIM/bimcommands/BimProject.py", line 49, in Activated
-    from nativeifc import ifc_tools
-  File "/nix/store/vv9rp0yfw8b8jc9ssg7mgn9xrgrfsyai-shiboken2-5.15.15/lib/python3.11/site-packages/shiboken2/files.dir/shibokensupport/feature.py", line 139, in _import
-    return original_import(name, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/ffq5vq0vxc5py7id8nkh72vxq6bplid7-freecad-1.0.0/Mod/BIM/nativeifc/ifc_tools.py", line 32, in <module>
-    from importers import exportIFC
-  File "/nix/store/vv9rp0yfw8b8jc9ssg7mgn9xrgrfsyai-shiboken2-5.15.15/lib/python3.11/site-packages/shiboken2/files.dir/shibokensupport/feature.py", line 139, in _import
-    return original_import(name, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/ffq5vq0vxc5py7id8nkh72vxq6bplid7-freecad-1.0.0/Mod/BIM/importers/exportIFC.py", line 43, in <module>
-    from importers import exportIFCHelper
-  File "/nix/store/vv9rp0yfw8b8jc9ssg7mgn9xrgrfsyai-shiboken2-5.15.15/lib/python3.11/site-packages/shiboken2/files.dir/shibokensupport/feature.py", line 139, in _import
-    return original_import(name, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/ffq5vq0vxc5py7id8nkh72vxq6bplid7-freecad-1.0.0/Mod/BIM/importers/exportIFCHelper.py", line 27, in <module>
-    import ifcopenshell
-  File "/nix/store/vv9rp0yfw8b8jc9ssg7mgn9xrgrfsyai-shiboken2-5.15.15/lib/python3.11/site-packages/shiboken2/files.dir/shibokensupport/feature.py", line 139, in _import
-    return original_import(name, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-No module named 'ifcopenshell'
-```
-## Steps To Reproduce
+Supersedes #369981
 
-Steps to reproduce the behavior:
+pytest are enabled and import tests are checked against the gtk module, so the error in the previous automatic update can be caught now.
+Manually tested GUI with my mouse and it works fine.
 
-1. Install freecad-wayland
-2. launch freecad
-3. switch to BIM workspace
-4. Create a new file
-5. Create new BIM project
+## Things done
 
-## Expected behavior
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-No error should come
+## `nixpkgs-review` result
 
-## Screenshots
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-![image](https://github.com/user-attachments/assets/e9e67231-577d-4f84-b433-d082c37dc065)
+Command: `nixpkgs-review`
 
-## Additional context
+---
+### `x86_64-linux`
 
-I was able to resolve this by overriding buildinputs
-```nix
-    custom_freecad = pkgs.freecad-wayland.overrideAttrs {
-      buildInputs = pkgs.freecad-wayland.buildInputs ++ [ pkgs.python311Packages.ifcopenshell ];
-    };
-```
-## Metadata
+  :white_check_mark: 3 packages built:
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.68, NixOS, 24.11 (Vicuna), 24.11.712091.3ffbbdbac056`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"home-manager-24.11.tar.gz, nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-
-@gebner
-@AndersonTorres
-@srounce
+- solaar.udev (logitech-udev-rules)
+- solaar
+- solaar.dist
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370121
+GitHub: https://github.com/NixOS/nixpkgs/pull/370122
+base-commit: 4978575faba731dbd5b3dc8f5001c1fd2968adce

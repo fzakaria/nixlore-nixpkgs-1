@@ -1,27 +1,21 @@
-From: "senseab" <senseab@users.noreply.github.com>
+From: "dtgagnon" <dtgagnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crproxy: init module crproxy
-Date: Thu, 02 Jan 2025 00:39:25 +0000
-Message-ID: <356098.rc1900485586@nixpkgs.nixlore.dev>
-In-Reply-To: <356098.rc1899547011@nixpkgs.nixlore.dev>
-References: <356098@nixpkgs.nixlore.dev> <356098.rc1899547011@nixpkgs.nixlore.dev>
+Subject: Re: Package request: windsurf
+Date: Thu, 02 Jan 2025 04:13:31 +0000
+Message-ID: <356478.c2567270289@nixpkgs.nixlore.dev>
+In-Reply-To: <356478@nixpkgs.nixlore.dev>
+References: <356478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356098#discussion_r1900485586
-X-GitHub-Login: senseab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356478#issuecomment-2567270289
+X-GitHub-Login: dtgagnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/crproxy.nix b/nixos/modules/services/networking/crproxy.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +      default = [ ];
-> +      description = "simple auth user and password (default [])";
-> +    };
-> +
-> +    privilegedIPList = mkOption {
-> +      default = [ ];
-> +      type = types.listOf types.str;
-> +      description = "privileged IP list";
+I have most of a package with a script for automatic updates thrown together, but it's just based on the workaround KenMacD shared.
 
-I have updated the code, see the latest version
+Haven't packaged anything the 'legit' way yet, so I'm hesitant to put my hat in the ring when someone with actual knowledge may be able to take care of this with less fuss.
+
+Here's what I have so far - the script works to update the package, except for the SHA256 line. Doesn't work there yet, I just do that manually most of the time.
+
+https://github.com/dtgagnon/nix-config/tree/main/packages/windsurf

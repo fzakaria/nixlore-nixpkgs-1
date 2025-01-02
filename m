@@ -1,15 +1,32 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: starship-sf64
-Date: Thu, 02 Jan 2025 18:51:54 +0000
-Message-ID: <370290.c2568220771@nixpkgs.nixlore.dev>
-In-Reply-To: <370290@nixpkgs.nixlore.dev>
-References: <370290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: 1.0.5 -> 1.0.6
+Date: Thu, 02 Jan 2025 18:52:16 +0000
+Message-ID: <370330.r2528064947@nixpkgs.nixlore.dev>
+In-Reply-To: <370330@nixpkgs.nixlore.dev>
+References: <370330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370290#issuecomment-2568220771
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370330#pullrequestreview-2528064947
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's unfortunate. I'm willing to help out with the suggested "dangerous" repo. My main motivator for work on nixpkgs is game related stuff, and if parts of that are gonna start being outlawed here, I'll shift my focus elsewhere.
+Approved.
+
+LGTM, spot testing went fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370330`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- legcord
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

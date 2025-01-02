@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.marimo: 0.10.5 -> 0.10.9
-Date: Thu, 02 Jan 2025 16:11:48 +0000
-Message-ID: <370172.merged.1735834308@nixpkgs.nixlore.dev>
-In-Reply-To: <370172@nixpkgs.nixlore.dev>
-References: <370172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] denemo: 2.6.0 -> 2.6.43 (fix for GCC 14)
+Date: Thu, 02 Jan 2025 16:11:53 +0000
+Message-ID: <370292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370172
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370292
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df24922a1400241dae323af55f30e4318a6ca65.
+Not entirely sure if this is a "stable" release.
+
+ref. #356812
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370292
+base-commit: 941b4d6dfda9c68785239a38953da4b82eed9591

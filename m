@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GNOME staging updates 2024-12-31
-Date: Thu, 02 Jan 2025 14:49:39 +0000
-Message-ID: <369753.c2567889305@nixpkgs.nixlore.dev>
-In-Reply-To: <369753@nixpkgs.nixlore.dev>
-References: <369753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Thu, 02 Jan 2025 14:55:32 +0000
+Message-ID: <369729.c2567898553@nixpkgs.nixlore.dev>
+In-Reply-To: <369729@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369753#issuecomment-2567889305
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2567898553
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[GNOME/pango@1.55.0..1.55.5](https://github.com/GNOME/pango/compare/1.55.0..1.55.5) doesn't sound like "no changes" for me and [the commit 1.55.5 tagged on](https://gitlab.gnome.org/GNOME/pango/-/commit/42ecad3b293191fcf48f7e256a40eab60a75e3af) is only on a branch "ci-test-release-3", did upstream clarify this release is actually a release? :joy:
+Well yes, that isn't going to work. Mesa version needs to match. You could hack around this by building mesa.drivers from this same revision and `LD_PRELOAD`ing the relevant driver's `.so`.

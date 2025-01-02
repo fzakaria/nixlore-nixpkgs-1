@@ -1,21 +1,23 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor: Build remote server
-Date: Wed, 01 Jan 2025 23:04:58 +0000
-Message-ID: <366966.c2567175094@nixpkgs.nixlore.dev>
-In-Reply-To: <366966@nixpkgs.nixlore.dev>
-References: <366966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wpa_supplicant: finetune service dependencies
+Date: Thu, 02 Jan 2025 08:36:08 +0000
+Message-ID: <366953.c2567428025@nixpkgs.nixlore.dev>
+In-Reply-To: <366953@nixpkgs.nixlore.dev>
+References: <366953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366966#issuecomment-2567175094
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366953#issuecomment-2567428025
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Building the server on the NixOS machine that runs the Zed GUI has little value.
-> 
-> Does the version need to be the same?
-> 
-> I think I had problems using ssh with zed-editor when the version didn't match.
+> The current requires/wantedBy dependencies present a number of problems, especially for WiFi modules that might not be available at boot time (which is when the boot will be delayed by the service timeout of 1m30s.) Removal of wantedBy in particular avoids such blocking from taking place.
 
-I'll test that tomorrow using 0.166.2 from #370017 as server and 0.167.1 as client (and vice versa).
+Note that you don't need to specify the interface: leaving it empty the service start script will wait for the first to appear and start the service with that one.
+
+> The upheldBy dependency type will ensure that the supplicant is running for as long as the specified device exists
+
+> Furthermore, once the service fails to launch at boot for this reason, the device appearing at a later date (most relevant to USB-pluggable WiFi antennae,) the WPA supplicant wouldn't be launched
+
+Did you check that wpa_supplicant is actually started when plugging in the device? This is a problem for `networking.interfaces` too (configuring an interface that doesn't necessarily exists at boot, #360092) and the only way I've found was to write a udev rule or override the generated device unit.

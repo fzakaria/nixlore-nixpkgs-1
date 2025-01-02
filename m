@@ -1,16 +1,17 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rubyPackages.prism
-Date: Thu, 02 Jan 2025 12:02:12 +0000
-Message-ID: <369508.c2567671553@nixpkgs.nixlore.dev>
-In-Reply-To: <369508@nixpkgs.nixlore.dev>
-References: <369508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 0.55.1 -> 0.55.2
+Date: Thu, 02 Jan 2025 12:44:21 +0000
+Message-ID: <369317.r2527511742@nixpkgs.nixlore.dev>
+In-Reply-To: <369317@nixpkgs.nixlore.dev>
+References: <369317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369508#issuecomment-2567671553
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369317#pullrequestreview-2527511742
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the latest version of prism is v1.3.0 on rubygems. And this one seems to compile fine.  
-Any reason why we are using 0.24.0 in ruby-packages.nix? :thinking:
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

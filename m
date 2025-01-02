@@ -1,190 +1,53 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal-cli: remove deprecated tctl
-Date: Thu, 02 Jan 2025 14:10:33 +0000
-Message-ID: <370247.patch.9c30e77665b2@nixpkgs.nixlore.dev>
-In-Reply-To: <370247@nixpkgs.nixlore.dev>
-References: <370247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dbeaver-bin: 24.3.0 -> 24.3.2
+Date: Thu, 02 Jan 2025 14:10:58 +0000
+Message-ID: <370248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370247/commits/9c30e77665b2909b2cc7ed89e4b31a4f4936999a
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370248
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/temporal-cli/package.nix | 142 ++++++-----------------
- 1 file changed, 38 insertions(+), 104 deletions(-)
+Releases:
+- https://github.com/dbeaver/dbeaver/releases/tag/24.3.1
+- https://github.com/dbeaver/dbeaver/releases/tag/24.3.2
 
-diff --git a/pkgs/by-name/te/temporal-cli/package.nix b/pkgs/by-name/te/temporal-cli/package.nix
-index d83ada41b6ae..8b45d33de589 100644
---- a/pkgs/by-name/te/temporal-cli/package.nix
-+++ b/pkgs/by-name/te/temporal-cli/package.nix
-@@ -3,18 +3,22 @@
-   fetchFromGitHub,
-   buildGoModule,
-   installShellFiles,
--  symlinkJoin,
-   stdenv,
- }:
- 
--let
--  metaCommon = {
--    description = "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal";
--    homepage = "https://docs.temporal.io/cli";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ aaronjheng ];
-+buildGoModule rec {
-+  pname = "temporal-cli";
-+  version = "1.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "temporalio";
-+    repo = "cli";
-+    rev = "v${version}";
-+    hash = "sha256-7wURMdi357w5S4s909PTUZanRzFyWM588DMY7iYWP88=";
-   };
- 
-+  vendorHash = "sha256-umGwew8RwewlYJQD1psYSd9bu67cPEiHBJkQRJGjyGY=";
-+
-   overrideModAttrs = old: {
-     # https://gitlab.com/cznic/libc/-/merge_requests/10
-     postBuild = ''
-@@ -22,110 +26,40 @@ let
-     '';
-   };
- 
--  tctl-next = buildGoModule rec {
--    pname = "tctl-next";
--    version = "1.1.2";
--
--    src = fetchFromGitHub {
--      owner = "temporalio";
--      repo = "cli";
--      rev = "v${version}";
--      hash = "sha256-7wURMdi357w5S4s909PTUZanRzFyWM588DMY7iYWP88=";
--    };
--
--    vendorHash = "sha256-umGwew8RwewlYJQD1psYSd9bu67cPEiHBJkQRJGjyGY=";
--
--    inherit overrideModAttrs;
-+  nativeBuildInputs = [ installShellFiles ];
- 
--    nativeBuildInputs = [ installShellFiles ];
--
--    excludedPackages = [
--      "./cmd/docgen"
--      "./tests"
--    ];
--
--    ldflags = [
--      "-s"
--      "-w"
--      "-X github.com/temporalio/cli/temporalcli.Version=${version}"
--    ];
--
--    # Tests fail with x86 on macOS Rosetta 2
--    doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64);
--
--    preCheck = ''
--      export HOME="$(mktemp -d)"
--    '';
--
--    postInstall = ''
--      installShellCompletion --cmd temporal \
--        --bash <($out/bin/temporal completion bash) \
--        --fish <($out/bin/temporal completion fish) \
--        --zsh <($out/bin/temporal completion zsh)
--    '';
--
--    __darwinAllowLocalNetworking = true;
--
--    meta = metaCommon // {
--      mainProgram = "temporal";
--    };
--  };
--
--  tctl = buildGoModule rec {
--    pname = "tctl";
--    version = "1.18.1";
--
--    src = fetchFromGitHub {
--      owner = "temporalio";
--      repo = "tctl";
--      rev = "v${version}";
--      hash = "sha256-LX4hyPme+mkNmPvrTHIT5Ow3QM8BTAB7MXSY1fa8tSk=";
--    };
--
--    vendorHash = "sha256-294lnUKnXNrN6fJ+98ub7LwsJ9aT+FzWCB3nryfAlCI=";
--
--    inherit overrideModAttrs;
--
--    nativeBuildInputs = [ installShellFiles ];
--
--    excludedPackages = [ "./cmd/copyright" ];
--
--    ldflags = [
--      "-s"
--      "-w"
--    ];
--
--    preCheck = ''
--      export HOME="$(mktemp -d)"
--    '';
-+  excludedPackages = [
-+    "./cmd/docgen"
-+    "./tests"
-+  ];
- 
--    postInstall = ''
--      installShellCompletion --cmd tctl \
--        --bash <($out/bin/tctl completion bash) \
--        --zsh <($out/bin/tctl completion zsh)
--    '';
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/temporalio/cli/temporalcli.Version=${version}"
-+  ];
- 
--    __darwinAllowLocalNetworking = true;
-+  # Tests fail with x86 on macOS Rosetta 2
-+  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64);
- 
--    meta = metaCommon // {
--      mainProgram = "tctl";
--    };
--  };
--in
--symlinkJoin rec {
--  pname = "temporal-cli";
--  inherit (tctl-next) version;
--  name = "${pname}-${version}";
-+  preCheck = ''
-+    export HOME="$(mktemp -d)"
-+  '';
- 
--  paths = [
--    tctl-next
--    tctl
--  ];
-+  postInstall = ''
-+    installShellCompletion --cmd temporal \
-+      --bash <($out/bin/temporal completion bash) \
-+      --fish <($out/bin/temporal completion fish) \
-+      --zsh <($out/bin/temporal completion zsh)
-+  '';
- 
--  passthru = { inherit tctl tctl-next; };
-+  __darwinAllowLocalNetworking = true;
- 
--  meta = metaCommon // {
-+  meta = {
-+    description = "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal";
-+    homepage = "https://docs.temporal.io/cli";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aaronjheng ];
-     mainProgram = "temporal";
--    platforms = lib.unique (lib.concatMap (drv: drv.meta.platforms) paths);
-   };
- }
+> error: auto-patchelf could not satisfy dependency libc.so.8 wanted by /nix/store/ab3h9jijfkia59ia1bnncaz6yx43l2rb-dbeaver-bin-24.3.1/opt/dbeaver/plugins/com.sun.jna_5.15.0.v20240915-2000/com/sun/jna/dragonflybsd-x86-64/libjnidispatch.so
+
+I couldn't find a `libc.so.8` library with `nix-locate` or on the internet so I made autopatchelf ignore it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370248
+base-commit: 3d4bb1b301081a7232489beabf25d5fe3005bd40

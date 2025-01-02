@@ -1,39 +1,30 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wat: 0.3.0 -> 0.4.3
-Date: Thu, 02 Jan 2025 21:19:50 +0000
-Message-ID: <370381.patch.33510a9252e7@nixpkgs.nixlore.dev>
-In-Reply-To: <370381@nixpkgs.nixlore.dev>
-References: <370381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.textual: 0.86.1 -> 1.0.0
+Date: Thu, 02 Jan 2025 21:24:28 +0000
+Message-ID: <370103.rc1901273644@nixpkgs.nixlore.dev>
+In-Reply-To: <370103.patch.34ba1df71353@nixpkgs.nixlore.dev>
+References: <370103@nixpkgs.nixlore.dev> <370103.patch.34ba1df71353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370381/commits/33510a9252e717586abb2abec73ee3888fed32b6
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370103#discussion_r1901273644
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+> @@ -65,14 +66,23 @@ buildPythonPackage rec {
+> [...]
+>  
+> -    # Requirements for tests are not quite ready
+> -    "test_register_language"
+> -    "test_language_binary_missing"
+> -  ];
+> +      # Requirements for tests are not quite ready
+> +      "test_register_language"
+> +      "test_language_binary_missing"
 
-diff --git a/pkgs/development/python-modules/wat/default.nix b/pkgs/development/python-modules/wat/default.nix
-index 4231336c31ce..243f4aab3044 100644
---- a/pkgs/development/python-modules/wat/default.nix
-+++ b/pkgs/development/python-modules/wat/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "wat";
--  version = "0.3.0";
-+  version = "0.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "igrek51";
-     repo = "wat";
-     rev = version;
--    hash = "sha256-WCMMj4KtfWOp6LsS4XHD/M/iepstVasHknEvEUTMMM8=";
-+    hash = "sha256-AiCu62Kemlziv7whFmXwsumJSAFxLWPkwm4gFh1IGko=";
-   };
- 
-   build-system = [ setuptools ];
+This test no longer exists, so we can remove it.
+
+```suggestion
+```

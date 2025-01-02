@@ -1,26 +1,74 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
-Date: Thu, 02 Jan 2025 11:07:43 +0000
-Message-ID: <370184.rc1900766683@nixpkgs.nixlore.dev>
-In-Reply-To: <370184.rc1900765361@nixpkgs.nixlore.dev>
-References: <370184@nixpkgs.nixlore.dev> <370184.rc1900765361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pyseries: init at 1.0.26
+Date: Thu, 02 Jan 2025 11:08:02 +0000
+Message-ID: <370182.c2567606538@nixpkgs.nixlore.dev>
+In-Reply-To: <370182@nixpkgs.nixlore.dev>
+References: <370182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900766683
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370182#issuecomment-2567606538
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
-> @@ -0,0 +1,28 @@
-> +#! /usr/bin/env bash
-> +
-> +id="$1"
-> +pid="$(pgrep -f "sleep $id" | head -n1)"
-> +
-> +# helper to extract variables from the build env
-> +getVar(){
-> +  nsenter --mount --target "$pid" /bin/sh -c "
+## `nixpkgs-review` result
 
-Rather than xargs, I think `read` might be better actually. It will also work if environment variables contain newline. Something like this: https://stackoverflow.com/a/8677566 minus reading from a file instead of a process
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370182`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.pyedflib
+- python312Packages.pyedflib.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python313Packages.pyedflib
+- python313Packages.pyedflib.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyedflib
+- python312Packages.pyedflib.dist
+- python313Packages.pyedflib
+- python313Packages.pyedflib.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.pyedflib
+- python312Packages.pyedflib.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python313Packages.pyedflib
+- python313Packages.pyedflib.dist

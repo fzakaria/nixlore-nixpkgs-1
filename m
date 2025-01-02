@@ -1,15 +1,36 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 3.2.3 -> 3.2.4
-Date: Thu, 02 Jan 2025 10:05:17 +0000
-Message-ID: <369674.merged.1735812317@nixpkgs.nixlore.dev>
-In-Reply-To: <369674@nixpkgs.nixlore.dev>
-References: <369674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xzoom: fix gcc-14
+Date: Thu, 02 Jan 2025 10:10:24 +0000
+Message-ID: <369803.r2527310678@nixpkgs.nixlore.dev>
+In-Reply-To: <369803@nixpkgs.nixlore.dev>
+References: <369803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369674
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369803#pullrequestreview-2527310678
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 872efd3d1034d5e8478cc614d81a7c5eff3945e0.
+Approved.
+
+Thanks! I was about to open the same PR
+
+Tested the binary on x86_64-linux, LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369803`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xzoom
+
+(no issues with nixpkgs-review, probably because I'm running it on a VM I rarely update)
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

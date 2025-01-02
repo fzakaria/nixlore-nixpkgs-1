@@ -1,15 +1,46 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_buck2_2024-10-15_=E2=86=92_2025-01-02?=
-Date: Thu, 02 Jan 2025 22:32:47 +0000
-Message-ID: <370366.c2568462870@nixpkgs.nixlore.dev>
-In-Reply-To: <370366@nixpkgs.nixlore.dev>
-References: <370366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGraalvm: fix build on x86_64-darwin
+Date: Thu, 02 Jan 2025 22:33:30 +0000
+Message-ID: <370386.c2568463485@nixpkgs.nixlore.dev>
+In-Reply-To: <370386@nixpkgs.nixlore.dev>
+References: <370386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370366#issuecomment-2568462870
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370386#issuecomment-2568463485
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/370397 for a reindeer update as well, because why not?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370386`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- dapl-native
+- dbqn-native
+- obb
+
+  :white_check_mark: 15 packages built:
+
+- babashka
+- babashka-unwrapped
+- bbin
+- certificate-ripper
+- clj-kondo
+- cljfmt
+- clojure-lsp
+- cq
+- graalvm-ce
+- jet
+- neil
+- scala-update
+- vscode-extensions.betterthantomorrow.calva
+- yamlscript
+- zprint

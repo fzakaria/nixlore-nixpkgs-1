@@ -1,27 +1,45 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "xcccdjsn" <xcccdjsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dam: init at 0-unstable-2024-11-10
-Date: Thu, 02 Jan 2025 00:30:25 +0000
-Message-ID: <369971.rc1900484426@nixpkgs.nixlore.dev>
-In-Reply-To: <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
-References: <369971@nixpkgs.nixlore.dev> <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
+Subject: Re: Rnote package : settings are not saved
+Date: Thu, 02 Jan 2025 00:54:00 +0000
+Message-ID: <369962.c2567204779@nixpkgs.nixlore.dev>
+In-Reply-To: <369962@nixpkgs.nixlore.dev>
+References: <369962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369971#discussion_r1900484426
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369962#issuecomment-2567204779
+X-GitHub-Login: xcccdjsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dam/package.nix b/pkgs/by-name/da/dam/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    fcft
-> +    pixman
-> +  ];
-> +
-> +  makeFlags = [
-> +    "PREFIX=${placeholder "out"}"
-> +  ];
-> +
+> I couldn't reproduce it :(
+> 
+>  2025-01-01.16-00-41.mp4 
+> Do you (or from the upstream issue @xcccdjsn) use NixOS (the distribution) or just the Nix package manager on another distro?
+> 
+> The the data should be saved when you have dconf enabled, can you check `dconf dump /com/github/flxzt/rnote/`?
+> 
+> When launching `rnote` from a terminal, do you see anything unusual like it failing to save the dconf values?
+> 
+> In the upstream issue you mentioned `glib-compile-schemas`, I will look into this in the future. I see other packages using this, so it could be a fix for the issue.
 
-`passthru.updateScript = unstableGitUpdater { }`
+
+
+> I couldn't reproduce it :(
+> 
+>  2025-01-01.16-00-41.mp4 
+> Do you (or from the upstream issue @xcccdjsn) use NixOS (the distribution) or just the Nix package manager on another distro?
+> 
+> The the data should be saved when you have dconf enabled, can you check `dconf dump /com/github/flxzt/rnote/`?
+> 
+> When launching `rnote` from a terminal, do you see anything unusual like it failing to save the dconf values?
+> 
+> In the upstream issue you mentioned `glib-compile-schemas`, I will look into this in the future. I see other packages using this, so it could be a fix for the issue.
+
+Yes, I use nixos.
+
+No, I'll do it later.
+
+No. 
+
+Thank you your reply! I am quite busy at the moment and will likely try again in a few days.

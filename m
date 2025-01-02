@@ -1,33 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] azure-cli-extensions: update package set
-Date: Thu, 02 Jan 2025 09:43:55 +0000
-Message-ID: <368189.c2567502963@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 09:49:34 +0000
+Message-ID: <368189.merged.1735811374@nixpkgs.nixlore.dev>
 In-Reply-To: <368189@nixpkgs.nixlore.dev>
 References: <368189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368189#issuecomment-2567502963
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368189
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368189`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- azure-cli-extensions.managednetworkfabric
-- azure-cli-extensions.managednetworkfabric.dist
-- azure-cli-extensions.networkcloud
-- azure-cli-extensions.networkcloud.dist
-- azure-cli-extensions.qumulo
-- azure-cli-extensions.qumulo.dist
-- azure-cli-extensions.stack-hci-vm
-- azure-cli-extensions.stack-hci-vm.dist
+Merged into master as 47d83df727e65d58bb7b7b9527e601e5399f11a7.

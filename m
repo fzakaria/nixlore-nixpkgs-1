@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sview: init at 20_08
-Date: Wed, 01 Jan 2025 17:50:51 +0000
-Message-ID: <344922.rc1900438296@nixpkgs.nixlore.dev>
-In-Reply-To: <344922.rc1885749962@nixpkgs.nixlore.dev>
-References: <344922@nixpkgs.nixlore.dev> <344922.rc1885749962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotube: add aarch64 support
+Date: Thu, 02 Jan 2025 20:21:10 +0000
+Message-ID: <344837.c2568324597@nixpkgs.nixlore.dev>
+In-Reply-To: <344837@nixpkgs.nixlore.dev>
+References: <344837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344922#discussion_r1900438296
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344837#issuecomment-2568324597
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/sview/package.nix b/pkgs/by-name/sv/sview/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "sview";
-> +  version = "20_08";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gkv311";
-> +    repo = "sview";
-> +    rev = version;
-
-Yes, `tag` is new, see #355973.
+I believe this has been superseded by https://github.com/NixOS/nixpkgs/pull/368631

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dbip-{asn,city,country}-lite: 2014-12 -> 2025-01
-Date: Thu, 02 Jan 2025 01:35:15 +0000
-Message-ID: <369965.merged.1735781715@nixpkgs.nixlore.dev>
-In-Reply-To: <369965@nixpkgs.nixlore.dev>
-References: <369965@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Thu, 02 Jan 2025 01:58:13 +0000
+Message-ID: <369777.c2567221959@nixpkgs.nixlore.dev>
+In-Reply-To: <369777@nixpkgs.nixlore.dev>
+References: <369777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369965
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369777#issuecomment-2567221959
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76ec51ad967a5fa74a3814c63591a9a7a449df1e.
+Actually I think I was just overriding it wrong and it *is* GCC 14. Hopefully we can find a more elegant solution than simply rolling back the compiler.

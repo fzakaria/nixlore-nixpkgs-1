@@ -1,25 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syspower: 0-unstable-2024-12-10 -> 0-unstable-2025-01-02
-Date: Thu, 02 Jan 2025 20:40:44 +0000
-Message-ID: <370325.rc1901244119@nixpkgs.nixlore.dev>
-In-Reply-To: <370325.patch.ffd89cf01fd7@nixpkgs.nixlore.dev>
-References: <370325@nixpkgs.nixlore.dev> <370325.patch.ffd89cf01fd7@nixpkgs.nixlore.dev>
+Subject: Re: Package request: starship-sf64
+Date: Thu, 02 Jan 2025 20:40:53 +0000
+Message-ID: <370290.c2568351827@nixpkgs.nixlore.dev>
+In-Reply-To: <370290@nixpkgs.nixlore.dev>
+References: <370290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370325#discussion_r1901244119
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370290#issuecomment-2568351827
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syspower/package.nix b/pkgs/by-name/sy/syspower/package.nix
-> @@ -9,13 +9,13 @@
->  }:
->  stdenv.mkDerivation {
->    pname = "syspower";
-> -  version = "0-unstable-2024-12-10";
-> +  version = "0-unstable-2025-1-2";
+> Of course you can; nobody stopping you.
 
-```suggestion
-  version = "0-unstable-2025-01-02";
-```
+I meant under `NixOS/dangerous` or something of the sort. We'll just have another NUR at this point.
+
+Of course, I remain unconvinced of the risk. If there was actually a major risk to Nixpkgs, then removing the current copyright-infringing packages would be a top priority.

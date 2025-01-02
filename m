@@ -1,15 +1,15 @@
 From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beam26Packages.elixir-ls: 0.25.0 -> 0.26.1
-Date: Thu, 02 Jan 2025 17:36:32 +0000
-Message-ID: <370080.c2568131298@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 17:36:33 +0000
+Message-ID: <370080.closed.1735839393@nixpkgs.nixlore.dev>
 In-Reply-To: <370080@nixpkgs.nixlore.dev>
 References: <370080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370080#issuecomment-2568131298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370080
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #370081
+Closed without merging.

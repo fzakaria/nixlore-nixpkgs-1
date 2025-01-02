@@ -1,50 +1,82 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] livebook: 0.14.4 -> 0.14.5, fix update script, tweak
-Date: Thu, 02 Jan 2025 19:24:01 +0000
-Message-ID: <370340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livebook: 0.14.4 -> 0.14.5, tweak, fix update script
+Date: Thu, 02 Jan 2025 19:24:02 +0000
+Message-ID: <370340.patch.595b69c36596@nixpkgs.nixlore.dev>
+In-Reply-To: <370340@nixpkgs.nixlore.dev>
+References: <370340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370340/commits/595b69c36596a3814bf09193ee735e904907db96
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **livebook: tweak**
-- **livebook: 0.14.4 -> 0.14.5**
-
-Closes https://github.com/NixOS/nixpkgs/pull/370326
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/by-name/li/livebook/package.nix | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370340
-base-commit: c53b7758b4d180012a0a151aed1e2972a2ffccbb
+diff --git a/pkgs/by-name/li/livebook/package.nix b/pkgs/by-name/li/livebook/package.nix
+index c346aa664be0..8dfe7a9cf5cc 100644
+--- a/pkgs/by-name/li/livebook/package.nix
++++ b/pkgs/by-name/li/livebook/package.nix
+@@ -7,10 +7,11 @@
+   erlang,
+   fetchFromGitHub,
+   nixosTests,
++  nix-update-script,
+ }:
+ beamPackages.mixRelease rec {
+   pname = "livebook";
+-  version = "0.14.4";
++  version = "0.14.5";
+ 
+   inherit elixir;
+ 
+@@ -21,14 +22,14 @@ beamPackages.mixRelease rec {
+   src = fetchFromGitHub {
+     owner = "livebook-dev";
+     repo = "livebook";
+-    rev = "v${version}";
+-    hash = "sha256-XpBJlPLr7E3OqTnLxnSmKCgDyiU1hT8WfOhWeRGYROA=";
++    tag = "v${version}";
++    hash = "sha256-VSxW+X5zt6npV4tVVgTEvQhjA+jTramSX5h92BWWaQM=";
+   };
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-jB6IOBX3LwdrEtaWY3gglo1HO2OhdiK8j3BgzfZ1nAU=";
++    hash = "sha256-FrkM82LO7GIFpKQfhlEUrAuKu33BzPBs6OrWW4C6pI0=";
+   };
+ 
+   postInstall = ''
+@@ -42,18 +43,21 @@ beamPackages.mixRelease rec {
+       --set MIX_REBAR3 ${rebar3}/bin/rebar3
+   '';
+ 
+-  passthru.tests = {
+-    livebook-service = nixosTests.livebook-service;
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      livebook-service = nixosTests.livebook-service;
++    };
+   };
+ 
+-  meta = with lib; {
+-    license = licenses.asl20;
++  meta = {
++    license = lib.licenses.asl20;
+     homepage = "https://livebook.dev/";
+     description = "Automate code & data workflows with interactive Elixir notebooks";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       munksgaard
+       scvalex
+     ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+   };
+ }

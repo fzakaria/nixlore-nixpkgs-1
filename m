@@ -1,8 +1,8 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Question: Multiple python versions collision
-Date: Thu, 02 Jan 2025 16:10:07 +0000
-Message-ID: <369997.closed.1735834207@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 16:10:21 +0000
+Message-ID: <369997.reopened.1735834221@nixpkgs.nixlore.dev>
 In-Reply-To: <369997@nixpkgs.nixlore.dev>
 References: <369997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

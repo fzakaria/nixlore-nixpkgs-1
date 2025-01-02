@@ -1,29 +1,29 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wallpaper-compat-hook: init
-Date: Thu, 02 Jan 2025 19:07:15 +0000
-Message-ID: <369862.rc1901180110@nixpkgs.nixlore.dev>
-In-Reply-To: <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
-References: <369862@nixpkgs.nixlore.dev> <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: init lib.stringsWithDeps.textClosureList
+Date: Thu, 02 Jan 2025 19:07:35 +0000
+Message-ID: <369776.rc1901180322@nixpkgs.nixlore.dev>
+In-Reply-To: <369776.patch.adbc2b154804@nixpkgs.nixlore.dev>
+References: <369776@nixpkgs.nixlore.dev> <369776.patch.adbc2b154804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369862#discussion_r1901180110
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369776#discussion_r1901180322
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh b/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
-> @@ -0,0 +1,76 @@
+> diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
+> @@ -52,10 +52,101 @@ let
 > [...]
+> -     topological sort of the depstrings. */
+> -
+> +  /**
+> +    Topologically sort a collection of dependent strings.
+> +    Only depstrings listed in `arg` and their dependencies will be included in the result.
 > +
-> +  local backgrounds_dir="$out/share/backgrounds"
-> +  local wallpapers_dir="$out/share/wallpapers"
-> +
-> +  # Default name, if there isn't already one that we can use
-> +  local default_wallpaper_name=$(echo "$pname" | sed 's/wallpapers\?//i' | sed 's/^-//' | sed 's/-$//')
-> +  # Detect if there is an existing directory in $backgrounds_dir that we can co-opt. If there are multiple, keep the default name.
-> +  local existing_wallpaper_dirs=($(find "$backgrounds_dir" -mindepth 1 -maxdepth 1 -type d))
+> +    ::: {.note}
+> +    Doesn't formally fulfill the topological sort definition, but it's good enough for our purpose in nixpkgs.
 
 ```suggestion
-  local existing_wallpaper_dirs=("$backgrounds_dir"/*/))
+    This function doesn't formally fulfill the definition of topological sorting, but it's good enough for our purposes in Nixpkgs.
 ```

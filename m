@@ -1,21 +1,30 @@
-From: "dtgagnon" <dtgagnon@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: windsurf
-Date: Thu, 02 Jan 2025 04:13:31 +0000
-Message-ID: <356478.c2567270289@nixpkgs.nixlore.dev>
-In-Reply-To: <356478@nixpkgs.nixlore.dev>
-References: <356478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crproxy: init module crproxy
+Date: Thu, 02 Jan 2025 11:38:18 +0000
+Message-ID: <356098.rc1900791248@nixpkgs.nixlore.dev>
+In-Reply-To: <356098.patch.e4e88dfeaf43@nixpkgs.nixlore.dev>
+References: <356098@nixpkgs.nixlore.dev> <356098.patch.e4e88dfeaf43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356478#issuecomment-2567270289
-X-GitHub-Login: dtgagnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356098#discussion_r1900791248
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have most of a package with a script for automatic updates thrown together, but it's just based on the workaround KenMacD shared.
+> diff --git a/nixos/modules/services/networking/crproxy.nix b/nixos/modules/services/networking/crproxy.nix
+> @@ -0,0 +1,172 @@
+> [...]
+> +
+> +    userpass = mkOption {
+> +      default = [ ];
+> +      example = literalExpression ''
+> +        [ "user1:password@docker.io" "user2:password@ghcr.io" ]
+> +      '';
+> +      type = types.listOf types.str;
+> +      description = "Host and username and password -u user:pwd@host, which can access the registry that needs login.";
 
-Haven't packaged anything the 'legit' way yet, so I'm hesitant to put my hat in the ring when someone with actual knowledge may be able to take care of this with less fuss.
-
-Here's what I have so far - the script works to update the package, except for the SHA256 line. Doesn't work there yet, I just do that manually most of the time.
-
-https://github.com/dtgagnon/nix-config/tree/main/packages/windsurf
+```suggestion
+      description = "Credentials for registries that require authentication.";
+```
+Format is obvious from example

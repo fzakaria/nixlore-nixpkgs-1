@@ -1,12 +1,12 @@
 From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
-Date: Thu, 02 Jan 2025 11:49:28 +0000
-Message-ID: <370184.rc1900800715@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 11:50:36 +0000
+Message-ID: <370184.rc1900801604@nixpkgs.nixlore.dev>
 In-Reply-To: <370184.rc1900770337@nixpkgs.nixlore.dev>
 References: <370184@nixpkgs.nixlore.dev> <370184.rc1900770337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900800715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900801604
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Can be overridden to zsh or fish, etc.
 > +    debugShell = "${bashInteractive}/bin/bash";
 
-So much typing ;) I want to be quick when debugging. There are currently zero uses of `debugShell` in nixpkgs.
+How about `failureShell`?

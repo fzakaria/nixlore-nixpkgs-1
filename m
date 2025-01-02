@@ -1,29 +1,62 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zfs-replicate: patch path to lz4 binary
-Date: Thu, 02 Jan 2025 14:34:52 +0000
-Message-ID: <370241.rc1900938292@nixpkgs.nixlore.dev>
-In-Reply-To: <370241.rc1900921063@nixpkgs.nixlore.dev>
-References: <370241@nixpkgs.nixlore.dev> <370241.rc1900921063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.24.0 -> 0.25.0
+Date: Thu, 02 Jan 2025 14:35:29 +0000
+Message-ID: <370160.c2567869410@nixpkgs.nixlore.dev>
+In-Reply-To: <370160@nixpkgs.nixlore.dev>
+References: <370160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370241#discussion_r1900938292
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370160#issuecomment-2567869410
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zf/zfs-replicate/package.nix b/pkgs/by-name/zf/zfs-replicate/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    hash = "sha256-VajMSoFZ4SQXpuF1Lo6S9IhxvspCfUwpNw5zg16uA3M=";
-> +  };
-> +
-> +  # For compression to work, both local and remote systems must have lz4 installed.
-> +  # This hard codes the path to the lz4 when running it on the local system.
-> +  postPatch = ''
-> +    substituteInPlace zfs/replicate/compress/command.py \
-> +      --replace-fail '("/usr/bin/env - lz4' '("${lib.getExe lz4}'
+lazyjj doesn't build with this version, I guess the default templates changed and snapshot tests need to be updated:
+```
+error: builder for '/nix/store/5s58rwnlggjiy89ynba5vjkmc57ldr8h-lazyjj-0.4.2.drv' failed with exit code 101;
+       last 25 log lines:
+       > Snapshot: get_commit_show
+       > Source: src/commander/log.rs:373
+       > ────────────────────────────────────────────────────────────────────────────────
+       > Expression: show
+       > ────────────────────────────────────────────────────────────────────────────────
+       > -old snapshot
+       > +new results
+       > ────────────┬───────────────────────────────────────────────────────────────────
+       >     0       │-"Commit ID: [COMMIT_ID]\nChange ID: [Change ID]\nAuthor: lazyjj <lazyjj@example.com> (([DATE_TIME]))\nCommitter: lazyjj <lazyjj@example.com> (([DATE_TIME]))\n\n    (no description set)\n\nAdded regular file README:\n        1: AAA"
+       >           0 │+"Commit ID: [COMMIT_ID]\nChange ID: [Change ID]\nAuthor   : lazyjj <lazyjj@example.com> (([DATE_TIME]))\nCommitter: lazyjj <lazyjj@example.com> (([DATE_TIME]))\n\n    (no description set)\n\nAdded regular file README:\n        1: AAA"
+       > ────────────┴───────────────────────────────────────────────────────────────────
+       > To update snapshots run `cargo insta review`
+       > Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+       > thread 'commander::log::tests::get_commit_show' panicked at /build/lazyjj-0.4.2-vendor.tar.gz/insta/src/runtime.rs:548:9:
+       > snapshot assertion for 'get_commit_show' failed in line 373
+       >
+       >
+       > failures:
+       >     commander::bookmarks::tests::get_bookmark_show
+       >     commander::files::tests::get_file_diff
+       >     commander::log::tests::get_commit_show
+       >
+       > test result: FAILED. 20 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+       >
+       > error: test failed, to rerun pass `--bin lazyjj`
+       For full logs, run 'nix log /nix/store/5s58rwnlggjiy89ynba5vjkmc57ldr8h-lazyjj-0.4.2.drv'.
+error: 1 dependencies of derivation '/nix/store/miv7n9s7nywmw0lq7f4v9vw0m736lb6y-review-shell.drv' failed to build
+```
+## `nixpkgs-review` result
 
-> The difference is subtle indeed. I deliberately included the opening parenthesis in the substitution string. Like so, it only matches the first (local system) command and not the second (remote system) one.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Actually, I changed the patch to be more "generous" and clearer.
+Command: `nixpkgs-review pr 370160`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- lazyjj
+
+  :white_check_mark: 1 package built:
+
+- jujutsu

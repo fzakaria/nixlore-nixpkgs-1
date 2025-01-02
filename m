@@ -1,15 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
-Date: Thu, 02 Jan 2025 14:55:32 +0000
-Message-ID: <369729.c2567898553@nixpkgs.nixlore.dev>
-In-Reply-To: <369729@nixpkgs.nixlore.dev>
-References: <369729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numbat: 1.14.0 -> 1.15.0
+Date: Thu, 02 Jan 2025 15:00:26 +0000
+Message-ID: <369982.merged.1735830026@nixpkgs.nixlore.dev>
+In-Reply-To: <369982@nixpkgs.nixlore.dev>
+References: <369982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2567898553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369982
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well yes, that isn't going to work. Mesa version needs to match. You could hack around this by building mesa.drivers from this same revision and `LD_PRELOAD`ing the relevant driver's `.so`.
+Merged into master as bd58b2e381a0060ed790b0f29587d4c0d48e907e.

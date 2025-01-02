@@ -1,38 +1,27 @@
-From: "Samuel Hierholzer (Adfinis AG)" <samuel.hierholzer@adfinis.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deja-dup: Fix missing dep for gdrive
-Date: Thu, 02 Jan 2025 12:54:13 +0000
-Message-ID: <370221.patch.822c3cb37f96@nixpkgs.nixlore.dev>
-In-Reply-To: <370221@nixpkgs.nixlore.dev>
-References: <370221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
+Date: Thu, 02 Jan 2025 12:56:38 +0000
+Message-ID: <370184.rc1900852611@nixpkgs.nixlore.dev>
+In-Reply-To: <370184.rc1900770337@nixpkgs.nixlore.dev>
+References: <370184@nixpkgs.nixlore.dev> <370184.rc1900770337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370221/commits/822c3cb37f96083877a582f688bb2ae78383ad9b
-X-GitHub-Login: Melkor333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900852611
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deja-dup/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/br/breakpointHook/package.nix b/pkgs/by-name/br/breakpointHook/package.nix
+> @@ -1,6 +1,37 @@
+> [...]
+>  makeSetupHook {
+>    name = "breakpoint-hook";
+>    meta.broken = !stdenv.buildPlatform.isLinux;
+> +  substitutions = {
+> +    attach = "${attach}/bin/attach";
+> +    # The default interactive shell in case $debugShell is not set in the derivation.
+> +    # Can be overridden to zsh or fish, etc.
+> +    debugShell = "${bashInteractive}/bin/bash";
 
-diff --git a/pkgs/by-name/de/deja-dup/package.nix b/pkgs/by-name/de/deja-dup/package.nix
-index b45c605a9d92..0c7d6883db31 100644
---- a/pkgs/by-name/de/deja-dup/package.nix
-+++ b/pkgs/by-name/de/deja-dup/package.nix
-@@ -11,6 +11,7 @@
-   itstool,
-   desktop-file-utils,
-   glib,
-+  glib-networking,
-   gtk4,
-   coreutils,
-   libsoup_3,
-@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libsoup_3
-     glib
-+    glib-networking
-     gtk4
-     libsecret
-     libadwaita
+It was confusing that this variable has the same name as the build time `debugShell` which is read by the hook. I changed it now.

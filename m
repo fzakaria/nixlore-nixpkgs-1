@@ -1,17 +1,49 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rspamd (on aarch64-linux)
-Date: Thu, 02 Jan 2025 08:17:29 +0000
-Message-ID: <370123.c2567411654@nixpkgs.nixlore.dev>
-In-Reply-To: <370123@nixpkgs.nixlore.dev>
-References: <370123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] protobuf: fix protoc used when cross-compiling
+Date: Thu, 02 Jan 2025 08:17:44 +0000
+Message-ID: <370155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370123#issuecomment-2567411654
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370155
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A related commit in rspamd, https://github.com/rspamd/rspamd/commit/b01d5d5a5f6f8d272827f0b447971f0786fc30b7 (part of rspamd/rspamd#5239), also introduces a segfault on aarch64 when trying to print the name of the simdutf implementation currently in use. ~~I believe it might be worth filing an upstream issue against rspamd for that.~~
+This basically inlines the fix applied in most consumers of protobuf.
 
-**Correction**: https://github.com/rspamd/rspamd/issues/5270 was found, https://github.com/rspamd/rspamd/commit/ccb45df90df60fae36b9438cfb2b0088e590306b fixes the issue, I recommend picking up this patch.
+OpenCV 4 derivation is simplified to automatically use the right protoc. (It didn't work before anyhow.)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: `pkgsCross.aarch64-multiplatform.protobuf_{21,23,24,25,26,27,28}` `pkgsCross.aarch64-multiplatform.opencv4` builds
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370155
+base-commit: ff0f85aa70850071151157478c24f99a1b2e5b66

@@ -1,65 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mistune: 3.0.2 -> 3.1.0
-Date: Thu, 02 Jan 2025 13:47:12 +0000
-Message-ID: <370240.patch.c336ae316528@nixpkgs.nixlore.dev>
-In-Reply-To: <370240@nixpkgs.nixlore.dev>
-References: <370240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] zfs-replicate: patch path to lz4 binary
+Date: Thu, 02 Jan 2025 13:47:37 +0000
+Message-ID: <370241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370240/commits/c336ae31652829aea181b6180eee1dd691ef4d08
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370241
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lepture/mistune/compare/refs/tags/v3.0.2...v3.1.0
+## Things done
 
-Changelog: https://github.com/lepture/mistune/blob/v3.1.0/docs/changes.rst
+- **zfs-replicate: move to by-name**
+- **zfs-replicate: clean derivation**
+- **zfs-replicate: patch path to lz4 binary**
+- **zfs-replicate: disable failing tests on darwin**
+
+cc @alunduil
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/mistune/default.nix        | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
-index 4cca52b9daac..129cef19d5ad 100644
---- a/pkgs/development/python-modules/mistune/default.nix
-+++ b/pkgs/development/python-modules/mistune/default.nix
-@@ -9,30 +9,29 @@
- 
- buildPythonPackage rec {
-   pname = "mistune";
--  version = "3.0.2";
-+  version = "3.1.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
--  format = "pyproject";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "lepture";
-     repo = "mistune";
-     tag = "v${version}";
--    hash = "sha256-OoTiqJ7hsFP1Yx+7xW3rL+Yc/O2lCMdhBBbaZucyZXM=";
-+    hash = "sha256-gXCFBe58Ij6CiwTddsI4tkPsGBR2z9D8dnxlvTXGSMw=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "mistune" ];
- 
--  meta = with lib; {
--    changelog = "https://github.com/lepture/mistune/blob/${src.rev}/docs/changes.rst";
-+  meta = {
-+    changelog = "https://github.com/lepture/mistune/blob/${src.tag}/docs/changes.rst";
-     description = "Sane Markdown parser with useful plugins and renderers";
-     homepage = "https://github.com/lepture/mistune";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ dotlambda ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370241
+base-commit: 10a75ab5b2c237e3c30556d65de3ee49ff4b6830

@@ -1,17 +1,16 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ancp-bids: 0.2.5 -> 0.2.6
-Date: Thu, 02 Jan 2025 20:50:58 +0000
-Message-ID: <369578.r2528200191@nixpkgs.nixlore.dev>
-In-Reply-To: <369578@nixpkgs.nixlore.dev>
-References: <369578@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: transcode
+Date: Thu, 02 Jan 2025 22:21:15 +0000
+Message-ID: <369573.c2568453401@nixpkgs.nixlore.dev>
+In-Reply-To: <369573@nixpkgs.nixlore.dev>
+References: <369573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369578#pullrequestreview-2528200191
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369573#issuecomment-2568453401
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+You could try doing `kdePackages.k3b.override { transcode = null; }`
+this worked for me.

@@ -1,55 +1,27 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mobilizon: fix internal version
-Date: Thu, 02 Jan 2025 15:25:10 +0000
-Message-ID: <370277.patch.2c43f705d0e6@nixpkgs.nixlore.dev>
-In-Reply-To: <370277@nixpkgs.nixlore.dev>
-References: <370277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mattermost-desktop: 5.9.0 -> 5.10.2; build from source
+Date: Thu, 02 Jan 2025 15:25:17 +0000
+Message-ID: <370210.rc1900987200@nixpkgs.nixlore.dev>
+In-Reply-To: <370210@nixpkgs.nixlore.dev>
+References: <370210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370277/commits/2c43f705d0e60dbd6cc807b928f48d4c5072cd9a
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370210#discussion_r1900987200
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mobilizon/0001-fix-version.patch | 13 +++++++++++++
- pkgs/servers/mobilizon/default.nix            |  5 +++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/servers/mobilizon/0001-fix-version.patch
+> diff --git a/pkgs/by-name/ma/mattermost-desktop/no-git.patch b/pkgs/by-name/ma/mattermost-desktop/no-git.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> +index 90d89c77..13d3917f 100644
+> +--- a/webpack.config.base.js
+> ++++ b/webpack.config.base.js
+> +@@ -7,7 +7,7 @@ const path = require('path');
+> +
+> + const webpack = require('webpack');
+> +
+> +-const VERSION = childProcess.execSync('git rev-parse --short HEAD', {cwd: __dirname}).toString();
 
-diff --git a/pkgs/servers/mobilizon/0001-fix-version.patch b/pkgs/servers/mobilizon/0001-fix-version.patch
-new file mode 100644
-index 000000000000..da4d8f436a52
---- /dev/null
-+++ b/pkgs/servers/mobilizon/0001-fix-version.patch
-@@ -0,0 +1,13 @@
-+diff --git a/mix.exs b/mix.exs
-+index 8338abf8..883e6987 100644
-+--- a/mix.exs
-++++ b/mix.exs
-+@@ -1,7 +1,7 @@
-+ defmodule Mobilizon.Mixfile do
-+   use Mix.Project
-+ 
-+-  @version "5.1.0"
-++  @version "5.1.1"
-+ 
-+   def project do
-+     [
-diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
-index a007a30f6f26..efd40acbfeef 100644
---- a/pkgs/servers/mobilizon/default.nix
-+++ b/pkgs/servers/mobilizon/default.nix
-@@ -19,6 +19,11 @@ in
- mixRelease rec {
-   inherit (common) pname version src;
- 
-+  # Version 5.1.1 failed to bump their internal package version,
-+  # which causes issues with static file serving in the NixOS module.
-+  # See https://github.com/NixOS/nixpkgs/pull/370277
-+  patches = [ ./0001-fix-version.patch ];
-+
-   nativeBuildInputs = [
-     git
-     cmake
+Can you do this using `substituteInPlace --replace-fail`?

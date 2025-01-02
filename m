@@ -1,47 +1,86 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "Spencer Pogorzelski" <34356756+spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pyside6-qtads: init at 4.3.1.1
-Date: Thu, 02 Jan 2025 02:30:30 +0000
-Message-ID: <370105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.cmake-build-extension: init at 0.6.1
+Date: Thu, 02 Jan 2025 02:30:31 +0000
+Message-ID: <370105.patch.f4b669e5d02a@nixpkgs.nixlore.dev>
+In-Reply-To: <370105@nixpkgs.nixlore.dev>
+References: <370105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370105/commits/f4b669e5d02a51a05d2107995feec408c7316165
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the python library [pyside6-qtads](https://github.com/mborgerson/pyside6_qtads), pyside6 bindings for the Qt Advanced Docking System, and it build dependency. Motivation: pyside6-qtads is a dependency of [angr-management](https://github.com/angr/angr-management) and this PR is a spinoff from #360310.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cmake-build-extension/default.nix         | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cmake-build-extension/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370105
-base-commit: 1b1382ea07878d6f91654dfa3bf3c146ce2d2060
+diff --git a/pkgs/development/python-modules/cmake-build-extension/default.nix b/pkgs/development/python-modules/cmake-build-extension/default.nix
+new file mode 100644
+index 000000000000..d27629477669
+--- /dev/null
++++ b/pkgs/development/python-modules/cmake-build-extension/default.nix
+@@ -0,0 +1,47 @@
++{
++  buildPythonPackage,
++  cmake,
++  fetchFromGitHub,
++  gitpython,
++  lib,
++  ninja,
++  setuptools,
++  setuptools-scm,
++}:
++
++buildPythonPackage rec {
++  pname = "cmake-build-extension";
++  version = "0.6.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "diegoferigo";
++    repo = "cmake-build-extension";
++    rev = "v${version}";
++    hash = "sha256-taAwxa7Sv+xc8xJRnNM6V7WPcL+TWZOkngwuqjAslzc=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    cmake
++    ninja
++    gitpython
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  pythonImportsCheck = [ "cmake_build_extension" ];
++  doPythonRuntimeDepsCheck = false;
++
++  meta = {
++    description = "Setuptools extension to build and package CMake projects";
++    homepage = "https://github.com/diegoferigo/cmake-build-extension";
++    changelog = "https://github.com/diegoferigo/cmake-build-extension/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ scoder12 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 36c797c832f6..0c1af1ba043c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2522,6 +2522,8 @@ self: super: with self; {
+ 
+   cmake = callPackage ../development/python-modules/cmake { inherit (pkgs) cmake; };
+ 
++  cmake-build-extension = callPackage ../development/python-modules/cmake-build-extension { };
++
+   cmarkgfm = callPackage ../development/python-modules/cmarkgfm { };
+ 
+   cmd2 = callPackage ../development/python-modules/cmd2 { };

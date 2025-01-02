@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kernel updates for 2025-01-02
-Date: Thu, 02 Jan 2025 15:02:10 +0000
-Message-ID: <370246.merged.1735830130@nixpkgs.nixlore.dev>
-In-Reply-To: <370246@nixpkgs.nixlore.dev>
-References: <370246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
+Date: Thu, 02 Jan 2025 15:02:11 +0000
+Message-ID: <370254.rc1900965231@nixpkgs.nixlore.dev>
+In-Reply-To: <370254.patch.8f77c09b2d31@nixpkgs.nixlore.dev>
+References: <370254@nixpkgs.nixlore.dev> <370254.patch.8f77c09b2d31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370246
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900965231
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14f0df0dd0b841d6fcd1d8f6a90bcde0fda14c70.
+> diff --git a/pkgs/development/python-modules/jax-triton/default.nix b/pkgs/development/python-modules/jax-triton/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  ];
+> +
+> +  # require CUDA supported jax
+> +  dontUsePythonImportsCheck = !cudaSupport;
+> +
+> +  pythonImportsCheck = [ "jax_triton" ];
+> +
+> +  # require GPU access
+
+all of them?

@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Red54" <Red54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ndppd: 0.2.5 -> 0.2.6
-Date: Wed, 01 Jan 2025 14:56:46 +0000
-Message-ID: <355605.rc1900413564@nixpkgs.nixlore.dev>
-In-Reply-To: <355605.patch.fa6b546013cc@nixpkgs.nixlore.dev>
-References: <355605@nixpkgs.nixlore.dev> <355605.patch.fa6b546013cc@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 09:18:02 +0000
+Message-ID: <355605.rc1900674626@nixpkgs.nixlore.dev>
+In-Reply-To: <355605.rc1900413564@nixpkgs.nixlore.dev>
+References: <355605@nixpkgs.nixlore.dev> <355605.rc1900413564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355605#discussion_r1900413564
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355605#discussion_r1900674626
+X-GitHub-Login: Red54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        default = "auto";
 > +        default = "static";
 
-I think this change should be documented in the 25.05 release notes.
+Done.

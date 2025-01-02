@@ -1,80 +1,166 @@
 From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] breakpointHook: rename to breakPointHookCntr
-Date: Thu, 02 Jan 2025 10:55:04 +0000
-Message-ID: <370184.patch.45b4efbacf84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] breakpointHook: re-implement using nsenter
+Date: Thu, 02 Jan 2025 10:55:05 +0000
+Message-ID: <370184.patch.d7d59e137cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <370184@nixpkgs.nixlore.dev>
 References: <370184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184/commits/45b4efbacf84af2ebff0bc5da22f1194a3575e82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184/commits/d7d59e137cdd8307caa4fb7d0a687fc3f88191b6
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to free this name for an improved implementation while keeping the old one.
----
- pkgs/by-name/br/breakpointHook/breakpoint-hook.sh     | 9 ---------
- pkgs/by-name/br/breakpointHook/package.nix            | 6 ------
- pkgs/by-name/br/breakpointHookCntr/breakpoint-hook.sh | 9 +++++++++
- pkgs/by-name/br/breakpointHookCntr/package.nix        | 6 ++++++
- 4 files changed, 15 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/by-name/br/breakpointHook/breakpoint-hook.sh
- delete mode 100644 pkgs/by-name/br/breakpointHook/package.nix
- create mode 100644 pkgs/by-name/br/breakpointHookCntr/breakpoint-hook.sh
- create mode 100644 pkgs/by-name/br/breakpointHookCntr/package.nix
+breakpointHook is amazing and has been a daily driver for me. Though it has been buggy several times in the past and recently it stopped working on my system, as the approach using cntr seems to be a bit sensitive to the environment and which shell is used etc.
 
-diff --git a/pkgs/by-name/br/breakpointHook/breakpoint-hook.sh b/pkgs/by-name/br/breakpointHook/breakpoint-hook.sh
-deleted file mode 100644
-index 6bef786ac3ac..000000000000
---- a/pkgs/by-name/br/breakpointHook/breakpoint-hook.sh
-+++ /dev/null
-@@ -1,9 +0,0 @@
--breakpointHook() {
--    local red='\033[0;31m'
--    local no_color='\033[0m'
--
--    echo -e "${red}build failed in ${curPhase} with exit code ${exitCode}${no_color}"
--    printf "To attach install cntr and run the following command as root:\n\n"
--    sh -c "echo '   cntr attach -t command cntr-${out}'; while true; do sleep 99999999; done"
--}
--failureHooks+=(breakpointHook)
-diff --git a/pkgs/by-name/br/breakpointHook/package.nix b/pkgs/by-name/br/breakpointHook/package.nix
-deleted file mode 100644
-index c6c705788914..000000000000
---- a/pkgs/by-name/br/breakpointHook/package.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--{ stdenv, makeSetupHook }:
--
--makeSetupHook {
--  name = "breakpoint-hook";
--  meta.broken = !stdenv.buildPlatform.isLinux;
--} ./breakpoint-hook.sh
-diff --git a/pkgs/by-name/br/breakpointHookCntr/breakpoint-hook.sh b/pkgs/by-name/br/breakpointHookCntr/breakpoint-hook.sh
-new file mode 100644
-index 000000000000..6bef786ac3ac
+After speaking with @mic92, it turned out there is an alternative approach using `nsenter`. After playing with that for a while, I think we should replace the current implementation of breakpointHook.
+
+The new output when a build fails will look like this:
+```
+build failed in configurePhase with exit code 1
+To attach, run the following command:
+    sudo /nix/store/2kzihv08w9vsyi6zhs0pi2i9117v4q1v-attach/bin/attach 28715971284
+```
+
+Benefits of the new implementation over the old one:
+- no need to install cntr tool on the local machine first, the copy pasted command will just work
+- no need to execute `cntr exec ...` manually to enter the namespace
+- interactive shell by default
+- dropped into correct working directory by default
+- $out available by default
+- possibility to override the shell with zfs or fish, etc. by defining `debugShell` in the derivation to debug
+- probably less prone to bugs as it only uses nsenter
+
+cc @mic92
+---
+ pkgs/by-name/br/breakpointHook/attach.sh      | 46 +++++++++++++++++++
+ .../br/breakpointHook/breakpoint-hook.sh      | 20 ++++++++
+ pkgs/by-name/br/breakpointHook/package.nix    | 38 +++++++++++++++
+ 3 files changed, 104 insertions(+)
+ create mode 100755 pkgs/by-name/br/breakpointHook/attach.sh
+ create mode 100644 pkgs/by-name/br/breakpointHook/breakpoint-hook.sh
+ create mode 100644 pkgs/by-name/br/breakpointHook/package.nix
+
+diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
+new file mode 100755
+index 000000000000..06ccdc3eee06
 --- /dev/null
-+++ b/pkgs/by-name/br/breakpointHookCntr/breakpoint-hook.sh
-@@ -0,0 +1,9 @@
++++ b/pkgs/by-name/br/breakpointHook/attach.sh
+@@ -0,0 +1,46 @@
++#! /usr/bin/env bash
++
++set -eu -o pipefail
++
++id="$1"
++pids="$(pgrep -f "sleep $id" || :)"
++if [ -z "$pids" ]; then
++  echo "Error: No process found for 'sleep $id'. The build must still be running in order to attach. Also make sure it's not on a remote builder." >&2
++  exit 1
++elif [ "$(echo "$pids" | wc -l)" -ne 1 ]; then
++  echo "Error: Multiple processes found matching 'sleep $id'" >&2
++  exit 1
++fi
++pid="$(echo "$pids" | head -n1)"
++
++# helper to extract variables from the build env
++getVar(){
++  while IFS= read -r -d $'\0' line; do
++    case "$line" in
++      *"$1="* )
++        echo "$line"
++        ;;
++    esac
++  done < /proc/$pid/environ \
++  | cut -d "=" -f 2
++}
++
++# bash is needed to load the env vars, as we do not know the syntax of the debug shell.
++# bashInteractive is used instead of bash, as we depend on it anyways, due to it being
++#   the default debug shell
++bashInteractive="$(getVar bashInteractive)"
++# the debug shell will be started as interactive shell after loading the env vars
++debugShell="$(getVar debugShell)"
++# to drop the user into the working directory at the point of failure
++pwd="$(readlink /proc/$pid/cwd)"
++
++# enter the namespace of the failed build
++exec nsenter --mount --net --target "$pid" "$bashInteractive" -c "
++  set -eu -o pipefail
++  while IFS= read -r -d \$'\0' line; do
++    export \"\$line\"
++  done <&3
++  exec 3>&-
++  cd \"$pwd\"
++  exec \"$debugShell\"
++" 3< /proc/$pid/environ
+diff --git a/pkgs/by-name/br/breakpointHook/breakpoint-hook.sh b/pkgs/by-name/br/breakpointHook/breakpoint-hook.sh
+new file mode 100644
+index 000000000000..6c79f58604cd
+--- /dev/null
++++ b/pkgs/by-name/br/breakpointHook/breakpoint-hook.sh
+@@ -0,0 +1,20 @@
 +breakpointHook() {
 +    local red='\033[0;31m'
++    local cyan='\033[0;36m'
++    local green='\033[0;32m'
 +    local no_color='\033[0m'
 +
-+    echo -e "${red}build failed in ${curPhase} with exit code ${exitCode}${no_color}"
-+    printf "To attach install cntr and run the following command as root:\n\n"
-+    sh -c "echo '   cntr attach -t command cntr-${out}'; while true; do sleep 99999999; done"
++    # provide the user with an interactive shell for better experience
++    export bashInteractive="@bashInteractive@"
++    if [ -z "$debugShell" ]; then
++        export debugShell="@bashInteractive@"
++    fi
++
++    local id
++    id="$(shuf -i 999999-9999999 -n1)"
++    echo -e "${red}build for ${cyan}${name:-unknown}${red} failed in ${curPhase:-unknown} with exit code ${exitCode:-unknown}${no_color}"
++    echo -e "${green}To attach, run the following command:${no_color}"
++    echo -e "${green}    sudo @attach@ $id${no_color}"
++    sleep "$id"
 +}
 +failureHooks+=(breakpointHook)
-diff --git a/pkgs/by-name/br/breakpointHookCntr/package.nix b/pkgs/by-name/br/breakpointHookCntr/package.nix
+diff --git a/pkgs/by-name/br/breakpointHook/package.nix b/pkgs/by-name/br/breakpointHook/package.nix
 new file mode 100644
-index 000000000000..c6c705788914
+index 000000000000..a94ef881a430
 --- /dev/null
-+++ b/pkgs/by-name/br/breakpointHookCntr/package.nix
-@@ -0,0 +1,6 @@
-+{ stdenv, makeSetupHook }:
++++ b/pkgs/by-name/br/breakpointHook/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++
++  bash,
++  bashInteractive,
++  coreutils,
++  makeSetupHook,
++  procps,
++  util-linux,
++  writeShellScriptBin,
++}:
++
++let
++  attach = writeShellScriptBin "attach" ''
++    export PATH="${
++      lib.makeBinPath [
++        bash
++        coreutils
++        procps # needed for pgrep
++        util-linux # needed for nsenter
++      ]
++    }"
++    exec bash ${./attach.sh} "$@"
++  '';
++in
 +
 +makeSetupHook {
 +  name = "breakpoint-hook";
 +  meta.broken = !stdenv.buildPlatform.isLinux;
++  substitutions = {
++    attach = "${attach}/bin/attach";
++    # The default interactive shell in case $debugShell is not set in the derivation.
++    # Can be overridden to zsh or fish, etc.
++    # This shell is also used to load the env variables before the $debugShell is started.
++    bashInteractive = lib.getExe bashInteractive;
++  };
 +} ./breakpoint-hook.sh

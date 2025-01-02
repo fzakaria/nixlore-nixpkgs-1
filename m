@@ -1,49 +1,46 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "Ben Millwood" <thebenmachine+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulumi: work around build failure with go 1.23
-Date: Thu, 02 Jan 2025 23:13:23 +0000
-Message-ID: <370417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulumi: work around build failure with go 1.23
+Date: Thu, 02 Jan 2025 23:13:24 +0000
+Message-ID: <370417.patch.35e066936d56@nixpkgs.nixlore.dev>
+In-Reply-To: <370417@nixpkgs.nixlore.dev>
+References: <370417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370417/commits/35e066936d567a4627a4a8f7fc7235d3f5ae10ce
 X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #351955 will (I think?) be fixed by #352221, but the latter involves quite a few upgrades / changes and seems to be taking a while in review. This should fix the build in the meantime.
-- An earlier attempt to fix the build was in #363539, but per the comments there I don't think that approach works.
-- I tested this cherry-picked onto `nixos-24.11` since that's what I use for my home computer. I also needed the fix in the comments of #351751 to be able to actually use the resulting binary.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #351955
 ---
+ pkgs/by-name/pu/pulumi/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370417
-base-commit: e36ab9409144594a9fd76045dd4e46ab2b863e46
+diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
+index 6cbb1c81d58c..a59203394e66 100644
+--- a/pkgs/by-name/pu/pulumi/package.nix
++++ b/pkgs/by-name/pu/pulumi/package.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
+   lib,
+-  buildGoModule,
++  buildGo122Module,
+   coreutils,
+   fetchFromGitHub,
+   fetchpatch,
+@@ -14,7 +14,12 @@
+   pulumiPackages,
+ }:
+ 
+-buildGoModule rec {
++# Using go 1.22 as pulumi 3.122.0 will not build with 1.23.
++# Issue: https://github.com/NixOS/nixpkgs/issues/351955
++# Upgrading pulumi version should fix it, but requires more involved changes, so
++# this is a temporary workaround.
++# Upgrade: https://github.com/NixOS/nixpkgs/pull/352221
++buildGo122Module rec {
+   pname = "pulumi";
+   version = "3.122.0";
+ 

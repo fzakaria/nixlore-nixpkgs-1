@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bloat: 0-unstable-2024-10-28 -> 0-unstable-2024-12-27
-Date: Thu, 02 Jan 2025 12:30:52 +0000
-Message-ID: <370216.patch.5cd1c2056664@nixpkgs.nixlore.dev>
-In-Reply-To: <370216@nixpkgs.nixlore.dev>
-References: <370216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plotnine: 0.14.4 -> 0.14.5
+Date: Thu, 02 Jan 2025 12:32:03 +0000
+Message-ID: <370192.r2527496495@nixpkgs.nixlore.dev>
+In-Reply-To: <370192@nixpkgs.nixlore.dev>
+References: <370192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370216/commits/5cd1c2056664fe8c0098f0e73c1b9dd3402c4018
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370192#pullrequestreview-2527496495
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bloat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bl/bloat/package.nix b/pkgs/by-name/bl/bloat/package.nix
-index bfb5b1f13395..e2efe3f83307 100644
---- a/pkgs/by-name/bl/bloat/package.nix
-+++ b/pkgs/by-name/bl/bloat/package.nix
-@@ -7,12 +7,12 @@
- 
- buildGoModule {
-   pname = "bloat";
--  version = "0-unstable-2024-10-28";
-+  version = "0-unstable-2024-12-27";
- 
-   src = fetchgit {
-     url = "git://git.freesoftwareextremist.com/bloat";
--    rev = "68d7acc2f7266c47001445229ff235546c8c71b4";
--    hash = "sha256-VLyL1tnb3/qsDFp8s84XTj1Ohl/ajD+tn7V8iBp3ppY=";
-+    rev = "d171b6c2d50500cdfd2f3308bf82a5f79e22cd8b";
-+    hash = "sha256-a9nL6NvZLQZLOuoqdDbZTH9dVtQ6guKopkAHughINcg=";
-   };
- 
-   vendorHash = null;
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

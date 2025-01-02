@@ -1,17 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg cockpit: error enabling admin controls when using cockpit from a different machine within the same network
-Date: Thu, 02 Jan 2025 12:23:30 +0000
-Message-ID: <370118.c2567696767@nixpkgs.nixlore.dev>
-In-Reply-To: <370118@nixpkgs.nixlore.dev>
-References: <370118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
+Date: Thu, 02 Jan 2025 12:23:41 +0000
+Message-ID: <370184.rc1900827727@nixpkgs.nixlore.dev>
+In-Reply-To: <370184.rc1900772005@nixpkgs.nixlore.dev>
+References: <370184@nixpkgs.nixlore.dev> <370184.rc1900772005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370118#issuecomment-2567696767
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900827727
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it happening in latest stable?
+> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
+> @@ -0,0 +1,28 @@
+> [...]
+> +# the debug shell will be started as interactive shell after sourcing /build/env-vars
+> +debugShell="$(getVar debugShell)"
+> +# to drop the user into the working directory at the point of failure
+> +pwd="$(getVar PWD)"
+> +
+> +# enter the namespace of the failed build
+> +exec nsenter --mount --target "$pid" "$buildShell" -c \
+> +  "source /build/env-vars && cd $pwd && exec $debugShell"
 
-https://nixpk.gs/pr-tracker.html?pr=369266
+OK. I implemented it using read from fd 3

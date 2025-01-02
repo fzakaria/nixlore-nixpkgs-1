@@ -1,15 +1,21 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syspower: 0-unstable-2024-12-10 -> 0-unstable-2025-01-02
-Date: Thu, 02 Jan 2025 18:28:33 +0000
-Message-ID: <370325.c2568193233@nixpkgs.nixlore.dev>
-In-Reply-To: <370325@nixpkgs.nixlore.dev>
-References: <370325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtommath: fix cross build
+Date: Thu, 02 Jan 2025 18:28:52 +0000
+Message-ID: <370328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370325#issuecomment-2568193233
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370328
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sometimes checks just decide to fail :(
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370328
+base-commit: 0ae989008dfb3c24ee06f2b21ad048f59e12a98d

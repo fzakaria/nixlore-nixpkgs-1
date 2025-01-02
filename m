@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewalld: 2.2.3 -> 2.3.0
-Date: Wed, 01 Jan 2025 22:11:09 +0000
-Message-ID: <360476.merged.1735769469@nixpkgs.nixlore.dev>
-In-Reply-To: <360476@nixpkgs.nixlore.dev>
-References: <360476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binary-ninja: init at 4.2.6455
+Date: Thu, 02 Jan 2025 01:39:10 +0000
+Message-ID: <360314.c2567216383@nixpkgs.nixlore.dev>
+In-Reply-To: <360314@nixpkgs.nixlore.dev>
+References: <360314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360476
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360314#issuecomment-2567216383
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af5a88463fe1c6bf27ba5768b400a200af16e3f2.
+Added icon, thanks very much for the example

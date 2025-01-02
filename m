@@ -1,21 +1,27 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nik4: init at 1.8
-Date: Thu, 02 Jan 2025 11:55:18 +0000
-Message-ID: <366194.r2527336791@nixpkgs.nixlore.dev>
-In-Reply-To: <366194@nixpkgs.nixlore.dev>
-References: <366194@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 12:08:19 +0000
+Message-ID: <366194.rc1900815950@nixpkgs.nixlore.dev>
+In-Reply-To: <366194.patch.cc192b69143c@nixpkgs.nixlore.dev>
+References: <366194@nixpkgs.nixlore.dev> <366194.patch.cc192b69143c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#pullrequestreview-2527336791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#discussion_r1900815950
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/op/openstreetmap-carto/package.nix b/pkgs/by-name/op/openstreetmap-carto/package.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +      --replace-fail \
+> +        '#!/usr/bin/env python3' \
+> +        '#!${lib.getExe generate_env}'
+> +  '';
+> +
+> +  outputs = [
+> +    "out"
+> +    "sql"
 
-@Luflosi , thank you very much for interesting work and sorry for waiting so long for review. 
-
-I suggested some changes and might have a few comments later, but I'm pretty sure we get this merged soon !
-
-BTW, you are very welcome to join [Nix Geospatial Team](https://nixos.org/community/teams/geospatial/).
+What's the value of having separate sql and lua outputs ?

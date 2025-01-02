@@ -1,35 +1,63 @@
 From: "Danny Breyfogle" <27653146+dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add dbreyfogle
-Date: Thu, 02 Jan 2025 09:08:25 +0000
-Message-ID: <370162.patch.2ff256293ae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hcp: init at 0.8.0
+Date: Thu, 02 Jan 2025 09:08:26 +0000
+Message-ID: <370162.patch.845e0e72b22e@nixpkgs.nixlore.dev>
 In-Reply-To: <370162@nixpkgs.nixlore.dev>
 References: <370162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162/commits/2ff256293ae082780e6f58167267f9bc81191b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162/commits/845e0e72b22e1ca6b9d445605d57c80bf565307e
 X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/hc/hcp/package.nix | 38 +++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/hc/hcp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 10f6a88385b8..2bc4c042ed92 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5316,6 +5316,12 @@
-     githubId = 175485311;
-     name = "D. Brasher";
-   };
-+  dbreyfogle = {
-+    email = "dnbyfg@proton.me";
-+    github = "dbreyfogle";
-+    githubId = 27653146;
-+    name = "Danny Breyfogle";
+diff --git a/pkgs/by-name/hc/hcp/package.nix b/pkgs/by-name/hc/hcp/package.nix
+new file mode 100644
+index 000000000000..1ddfcfc85a51
+--- /dev/null
++++ b/pkgs/by-name/hc/hcp/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  hcp,
++}:
++
++buildGoModule rec {
++  pname = "hcp";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = "hcp";
++    tag = "v${version}";
++    hash = "sha256-YOOaQh1OsRn5EV9RmUdWWdHx5bMFC+a1qFzUGb6lpew=";
 +  };
-   dbrgn = {
-     email = "nix@dbrgn.ch";
-     github = "dbrgn";
++
++  vendorHash = "sha256-/Nf180odZB5X3Fj4cfz0TdYEfGKtkkh4qI9eRfz+meQ=";
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "HashiCorp Cloud Platform CLI";
++    homepage = "https://github.com/hashicorp/hcp";
++    changelog = "https://github.com/hashicorp/hcp/releases/tag/v${version}";
++    mainProgram = "hcp";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [
++      dbreyfogle
++    ];
++  };
++}

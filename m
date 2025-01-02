@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sound-of-sorting: fix darwin build
-Date: Thu, 02 Jan 2025 09:29:35 +0000
-Message-ID: <370070.merged.1735810175@nixpkgs.nixlore.dev>
-In-Reply-To: <370070@nixpkgs.nixlore.dev>
-References: <370070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.20.14 -> 0.20.15
+Date: Thu, 02 Jan 2025 09:29:50 +0000
+Message-ID: <370131.r2527255208@nixpkgs.nixlore.dev>
+In-Reply-To: <370131@nixpkgs.nixlore.dev>
+References: <370131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370070
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370131#pullrequestreview-2527255208
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c49a4a07366fae65c354a2271bbf5cdbb9efb4a5.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

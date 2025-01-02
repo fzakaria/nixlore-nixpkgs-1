@@ -1,15 +1,15 @@
-From: "Bohreromir" <Bohreromir@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Tilix
-Date: Thu, 02 Jan 2025 15:17:13 +0000
-Message-ID: <369973.closed.1735831033@nixpkgs.nixlore.dev>
-In-Reply-To: <369973@nixpkgs.nixlore.dev>
-References: <369973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch-mailmover: 0.5.0 -> 0.6.0
+Date: Thu, 02 Jan 2025 15:18:09 +0000
+Message-ID: <370015.c2567933752@nixpkgs.nixlore.dev>
+In-Reply-To: <370015@nixpkgs.nixlore.dev>
+References: <370015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369973
-X-GitHub-Login: Bohreromir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370015#issuecomment-2567933752
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

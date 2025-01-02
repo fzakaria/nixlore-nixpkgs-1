@@ -1,23 +1,43 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-trevJ-lua: init at 2024-12-23
-Date: Thu, 02 Jan 2025 21:45:00 +0000
-Message-ID: <370384.rc1901286878@nixpkgs.nixlore.dev>
-In-Reply-To: <370384.rc1901280209@nixpkgs.nixlore.dev>
-References: <370384@nixpkgs.nixlore.dev> <370384.rc1901280209@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 21:45:39 +0000
+Message-ID: <370384.c2568419644@nixpkgs.nixlore.dev>
+In-Reply-To: <370384@nixpkgs.nixlore.dev>
+References: <370384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370384#discussion_r1901286878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370384#issuecomment-2568419644
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -2308,6 +2308,11 @@ in
->      dependencies = [ self.nvim-treesitter ];
->    };
->  
-> +  nvim-trevJ-lua = super.nvim-trevJ-lua.overrideAttrs {
-> +    dependencies = [ self.nvim-treesitter ];
+## `nixpkgs-review` result
 
-Ok ! Thanks for checking :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370384`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-trevJ-lua
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-trevJ-lua
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-trevJ-lua
+- vimPluginsUpdater

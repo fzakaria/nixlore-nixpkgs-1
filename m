@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
-Date: Thu, 02 Jan 2025 20:23:08 +0000
-Message-ID: <370162.rc1901231538@nixpkgs.nixlore.dev>
-In-Reply-To: <370162.rc1901001677@nixpkgs.nixlore.dev>
-References: <370162@nixpkgs.nixlore.dev> <370162.rc1901001677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] netbox: 4.1.3 -> 4.1.7
+Date: Thu, 02 Jan 2025 20:23:19 +0000
+Message-ID: <370059.merged.1735849399@nixpkgs.nixlore.dev>
+In-Reply-To: <370059@nixpkgs.nixlore.dev>
+References: <370059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#discussion_r1901231538
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370059
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hc/hcp/package.nix b/pkgs/by-name/hc/hcp/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-/Nf180odZB5X3Fj4cfz0TdYEfGKtkkh4qI9eRfz+meQ=";
-> +
-> +  preCheck = ''
-> +    export HOME=$TMPDIR
-> +  '';
-> +
-
-Just patch it out
+Merged into release-24.11 as b78847629c58da278bfe7aa39522980bfe0f6025.

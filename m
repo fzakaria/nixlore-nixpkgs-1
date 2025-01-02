@@ -1,15 +1,21 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.strawberry-graphql: fix build
-Date: Thu, 02 Jan 2025 11:43:14 +0000
-Message-ID: <370062.merged.1735818194@nixpkgs.nixlore.dev>
-In-Reply-To: <370062@nixpkgs.nixlore.dev>
-References: <370062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcalc: fix clang-19 build
+Date: Thu, 02 Jan 2025 11:43:43 +0000
+Message-ID: <370176.c2567649192@nixpkgs.nixlore.dev>
+In-Reply-To: <370176@nixpkgs.nixlore.dev>
+References: <370176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370062
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370176#issuecomment-2567649192
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 660345672dab59b05d6b7ce893eff4ca5bfe7b1a.
+I believe the vendored  one is getting used as just including `<complex>` results in a bunch of errors
+```
+invalid operands to binary expression ('int' and 'Complex' (aka 'complex<double>')
+```
+with clang-19.
+
+probably be better to fix the errors and use `<complex>` tho.

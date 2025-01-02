@@ -1,38 +1,19 @@
-From: "henryrgithub" <henryrgithub@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Thu, 02 Jan 2025 01:57:40 +0000
-Message-ID: <367695.c2567221618@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 02:08:57 +0000
+Message-ID: <367695.c2567226792@nixpkgs.nixlore.dev>
 In-Reply-To: <367695@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2567221618
-X-GitHub-Login: henryrgithub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2567226792
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably out of memory. :c
-> 
-> Setting --cores lower for the build might help. If you're not already using a target specific package set for your card using that might help.
+> If you link your WIP I can set it off on a box with more RAM. Unsure if that's ok for hydra even if the build passes.
 
-Yep! Didn't expect that with 64GB (>61GB available), but here we are. 
+@LunNova Just build as-is with `gpuTargets` set to `clr.gpuTargets` minus `gfx1010` and `gfx1012`. I only added two patches for RDNA1 that don't affect other architectures.
 
-This is what I'm doing to try and set my target:
-
-```
-          overlays = [
-            (final: prev: {
-              rocblas = prev.development.rocm-modules.6.rocblas.override {
-                gpuTargets = [ "gfx1030"];
-              };
-              clr = prev.development.rocm-modules.6.rocblas.clr.override {
-                gpuTargets = nixpkgs.lib.forEach[ "gfx1030"];
-              };
-})
-];
-```
-
-Doesn't seem to be helping, and I keep seeing other targets popping up in the build process. I have to admit Nix isn't intuitive to me yet, and I suspect I'm not doing the overlays right. There are also 20 derivations with gpuTargets as an input, I only overlaid the two that currently have default arguments, I'm not sure if there are more packages I should be overlaying.
-
-I'm rerunning the build now with max-jobs = 1, hopefully that's enough, but GZ's recent experience suggests it isn't.
+Also is the `codegen` step really necessary? The codegen adds about 4200 jobs to the build (without it I have <300). I think removing it (at least in this PR) would make the building situation, both for packagers and for Hydra, much easier.

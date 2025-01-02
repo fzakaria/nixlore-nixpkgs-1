@@ -1,15 +1,16 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdal : openexr is EOL. Use openexr_3 instead
-Date: Thu, 02 Jan 2025 10:02:47 +0000
-Message-ID: <366916.closed.1735812167@nixpkgs.nixlore.dev>
-In-Reply-To: <366916@nixpkgs.nixlore.dev>
-References: <366916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: switch to openexr_3
+Date: Thu, 02 Jan 2025 10:03:20 +0000
+Message-ID: <366939.c2567526278@nixpkgs.nixlore.dev>
+In-Reply-To: <366939@nixpkgs.nixlore.dev>
+References: <366939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366916
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366939#issuecomment-2567526278
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-24.11`:
+- #370170

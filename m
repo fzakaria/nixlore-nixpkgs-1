@@ -1,36 +1,28 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Luciole typeface
-Date: Thu, 02 Jan 2025 15:23:33 +0000
-Message-ID: <370276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
+Date: Thu, 02 Jan 2025 15:23:42 +0000
+Message-ID: <370254.rc1900985626@nixpkgs.nixlore.dev>
+In-Reply-To: <370254.rc1900960860@nixpkgs.nixlore.dev>
+References: <370254@nixpkgs.nixlore.dev> <370254.rc1900960860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370276
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900985626
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> diff --git a/pkgs/by-name/al/alphafold3/package.nix b/pkgs/by-name/al/alphafold3/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +      });
+> +    };
+> +  };
+> +  libcifpp' = libcifpp.override { downloadCCDFile = true; };
+> +in
+> +python.pkgs.buildPythonApplication {
+> +  pname = "alphafold3";
+> +  version = "3.0.0-unstable-2024-12-20";
 
-The Luciole typeface was designed specifically for the visually impaired.
-
-## Metadata
-
-* homepage URL: https://www.luciole-vision.com
-* source URL: https://www.luciole-vision.com/#download
-* license: [Creative Commons Attribution.](https://creativecommons.org/licenses/by/4.0/legalcode.fr)
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/370276
+[90 commits](https://github.com/google-deepmind/alphafold3/compare/v3.0.0...b380a7c085a5eeea5117d2bd43c121e9a6e0df64) have been added.
+I don't expect any new releases since deepmind is developing it.

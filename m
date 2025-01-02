@@ -1,26 +1,33 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.copilot: bump and fix
-Date: Thu, 02 Jan 2025 19:46:11 +0000
-Message-ID: <370235.c2568286890@nixpkgs.nixlore.dev>
-In-Reply-To: <370235@nixpkgs.nixlore.dev>
-References: <370235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2024-12-17 -> 0.4.0-unstable-2024-12-26
+Date: Thu, 02 Jan 2025 19:46:46 +0000
+Message-ID: <370057.r2528129829@nixpkgs.nixlore.dev>
+In-Reply-To: <370057@nixpkgs.nixlore.dev>
+References: <370057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235#issuecomment-2568286890
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370057#pullrequestreview-2528129829
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370235`
+Command: `nixpkgs-review pr 370057`
+
+LGTM
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- emacsPackages.copilot
+- chirp
+- chirp.dist
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

@@ -1,91 +1,48 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.textual: 0.86.1 -> 1.0.0
-Date: Thu, 02 Jan 2025 11:41:11 +0000
-Message-ID: <370103.c2567646514@nixpkgs.nixlore.dev>
-In-Reply-To: <370103@nixpkgs.nixlore.dev>
-References: <370103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neocmakelsp: build with meson
+Date: Thu, 02 Jan 2025 11:41:24 +0000
+Message-ID: <370200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370103#issuecomment-2567646514
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370200
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#rust-package-built-with-meson-rust-package-built-with-meson
+Upstream uses meson to install shell completions files
 
-Command: `nixpkgs-review pr 370103`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- harlequin
-- harlequin.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 61 packages built:
-
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370200
+base-commit: 8cb0cd700b47bb7c6e61fd1946d9dee8d6ad02d8

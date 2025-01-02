@@ -1,26 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: unbundle vendored libraries
-Date: Thu, 02 Jan 2025 20:48:47 +0000
-Message-ID: <370353.c2568359498@nixpkgs.nixlore.dev>
-In-Reply-To: <370353@nixpkgs.nixlore.dev>
-References: <370353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.safetensors: 0.4.5 -> 0.5.0
+Date: Thu, 02 Jan 2025 20:49:49 +0000
+Message-ID: <370295.r2528199057@nixpkgs.nixlore.dev>
+In-Reply-To: <370295@nixpkgs.nixlore.dev>
+References: <370295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370353#issuecomment-2568359498
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370295#pullrequestreview-2528199057
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370353`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

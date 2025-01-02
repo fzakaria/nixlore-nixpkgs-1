@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmbootstrap: 3.0.0 -> 3.1.0, fix build, tweaking
-Date: Thu, 02 Jan 2025 18:44:49 +0000
-Message-ID: <370313.rc1901163926@nixpkgs.nixlore.dev>
-In-Reply-To: <370313.patch.1ac626c6821b@nixpkgs.nixlore.dev>
-References: <370313@nixpkgs.nixlore.dev> <370313.patch.1ac626c6821b@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Luciole typeface
+Date: Thu, 02 Jan 2025 18:46:56 +0000
+Message-ID: <370276.c2568214456@nixpkgs.nixlore.dev>
+In-Reply-To: <370276@nixpkgs.nixlore.dev>
+References: <370276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370313#discussion_r1901163926
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370276#issuecomment-2568214456
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
-> @@ -120,17 +61,22 @@ python3Packages.buildPythonApplication rec {
-> [...]
->        ]
->      }"
->    ];
->  
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--version";
-> +  doInstallCheck = true;
-> +
+So, what I thought would be a funny little package turned out to be pretty annoying.
 
-It's quite annoying, but with python packages, this should go in `nativeCheckInputs`.
+1. Luciole has no version information. At all. I have no idea what to version this with.
+2. Luciole apparently has someone else distributing it on GitHub, with different author names: https://github.com/dreamRs/luciole
+3. Luciole seems to block either VPNs, or automated fetches, so I can't actually download the fonts.

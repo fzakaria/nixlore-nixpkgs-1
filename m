@@ -1,35 +1,25 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.copilot: bump and fix
-Date: Thu, 02 Jan 2025 17:39:08 +0000
-Message-ID: <370235.rc1901110146@nixpkgs.nixlore.dev>
-In-Reply-To: <370235.patch.9dd2f25c2b1e@nixpkgs.nixlore.dev>
-References: <370235@nixpkgs.nixlore.dev> <370235.patch.9dd2f25c2b1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: add patches for GCC 14 and Boost 1.86
+Date: Thu, 02 Jan 2025 17:40:43 +0000
+Message-ID: <370304.rc1901111390@nixpkgs.nixlore.dev>
+In-Reply-To: <370304.patch.047670d13853@nixpkgs.nixlore.dev>
+References: <370304@nixpkgs.nixlore.dev> <370304.patch.047670d13853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235#discussion_r1901110146
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370304#discussion_r1901111390
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix
-> @@ -7,20 +7,42 @@
-> [...]
->  
-> +  patches = [ ./specify-copilot-install-dir.patch ];
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -358,6 +358,26 @@ rec {
+>          stripLen = 1;
+>          extraPrefix = "src/s3select/";
+>        })
 > +
-> +  postPatch = ''
-> +    substituteInPlace copilot.el \
-> +      --subst-var-by copilot-node-server '"${specific-copilot-node-server}"'
-> +  '';
-> +
+> +      (fetchpatch2 {
 
-```suggestion
-  patches = [
-    (replaceVars ./specify-copilot-install-dir.patch {
-      copilot-node-server = specific-copilot-node-server;
-    })
-  ];
-```
+I've written a lot of code like this, and I've never used `fetchpatch2` nor have I added this `full_index=1` query param.
 
-replaceVars provides some basic checks.
+Could you teach me the benefits of this way?

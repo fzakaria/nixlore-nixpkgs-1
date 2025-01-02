@@ -1,30 +1,40 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] fllog: fix cross / strictDeps build
-Date: Thu, 02 Jan 2025 14:38:40 +0000
-Message-ID: <370256.patch.3422fb581d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] lvtk: install includes in regular location
+Date: Thu, 02 Jan 2025 14:38:41 +0000
+Message-ID: <370256.patch.ec1af801cb24@nixpkgs.nixlore.dev>
 In-Reply-To: <370256@nixpkgs.nixlore.dev>
 References: <370256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256/commits/3422fb581d03e075d741712357f02235883afc49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256/commits/ec1af801cb24f2d207f08ae794a08830ab26ecb3
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ttl2c (next commit) looks for them there.
 ---
- pkgs/by-name/fl/fllog/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/lv/lvtk/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fl/fllog/package.nix b/pkgs/by-name/fl/fllog/package.nix
-index 00d3de60d783..f69b5aa0cfb3 100644
---- a/pkgs/by-name/fl/fllog/package.nix
-+++ b/pkgs/by-name/fl/fllog/package.nix
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/lv/lvtk/package.nix b/pkgs/by-name/lv/lvtk/package.nix
+index fc5dacaba82d..7e0b9f8ff379 100644
+--- a/pkgs/by-name/lv/lvtk/package.nix
++++ b/pkgs/by-name/lv/lvtk/package.nix
+@@ -37,11 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
+     pugl
    ];
  
-   nativeBuildInputs = [
-+    fltk13 # fltk-config
-     pkg-config
-   ];
++  postInstall = ''
++    mv $out/include/lvtk-3.0/lvtk $out/include/
++    rmdir $out/include/lvtk-3.0/
++  '';
++
+   enableParallelBuilding = true;
  
+   meta = {
+     description = "Set C++ wrappers around the LV2 C API";
+-    mainProgram = "ttl2c";
+     homepage = "https://lvtk.org/";
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ bot-wxt1221 ];

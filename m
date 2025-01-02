@@ -1,15 +1,17 @@
-From: "luleyleo" <luleyleo@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] templ: 0.2.793 -> 0.3.819
-Date: Thu, 02 Jan 2025 19:52:03 +0000
-Message-ID: <370278.c2568292917@nixpkgs.nixlore.dev>
-In-Reply-To: <370278@nixpkgs.nixlore.dev>
-References: <370278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.14.4 -> 0.14.5, fix update script, tweak
+Date: Thu, 02 Jan 2025 19:52:07 +0000
+Message-ID: <370340.r2528135695@nixpkgs.nixlore.dev>
+In-Reply-To: <370340@nixpkgs.nixlore.dev>
+References: <370340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370278#issuecomment-2568292917
-X-GitHub-Login: luleyleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370340#pullrequestreview-2528135695
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: scvalex <scvalex@users.noreply.github.com>

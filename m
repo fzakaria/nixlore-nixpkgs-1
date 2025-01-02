@@ -1,84 +1,49 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `arj`
-Date: Thu, 02 Jan 2025 11:18:12 +0000
-Message-ID: <370191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.plotnine: 0.14.4 -> 0.14.5
+Date: Thu, 02 Jan 2025 11:20:46 +0000
+Message-ID: <370192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370191
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370192
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+## Things done
 
-Steps to reproduce the behavior:
+Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.14.5
 
-1. build *arj*
+cc @onny
 
-## Build log
-
-Build Log
-```
-error: builder for '/nix/store/x2ffcp8db6dbp6hy41pvyzsrh8hkiszl-arj-3.10.22.drv' failed with exit code 2;
-       last 25 log lines:
-       > gcc -DSFL=4 -c -Ilinux-gnu -I./linux-gnu/en/rs -I. -DLOCALE=LANG_en -DLOCALE_DESC="\"en\"" -DPKGLIBDIR="\"/nix/store/0dd0r8ig8invvy0j89nf8h68mwir97yg-arj-3.10.22/lib/arj\"" -D_UNIX  -g -O2  -olinux-gnu/en/rs/arj/file_reg.o file_reg.c
-       > gcc -DSFL=4 -c -Ilinux-gnu -I./linux-gnu/en/rs -I. -DLOCALE=LANG_en -DLOCALE_DESC="\"en\"" -DPKGLIBDIR="\"/nix/store/0dd0r8ig8invvy0j89nf8h68mwir97yg-arj-3.10.22/lib/arj\"" -D_UNIX  -g -O2  -olinux-gnu/en/rs/arj/decode.o decode.c
-       > gcc -DSFL=4 -c -Ilinux-gnu -I./linux-gnu/en/rs -I. -DLOCALE=LANG_en -DLOCALE_DESC="\"en\"" -DPKGLIBDIR="\"/nix/store/0dd0r8ig8invvy0j89nf8h68mwir97yg-arj-3.10.22/lib/arj\"" -D_UNIX  -g -O2  -olinux-gnu/en/rs/arj/encode.o encode.c
-       > gcc -DSFL=4 -c -Ilinux-gnu -I./linux-gnu/en/rs -I. -DLOCALE=LANG_en -DLOCALE_DESC="\"en\"" -DPKGLIBDIR="\"/nix/store/0dd0r8ig8invvy0j89nf8h68mwir97yg-arj-3.10.22/lib/arj\"" -D_UNIX  -g -O2  -olinux-gnu/en/rs/arj/arj.o arj.c
-       > arj.c: In function 'final_cleanup':
-       > arj.c:594:3: error: implicit declaration of function 'fcloseall'; did you mean 'fclose'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
-       >   594 |   fcloseall();
-       >       |   ^~~~~~~~~
-       >       |   fclose
-       > In file included from arj.h:13,
-       >                  from arj.c:13:
-       > arj.c: In function 'exec_cmd':
-       > environ.h:936:26: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wno-unused-result-Wunused-result8;;]
-       >   936 |  #define system_cmd(cmd) system(cmd)
-       >       |                          ^~~~~~~~~~~
-       > arj.c:559:2: note: in expansion of macro 'system_cmd'
-       >   559 |  system_cmd(cmd);
-       >       |  ^~~~~~~~~~
-       > arj.c: In function 'final_cleanup':
-       > arj.c:641:3: warning: ignoring return value of 'freopen' declared with attribute 'warn_unused_result' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wno-unused-result-Wunused-result8;;]
-       >   641 |   freopen(dev_con, m_w, stdout);
-       >       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > make[1]: *** [GNUmakefile:150: linux-gnu/en/rs/arj/arj.o] Error 1
-       > make[1]: Leaving directory '/build/arj-3.10.22'
-       > make: *** [GNUmakefile:194: all] Error 2
-       For full logs, run 'nix log /nix/store/x2ffcp8db6dbp6hy41pvyzsrh8hkiszl-arj-3.10.22.drv'.
-error: 1 dependencies of derivation '/nix/store/c74qpykj7n2sy51llvhhhfbjw01rsn7w-arj-3.10.22_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/0r45whhhyvfgd2i26w30saqgjc0r5dxj-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/f14nb60f3z333q0qn529nyvr2lkwwi1s-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/sms6h2ffbxmf7dsvplya2brd7vdqbm1l-nixos-system-nixos-25.05.20241229.88195a9.drv' failed to build
-```
-## Additional context
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.68, NixOS, 25.05 (Warbler), 25.05beta729683.88195a94f390`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos-25.05beta729683.88195a94f390"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-
-@svanderburg
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370191
+GitHub: https://github.com/NixOS/nixpkgs/pull/370192
+base-commit: d3d743323ba36385a9a7c0594db657a81f182b83

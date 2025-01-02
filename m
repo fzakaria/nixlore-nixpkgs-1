@@ -1,13 +1,13 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Thu, 02 Jan 2025 10:20:13 +0000
-Message-ID: <367229.rc1900727350@nixpkgs.nixlore.dev>
-In-Reply-To: <367229.patch.dd33ae51e1fc@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev> <367229.patch.dd33ae51e1fc@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 10:21:39 +0000
+Message-ID: <367229.rc1900728574@nixpkgs.nixlore.dev>
+In-Reply-To: <367229.rc1900727350@nixpkgs.nixlore.dev>
+References: <367229@nixpkgs.nixlore.dev> <367229.rc1900727350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1900727350
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#discussion_r1900728574
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -        sed -i '/{TEST_GROUP("history_races"), history_tests_t::test_history_races},/d' src/fish_tests.cpp
 > +        sed -i 's|"/bin/ls"|"${lib.getExe' coreutils "ls"}"|' src/builtins/tests/test_tests.rs
 
-Could we use `substituteInPlace --fail` for all these simple `sed -i`? So we can assert their presences and avoid escaping trap.
+That would be better indeed, I didn't try, but it seems like we could.
+I'll give that a try!

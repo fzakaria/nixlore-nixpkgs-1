@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymdown-extensions: 10.11.2 -> 10.13
-Date: Wed, 01 Jan 2025 22:18:35 +0000
-Message-ID: <362950.merged.1735769915@nixpkgs.nixlore.dev>
-In-Reply-To: <362950@nixpkgs.nixlore.dev>
-References: <362950@nixpkgs.nixlore.dev>
+Subject: Re: Incomplete Firefly III update process
+Date: Thu, 02 Jan 2025 14:58:09 +0000
+Message-ID: <362597.c2567902775@nixpkgs.nixlore.dev>
+In-Reply-To: <362597@nixpkgs.nixlore.dev>
+References: <362597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362950
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362597#issuecomment-2567902775
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38b2ad02cf9c5c66ce110a4d02a084380cfd5063.
+Should be fixed with v6.1.25.

@@ -1,45 +1,153 @@
 From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mbpfan: refactor
-Date: Thu, 02 Jan 2025 11:57:00 +0000
-Message-ID: <370207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mbpfan: refactor
+Date: Thu, 02 Jan 2025 11:57:01 +0000
+Message-ID: <370207.patch.0f24eeac44b3@nixpkgs.nixlore.dev>
+In-Reply-To: <370207@nixpkgs.nixlore.dev>
+References: <370207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370207/commits/0f24eeac44b33c8df111bc8588d11625026cf97a
 X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/mbpfan.nix | 106 ++++++++-----------------
+ 1 file changed, 33 insertions(+), 73 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370207
-base-commit: 0da817c82252ffd6685518960901ebc6a9312176
+diff --git a/nixos/modules/services/misc/mbpfan.nix b/nixos/modules/services/misc/mbpfan.nix
+index 54981fa09d04..101fa3e9a7ef 100644
+--- a/nixos/modules/services/misc/mbpfan.nix
++++ b/nixos/modules/services/misc/mbpfan.nix
+@@ -4,97 +4,57 @@
+   pkgs,
+   ...
+ }:
++
+ let
+   cfg = config.services.mbpfan;
+   verbose = lib.optionalString cfg.verbose "v";
+   format = pkgs.formats.ini { };
+   cfgfile = format.generate "mbpfan.ini" cfg.settings;
+-
+ in
+ {
+-  options.services.mbpfan = {
+-    enable = lib.mkEnableOption "mbpfan, fan controller daemon for Apple Macs and MacBooks";
+-    package = lib.mkPackageOption pkgs "mbpfan" { };
+-
+-    verbose = lib.mkOption {
+-      type = lib.types.bool;
+-      default = false;
+-      description = "If true, sets the log level to verbose.";
+-    };
+-
+-    aggressive = lib.mkOption {
+-      type = lib.types.bool;
+-      default = true;
+-      description = "If true, favors higher default fan speeds.";
+-    };
++  options.services.mbpfan.enable = lib.mkEnableOption "mbpfan, fan controller daemon for Apple Macs and MacBooks";
++  options.services.mbpfan.verbose = lib.mkEnableOption "verbose log level";
++  options.services.mbpfan.quiet = lib.mkEnableOption "less aggressive default fan speeds";
++  options.services.mbpfan.package = lib.mkPackageOption pkgs "mbpfan" { };
+ 
+-    settings = lib.mkOption {
+-      default = { };
+-      description = "INI configuration for Mbpfan.";
+-      type = lib.types.submodule {
+-        freeformType = format.type;
++  options.services.mbpfan.settings = lib.mkOption {
++    default = { };
++    description = "";
++    type = lib.types.submodule {
++      freeformType = format.type;
+ 
+-        options.general.low_temp = lib.mkOption {
+-          type = lib.types.int;
+-          default = (if cfg.aggressive then 55 else 63);
+-          defaultText = lib.literalExpression "55";
+-          description = "If temperature is below this, fans will run at minimum speed.";
+-        };
+-        options.general.high_temp = lib.mkOption {
+-          type = lib.types.int;
+-          default = (if cfg.aggressive then 58 else 66);
+-          defaultText = lib.literalExpression "58";
+-          description = "If temperature is above this, fan speed will gradually increase.";
+-        };
+-        options.general.max_temp = lib.mkOption {
+-          type = lib.types.int;
+-          default = (if cfg.aggressive then 78 else 86);
+-          defaultText = lib.literalExpression "78";
+-          description = "If temperature is above this, fans will run at maximum speed.";
+-        };
+-        options.general.polling_interval = lib.mkOption {
+-          type = lib.types.int;
+-          default = 1;
+-          description = "The polling interval.";
+-        };
++      options.general.low_temp = lib.mkOption {
++        type = lib.types.int;
++        default = (if cfg.quiet then 63 else 55);
++        defaultText = lib.literalExpression "55";
++        description = "If temperature is below this, fans will run at minimum speed.";
++      };
++      options.general.high_temp = lib.mkOption {
++        type = lib.types.int;
++        default = (if cfg.quiet then 66 else 58);
++        defaultText = lib.literalExpression "58";
++        description = "If temperature is above this, fan speed will gradually increase.";
++      };
++      options.general.max_temp = lib.mkOption {
++        type = lib.types.int;
++        default = (if cfg.quiet then 86 else 78);
++        defaultText = lib.literalExpression "78";
++        description = "If temperature is above this, fans will run at maximum speed.";
++      };
++      options.general.polling_interval = lib.mkOption {
++        type = lib.types.int;
++        default = 1;
++        description = "";
+       };
+     };
+   };
+ 
+-  imports = [
+-    (lib.mkRenamedOptionModule
+-      [ "services" "mbpfan" "pollingInterval" ]
+-      [ "services" "mbpfan" "settings" "general" "polling_interval" ]
+-    )
+-    (lib.mkRenamedOptionModule
+-      [ "services" "mbpfan" "maxTemp" ]
+-      [ "services" "mbpfan" "settings" "general" "max_temp" ]
+-    )
+-    (lib.mkRenamedOptionModule
+-      [ "services" "mbpfan" "lowTemp" ]
+-      [ "services" "mbpfan" "settings" "general" "low_temp" ]
+-    )
+-    (lib.mkRenamedOptionModule
+-      [ "services" "mbpfan" "highTemp" ]
+-      [ "services" "mbpfan" "settings" "general" "high_temp" ]
+-    )
+-    (lib.mkRenamedOptionModule
+-      [ "services" "mbpfan" "minFanSpeed" ]
+-      [ "services" "mbpfan" "settings" "general" "min_fan1_speed" ]
+-    )
+-    (lib.mkRenamedOptionModule
+-      [ "services" "mbpfan" "maxFanSpeed" ]
+-      [ "services" "mbpfan" "settings" "general" "max_fan1_speed" ]
+-    )
+-  ];
+-
+   config = lib.mkIf cfg.enable {
++    environment.etc."mbpfan.conf".source = cfgfile;
+     boot.kernelModules = [
+       "coretemp"
+       "applesmc"
+     ];
+-    environment.systemPackages = [ cfg.package ];
+-    environment.etc."mbpfan.conf".source = cfgfile;
+ 
+     systemd.services.mbpfan = {
+       description = "A fan manager daemon for MacBook Pro";

@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "xcccdjsn" <xcccdjsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 0.13.0 -> 0.14.0
-Date: Thu, 02 Jan 2025 02:45:27 +0000
-Message-ID: <369821.merged.1735785927@nixpkgs.nixlore.dev>
-In-Reply-To: <369821@nixpkgs.nixlore.dev>
-References: <369821@nixpkgs.nixlore.dev>
+Subject: Re: Rnote package : settings are not saved
+Date: Thu, 02 Jan 2025 02:55:26 +0000
+Message-ID: <369962.c2567242266@nixpkgs.nixlore.dev>
+In-Reply-To: <369962@nixpkgs.nixlore.dev>
+References: <369962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369821
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369962#issuecomment-2567242266
+X-GitHub-Login: xcccdjsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd4ca2fcd587216ca1a023643c078f55cd32272f.
+> I couldn't reproduce it :(
+> 
+>  2025-01-01.16-00-41.mp4 
+> Do you (or from the upstream issue @xcccdjsn) use NixOS (the distribution) or just the Nix package manager on another distro?
+> 
+> The the data should be saved when you have dconf enabled, can you check `dconf dump /com/github/flxzt/rnote/`?
+> 
+> When launching `rnote` from a terminal, do you see anything unusual like it failing to save the dconf values?
+> 
+> In the upstream issue you mentioned `glib-compile-schemas`, I will look into this in the future. I see other packages using this, so it could be a fix for the issue.
+
+Thank you very much!:) The setting can be saved after I just installed dconf.

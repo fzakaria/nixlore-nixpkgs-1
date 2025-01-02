@@ -1,26 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: fix hash
-Date: Thu, 02 Jan 2025 07:18:28 +0000
-Message-ID: <370115.c2567364168@nixpkgs.nixlore.dev>
-In-Reply-To: <370115@nixpkgs.nixlore.dev>
-References: <370115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 10.1.0 -> 10.2.0
+Date: Thu, 02 Jan 2025 07:18:48 +0000
+Message-ID: <370083.rc1900596050@nixpkgs.nixlore.dev>
+In-Reply-To: <370083.patch.ea75ad05741a@nixpkgs.nixlore.dev>
+References: <370083@nixpkgs.nixlore.dev> <370083.patch.ea75ad05741a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370115#issuecomment-2567364168
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370083#discussion_r1900596050
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
+> @@ -2,7 +2,8 @@
+>    stdenv,
+>    lib,
+>    fetchFromGitHub,
+> -  libsForQt5,
+> +  qt6,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Already included in `qt6Packages`.
 
-Command: `nixpkgs-review pr 370115`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- koreader
+```suggestion
+```

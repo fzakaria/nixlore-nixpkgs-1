@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] treewide/nixos: remove `with lib;` part 12
-Date: Thu, 02 Jan 2025 16:23:59 +0000
-Message-ID: <369419.c2568035266@nixpkgs.nixlore.dev>
-In-Reply-To: <369419@nixpkgs.nixlore.dev>
-References: <369419@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rubyPackages.prism
+Date: Thu, 02 Jan 2025 16:25:16 +0000
+Message-ID: <369508.c2568037085@nixpkgs.nixlore.dev>
+In-Reply-To: <369508@nixpkgs.nixlore.dev>
+References: <369508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419#issuecomment-2568035266
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369508#issuecomment-2568037085
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose I'll make the `nixos-unstable` channel avoid these in-between commits where several services had evaluation issues.
+Fixed by #370214

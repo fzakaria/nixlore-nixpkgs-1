@@ -1,15 +1,27 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcalc: fix clang-19 build
-Date: Thu, 02 Jan 2025 12:50:54 +0000
-Message-ID: <370176.c2567728863@nixpkgs.nixlore.dev>
-In-Reply-To: <370176@nixpkgs.nixlore.dev>
-References: <370176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
+Date: Thu, 02 Jan 2025 12:51:06 +0000
+Message-ID: <370184.rc1900847784@nixpkgs.nixlore.dev>
+In-Reply-To: <370184.rc1900773284@nixpkgs.nixlore.dev>
+References: <370184@nixpkgs.nixlore.dev> <370184.rc1900773284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370176#issuecomment-2567728863
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900847784
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thanks!
+> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
+> @@ -0,0 +1,28 @@
+> [...]
+> +buildShell="$(getVar shell)"
+> +# the debug shell will be started as interactive shell after sourcing /build/env-vars
+> +debugShell="$(getVar debugShell)"
+> +# to drop the user into the working directory at the point of failure
+> +pwd="$(getVar PWD)"
+> +
+> +# enter the namespace of the failed build
+> +exec nsenter --mount --target "$pid" "$buildShell" -c \
+
+Alright, since I'm depending on bashInteractive anyways, due to it being the default interactive shell, I can just use `bashInteractive` to source the env

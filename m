@@ -1,100 +1,49 @@
-From: "perryrip" <perryrip@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: @r-ryantm can't update oh-my-posh
-Date: Thu, 02 Jan 2025 01:34:56 +0000
-Message-ID: <370088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/oci-containers: option to set the service name of a oci-ontainer
+Date: Thu, 02 Jan 2025 01:37:26 +0000
+Message-ID: <370089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370088
-X-GitHub-Login: perryrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370089
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Shouldn't do a single rebuild
 
-According to the [bot's logs](https://nixpkgs-update-logs.nix-community.org/oh-my-posh/2024-12-28.log) the update fails because of [this test](https://github.com/JanDeDobbeleer/oh-my-posh/blob/61df82ddb245afd23b5c16b16a5e05010ab8196f/src/segments/upgrade_test.go).
+- **nixos/oci-containers: option to set the service name of a oci-container**
 
-## Expected behavior
+## Things done
 
-The bot should be able to upgrade the package without any test failing.
-
-## Additional context
-Log:
-```
-oh-my-posh 24.11.4 -> 24.17.1 https://github.com/jandedobbeleer/oh-my-posh/releases
-attrpath: oh-my-posh
-Checking auto update branch...
-No auto update branch exists
-[version] 
-[version] generic version rewriter does not support multiple hashes
-[rustCrateVersion] 
-[rustCrateVersion] No cargoSha256 or cargoHash found
-[golangModuleVersion] 
-[golangModuleVersion] Found old vendorHash = "sha256-bOjIwBPxu/BfRaAcZTXf4xCGvVXnumb2++JZTx7ZG1s="
-[golangModuleVersion] Replaced vendorHash with sha256-zA0arhpIxz8nnmUBXrAXAucWzUYO6dhYwsH4I5SyHMw=
-Received ExitFailure 1 when running
-Raw command: nix-build --option sandbox true --arg config "{ allowBroken = true; allowUnfree = true; allowAliases = false; }" --arg overlays "[ ]" -A oh-my-posh
-nix build failed.
-Building subPackage ./runtime
-Building subPackage ./runtime/battery
-Building subPackage ./runtime/cmd
-Building subPackage ./runtime/http
-Building subPackage ./runtime/mock
-Building subPackage ./runtime/path
-Building subPackage ./segments
-Building subPackage ./shell
-Building subPackage ./template
-Building subPackage ./terminal
-Building subPackage ./upgrade
-Running phase: checkPhase
-@nix { "action": "setPhase", "phase": "checkPhase" }
-ok  	github.com/jandedobbeleer/oh-my-posh/src	0.005s [no tests to run]
-ok  	github.com/jandedobbeleer/oh-my-posh/src/cache	0.002s
-ok  	github.com/jandedobbeleer/oh-my-posh/src/color	0.005s
-ok  	github.com/jandedobbeleer/oh-my-posh/src/config	0.007s
-ok  	github.com/jandedobbeleer/oh-my-posh/src/prompt	0.011s
-ok  	github.com/jandedobbeleer/oh-my-posh/src/properties	0.003s
-ok  	github.com/jandedobbeleer/oh-my-posh/src/runtime	0.003s
-ok  	github.com/jandedobbeleer/oh-my-posh/src/runtime/battery	0.002s
-ok  	github.com/jandedobbeleer/oh-my-posh/src/runtime/http	0.004s
---- FAIL: TestUpgrade (0.00s)
-    assertions.go:193: 
-                        
-	Error Trace:	upgrade_test.go:84
-        
-	Error:		Not equal: [41mtru[0m[42mfals[0me
-        
-	Messages:	Should upgrade
-        
-FAIL
-FAIL	github.com/jandedobbeleer/oh-my-posh/src/segments	0.239s
-FAIL
- 
-```
-## Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.167.4-microsoft-standard-WSL2, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `""`
- - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
- ```
-## Notify maintainers
-
-@lucperkins, @urandom2
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370088
+GitHub: https://github.com/NixOS/nixpkgs/pull/370089
+base-commit: 76ec51ad967a5fa74a3814c63591a9a7a449df1e

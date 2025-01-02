@@ -1,29 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pedrohqb" <pedrohqb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.keba-kecontact: 4.0.2 -> 4.2.1
-Date: Thu, 02 Jan 2025 22:45:18 +0000
-Message-ID: <370376.c2568473240@nixpkgs.nixlore.dev>
-In-Reply-To: <370376@nixpkgs.nixlore.dev>
-References: <370376@nixpkgs.nixlore.dev>
+Subject: Package request: lacuna-webpki
+Date: Thu, 02 Jan 2025 22:46:08 +0000
+Message-ID: <370407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370376#issuecomment-2568473240
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370407
+X-GitHub-Login: pedrohqb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The Lacuna WebPKI native application. An easy solution for using digital certificates in Web applications.
 
-Command: `nixpkgs-review pr 370376`
+## Metadata
+
+* homepage URL: http://webpki.lacunasoftware.com/
+* source URL: https://get.webpkiplugin.com/Downloads/2.13.3/setup-deb-64
+* license: nonfree
+* platforms: linux
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+Note for maintainers: Please tag this issue in your PR.
 
-- python312Packages.keba-kecontact
-- python312Packages.keba-kecontact.dist
-- python313Packages.keba-kecontact
-- python313Packages.keba-kecontact.dist
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370407

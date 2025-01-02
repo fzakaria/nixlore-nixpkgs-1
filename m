@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.archinfo: 9.2.134 -> 9.2.135
-Date: Thu, 02 Jan 2025 15:16:54 +0000
-Message-ID: <370271.patch.a6503eae6e47@nixpkgs.nixlore.dev>
-In-Reply-To: <370271@nixpkgs.nixlore.dev>
-References: <370271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
+Date: Thu, 02 Jan 2025 15:16:55 +0000
+Message-ID: <370254.rc1900978969@nixpkgs.nixlore.dev>
+In-Reply-To: <370254.rc1900958480@nixpkgs.nixlore.dev>
+References: <370254@nixpkgs.nixlore.dev> <370254.rc1900958480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370271/commits/a6503eae6e473c931c6b6f1d72b73da0ea621816
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900978969
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/archinfo/compare/refs/tags/v9.2.134...v9.2.135
----
- pkgs/development/python-modules/archinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/al/alphafold3/libcifpp.patch b/pkgs/by-name/al/alphafold3/libcifpp.patch
+> @@ -0,0 +1,27 @@
+> [...]
+> +index 0c33338..f3b6ab9 100644
+> +--- a/src/alphafold3/build_data.py
+> ++++ b/src/alphafold3/build_data.py
+> +@@ -22,7 +22,7 @@ from alphafold3.constants.converters import chemical_component_sets_gen
+> + def build_data():
+> +   """Builds intermediate data."""
+> +   for site_path in site.getsitepackages():
+> +-    path = pathlib.Path(site_path) / 'share/libcifpp/components.cif'
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index 9eb5be283c87..b6bd3fbd9592 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "archinfo";
--  version = "9.2.134";
-+  version = "9.2.135";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "archinfo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3NfiK75RyEFz2Pe+NPLMrbyvwgZxD7fKCGg4o8SpO40=";
-+    hash = "sha256-eMRDuDsjUSWzlhHOG96MB1UxhAsdMpO4k1A1eFsiNEc=";
-   };
- 
-   build-system = [ setuptools ];
+This is not a core feature of the application, so there will be few updates here. Also, the intent is more explicit when patches are used, IMO.

@@ -1,32 +1,29 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.gogol{,*}: unbreak
-Date: Thu, 02 Jan 2025 10:05:43 +0000
-Message-ID: <368578.c2567529288@nixpkgs.nixlore.dev>
-In-Reply-To: <368578@nixpkgs.nixlore.dev>
-References: <368578@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.llvm.libc
+Date: Thu, 02 Jan 2025 10:37:08 +0000
+Message-ID: <368672.c2567567847@nixpkgs.nixlore.dev>
+In-Reply-To: <368672@nixpkgs.nixlore.dev>
+References: <368672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368578#issuecomment-2567529288
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672#issuecomment-2567567847
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This override business is very unfortunate. 
+There seems to be something fishy here:
 
-Yes, agree 👍
+https://github.com/NixOS/nixpkgs/blob/4f0dadbf38ee4cf4cc38cbc232b7708fddf965bc/pkgs/development/rocm-modules/6/llvm/stage-2/rstdenv.nix#L14
 
-(on the other hand it shows how powerful nix is. Certainly the patch was fun to write 😃 )
+I think `libcxx-cxxflags` only gets populated in the wrapper if `libcxx` is null or `lib.isLLVM` is true...
 
-> Is there an explanation why there are no hackage releases? 
+https://github.com/NixOS/nixpkgs/blob/4f0dadbf38ee4cf4cc38cbc232b7708fddf965bc/pkgs/build-support/cc-wrapper/default.nix#L596-L599
 
-I could not find any specific reason why there was no hackage release. My guess is that the library was not actively maintained for some time. Recently there has been some more activity again (e.g. updates to support recent GHC versions), so hopefully upstream will do a new release soon.
+...but `runtimes` isn't a proper `libcxx` derivation:
 
-I created https://github.com/brendanhay/gogol/issues/205 for this. Once the new release is out, I'll make a PR to remove the override again.
+https://github.com/NixOS/nixpkgs/blob/4f0dadbf38ee4cf4cc38cbc232b7708fddf965bc/pkgs/development/rocm-modules/6/llvm/stage-1/runtimes.nix#L1-L32
 
+I don't understand enough to be sure, but `libcxx = runtimes;` feels like a bit of a hack to me. But just manually adding an `isLLVM` attribute to `runtimes` fixes the issue, so I will submit that as a workaround for now.
 
-> Maybe we can also add an assert that this override can be removed when a new release happens?
-
-Do you mean a note/comment in the code or a a nix assert? If a nix assert: do you have an example how this can be done?
-
-PS: Happy new year 🎆
+Edit: Opened #370180.

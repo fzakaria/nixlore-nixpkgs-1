@@ -1,88 +1,49 @@
-From: "zimward" <96021122+zimward@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] splitcode: add update script; 0.30.0 -> 0.31.2
-Date: Thu, 02 Jan 2025 09:57:23 +0000
-Message-ID: <370167.patch.653c1f69c373@nixpkgs.nixlore.dev>
-In-Reply-To: <370167@nixpkgs.nixlore.dev>
-References: <370167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pillow: 11.0.0 -> 11.1.0
+Date: Thu, 02 Jan 2025 09:58:47 +0000
+Message-ID: <370168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167/commits/653c1f69c3737a26fbe314fb9f6adc3f43e136b1
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370168
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/splitcode/add-stdint.patch | 12 ------------
- pkgs/by-name/sp/splitcode/package.nix      | 15 ++++++++++-----
- 2 files changed, 10 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/by-name/sp/splitcode/add-stdint.patch
+## Things done
 
-diff --git a/pkgs/by-name/sp/splitcode/add-stdint.patch b/pkgs/by-name/sp/splitcode/add-stdint.patch
-deleted file mode 100644
-index e502856b5596..000000000000
---- a/pkgs/by-name/sp/splitcode/add-stdint.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/src/SplitCode.h b/src/SplitCode.h
--index 45c199c..fb05250 100644
----- a/src/SplitCode.h
--+++ b/src/SplitCode.h
--@@ -18,6 +18,7 @@
-- #include <stack>
-- #include <cmath>
-- #include <iomanip>
--+#include <cstdint>
-- 
-- #if defined(_MSVC_LANG)
-- #define SPLITCODE_CPP_VERSION _MSVC_LANG
-diff --git a/pkgs/by-name/sp/splitcode/package.nix b/pkgs/by-name/sp/splitcode/package.nix
-index a63a9b43681a..5e59f7c88be9 100644
---- a/pkgs/by-name/sp/splitcode/package.nix
-+++ b/pkgs/by-name/sp/splitcode/package.nix
-@@ -5,9 +5,10 @@
-   cmake,
-   libcxx,
-   zlib,
-+  nix-update-script,
- }:
- let
--  version = "0.30.0";
-+  version = "0.31.2";
- in
- stdenv.mkDerivation {
-   pname = "splitcode";
-@@ -16,12 +17,10 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "pachterlab";
-     repo = "splitcode";
--    rev = "v${version}";
--    hash = "sha256-g38pJFP9uA2P5ktogAPXKgPtsEJn5vtnK5HClqqezmg=";
-+    tag = "v${version}";
-+    hash = "sha256-fIx8EXdhkIkWmb86HKlUPSgsKvbGcrKsuNMWo8kU+Aw=";
-   };
- 
--  patches = [ ./add-stdint.patch ];
--
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
-@@ -36,6 +35,8 @@ stdenv.mkDerivation {
-     bash ./func_tests/runtests.sh
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Tool for flexible, efficient parsing, interpreting, and editing of technical sequences in sequencing reads";
-     homepage = "https://github.com/pachterlab/splitcode";
-@@ -43,5 +44,9 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ zimward ];
-     mainProgram = "splitcode";
-+    badPlatforms = [
-+      # Test hangs indefinitely. See https://github.com/pachterlab/splitcode/issues/31
-+      "aarch64-linux"
-+    ];
-   };
- }
+Changelog: https://pillow.readthedocs.io/en/stable/releasenotes/11.1.0.html
+
+cc @mweinelt
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370168
+base-commit: 29259d4eb5cd3610fb5a094916e86b07ebd73a38

@@ -1,17 +1,15 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: only include used optional dependencies in check
-Date: Thu, 02 Jan 2025 04:07:00 +0000
-Message-ID: <369859.c2567267837@nixpkgs.nixlore.dev>
-In-Reply-To: <369859@nixpkgs.nixlore.dev>
-References: <369859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecapture: 0.9.1 -> 0.9.2
+Date: Thu, 02 Jan 2025 04:32:45 +0000
+Message-ID: <369968.c2567277524@nixpkgs.nixlore.dev>
+In-Reply-To: <369968@nixpkgs.nixlore.dev>
+References: <369968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369859#issuecomment-2567267837
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369968#issuecomment-2567277524
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed according to comments.
-
-But this approach kind of assumes that no one uses `matrix-synapse-unwrapped` separately (I believe so), since if an optional dependency gets marked as broken later, the build might still pass, and a feature that was working perfectly fine in the previous build could just stop working silently in the new build.
+@NixOS/nixpkgs-merge-bot  merge

@@ -1,27 +1,17 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
-Date: Thu, 02 Jan 2025 11:53:47 +0000
-Message-ID: <370184.rc1900804232@nixpkgs.nixlore.dev>
-In-Reply-To: <370184.rc1900772005@nixpkgs.nixlore.dev>
-References: <370184@nixpkgs.nixlore.dev> <370184.rc1900772005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptabase: 1.49.0 -> 1.50.0
+Date: Thu, 02 Jan 2025 11:55:35 +0000
+Message-ID: <370187.r2527451929@nixpkgs.nixlore.dev>
+In-Reply-To: <370187@nixpkgs.nixlore.dev>
+References: <370187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900804232
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370187#pullrequestreview-2527451929
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
-> @@ -0,0 +1,28 @@
-> [...]
-> +# the debug shell will be started as interactive shell after sourcing /build/env-vars
-> +debugShell="$(getVar debugShell)"
-> +# to drop the user into the working directory at the point of failure
-> +pwd="$(getVar PWD)"
-> +
-> +# enter the namespace of the failed build
-> +exec nsenter --mount --target "$pid" "$buildShell" -c \
-> +  "source /build/env-vars && cd $pwd && exec $debugShell"
+Approved.
 
-Oh they are already not included
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ecapture: 0.9.1 -> 0.9.2
-Date: Thu, 02 Jan 2025 12:46:15 +0000
-Message-ID: <370120.r2527514017@nixpkgs.nixlore.dev>
-In-Reply-To: <370120@nixpkgs.nixlore.dev>
-References: <370120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
+Date: Thu, 02 Jan 2025 12:46:16 +0000
+Message-ID: <370184.rc1900844137@nixpkgs.nixlore.dev>
+In-Reply-To: <370184.rc1900773284@nixpkgs.nixlore.dev>
+References: <370184@nixpkgs.nixlore.dev> <370184.rc1900773284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370120#pullrequestreview-2527514017
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900844137
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
+> @@ -0,0 +1,28 @@
+> [...]
+> +buildShell="$(getVar shell)"
+> +# the debug shell will be started as interactive shell after sourcing /build/env-vars
+> +debugShell="$(getVar debugShell)"
+> +# to drop the user into the working directory at the point of failure
+> +pwd="$(getVar PWD)"
+> +
+> +# enter the namespace of the failed build
+> +exec nsenter --mount --target "$pid" "$buildShell" -c \
 
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Potentially there are shells that don't support the `export` syntax? like some python based stuff.

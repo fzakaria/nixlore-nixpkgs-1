@@ -1,33 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_6_12: 6.12.7 -> 6.12.8
-Date: Thu, 02 Jan 2025 15:02:57 +0000
-Message-ID: <370266.patch.157596f3139d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux_6_6: 6.6.68 -> 6.6.69
+Date: Thu, 02 Jan 2025 15:02:58 +0000
+Message-ID: <370266.patch.c9002bb329f3@nixpkgs.nixlore.dev>
 In-Reply-To: <370266@nixpkgs.nixlore.dev>
 References: <370266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370266/commits/157596f3139da9a5c7c1b6cb8d6849d82010c80b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370266/commits/c9002bb329f3626a13614eaa6172b20082ff3362
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ba73a81a6c20bf998ae685561e4534f03b85743)
+(cherry picked from commit 71435ccf3eeeeb2e1a4dd0f8149df574d28d18c5)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 5dd1a3fba12b..e8ed63ee0dd5 100644
+index e8ed63ee0dd5..d0f555c52973 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -28,7 +28,7 @@
-         "hash": "sha256:1z2913y38clnlmhvwj49h7p4pic24s4d8np7nmd4lk7m2xz8w532"
+@@ -20,8 +20,8 @@
+         "hash": "sha256:1zhsb6gwhb6cvijzh7s8rnm4b06klyhb2mxb06gcyfvj0givlvw7"
      },
-     "6.12": {
--        "version": "6.12.7",
--        "hash": "sha256:1kx0kmc8xlx5kpvfplawk05wjqpdnsj2hcmv8flnc2qfi9jgp1gp"
-+        "version": "6.12.8",
-+        "hash": "sha256:0y992b484rkkaqdkz5mw2is1l0izxhm3cl7fi5f72jx0bh3dm492"
-     }
- }
+     "6.6": {
+-        "version": "6.6.68",
+-        "hash": "sha256:1qj0b2n4ck9qrgpqcgmhkl2jc4rh4000rqqs2vnwwlpkwc8g8gr8"
++        "version": "6.6.69",
++        "hash": "sha256:0d2gilgh8myavzfdjnx7az4dbwvkk7irvsz6rla9bnbmgdb0aqww"
+     },
+     "6.11": {
+         "version": "6.11.11",

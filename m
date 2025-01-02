@@ -1,15 +1,29 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add references to module system section
-Date: Thu, 02 Jan 2025 19:05:55 +0000
-Message-ID: <369764.merged.1735844755@nixpkgs.nixlore.dev>
-In-Reply-To: <369764@nixpkgs.nixlore.dev>
-References: <369764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wallpaper-compat-hook: init
+Date: Thu, 02 Jan 2025 19:07:15 +0000
+Message-ID: <369862.rc1901180110@nixpkgs.nixlore.dev>
+In-Reply-To: <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
+References: <369862@nixpkgs.nixlore.dev> <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369764
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369862#discussion_r1901180110
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccfdbc34fd402c227559dcede15ba28f1a65be50.
+> diff --git a/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh b/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +  local backgrounds_dir="$out/share/backgrounds"
+> +  local wallpapers_dir="$out/share/wallpapers"
+> +
+> +  # Default name, if there isn't already one that we can use
+> +  local default_wallpaper_name=$(echo "$pname" | sed 's/wallpapers\?//i' | sed 's/^-//' | sed 's/-$//')
+> +  # Detect if there is an existing directory in $backgrounds_dir that we can co-opt. If there are multiple, keep the default name.
+> +  local existing_wallpaper_dirs=($(find "$backgrounds_dir" -mindepth 1 -maxdepth 1 -type d))
+
+```suggestion
+  local existing_wallpaper_dirs=("$backgrounds_dir"/*/))
+```

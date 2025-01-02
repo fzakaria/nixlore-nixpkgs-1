@@ -1,43 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zfs-replicate: patch path to lz4 binary
-Date: Thu, 02 Jan 2025 14:15:22 +0000
-Message-ID: <370241.c2567840267@nixpkgs.nixlore.dev>
-In-Reply-To: <370241@nixpkgs.nixlore.dev>
-References: <370241@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 14:16:51 +0000
+Message-ID: <370241.rc1900921063@nixpkgs.nixlore.dev>
+In-Reply-To: <370241.patch.2726c8872e6a@nixpkgs.nixlore.dev>
+References: <370241@nixpkgs.nixlore.dev> <370241.patch.2726c8872e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370241#issuecomment-2567840267
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370241#discussion_r1900921063
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/zf/zfs-replicate/package.nix b/pkgs/by-name/zf/zfs-replicate/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    hash = "sha256-VajMSoFZ4SQXpuF1Lo6S9IhxvspCfUwpNw5zg16uA3M=";
+> +  };
+> +
+> +  # For compression to work, both local and remote systems must have lz4 installed.
+> +  # This hard codes the path to the lz4 when running it on the local system.
+> +  postPatch = ''
+> +    substituteInPlace zfs/replicate/compress/command.py \
+> +      --replace-fail '("/usr/bin/env - lz4' '("${lib.getExe lz4}'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370241`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zfs-replicate
-- zfs-replicate.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zfs-replicate
-- zfs-replicate.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zfs-replicate
-- zfs-replicate.dist
+Did you confirm this only changes the local invocation? I can't recall but could see this being the same string for both local and remote.

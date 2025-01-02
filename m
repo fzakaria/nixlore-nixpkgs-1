@@ -1,22 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] singular, gfan: fix the same clang-19 error
-Date: Thu, 02 Jan 2025 10:33:35 +0000
-Message-ID: <370174.rc1900738287@nixpkgs.nixlore.dev>
-In-Reply-To: <370174.patch.4d3b1bcad879@nixpkgs.nixlore.dev>
-References: <370174@nixpkgs.nixlore.dev> <370174.patch.4d3b1bcad879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-install: suppress error of missing local index
+Date: Thu, 02 Jan 2025 10:36:12 +0000
+Message-ID: <370128.r2527345049@nixpkgs.nixlore.dev>
+In-Reply-To: <370128@nixpkgs.nixlore.dev>
+References: <370128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370174#discussion_r1900738287
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370128#pullrequestreview-2527345049
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/singular/package.nix b/pkgs/by-name/si/singular/package.nix
-> @@ -173,6 +183,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    enableParallelBuilding = true;
-> +  __darwinAllowLocalNetworking = true;
+Approved.
 
-I think this is a leftover, but other than that the PR looks great!
+I think this is reasonable since most of the users affected by this will be ours…
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

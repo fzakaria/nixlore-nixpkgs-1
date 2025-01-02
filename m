@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam26Packages.elixir-ls: 0.25.0 -> 0.26.1
-Date: Thu, 02 Jan 2025 20:07:03 +0000
-Message-ID: <370080.c2568309503@nixpkgs.nixlore.dev>
-In-Reply-To: <370080@nixpkgs.nixlore.dev>
-References: <370080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boost: Split python module into separate derivation
+Date: Thu, 02 Jan 2025 20:07:14 +0000
+Message-ID: <370251.rc1901221555@nixpkgs.nixlore.dev>
+In-Reply-To: <370251.patch.564ca09a2798@nixpkgs.nixlore.dev>
+References: <370251@nixpkgs.nixlore.dev> <370251.patch.564ca09a2798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370080#issuecomment-2568309503
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370251#discussion_r1901221555
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nix-community/infra/pull/1635 should do what we need. Note I chose beam 26 otherwise multiple older elixirs will not get bumped.
+> diff --git a/pkgs/development/libraries/boost/python.nix b/pkgs/development/libraries/boost/python.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    "runtime-link=${if stdenv.hostPlatform.isStatic then "static" else "shared"}"
+> +  ]
+> +    ++ lib.optional (toolset != null) "toolset=${toolset}"
+> +  );
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "boost.python";
+> +  inherit (boost) version src meta;
+
+IIRC `inherit`ing `meta` is a bit of a footgun because of some weird fields; might want to scope this to only the relevant ones.

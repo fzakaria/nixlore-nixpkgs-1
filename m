@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-go: 0.14.3 -> 0.15.0
-Date: Thu, 02 Jan 2025 15:37:24 +0000
-Message-ID: <370284.patch.732c2f23f156@nixpkgs.nixlore.dev>
-In-Reply-To: <370284@nixpkgs.nixlore.dev>
-References: <370284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
+Date: Thu, 02 Jan 2025 15:37:47 +0000
+Message-ID: <370162.rc1900999401@nixpkgs.nixlore.dev>
+In-Reply-To: <370162.patch.845e0e72b22e@nixpkgs.nixlore.dev>
+References: <370162@nixpkgs.nixlore.dev> <370162.patch.845e0e72b22e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370284/commits/732c2f23f156b7a5fc36529f381734481b120ce6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#discussion_r1900999401
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/hc/hcp/package.nix b/pkgs/by-name/hc/hcp/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-/Nf180odZB5X3Fj4cfz0TdYEfGKtkkh4qI9eRfz+meQ=";
+> +
+> +  preCheck = ''
+> +    export HOME=$TMPDIR
+> +  '';
+> +
 
-diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
-index 87861b665d6d..5eaf9e47a396 100644
---- a/pkgs/by-name/va/vacuum-go/package.nix
-+++ b/pkgs/by-name/va/vacuum-go/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule rec {
-   pname = "vacuum-go";
--  version = "0.14.3";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "daveshanley";
-     repo = "vacuum";
-     # using refs/tags because simple version gives: 'the given path has multiple possibilities' error
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EVAfaZ/cbhBKSoAlrNP2QOM/2zKFxhe2uBoVfB4DL4c=";
-+    hash = "sha256-OsujmYu0QNyfyj6W8+aPcV4xsjpwZDWSJC7WjIw+rOc=";
-   };
- 
--  vendorHash = "sha256-M9+AKgZwqnOtejIHdBF8MAWg2sJLX2cJtNdMZylp1UE=";
-+  vendorHash = "sha256-xTqrKkCRO6lUbzXI4/UrBoZsKU9mQW8cMrnZ2X3wzog=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
+`passthru.updateScript = gitUpdater { rev-prefix = "v"; };`

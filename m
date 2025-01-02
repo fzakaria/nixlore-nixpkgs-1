@@ -1,23 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] koreader: 2024.04 -> 2024.11
-Date: Thu, 02 Jan 2025 03:57:14 +0000
-Message-ID: <369682.rc1900524489@nixpkgs.nixlore.dev>
-In-Reply-To: <369682.rc1900446921@nixpkgs.nixlore.dev>
-References: <369682@nixpkgs.nixlore.dev> <369682.rc1900446921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: only include used optional dependencies in check
+Date: Thu, 02 Jan 2025 04:07:00 +0000
+Message-ID: <369859.c2567267837@nixpkgs.nixlore.dev>
+In-Reply-To: <369859@nixpkgs.nixlore.dev>
+References: <369859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369682#discussion_r1900524489
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369859#issuecomment-2567267837
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koreader/package.nix b/pkgs/by-name/ko/koreader/package.nix
-> @@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
->        };
->        x86_64-linux = fetchurl {
->          url = "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
-> -        hash = "sha256-hqJRZDZqzPNLK/8Bb+Oay70JqKAMKB0Epbbzeu5npLw=";
-> +        hash = "sha256-ibehFrOcJqhM+CMAcHDn3Xwy6CueB8kdnoYMMDe/2Js=";
+Fixed according to comments.
 
-https://github.com/NixOS/nixpkgs/pull/370115
+But this approach kind of assumes that no one uses `matrix-synapse-unwrapped` separately (I believe so), since if an optional dependency gets marked as broken later, the build might still pass, and a feature that was working perfectly fine in the previous build could just stop working silently in the new build.

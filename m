@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xray: 24.12.18 -> 25.1.1
-Date: Thu, 02 Jan 2025 09:20:39 +0000
-Message-ID: <370163.patch.b6ccb5b526d0@nixpkgs.nixlore.dev>
-In-Reply-To: <370163@nixpkgs.nixlore.dev>
-References: <370163@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: envoy
+Date: Thu, 02 Jan 2025 09:24:08 +0000
+Message-ID: <370146.c2567479102@nixpkgs.nixlore.dev>
+In-Reply-To: <370146@nixpkgs.nixlore.dev>
+References: <370146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370163/commits/b6ccb5b526d0dec143d1a18e933df47307a665a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370146#issuecomment-2567479102
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xray/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Facing another error when trying to build the deps:
 
-diff --git a/pkgs/by-name/xr/xray/package.nix b/pkgs/by-name/xr/xray/package.nix
-index 2d3ef6d3b423..64ef30b9ad86 100644
---- a/pkgs/by-name/xr/xray/package.nix
-+++ b/pkgs/by-name/xr/xray/package.nix
-@@ -15,16 +15,16 @@
- 
- buildGoModule rec {
-   pname = "xray";
--  version = "24.12.18";
-+  version = "25.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "XTLS";
-     repo = "Xray-core";
-     rev = "v${version}";
--    hash = "sha256-Sj4XCA3WZBWp53mXji5d82jLLyKjfKgNKX+IPPfsH/M=";
-+    hash = "sha256-6Ybo8jYDdYlnrLkYV4Wo9T/3lHYByNJN2G0A+YGe504=";
-   };
- 
--  vendorHash = "sha256-MDSVm0WKuYRj3Y83vOqjEXrE8OGfoSh68DDh484ZXXo=";
-+  vendorHash = "sha256-f61PmgSojDq6TAfWEd+q0WZ9fvmABdll+Ta3q8fHtEU=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+```
+       > Error: Failed to generate features
+       >
+       > Caused by:
+       >     Failed to run cargo tree: exit status: 101
+       >
+       > ERROR: Error computing the main repository mapping: no such package '@dynamic_modules_rust_sdk_crate_index//': Command [/build/output/external/cargo_bazel_bootstrap/release/cargo-bazel, "splice", "--output-dir", /build/output/external/dynamic_modules_rust_sdk_crate_index/splicing-output, "--splicing-manifest", /build/output/external/dynamic_modules_rust_sdk_crate_index/splicing_manifest.json, "--config", /build/output/external/dynamic_modules_rust_sdk_crate_index/cargo-bazel.json, "--cargo", /build/source/bazel/nix/cargo, "--rustc", /build/source/bazel/nix/rustc, "--cargo-lockfile", /build/source/source/extensions/dynamic_modules/sdk/rust/Cargo.lock] failed with exit code 1.
+       > STDOUT ------------------------------------------------------------------------
+       >
+       > STDERR ------------------------------------------------------------------------
+       >
+       > error: failed to run `rustc` to learn about target-specific information
+       >
+       > Caused by:
+       >   process didn't exit successfully: `/build/.tmplgBIxB/cargo_tree_rustc_wrapper.sh /build/source/bazel/nix/rustc - --crate-name ___ --print=file-names --target aarch64-fuchsia --crate-type bin --crate-type rlib --crate-type dylib --crate-type cdylib --crate-type staticlib --crate-type proc-macro --print=sysroot --print=split-debuginfo --print=crate-name --print=cfg` (exit status: 1)
+       >   --- stderr
+       >   error: Error loading target specification: Could not find specification for target "aarch64-fuchsia". Run `rustc --print target-list` for a list of built-in targets
+```

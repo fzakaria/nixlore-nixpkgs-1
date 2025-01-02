@@ -1,25 +1,32 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
-Date: Thu, 02 Jan 2025 15:11:23 +0000
-Message-ID: <370254.rc1900973974@nixpkgs.nixlore.dev>
-In-Reply-To: <370254.rc1900957377@nixpkgs.nixlore.dev>
-References: <370254@nixpkgs.nixlore.dev> <370254.rc1900957377@nixpkgs.nixlore.dev>
+Subject: Package request: phase-cli
+Date: Thu, 02 Jan 2025 15:12:00 +0000
+Message-ID: <370269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900973974
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370269
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alphafold3/add-shebang.patch b/pkgs/by-name/al/alphafold3/add-shebang.patch
-> @@ -0,0 +1,9 @@
-> +diff --git a/run_alphafold.py b/run_alphafold.py
-> +index 5e76b03..50eeda2 100644
-> +--- a/run_alphafold.py
-> ++++ b/run_alphafold.py
-> +@@ -1,3 +1,4 @@
-> ++#!/usr/bin/env python
+## Project description
 
-`patchShebangs` is only useful for shebangs that already exist.
-There is no shebang in this target file.
+Securely manage and sync environment variables with Phase. 
+
+## Metadata
+
+* homepage URL: https://phase.dev/
+* source URL: https://github.com/phasehq/cli
+* license: gpl3
+* platforms: python / windows / MacOS / Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370269

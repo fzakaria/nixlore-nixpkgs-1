@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonsai: 1.2.0 -> 1.2.1
-Date: Thu, 02 Jan 2025 02:31:11 +0000
-Message-ID: <369918.merged.1735785071@nixpkgs.nixlore.dev>
-In-Reply-To: <369918@nixpkgs.nixlore.dev>
-References: <369918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.13.0 -> 0.14.0
+Date: Thu, 02 Jan 2025 02:44:34 +0000
+Message-ID: <369821.c2567238617@nixpkgs.nixlore.dev>
+In-Reply-To: <369821@nixpkgs.nixlore.dev>
+References: <369821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369918
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369821#issuecomment-2567238617
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd144c060dcb1bbbffdb85de2eb088032c08bf5b.
+oh right, ofborg is down

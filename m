@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: pull in missing `libtiff` dependency
-Date: Thu, 02 Jan 2025 01:09:14 +0000
-Message-ID: <370052.merged.1735780154@nixpkgs.nixlore.dev>
-In-Reply-To: <370052@nixpkgs.nixlore.dev>
-References: <370052@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Thu, 02 Jan 2025 01:25:57 +0000
+Message-ID: <369777.c2567212584@nixpkgs.nixlore.dev>
+In-Reply-To: <369777@nixpkgs.nixlore.dev>
+References: <369777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370052
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369777#issuecomment-2567212584
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1460b5f785ff0fa3f87a4f48121c6aa605305da7.
+FWIW I don’t think it’s GCC 14, as GCC 13 also fails. 19.2.0 built before the latest `staging-next`. I’m kinda stumped as to what it could be as it doesn’t look like something involving a third‐party dependency. Bisecting it is hard.

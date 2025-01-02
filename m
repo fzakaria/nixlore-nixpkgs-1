@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Luciole typeface
-Date: Thu, 02 Jan 2025 19:22:28 +0000
-Message-ID: <370276.c2568258763@nixpkgs.nixlore.dev>
-In-Reply-To: <370276@nixpkgs.nixlore.dev>
-References: <370276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 3.0.0 -> 3.1.0, fix build, tweaking
+Date: Thu, 02 Jan 2025 19:22:33 +0000
+Message-ID: <370313.merged.1735845753@nixpkgs.nixlore.dev>
+In-Reply-To: <370313@nixpkgs.nixlore.dev>
+References: <370313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370276#issuecomment-2568258763
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370313
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I'll send an email to [contact@luciole-vision.com](mailto:contact@luciole-vision.com) maybe they'll help.
-
-@Thatoo Please refrain! I just sent one!
+Merged into master as 10e1dc5bd5c9f9cbad9a5346c9ce9c4d96ea84d9.

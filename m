@@ -1,29 +1,30 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
-Date: Thu, 02 Jan 2025 20:57:44 +0000
-Message-ID: <370162.rc1901255045@nixpkgs.nixlore.dev>
-In-Reply-To: <370162.rc1901001677@nixpkgs.nixlore.dev>
-References: <370162@nixpkgs.nixlore.dev> <370162.rc1901001677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.iottycloud: 0.2.1 -> 0.3.0
+Date: Thu, 02 Jan 2025 20:59:56 +0000
+Message-ID: <370367.c2568371099@nixpkgs.nixlore.dev>
+In-Reply-To: <370367@nixpkgs.nixlore.dev>
+References: <370367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#discussion_r1901255045
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370367#issuecomment-2568371099
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hc/hcp/package.nix b/pkgs/by-name/hc/hcp/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-/Nf180odZB5X3Fj4cfz0TdYEfGKtkkh4qI9eRfz+meQ=";
-> +
-> +  preCheck = ''
-> +    export HOME=$TMPDIR
-> +  '';
-> +
+## `nixpkgs-review` result
 
-> Just patch it out
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Could you please link some documentation or examples? Still new to Nix
+Command: `nixpkgs-review pr 370367`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.iotty
+- python312Packages.iottycloud
+- python312Packages.iottycloud.dist
+- python313Packages.iottycloud
+- python313Packages.iottycloud.dist

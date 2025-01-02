@@ -1,38 +1,34 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iterm2: 3.5.10 -> 3.5.11
-Date: Thu, 02 Jan 2025 22:39:14 +0000
-Message-ID: <370402.patch.2ce46489b3eb@nixpkgs.nixlore.dev>
-In-Reply-To: <370402@nixpkgs.nixlore.dev>
-References: <370402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.json-api-doc: init at 0.15.0
+Date: Thu, 02 Jan 2025 22:40:51 +0000
+Message-ID: <370382.c2568469670@nixpkgs.nixlore.dev>
+In-Reply-To: <370382@nixpkgs.nixlore.dev>
+References: <370382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370402/commits/2ce46489b3ebc4903355f05ab33f1458ed860b80
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370382#issuecomment-2568469670
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/iterm2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
-index fefa6abd446a..12243e25da32 100644
---- a/pkgs/by-name/it/iterm2/package.nix
-+++ b/pkgs/by-name/it/iterm2/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.5.10";
-+  version = "3.5.11";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${
-       lib.replaceStrings [ "." ] [ "_" ] version
-     }.zip";
--    hash = "sha256-tvHAuHitB5Du8hqaBXmWzplrmaLF6QxV8SNsRyfCUfM=";
-+    hash = "sha256-vcZL74U9RNjhpIQRUUn6WueYhE/LfLqpb/JgWunY5dI=";
-   };
- 
-   dontFixup = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370382`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- home-assistant-component-tests.flick_electric
+- python312Packages.json-api-doc
+- python312Packages.json-api-doc.dist
+- python312Packages.pyflick
+- python312Packages.pyflick.dist
+- python313Packages.json-api-doc
+- python313Packages.json-api-doc.dist
+- python313Packages.pyflick
+- python313Packages.pyflick.dist

@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crproxy: init module crproxy
-Date: Thu, 02 Jan 2025 11:38:52 +0000
-Message-ID: <356098.rc1900792265@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 11:39:21 +0000
+Message-ID: <356098.rc1900792633@nixpkgs.nixlore.dev>
 In-Reply-To: <356098.patch.e4e88dfeaf43@nixpkgs.nixlore.dev>
 References: <356098@nixpkgs.nixlore.dev> <356098.patch.e4e88dfeaf43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356098#discussion_r1900792265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356098#discussion_r1900792633
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,15 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,172 @@
 > [...]
 > +
-> +    blockMessage = mkOption {
+> +    defaultRegistry = mkOption {
 > +      type = types.str;
-> +      default = "This image is not allowed for my proxy!";
+> +      default = "docker.io";
 > +      example = literalExpression ''
-> +        "Not allowed"
+> +        "docker.io"
 > +      '';
-> +      description = "Block message";
+> +      description = "Default registry used for non full-path docker pull, like:docker.io";
 
 ```suggestion
-      description = "Block message for disallowed images.";
+      description = "Default registry used for non full-path docker pull.";
 ```
+No need for example if it is equal to default.

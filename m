@@ -1,33 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_6_1: 6.1.122 -> 6.1.123
-Date: Thu, 02 Jan 2025 14:09:08 +0000
-Message-ID: <370246.patch.d798810f5774@nixpkgs.nixlore.dev>
-In-Reply-To: <370246@nixpkgs.nixlore.dev>
-References: <370246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outils: fix build
+Date: Thu, 02 Jan 2025 14:09:47 +0000
+Message-ID: <370239.c2567832402@nixpkgs.nixlore.dev>
+In-Reply-To: <370239@nixpkgs.nixlore.dev>
+References: <370239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370246/commits/d798810f57742f2dfafaa3966cc7abfb9d6036b9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370239#issuecomment-2567832402
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index d0f555c52973..11bec459af64 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -4,8 +4,8 @@
-         "hash": "sha256:02rasg3dyzq0cfqj74rn98xm2amhw3djd4dd0nvf5syha91l81rr"
-     },
-     "6.1": {
--        "version": "6.1.122",
--        "hash": "sha256:0l3frvlzpl23f9j1vjm2y29d1ppv0ynq40h695i7w2qhh2rw14p8"
-+        "version": "6.1.123",
-+        "hash": "sha256:1g5k9q113nyid3a347abb36v2xfv5vf74ic88af7kf04kzbsr9rk"
-     },
-     "5.15": {
-         "version": "5.15.175",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370239`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- iay
+- outils

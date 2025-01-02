@@ -1,727 +1,98 @@
-From: "PerchunPak" <git@perchun.it>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildPython*: allow providing a `finalAttrs` function
-Date: Thu, 02 Jan 2025 13:26:45 +0000
-Message-ID: <370232.patch.d09b941d0d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <370232@nixpkgs.nixlore.dev>
-References: <370232@nixpkgs.nixlore.dev>
+Subject: paperless-ngx is not runnable
+Date: Thu, 02 Jan 2025 13:26:54 +0000
+Message-ID: <370233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370232/commits/d09b941d0d9c21c0940a490124abdf3e5ad0d7a4
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370233
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python/mk-python-derivation.nix           | 589 +++++++++---------
- .../python/python-packages-base.nix           |  25 +-
- 2 files changed, 319 insertions(+), 295 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 24791a6c41ea..37e8a353f4f6 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -49,6 +49,11 @@ let
-     isBool
-     ;
- 
-+  # see https://github.com/NixOS/nixpkgs/pull/370232#pullrequestreview-2545608177
-+  transforms =
-+    transformation: rattrs: final:
-+    transformation final (rattrs final);
-+
-   leftPadName =
-     name: against:
-     let
-@@ -115,343 +120,343 @@ let
-     "build-system"
-   ];
- 
--in
--
--{
--  name ? "${attrs.pname}-${attrs.version}",
-+  genExtraAttrs =
-+    final:
-+    {
-+      name ? "${prev.pname}-${prev.version}",
- 
--  # Build-time dependencies for the package
--  nativeBuildInputs ? [ ],
-+      # Build-time dependencies for the package
-+      nativeBuildInputs ? [ ],
- 
--  # Run-time dependencies for the package
--  buildInputs ? [ ],
-+      # Run-time dependencies for the package
-+      buildInputs ? [ ],
- 
--  # Dependencies needed for running the checkPhase.
--  # These are added to buildInputs when doCheck = true.
--  checkInputs ? [ ],
--  nativeCheckInputs ? [ ],
-+      # Dependencies needed for running the checkPhase.
-+      # These are added to buildInputs when doCheck = true.
-+      checkInputs ? [ ],
-+      nativeCheckInputs ? [ ],
- 
--  # propagate build dependencies so in case we have A -> B -> C,
--  # C can import package A propagated by B
--  propagatedBuildInputs ? [ ],
-+      # propagate build dependencies so in case we have A -> B -> C,
-+      # C can import package A propagated by B
-+      propagatedBuildInputs ? [ ],
- 
--  # Python module dependencies.
--  # These are named after PEP-621.
--  dependencies ? [ ],
--  optional-dependencies ? { },
-+      # Python module dependencies.
-+      # These are named after PEP-621.
-+      dependencies ? [ ],
-+      optional-dependencies ? { },
- 
--  # Python PEP-517 build systems.
--  build-system ? [ ],
-+      # Python PEP-517 build systems.
-+      build-system ? [ ],
- 
--  # DEPRECATED: use propagatedBuildInputs
--  pythonPath ? [ ],
-+      # DEPRECATED: use propagatedBuildInputs
-+      pythonPath ? [ ],
- 
--  # Enabled to detect some (native)BuildInputs mistakes
--  strictDeps ? true,
-+      # Enabled to detect some (native)BuildInputs mistakes
-+      strictDeps ? true,
- 
--  outputs ? [ "out" ],
-+      outputs ? [ "out" ],
- 
--  # used to disable derivation, useful for specific python versions
--  disabled ? false,
-+      # used to disable derivation, useful for specific python versions
-+      disabled ? false,
- 
--  # Raise an error if two packages are installed with the same name
--  # TODO: For cross we probably need a different PYTHONPATH, or not
--  # add the runtime deps until after buildPhase.
--  catchConflicts ? (python.stdenv.hostPlatform == python.stdenv.buildPlatform),
-+      # Raise an error if two packages are installed with the same name
-+      # TODO: For cross we probably need a different PYTHONPATH, or not
-+      # add the runtime deps until after buildPhase.
-+      catchConflicts ? (python.stdenv.hostPlatform == python.stdenv.buildPlatform),
- 
--  # Additional arguments to pass to the makeWrapper function, which wraps
--  # generated binaries.
--  makeWrapperArgs ? [ ],
-+      # Additional arguments to pass to the makeWrapper function, which wraps
-+      # generated binaries.
-+      makeWrapperArgs ? [ ],
- 
--  # Skip wrapping of python programs altogether
--  dontWrapPythonPrograms ? false,
-+      # Skip wrapping of python programs altogether
-+      dontWrapPythonPrograms ? false,
- 
--  # Don't use Pip to install a wheel
--  # Note this is actually a variable for the pipInstallPhase in pip's setupHook.
--  # It's included here to prevent an infinite recursion.
--  dontUsePipInstall ? false,
-+      # Don't use Pip to install a wheel
-+      # Note this is actually a variable for the pipInstallPhase in pip's setupHook.
-+      # It's included here to prevent an infinite recursion.
-+      dontUsePipInstall ? false,
- 
--  # Skip setting the PYTHONNOUSERSITE environment variable in wrapped programs
--  permitUserSite ? false,
-+      # Skip setting the PYTHONNOUSERSITE environment variable in wrapped programs
-+      permitUserSite ? false,
- 
--  # Remove bytecode from bin folder.
--  # When a Python script has the extension `.py`, bytecode is generated
--  # Typically, executables in bin have no extension, so no bytecode is generated.
--  # However, some packages do provide executables with extensions, and thus bytecode is generated.
--  removeBinBytecode ? true,
-+      # Remove bytecode from bin folder.
-+      # When a Python script has the extension `.py`, bytecode is generated
-+      # Typically, executables in bin have no extension, so no bytecode is generated.
-+      # However, some packages do provide executables with extensions, and thus bytecode is generated.
-+      removeBinBytecode ? true,
- 
--  # pyproject = true <-> format = "pyproject"
--  # pyproject = false <-> format = "other"
--  # https://github.com/NixOS/nixpkgs/issues/253154
--  pyproject ? null,
-+      # pyproject = true <-> format = "pyproject"
-+      # pyproject = false <-> format = "other"
-+      # https://github.com/NixOS/nixpkgs/issues/253154
-+      pyproject ? null,
- 
--  # Several package formats are supported.
--  # "setuptools" : Install a common setuptools/distutils based package. This builds a wheel.
--  # "wheel" : Install from a pre-compiled wheel.
--  # "pyproject": Install a package using a ``pyproject.toml`` file (PEP517). This builds a wheel.
--  # "egg": Install a package from an egg.
--  # "other" : Provide your own buildPhase and installPhase.
--  format ? null,
-+      # Several package formats are supported.
-+      # "setuptools" : Install a common setuptools/distutils based package. This builds a wheel.
-+      # "wheel" : Install from a pre-compiled wheel.
-+      # "pyproject": Install a package using a ``pyproject.toml`` file (PEP517). This builds a wheel.
-+      # "egg": Install a package from an egg.
-+      # "other" : Provide your own buildPhase and installPhase.
-+      format ? null,
- 
--  meta ? { },
-+      meta ? { },
- 
--  doCheck ? true,
-+      doCheck ? true,
- 
--  disabledTestPaths ? [ ],
-+      disabledTestPaths ? [ ],
- 
--  # Allow passing in a custom stdenv to buildPython*
--  stdenv ? python.stdenv,
-+      # Allow passing in a custom stdenv to buildPython*
-+      stdenv ? python.stdenv,
- 
--  ...
--}@attrs:
-+      ...
-+    }@prev:
- 
--assert (pyproject != null) -> (format == null);
-+    assert (pyproject != null) -> (format == null);
- 
--let
--  format' =
--    if pyproject != null then
--      if pyproject then "pyproject" else "other"
--    else if format != null then
--      format
--    else
--      "setuptools";
-+    let
-+      format' =
-+        if pyproject != null then
-+          if pyproject then "pyproject" else "other"
-+        else if format != null then
-+          format
-+        else
-+          "setuptools";
- 
--  withDistOutput = withDistOutput' format';
-+      withDistOutput = withDistOutput' format';
- 
--  validatePythonMatches =
--    let
--      throwMismatch =
--        attrName: drv:
-+      validatePythonMatches =
-         let
--          myName = "'${namePrefix}${name}'";
--          theirName = "'${drv.name}'";
--          optionalLocation =
-+          throwMismatch =
-+            attrName: drv:
-             let
--              pos = unsafeGetAttrPos (if attrs ? "pname" then "pname" else "name") attrs;
-+              myName = "'${namePrefix}${name}'";
-+              theirName = "'${drv.name}'";
-+              optionalLocation =
-+                let
-+                  pos = unsafeGetAttrPos (if prev ? "pname" then "pname" else "name") prev;
-+                in
-+                optionalString (pos != null) " at ${pos.file}:${toString pos.line}:${toString pos.column}";
-             in
--            optionalString (pos != null) " at ${pos.file}:${toString pos.line}:${toString pos.column}";
--        in
--        throw ''
--          Python version mismatch in ${myName}:
-+            throw ''
-+              Python version mismatch in ${myName}:
-+
-+              The Python derivation ${myName} depends on a Python derivation
-+              named ${theirName}, but the two derivations use different versions
-+              of Python:
- 
--          The Python derivation ${myName} depends on a Python derivation
--          named ${theirName}, but the two derivations use different versions
--          of Python:
-+                  ${leftPadName myName theirName} uses ${python}
-+                  ${leftPadName theirName myName} uses ${toString drv.pythonModule}
- 
--              ${leftPadName myName theirName} uses ${python}
--              ${leftPadName theirName myName} uses ${toString drv.pythonModule}
-+              Possible solutions:
- 
--          Possible solutions:
-+                * If ${theirName} is a Python library, change the reference to ${theirName}
-+                  in the ${attrName} of ${myName} to use a ${theirName} built from the same
-+                  version of Python
- 
--            * If ${theirName} is a Python library, change the reference to ${theirName}
--              in the ${attrName} of ${myName} to use a ${theirName} built from the same
--              version of Python
-+                * If ${theirName} is used as a tool during the build, move the reference to
-+                  ${theirName} in ${myName} from ${attrName} to nativeBuildInputs
- 
--            * If ${theirName} is used as a tool during the build, move the reference to
--              ${theirName} in ${myName} from ${attrName} to nativeBuildInputs
-+                * If ${theirName} provides executables that are called at run time, pass its
-+                  bin path to makeWrapperArgs:
- 
--            * If ${theirName} provides executables that are called at run time, pass its
--              bin path to makeWrapperArgs:
-+                      makeWrapperArgs = [ "--prefix PATH : ''${lib.makeBinPath [ ${getName drv} ] }" ];
- 
--                  makeWrapperArgs = [ "--prefix PATH : ''${lib.makeBinPath [ ${getName drv} ] }" ];
-+              ${optionalLocation}
-+            '';
-+
-+          checkDrv =
-+            attrName: drv:
-+            if (isPythonModule drv) && (isMismatchedPython drv) then throwMismatch attrName drv else drv;
-+
-+        in
-+        attrName: inputs: map (checkDrv attrName) inputs;
- 
--          ${optionalLocation}
--        '';
-+      isBootstrapInstallPackage = isBootstrapInstallPackage' (final.pname or null);
- 
--      checkDrv =
--        attrName: drv:
--        if (isPythonModule drv) && (isMismatchedPython drv) then throwMismatch attrName drv else drv;
-+      isBootstrapPackage = isBootstrapInstallPackage || isBootstrapPackage' (final.pname or null);
- 
-+      isSetuptoolsDependency = isSetuptoolsDependency' (final.pname or null);
-     in
--    attrName: inputs: map (checkDrv attrName) inputs;
--
--  isBootstrapInstallPackage = isBootstrapInstallPackage' (attrs.pname or null);
--
--  isBootstrapPackage = isBootstrapInstallPackage || isBootstrapPackage' (attrs.pname or null);
--
--  isSetuptoolsDependency = isSetuptoolsDependency' (attrs.pname or null);
--
--  # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
--  self = toPythonModule (
--    stdenv.mkDerivation (
--      (cleanAttrs attrs)
--      // {
--
--        name = namePrefix + name;
--
--        nativeBuildInputs =
--          [
--            python
--            wrapPython
--            ensureNewerSourcesForZipFilesHook # move to wheel installer (pip) or builder (setuptools, flit, ...)?
--            pythonRemoveTestsDirHook
--          ]
--          ++ optionals (catchConflicts && !isBootstrapPackage && !isSetuptoolsDependency) [
--            #
--            # 1. When building a package that is also part of the bootstrap chain, we
--            #    must ignore conflicts after installation, because there will be one with
--            #    the package in the bootstrap.
--            #
--            # 2. When a package is a dependency of setuptools, we must ignore conflicts
--            #    because the hook that checks for conflicts uses setuptools.
--            #
--            pythonCatchConflictsHook
--          ]
--          ++ optionals (attrs ? pythonRelaxDeps || attrs ? pythonRemoveDeps) [
--            pythonRelaxDepsHook
--          ]
--          ++ optionals removeBinBytecode [
--            pythonRemoveBinBytecodeHook
--          ]
--          ++ optionals (hasSuffix "zip" (attrs.src.name or "")) [
--            unzip
--          ]
--          ++ optionals (format' == "setuptools") [
--            setuptoolsBuildHook
--          ]
--          ++ optionals (format' == "pyproject") [
--            (
--              if isBootstrapPackage then
--                pypaBuildHook.override {
--                  inherit (python.pythonOnBuildForHost.pkgs.bootstrap) build;
--                  wheel = null;
--                }
--              else
--                pypaBuildHook
--            )
--            (
--              if isBootstrapPackage then
--                pythonRuntimeDepsCheckHook.override {
--                  inherit (python.pythonOnBuildForHost.pkgs.bootstrap) packaging;
--                }
--              else
--                pythonRuntimeDepsCheckHook
--            )
--          ]
--          ++ optionals (format' == "wheel") [
--            wheelUnpackHook
--          ]
--          ++ optionals (format' == "egg") [
--            eggUnpackHook
--            eggBuildHook
--            eggInstallHook
--          ]
--          ++ optionals (format' != "other") [
--            (
--              if isBootstrapInstallPackage then
--                pypaInstallHook.override {
--                  inherit (python.pythonOnBuildForHost.pkgs.bootstrap) installer;
--                }
--              else
--                pypaInstallHook
--            )
--          ]
--          ++ optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
--            # This is a test, however, it should be ran independent of the checkPhase and checkInputs
--            pythonImportsCheckHook
--          ]
--          ++ optionals (python.pythonAtLeast "3.3") [
--            # Optionally enforce PEP420 for python3
--            pythonNamespacesHook
--          ]
--          ++ optionals withDistOutput [
--            pythonOutputDistHook
--          ]
--          ++ nativeBuildInputs
--          ++ build-system;
--
--        buildInputs = validatePythonMatches "buildInputs" (buildInputs ++ pythonPath);
--
--        propagatedBuildInputs = validatePythonMatches "propagatedBuildInputs" (
--          propagatedBuildInputs
--          ++ dependencies
--          ++ [
--            # we propagate python even for packages transformed with 'toPythonApplication'
--            # this pollutes the PATH but avoids rebuilds
--            # see https://github.com/NixOS/nixpkgs/issues/170887 for more context
--            python
--          ]
--        );
--
--        inherit strictDeps;
--
--        LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";
--
--        # Python packages don't have a checkPhase, only an installCheckPhase
--        doCheck = false;
--        doInstallCheck = attrs.doCheck or true;
--        nativeInstallCheckInputs = nativeCheckInputs;
--        installCheckInputs = checkInputs;
--
--        postFixup =
--          optionalString (!dontWrapPythonPrograms) ''
--            wrapPythonPrograms
--          ''
--          + attrs.postFixup or "";
--
--        # Python packages built through cross-compilation are always for the host platform.
--        disallowedReferences = optionals (python.stdenv.hostPlatform != python.stdenv.buildPlatform) [
--          python.pythonOnBuildForHost
--        ];
--
--        outputs = outputs ++ optional withDistOutput "dist";
--
--        passthru =
--          {
--            inherit disabled;
--          }
--          // attrs.passthru or { }
--          // {
--            updateScript =
--              let
--                filename = head (splitString ":" self.meta.position);
--              in
--              attrs.passthru.updateScript or [
--                update-python-libraries
--                filename
--              ];
--          }
--          // optionalAttrs (dependencies != [ ]) {
--            inherit dependencies;
--          }
--          // optionalAttrs (optional-dependencies != { }) {
--            inherit optional-dependencies;
--          }
--          // optionalAttrs (build-system != [ ]) {
--            inherit build-system;
--          };
--
--        meta = {
--          # default to python's platforms
--          platforms = python.meta.platforms;
--          isBuildPythonPackage = python.meta.platforms;
--        } // meta;
--      }
--      // optionalAttrs (attrs ? checkPhase) {
--        # If given use the specified checkPhase, otherwise use the setup hook.
--        # Longer-term we should get rid of `checkPhase` and use `installCheckPhase`.
--        installCheckPhase = attrs.checkPhase;
--      }
--      // optionalAttrs (attrs.doCheck or true) (
--        optionalAttrs (disabledTestPaths != [ ]) {
--          disabledTestPaths = escapeShellArgs disabledTestPaths;
-+    (cleanAttrs prev)
-+    // {
-+      name = namePrefix + name;
-+
-+      nativeBuildInputs =
-+        [
-+          python
-+          wrapPython
-+          ensureNewerSourcesForZipFilesHook # move to wheel installer (pip) or builder (setuptools, flit, ...)?
-+          pythonRemoveTestsDirHook
-+        ]
-+        ++ optionals (catchConflicts && !isBootstrapPackage && !isSetuptoolsDependency) [
-+          #
-+          # 1. When building a package that is also part of the bootstrap chain, we
-+          #    must ignore conflicts after installation, because there will be one with
-+          #    the package in the bootstrap.
-+          #
-+          # 2. When a package is a dependency of setuptools, we must ignore conflicts
-+          #    because the hook that checks for conflicts uses setuptools.
-+          #
-+          pythonCatchConflictsHook
-+        ]
-+        ++ optionals (final ? pythonRelaxDeps || final ? pythonRemoveDeps) [
-+          pythonRelaxDepsHook
-+        ]
-+        ++ optionals removeBinBytecode [
-+          pythonRemoveBinBytecodeHook
-+        ]
-+        ++ optionals (hasSuffix "zip" (final.src.name or "")) [
-+          unzip
-+        ]
-+        ++ optionals (format' == "setuptools") [
-+          setuptoolsBuildHook
-+        ]
-+        ++ optionals (format' == "pyproject") [
-+          (
-+            if isBootstrapPackage then
-+              pypaBuildHook.override {
-+                inherit (python.pythonOnBuildForHost.pkgs.bootstrap) build;
-+                wheel = null;
-+              }
-+            else
-+              pypaBuildHook
-+          )
-+          (
-+            if isBootstrapPackage then
-+              pythonRuntimeDepsCheckHook.override {
-+                inherit (python.pythonOnBuildForHost.pkgs.bootstrap) packaging;
-+              }
-+            else
-+              pythonRuntimeDepsCheckHook
-+          )
-+        ]
-+        ++ optionals (format' == "wheel") [
-+          wheelUnpackHook
-+        ]
-+        ++ optionals (format' == "egg") [
-+          eggUnpackHook
-+          eggBuildHook
-+          eggInstallHook
-+        ]
-+        ++ optionals (format' != "other") [
-+          (
-+            if isBootstrapInstallPackage then
-+              pypaInstallHook.override {
-+                inherit (python.pythonOnBuildForHost.pkgs.bootstrap) installer;
-+              }
-+            else
-+              pypaInstallHook
-+          )
-+        ]
-+        ++ optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-+          # This is a test, however, it should be ran independent of the checkPhase and checkInputs
-+          pythonImportsCheckHook
-+        ]
-+        ++ optionals (python.pythonAtLeast "3.3") [
-+          # Optionally enforce PEP420 for python3
-+          pythonNamespacesHook
-+        ]
-+        ++ optionals withDistOutput [
-+          pythonOutputDistHook
-+        ]
-+        ++ nativeBuildInputs
-+        ++ build-system;
-+
-+      buildInputs = validatePythonMatches "buildInputs" (buildInputs ++ pythonPath);
-+
-+      propagatedBuildInputs = validatePythonMatches "propagatedBuildInputs" (
-+        propagatedBuildInputs
-+        ++ dependencies
-+        ++ [
-+          # we propagate python even for packages transformed with 'toPythonApplication'
-+          # this pollutes the PATH but avoids rebuilds
-+          # see https://github.com/NixOS/nixpkgs/issues/170887 for more context
-+          python
-+        ]
-+      );
-+
-+      inherit strictDeps;
-+
-+      LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";
-+
-+      # Python packages don't have a checkPhase, only an installCheckPhase
-+      doCheck = false;
-+      doInstallCheck = prev.doCheck or true;
-+      nativeInstallCheckInputs = nativeCheckInputs;
-+      installCheckInputs = checkInputs;
-+
-+      postFixup =
-+        optionalString (!dontWrapPythonPrograms) ''
-+          wrapPythonPrograms
-+        ''
-+        + prev.postFixup or "";
-+
-+      # Python packages built through cross-compilation are always for the host platform.
-+      disallowedReferences = optionals (python.stdenv.hostPlatform != python.stdenv.buildPlatform) [
-+        python.pythonOnBuildForHost
-+      ];
-+
-+      outputs = outputs ++ optional withDistOutput "dist";
-+
-+      passthru =
-+        {
-+          inherit disabled;
-         }
--        // optionalAttrs (attrs ? disabledTests) {
--          # `escapeShellArgs` should be used as well as `disabledTestPaths`,
--          # but some packages rely on existing raw strings.
--          disabledTests = attrs.disabledTests;
-+        // prev.passthru or { }
-+        // {
-+          updateScript =
-+            let
-+              filename = head (splitString ":" final.meta.position);
-+            in
-+            prev.passthru.updateScript or [
-+              update-python-libraries
-+              filename
-+            ];
-         }
--        // optionalAttrs (attrs ? pytestFlagsArray) {
--          pytestFlagsArray = attrs.pytestFlagsArray;
-+        // optionalAttrs (dependencies != [ ]) {
-+          inherit dependencies;
-         }
--        // optionalAttrs (attrs ? unittestFlagsArray) {
--          unittestFlagsArray = attrs.unittestFlagsArray;
-+        // optionalAttrs (optional-dependencies != { }) {
-+          inherit optional-dependencies;
-         }
--      )
--    )
--  );
-+        // optionalAttrs (build-system != [ ]) {
-+          inherit build-system;
-+        };
-+
-+      meta = {
-+        # default to python's platforms
-+        platforms = python.meta.platforms;
-+        isBuildPythonPackage = python.meta.platforms;
-+      } // meta;
-+    }
-+    // optionalAttrs (prev ? checkPhase) {
-+      # If given use the specified checkPhase, otherwise use the setup hook.
-+      # Longer-term we should get rid of `checkPhase` and use `installCheckPhase`.
-+      installCheckPhase = prev.checkPhase;
-+    }
-+    // optionalAttrs (prev.doCheck or true) (
-+      optionalAttrs (disabledTestPaths != [ ]) {
-+        disabledTestPaths = escapeShellArgs disabledTestPaths;
-+      }
-+      // optionalAttrs (prev ? disabledTests) {
-+        # `escapeShellArgs` should be used as well as `disabledTestPaths`,
-+        # but some packages rely on existing raw strings.
-+        disabledTests = prev.disabledTests;
-+      }
-+      // optionalAttrs (prev ? pytestFlagsArray) {
-+        pytestFlagsArray = prev.pytestFlagsArray;
-+      }
-+      // optionalAttrs (prev ? unittestFlagsArray) {
-+        unittestFlagsArray = prev.unittestFlagsArray;
-+      }
-+    );
- 
- in
-+origAttrs:
-+let
-+  unfixed = (lib.toFunction origAttrs) { };
-+  stdenv = unfixed.stdenv or python.stdenv;
-+  drv = stdenv.mkDerivation (transforms genExtraAttrs (lib.toFunction origAttrs));
-+in
- extendDerivation (
--  disabled -> throw "${name} not supported for interpreter ${python.executable}"
--) { } self
-+  unfixed.disabled or false -> throw "${drv.name} not supported for interpreter ${python.executable}"
-+) { } (toPythonModule drv)
-diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-index 19c230a0b94e..212246990ef7 100644
---- a/pkgs/development/interpreters/python/python-packages-base.nix
-+++ b/pkgs/development/interpreters/python/python-packages-base.nix
-@@ -14,7 +14,23 @@ let
- 
-   # Derivations built with `buildPythonPackage` can already be overridden with `override`, `overrideAttrs`, and `overrideDerivation`.
-   # This function introduces `overridePythonAttrs` and it overrides the call to `buildPythonPackage`.
--  makeOverridablePythonPackage =
-+  makeOverridablePython3Package =
-+    f:
-+    lib.mirrorFunctionArgs f (
-+      origArgs':
-+      let
-+        origArgs = lib.toFunction origArgs';
-+        args = lib.extends (_: prev: {
-+          passthru = (prev.passthru or { }) // {
-+            overridePythonAttrs =
-+              overlay: makeOverridablePython3Package f (lib.extends (lib.toExtension overlay) origArgs);
-+          };
-+        }) origArgs;
-+      in
-+      f args
-+    );
-+  # let's not backport https://github.com/NixOS/nixpkgs/pull/370232 to python 2
-+  makeOverridablePython2Package =
-     f:
-     lib.mirrorFunctionArgs f (
-       origArgs:
-@@ -22,7 +38,7 @@ let
-         args = lib.fix (
-           lib.extends (_: previousAttrs: {
-             passthru = (previousAttrs.passthru or { }) // {
--              overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
-+              overridePythonAttrs = newArgs: makeOverridablePython2Package f (overrideWith newArgs);
-             };
-           }) (_: origArgs)
-         );
-@@ -33,13 +49,16 @@ let
-         result
-       else if builtins.isFunction result then
-         {
--          overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
-+          overridePythonAttrs = newArgs: makeOverridablePython2Package f (overrideWith newArgs);
-           __functor = self: result;
-         }
-       else
-         result
-     );
- 
-+  makeOverridablePythonPackage =
-+    if python.isPy3k then makeOverridablePython3Package else makeOverridablePython2Package;
-+
-   mkPythonDerivation =
-     if python.isPy3k then ./mk-python-derivation.nix else ./python2/mk-python-derivation.nix;
- 
+If you try to run the programme in the terminal, the programme crashes due to a python error.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. type in the terminal `paperless-ngx` and press enter
+
+## Expected behavior
+
+That the programme is executed.
+
+## Screenshots
+
+## Additional context
+```nu
+Traceback (most recent call last):
+  File "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/v48hl2xqyjlprjsibajfdzqjq7k4ny59-paperless-ngx-2.13.5/lib/paperless-ngx/data/log'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/v48hl2xqyjlprjsibajfdzqjq7k4ny59-paperless-ngx-2.13.5/lib/paperless-ngx/src/manage.py", line 10, in <module>
+    execute_from_command_line(sys.argv)
+  File "/nix/store/mzmf622zxh4hbxm8wyy3xv0j2xg364yd-python3.12-django-5.1.4/lib/python3.12/site-packages/django/core/management/__init__.py", line 442, in execute_from_command_line
+    utility.execute()
+  File "/nix/store/mzmf622zxh4hbxm8wyy3xv0j2xg364yd-python3.12-django-5.1.4/lib/python3.12/site-packages/django/core/management/__init__.py", line 382, in execute
+    settings.INSTALLED_APPS
+  File "/nix/store/mzmf622zxh4hbxm8wyy3xv0j2xg364yd-python3.12-django-5.1.4/lib/python3.12/site-packages/django/conf/__init__.py", line 81, in __getattr__
+    self._setup(name)
+  File "/nix/store/mzmf622zxh4hbxm8wyy3xv0j2xg364yd-python3.12-django-5.1.4/lib/python3.12/site-packages/django/conf/__init__.py", line 68, in _setup
+    self._wrapped = Settings(settings_module)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mzmf622zxh4hbxm8wyy3xv0j2xg364yd-python3.12-django-5.1.4/lib/python3.12/site-packages/django/conf/__init__.py", line 166, in __init__
+    mod = importlib.import_module(self.SETTINGS_MODULE)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/nix/store/v48hl2xqyjlprjsibajfdzqjq7k4ny59-paperless-ngx-2.13.5/lib/paperless-ngx/src/paperless/settings.py", line 735, in <module>
+    LOGGING_DIR.mkdir(parents=True, exist_ok=True)
+  File "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8/lib/python3.12/pathlib.py", line 1315, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+OSError: [Errno 30] Read-only file system: '/nix/store/v48hl2xqyjlprjsibajfdzqjq7k4ny59-paperless-ngx-2.13.5/lib/paperless-ngx/data'
+```
+## Metadata
+```nu
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.12-valve7, NixOS, 25.05 (Warbler), 25.05.20241229.88195a9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos, unstable"`
+ - nixpkgs: `/nix/store/8vz84mqgnm1gz5yk7hgnnb5gir5hjxas-source`
+```
+## Notify maintainers
+
+@leona
+@SuperSandro2000
+@erikarvstedt
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370233

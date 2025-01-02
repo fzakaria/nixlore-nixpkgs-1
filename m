@@ -1,31 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosml: pass -fpermissive to C compiler
-Date: Thu, 02 Jan 2025 01:02:28 +0000
-Message-ID: <370050.r2526956779@nixpkgs.nixlore.dev>
-In-Reply-To: <370050@nixpkgs.nixlore.dev>
-References: <370050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: pull in missing `libtiff` dependency
+Date: Thu, 02 Jan 2025 01:03:55 +0000
+Message-ID: <370052.c2567207189@nixpkgs.nixlore.dev>
+In-Reply-To: <370052@nixpkgs.nixlore.dev>
+References: <370052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370050#pullrequestreview-2526956779
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370052#issuecomment-2567207189
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/gcc-14/porting_to.html
-
-add `env.NIX_CFLAGS_COMPILE = "-fpermissive";` makes the build work with gcc-14. no need to pin to 13
-
-perhaps better, only disable the new gcc-14 errors
-```nix
-  env.NIX_CFLAGS_COMPILE = toString (
-    map (x: "-Wno-error=${x}") [
-      "declaration-missing-parameter-type"
-      "implicit-function-declaration"
-      "implicit-int"
-      "incompatible-pointer-types"
-      "int-conversion"
-      "return-mismatch"
-    ]
-  );
-```
+we were propagating this previously, via the dep on lcms2, so i'll merge this as-is in the interest of fixing the build in a way we know works for poppler's dependents (once my local build finishes). but there is a TODO in the poppler nix file about reducing propagated deps: has anyone looked into the details there?

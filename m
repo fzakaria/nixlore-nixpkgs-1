@@ -1,15 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mysql-workbench: fix build, modernize and clean up deps
-Date: Mon, 30 Dec 2024 21:07:51 +0000
-Message-ID: <344547.merged.1735592871@nixpkgs.nixlore.dev>
-In-Reply-To: <344547@nixpkgs.nixlore.dev>
-References: <344547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] edex-ui: init to 2.2.8
+Date: Thu, 02 Jan 2025 14:42:39 +0000
+Message-ID: <344553.rc1900945807@nixpkgs.nixlore.dev>
+In-Reply-To: <344553.patch.77adf02c8929@nixpkgs.nixlore.dev>
+References: <344553@nixpkgs.nixlore.dev> <344553.patch.77adf02c8929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344547
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344553#discussion_r1900945807
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f23b7584a78f308498ff4d7a2a9ae5a7e2f5942d.
+> diff --git a/pkgs/by-name/ed/edex-ui/package.nix b/pkgs/by-name/ed/edex-ui/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/${pname}.png \
+> +    $out/share/icons/hicolor/512x512/apps/${pname}.png
+> +    substituteInPlace $out/share/applications/${pname}.desktop \
+> +    --replace 'Exec=AppRun' 'Exec=edex-ui %U'
+> +  '';
+> +
+> +  meta = {
+> +    description = "Customizable science fiction terminal emulator with advanced monitoring & touchscreen support.";
+
+```suggestion
+    description = "Customizable science fiction terminal emulator with advanced monitoring & touchscreen support";
+```
+No period at the end.

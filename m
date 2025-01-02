@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostunnel: 1.8.2 -> 1.8.3
-Date: Thu, 02 Jan 2025 16:35:04 +0000
-Message-ID: <370224.c2568050614@nixpkgs.nixlore.dev>
-In-Reply-To: <370224@nixpkgs.nixlore.dev>
-References: <370224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.google-api-core: 2.20.0 -> 2.24.0
+Date: Thu, 02 Jan 2025 16:35:17 +0000
+Message-ID: <370291.c2568050883@nixpkgs.nixlore.dev>
+In-Reply-To: <370291@nixpkgs.nixlore.dev>
+References: <370291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370224#issuecomment-2568050614
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370291#issuecomment-2568050883
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ghostunnel.tests
+There are 1346 rebuilds, 900 of which are `home-assistant-component-tests`, and probably half of the rest are already broken on master and potentially fixed by this PR...

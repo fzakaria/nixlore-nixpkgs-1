@@ -1,49 +1,79 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "Soham S Gumaste" <sgumas2@uic.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmsquic: init at 2.4.7
-Date: Thu, 02 Jan 2025 22:14:04 +0000
-Message-ID: <370390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmsquic: init at 2.4.7
+Date: Thu, 02 Jan 2025 22:14:05 +0000
+Message-ID: <370390.patch.55ec1eee1ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <370390@nixpkgs.nixlore.dev>
+References: <370390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390/commits/55ec1eee1ec65b44a2176b5b42cea4df0f1cdaec
 X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Things done
-
-- Resolve #299681
-- We should consider adding a withLibMsquic option to dotnet-sdk as it is required for quic/http3 support in asp.net/Kestrel etc.
-
-## admin
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libmsquic/package.nix | 54 +++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/li/libmsquic/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370390
-base-commit: 6dd85fe299629dc36a855a601124994bac062e03
+diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
+new file mode 100644
+index 000000000000..965df2d62ad0
+--- /dev/null
++++ b/pkgs/by-name/li/libmsquic/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  lttng-tools,
++  libatomic_ops,
++  perl,
++  coreutils,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libmsquic";
++  version = "2.4.7";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "msquic";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WveyZ9rMevLTc5C4cgMFcnj0O6Hd+HcfU8ccD6VBgyU=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    perl
++  ];
++
++  buildInputs = [
++    lttng-tools
++    libatomic_ops
++  ];
++
++  postUnpack = ''
++    for f in "$(find . -type f -name "*.pl")"; do
++      patchShebangs --build $f 2>&1 > /dev/null
++    done
++
++    for g in $(find . -type f -name "*" ); do
++      if test -f $g; then
++        sed -i "s|/usr/bin/env|${coreutils}/bin/env|g" $g
++      fi
++    done
++  '';
++
++  meta = {
++    description = "Cross-platform, C implementation of the IETF QUIC protocol, exposed to C, C++, C# and Rust";
++    homepage = "https://github.com/microsoft/msquic";
++    changelog = "https://github.com/microsoft/msquic/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ SohamG ];
++  };
++})

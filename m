@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iay: 0.4.2 -> 0.4.3
-Date: Thu, 02 Jan 2025 13:54:06 +0000
-Message-ID: <370236.c2567810890@nixpkgs.nixlore.dev>
-In-Reply-To: <370236@nixpkgs.nixlore.dev>
-References: <370236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.12.4 -> 0.12.5
+Date: Thu, 02 Jan 2025 13:55:30 +0000
+Message-ID: <370243.r2527612251@nixpkgs.nixlore.dev>
+In-Reply-To: <370243@nixpkgs.nixlore.dev>
+References: <370243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370236#issuecomment-2567810890
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370243#pullrequestreview-2527612251
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaqaishtyaq merge not permitted (#305350): 
-pkgs/tools/misc/iay/default.nix is not in pkgs/by-name/
+Approved.
+
+Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>

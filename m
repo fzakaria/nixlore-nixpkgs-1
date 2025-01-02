@@ -1,40 +1,25 @@
-From: "ixhbinphoenix" <ixhbinphoenix@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_pmbootstrap_3.0.0_=E2=86=92_3.1.0?=
-Date: Thu, 02 Jan 2025 17:31:06 +0000
-Message-ID: <370309@nixpkgs.nixlore.dev>
+Subject: Package request: nym-vpn-core
+Date: Thu, 02 Jan 2025 17:31:33 +0000
+Message-ID: <370310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370309
-X-GitHub-Login: ixhbinphoenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370310
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+## Project description
 
-- Package name: pmbootstrap
-- Latest released version: 3.1.0
-- Current version on the unstable channel: 3.0.0
-- Current version on the stable/release channel: 2.3.1
+CLI-based VPN client protecting user privacy using mixnets and threshold credential systems
 
-## Checklist
+## Metadata
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@onny @lucasew
+* homepage URL: https://nymvpn.com/
+* source URL: https://github.com/nymtech/nym-vpn-client/tree/develop/nym-vpn-core
+* license: gpl3+
+* platforms: unix, linux, darwin, ...
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/370309
+GitHub: https://github.com/NixOS/nixpkgs/issues/370310

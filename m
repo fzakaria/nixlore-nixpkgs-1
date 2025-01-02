@@ -1,21 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcalc: fix clang-19 build
-Date: Thu, 02 Jan 2025 11:43:43 +0000
-Message-ID: <370176.c2567649192@nixpkgs.nixlore.dev>
-In-Reply-To: <370176@nixpkgs.nixlore.dev>
-References: <370176@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocm-llvm-libc-6.0.2
+Date: Thu, 02 Jan 2025 11:44:03 +0000
+Message-ID: <370164.c2567649596@nixpkgs.nixlore.dev>
+In-Reply-To: <370164@nixpkgs.nixlore.dev>
+References: <370164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370176#issuecomment-2567649192
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370164#issuecomment-2567649596
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the vendored  one is getting used as just including `<complex>` results in a bunch of errors
-```
-invalid operands to binary expression ('int' and 'Complex' (aka 'complex<double>')
-```
-with clang-19.
-
-probably be better to fix the errors and use `<complex>` tho.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/368672

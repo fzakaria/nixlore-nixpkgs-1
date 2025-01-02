@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcava: init at 0.10.3
-Date: Thu, 02 Jan 2025 11:26:05 +0000
-Message-ID: <368312.c2567628787@nixpkgs.nixlore.dev>
-In-Reply-To: <368312@nixpkgs.nixlore.dev>
-References: <368312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal: init at 0-unstable-2025-01-12
+Date: Thu, 02 Jan 2025 11:26:06 +0000
+Message-ID: <368338.c2567628802@nixpkgs.nixlore.dev>
+In-Reply-To: <368338@nixpkgs.nixlore.dev>
+References: <368338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368312#issuecomment-2567628787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368338#issuecomment-2567628802
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

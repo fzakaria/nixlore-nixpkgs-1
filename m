@@ -1,49 +1,57 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/oci-containers: option to set the service name of a oci-ontainer
-Date: Thu, 02 Jan 2025 01:37:26 +0000
-Message-ID: <370089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oci-containers: option to set the service name of a oci-container
+Date: Thu, 02 Jan 2025 01:37:27 +0000
+Message-ID: <370089.patch.d01038921c03@nixpkgs.nixlore.dev>
+In-Reply-To: <370089@nixpkgs.nixlore.dev>
+References: <370089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370089/commits/d01038921c03a0237a1a23cb4b7ad94ca94036a5
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't do a single rebuild
-
-- **nixos/oci-containers: option to set the service name of a oci-container**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ nixos/modules/virtualisation/oci-containers.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370089
-base-commit: 76ec51ad967a5fa74a3814c63591a9a7a449df1e
+diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+index 61593dc234ab..89e2b7e0f863 100644
+--- a/nixos/modules/virtualisation/oci-containers.nix
++++ b/nixos/modules/virtualisation/oci-containers.nix
+@@ -14,7 +14,7 @@ let
+   defaultBackend = options.virtualisation.oci-containers.backend.default;
+ 
+   containerOptions =
+-    { ... }:
++    { name, ... }:
+     {
+ 
+       options = {
+@@ -59,6 +59,13 @@ let
+           example = literalExpression "pkgs.dockerTools.streamLayeredImage {...};";
+         };
+ 
++        serviceName = mkOption {
++          type = types.str;
++          default = "${cfg.backend}-${name}";
++          defaultText = "<backend>-<name>";
++          description = "Systemd service name that manages the container";
++        };
++
+         login = {
+ 
+           username = mkOption {
+@@ -525,9 +532,7 @@ in
+   config = lib.mkIf (cfg.containers != { }) (
+     lib.mkMerge [
+       {
+-        systemd.services = mapAttrs' (
+-          n: v: nameValuePair "${cfg.backend}-${n}" (mkService n v)
+-        ) cfg.containers;
++        systemd.services = mapAttrs' (n: v: nameValuePair v.serviceName (mkService n v)) cfg.containers;
+ 
+         assertions =
+           let

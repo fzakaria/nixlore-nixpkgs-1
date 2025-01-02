@@ -1,19 +1,27 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-client-cli: 1.21.1 -> 1.21.2
-Date: Thu, 02 Jan 2025 20:07:42 +0000
-Message-ID: <370092.r2528152474@nixpkgs.nixlore.dev>
-In-Reply-To: <370092@nixpkgs.nixlore.dev>
-References: <370092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boost: Split python module into separate derivation
+Date: Thu, 02 Jan 2025 20:07:49 +0000
+Message-ID: <370251.rc1901221885@nixpkgs.nixlore.dev>
+In-Reply-To: <370251.patch.564ca09a2798@nixpkgs.nixlore.dev>
+References: <370251@nixpkgs.nixlore.dev> <370251.patch.564ca09a2798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370092#pullrequestreview-2528152474
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370251#discussion_r1901221885
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/boost/python.nix b/pkgs/development/libraries/boost/python.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "boost.python";
+> +  inherit (boost) version src meta;
+> +  outputs = [ "out" "dev" ];
+> +
+> +  patches = [
+> +    (fetchpatch2 {
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>
+Needs conditionalizing like in the up‐to‐date Boost derivation (and removing from `generic.nix`, of course).

@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.mypy-boto3-mediaconvert: 1.35.85 -> 1.35.91
-Date: Thu, 02 Jan 2025 23:08:39 +0000
-Message-ID: <370414.patch.da711a2fa1a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.mypy-boto3-organizations: 1.35.72 -> 1.35.91
+Date: Thu, 02 Jan 2025 23:08:40 +0000
+Message-ID: <370414.patch.8308258f5419@nixpkgs.nixlore.dev>
 In-Reply-To: <370414@nixpkgs.nixlore.dev>
 References: <370414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370414/commits/da711a2fa1a1b3107cdb13209959c5ced0cfb16e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370414/commits/8308258f5419d186079124878926401d7e6bb135
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5cf1a8499679..ccdb53a0bf67 100644
+index ccdb53a0bf67..159571381f19 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -862,8 +862,8 @@ rec {
-       "sha256-uMaBmD14rqFMZ7KJw5cn6JkcY/4a39oPyWJBatQPIiY=";
+@@ -986,8 +986,8 @@ rec {
+       "sha256-qyUZN9Gz8Q6TBDg1LW+M58TLwDlmqJ9aCr4021LbSL0=";
  
-   mypy-boto3-mediaconvert =
--    buildMypyBoto3Package "mediaconvert" "1.35.85"
--      "sha256-MRyDNl0i0TyP2sG+5trUCYNIPWsjgsENoqq+0DwOzIo=";
-+    buildMypyBoto3Package "mediaconvert" "1.35.91"
-+      "sha256-G1l3yWroXYQRgWgMQ6MZ/AXrarn1KXnVVMbTg4t62sw=";
+   mypy-boto3-organizations =
+-    buildMypyBoto3Package "organizations" "1.35.72"
+-      "sha256-sIQ3HrziVY2CE/+sIk0IRAhhI3PaCwFwxwK75K0oH/s=";
++    buildMypyBoto3Package "organizations" "1.35.91"
++      "sha256-qSL4m1GfSbdh7EKObfWOh6YP/zzkTxtH7Qk7+R+NhBc=";
  
-   mypy-boto3-medialive =
-     buildMypyBoto3Package "medialive" "1.35.85"
+   mypy-boto3-osis =
+     buildMypyBoto3Package "osis" "1.35.0"

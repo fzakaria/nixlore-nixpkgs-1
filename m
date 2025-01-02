@@ -1,23 +1,32 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] koreader: 2024.04 -> 2024.11
-Date: Thu, 02 Jan 2025 03:50:18 +0000
-Message-ID: <369682.rc1900523102@nixpkgs.nixlore.dev>
-In-Reply-To: <369682.rc1900446921@nixpkgs.nixlore.dev>
-References: <369682@nixpkgs.nixlore.dev> <369682.rc1900446921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: 1.1.13 -> 1.1.14
+Date: Thu, 02 Jan 2025 03:53:10 +0000
+Message-ID: <369981.r2527001220@nixpkgs.nixlore.dev>
+In-Reply-To: <369981@nixpkgs.nixlore.dev>
+References: <369981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369682#discussion_r1900523102
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369981#pullrequestreview-2527001220
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koreader/package.nix b/pkgs/by-name/ko/koreader/package.nix
-> @@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
->        };
->        x86_64-linux = fetchurl {
->          url = "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
-> -        hash = "sha256-hqJRZDZqzPNLK/8Bb+Oay70JqKAMKB0Epbbzeu5npLw=";
-> +        hash = "sha256-ibehFrOcJqhM+CMAcHDn3Xwy6CueB8kdnoYMMDe/2Js=";
+Changes requested.
 
-Im fixing that.
+```
+$ ./results/solaar-x86_64-linux/bin/solaar
+Traceback (most recent call last):
+  File "/nix/store/b6ljnmw8j70bv0rhg37hpb9n19z7irvi-solaar-1.1.14/bin/.solaar-wrapped", line 54, in <module>
+    import solaar.gtk
+  File "/nix/store/b6ljnmw8j70bv0rhg37hpb9n19z7irvi-solaar-1.1.14/lib/python3.12/site-packages/solaar/gtk.py", line 34, in <module>
+    from solaar import cli
+  File "/nix/store/b6ljnmw8j70bv0rhg37hpb9n19z7irvi-solaar-1.1.14/lib/python3.12/site-packages/solaar/cli/__init__.py", line 26, in <module>
+    from logitech_receiver import device
+  File "/nix/store/b6ljnmw8j70bv0rhg37hpb9n19z7irvi-solaar-1.1.14/lib/python3.12/site-packages/logitech_receiver/device.py", line 35, in <module>
+    from . import hidpp10
+  File "/nix/store/b6ljnmw8j70bv0rhg37hpb9n19z7irvi-solaar-1.1.14/lib/python3.12/site-packages/logitech_receiver/hidpp10.py", line 22, in <module>
+    from typing_extensions import Protocol
+ModuleNotFoundError: No module named 'typing_extensions'
+```
+Seems to be missing dependency?

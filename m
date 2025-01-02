@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
-Date: Thu, 02 Jan 2025 23:37:41 +0000
-Message-ID: <370162.c2568522777@nixpkgs.nixlore.dev>
-In-Reply-To: <370162@nixpkgs.nixlore.dev>
-References: <370162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/kmonad: avoid running an unnecessary bash
+Date: Thu, 02 Jan 2025 23:39:15 +0000
+Message-ID: <370420.merged.1735861155@nixpkgs.nixlore.dev>
+In-Reply-To: <370420@nixpkgs.nixlore.dev>
+References: <370420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#issuecomment-2568522777
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370420
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370162`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hcp
+Merged into release-24.11 as 5bf86b80ef06d83267b927fd5dc9df6f97b75fe5.

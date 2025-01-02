@@ -1,94 +1,102 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pyedflib: init at 0.1.38
-Date: Thu, 02 Jan 2025 10:50:23 +0000
-Message-ID: <370182.patch.41ea9f469098@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pyseries: init at 1.0.26
+Date: Thu, 02 Jan 2025 10:50:24 +0000
+Message-ID: <370182.patch.6a22aaca7219@nixpkgs.nixlore.dev>
 In-Reply-To: <370182@nixpkgs.nixlore.dev>
 References: <370182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370182/commits/41ea9f469098acee3c247bf3860610ee74adefa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370182/commits/6a22aaca7219ede672ab5361b30a3b472223d5fd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyedflib/default.nix       | 55 +++++++++++++++++++
+ .../python-modules/pyseries/default.nix       | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyedflib/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyseries/default.nix
 
-diff --git a/pkgs/development/python-modules/pyedflib/default.nix b/pkgs/development/python-modules/pyedflib/default.nix
+diff --git a/pkgs/development/python-modules/pyseries/default.nix b/pkgs/development/python-modules/pyseries/default.nix
 new file mode 100644
-index 000000000000..a83fe89795b0
+index 000000000000..76003eb105af
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyedflib/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/pyseries/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +
 +  # build-system
-+  cython,
-+  numpy,
 +  setuptools,
 +
-+  # tests
-+  pytestCheckHook,
++  # dependencies
++  deepdish,
++  matplotlib,
++  numpy,
++  obspy,
++  pandas,
++  pyedflib,
++  scikit-learn,
++  scipy,
++  seaborn,
++  tabulate,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyedflib";
-+  version = "0.1.38";
++  pname = "pyseries";
++  version = "1.0.26";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "holgern";
-+    repo = "pyedflib";
-+    tag = "v${version}";
-+    hash = "sha256-sj2O5ISAy12u4GdtucLaRfOeSA6o6FJpZWTyiLq5B3U=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Cq+DXt0/6Ncae8OO+kaPuTCxouh0cFPHP+T8tGVXxXo=";
 +  };
 +
-+  build-system = [
-+    cython
++  build-system = [ setuptools ];
++
++  pythonRemoveDeps = [
++    # sklearn is the old name of the scikit-learn package
++    "sklearn"
++  ];
++
++  dependencies = [
++    deepdish
++    matplotlib
 +    numpy
-+    setuptools
++    obspy
++    pandas
++    pyedflib
++    scikit-learn
++    scipy
++    seaborn
++    tabulate
 +  ];
 +
-+  pythonImportsCheck = [
-+    "pyedflib"
-+  ];
++  pythonImportsCheck = [ "pyseries" ];
 +
-+  # Otherwise, the module is imported from source and lacks the compiled artifacts
-+  # By moving to the pyedflib directory, python imports the installed package instead of the module
-+  # from the local files
-+  preCheck = ''
-+    cd pyedflib
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # no tests in the pypi archive
++  doCheck = false;
 +
 +  meta = {
-+    description = "Python library to read/write EDF+/BDF+ files based on EDFlib";
-+    homepage = "https://github.com/holgern/pyedflib";
-+    changelog = "https://github.com/holgern/pyedflib/releases/tag/v${version}";
-+    license = lib.licenses.bsd3;
++    description = "Package for statistical analysis of time-series data";
++    homepage = "https://pypi.org/project/pyseries/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7db18e65452..b5a48837f234 100644
+index b5a48837f234..151fcf870f82 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11619,6 +11619,8 @@ self: super: with self; {
+@@ -10649,6 +10649,8 @@ self: super: with self; {
  
-   pyecowitt = callPackage ../development/python-modules/pyecowitt { };
+   pysequoia = callPackage ../development/python-modules/pysequoia { };
  
-+  pyedflib = callPackage ../development/python-modules/pyedflib { };
++  pyseries = callPackage ../development/python-modules/pyseries { };
 +
-   pyedimax = callPackage ../development/python-modules/pyedimax { };
+   pyschemes = callPackage ../development/python-modules/pyschemes { };
  
-   pyee = callPackage ../development/python-modules/pyee { };
+   pyschlage = callPackage ../development/python-modules/pyschlage { };

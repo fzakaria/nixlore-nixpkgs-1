@@ -1,77 +1,52 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] emacsPackages.copilot: Configure nix-installed copilot-node-server
-Date: Thu, 02 Jan 2025 13:32:56 +0000
-Message-ID: <370235.patch.46646c300383@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] emacsPackages.copilot: Make the package use a compatible version of the server
+Date: Thu, 02 Jan 2025 13:32:57 +0000
+Message-ID: <370235.patch.9dd2f25c2b1e@nixpkgs.nixlore.dev>
 In-Reply-To: <370235@nixpkgs.nixlore.dev>
 References: <370235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235/commits/46646c3003838f77555619b3d505188b3cc43401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235/commits/9dd2f25c2b1ef93daec35953d962f00a840a0a93
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, the copilot Emacs package searches for "copilot-node-server"
-in PATH. If copilot-node-server isn't found, the package downloads and
-installs it automatically. All of that isn't compatible with the Nix
-way of doing things.
-
-This commit configures the package so the package gets the
-copilot-node-server from Nix.
-
-Co-authored-by: Lin Jian <me@linj.tech>
 ---
- .../manual-packages/copilot/package.nix            |  7 +++++++
- .../copilot/specify-copilot-install-dir.patch      | 14 ++++++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/specify-copilot-install-dir.patch
+ .../manual-packages/copilot/package.nix          | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix
-index 438f1a8ae101..2c6bbd7fb465 100644
+index 2c6bbd7fb465..86109b57a2ac 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix
-@@ -4,9 +4,11 @@
-   editorconfig,
-   f,
-   fetchFromGitHub,
-+  replaceVars,
-   nodejs,
-   s,
+@@ -10,6 +10,20 @@
    melpaBuild,
-+  copilot-node-server,
+   copilot-node-server,
  }:
++let
++  # The Emacs package isn't compatible with the latest
++  # copilot-node-server so we have to set a specific revision
++  # https://github.com/copilot-emacs/copilot.el/issues/344
++  pinned-copilot-node-server = copilot-node-server.overrideAttrs (old: rec {
++    version = "1.27.0";
++    src = fetchFromGitHub {
++      owner = "jfcherng";
++      repo = "copilot-node-server";
++      rev = version;
++      hash = "sha256-Ds2agoO7LBXI2M1dwvifQyYJ3F9fm9eV2Kmm7WITgyo=";
++    };
++  });
++in
  melpaBuild {
    pname = "copilot";
-@@ -21,6 +23,11 @@ melpaBuild {
+   version = "0-unstable-2024-12-28";
+@@ -25,7 +39,7 @@ melpaBuild {
  
-   files = ''(:defaults "dist")'';
- 
-+  patches = [
-+    (replaceVars ./specify-copilot-install-dir.patch {
-+      copilot-node-server = copilot-node-server;
-+    })
-+  ];
+   patches = [
+     (replaceVars ./specify-copilot-install-dir.patch {
+-      copilot-node-server = copilot-node-server;
++      copilot-node-server = pinned-copilot-node-server;
+     })
+   ];
    packageRequires = [
-     dash
-     editorconfig
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/specify-copilot-install-dir.patch b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/specify-copilot-install-dir.patch
-new file mode 100644
-index 000000000000..c10f19133cac
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/specify-copilot-install-dir.patch
-@@ -0,0 +1,14 @@
-+diff --git a/copilot.el b/copilot.el
-+index f1f5e51..ddf2b5b 100644
-+--- a/copilot.el
-++++ b/copilot.el
-+@@ -132,8 +132,7 @@ (defcustom copilot-indentation-alist
-+ (defconst copilot-server-package-name "copilot-node-server"
-+   "The name of the package to install copilot server.")
-+ 
-+-(defcustom copilot-install-dir (expand-file-name
-+-                                (locate-user-emacs-file (f-join ".cache" "copilot")))
-++(defcustom copilot-install-dir "@copilot-node-server@"
-+   "Directory in which the servers will be installed."
-+   :risky t
-+   :type 'directory

@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.lvm2: drop 4.19 kernel, test on 6.6, skip failing test
-Date: Thu, 02 Jan 2025 00:08:43 +0000
-Message-ID: <370069.merged.1735776523@nixpkgs.nixlore.dev>
-In-Reply-To: <370069@nixpkgs.nixlore.dev>
-References: <370069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "openjpeg: 2.5.2 -> 2.5.3"
+Date: Thu, 02 Jan 2025 00:09:20 +0000
+Message-ID: <370072.c2567193232@nixpkgs.nixlore.dev>
+In-Reply-To: <370072@nixpkgs.nixlore.dev>
+References: <370072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370069
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370072#issuecomment-2567193232
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00f4cd1d213c2833c0a6bce1b8f17bd516196c53.
+Please have a look at the related PR.

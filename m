@@ -1,54 +1,41 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sblim-sfcc: 2.2.9 -> 2.2.8-unstable-2023-06-26
-Date: Thu, 02 Jan 2025 11:44:50 +0000
-Message-ID: <370202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sblim-sfcc: 2.2.9 -> 2.2.8-unstable-2023-06-26
+Date: Thu, 02 Jan 2025 11:44:51 +0000
+Message-ID: <370202.patch.7ba55caf754a@nixpkgs.nixlore.dev>
+In-Reply-To: <370202@nixpkgs.nixlore.dev>
+References: <370202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370202/commits/7ba55caf754a4959c2072110ffe95a363da453cb
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 2.2.9 was never actually released (at the time of writing) so the package version should be 2.2.8-unstable since the beginning
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
-> If a package is a commit from a repository without a version assigned, then the version attribute should be the latest upstream version preceding that commit, followed by -unstable- and the date of the (fetched) commit. The date must be in "YYYY-MM-DD" format.
-
-Closes #370159
-
-ref. #356812
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Version 2.2.9 was never actually released (at the time of writing) so
+the package version should be 2.2.8-unstable since the beginning
 ---
+ pkgs/by-name/sb/sblim-sfcc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370202
-base-commit: 660345672dab59b05d6b7ce893eff4ca5bfe7b1a
+diff --git a/pkgs/by-name/sb/sblim-sfcc/package.nix b/pkgs/by-name/sb/sblim-sfcc/package.nix
+index fb73c7c0d625..99c566d8e073 100644
+--- a/pkgs/by-name/sb/sblim-sfcc/package.nix
++++ b/pkgs/by-name/sb/sblim-sfcc/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sblim-sfcc";
+-  version = "2.2.9"; # this is technically 2.2.9-preview
++  version = "2.2.8-unstable-2023-06-26";
+ 
+   src = fetchFromGitHub {
+     owner = "kkaempf";
+     repo = "sblim-sfcc";
+-    rev = "514a76af2020fd6dc6fc380df76cbe27786a76a2";
+-    sha256 = "06c1mskl9ixbf26v88w0lvn6v2xd6n5f0jd5mckqrn9j4vmh70hs";
++    rev = "881fccbaf19e26cbef3da1bebe2b42b3a9de1147";
++    hash = "sha256-zXQD+IYuMV5vw27FpTpeCfh/mf0wvKzOvc4bplEDJCw=";
+   };
+ 
+   buildInputs = [ curl ];

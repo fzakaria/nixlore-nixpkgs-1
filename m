@@ -1,47 +1,52 @@
-From: "martiert" <martiert@users.noreply.github.com>
+From: =?utf-8?q?Martin_Erts=C3=A5s?= <martiert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cnijfilter2: Add patch for missing include in keytext.c
-Date: Thu, 02 Jan 2025 08:24:43 +0000
-Message-ID: <370156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cnijfilter2: Add patch for missing include in keytext.c
+Date: Thu, 02 Jan 2025 08:24:44 +0000
+Message-ID: <370156.patch.b14796d9aaa7@nixpkgs.nixlore.dev>
+In-Reply-To: <370156@nixpkgs.nixlore.dev>
+References: <370156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370156/commits/b14796d9aaa7694759581b8451c3e58955f2e0fb
 X-GitHub-Login: martiert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-keytext.c uses malloc and free, but without the include. This broke when the packages was moved to pkgs/by-name and everyone had to rebuild it
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+keytext.c uses malloc and free, but without the include. This broke when
+the packages was moved to pkgs/by-name and everyone had to rebuild it
 ---
+ pkgs/by-name/cn/cnijfilter2/package.nix              |  1 +
+ .../cn/cnijfilter2/patches/include_stdlib.patch      | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370156
-base-commit: 30cec14039c41303fc2a55f72fcad4d91da02d54
+diff --git a/pkgs/by-name/cn/cnijfilter2/package.nix b/pkgs/by-name/cn/cnijfilter2/package.nix
+index c040987773cd..aba60a22a66d 100644
+--- a/pkgs/by-name/cn/cnijfilter2/package.nix
++++ b/pkgs/by-name/cn/cnijfilter2/package.nix
+@@ -36,6 +36,7 @@ stdenv.mkDerivation {
+ 
+   patches = [
+     ./patches/get_protocol.patch
++    ./patches/include_stdlib.patch
+   ];
+ 
+   # lgmon3's --enable-libdir flag is used soley for specifying in which
+diff --git a/pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch b/pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch
+new file mode 100644
+index 000000000000..2d053511a16f
+--- /dev/null
++++ b/pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch
+@@ -0,0 +1,12 @@
++Only in b/lgmon3/src: .ccls-cache
++diff --color -ur a/lgmon3/src/keytext.c b/lgmon3/src/keytext.c
++--- a/lgmon3/src/keytext.c	2022-01-08 02:16:35.000000000 +0100
+++++ b/lgmon3/src/keytext.c	2025-01-02 09:09:18.795934055 +0100
++@@ -37,6 +37,7 @@
++ #include <unistd.h>
++ #include <libxml/parser.h>	/* Ver.2.80 */
++ #include <string.h>
+++#include <stdlib.h>
++ 
++ #include "keytext.h"
++ 

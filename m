@@ -1,102 +1,22 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.pyseries: init at 1.0.26
-Date: Thu, 02 Jan 2025 10:50:24 +0000
-Message-ID: <370182.patch.6a22aaca7219@nixpkgs.nixlore.dev>
-In-Reply-To: <370182@nixpkgs.nixlore.dev>
-References: <370182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] singular, gfan: fix the same clang-19 error
+Date: Thu, 02 Jan 2025 10:53:01 +0000
+Message-ID: <370174.rc1900754141@nixpkgs.nixlore.dev>
+In-Reply-To: <370174.rc1900738287@nixpkgs.nixlore.dev>
+References: <370174@nixpkgs.nixlore.dev> <370174.rc1900738287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370182/commits/6a22aaca7219ede672ab5361b30a3b472223d5fd
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370174#discussion_r1900754141
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyseries/default.nix       | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyseries/default.nix
+> diff --git a/pkgs/by-name/si/singular/package.nix b/pkgs/by-name/si/singular/package.nix
+> @@ -173,6 +183,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    enableParallelBuilding = true;
+> +  __darwinAllowLocalNetworking = true;
 
-diff --git a/pkgs/development/python-modules/pyseries/default.nix b/pkgs/development/python-modules/pyseries/default.nix
-new file mode 100644
-index 000000000000..76003eb105af
---- /dev/null
-+++ b/pkgs/development/python-modules/pyseries/default.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  deepdish,
-+  matplotlib,
-+  numpy,
-+  obspy,
-+  pandas,
-+  pyedflib,
-+  scikit-learn,
-+  scipy,
-+  seaborn,
-+  tabulate,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyseries";
-+  version = "1.0.26";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Cq+DXt0/6Ncae8OO+kaPuTCxouh0cFPHP+T8tGVXxXo=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonRemoveDeps = [
-+    # sklearn is the old name of the scikit-learn package
-+    "sklearn"
-+  ];
-+
-+  dependencies = [
-+    deepdish
-+    matplotlib
-+    numpy
-+    obspy
-+    pandas
-+    pyedflib
-+    scikit-learn
-+    scipy
-+    seaborn
-+    tabulate
-+  ];
-+
-+  pythonImportsCheck = [ "pyseries" ];
-+
-+  # no tests in the pypi archive
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Package for statistical analysis of time-series data";
-+    homepage = "https://pypi.org/project/pyseries/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b5a48837f234..151fcf870f82 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10649,6 +10649,8 @@ self: super: with self; {
- 
-   pysequoia = callPackage ../development/python-modules/pysequoia { };
- 
-+  pyseries = callPackage ../development/python-modules/pyseries { };
-+
-   pyschemes = callPackage ../development/python-modules/pyschemes { };
- 
-   pyschlage = callPackage ../development/python-modules/pyschlage { };
+Ah, yes, I remember asking Feyorsh to remove it because I thought it was a leftover there too. If someone else needed it, I think we should keep it.

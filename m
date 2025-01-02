@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmetronome: 1.4.0 -> 1.4.1
-Date: Wed, 01 Jan 2025 20:23:43 +0000
-Message-ID: <369111.merged.1735763023@nixpkgs.nixlore.dev>
-In-Reply-To: <369111@nixpkgs.nixlore.dev>
-References: <369111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport 368702 to release 24.11] koboldcpp: 1.79.1 -> 1.81
+Date: Thu, 02 Jan 2025 11:09:09 +0000
+Message-ID: <369092.c2567607959@nixpkgs.nixlore.dev>
+In-Reply-To: <369092@nixpkgs.nixlore.dev>
+References: <369092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369111
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369092#issuecomment-2567607959
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0954feebcba369817a60b8e30abfd727404dca97.
+@ofborg eval

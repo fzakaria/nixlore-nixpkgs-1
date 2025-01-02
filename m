@@ -1,56 +1,49 @@
-From: "Kiara Grouwstra" <kiara.grouwstra@gmail.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chore: set `meta.mainProgram` for a few packages
-Date: Thu, 02 Jan 2025 23:12:32 +0000
-Message-ID: <370416.patch.8aefa4378546@nixpkgs.nixlore.dev>
-In-Reply-To: <370416@nixpkgs.nixlore.dev>
-References: <370416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi: work around build failure with go 1.23
+Date: Thu, 02 Jan 2025 23:13:23 +0000
+Message-ID: <370417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370416/commits/8aefa4378546240d88e9047f0b2bdfe54583437e
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370417
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/visidata/default.nix | 1 +
- pkgs/by-name/le/lesspipe/package.nix        | 1 +
- pkgs/by-name/lo/local-ai/package.nix        | 1 +
- 3 files changed, 3 insertions(+)
+- #351955 will (I think?) be fixed by #352221, but the latter involves quite a few upgrades / changes and seems to be taking a while in review. This should fix the build in the meantime.
+- An earlier attempt to fix the build was in #363539, but per the comments there I don't think that approach works.
+- I tested this cherry-picked onto `nixos-24.11` since that's what I use for my home computer. I also needed the fix in the comments of #351751 to be able to actually use the resulting binary.
 
-diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
-index 51530cec1a28..d3b8dcc2bdff 100644
---- a/pkgs/applications/misc/visidata/default.nix
-+++ b/pkgs/applications/misc/visidata/default.nix
-@@ -165,6 +165,7 @@ buildPythonApplication rec {
- 
-   meta = {
-     description = "Interactive terminal multitool for tabular data";
-+    mainProgram = "visidata";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [
-       raskin
-diff --git a/pkgs/by-name/le/lesspipe/package.nix b/pkgs/by-name/le/lesspipe/package.nix
-index 3124d58d20fc..a9c135010efe 100644
---- a/pkgs/by-name/le/lesspipe/package.nix
-+++ b/pkgs/by-name/le/lesspipe/package.nix
-@@ -237,6 +237,7 @@ stdenv.mkDerivation rec {
-       plist and archive formats, perl storable data and gpg encrypted files.
-       This does require additional helper programs being installed.
-     '';
-+    mainProgram = "lesspipe.sh";
-     homepage = "https://github.com/wofr06/lesspipe";
-     platforms = platforms.all;
-     license = licenses.gpl2Only;
-diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-index a4cf8d1cbbf4..e5125f67369b 100644
---- a/pkgs/by-name/lo/local-ai/package.nix
-+++ b/pkgs/by-name/lo/local-ai/package.nix
-@@ -638,6 +638,7 @@ let
- 
-     meta = with lib; {
-       description = "OpenAI alternative to run local LLMs, image and audio generation";
-+      mainProgram = "local-ai";
-       homepage = "https://localai.io";
-       license = licenses.mit;
-       maintainers = with maintainers; [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370417
+base-commit: e36ab9409144594a9fd76045dd4e46ab2b863e46

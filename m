@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netdata: fix permissions for some collectors
-Date: Wed, 01 Jan 2025 06:29:01 +0000
-Message-ID: <340073.c2566871347@nixpkgs.nixlore.dev>
-In-Reply-To: <340073@nixpkgs.nixlore.dev>
-References: <340073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] box2d: 2.4.2 -> 3.1.0
+Date: Thu, 02 Jan 2025 11:58:47 +0000
+Message-ID: <340470.c2567667547@nixpkgs.nixlore.dev>
+In-Reply-To: <340470@nixpkgs.nixlore.dev>
+References: <340470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340073#issuecomment-2566871347
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470#issuecomment-2567667547
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> `-Werror=unused-result`
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2178
+For future reference, you could have also passed `-Wno-error=unused-result` to the cc-wrapper or `CMAKE_CXX_FLAGS`
+
+> directory structure
+
+Seems like they only recovered the `install` statement after the release: https://github.com/erincatto/box2d/pull/783/files#diff-1e7de1ae2d059d21e1dd75d5812d5a34b0222cef273b7c3a2af62eb747f9d20aL69-R75

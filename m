@@ -1,15 +1,16 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voicevox: 0.20.0 -> 0.22.3; voicevox-engine: 0.20.0 -> 0.22.2; voicevox-core: 0.15.4 -> 0.15.7
-Date: Thu, 02 Jan 2025 21:14:28 +0000
-Message-ID: <367083.c2568386202@nixpkgs.nixlore.dev>
-In-Reply-To: <367083@nixpkgs.nixlore.dev>
-References: <367083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytorch: just disable -Werror; fix darwin x64 build
+Date: Thu, 02 Jan 2025 22:02:06 +0000
+Message-ID: <367312.c2568435751@nixpkgs.nixlore.dev>
+In-Reply-To: <367312@nixpkgs.nixlore.dev>
+References: <367312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367083#issuecomment-2568386202
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367312#issuecomment-2568435751
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, my bad. I wasn't aware that `x86_64-darwin` was already in `tensorflow-bin.meta.badPlatforms` and is being skipped, even though you posted that earlier. I'm a bit confused about why I though this was an issue originally, but I guess that doesn't matter, now 😅
+That's a more radical solution, but it's fine by me.
+I'll let @SomeoneSerge have the final word on this.

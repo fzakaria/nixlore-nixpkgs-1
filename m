@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl-8_5: fix build
-Date: Thu, 02 Jan 2025 16:21:12 +0000
-Message-ID: <369404.c2568031139@nixpkgs.nixlore.dev>
-In-Reply-To: <369404@nixpkgs.nixlore.dev>
-References: <369404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] treewide/nixos: remove `with lib;` part 12
+Date: Thu, 02 Jan 2025 16:23:59 +0000
+Message-ID: <369419.c2568035266@nixpkgs.nixlore.dev>
+In-Reply-To: <369419@nixpkgs.nixlore.dev>
+References: <369419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369404#issuecomment-2568031139
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369419#issuecomment-2568035266
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be better to limit the change to 8.5 anyway, so we're sure we'll remove it when 8.5 is dropped (soon hopefully)
+I suppose I'll make the `nixos-unstable` channel avoid these in-between commits where several services had evaluation issues.

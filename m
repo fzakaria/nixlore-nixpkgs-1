@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.3.53 -> 0.3.56
-Date: Thu, 02 Jan 2025 17:23:21 +0000
-Message-ID: <370028.c2568115477@nixpkgs.nixlore.dev>
-In-Reply-To: <370028@nixpkgs.nixlore.dev>
-References: <370028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dam: init at 0-unstable-2024-11-10
+Date: Thu, 02 Jan 2025 17:33:46 +0000
+Message-ID: <369971.rc1901106307@nixpkgs.nixlore.dev>
+In-Reply-To: <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
+References: <369971@nixpkgs.nixlore.dev> <369971.patch.d6d82941612c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370028#issuecomment-2568115477
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369971#discussion_r1901106307
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #370307
+> diff --git a/pkgs/by-name/da/dam/package.nix b/pkgs/by-name/da/dam/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    description = "Itsy-bitsy dwm-esque bar for river";
+> +    homepage = "https://codeberg.org/sewn/dam";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ "sewn" "wintermute-cell" ];
+
+CI is failing due to `meta.maintainers` that requires a list of maintainers defined within the `maintainers/maintainers-list.nix`

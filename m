@@ -1,25 +1,15 @@
-From: "will" <will@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Thu, 02 Jan 2025 19:32:58 +0000
-Message-ID: <367229.c2568272265@nixpkgs.nixlore.dev>
-In-Reply-To: <367229@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voicevox: 0.20.0 -> 0.22.3; voicevox-engine: 0.20.0 -> 0.22.2; voicevox-core: 0.15.4 -> 0.15.7
+Date: Thu, 02 Jan 2025 20:30:18 +0000
+Message-ID: <367083.c2568340656@nixpkgs.nixlore.dev>
+In-Reply-To: <367083@nixpkgs.nixlore.dev>
+References: <367083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2568272265
-X-GitHub-Login: will
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367083#issuecomment-2568340656
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, this branch built for me with no issues at all on my aarch64-darwin. I didnt do a full nixpkgs-review run, just `nix build "github:nixos/nixpkgs?ref=fish#fish"`
-
-
-```
-❯ nix build "github:nixos/nixpkgs?ref=fish#fish"
-❯ result/bin/fish --version
-fish, version 4.0b1
-❯ result/bin/fish
-❯ echo "whoo"
-whoo
-```
+I know that we said we can merge whenever and that we don't need to mark the package as broken, but I'm curious about why we did so when `x86_64-darwin` won't work. Is there something that I'm missing, perhaps?

@@ -1,15 +1,30 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wagtail-localize: 1.10 -> 1.11.1
-Date: Thu, 02 Jan 2025 18:28:20 +0000
-Message-ID: <368465.merged.1735842500@nixpkgs.nixlore.dev>
-In-Reply-To: <368465@nixpkgs.nixlore.dev>
-References: <368465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.gotenberg-client: 0.7.0 -> 0.8.2
+Date: Thu, 02 Jan 2025 18:34:38 +0000
+Message-ID: <368486.c2568199950@nixpkgs.nixlore.dev>
+In-Reply-To: <368486@nixpkgs.nixlore.dev>
+References: <368486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368486#issuecomment-2568199950
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb6a1f382c4cb2cd9d725441337b24e3e20aa5ce.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368486`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- paperless-ngx
+- python312Packages.gotenberg-client
+- python312Packages.gotenberg-client.dist
+- python313Packages.gotenberg-client
+- python313Packages.gotenberg-client.dist

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freeplane should install a .desktop file in XDG-DATA-DIRS folder
-Date: Thu, 02 Jan 2025 22:26:42 +0000
-Message-ID: <365622.closed.1735856802@nixpkgs.nixlore.dev>
-In-Reply-To: <365622@nixpkgs.nixlore.dev>
-References: <365622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: Request reviews from changed package maintainers
+Date: Thu, 02 Jan 2025 23:52:32 +0000
+Message-ID: <366046.c2568531972@nixpkgs.nixlore.dev>
+In-Reply-To: <366046@nixpkgs.nixlore.dev>
+References: <366046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366046#issuecomment-2568531972
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Yes, we might have failing CI jobs, but ultimately we don't lose anything: The only thing that is not happening with those kind of failures is the request for maintainer reviews.
+
+I get an email for every single PR I open telling me the job failed, and every PR has a big red ❌ on it that makes it look like eval failed. I think those are sufficient cause to revert this until it can be fixed.

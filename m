@@ -1,27 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `nixos-render-docs`: Support explicit anchors in markdown for optional compatibility with the HTML renderer
-Date: Thu, 02 Jan 2025 21:39:22 +0000
-Message-ID: <370352.rc1901282882@nixpkgs.nixlore.dev>
-In-Reply-To: <370352.rc1901257612@nixpkgs.nixlore.dev>
-References: <370352@nixpkgs.nixlore.dev> <370352.rc1901257612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-trevJ-lua: init at 2024-12-23
+Date: Thu, 02 Jan 2025 21:42:27 +0000
+Message-ID: <370384.rc1901285464@nixpkgs.nixlore.dev>
+In-Reply-To: <370384.rc1901280209@nixpkgs.nixlore.dev>
+References: <370384@nixpkgs.nixlore.dev> <370384.rc1901280209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370352#discussion_r1901282882
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370384#discussion_r1901285464
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -193,12 +193,16 @@ rec {
->    optionsCommonMark =
->      pkgs.runCommand "options.md"
->        {
-> +        __structuredAttrs = true;
->          nativeBuildInputs = [ pkgs.nixos-render-docs ];
-> +        # For overriding
-> +        extraArgs = [ ];
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2308,6 +2308,11 @@ in
+>      dependencies = [ self.nvim-treesitter ];
+>    };
+>  
+> +  nvim-trevJ-lua = super.nvim-trevJ-lua.overrideAttrs {
+> +    dependencies = [ self.nvim-treesitter ];
 
-Basic test added in e2078ef31e1a02e23fe261a9a07fe419fd4a2192
-
-    nix-build -A tests.nixosOptionsDoc
+Hm, are you sure? I was getting a build error from some treesitter-something.so file before I added this to
+my local configuration.

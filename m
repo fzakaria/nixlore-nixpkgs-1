@@ -1,34 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.textual: 0.86.1 -> 1.0.0
-Date: Thu, 02 Jan 2025 21:32:27 +0000
-Message-ID: <370103.rc1901278703@nixpkgs.nixlore.dev>
-In-Reply-To: <370103.patch.34ba1df71353@nixpkgs.nixlore.dev>
-References: <370103@nixpkgs.nixlore.dev> <370103.patch.34ba1df71353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGraalvm: fix build on x86_64-darwin
+Date: Thu, 02 Jan 2025 21:34:05 +0000
+Message-ID: <370386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370103#discussion_r1901278703
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370386
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-> @@ -65,14 +66,23 @@ buildPythonPackage rec {
-> [...]
-> -  ];
-> +      # Requirements for tests are not quite ready
-> +      "test_register_language"
-> +      "test_language_binary_missing"
-> +
-> +      # https://github.com/Textualize/textual/issues/5449
-> +      "test_setting_unknown_language"
-> +      "test_update_highlight_query"
+Manual backport of #360254
 
-I think we can add more details here:
+Fixes #354059
 
-```suggestion
-      # Requires python bindings for tree-sitter languages
-      # https://github.com/Textualize/textual/issues/5449
-      "test_setting_unknown_language"
-      "test_update_highlight_query"
-```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370386
+base-commit: c1df670defed20aa0135b2232f08915d647ee4b1

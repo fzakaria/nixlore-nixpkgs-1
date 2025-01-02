@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tenacity does not recognise ffmpeg included
-Date: Thu, 02 Jan 2025 04:23:43 +0000
-Message-ID: <365138.c2567274138@nixpkgs.nixlore.dev>
-In-Reply-To: <365138@nixpkgs.nixlore.dev>
-References: <365138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtbloader: init at 1.2.2
+Date: Thu, 02 Jan 2025 10:14:58 +0000
+Message-ID: <365174.c2567540371@nixpkgs.nixlore.dev>
+In-Reply-To: <365174@nixpkgs.nixlore.dev>
+References: <365174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365138#issuecomment-2567274138
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365174#issuecomment-2567540371
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/help-with-some-issues-im-unable-to-diagnose/58165/14
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365174`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dtbloader

@@ -1,25 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `nixos-render-docs`: Support explicit anchors in markdown for optional compatibility with the HTML renderer
-Date: Thu, 02 Jan 2025 21:02:05 +0000
-Message-ID: <370352.rc1901257612@nixpkgs.nixlore.dev>
-In-Reply-To: <370352.patch.e2078ef31e1a@nixpkgs.nixlore.dev>
-References: <370352@nixpkgs.nixlore.dev> <370352.patch.e2078ef31e1a@nixpkgs.nixlore.dev>
+Subject: Re: stdenv.mkDerivation: patches with renames fail to apply
+Date: Thu, 02 Jan 2025 21:02:20 +0000
+Message-ID: <370363.c2568373660@nixpkgs.nixlore.dev>
+In-Reply-To: <370363@nixpkgs.nixlore.dev>
+References: <370363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370352#discussion_r1901257612
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370363#issuecomment-2568373660
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -193,12 +193,16 @@ rec {
->    optionsCommonMark =
->      pkgs.runCommand "options.md"
->        {
-> +        __structuredAttrs = true;
->          nativeBuildInputs = [ pkgs.nixos-render-docs ];
-> +        # For overriding
-> +        extraArgs = [ ];
+You need to update the hashes when you change fetcher.
 
-I don't see this overridden anywhere in this PR, is the intention to do so in a follow-up?
+(I’m not 100% sure that `patch(1)` can handle renames, though, but I think it can?)

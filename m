@@ -1,55 +1,32 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-picker: 6.0.1 -> 6.0.3
-Date: Thu, 02 Jan 2025 12:09:35 +0000
-Message-ID: <370212.patch.bef37907d772@nixpkgs.nixlore.dev>
-In-Reply-To: <370212@nixpkgs.nixlore.dev>
-References: <370212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: add test to ensure compatibility with dprint CLI
+Date: Thu, 02 Jan 2025 12:12:28 +0000
+Message-ID: <370188.c2567683654@nixpkgs.nixlore.dev>
+In-Reply-To: <370188@nixpkgs.nixlore.dev>
+References: <370188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370212/commits/bef37907d7722a7d1eba18f03ec589ca49964a63
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370188#issuecomment-2567683654
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/apps/deepin-picker/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-picker/default.nix b/pkgs/desktops/deepin/apps/deepin-picker/default.nix
-index ba567a9ad47e..d70c24b38883 100644
---- a/pkgs/desktops/deepin/apps/deepin-picker/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-picker/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-picker";
--  version = "6.0.1";
-+  version = "6.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    hash = "sha256-vChSlP+lGufurvLkYbljAhc8qqqbc1bxQ2UIROreK2o=";
-+    hash = "sha256-FCFRBhInmqKap1pms8TJrUJmbF8RgiXSTCUy8G1IlAg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,12 +46,12 @@ stdenv.mkDerivation rec {
-     "DOCDIR=${placeholder "out"}/share/dman/deepin-picker"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Color picker application";
-     mainProgram = "deepin-picker";
-     homepage = "https://github.com/linuxdeepin/deepin-picker";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = teams.deepin.members;
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = lib.teams.deepin.members;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370188`
+
+---
+### `x86_64-linux`
+## `nixpkgs-review` result
+
+
+---
+### `x86_64-darwin`
+## `nixpkgs-review` result
+
+---
+### `aarch64-darwin`
+## `nixpkgs-review` result

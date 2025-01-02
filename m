@@ -1,25 +1,62 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jotapesse" <jotapesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: add patches for GCC 14 and Boost 1.86
-Date: Thu, 02 Jan 2025 18:05:55 +0000
-Message-ID: <370304.rc1901131111@nixpkgs.nixlore.dev>
-In-Reply-To: <370304.rc1901111390@nixpkgs.nixlore.dev>
-References: <370304@nixpkgs.nixlore.dev> <370304.rc1901111390@nixpkgs.nixlore.dev>
+Subject: pipe-viewer 0.5.3 error: /bin/mpv: No such file or directory
+Date: Thu, 02 Jan 2025 18:06:09 +0000
+Message-ID: <370319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370304#discussion_r1901131111
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370319
+X-GitHub-Login: jotapesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-> @@ -358,6 +358,26 @@ rec {
->          stripLen = 1;
->          extraPrefix = "src/s3select/";
->        })
-> +
-> +      (fetchpatch2 {
+## Describe the bug
 
-`fetchpatch2` uses a newer `patchutils` version that can handle things like file renames but is worse in other respects. In particular, it doesn’t filter out the `index f6ef9878daee7..a5d63c372977a 100644` lines as `fetchpatch` does, and these are actually nondeterministic because GitHub uses larger commit hash prefixes as the repository grows by default. So you can either use `fetchpatch` and renames don’t work, or use `fetchpatch2` and you have to specify `?full_index=1` for determinism. It sucks. Upstream apparently doesn’t really care about the Git patch format. See https://github.com/NixOS/nixpkgs/issues/266556 for a bunch of issues; someone needs to write a new patch filter that actually gets all the details right so we can have a `fetchpatch3` without compromises, but I’m procrastinating on the task.
+On NixOS unstable, [pipe-viewer 0.5.3](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/video/pipe-viewer/default.nix#L109) builds and runs fine, you can also search videos normally. However, trying to play any video will always fail with the same error related to a missing `mpv` related file or directory, therefore preventing the mpv playback to start on a new terminal window:
 
-I used to think `fetchpatch2` was better but given the `index` issue `fetchpatch` is better unless you need the additional functionality. I stuck to `fetchpatch2` here because the existing patch already used it.
+`sh: line 1: /nix/store/pvjpwln32pg632pi240skc1ihc45pwvk-mpv-with-scripts-0.38.0/bin/mpv: No such file or directory`
+
+This used to work properly before. Explicitly installing/building `mpv` on NixOS unstable doesn't not help at all and `mpv` works perfectly fine on its own on the terminal console;
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Install/build [pipe-viewer 0.5.3](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/video/pipe-viewer/default.nix#L109) on NixOS unstable;
+2. Run pipe-viewer on terminal and search for any video;
+3. Try to play any of the youtube videos;
+
+## Expected behavior
+
+The video playback should work perfectly fine using mpv on a new terminal window.
+
+## Metadata
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.7, NixOS, 25.05 (Warbler), 25.05beta729683.88195a94f390`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos, nixos-2411-24.11, nixos-small"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+## Notify maintainers
+
+@ju1m 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370319

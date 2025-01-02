@@ -1,52 +1,51 @@
-From: =?utf-8?q?Martin_Erts=C3=A5s?= <martiert@gmail.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnijfilter2: Add patch for missing include in keytext.c
-Date: Thu, 02 Jan 2025 08:24:44 +0000
-Message-ID: <370156.patch.b14796d9aaa7@nixpkgs.nixlore.dev>
-In-Reply-To: <370156@nixpkgs.nixlore.dev>
-References: <370156@nixpkgs.nixlore.dev>
+Subject: Build failure: desmume
+Date: Thu, 02 Jan 2025 08:29:39 +0000
+Message-ID: <370157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370156/commits/b14796d9aaa7694759581b8451c3e58955f2e0fb
-X-GitHub-Login: martiert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370157
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-keytext.c uses malloc and free, but without the include. This broke when
-the packages was moved to pkgs/by-name and everyone had to rebuild it
----
- pkgs/by-name/cn/cnijfilter2/package.nix              |  1 +
- .../cn/cnijfilter2/patches/include_stdlib.patch      | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/cn/cnijfilter2/package.nix b/pkgs/by-name/cn/cnijfilter2/package.nix
-index c040987773cd..aba60a22a66d 100644
---- a/pkgs/by-name/cn/cnijfilter2/package.nix
-+++ b/pkgs/by-name/cn/cnijfilter2/package.nix
-@@ -36,6 +36,7 @@ stdenv.mkDerivation {
- 
-   patches = [
-     ./patches/get_protocol.patch
-+    ./patches/include_stdlib.patch
-   ];
- 
-   # lgmon3's --enable-libdir flag is used soley for specifying in which
-diff --git a/pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch b/pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch
-new file mode 100644
-index 000000000000..2d053511a16f
---- /dev/null
-+++ b/pkgs/by-name/cn/cnijfilter2/patches/include_stdlib.patch
-@@ -0,0 +1,12 @@
-+Only in b/lgmon3/src: .ccls-cache
-+diff --color -ur a/lgmon3/src/keytext.c b/lgmon3/src/keytext.c
-+--- a/lgmon3/src/keytext.c	2022-01-08 02:16:35.000000000 +0100
-++++ b/lgmon3/src/keytext.c	2025-01-02 09:09:18.795934055 +0100
-+@@ -37,6 +37,7 @@
-+ #include <unistd.h>
-+ #include <libxml/parser.h>	/* Ver.2.80 */
-+ #include <string.h>
-++#include <stdlib.h>
-+ 
-+ #include "keytext.h"
-+ 
+Steps to reproduce the behavior:
+
+1. build *desmume*
+
+## Build log
+
+[build-log.txt](https://github.com/user-attachments/files/18288934/build-log.txt)
+
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+
+## Notify maintainers
+
+@AndersonTorres
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370157

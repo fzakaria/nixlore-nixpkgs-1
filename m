@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.keba-kecontact: 4.0.2 -> 4.2.1
-Date: Thu, 02 Jan 2025 21:03:32 +0000
-Message-ID: <370376.patch.dab6fb969070@nixpkgs.nixlore.dev>
-In-Reply-To: <370376@nixpkgs.nixlore.dev>
-References: <370376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
+Date: Thu, 02 Jan 2025 21:05:06 +0000
+Message-ID: <370162.rc1901259476@nixpkgs.nixlore.dev>
+In-Reply-To: <370162.rc1901001677@nixpkgs.nixlore.dev>
+References: <370162@nixpkgs.nixlore.dev> <370162.rc1901001677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370376/commits/dab6fb969070751a3b9efabf3d87a5f208774f50
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#discussion_r1901259476
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dannerph/keba-kecontact/compare/refs/tags/4.0.2...4.2.1
+> diff --git a/pkgs/by-name/hc/hcp/package.nix b/pkgs/by-name/hc/hcp/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-/Nf180odZB5X3Fj4cfz0TdYEfGKtkkh4qI9eRfz+meQ=";
+> +
+> +  preCheck = ''
+> +    export HOME=$TMPDIR
+> +  '';
+> +
 
-Changelog: https://github.com/dannerph/keba-kecontact/releases/tag/4.2.1
----
- pkgs/development/python-modules/keba-kecontact/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/keba-kecontact/default.nix b/pkgs/development/python-modules/keba-kecontact/default.nix
-index 7768da48715d..8f95da8d2bb2 100644
---- a/pkgs/development/python-modules/keba-kecontact/default.nix
-+++ b/pkgs/development/python-modules/keba-kecontact/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "keba-kecontact";
--  version = "4.0.2";
-+  version = "4.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "dannerph";
-     repo = "keba-kecontact";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HzfoWijsrtDNElqyxWB7f07OTMIoS/fEjmdX59G+Hw0=";
-+    hash = "sha256-2XWZt9H+1m4TX0C3cjEIlkrXp6BSArUsbLi+VKGDqhE=";
-   };
- 
-   build-system = [ hatchling ];
+Basically you can either replace stuff with `substituteInPlace` on postPatch or make a patch file and add to the patches list. It will be applied automatically. There are plenty of examples in nixpkgs.

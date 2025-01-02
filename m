@@ -1,24 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: add override emacs-noc
-Date: Thu, 02 Jan 2025 19:13:24 +0000
-Message-ID: <370335.rc1901184306@nixpkgs.nixlore.dev>
-In-Reply-To: <370335.patch.4f0ada906de2@nixpkgs.nixlore.dev>
-References: <370335@nixpkgs.nixlore.dev> <370335.patch.4f0ada906de2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.git: 2.25.0pre20241101_2e5759e3 -> 2.26.0pre20250102_deb3533e
+Date: Thu, 02 Jan 2025 19:13:49 +0000
+Message-ID: <370305.c2568249097@nixpkgs.nixlore.dev>
+In-Reply-To: <370305@nixpkgs.nixlore.dev>
+References: <370305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370335#discussion_r1901184306
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370305#issuecomment-2568249097
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-> @@ -68,6 +68,10 @@ lib.makeScope pkgs.newScope (
->        noGui = true;
->      };
->  
-> +    emacs30-noc = self.emacs30.override {
-> +      withNativeCompilation = false;
-> +    };
-
-What is the motivation for this?
+I found out that tests were disabled and actually fail. Will do some improvements and undraft it

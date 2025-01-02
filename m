@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GNOME staging updates 2024-12-31
-Date: Thu, 02 Jan 2025 15:42:44 +0000
-Message-ID: <369753.c2567971683@nixpkgs.nixlore.dev>
-In-Reply-To: <369753@nixpkgs.nixlore.dev>
-References: <369753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix cross build for various python packages
+Date: Thu, 02 Jan 2025 15:50:59 +0000
+Message-ID: <369631.r2527803977@nixpkgs.nixlore.dev>
+In-Reply-To: <369631@nixpkgs.nixlore.dev>
+References: <369631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369753#issuecomment-2567971683
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369631#pullrequestreview-2527803977
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assumed it was meant to test the new tarball deployment process. Either way, the [individual commits](https://github.com/GNOME/pango/compare/1.55.0...1.55.5) still look fine to me.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

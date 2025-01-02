@@ -1,17 +1,15 @@
-From: "nukdokplex" <nukdokplex@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: transcode
-Date: Thu, 02 Jan 2025 10:10:27 +0000
-Message-ID: <369573.c2567534973@nixpkgs.nixlore.dev>
-In-Reply-To: <369573@nixpkgs.nixlore.dev>
-References: <369573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint-plugins.tflint-ruleset-aws: 0.36.0 -> 0.37.0
+Date: Thu, 02 Jan 2025 14:50:44 +0000
+Message-ID: <369567.merged.1735829444@nixpkgs.nixlore.dev>
+In-Reply-To: <369567@nixpkgs.nixlore.dev>
+References: <369567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369573#issuecomment-2567534973
-X-GitHub-Login: nukdokplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369567
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The source for the package doesn't even exist anymore. Were you trying to build k3b?
-
-Yes i'm trying to build k3b
+Merged into master as 514e0d0eab671825065f51a67cea5ca95b4ff51a.

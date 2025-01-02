@@ -1,34 +1,27 @@
-From: "Barry Moore" <chiroptical@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ex_doc: disable nix-update-script
-Date: Thu, 02 Jan 2025 14:55:18 +0000
-Message-ID: <370264.patch.0ce76d75325d@nixpkgs.nixlore.dev>
-In-Reply-To: <370264@nixpkgs.nixlore.dev>
-References: <370264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
+Date: Thu, 02 Jan 2025 14:55:30 +0000
+Message-ID: <370254.rc1900958819@nixpkgs.nixlore.dev>
+In-Reply-To: <370254.patch.18b2cec48b38@nixpkgs.nixlore.dev>
+References: <370254@nixpkgs.nixlore.dev> <370254.patch.18b2cec48b38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370264/commits/0ce76d75325dacc66080e6904c01557032ef4ea1
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900958819
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/ex_doc/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/al/alphafold3/libcifpp.patch b/pkgs/by-name/al/alphafold3/libcifpp.patch
+> @@ -0,0 +1,27 @@
+> [...]
+> ++++ b/src/alphafold3/model/mkdssp_pybind.cc
+> +@@ -31,8 +31,7 @@ void RegisterModuleMkdssp(pybind11::module m) {
+> +   bool found = false;
+> +   for (const auto& py_path : paths) {
+> +     auto path_str =
+> +-        std::filesystem::path(py::cast<absl::string_view>(py_path)) /
+> +-        "share/libcifpp/components.cif";
+> ++        std::filesystem::path("@libcifpp@/share/libcifpp/components.cif");
 
-diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
-index b46d7fee6ef4..fbc1f8a0da92 100644
---- a/pkgs/development/beam-modules/ex_doc/default.nix
-+++ b/pkgs/development/beam-modules/ex_doc/default.nix
-@@ -1,4 +1,4 @@
--{ lib, elixir, fetchFromGitHub, fetchMixDeps, mixRelease, nix-update-script }:
-+{ lib, elixir, fetchFromGitHub, fetchMixDeps, mixRelease }:
- # Based on ../elixir-ls/default.nix
- 
- let
-@@ -51,5 +51,4 @@ mixRelease {
-     mainProgram = "ex_doc";
-     maintainers = with maintainers; [chiroptical];
-   };
--  passthru.updateScript = nix-update-script { };
- }
+substituteInPlace --replace-fail would do that in a more generic way. No need to maintain patches at each bump!

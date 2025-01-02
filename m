@@ -1,15 +1,64 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcalc: fix clang-19 build
-Date: Thu, 02 Jan 2025 11:47:08 +0000
-Message-ID: <370176.c2567653441@nixpkgs.nixlore.dev>
-In-Reply-To: <370176@nixpkgs.nixlore.dev>
-References: <370176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plotnine: 0.14.4 -> 0.14.5
+Date: Thu, 02 Jan 2025 11:47:10 +0000
+Message-ID: <370192.c2567653475@nixpkgs.nixlore.dev>
+In-Reply-To: <370192@nixpkgs.nixlore.dev>
+References: <370192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370176#issuecomment-2567653441
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370192#issuecomment-2567653475
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking! While I agree that using `<complex>` would be better as a final goal, I think it would be better to have upstream review of such a big change. I will try to think if there are even less invasive alternatives than your solution.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370192`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist

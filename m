@@ -1,47 +1,31 @@
-From: "nigelgbanks" <nigelgbanks@users.noreply.github.com>
+From: "Nigel Banks" <nigel.g.banks@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove myself as maintainer of vadimcn.vscode-lldb
-Date: Thu, 02 Jan 2025 19:33:11 +0000
-Message-ID: <370342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove myself as maintainer of vadimcn.vscode-lldb
+Date: Thu, 02 Jan 2025 19:33:12 +0000
+Message-ID: <370342.patch.9991ac4ddfcb@nixpkgs.nixlore.dev>
+In-Reply-To: <370342@nixpkgs.nixlore.dev>
+References: <370342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370342/commits/9991ac4ddfcbdb55ad267345420d8b01b13ccda7
 X-GitHub-Login: nigelgbanks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed myself as a maintainer of `vadimcn.vscode-lldb` as I no longer use it, and don't have the spare capacity to work on it anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/vadimcn.vscode-lldb/default.nix   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370342
-base-commit: 10e1dc5bd5c9f9cbad9a5346c9ce9c4d96ea84d9
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+index 20b81c3c70cd..a4dec529aba6 100644
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+@@ -199,7 +199,7 @@ stdenv.mkDerivation {
+     description = "Native debugger extension for VSCode based on LLDB";
+     homepage = "https://github.com/vadimcn/vscode-lldb";
+     license = [ lib.licenses.mit ];
+-    maintainers = [ lib.maintainers.nigelgbanks ];
++    maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+ }

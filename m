@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nb: 7.15.0 -> 7.15.1
-Date: Thu, 02 Jan 2025 18:49:22 +0000
-Message-ID: <370332.patch.3ed899a4ebcc@nixpkgs.nixlore.dev>
-In-Reply-To: <370332@nixpkgs.nixlore.dev>
-References: <370332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] simplex-chat-desktop: 6.2.1 -> 6.2.3
+Date: Thu, 02 Jan 2025 18:49:39 +0000
+Message-ID: <370135.c2568217479@nixpkgs.nixlore.dev>
+In-Reply-To: <370135@nixpkgs.nixlore.dev>
+References: <370135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370332/commits/3ed899a4ebccfd4bce39643093555c28ff63963c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370135#issuecomment-2568217479
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nb/nb/package.nix b/pkgs/by-name/nb/nb/package.nix
-index aabac99ab728..cde39aad99bc 100644
---- a/pkgs/by-name/nb/nb/package.nix
-+++ b/pkgs/by-name/nb/nb/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nb";
--  version = "7.15.0";
-+  version = "7.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "xwmx";
-     repo = "nb";
-     rev = version;
--    hash = "sha256-dZl/WYmm+UTPYuvVf+7zvU7ms5x/cwnC56y+PIRx3Hc=";
-+    hash = "sha256-ep3EHqYz4xkTQSTSr0gnPqu8f04j2xAVbSpa1VUZJB4=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370135`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- simplex-chat-desktop
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

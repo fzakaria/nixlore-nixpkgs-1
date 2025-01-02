@@ -1,51 +1,91 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Improve `nerd-fonts` version handling
-Date: Thu, 02 Jan 2025 04:10:54 +0000
-Message-ID: <370117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.textual: 0.86.1 -> 1.0.0
+Date: Thu, 02 Jan 2025 04:12:02 +0000
+Message-ID: <370103.c2567269735@nixpkgs.nixlore.dev>
+In-Reply-To: <370103@nixpkgs.nixlore.dev>
+References: <370103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370117
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370103#issuecomment-2567269735
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a bit late to the party, but I just noticed #354543. This is a bit pedantic, but I think that this PR "went too far" in treating individual `nerdfont` fonts as separate packages. Also, this PR broke my (admittedly fairly niche) use case.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370103`
 
 ---
+### `x86_64-linux`
 
-Before this PR, `nerdfonts.version` used to refer to the revision of the `nerdfonts` repo, but now individual fonts are contained in their own derivations and `nerd-fonts.{font_name}.version` is now either the version of the original **UNPATCHED** font or `0-unstable-{release_date}` for fonts that don't have their own versions. I think, that this change isn't very good. I am not sure, if the version of the original unpatched font is even relevant in this case.
+  :x: 4 packages failed to build:
 
-AFAIK, the unpatched source fonts aren't updated all that frequently. As it currently stands, we are risking a situation where bumping the `releaseInfo.tag_name` version in nixpkgs is likely to produce a font with different glyphs/metadata despite having the same apparent "version" in the nix store.
+- harlequin
+- harlequin.dist
+- memray
+- memray.dist
 
-I think that it makes much more sense to track the release versions of the `nerdfonts` repo. At most, maybe the original font version could be included at the end. Additionally, I think that we should include a `nerdfonts-` prefix in the resulting derivation name, so that it could be more easily distinguished from non-patched fonts. So instead of `ubuntu-mono-0.80`, the full derivation name should be something along the lines of `nerdfonts-ubuntu-mono-3.3.0-0.80`.
+  :white_check_mark: 59 packages built:
 
-Also, I think there might be a similar problem with the license attribute. The code in `convert-license.nix` only takes into account the license of the original font, but the code in the `nerdfonts` repo itself is licensed under MIT. This doesn't seem to be currently represented in the `license` attribute.
-
----
-
-The official releases for `nerdfonts` don't currently include the helper scripts and metadata that is stored in `bin/scripts/lib` in the repository. I have a custom derivation that performs a sparse checkout of the correct revision of the GitHub repository in order to obtain those scripts (this is the "niche use case" I mentioned in the beginning).
-
-But now, since `nerd-fonts.{font_name}.version` is no longer a thing, getting the correct `nerdfonts` repository revision/tag in nix code is now quite inconvenient. Right now, I am doing
-```nix
-(lib.trivial.importJSON "${inputs.nixpkgs}/pkgs/data/fonts/nerd-fonts/manifests/release.json").tag_name
-```
-but I would strongly prefer it if you could expose the `tag_name` directly in the code (perhaps as a passthru attribute?).
-
-## Notify maintainers
-
-@rc-zb @doronbehar 
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/370117
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist

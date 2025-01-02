@@ -1,30 +1,37 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wallpaper-compat-hook: init
-Date: Thu, 02 Jan 2025 19:15:43 +0000
-Message-ID: <369862.rc1901185983@nixpkgs.nixlore.dev>
-In-Reply-To: <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
-References: <369862@nixpkgs.nixlore.dev> <369862.patch.e010d76621e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: init lib.stringsWithDeps.textClosureList
+Date: Thu, 02 Jan 2025 19:17:22 +0000
+Message-ID: <369776.rc1901187052@nixpkgs.nixlore.dev>
+In-Reply-To: <369776.patch.adbc2b154804@nixpkgs.nixlore.dev>
+References: <369776@nixpkgs.nixlore.dev> <369776.patch.adbc2b154804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369862#discussion_r1901185983
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369776#discussion_r1901187052
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh b/pkgs/by-name/wa/wallpaper-compat-hook/setup-hook.sh
-> @@ -0,0 +1,76 @@
+> diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
+> @@ -52,10 +52,101 @@ let
 > [...]
-> +        ln -s "$image_file" "$wallpapers_dir/$wallpaper_name-$image_no_ext/contents/images/$(identify -format "%wx%h" "$image_file").$image_ext"
-> +        added_wallpapers+=($(basename "$wallpapers_dir/$wallpaper_name-$image_no_ext"))
-> +        cat >> $wallpapers_dir/$wallpaper_name-$image_no_ext/metadata.desktop <<_EOF
-> +[Desktop Entry]
-> +Name=$image_no_ext
-> +X-KDE-PluginInfo-Name=$wallpaper_name-$image_no_ext
-> +_EOF
-> +        cat >> $wallpapers_dir/$wallpaper_name-$image_no_ext/metadata.json <<_EOF
+> +
+> +    `predefined` (attribute set)
+> +
+> +    : set of depstrings. (String or DepString)
+> +      A depstring is itself an attribute set with the following attributes:
+> +      - `deps` (list of strings)
+> +      - `text` (string)
+> +      A depstring can be a simple string if it has no dependencies.
 
-Same question.
+This is kinda contradictory, because a DepString is explained to be `String | { deps, text }`.
+
 ```suggestion
-        cat >> "$wallpapers_dir/$wallpaper_name-$image_no_ext/metadata.json" <<_EOF
+    : strings with annotated dependencies (strings or attribute set)
+      A value can be a simple string if it has no dependencies.
+      Otherwise, is can be an attribute set with the following attributes:
+      - `deps` (list of strings)
+      - `text` (Any)
 ```
+
+Note: the value can really be anything!

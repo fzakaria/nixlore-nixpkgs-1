@@ -1,29 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kivy: fix build
-Date: Thu, 02 Jan 2025 20:37:58 +0000
-Message-ID: <370346.c2568348834@nixpkgs.nixlore.dev>
-In-Reply-To: <370346@nixpkgs.nixlore.dev>
-References: <370346@nixpkgs.nixlore.dev>
+Subject: Re: Package request: starship-sf64
+Date: Thu, 02 Jan 2025 20:38:01 +0000
+Message-ID: <370290.c2568348885@nixpkgs.nixlore.dev>
+In-Reply-To: <370290@nixpkgs.nixlore.dev>
+References: <370290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370346#issuecomment-2568348834
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370290#issuecomment-2568348885
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Can we open an "extra packages" repo?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Of course you can; nobody stopping you.
 
-Command: `nixpkgs-review pr 370346`
+> Should this be maintained in a flake?
 
----
-### `aarch64-linux`
+I don't personally like flakes and therefore wouldn't myself but if you want it to, sure?
 
-  :white_check_mark: 4 packages built:
+> Couldn't we simply continue to allow software like this, considering there has still been zero legal backlash in over a decade?
 
-- nsz (python312Packages.nsz)
-- nsz.dist (python312Packages.nsz.dist)
-- python312Packages.kivy
-- python312Packages.kivy.dist
+The next decade will not be like the last one; we went from some niche unknown project to the largest general purpose software repository in the world.
+
+I'm personally not so comfortable taking unnecessary risks that could hose the entire project anymore. Even when I started contributing over 5 years ago I wouldn't have felt very comfortable with the idea, had I known about copyright what I know now.
+
+> . Maybe governance needs to be involved to make a final decision.
+
+Yes, now that we have an entity that even has the power to make such decisions, that sounds like a good plan.
+
+I'm just attempting to hold what I see as a potential great risk at bay until a proper decision is made on whether we should take that risk.

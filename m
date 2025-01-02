@@ -1,62 +1,38 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows/ofborg-pending.yml: delete
-Date: Thu, 02 Jan 2025 23:57:48 +0000
-Message-ID: <370427.patch.cd71442db81d@nixpkgs.nixlore.dev>
-In-Reply-To: <370427@nixpkgs.nixlore.dev>
-References: <370427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pay-respects: 0.4.18 -> 0.6.10
+Date: Thu, 02 Jan 2025 23:59:51 +0000
+Message-ID: <370422.c2568536258@nixpkgs.nixlore.dev>
+In-Reply-To: <370422@nixpkgs.nixlore.dev>
+References: <370422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370427/commits/cd71442db81d2fea8f1aaf2e70957a8fc1ad812e
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370422#issuecomment-2568536258
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg is dead for a few days, so this workflow is useless.
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/infrastructure-announcement-the-future-of-ofborg-your-help-needed/56025
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370422`
+
 ---
- .github/workflows/ofborg-pending.yml | 34 ----------------------------
- 1 file changed, 34 deletions(-)
- delete mode 100644 .github/workflows/ofborg-pending.yml
+### `x86_64-linux`
 
-diff --git a/.github/workflows/ofborg-pending.yml b/.github/workflows/ofborg-pending.yml
-deleted file mode 100644
-index 2eba88598d7f..000000000000
---- a/.github/workflows/ofborg-pending.yml
-+++ /dev/null
-@@ -1,34 +0,0 @@
--name: "Set pending OfBorg status"
--on:
--  pull_request_target:
--
--# Sets the ofborg-eval status to "pending" to signal that we are waiting for
--# OfBorg even if it is running late. The status will be overwritten by OfBorg
--# once it starts evaluation.
--
--# WARNING:
--# When extending this action, be aware that $GITHUB_TOKEN allows (restricted) write access to
--# the GitHub repository. This means that it should not evaluate user input in a
--# way that allows code injection.
--
--permissions:
--  contents: read
--
--jobs:
--  action:
--    name: set-ofborg-pending
--    if: github.repository_owner == 'NixOS'
--    permissions:
--      statuses: write
--    runs-on: ubuntu-latest
--    steps:
--    - name: "Set pending OfBorg status"
--      env:
--        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
--      run: |
--        curl \
--          -X POST \
--          -H "Accept: application/vnd.github.v3+json" \
--          -H "Authorization: Bearer $GITHUB_TOKEN" \
--          -d '{"context": "ofborg-eval", "state": "pending", "description": "Waiting for OfBorg..."}' \
--          "https://api.github.com/repos/NixOS/nixpkgs/commits/${{ github.event.pull_request.head.sha }}/statuses"
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pidginPackages.tdlib-purple
+
+  :white_check_mark: 9 packages built:
+
+- emacsPackages.telega
+- pay-respects
+- python312Packages.python-telegram
+- python312Packages.python-telegram.dist
+- python313Packages.python-telegram
+- python313Packages.python-telegram.dist
+- tdlib
+- tg
+- tg.dist

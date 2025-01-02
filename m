@@ -1,27 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
-Date: Thu, 02 Jan 2025 11:09:02 +0000
-Message-ID: <370184.rc1900767574@nixpkgs.nixlore.dev>
-In-Reply-To: <370184.patch.d7d59e137cdd@nixpkgs.nixlore.dev>
-References: <370184@nixpkgs.nixlore.dev> <370184.patch.d7d59e137cdd@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 11:09:44 +0000
+Message-ID: <370184.rc1900768162@nixpkgs.nixlore.dev>
+In-Reply-To: <370184.rc1900763089@nixpkgs.nixlore.dev>
+References: <370184@nixpkgs.nixlore.dev> <370184.rc1900763089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900767574
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900768162
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/by-name/br/breakpointHook/package.nix b/pkgs/by-name/br/breakpointHook/package.nix
+> @@ -1,6 +1,37 @@
 > [...]
-> +}
+> +  makeSetupHook,
+> +  procps,
+> +  util-linux,
+> +  writeShellScriptBin,
+> +}:
 > +
-> +# the build shell is needed to `source /build/env-vars``
-> +buildShell="$(getVar shell)"
-> +# the debug shell will be started as interactive shell after sourcing /build/env-vars
-> +debugShell="$(getVar debugShell)"
-> +# to drop the user into the working directory at the point of failure
-> +pwd="$(getVar PWD)"
+> +let
+> +  attach = writeShellScriptBin "attach" ''
 
-`/proc/$pid/cwd` is preferred here.
+I specifically chose not to use writeShellApplication.I did implement it using it before, but then ended up setting the PATH manually as writeShellApplication just prepends it, which doesn't prevent you from forgetting dependencies, which is the whole point IMO.
+Also, I disabled the shellcheck, because it significantly increases eval time as it pulls in the whole haskell toolchain.
+Depending on haskell would also make it annoying to use breakpointHook on staging.
+I'm happy to use `writeShellApplication` but I need to fix it first, so it supports a `pure` mode whre the PATH is fully overridden. Should I do this in this PR?

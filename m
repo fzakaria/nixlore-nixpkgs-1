@@ -1,15 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: starship-sf64
-Date: Thu, 02 Jan 2025 19:52:24 +0000
-Message-ID: <370290.c2568293226@nixpkgs.nixlore.dev>
-In-Reply-To: <370290@nixpkgs.nixlore.dev>
-References: <370290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.14.4 -> 0.14.5, fix update script, tweak
+Date: Thu, 02 Jan 2025 19:53:05 +0000
+Message-ID: <370340.r2528136783@nixpkgs.nixlore.dev>
+In-Reply-To: <370340@nixpkgs.nixlore.dev>
+References: <370340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370290#issuecomment-2568293226
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370340#pullrequestreview-2528136783
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A separate tracking issue would probably be best to discuss concerns with this type of software going forward. Maybe governance needs to be involved to make a final decision. I maintain two of these types of games in nixpkgs and have a pending PR. Concerns around this type of software need to be clearly defined and any in tree games that meet this criteria should be cataloged. If it's decided that no further PRs are to be accepted it's only fair for all of them to be removed.
+LGTM. Here too, everything can be in the update commit.

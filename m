@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12-pysaml2
-Date: Thu, 02 Jan 2025 16:49:16 +0000
-Message-ID: <370253.closed.1735836556@nixpkgs.nixlore.dev>
-In-Reply-To: <370253@nixpkgs.nixlore.dev>
-References: <370253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsg: fix cross build
+Date: Thu, 02 Jan 2025 16:49:53 +0000
+Message-ID: <370296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370253
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370296
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Incidentally also fixes regular `strictDeps = true` builds, ref. #178468
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370296
+base-commit: 039cbd8e93eb3da38ed5d032aadc4525582d1df8

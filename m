@@ -1,40 +1,45 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] lvtk: install includes in regular location
-Date: Thu, 02 Jan 2025 14:38:41 +0000
-Message-ID: <370256.patch.ec1af801cb24@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] fcitx5-mcbopomofo: fix strictDeps build
+Date: Thu, 02 Jan 2025 14:38:42 +0000
+Message-ID: <370256.patch.943657de1c36@nixpkgs.nixlore.dev>
 In-Reply-To: <370256@nixpkgs.nixlore.dev>
 References: <370256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256/commits/ec1af801cb24f2d207f08ae794a08830ab26ecb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256/commits/943657de1c36d8a24932ff0b64a6980d8f6358f0
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ttl2c (next commit) looks for them there.
 ---
- pkgs/by-name/lv/lvtk/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lv/lvtk/package.nix b/pkgs/by-name/lv/lvtk/package.nix
-index fc5dacaba82d..7e0b9f8ff379 100644
---- a/pkgs/by-name/lv/lvtk/package.nix
-+++ b/pkgs/by-name/lv/lvtk/package.nix
-@@ -37,11 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
-     pugl
+diff --git a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
+index 698329d15ec2..e5b499f20f8a 100644
+--- a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
++++ b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
+@@ -28,16 +28,19 @@ stdenv.mkDerivation rec {
+     cmake
+     extra-cmake-modules
+     gettext
+-    json_c
+-    icu
+-    fmt
+     gtest
    ];
  
-+  postInstall = ''
-+    mv $out/include/lvtk-3.0/lvtk $out/include/
-+    rmdir $out/include/lvtk-3.0/
-+  '';
-+
-   enableParallelBuilding = true;
+   buildInputs = [
+     fcitx5
++    fmt
++    gtest
++    icu
++    json_c
+   ];
  
-   meta = {
-     description = "Set C++ wrappers around the LV2 C API";
--    mainProgram = "ttl2c";
-     homepage = "https://lvtk.org/";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ bot-wxt1221 ];
++  strictDeps = true;
++
+   cmakeFlags = [
+     "-DCMAKE_BUILD_TYPE=Release"
+   ];

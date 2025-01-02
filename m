@@ -1,15 +1,15 @@
-From: "nickgerace" <nickgerace@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_buck2_2024-10-15_=E2=86=92_2025-01-02?=
-Date: Thu, 02 Jan 2025 23:03:56 +0000
-Message-ID: <370366.c2568499578@nixpkgs.nixlore.dev>
-In-Reply-To: <370366@nixpkgs.nixlore.dev>
-References: <370366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gale: fix build, 1.1.4 -> 1.2.2
+Date: Thu, 02 Jan 2025 23:07:00 +0000
+Message-ID: <370405.c2568501859@nixpkgs.nixlore.dev>
+In-Reply-To: <370405@nixpkgs.nixlore.dev>
+References: <370405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370366#issuecomment-2568499578
-X-GitHub-Login: nickgerace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370405#issuecomment-2568501859
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I think your link goes back to this issue. Looks like this is the PR link: https://github.com/NixOS/nixpkgs/pull/370393
+This works fine for me. None of the images want to load and the side bar is supposed to have icons displayed, but this isn't a regression, as the old version also did this.

@@ -1,27 +1,17 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
-Date: Thu, 02 Jan 2025 12:46:16 +0000
-Message-ID: <370184.rc1900844137@nixpkgs.nixlore.dev>
-In-Reply-To: <370184.rc1900773284@nixpkgs.nixlore.dev>
-References: <370184@nixpkgs.nixlore.dev> <370184.rc1900773284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.marimo: 0.10.5 -> 0.10.9
+Date: Thu, 02 Jan 2025 12:47:02 +0000
+Message-ID: <370172.r2527514969@nixpkgs.nixlore.dev>
+In-Reply-To: <370172@nixpkgs.nixlore.dev>
+References: <370172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1900844137
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370172#pullrequestreview-2527514969
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
-> @@ -0,0 +1,28 @@
-> [...]
-> +buildShell="$(getVar shell)"
-> +# the debug shell will be started as interactive shell after sourcing /build/env-vars
-> +debugShell="$(getVar debugShell)"
-> +# to drop the user into the working directory at the point of failure
-> +pwd="$(getVar PWD)"
-> +
-> +# enter the namespace of the failed build
-> +exec nsenter --mount --target "$pid" "$buildShell" -c \
+Approved.
 
-Potentially there are shells that don't support the `export` syntax? like some python based stuff.
+Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>

@@ -1,27 +1,23 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
-Date: Thu, 02 Jan 2025 21:05:06 +0000
-Message-ID: <370162.rc1901259476@nixpkgs.nixlore.dev>
-In-Reply-To: <370162.rc1901001677@nixpkgs.nixlore.dev>
-References: <370162@nixpkgs.nixlore.dev> <370162.rc1901001677@nixpkgs.nixlore.dev>
+Subject: Re: stdenv.mkDerivation: patches with renames fail to apply
+Date: Thu, 02 Jan 2025 21:05:08 +0000
+Message-ID: <370363.c2568376736@nixpkgs.nixlore.dev>
+In-Reply-To: <370363@nixpkgs.nixlore.dev>
+References: <370363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#discussion_r1901259476
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370363#issuecomment-2568376736
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hc/hcp/package.nix b/pkgs/by-name/hc/hcp/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-/Nf180odZB5X3Fj4cfz0TdYEfGKtkkh4qI9eRfz+meQ=";
-> +
-> +  preCheck = ''
-> +    export HOME=$TMPDIR
-> +  '';
-> +
+> You need to update the hashes when you change fetcher.
 
-Basically you can either replace stuff with `substituteInPlace` on postPatch or make a patch file and add to the patches list. It will be applied automatically. There are plenty of examples in nixpkgs.
+I have.
+
+unrelated but I also edited the original post to add installPhase, etc. it was previously a broken derivation.
+
+> (I’m not 100% sure that patch(1) can handle renames, though, but I think it can?)
+
+I haven't tried it with `patch` command, I was thinking git apply uses it under the hood. idk

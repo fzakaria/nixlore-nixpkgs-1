@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.databricks-sdk: 0.38.0 -> 0.40.0
-Date: Thu, 02 Jan 2025 23:50:01 +0000
-Message-ID: <370424.closed.1735861801@nixpkgs.nixlore.dev>
-In-Reply-To: <370424@nixpkgs.nixlore.dev>
-References: <370424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.41 -> 1.8.42
+Date: Thu, 02 Jan 2025 23:51:46 +0000
+Message-ID: <370338.c2568531427@nixpkgs.nixlore.dev>
+In-Reply-To: <370338@nixpkgs.nixlore.dev>
+References: <370338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370424
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370338#issuecomment-2568531427
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

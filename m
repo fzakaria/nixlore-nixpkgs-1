@@ -1,27 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
-Date: Thu, 02 Jan 2025 15:02:36 +0000
-Message-ID: <370254.rc1900965633@nixpkgs.nixlore.dev>
-In-Reply-To: <370254.patch.8f77c09b2d31@nixpkgs.nixlore.dev>
-References: <370254@nixpkgs.nixlore.dev> <370254.patch.8f77c09b2d31@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] Kernel updates for 2025-01-02
+Date: Thu, 02 Jan 2025 15:02:55 +0000
+Message-ID: <370266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900965633
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax-triton/default.nix b/pkgs/development/python-modules/jax-triton/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  # require CUDA supported jax
-> +  dontUsePythonImportsCheck = !cudaSupport;
-> +
-> +  pythonImportsCheck = [ "jax_triton" ];
-> +
-> +  # require GPU access
-> +  doCheck = false;
-> +
+Bot-based backport to `release-24.11`, triggered by a label in #370246.
 
-`passthru.updateScript = gitUpdater { rev-prefix = "v"; };`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370266
+base-commit: 4e592df3734015fb607e5bd466a1e1b1483fb693

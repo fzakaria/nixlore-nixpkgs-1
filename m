@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: doc: doesn't include `nixdoc` for functions under `pkgs/`
-Date: Thu, 02 Jan 2025 20:37:51 +0000
-Message-ID: <369483.c2568348708@nixpkgs.nixlore.dev>
-In-Reply-To: <369483@nixpkgs.nixlore.dev>
-References: <369483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pydevccu: 0.1.8 -> 0.1.9, python312Packages.hahomematic: 2024.12.5 -> 2024.12.13
+Date: Thu, 02 Jan 2025 20:50:59 +0000
+Message-ID: <369501.closed.1735851059@nixpkgs.nixlore.dev>
+In-Reply-To: <369501@nixpkgs.nixlore.dev>
+References: <369501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369483#issuecomment-2568348708
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because currently those comments are not doc comments in the sense of [RFC 145](https://github.com/NixOS/rfcs/pull/145). Adding a second `*` would fix that, and IIRC pointing `nixdoc` to the right files.
+Closed without merging.

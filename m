@@ -1,15 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/auto-cpufreq: init vm test
-Date: Thu, 02 Jan 2025 10:06:45 +0000
-Message-ID: <350507.merged.1735812405@nixpkgs.nixlore.dev>
-In-Reply-To: <350507@nixpkgs.nixlore.dev>
-References: <350507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.4.3 -> 1.6.1
+Date: Thu, 02 Jan 2025 11:33:44 +0000
+Message-ID: <350488.r2527422423@nixpkgs.nixlore.dev>
+In-Reply-To: <350488@nixpkgs.nixlore.dev>
+References: <350488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350507
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350488#pullrequestreview-2527422423
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32f769411560986ff791486bda43de2983830b31.
+Approved.
+
+Didn't check the runtime, but the tests pass, the diff looks good, not sure why the draft status
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

@@ -1,37 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacevim: 2.3.0 -> 2.4.0
-Date: Thu, 02 Jan 2025 06:37:30 +0000
-Message-ID: <370142.patch.8a5e208a0f15@nixpkgs.nixlore.dev>
-In-Reply-To: <370142@nixpkgs.nixlore.dev>
-References: <370142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckan: Install desktop file and icons
+Date: Thu, 02 Jan 2025 06:45:46 +0000
+Message-ID: <370141.c2567341608@nixpkgs.nixlore.dev>
+In-Reply-To: <370141@nixpkgs.nixlore.dev>
+References: <370141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370142/commits/8a5e208a0f15f555f37e0b471a90feba5d33ed1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370141#issuecomment-2567341608
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacevim/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spacevim/package.nix b/pkgs/by-name/sp/spacevim/package.nix
-index 82268cc69616..104e30e50d1c 100644
---- a/pkgs/by-name/sp/spacevim/package.nix
-+++ b/pkgs/by-name/sp/spacevim/package.nix
-@@ -23,12 +23,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "spacevim";
--  version = "2.3.0";
-+  version = "2.4.0";
-   src = fetchFromGitHub {
-     owner = "SpaceVim";
-     repo = "SpaceVim";
-     rev = "v${version}";
--    hash = "sha256-MHsAA0x/rfwRupe8aW1JVKGiYkySAX0AhOkBuScpn7I=";
-+    hash = "sha256-qiNadhQJjU9RY14X8+pd4Ul+NLoNqbxuh3Kenw1dHDc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370141`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ckan

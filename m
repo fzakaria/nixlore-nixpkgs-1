@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildGraalvm: fix build on x86_64-darwin
-Date: Thu, 02 Jan 2025 22:33:30 +0000
-Message-ID: <370386.c2568463485@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 22:33:59 +0000
+Message-ID: <370386.c2568463899@nixpkgs.nixlore.dev>
 In-Reply-To: <370386@nixpkgs.nixlore.dev>
 References: <370386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370386#issuecomment-2568463485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370386#issuecomment-2568463899
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 370386`
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
 
   :fast_forward: 3 packages marked as broken and skipped:
 
@@ -27,7 +27,11 @@ Command: `nixpkgs-review pr 370386`
 - dbqn-native
 - obb
 
-  :white_check_mark: 15 packages built:
+  :x: 1 package failed to build:
+
+- scala-update
+
+  :white_check_mark: 14 packages built:
 
 - babashka
 - babashka-unwrapped
@@ -40,7 +44,6 @@ Command: `nixpkgs-review pr 370386`
 - graalvm-ce
 - jet
 - neil
-- scala-update
 - vscode-extensions.betterthantomorrow.calva
 - yamlscript
 - zprint

@@ -1,73 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astal: init at 0-unstable-2025-01-12
-Date: Thu, 02 Jan 2025 11:20:02 +0000
-Message-ID: <368338.c2567621548@nixpkgs.nixlore.dev>
-In-Reply-To: <368338@nixpkgs.nixlore.dev>
-References: <368338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: build from source
+Date: Thu, 02 Jan 2025 11:26:04 +0000
+Message-ID: <368138.c2567628771@nixpkgs.nixlore.dev>
+In-Reply-To: <368138@nixpkgs.nixlore.dev>
+References: <368138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368338#issuecomment-2567621548
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368138#issuecomment-2567628771
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368338`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- astal.cava
-- astal.tray
-
-  :white_check_mark: 16 packages built:
-
-- astal.apps
-- astal.astal3
-- astal.astal4
-- astal.auth
-- astal.battery
-- astal.bluetooth
-- astal.gjs
-- astal.greet
-- astal.hyprland
-- astal.io
-- astal.mpris
-- astal.network
-- astal.notifd
-- astal.powerprofiles
-- astal.river
-- astal.wireplumber
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- astal.cava
-- astal.tray
-
-  :white_check_mark: 16 packages built:
-
-- astal.apps
-- astal.astal3
-- astal.astal4
-- astal.auth
-- astal.battery
-- astal.bluetooth
-- astal.gjs
-- astal.greet
-- astal.hyprland
-- astal.io
-- astal.mpris
-- astal.network
-- astal.notifd
-- astal.powerprofiles
-- astal.river
-- astal.wireplumber
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5037

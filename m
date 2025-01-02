@@ -1,86 +1,47 @@
-From: "agj" <agj@users.noreply.github.com>
+From: "TotalTaxAmount" <TotalTaxAmount@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: elmPackages.elm-format
-Date: Thu, 02 Jan 2025 01:01:08 +0000
-Message-ID: <370084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] high-tide: init at 0.1.0
+Date: Thu, 02 Jan 2025 01:06:10 +0000
+Message-ID: <370085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370084
-X-GitHub-Login: agj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370085
+X-GitHub-Login: TotalTaxAmount
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+closes: #369825
 
-Steps to reproduce the behavior:
+## Things done
 
-1. Run `nix run 'github:nixos/nixpkgs/nixpkgs-unstable#elmPackages.elm-format'`
-
-## Build log
-
-Build Log
-```
-error: builder for '/nix/store/8ra6hqkkjmi2c10zblh9rxynnssfqril-ghc-9.2.8.drv' failed with exit code 2;
-       last 25 log lines:
-       >           |                                      ^
-       >           |                                       void
-       >     |
-       > 498 | EXTERN_INLINE void write_barrier     () {} /* nothing */
-       >     |                                      ^
-       >
-       > includes/stg/SMP.h:499:38: error:
-       >      warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
-       >       499 | EXTERN_INLINE void store_load_barrier() {} /* nothing */
-       >           |                                      ^
-       >           |                                       void
-       >     |
-       > 499 | EXTERN_INLINE void store_load_barrier() {} /* nothing */
-       >     |                                      ^
-       >
-       > includes/stg/SMP.h:500:38: error:
-       >      warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
-       >       500 | EXTERN_INLINE void load_load_barrier () {} /* nothing */
-       >           |                                      ^
-       >           |                                       void
-       >     |
-       > 500 | EXTERN_INLINE void load_load_barrier () {} /* nothing */
-       >     |                                      ^
-       > 3 warnings generated.
-       > make: *** [Makefile:128: all] Error 2
-       For full logs, run 'nix log /nix/store/8ra6hqkkjmi2c10zblh9rxynnssfqril-ghc-9.2.8.drv'.
-error: 1 dependencies of derivation '/nix/store/aifsaswcd83wbxr4rqkf7b7qh8qx1vzq-elm-format-0.8.7.drv' failed to build
-```
-[Here's a gist with the full 7000+ lines log.](https://gist.github.com/agj/096ed6c6c10ddad7b49babf3f09de360)
-
-## Additional context
-
-Nothing in particular.
-
-## Metadata
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 12.7.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.24.11`
- - channels(Ale): `"nixpkgs"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/4amrsybzwd75s8b2d2znma9zpj48npsz-source`
-
-## Notify maintainers
-
-@avh4 @turboMaCk
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370084
+GitHub: https://github.com/NixOS/nixpkgs/pull/370085
+base-commit: c72979d5e34ffdf442eb98b3e82a518fb62e12dd

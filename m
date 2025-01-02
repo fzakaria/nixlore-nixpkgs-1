@@ -1,26 +1,20 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.copilot: bump and fix
-Date: Thu, 02 Jan 2025 19:27:51 +0000
-Message-ID: <370235.rc1901194397@nixpkgs.nixlore.dev>
-In-Reply-To: <370235.rc1901114159@nixpkgs.nixlore.dev>
-References: <370235@nixpkgs.nixlore.dev> <370235.rc1901114159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] kubernetes: kubelet.extraConfig should be `attrsOf json.type`
+Date: Thu, 02 Jan 2025 19:28:59 +0000
+Message-ID: <370341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235#discussion_r1901194397
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot/package.nix
-> @@ -9,6 +9,20 @@
->    melpaBuild,
->    copilot-node-server,
->  }:
-> +let
-> +  # The Emacs package isn't compatible with the latest
-> +  # copilot-node-server so we have to set a specific revision
-> +  # https://github.com/copilot-emacs/copilot.el/issues/344
-> +  specific-copilot-node-server = copilot-node-server.overrideAttrs (old: rec {
+Bot-based backport to `release-24.11`, triggered by a label in #366592.
 
-The word "specific" was bothering me as well but I couldn't find a good replacement. Thank you
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370341
+base-commit: ed50376b5ed4ebc23e49266d2a353b44c355a3cb

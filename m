@@ -1,23 +1,22 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tcl-8_5: fix build
-Date: Thu, 02 Jan 2025 16:41:04 +0000
-Message-ID: <369404.rc1901059714@nixpkgs.nixlore.dev>
-In-Reply-To: <369404.patch.1ad0b5e4b56d@nixpkgs.nixlore.dev>
-References: <369404@nixpkgs.nixlore.dev> <369404.patch.1ad0b5e4b56d@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 16:57:43 +0000
+Message-ID: <369404.c2568081888@nixpkgs.nixlore.dev>
+In-Reply-To: <369404@nixpkgs.nixlore.dev>
+References: <369404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369404#discussion_r1901059714
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369404#issuecomment-2568081888
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-> @@ -61,6 +61,8 @@ let
->          "--enable-man-symlinks"
->          # Don't install tzdata because NixOS already has a more up-to-date copy.
->          "--with-tzdata=no"
-> +        # configure check broke due to GCC 14
-> +        "ac_cv_header_stdc=yes"
-
-`lib.versionOlder version "9.0"` applies it also to 8.6, use `lib.versionOlder version "8.6"` instead
+The PR's base branch is set to master, but 538 commits from the staging branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the staging branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 25d0c5fd08e9f41e32442a3eaa6175ed330d60cc e7344062a548594feadbccc661322ed5d079ed92
+  git push --force-with-lease
+  ```

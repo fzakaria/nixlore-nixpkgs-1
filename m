@@ -1,45 +1,117 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkgs/readeck + nixos/readeck: init
-Date: Thu, 02 Jan 2025 20:12:16 +0000
-Message-ID: <370354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] readeck: init at 0.17.1
+Date: Thu, 02 Jan 2025 20:12:17 +0000
+Message-ID: <370354.patch.452d86c88eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <370354@nixpkgs.nixlore.dev>
+References: <370354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370354/commits/452d86c88eaf4737cf68d373cc35e0f7836c8556
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/readeck/package.nix | 92 +++++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/re/readeck/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370354
-base-commit: 66aa98b29099c636622a9d9c18370f13701716f6
+diff --git a/pkgs/by-name/re/readeck/package.nix b/pkgs/by-name/re/readeck/package.nix
+new file mode 100644
+index 000000000000..8c3e857450ff
+--- /dev/null
++++ b/pkgs/by-name/re/readeck/package.nix
+@@ -0,0 +1,92 @@
++{
++  fetchFromGitea,
++  fetchNpmDeps,
++  buildGoModule,
++  nodejs,
++  npmHooks,
++  lib,
++}:
++
++let
++  
++  file-compose = buildGoModule {
++    pname = "file-compose";
++    version = "unstable-2023-10-21";
++
++    src = fetchFromGitea {
++      domain = "codeberg.org";
++      owner = "readeck";
++      repo = "file-compose";
++      rev = "afa938655d412556a0db74b202f9bcc1c40d8579";
++      hash = "sha256-rMANRqUQRQ8ahlxuH1sWjlGpNvbReBOXIkmBim/wU2o=";
++    };
++
++    vendorHash = "sha256-Qwixx3Evbf+53OFeS3Zr7QCkRMfgqc9hUA4eqEBaY0c=";
++  };
++in
++
++buildGoModule rec {
++  pname = "readeck";
++  version = "0.17.1";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "readeck";
++    repo = "readeck";
++    tag = version;
++    hash = "sha256-+GgjR1mxD93bFNaLeDuEefPlQEV9jNgFIo8jTAxphyo=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++
++  npmRoot = "web";
++
++  NODE_PATH = "$npmDeps";
++
++  preBuild = ''
++    make web-build
++    ${file-compose}/bin/file-compose -format json docs/api/api.yaml docs/assets/api.json
++    go run ./tools/docs docs/src docs/assets
++  '';
++
++  tags = [
++    "netgo"
++    "osusergo"
++    "sqlite_omit_load_extension"
++    "sqlite_foreign_keys"
++    "sqlite_json1"
++    "sqlite_fts5"
++    "sqlite_secure_delete"
++  ];
++
++  ldflags = [
++    "-X"
++    "codeberg.org/readeck/readeck/configs.version=${version}"
++  ];
++  overrideModAttrs = oldAttrs: {
++    # Do not add `npmConfigHook` to `goModules`
++    nativeBuildInputs = lib.remove npmHooks.npmConfigHook oldAttrs.nativeBuildInputs;
++    # Do not run `preBuild` when building `goModules`
++    preBuild = null;
++  };
++
++  npmDeps = fetchNpmDeps {
++    src = "${src}/web";
++    hash = "sha256-7fRSkXKAMEC7rFmSF50DM66SVhV68g93PMBjrtkd9/E=";
++  };
++
++  vendorHash = "sha256-O/ZrpT6wTtPwBDUCAmR0XHRgQmd46/MPvWNE0EvD3bg=";
++
++  meta = {
++    description = "Web application that lets you save the readable content of web pages you want to keep forever.";
++    mainProgram = "readeck";
++    homepage = "https://readeck.org/";
++    changelog = "https://github.com/readeck/readeck/releases/tag/${version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ julienmalka ];
++  };
++
++}

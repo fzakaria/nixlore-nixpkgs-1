@@ -1,39 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.localtuya: init at 2024.12.1
-Date: Thu, 02 Jan 2025 17:04:44 +0000
-Message-ID: <369945.r2527918621@nixpkgs.nixlore.dev>
-In-Reply-To: <369945@nixpkgs.nixlore.dev>
-References: <369945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] PyKMS maintenance: unstable-2021-01-25 -> 0-unstable-2024-07-06
+Date: Thu, 02 Jan 2025 17:16:00 +0000
+Message-ID: <369724.merged.1735838160@nixpkgs.nixlore.dev>
+In-Reply-To: <369724@nixpkgs.nixlore.dev>
+References: <369724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369945#pullrequestreview-2527918621
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369724
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> For what its worth, i removed the rospogrigio instance from HA (ignoring the fact it was in use), added the xZetsubou as a custom repo and installed the xZetsubou instance. restarted HA and all my lights are still working without reprovisioning anything.
-
-Switch worked with no issue for my air humidifier. That's great since you need a dev API service to be able to readd your devices which expires after 6 months.
-
-Overlay i used:
-```nix
-home-assistant-custom-components = super.home-assistant-custom-components // {
-  localtuya = super.callPackage (import "${
-      super.fetchFromGitHub {
-        owner = "NixOS";
-        repo = "nixpkgs";
-        rev = "a34e0f92f7f721886eb1b310c28aa94ce087a664";
-        sha256 = "sha256-u1GsB51kBXZy747OkM9iet4MzbpHmKVxynkBSb2FLXo=";
-      }
-    }/pkgs/servers/home-assistant/custom-components/hass-localtuya/package.nix") { };
-};
-```
-
----
-
-**Side note**: Put the file in the same location `pkgs/servers/home-assistant/custom-components/localtuya/package.nix` so the old integration get's replaced and no input form user has to be made since it just works with the maintained version.
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Merged into master as 92242097202b12f1224481f5d71ec6348eb34843.

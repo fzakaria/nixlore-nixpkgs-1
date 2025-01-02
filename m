@@ -1,47 +1,92 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "NullCube" <nullcub3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ckan: Install desktop file and icons
-Date: Thu, 02 Jan 2025 06:35:57 +0000
-Message-ID: <370141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ckan: Install desktop file and icons
+Date: Thu, 02 Jan 2025 06:35:58 +0000
+Message-ID: <370141.patch.ba58e46cc70c@nixpkgs.nixlore.dev>
+In-Reply-To: <370141@nixpkgs.nixlore.dev>
+References: <370141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370141/commits/ba58e46cc70cdaf6b046df1f2d20fc47f6698b49
 X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the CKAN package to include a desktop file that follows the one available in the CKAN repo, as well as to install the icons available in the CKAN repo.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ck/ckan/package.nix | 41 +++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370141
-base-commit: c0d71ad01729bf1acca3200ab418301ff2f9ee81
+diff --git a/pkgs/by-name/ck/ckan/package.nix b/pkgs/by-name/ck/ckan/package.nix
+index ba33a6737582..d7e846f579a6 100644
+--- a/pkgs/by-name/ck/ckan/package.nix
++++ b/pkgs/by-name/ck/ckan/package.nix
+@@ -6,6 +6,9 @@
+   mono,
+   gtk2,
+   curl,
++  imagemagick,
++  copyDesktopItems,
++  makeDesktopItem,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,9 +20,19 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-SK2eKdH/bm+W+qU8XUHRD9uffmfp5bR4dBvBEUKCm8E=";
+   };
+ 
++  icon = fetchurl {
++    url = "https://raw.githubusercontent.com/KSP-CKAN/CKAN/450e2f960e1a3fee4ab7cf74ad56bddc5296fc7e/assets/ckan-256.png";
++    hash = "sha256-BJvuOz8NWmzpYzzhveeq6rcuqXIxQqxtBIcRvobx+TY=";
++  };
++
+   dontUnpack = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    copyDesktopItems
++    imagemagick
++    makeWrapper
++  ];
++
+   buildInputs = [ mono ];
+ 
+   libraries = lib.makeLibraryPath [
+@@ -30,12 +43,38 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
++    runHook preInstall
++    for size in 16 24 48 64 96 128 256; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      magick -background none ${icon} -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
++    done
+     install -m 644 -D $src $out/bin/ckan.exe
+     makeWrapper ${mono}/bin/mono $out/bin/ckan \
+       --add-flags $out/bin/ckan.exe \
+       --set LD_LIBRARY_PATH $libraries
++    runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "ckan";
++      comment = "The Comprehensive Kerbal Archive Network Client";
++      desktopName = "CKAN";
++      categories = [
++        "Game"
++        "PackageManager"
++      ];
++      exec = "ckan";
++      icon = "ckan";
++      keywords = [
++        "Kerbal Space Program"
++        "KSP"
++        "Mod"
++      ];
++      extraConfig.X-GNOME-SingleWindow = "true";
++    })
++  ];
++
+   meta = with lib; {
+     description = "Mod manager for Kerbal Space Program";
+     mainProgram = "ckan";

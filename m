@@ -1,19 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.torch: mark as broken on x86_64-darwin
-Date: Thu, 02 Jan 2025 17:33:58 +0000
-Message-ID: <370299.c2568128288@nixpkgs.nixlore.dev>
-In-Reply-To: <370299@nixpkgs.nixlore.dev>
-References: <370299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmrig: move to pkgs/by-name, use new apple sdk pattern
+Date: Thu, 02 Jan 2025 17:34:38 +0000
+Message-ID: <370297.c2568129050@nixpkgs.nixlore.dev>
+In-Reply-To: <370297@nixpkgs.nixlore.dev>
+References: <370297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370299#issuecomment-2568128288
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370297#issuecomment-2568129050
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Fine by me, but the error looks like it just needs another `-Wno-error`:
-> 
-> Is it me or the specific `-Wno-error` to add is unclear ?
+## `nixpkgs-review` result
 
-I think it's `-Wno-error=vla-cxx-extension` to keep the warning but not treat it as an error, and `-Wno-vla-cxx-extension` to disable the warning
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370297`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- xmrig
+- xmrig-mo
+- xmrig-proxy

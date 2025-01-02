@@ -1,30 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chntpw: patch to build with gcc14
-Date: Thu, 02 Jan 2025 20:02:51 +0000
-Message-ID: <370154.c2568304785@nixpkgs.nixlore.dev>
-In-Reply-To: <370154@nixpkgs.nixlore.dev>
-References: <370154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove myself as maintainer of vadimcn.vscode-lldb
+Date: Thu, 02 Jan 2025 20:03:01 +0000
+Message-ID: <370342.merged.1735848181@nixpkgs.nixlore.dev>
+In-Reply-To: <370342@nixpkgs.nixlore.dev>
+References: <370342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370154#issuecomment-2568304785
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370342
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370154`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- chntpw
-
-  :white_check_mark: 1 package built:
-
-- templ
+Merged into master as a4c6e4d715f9da7cc66c75ff224c681f841dcd8f.

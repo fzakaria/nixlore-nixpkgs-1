@@ -1,13 +1,13 @@
-From: "b-m-f" <b-m-f@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/jupyter: migrate service to jupyter 7 setup
-Date: Thu, 02 Jan 2025 18:40:37 +0000
-Message-ID: <367106.rc1901160857@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 18:46:28 +0000
+Message-ID: <367106.rc1901165006@nixpkgs.nixlore.dev>
 In-Reply-To: <367106.rc1897407225@nixpkgs.nixlore.dev>
 References: <367106@nixpkgs.nixlore.dev> <367106.rc1897407225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1901160857
-X-GitHub-Login: b-m-f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1901165006
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,10 @@ Content-Transfer-Encoding: 8bit
 > -  notebookConfig = pkgs.writeText "jupyter_config.py" ''
 > -    ${cfg.notebookConfig}
 
-Ah, I see it now, thanks.
+I'd preserve the original order. 
 
-I’ll add it back in.
-What’s your opinion on order?
+> Can you think of a good way to get this done in Nix?
 
-Should the notebook config come after, or before the password? 
-I couldn’t find how the jupyter project handles options that are defined multiple times in the jupyter docs.
+There's not any direct approach to this AFAIK.
 
-Can you think of a good way to get this done in Nix? 
-This being an assurance, that **cfg.password** does not get overwritten by an option in **cfg.notebookConfig**.
+We can simply ask the users to not set their passwords through `notebookConfig` suboption and instead use the `password` suboption, just add a line to that option's description.

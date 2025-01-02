@@ -1,49 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.cle: 9.2.134 -> 9.2.135
-Date: Thu, 02 Jan 2025 15:16:58 +0000
-Message-ID: <370271.patch.43a7804c1955@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python311Packages.angr: 9.2.134 -> 9.2.135
+Date: Thu, 02 Jan 2025 15:16:59 +0000
+Message-ID: <370271.patch.a2f3aabf5743@nixpkgs.nixlore.dev>
 In-Reply-To: <370271@nixpkgs.nixlore.dev>
 References: <370271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370271/commits/43a7804c195504dba67a4c026c2eccee05329a17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370271/commits/a2f3aabf57430baa980a4e02466ab8f0374a1159
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.134...v9.2.135
+Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.134...v9.2.135
 ---
- pkgs/development/python-modules/cle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/angr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 77ad1bd24587..c3a42ba67925 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index d24131f42230..01165f93e3ea 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -36,7 +36,7 @@
  
- let
-   # The binaries are following the argr projects release cycle
+ buildPythonPackage rec {
+   pname = "angr";
 -  version = "9.2.134";
 +  version = "9.2.135";
+   pyproject = true;
  
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
+   disabled = pythonOlder "3.11";
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "binaries";
+     repo = "angr";
      rev = "refs/tags/v${version}";
--    hash = "sha256-2C4vA8lRLLcfwqGoQ3dqV1kGGtlKx2sgSOKy1QqsEVY=";
-+    hash = "sha256-HgTy5yxZ+z7NTog5NGM+cLl0stVdKMkh5KOr5laDtAg=";
-   };
- in
- buildPythonPackage rec {
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "cle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0txid9qiNMEBemSphwok5Gkk3NJvzWSIlvrqFnre5TA=";
-+    hash = "sha256-v6FjxdyELtoMIDqiRco1s9bebfikW5YK/+J6BNNrGGA=";
+-    hash = "sha256-wBneJJ+kR99hNHf0Ki1U6CS9pru60wiwIGV26JC8lWU=";
++    hash = "sha256-jxCcftc9sVuEp7VoUTNiGGhLR9HBYmjQqHBn/UXIlNY=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

@@ -1,26 +1,26 @@
 From: "Sam Connelly" <myclevorname@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libticonv: 1.1.5 -> 1.1.6
-Date: Thu, 02 Jan 2025 23:20:18 +0000
-Message-ID: <370419.patch.b3e05e3239d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libticalcs2: 1.1.9 -> 1.1.10
+Date: Thu, 02 Jan 2025 23:20:19 +0000
+Message-ID: <370419.patch.86885bd51275@nixpkgs.nixlore.dev>
 In-Reply-To: <370419@nixpkgs.nixlore.dev>
 References: <370419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370419/commits/b3e05e3239d06b0821bff3b9b2d2fd10ab64253b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370419/commits/86885bd51275cff439bcf8d2936c493bbca302da
 X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libticonv/package.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../libraries/libticalcs2/default.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/li/libticonv/package.nix b/pkgs/by-name/li/libticonv/package.nix
-index 5ef5348b7947..c7d964198019 100644
---- a/pkgs/by-name/li/libticonv/package.nix
-+++ b/pkgs/by-name/li/libticonv/package.nix
-@@ -1,20 +1,25 @@
+diff --git a/pkgs/development/libraries/libticalcs2/default.nix b/pkgs/development/libraries/libticalcs2/default.nix
+index 0fae58094f4a..c49ec0a43c97 100644
+--- a/pkgs/development/libraries/libticalcs2/default.nix
++++ b/pkgs/development/libraries/libticalcs2/default.nix
+@@ -1,7 +1,7 @@
  {
    stdenv,
    lib,
@@ -29,17 +29,18 @@ index 5ef5348b7947..c7d964198019 100644
    pkg-config,
    autoreconfHook,
    glib,
+@@ -14,14 +14,18 @@
+   libobjc,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libticonv";
--  version = "1.1.5";
+   pname = "libticalcs2";
+-  version = "1.1.9";
 -  src = fetchurl {
 -    url = "mirror://sourceforge/tilp/${pname}-${version}.tar.bz2";
--    sha256 = "0y080v12bm81wgjm6fnw7q0yg7scphm8hhrls9njcszj7fkscv9i";
-+  version = "1.1.6";
-+
+-    sha256 = "08c9wgrdnyqcs45mx1bjb8riqq81bzfkhgaijxzn96rhpj40fy3n";
++  version = "1.1.10";
 +  src = fetchFromGitHub {
 +    owner = "debrouxl";
 +    repo = "tilibs";
@@ -47,12 +48,12 @@ index 5ef5348b7947..c7d964198019 100644
 +    hash = "sha256-W2SkOsqm3HJ3z6RHua5LQW6Mq1VQHGcouz0Cu/zENJE=";
    };
  
-+  sourceRoot = finalAttrs.src.name + "/libticonv/trunk";
++  sourceRoot = finalAttrs.src.name + "/libticalcs/trunk";
 +
    nativeBuildInputs = [
      autoreconfHook
      pkg-config
-@@ -39,4 +44,4 @@ stdenv.mkDerivation rec {
+@@ -54,4 +58,4 @@ stdenv.mkDerivation rec {
      ];
      platforms = with platforms; linux ++ darwin;
    };

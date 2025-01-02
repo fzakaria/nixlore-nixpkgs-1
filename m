@@ -1,19 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.copilot: bump and fix
-Date: Thu, 02 Jan 2025 20:14:41 +0000
-Message-ID: <370235.r2528159649@nixpkgs.nixlore.dev>
-In-Reply-To: <370235@nixpkgs.nixlore.dev>
-References: <370235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chntpw: patch to build with gcc14
+Date: Thu, 02 Jan 2025 20:14:54 +0000
+Message-ID: <370154.c2568317983@nixpkgs.nixlore.dev>
+In-Reply-To: <370154@nixpkgs.nixlore.dev>
+References: <370154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235#pullrequestreview-2528159649
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370154#issuecomment-2568317983
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.  Let's give the maintainer some time to reply.
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Or that bug in nixpkgs-review I am getting with the queue system I am using

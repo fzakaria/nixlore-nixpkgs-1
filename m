@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: fix building in 2025
-Date: Thu, 02 Jan 2025 16:04:00 +0000
-Message-ID: <370234.c2568006325@nixpkgs.nixlore.dev>
-In-Reply-To: <370234@nixpkgs.nixlore.dev>
-References: <370234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: update jopejoe1
+Date: Thu, 02 Jan 2025 16:06:25 +0000
+Message-ID: <370289.merged.1735833985@nixpkgs.nixlore.dev>
+In-Reply-To: <370289@nixpkgs.nixlore.dev>
+References: <370289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370234#issuecomment-2568006325
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370289
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-370234-to-release-24.11 origin/release-24.11
-cd .worktree/backport-370234-to-release-24.11
-git switch --create backport-370234-to-release-24.11
-git cherry-pick -x 87ba234f1bcb9fb80e87754dac9828196103aeba
-```
+Merged into master as 0326ab016c3185c13db1545cf921fa610f9b8d24.

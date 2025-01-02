@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lomiri.*: Add mesa.llvmpipeHook, re-allow affected test(s)
-Date: Thu, 02 Jan 2025 07:30:04 +0000
-Message-ID: <369525.c2567372611@nixpkgs.nixlore.dev>
-In-Reply-To: <369525@nixpkgs.nixlore.dev>
-References: <369525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] obs-studio: 30.2.3 -> 31.0.1
+Date: Thu, 02 Jan 2025 09:03:59 +0000
+Message-ID: <369193.c2567456402@nixpkgs.nixlore.dev>
+In-Reply-To: <369193@nixpkgs.nixlore.dev>
+References: <369193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369525#issuecomment-2567372611
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369193#issuecomment-2567456402
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think OfBorg is dead for now: https://discourse.nixos.org/t/ofborg-migration-very-soon/58064/1
+I can confirm that WHIP is working now, thanks!
+
+However, no matter what I try from your comments, my OBS unfortunately keeps hanging when I try to add a browser source or add a browser dock. :face_with_diagonal_mouth:

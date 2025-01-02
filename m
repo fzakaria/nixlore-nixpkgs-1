@@ -1,39 +1,37 @@
 From: "Nicky Mouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] curl-cffi: 0.7.2 (broken) -> 0.7.4
-Date: Thu, 02 Jan 2025 18:13:54 +0000
-Message-ID: <370324.patch.37afe4396d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Patch for yt-dlp to support fixed curl-cffi 0.7.4
+Date: Thu, 02 Jan 2025 18:13:55 +0000
+Message-ID: <370324.patch.c32729c07941@nixpkgs.nixlore.dev>
 In-Reply-To: <370324@nixpkgs.nixlore.dev>
 References: <370324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370324/commits/37afe4396d336e967b066d861a10415d12e39892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370324/commits/c32729c079419a776abfc5808c978e9a3f0e9fb1
 X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/curl-cffi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/yt/yt-dlp/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/curl-cffi/default.nix b/pkgs/development/python-modules/curl-cffi/default.nix
-index 38a11e353d74..31dad93e5e89 100644
---- a/pkgs/development/python-modules/curl-cffi/default.nix
-+++ b/pkgs/development/python-modules/curl-cffi/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index 8317d9da71bb..971c68aa0c76 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -75,6 +75,14 @@ python3Packages.buildPythonApplication rec {
+   # Requires network
+   doCheck = false;
  
- buildPythonPackage rec {
-   pname = "curl-cffi";
--  version = "0.7.2";
-+  version = "0.7.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lexiforest";
-     repo = "curl_cffi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-s8P/7erdAeGZuykUrgpCcm0a4ym3Y8F6kKFXoDXsOdQ=";
-+    hash = "sha256-Q1VppzQ1Go+ia1D1BemTf40o9wV0miWyoGy/tY+95qE==";
-   };
- 
-   patches = [ ./use-system-libs.patch ];
++  # curl-cffi 0.7.2 and 0.7.3 are broken, but 0.7.4 is fixed
++  # https://github.com/lexiforest/curl_cffi/issues/394
++  postPatch = ''
++    substituteInPlace yt_dlp/networking/_curlcffi.py \
++      --replace-fail "(0, 7, 0) <= curl_cffi_version < (0, 7, 2)" \
++        "((0, 7, 0) <= curl_cffi_version < (0, 7, 2)) or curl_cffi_version >= (0, 7, 4)"
++  '';
++
+   postInstall = lib.optionalString withAlias ''
+     ln -s "$out/bin/yt-dlp" "$out/bin/youtube-dl"
+   '';

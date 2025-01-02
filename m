@@ -1,47 +1,47 @@
-From: "Emily" <vcs@emily.moe>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openroad: unpin Boost
+Subject: [PATCH 0/1] elfutils: rebase cxx-header-collision.patch
 Date: Thu, 02 Jan 2025 20:28:50 +0000
-Message-ID: <370364.patch.080f7e9b06ff@nixpkgs.nixlore.dev>
-In-Reply-To: <370364@nixpkgs.nixlore.dev>
-References: <370364@nixpkgs.nixlore.dev>
+Message-ID: <370365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370364/commits/080f7e9b06ff531439ff78385f97f5e0d8fa2bfa
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370365
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn’t fully build for me due to the tests mentioned in
-<https://github.com/NixOS/nixpkgs/pull/369735#issuecomment-2568320644>,
-but gets past all the C++ compilation and fails on the same tests
-as without this change, so this seeems safe to get rid of the sole
-remaining user of Boost 1.80. Upstream pins no specific version in
-their build system (though their Dockerfile installs the version from
-CentOS 7, which is the truly ancient Boost 1.53).
----
- pkgs/applications/science/electronics/openroad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/science/electronics/openroad/default.nix b/pkgs/applications/science/electronics/openroad/default.nix
-index 4558a9f69b4b..e6278d57f160 100644
---- a/pkgs/applications/science/electronics/openroad/default.nix
-+++ b/pkgs/applications/science/electronics/openroad/default.nix
-@@ -9,7 +9,7 @@
-   git,
-   python3,
-   swig,
--  boost180,
-+  boost,
-   cbc, # for clp
-   cimg,
-   clp, # for or-tools
-@@ -70,7 +70,7 @@ mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    boost180
-+    boost
-     cbc
-     cimg
-     clp
+Fix `cxx-header-collision.patch` for LLVM.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370365
+base-commit: 8007e1d0b0ef5c212c2ec917372230c11db7d113

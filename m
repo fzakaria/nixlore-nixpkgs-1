@@ -1,15 +1,41 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yacreader: 9.14.2 -> 9.15.0
-Date: Thu, 02 Jan 2025 11:45:12 +0000
-Message-ID: <369984.merged.1735818312@nixpkgs.nixlore.dev>
-In-Reply-To: <369984@nixpkgs.nixlore.dev>
-References: <369984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Thu, 02 Jan 2025 12:12:19 +0000
+Message-ID: <369729.c2567683485@nixpkgs.nixlore.dev>
+In-Reply-To: <369729@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369984
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2567683485
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7495386a9aff1350e4a2c2e31fb44d5cd9fa891a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369729`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- orca-slicer
+- orca-slicer.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- orca-slicer
+- orca-slicer.debug
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

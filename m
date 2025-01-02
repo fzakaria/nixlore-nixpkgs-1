@@ -1,66 +1,47 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gale: fix build
-Date: Thu, 02 Jan 2025 22:44:29 +0000
-Message-ID: <370405.patch.ab37e6df31ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gale: 1.1.4 -> 1.2.2
+Date: Thu, 02 Jan 2025 22:44:30 +0000
+Message-ID: <370405.patch.79b3a27e4245@nixpkgs.nixlore.dev>
 In-Reply-To: <370405@nixpkgs.nixlore.dev>
 References: <370405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370405/commits/ab37e6df31abfa69284d5fc55b1437c40eb8b1d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370405/commits/79b3a27e4245abb66b7cb4dab1a76ca2a24cde82
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/gale/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/gale/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ga/gale/package.nix b/pkgs/by-name/ga/gale/package.nix
-index ad176149074e..8c68047157a2 100644
+index 8c68047157a2..e0b98cfb0c8a 100644
 --- a/pkgs/by-name/ga/gale/package.nix
 +++ b/pkgs/by-name/ga/gale/package.nix
-@@ -4,6 +4,8 @@
-   rustPlatform,
-   fetchFromGitHub,
+@@ -20,13 +20,13 @@
  
-+  jq,
-+  moreutils,
-   fetchNpmDeps,
-   npmHooks,
-   nodejs,
-@@ -27,6 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-yAfQuLfucz522ln0YNMy8nppp2jk6tGJnP/WhK7JdhI=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gale";
+-  version = "1.1.4";
++  version = "1.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Kesomannen";
+     repo = "gale";
+     tag = finalAttrs.version;
+-    hash = "sha256-yAfQuLfucz522ln0YNMy8nppp2jk6tGJnP/WhK7JdhI=";
++    hash = "sha256-bpeRbsbC1x1AXSyEPs1pUqwMouHQqJ/OtXXlNOVYcEA=";
    };
  
-+  postPatch = ''
-+    jq '.bundle.createUpdaterArtifacts = false' src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
-+  '';
-+
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-@@ -34,8 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       cargoRoot
+       ;
+-    hash = "sha256-u7UbC9TyEQwYpcVWt8/NsweDNWbQi6NuD9ay9gmMDjg=";
++    hash = "sha256-xaqNps2AimGWKSwtnfkP3RkLgTNlkaAUtOgDWpB2yEg=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit (finalAttrs) pname version src;
--    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-     hash = "sha256-u7UbC9TyEQwYpcVWt8/NsweDNWbQi6NuD9ay9gmMDjg=";
-   };
- 
-@@ -44,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
-   nativeBuildInputs = [
-+    jq
-+    moreutils
-     npmHooks.npmConfigHook
-     nodejs
-     rustPlatform.cargoSetupHook
+   cargoRoot = "src-tauri";

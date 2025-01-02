@@ -1,57 +1,99 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Elias Probst" <mail@eliasprobst.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/automx2: multi-domain support, service improvements, configurability
-Date: Thu, 02 Jan 2025 00:16:35 +0000
-Message-ID: <370074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/automx2: support multiple domains
+Date: Thu, 02 Jan 2025 00:16:36 +0000
+Message-ID: <370074.patch.b55a4d965730@nixpkgs.nixlore.dev>
+In-Reply-To: <370074@nixpkgs.nixlore.dev>
+References: <370074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074/commits/b55a4d965730729bb531616de4d5961dd44ebe64
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds multiple improvements to the `automx2` service, such as:
-- support for more than 1 domain
-- configuration of the log level
-- configuring `settings` as proper validated option instead of a plain JSON string
-- improve the systemd service:
-  - use `DynamicUser=` and get rid of extra service user
-  - use sdnotify for a faster, more deterministic/race-free service startup
-  - get rid of the service state, since it doesn't have any
-- support for Caddy as webserver instead of only nginx
+The existing approach only allowed to configure a
+single domain, while the upstream project itself
+supports multiple ones.
 
-Since this is still WIP and only a draft PR so far, pinging @SuperSandro2000 as the original committer of this module for early input.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+By changing the option `domain` from a string to
+the option `domains` being a list and then
+configuring the nginx virtualHosts accordingly,
+multi-domain support works now as expected.
 ---
+ nixos/modules/services/mail/automx2.nix | 48 +++++++++++++++----------
+ 1 file changed, 30 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370074
-base-commit: 5408294b1611e143a7288960530d1a5154a71be9
+diff --git a/nixos/modules/services/mail/automx2.nix b/nixos/modules/services/mail/automx2.nix
+index 2cfb5f491341..90a235815bf8 100644
+--- a/nixos/modules/services/mail/automx2.nix
++++ b/nixos/modules/services/mail/automx2.nix
+@@ -19,11 +19,14 @@ in
+         "automx2"
+       ] { };
+ 
+-      domain = lib.mkOption {
+-        type = lib.types.str;
+-        example = "example.com";
++      domains = lib.mkOption {
++        type = lib.types.nonEmptyListOf lib.types.str;
++        example = [
++          "example.org"
++          "example.com"
++        ];
+         description = ''
+-          E-Mail-Domain for which mail client autoconfig/autoconfigure should be set up.
++          E-Mail-Domains for which mail client autoconfig/autoconfigure should be set up.
+           The `autoconfig` and `autodiscover` subdomains are automatically prepended and set up with ACME.
+           The names of those domains are hardcoded in the mail clients and are not configurable.
+         '';
+@@ -48,21 +51,24 @@ in
+   config = lib.mkIf cfg.enable {
+     services.nginx = {
+       enable = true;
+-      virtualHosts = {
+-        "autoconfig.${cfg.domain}" = {
+-          enableACME = true;
+-          forceSSL = true;
+-          serverAliases = [ "autodiscover.${cfg.domain}" ];
+-          locations = {
+-            "/".proxyPass = "http://127.0.0.1:${toString cfg.port}/";
+-            "/initdb".extraConfig = ''
+-              # Limit access to clients connecting from localhost
+-              allow 127.0.0.1;
+-              deny all;
+-            '';
++      virtualHosts = builtins.listToAttrs (
++        map (domain: {
++          name = "autoconfig.${domain}";
++          value = {
++            enableACME = true;
++            forceSSL = true;
++            serverAliases = [ "autodiscover.${domain}" ];
++            locations = {
++              "/".proxyPass = "http://127.0.0.1:${toString cfg.port}/";
++              "/initdb".extraConfig = ''
++                # Limit access to clients connecting from localhost
++                allow 127.0.0.1;
++                deny all;
++              '';
++            };
+           };
+-        };
+-      };
++        }) cfg.domains
++      );
+     };
+ 
+     systemd.services.automx2 = {
+@@ -105,4 +111,10 @@ in
+       };
+     };
+   };
++
++  imports = [
++    (lib.mkChangedOptionModule [ "services" "automx2" "domain" ] [ "services" "automx2" "domains" ]
++      (config: [ config.services.automx2.domain ])
++    )
++  ];
+ }

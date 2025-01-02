@@ -1,46 +1,57 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xmrig: use new apple sdk pattern
-Date: Thu, 02 Jan 2025 16:52:21 +0000
-Message-ID: <370297.patch.532220669af5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xmrig-proxy: use new apple sdk pattern
+Date: Thu, 02 Jan 2025 16:52:22 +0000
+Message-ID: <370297.patch.6f2ff58e43b8@nixpkgs.nixlore.dev>
 In-Reply-To: <370297@nixpkgs.nixlore.dev>
 References: <370297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370297/commits/532220669af5b69c2ae742dd7171c9e5e6e8b29b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370297/commits/6f2ff58e43b8c530b2e8b12ec73a0faef7a194aa
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xmrig/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/by-name/xm/xmrig-proxy/package.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/xm/xmrig/package.nix b/pkgs/by-name/xm/xmrig/package.nix
-index 9099e8e3dbfe..589b7ff35d35 100644
---- a/pkgs/by-name/xm/xmrig/package.nix
-+++ b/pkgs/by-name/xm/xmrig/package.nix
-@@ -7,12 +7,8 @@
- , openssl
- , hwloc
- , donateLevel ? 0
--, darwin
+diff --git a/pkgs/by-name/xm/xmrig-proxy/package.nix b/pkgs/by-name/xm/xmrig-proxy/package.nix
+index 7090f85483b4..3bbc7ee70883 100644
+--- a/pkgs/by-name/xm/xmrig-proxy/package.nix
++++ b/pkgs/by-name/xm/xmrig-proxy/package.nix
+@@ -6,12 +6,8 @@
+   libuv,
+   libmicrohttpd,
+   openssl,
+-  darwin,
  }:
  
 -let
--  inherit (darwin.apple_sdk_11_0.frameworks) Carbon CoreServices OpenCL;
+-  inherit (darwin.apple_sdk_11_0.frameworks) CoreServices IOKit;
 -in
  stdenv.mkDerivation rec {
-   pname = "xmrig";
-   version = "6.22.2";
-@@ -43,10 +39,6 @@ stdenv.mkDerivation rec {
-     libmicrohttpd
-     openssl
-     hwloc
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    Carbon
--    CoreServices
--    OpenCL
+   pname = "xmrig-proxy";
+   version = "6.22.0";
+@@ -35,16 +31,11 @@ stdenv.mkDerivation rec {
+     cmake
    ];
  
-   inherit donateLevel;
+-  buildInputs =
+-    [
+-      libuv
+-      libmicrohttpd
+-      openssl
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      CoreServices
+-      IOKit
+-    ];
++  buildInputs = [
++    libuv
++    libmicrohttpd
++    openssl
++  ];
+ 
+   installPhase = ''
+     runHook preInstall

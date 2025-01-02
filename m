@@ -1,23 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eval/tag: remove pull request author from reviewer list
-Date: Thu, 02 Jan 2025 21:15:53 +0000
-Message-ID: <370186.r2528224105@nixpkgs.nixlore.dev>
-In-Reply-To: <370186@nixpkgs.nixlore.dev>
-References: <370186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: add patches for GCC 14 and Boost 1.86
+Date: Thu, 02 Jan 2025 21:17:48 +0000
+Message-ID: <370304.c2568389662@nixpkgs.nixlore.dev>
+In-Reply-To: <370304@nixpkgs.nixlore.dev>
+References: <370304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370186#pullrequestreview-2528224105
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370304#issuecomment-2568389662
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I ran the full jq (maintainers -> reviewers) command locally. Works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assuming that `${{ github.event.pull_request.user.login }}` returns the correct value, which it should according to research, this should work in CI as well.
+Command: `nixpkgs-review pr 370304`
 
-LGTM!
+---
+### `x86_64-linux`
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+  :x: 3 packages failed to build:
+
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+
+  :white_check_mark: 15 packages built:
+
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- quickemu
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+
+The failure is pre‐existing.

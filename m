@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt-with-scala-native: 1.10.6 -> 1.10.7
-Date: Thu, 02 Jan 2025 05:51:20 +0000
-Message-ID: <370134.patch.7c1fe22d7895@nixpkgs.nixlore.dev>
-In-Reply-To: <370134@nixpkgs.nixlore.dev>
-References: <370134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] simplex-chat-desktop: 6.2.1 -> 6.2.3
+Date: Thu, 02 Jan 2025 05:52:03 +0000
+Message-ID: <370135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370134/commits/7c1fe22d78955f0cd0a97c9808d72dd960cfddc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370135
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #369743.
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index be62398d179c..550075230be3 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sbt";
--  version = "1.10.6";
-+  version = "1.10.7";
- 
-   src = fetchurl {
-     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
--    hash = "sha256-fhsJjv/sgGFOg4qmG3U6i0YjeyS3BuybN2CQMIAMERo=";
-+    hash = "sha256-MsFSM8Y2wjPuJaLDGHkEnbcCHP73CAfBh1FcOblrD+Y=";
-   };
- 
-   postPatch = ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370135
+base-commit: b2775252bac01d5ec8cd983ea05b233dbd73e208

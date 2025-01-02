@@ -1,27 +1,41 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
+Subject: [PATCH 2/6] python312Packages.ailment: 9.2.134 -> 9.2.135
 Date: Thu, 02 Jan 2025 15:16:55 +0000
-Message-ID: <370254.rc1900978969@nixpkgs.nixlore.dev>
-In-Reply-To: <370254.rc1900958480@nixpkgs.nixlore.dev>
-References: <370254@nixpkgs.nixlore.dev> <370254.rc1900958480@nixpkgs.nixlore.dev>
+Message-ID: <370271.patch.ee18541bc3f0@nixpkgs.nixlore.dev>
+In-Reply-To: <370271@nixpkgs.nixlore.dev>
+References: <370271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900978969
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370271/commits/ee18541bc3f0e38bf9f0f720755c1b2174accb2c
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alphafold3/libcifpp.patch b/pkgs/by-name/al/alphafold3/libcifpp.patch
-> @@ -0,0 +1,27 @@
-> [...]
-> +index 0c33338..f3b6ab9 100644
-> +--- a/src/alphafold3/build_data.py
-> ++++ b/src/alphafold3/build_data.py
-> +@@ -22,7 +22,7 @@ from alphafold3.constants.converters import chemical_component_sets_gen
-> + def build_data():
-> +   """Builds intermediate data."""
-> +   for site_path in site.getsitepackages():
-> +-    path = pathlib.Path(site_path) / 'share/libcifpp/components.cif'
+Diff: https://github.com/angr/ailment/compare/refs/tags/v9.2.134...v9.2.135
+---
+ pkgs/development/python-modules/ailment/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-This is not a core feature of the application, so there will be few updates here. Also, the intent is more explicit when patches are used, IMO.
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index c6a3381ca2fb..3f4be1f73200 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ailment";
+-  version = "9.2.134";
++  version = "9.2.135";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "ailment";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ev3/5TNj7bK0T9ouWVdA6PXqEiC+KFwtM35QD9BIyJs=";
++    hash = "sha256-uc8iNWrAESDXVpM0TuXYbvQm95CXWLOooUFQ49O3YTg=";
+   };
+ 
+   build-system = [ setuptools ];

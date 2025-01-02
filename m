@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/kmonad: create determinate symlinks
-Date: Thu, 02 Jan 2025 18:32:12 +0000
-Message-ID: <370329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kmonad: create determinate symlinks
+Date: Thu, 02 Jan 2025 18:32:13 +0000
+Message-ID: <370329.patch.27d3b1b1578d@nixpkgs.nixlore.dev>
+In-Reply-To: <370329@nixpkgs.nixlore.dev>
+References: <370329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370329/commits/27d3b1b1578dab5c31ba1c34abab926987a1a494
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,42 @@ Content-Transfer-Encoding: 8bit
 (cherry picked from commit 9695e75dde3197dd10e3a4d9883e2daaeb6ee2f7)
 
 The 25.05 release note is manually removed.
-
-https://github.com/NixOS/nixpkgs/pull/370053
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/kmonad.nix | 11 +++++++++++
+ nixos/tests/kmonad.nix                     |  2 ++
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370329
-base-commit: 8bc90746bd3806acc7952d846bf838db1eaf08f9
+diff --git a/nixos/modules/services/hardware/kmonad.nix b/nixos/modules/services/hardware/kmonad.nix
+index 687224fae2e9..363a8e702874 100644
+--- a/nixos/modules/services/hardware/kmonad.nix
++++ b/nixos/modules/services/hardware/kmonad.nix
+@@ -195,6 +195,17 @@ in
+   config = lib.mkIf cfg.enable {
+     hardware.uinput.enable = true;
+ 
++    services.udev.extraRules =
++      let
++        mkRule = name: ''
++          ACTION=="add", KERNEL=="event*", SUBSYSTEM=="input", ATTRS{name}=="${name}", ATTRS{id/product}=="5679", ATTRS{id/vendor}=="1235", SYMLINK+="input/by-id/${name}"
++        '';
++      in
++      lib.foldlAttrs (
++        rules: _: keyboard:
++        rules + "\n" + mkRule (mkName keyboard.name)
++      ) "" cfg.keyboards;
++
+     systemd = {
+       paths = lib.mapAttrs' (_: mkPath) cfg.keyboards;
+       services = lib.mapAttrs' (_: mkService) cfg.keyboards;
+diff --git a/nixos/tests/kmonad.nix b/nixos/tests/kmonad.nix
+index e0150cb99f18..9b0d47e578e4 100644
+--- a/nixos/tests/kmonad.nix
++++ b/nixos/tests/kmonad.nix
+@@ -43,5 +43,7 @@
+ 
+     with subtest("kmonad is running"):
+          machine.succeed(f"systemctl status {service_name}")
++    with subtest("kmonad symlink is created"):
++         machine.wait_for_file(f"/dev/input/by-id/{service_name}", timeout=5)
+   '';
+ }

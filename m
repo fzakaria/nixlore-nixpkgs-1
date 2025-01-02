@@ -1,17 +1,17 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Luciole typeface
-Date: Thu, 02 Jan 2025 19:21:38 +0000
-Message-ID: <370276.c2568257876@nixpkgs.nixlore.dev>
-In-Reply-To: <370276@nixpkgs.nixlore.dev>
-References: <370276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phase-cli: init at 1.18.6
+Date: Thu, 02 Jan 2025 19:22:17 +0000
+Message-ID: <370308.r2528101454@nixpkgs.nixlore.dev>
+In-Reply-To: <370308@nixpkgs.nixlore.dev>
+References: <370308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370276#issuecomment-2568257876
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370308#pullrequestreview-2528101454
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I can help much but https://github.com/dreamRs/luciole mention the "official" website, assuming it isn't the official one.
-Indeed, I couldn't get it.
-I'll send an email to contact@luciole-vision.com maybe they'll help.
+Approved.
+
+Reviewed-by: justDeeevin <justDeeevin@users.noreply.github.com>

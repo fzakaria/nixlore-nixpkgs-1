@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vgmstream: 1951 -> 1980
-Date: Thu, 02 Jan 2025 12:35:56 +0000
-Message-ID: <370218.patch.e6d5e6ab5620@nixpkgs.nixlore.dev>
-In-Reply-To: <370218@nixpkgs.nixlore.dev>
-References: <370218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-packages.prism: 0.24.0 -> 1.3.0 (#369508)
+Date: Thu, 02 Jan 2025 12:35:59 +0000
+Message-ID: <370214.c2567711509@nixpkgs.nixlore.dev>
+In-Reply-To: <370214@nixpkgs.nixlore.dev>
+References: <370214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370218/commits/e6d5e6ab5620226bbe1084bd15e4bd0c8d96672a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370214#issuecomment-2567711509
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vg/vgmstream/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vg/vgmstream/package.nix b/pkgs/by-name/vg/vgmstream/package.nix
-index 3efe8c3eaec8..c810d8e416e3 100644
---- a/pkgs/by-name/vg/vgmstream/package.nix
-+++ b/pkgs/by-name/vg/vgmstream/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vgmstream";
--  version = "1951";
-+  version = "1980";
- 
-   src = fetchFromGitHub {
-     owner = "vgmstream";
-     repo = "vgmstream";
-     rev = "refs/tags/r${version}";
--    hash = "sha256-Wa0FAUHdJtG+u9y3ZOt8dxRIo78lekFPghiu67KJZ9s=";
-+    hash = "sha256-TmaWC04XbtFfBYhmTO4ouh3NoByio1BCpDJGJy3r0NY=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370214`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- ruby-lsp (rubyPackages.ruby-lsp ,rubyPackages_3_3.ruby-lsp)
+- rubyPackages.prism (rubyPackages_3_3.prism)
+- rubyPackages_3_1.prism
+- rubyPackages_3_1.ruby-lsp
+- rubyPackages_3_2.prism
+- rubyPackages_3_2.ruby-lsp
+- rubyPackages_3_4.prism
+- rubyPackages_3_4.ruby-lsp

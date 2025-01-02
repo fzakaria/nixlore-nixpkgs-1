@@ -1,342 +1,44 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newlib: 4.4.0.20231231 -> 4.5.0.20241231
-Date: Thu, 02 Jan 2025 07:25:04 +0000
-Message-ID: <369994.c2567368953@nixpkgs.nixlore.dev>
-In-Reply-To: <369994@nixpkgs.nixlore.dev>
-References: <369994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Thu, 02 Jan 2025 07:36:31 +0000
+Message-ID: <369729.c2567377713@nixpkgs.nixlore.dev>
+In-Reply-To: <369729@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369994#issuecomment-2567368953
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2567377713
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369994`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 116 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- cura
-- gnuk
-- private-gpt
-- private-gpt.dist
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.k-diffusion
-- python312Packages.k-diffusion.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python312Packages.meeko
-- python312Packages.meeko.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python312Packages.rdkit
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.spacy
-- python312Packages.spacy-loggers
-- python312Packages.spacy-loggers.dist
-- python312Packages.spacy-lookups-data
-- python312Packages.spacy-lookups-data.dist
-- python312Packages.spacy-transformers
-- python312Packages.spacy-transformers.dist
-- python312Packages.spacy.dist
-- python312Packages.textacy
-- python312Packages.textacy.dist
-- python312Packages.textnets
-- python312Packages.textnets.dist
-- python312Packages.wandb
-- python312Packages.wandb.dist
-- python313Packages.meeko
-- python313Packages.meeko.dist
-- python313Packages.python-mapnik
-- python313Packages.python-mapnik.dist
-- python313Packages.rdkit
-- syncall
-- syncall.dist
-- tts
-- tts.dist
-
-  :x: 59 packages failed to build:
-
-- openroad
-- portmod
-- portmod.dist
-- python312Packages.fastembed
-- python312Packages.fastembed.dist
-- python312Packages.niaaml
-- python312Packages.niaaml.dist
-- python312Packages.xnatpy
-- python312Packages.xnatpy.dist
-- python313Packages.aria2p
-- python313Packages.aria2p.dist
-- python313Packages.awswrangler
-- python313Packages.awswrangler.dist
-- python313Packages.bubop
-- python313Packages.bubop.dist
-- python313Packages.ciscoconfparse
-- python313Packages.ciscoconfparse.dist
-- python313Packages.fastembed
-- python313Packages.fastembed.dist
-- python313Packages.item-synchronizer
-- python313Packages.item-synchronizer.dist
-- python313Packages.loguru
-- python313Packages.loguru-logging-intercept
-- python313Packages.loguru-logging-intercept.dist
-- python313Packages.loguru.dist
-- python313Packages.mobi
-- python313Packages.mobi.dist
-- python313Packages.niaaml
-- python313Packages.niaaml.dist
-- python313Packages.notify-py
-- python313Packages.notify-py.dist
-- python313Packages.numpy-stl
-- python313Packages.numpy-stl.dist
-- python313Packages.pinecone-client
-- python313Packages.pinecone-client.dist
-- python313Packages.progressbar2
-- python313Packages.progressbar2.dist
-- python313Packages.pyaussiebb
-- python313Packages.pyaussiebb.dist
-- python313Packages.pyhiveapi
-- python313Packages.pyhiveapi.dist
-- python313Packages.pyosohotwaterapi
-- python313Packages.pyosohotwaterapi.dist
-- python313Packages.pytablewriter
-- python313Packages.pytablewriter.dist
-- python313Packages.pytest-md-report
-- python313Packages.pytest-md-report.dist
-- python313Packages.python-utils
-- python313Packages.python-utils.dist
-- python313Packages.riscof
-- python313Packages.riscof.dist
-- python313Packages.riscv-isac
-- python313Packages.riscv-isac.dist
-- python313Packages.streamcontroller-plugin-tools
-- python313Packages.streamcontroller-plugin-tools.dist
-- python313Packages.toggl-cli
-- python313Packages.toggl-cli.dist
-- python313Packages.xnatpy
-- python313Packages.xnatpy.dist
-
-  :white_check_mark: 136 packages built:
-
-- antora-ui-default
-- armTrustedFirmwareTools
-- beam25Packages.elixir-ls
-- beam26Packages.elixir-ls
-- beam27Packages.elixir-ls
-- beamMinimal25Packages.elixir-ls
-- beamMinimal26Packages.elixir-ls
-- beamMinimal27Packages.elixir-ls
-- bonsai
-- changedetection-io
-- changedetection-io.dist
-- clash-verge-rev
-- conjure
-- conkeyscan
-- conkeyscan.dist
-- datatrove
-- datatrove.dist
-- dbip-asn-lite
-- dbip-city-lite
-- dbip-country-lite
-- dnsrecon
-- dnsrecon.dist
-- ecapture
-- fichub-cli
-- fichub-cli.dist
-- flexget
-- flexget.dist
-- fusee-launcher
-- gnome-frog
-- harper
-- home-assistant-component-tests.aussie_broadband
-- home-assistant-component-tests.hive
-- i2p
-- instawow
-- instawow.dist
-- ki
-- ki.dist
-- mieru
-- mokuro
-- mokuro.dist
-- nekoray
-- newlib
-- newlib-nano
-- nezha
-- openturns
-- patray
-- patray.dist
-- pentestgpt
-- pentestgpt.dist
-- prometheus-borgmatic-exporter
-- prometheus-borgmatic-exporter.dist
-- prometheus-deluge-exporter
-- prometheus-deluge-exporter.dist
-- python312Packages.aria2p
-- python312Packages.aria2p.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
-- python312Packages.bubop
-- python312Packages.bubop.dist
-- python312Packages.busylight-for-humans
-- python312Packages.busylight-for-humans.dist
-- python312Packages.ciscoconfparse
-- python312Packages.ciscoconfparse.dist
-- python312Packages.gradient
-- python312Packages.gradient.dist
-- python312Packages.ifcopenshell
-- python312Packages.item-synchronizer
-- python312Packages.item-synchronizer.dist
-- python312Packages.loguru
-- python312Packages.loguru-logging-intercept
-- python312Packages.loguru-logging-intercept.dist
-- python312Packages.loguru.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.mobi
-- python312Packages.mobi.dist
-- python312Packages.notify-py
-- python312Packages.notify-py.dist
-- python312Packages.numpy-stl
-- python312Packages.numpy-stl.dist
-- python312Packages.openturns
-- python312Packages.pinecone-client
-- python312Packages.pinecone-client.dist
-- python312Packages.progressbar2
-- python312Packages.progressbar2.dist
-- python312Packages.pyaussiebb
-- python312Packages.pyaussiebb.dist
-- python312Packages.pyhiveapi
-- python312Packages.pyhiveapi.dist
-- python312Packages.pyosohotwaterapi
-- python312Packages.pyosohotwaterapi.dist
-- python312Packages.pytablewriter
-- python312Packages.pytablewriter.dist
-- python312Packages.pytest-md-report
-- python312Packages.pytest-md-report.dist
-- python312Packages.python-fx
-- python312Packages.python-fx.dist
-- python312Packages.python-utils
-- python312Packages.python-utils.dist
-- python312Packages.qiling
-- python312Packages.qiling.dist
-- python312Packages.riscof
-- python312Packages.riscof.dist
-- python312Packages.riscv-isac
-- python312Packages.riscv-isac.dist
-- python312Packages.streamcontroller-plugin-tools
-- python312Packages.streamcontroller-plugin-tools.dist
-- python312Packages.toggl-cli
-- python312Packages.toggl-cli.dist
-- python313Packages.openturns
-- qv2ray
-- resonance
-- rip2
-- sing-geoip
-- sing-geosite
-- sirikali
-- spike
-- streamcontroller
-- streamlink
-- streamlink-twitch-gui-bin
-- streamlink.dist
-- trueseeing
-- trueseeing.dist
-- twitch-chat-downloader
-- twitch-chat-downloader.dist
-- v2ray
-- v2ray-domain-list-community
-- v2ray-geoip
-- v2raya
-- varia
-- wapiti
-- wapiti.dist
-- wtwitch
-- xray
+To make the package version compliant and ready for strictDeps (#178468):
+```diff
+diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+index 1dcfc55254cd..d013f52b10df 100644
+--- a/pkgs/by-name/or/orca-slicer/package.nix
++++ b/pkgs/by-name/or/orca-slicer/package.nix
+@@ -56,12 +56,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "orca-slicer";
+-  version = "2f55dd7cfe3e3d2c41fdd73dddc31f1c5dcbdf83";
++  version = "2.2.0-unstable-2025-01-01";
+ 
+   src = fetchFromGitHub {
+     owner = "SoftFever";
+     repo = "OrcaSlicer";
+-    rev = version;
++    rev = "2f55dd7cfe3e3d2c41fdd73dddc31f1c5dcbdf83";
+     hash = "sha256-2JHGNVKLJ5aJlcS0KCdegrTmj80utT5sfKO6XlG9blg=";
+   };
+ 
+@@ -69,6 +69,7 @@ stdenv.mkDerivation rec {
+     cmake
+     pkg-config
+     wrapGAppsHook3
++    wxGTK'
+   ];
+ 
+   buildInputs =
+```

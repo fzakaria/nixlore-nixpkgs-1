@@ -1,49 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pikepdf: 9.4.2 -> 9.5.0
-Date: Thu, 02 Jan 2025 13:40:56 +0000
-Message-ID: <370238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pikepdf: 9.4.2 -> 9.5.0
+Date: Thu, 02 Jan 2025 13:40:57 +0000
+Message-ID: <370238.patch.774564036d54@nixpkgs.nixlore.dev>
+In-Reply-To: <370238@nixpkgs.nixlore.dev>
+References: <370238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370238/commits/774564036d54b71714ed9d2c277f94042e337ef2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/refs/tags/v9.4.2...v9.5.0
+Diff: https://github.com/pikepdf/pikepdf/compare/v9.4.2...v9.5.0
 
 Changelog: https://github.com/pikepdf/pikepdf/blob/v9.5.0/docs/releasenotes/version9.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pikepdf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370238
-base-commit: a274e4bcec8cf131ff04bbd7e6baffe8acf7dbae
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 6c1cea184fd7..bd52649b7559 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -25,7 +25,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pikepdf";
+-  version = "9.4.2";
++  version = "9.5.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -33,14 +33,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pikepdf";
+     repo = "pikepdf";
+-    rev = "refs/tags/v${version}";
++    tag = "v${version}";
+     # The content of .git_archival.txt is substituted upon tarball creation,
+     # which creates indeterminism if master no longer points to the tag.
+     # See https://github.com/jbarlow83/OCRmyPDF/issues/841
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-J/ipkKqZifkWtgv7z/MJPwRK+yB7MP/19PDdjV1NMpY=";
++    hash = "sha256-pzNXc+OS5yu06UwLRVsok7xbu9D5gAYWhMUZnl1gqpk=";
+   };
+ 
+   patches = [
+@@ -88,6 +88,6 @@ buildPythonPackage rec {
+     description = "Read and write PDFs with Python, powered by qpdf";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ dotlambda ];
+-    changelog = "https://github.com/pikepdf/pikepdf/blob/${src.rev}/docs/releasenotes/version${lib.versions.major version}.rst";
++    changelog = "https://github.com/pikepdf/pikepdf/blob/${src.tag}/docs/releasenotes/version${lib.versions.major version}.rst";
+   };
+ }

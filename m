@@ -1,19 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvidia-container-toolkit: add `suppressNvidiaDriverAssertion` option
-Date: Thu, 02 Jan 2025 12:16:39 +0000
-Message-ID: <362197.r2527477836@nixpkgs.nixlore.dev>
-In-Reply-To: <362197@nixpkgs.nixlore.dev>
-References: <362197@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 20:45:00 +0000
+Message-ID: <362197.rc1901246846@nixpkgs.nixlore.dev>
+In-Reply-To: <362197.rc1885813096@nixpkgs.nixlore.dev>
+References: <362197@nixpkgs.nixlore.dev> <362197.rc1885813096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362197#pullrequestreview-2527477836
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362197#discussion_r1901246846
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -37,6 +37,15 @@
+>          '';
+>        };
+>  
+> +      noNvidiaDriverAssertion = lib.mkOption {
 
-Sorry for ignoring the ping earlier. The comments above aren't blocking, so I'll wait a few days in case you're around to update the PR, and then I'll merge it regardless because the names and messages can be changed later
-
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+How about `suppressNvidiaDriverAssertion`? The name would imply that the assertion is enabled by default and the option can suppress the assertion. I think it's clearer than a `mkEnableOption` whose default value is `true`.

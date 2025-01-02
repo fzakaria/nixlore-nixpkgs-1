@@ -1,72 +1,50 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncps: init at 0.1.1
-Date: Thu, 02 Jan 2025 07:45:55 +0000
-Message-ID: <370149.patch.737defd4cd97@nixpkgs.nixlore.dev>
-In-Reply-To: <370149@nixpkgs.nixlore.dev>
-References: <370149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/zfs-replication: add --verbose to command line arguments
+Date: Thu, 02 Jan 2025 07:49:22 +0000
+Message-ID: <370150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370149/commits/737defd4cd97ada9a268bde05603eee367425f1c
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370150
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nc/ncps/package.nix | 47 ++++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/nc/ncps/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
-new file mode 100644
-index 000000000000..b66c1d3ae1f2
---- /dev/null
-+++ b/pkgs/by-name/nc/ncps/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  buildGoModule,
-+  dbmate,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+
-+let
-+  finalAttrs = {
-+    pname = "ncps";
-+    version = "v0.1.1";
-+
-+    src = fetchFromGitHub {
-+      owner = "kalbasit";
-+      repo = "ncps";
-+      rev = finalAttrs.version;
-+      hash = "sha256-Vr/thppCABdZDl1LEc7l7c7Ih55U/EFwJInWSUWoLJA";
-+    };
-+
-+    ldflags = [
-+      "-X github.com/kalbasit/ncps/cmd.Version=${finalAttrs.version}"
-+    ];
-+
-+    subPackages = [ "." ];
-+
-+    vendorHash = "sha256-xPrWofNyDFrUPQ42AYDs2x2gGoQ2w3tRrMIsu3SVyHA=";
-+    doCheck = true;
-+
-+    nativeBuildInputs = [
-+      dbmate # used for testing
-+    ];
-+
-+    postInstall = ''
-+      mkdir -p $out/share/ncps
-+      cp -r db $out/share/ncps/db
-+    '';
-+
-+    meta = {
-+      description = "Nix binary cache proxy service";
-+      homepage = "https://github.com/kalbasit/ncps";
-+      license = lib.licenses.mit;
-+      mainProgram = "ncps";
-+      maintainers = [ lib.maintainers.kalbasit ];
-+    };
-+  };
-+in
-+buildGoModule finalAttrs
+- **nixos/zfs-replication: use expanded arguments for clarity**
+- **nixos/zfs-replication: add --verbose to command line arguments**
+
+cc @alunduil
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370150
+base-commit: af5da25d834ad2e35e63d6dc54a08b11a271a3c3

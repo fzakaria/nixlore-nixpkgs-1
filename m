@@ -1,115 +1,20 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vectorscan: reformat
-Date: Thu, 02 Jan 2025 10:00:29 +0000
-Message-ID: <370169.patch.3b11e0c595be@nixpkgs.nixlore.dev>
-In-Reply-To: <370169@nixpkgs.nixlore.dev>
-References: <370169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gdal: switch to openexr_3
+Date: Thu, 02 Jan 2025 10:03:19 +0000
+Message-ID: <370170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370169/commits/3b11e0c595be016251ebc641ca523bc95aa01e17
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370170
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vectorscan/package.nix | 75 +++++++++++++++++---------
- 1 file changed, 50 insertions(+), 25 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #366939.
 
-diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-index e2554d526f25..206fb21b02eb 100644
---- a/pkgs/by-name/ve/vectorscan/package.nix
-+++ b/pkgs/by-name/ve/vectorscan/package.nix
-@@ -1,15 +1,16 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, pkg-config
--, ragel
--, util-linux
--, python3
--, boost
--, sqlite
--, pcre
--, enableShared ? !stdenv.hostPlatform.isStatic
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  ragel,
-+  util-linux,
-+  python3,
-+  boost,
-+  sqlite,
-+  pcre,
-+  enableShared ? !stdenv.hostPlatform.isStatic,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -55,18 +56,35 @@ stdenv.mkDerivation rec {
-   #
-   # For generic builds (e.g. x86_64) this can mean using an implementation not optimized for the
-   # potentially available more modern hardware extensions (e.g. x86_64 with AVX512).
--  cmakeFlags = [ (if enableShared then "-DBUILD_SHARED_LIBS=ON" else "BUILD_STATIC_LIBS=ON") ]
--    ++
--    (if lib.elem stdenv.hostPlatform.system [ "x86_64-linux" "i686-linux" ] then
--      [ "-DBUILD_AVX2=ON" "-DBUILD_AVX512=ON" "-DBUILD_AVX512VBMI=ON" "-DFAT_RUNTIME=ON" ]
--    else
--      (if (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) then
--        [ "-DBUILD_SVE=ON" "-DBUILD_SVE2=ON" "-DBUILD_SVE2_BITPERM=ON" "-DFAT_RUNTIME=ON" ]
-+  cmakeFlags =
-+    [ (if enableShared then "-DBUILD_SHARED_LIBS=ON" else "BUILD_STATIC_LIBS=ON") ]
-+    ++ (
-+      if
-+        lib.elem stdenv.hostPlatform.system [
-+          "x86_64-linux"
-+          "i686-linux"
-+        ]
-+      then
-+        [
-+          "-DBUILD_AVX2=ON"
-+          "-DBUILD_AVX512=ON"
-+          "-DBUILD_AVX512VBMI=ON"
-+          "-DFAT_RUNTIME=ON"
-+        ]
-       else
--        [ "-DFAT_RUNTIME=OFF" ]
--          ++ lib.optional stdenv.hostPlatform.avx2Support "-DBUILD_AVX2=ON"
--          ++ lib.optional stdenv.hostPlatform.avx512Support "-DBUILD_AVX512=ON"
--      )
-+        (
-+          if (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) then
-+            [
-+              "-DBUILD_SVE=ON"
-+              "-DBUILD_SVE2=ON"
-+              "-DBUILD_SVE2_BITPERM=ON"
-+              "-DFAT_RUNTIME=ON"
-+            ]
-+          else
-+            [ "-DFAT_RUNTIME=OFF" ]
-+            ++ lib.optional stdenv.hostPlatform.avx2Support "-DBUILD_AVX2=ON"
-+            ++ lib.optional stdenv.hostPlatform.avx512Support "-DBUILD_AVX512=ON"
-+        )
-     );
- 
-   doCheck = true;
-@@ -95,7 +113,14 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.vectorcamp.gr/vectorscan/";
-     changelog = "https://github.com/VectorCamp/vectorscan/blob/${src.rev}/CHANGELOG-vectorscan.md";
-     platforms = platforms.unix;
--    license = with licenses; [ bsd3 /* and */ bsd2 /* and */ licenses.boost ];
--    maintainers = with maintainers; [ tnias vlaci ];
-+    license = with licenses; [
-+      bsd3 # and
-+      bsd2 # and
-+      licenses.boost
-+    ];
-+    maintainers = with maintainers; [
-+      tnias
-+      vlaci
-+    ];
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370170
+base-commit: b2775252bac01d5ec8cd983ea05b233dbd73e208

@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.open-interpreter: fix build
-Date: Thu, 02 Jan 2025 12:55:52 +0000
-Message-ID: <369798.merged.1735822552@nixpkgs.nixlore.dev>
-In-Reply-To: <369798@nixpkgs.nixlore.dev>
-References: <369798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsclient: 1.6.5 -> 1.6.6
+Date: Thu, 02 Jan 2025 13:05:47 +0000
+Message-ID: <370046.r2527539321@nixpkgs.nixlore.dev>
+In-Reply-To: <370046@nixpkgs.nixlore.dev>
+References: <370046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369798
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370046#pullrequestreview-2527539321
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cb31dc95571dc51a4fe04b632e7387b587d5a0f.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.12.14 -> 0.12.16
-Date: Thu, 02 Jan 2025 14:28:14 +0000
-Message-ID: <370250.c2567858908@nixpkgs.nixlore.dev>
-In-Reply-To: <370250@nixpkgs.nixlore.dev>
-References: <370250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbeaver-bin: 24.3.0 -> 24.3.2
+Date: Thu, 02 Jan 2025 14:28:33 +0000
+Message-ID: <370248.c2567859330@nixpkgs.nixlore.dev>
+In-Reply-To: <370248@nixpkgs.nixlore.dev>
+References: <370248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370250#issuecomment-2567858908
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370248#issuecomment-2567859330
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370250`
+Command: `nixpkgs-review pr 370248`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- tinymist
-- vimPlugins.typst-preview-nvim
-- vscode-extensions.myriad-dreamin.tinymist
+- dbeaver-bin
 
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- tinymist
-- vimPlugins.typst-preview-nvim
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- tinymist
-- vimPlugins.typst-preview-nvim
-- vscode-extensions.myriad-dreamin.tinymist
+(the failing check is unrelated to this PR, see https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2567511203)

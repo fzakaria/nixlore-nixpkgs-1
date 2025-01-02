@@ -1,70 +1,47 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `cloudflared` build from source uses a custom `go` toolchain
-Date: Thu, 02 Jan 2025 10:57:38 +0000
-Message-ID: <370185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eval/tag: remove pull request author from reviewer list
+Date: Thu, 02 Jan 2025 10:58:06 +0000
+Message-ID: <370186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370185
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370186
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Things done
 
-See installation steps: https://github.com/cloudflare/cloudflared?tab=readme-ov-file#installing-cloudflared
+*Untested*
 
-I encountered this while creating tunnels using `services.cloudflared.tunnels`, the service was failing with `ERR Failed to serve quic connection error="context canceled" connIndex=0 event=0`.
-
-Upon checking the issues in `cloudflared`, I came across the solution: https://github.com/cloudflare/cloudflared/issues/1158#issuecomment-1898600834
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Create cloudflared tunnels:
-```
-services.cloudflared = {
-    enable = true;
-    tunnels = {
-      “<tunnel-name>" = {
-        credentialsFile = <path-to-credentials-file>;
-        ingress = {
-          “<domain>" = {
-            service = “<localhost-service-url>";
-          };
-        };
-      };
-    };
-  };
-```
-2. Inspect the logs of the service with `journalctl`
-
-## Expected behavior
-
-Successful cloudflare tunnel creation
-
-## Metadata
-- system: `"aarch64-linux"`
- - host os: `Linux 6.1.63, NixOS, 24.11 (Vicuna), 24.11.20250101.b277525`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/8f9nabkqi1mzgg16lcr4i8bqkxbsc6bw-source`
-
-## Notify maintainers
-@bbigras @ericnorris @thoughtpolice @piperswe @qjoly
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370185
+GitHub: https://github.com/NixOS/nixpkgs/pull/370186
+base-commit: 671f385be422c6d90545a1b5edc77003f6c19a49

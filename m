@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alphafold3: init at 3.0.0-unstable-2024-12-20
-Date: Thu, 02 Jan 2025 15:31:36 +0000
-Message-ID: <370254.rc1900993209@nixpkgs.nixlore.dev>
-In-Reply-To: <370254.rc1900965633@nixpkgs.nixlore.dev>
-References: <370254@nixpkgs.nixlore.dev> <370254.rc1900965633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ftjam: drop
+Date: Thu, 02 Jan 2025 15:32:15 +0000
+Message-ID: <370198.r2527772581@nixpkgs.nixlore.dev>
+In-Reply-To: <370198@nixpkgs.nixlore.dev>
+References: <370198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370254#discussion_r1900993209
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370198#pullrequestreview-2527772581
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax-triton/default.nix b/pkgs/development/python-modules/jax-triton/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  # require CUDA supported jax
-> +  dontUsePythonImportsCheck = !cudaSupport;
-> +
-> +  pythonImportsCheck = [ "jax_triton" ];
-> +
-> +  # require GPU access
-> +  doCheck = false;
-> +
+Approved.
 
-python builder sets `update-python-libraries`, so it is not necessary.
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

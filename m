@@ -1,43 +1,70 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] docs/breakpointHook: simplify instructions
-Date: Thu, 02 Jan 2025 10:55:06 +0000
-Message-ID: <370184.patch.3e81636c90a9@nixpkgs.nixlore.dev>
-In-Reply-To: <370184@nixpkgs.nixlore.dev>
-References: <370184@nixpkgs.nixlore.dev>
+Subject: `cloudflared` build from source uses a custom `go` toolchain
+Date: Thu, 02 Jan 2025 10:57:38 +0000
+Message-ID: <370185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184/commits/3e81636c90a956cf9a0c7d590502f9d77105242d
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370185
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/hooks/breakpoint.section.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/doc/hooks/breakpoint.section.md b/doc/hooks/breakpoint.section.md
-index b7f1979586de..cbc93b0fb988 100644
---- a/doc/hooks/breakpoint.section.md
-+++ b/doc/hooks/breakpoint.section.md
-@@ -1,6 +1,6 @@
- # breakpointHook {#breakpointhook}
- 
--This hook will make a build pause instead of stopping when a failure happens. It prevents nix from cleaning up the build environment immediately and allows the user to attach to a build environment using the `cntr` command. Upon build error it will print instructions on how to use `cntr`, which can be used to enter the environment for debugging. Installing cntr and running the command will provide shell access to the build sandbox of failed build. At `/var/lib/cntr` the sandboxed filesystem is mounted. All commands and files of the system are still accessible within the shell. To execute commands from the sandbox use the cntr exec subcommand. `cntr` is only supported on Linux-based platforms. To use it first add `cntr` to your `environment.systemPackages` on NixOS or alternatively to the root user on non-NixOS systems. Then in the package that is supposed to be inspected, add `breakpointHook` to `nativeBuildInputs`.
-+This hook makes a build pause instead of stopping when a failure occurs. It prevents Nix from cleaning up the build environment immediately and allows the user to attach to the build environment. Upon a build error, it will print instructions that can be used to enter the environment for debugging. breakpointHook is only available on Linux. To use it, add `breakpointHook` to `nativeBuildInputs` in the package to be inspected.
- 
- ```nix
- {
-@@ -8,10 +8,10 @@ This hook will make a build pause instead of stopping when a failure happens. It
- }
- ```
- 
--When a build failure happens there will be an instruction printed that shows how to attach with `cntr` to the build sandbox.
-+When a build failure occurs, an instruction will be printed showing how to attach to the build sandbox.
- 
- ::: {.note}
- Caution with remote builds
- 
--This won’t work with remote builds as the build environment is on a different machine and can’t be accessed by `cntr`. Remote builds can be turned off by setting `--option builders ''` for `nix-build` or `--builders ''` for `nix build`.
-+For remote builds, the printed instructions need to be run on the remote machine, as the build sandbox is only accessible on the machine running the builds. Remote builds can be turned off by setting `--option builders ''` for `nix-build` or `--builders ''` for `nix build`. :::
- :::
+See installation steps: https://github.com/cloudflare/cloudflared?tab=readme-ov-file#installing-cloudflared
+
+I encountered this while creating tunnels using `services.cloudflared.tunnels`, the service was failing with `ERR Failed to serve quic connection error="context canceled" connIndex=0 event=0`.
+
+Upon checking the issues in `cloudflared`, I came across the solution: https://github.com/cloudflare/cloudflared/issues/1158#issuecomment-1898600834
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Create cloudflared tunnels:
+```
+services.cloudflared = {
+    enable = true;
+    tunnels = {
+      “<tunnel-name>" = {
+        credentialsFile = <path-to-credentials-file>;
+        ingress = {
+          “<domain>" = {
+            service = “<localhost-service-url>";
+          };
+        };
+      };
+    };
+  };
+```
+2. Inspect the logs of the service with `journalctl`
+
+## Expected behavior
+
+Successful cloudflare tunnel creation
+
+## Metadata
+- system: `"aarch64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 24.11 (Vicuna), 24.11.20250101.b277525`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/8f9nabkqi1mzgg16lcr4i8bqkxbsc6bw-source`
+
+## Notify maintainers
+@bbigras @ericnorris @thoughtpolice @piperswe @qjoly
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370185

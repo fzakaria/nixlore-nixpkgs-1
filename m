@@ -1,90 +1,53 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.kernel-generic: avoid kernel aliases
-Date: Thu, 02 Jan 2025 00:18:28 +0000
-Message-ID: <370075.patch.573331367d96@nixpkgs.nixlore.dev>
-In-Reply-To: <370075@nixpkgs.nixlore.dev>
-References: <370075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: add openssl as explicit buildInput
+Date: Thu, 02 Jan 2025 00:28:17 +0000
+Message-ID: <370076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370075/commits/573331367d96fb988b66737dcf249c8304f991f6
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370076
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem worth it to claim to have a test for kernels that aren't actually in `nixpkgs`.
+fixes #369446
 
-Also, remove a top-level `with` statement and reshape the code to continue working.
+openssl is propagated by libfido2, which breaks systemd compliation in case fido support is disabled.
+
+importd should enable openssl if gcrypt is disabled https://github.com/systemd/systemd/blob/89c4fe6c211d5e9cb380329f638609dec26bed0a/meson.build#L1637
+
+I am still building, tho i already wanted to create the pr to gather feedback from the issue creator. Aside already that every feedback is welcome.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/kernel-generic.nix | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index de0f016dbcce..533db5b90ce3 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -4,8 +4,6 @@
-   pkgs ? import ../.. { inherit system config; },
- }@args:
- 
--with pkgs.lib;
--
- let
-   testsForLinuxPackages =
-     linuxPackages:
-@@ -13,13 +11,7 @@ let
-       { pkgs, ... }:
-       {
-         name = "kernel-${linuxPackages.kernel.version}";
--        meta = with pkgs.lib.maintainers; {
--          maintainers = [
--            nequissimus
--            atemu
--            ma27
--          ];
--        };
-+        meta = { inherit maintainers; };
- 
-         nodes.machine =
-           { ... }:
-@@ -33,7 +25,11 @@ let
-         '';
-       }
-     ) args);
--  kernels = pkgs.linuxKernel.vanillaPackages // {
-+
-+  # Skip kernels whose definition is `throw`.
-+  kernelShallowlyEvals = name: kernel: (builtins.tryEval kernel).success;
-+
-+  kernels = (pkgs.lib.filterAttrs kernelShallowlyEvals pkgs.linuxKernel.vanillaPackages) // {
-     inherit (pkgs.linuxKernel.packages)
-       linux_5_4_hardened
-       linux_5_10_hardened
-@@ -48,19 +44,24 @@ let
-       linux_rt_6_1
-       linux_rt_6_6
-       linux_libre
--
-       linux_testing
-       ;
-   };
- 
-+  maintainers = with pkgs.lib.maintainers; [
-+    nequissimus
-+    atemu
-+    ma27
-+  ];
-+
- in
--mapAttrs (_: lP: testsForLinuxPackages lP) kernels
-+builtins.mapAttrs (_: lP: testsForLinuxPackages lP) kernels
- // {
-   passthru = {
-     inherit testsForLinuxPackages;
- 
-     # Useful for development testing of all Kernel configs without building full Kernel
--    configfiles = mapAttrs (_: lP: lP.kernel.configfile) kernels;
-+    configfiles = builtins.mapAttrs (_: lP: lP.kernel.configfile) kernels;
- 
-     testsForKernel = kernel: testsForLinuxPackages (pkgs.linuxPackagesFor kernel);
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370076
+base-commit: f9115f9d607784db5ecdc4457cfc08cb9383ac1a

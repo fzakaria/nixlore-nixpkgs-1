@@ -1,43 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zfs-replicate: patch path to lz4 binary
-Date: Thu, 02 Jan 2025 14:44:26 +0000
-Message-ID: <370241.c2567881990@nixpkgs.nixlore.dev>
-In-Reply-To: <370241@nixpkgs.nixlore.dev>
-References: <370241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tone: 0.2.3 -> 0.2.4
+Date: Thu, 02 Jan 2025 14:45:59 +0000
+Message-ID: <370252.rc1900949088@nixpkgs.nixlore.dev>
+In-Reply-To: <370252.patch.4789876b3b0e@nixpkgs.nixlore.dev>
+References: <370252@nixpkgs.nixlore.dev> <370252.patch.4789876b3b0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370241#issuecomment-2567881990
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370252#discussion_r1900949088
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/to/tone/package.nix b/pkgs/by-name/to/tone/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370241`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zfs-replicate
-- zfs-replicate.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zfs-replicate
-- zfs-replicate.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zfs-replicate
-- zfs-replicate.dist
+could be switched to use tag instead of rev, right?

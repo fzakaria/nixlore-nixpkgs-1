@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] last: 1592 -> 1607
-Date: Wed, 01 Jan 2025 21:49:57 +0000
-Message-ID: <362313.merged.1735768197@nixpkgs.nixlore.dev>
-In-Reply-To: <362313@nixpkgs.nixlore.dev>
-References: <362313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] megacmd: add ffmpeg and freeimage support; add darwin support
+Date: Thu, 02 Jan 2025 10:03:20 +0000
+Message-ID: <362308.r2527301175@nixpkgs.nixlore.dev>
+In-Reply-To: <362308@nixpkgs.nixlore.dev>
+References: <362308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362313
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362308#pullrequestreview-2527301175
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1484d6bfdf04708a5711f5ff3408fe5dd29f6bab.
+Approved.
+
+Reviewed-by: lunik1 <lunik1@users.noreply.github.com>

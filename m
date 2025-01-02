@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LucaDev" <LucaDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: avoid overriding makeFlags
-Date: Thu, 02 Jan 2025 12:01:09 +0000
-Message-ID: <368865.merged.1735819269@nixpkgs.nixlore.dev>
-In-Reply-To: <368865@nixpkgs.nixlore.dev>
-References: <368865@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Linux netkit driver
+Date: Thu, 02 Jan 2025 12:26:41 +0000
+Message-ID: <368918.c2567700263@nixpkgs.nixlore.dev>
+In-Reply-To: <368918@nixpkgs.nixlore.dev>
+References: <368918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368865
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368918#issuecomment-2567700263
+X-GitHub-Login: LucaDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 753f9a37bdc245c0ce4cfa8da8597e80f50a8502.
+Other Distros like Debian & Ubuntu also support NETKIT out of the box.
+See: https://salsa.debian.org/kernel-team/linux/-/blob/debian/latest/debian/config/config#L3096
+
+Would make a great addition IMHO.

@@ -1,49 +1,60 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.mne-python: 1.8.0 -> 1.9.0; fix pname
-Date: Thu, 02 Jan 2025 02:37:21 +0000
-Message-ID: <370107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pymatreader: 0.0.31 -> 1.0.0
+Date: Thu, 02 Jan 2025 02:37:22 +0000
+Message-ID: <370107.patch.5710d8b86a2d@nixpkgs.nixlore.dev>
+In-Reply-To: <370107@nixpkgs.nixlore.dev>
+References: <370107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370107/commits/5710d8b86a2df86cfb5dd843c5486025b8cb6274
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python312Packages.pymatreader: 0.0.31 -> 1.0.0
-
-Fix pname to match egg-info as assumed by certain tooling.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pymatreader/default.nix       | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370107
-base-commit: 4d24b79482f7500654494334ecc6fc88ab0d33d7
+diff --git a/pkgs/development/python-modules/pymatreader/default.nix b/pkgs/development/python-modules/pymatreader/default.nix
+index 486e88a313a4..fe3ae05cd24e 100644
+--- a/pkgs/development/python-modules/pymatreader/default.nix
++++ b/pkgs/development/python-modules/pymatreader/default.nix
+@@ -2,7 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitLab,
+-  setuptools,
++  hatchling,
++  hatch-regex-commit,
+   h5py,
+   numpy,
+   scipy,
+@@ -12,19 +13,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymatreader";
+-  version = "0.0.31";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     owner = "obob";
+     repo = "pymatreader";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-pYObmvqA49sHjpZcwXkN828R/N5CSpmr0OyyxzDiodQ=";
++    tag = "v${version}";
++    hash = "sha256-cDEGEvBSj3gmjA+8aXULwuBVk09BLQbA91CNAxgtiLA=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [
++    hatchling
++    hatch-regex-commit
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     h5py
+     numpy
+     scipy

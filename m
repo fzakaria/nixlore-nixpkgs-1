@@ -1,59 +1,105 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.sagemaker-core: 1.0.11 -> 1.0.17
-Date: Fri, 03 Jan 2025 23:23:50 +0000
-Message-ID: <370747.patch.4f069582ad4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.sagemaker: 2.232.3 -> 2.237.2
+Date: Fri, 03 Jan 2025 23:23:51 +0000
+Message-ID: <370747.patch.8146305d0f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <370747@nixpkgs.nixlore.dev>
 References: <370747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370747/commits/4f069582ad4d7d4c46ec6660377a5f2de9d7f147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370747/commits/8146305d0f7c2fbb2cf5523592ccfa7646be9084
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws/sagemaker-core/compare/refs/tags/v1.0.11...v1.0.17
+Diff: https://github.com/aws/sagemaker-python-sdk/compare/refs/tags/v2.232.3...v2.237.2
 
-Changelog: https://github.com/aws/sagemaker-core/blob/refs/tags/v1.0.17/CHANGELOG.md
+Changelog: https://github.com/aws/sagemaker-python-sdk/blob/v2.237.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/sagemaker-core/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/sagemaker/default.nix           | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sagemaker-core/default.nix b/pkgs/development/python-modules/sagemaker-core/default.nix
-index 720afdbec844..4b5eb9dd9487 100644
---- a/pkgs/development/python-modules/sagemaker-core/default.nix
-+++ b/pkgs/development/python-modules/sagemaker-core/default.nix
-@@ -25,14 +25,14 @@
+diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
+index 97213af88545..774e4e5b4a40 100644
+--- a/pkgs/development/python-modules/sagemaker/default.nix
++++ b/pkgs/development/python-modules/sagemaker/default.nix
+@@ -11,10 +11,12 @@
+   boto3,
+   cloudpickle,
+   docker,
++  fastapi,
+   google-pasta,
+   importlib-metadata,
+   jsonschema,
+   numpy,
++  omegaconf,
+   packaging,
+   pandas,
+   pathos,
+@@ -24,12 +26,12 @@
+   pyyaml,
+   requests,
+   sagemaker-core,
+-  sagemaker-mlflow,
+   schema,
+   smdebug-rulesconfig,
+   tblib,
+   tqdm,
+   urllib3,
++  uvicorn,
+ 
+   # optional-dependencies
+   scipy,
+@@ -38,14 +40,14 @@
  
  buildPythonPackage rec {
-   pname = "sagemaker-core";
--  version = "1.0.11";
-+  version = "1.0.17";
+   pname = "sagemaker";
+-  version = "2.232.3";
++  version = "2.237.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "aws";
-     repo = "sagemaker-core";
+     repo = "sagemaker-python-sdk";
      tag = "v${version}";
--    hash = "sha256-6r8roHMJ4s/+mGiPeMVZ9wagdXNJQ3+tUFZ/7T+NQBc=";
-+    hash = "sha256-zRdY0LWIOMY6fBqLje6WFYci46WlcxliI8PFAipiIuw=";
+-    hash = "sha256-6kGxmgkR/1ih2V49C9aEUBBCJS6s1Jbev80FDnJtHFg=";
++    hash = "sha256-cNBPuXoViHy03ZMBrF3+xeMSUpovi1lloXizBvgNJmw=";
    };
  
    build-system = [
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
+@@ -57,6 +59,8 @@ buildPythonPackage rec {
+     "boto3"
+     "cloudpickle"
+     "importlib-metadata"
++    "numpy"
++    "omegaconf"
+     "protobuf"
    ];
  
-   pythonRelaxDeps = [
-+    "boto3"
-     "importlib-metadata"
-     "mock"
+@@ -65,10 +69,12 @@ buildPythonPackage rec {
+     boto3
+     cloudpickle
+     docker
++    fastapi
+     google-pasta
+     importlib-metadata
+     jsonschema
+     numpy
++    omegaconf
+     packaging
+     pandas
+     pathos
+@@ -78,12 +84,12 @@ buildPythonPackage rec {
+     pyyaml
+     requests
+     sagemaker-core
+-    sagemaker-mlflow
+     schema
+     smdebug-rulesconfig
+     tblib
+     tqdm
+     urllib3
++    uvicorn
    ];
-@@ -75,7 +76,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python SDK designed to provide an object-oriented interface for interacting with Amazon SageMaker resources";
-     homepage = "https://github.com/aws/sagemaker-core";
--    changelog = "https://github.com/aws/sagemaker-core/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/aws/sagemaker-core/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
+ 
+   doCheck = false; # many test dependencies are not available in nixpkgs

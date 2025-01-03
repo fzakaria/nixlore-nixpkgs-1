@@ -1,15 +1,23 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: backport BaseDomain and ServerURL checks
-Date: Fri, 03 Jan 2025 10:05:40 +0000
-Message-ID: <358255.c2568978602@nixpkgs.nixlore.dev>
-In-Reply-To: <358255@nixpkgs.nixlore.dev>
-References: <358255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ludusavi: 0.25.0 -> 0.27.0
+Date: Fri, 03 Jan 2025 14:50:33 +0000
+Message-ID: <358080.rc1901856733@nixpkgs.nixlore.dev>
+In-Reply-To: <358080.rc1898427995@nixpkgs.nixlore.dev>
+References: <358080@nixpkgs.nixlore.dev> <358080.rc1898427995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358255#issuecomment-2568978602
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358080#discussion_r1901856733
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this while upgrading. Can we get this merged please :)
+> diff --git a/pkgs/by-name/lu/ludusavi/package.nix b/pkgs/by-name/lu/ludusavi/package.nix
+> @@ -94,7 +109,7 @@ rustPlatform.buildRustPackage rec {
+>      homepage = "https://github.com/mtkennerly/ludusavi";
+>      changelog = "https://github.com/mtkennerly/ludusavi/blob/v${version}/CHANGELOG.md";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ pasqui23 ];
+> +    maintainers = with maintainers; [ pasqui23 megheaiulian];
+
+@donovanglover Thank you for the feedback. Please check again!

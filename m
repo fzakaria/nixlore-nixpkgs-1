@@ -1,27 +1,29 @@
-From: "juliuskreutz" <juliuskreutz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
-Date: Fri, 03 Jan 2025 06:51:59 +0000
-Message-ID: <364133.rc1901511696@nixpkgs.nixlore.dev>
-In-Reply-To: <364133.rc1901356737@nixpkgs.nixlore.dev>
-References: <364133@nixpkgs.nixlore.dev> <364133.rc1901356737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebeat8: init at 8.16.1
+Date: Fri, 03 Jan 2025 07:44:36 +0000
+Message-ID: <364263.rc1901537182@nixpkgs.nixlore.dev>
+In-Reply-To: <364263.patch.dc72483b0aa3@nixpkgs.nixlore.dev>
+References: <364263@nixpkgs.nixlore.dev> <364263.patch.dc72483b0aa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133#discussion_r1901511696
-X-GitHub-Login: juliuskreutz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364263#discussion_r1901537182
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoho-mail-desktop/package.nix b/pkgs/by-name/zo/zoho-mail-desktop/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/by-name/fi/filebeat8/package.nix b/pkgs/by-name/fi/filebeat8/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +  };
+> +buildGoModule rec {
+> +  pname = "filebeat";
+> +  version = "8.16.1";
 > +
-> +  extracted = appimageTools.extract { inherit pname version src; };
-> +
-> +  extraInstallCommands = ''
-> +    install -m 444 -D ${extracted}/${pname}.desktop -t $out/share/applications
-> +    substituteInPlace $out/share/applications/${pname}.desktop \
-> +      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+> +  src = fetchFromGitHub {
+> +    owner = "elastic";
+> +    repo = "beats";
+> +    rev = "v${version}";
 
-Just curious. What's the reasoning behind these changes?
+```suggestion
+    tag = "v${version}";
+```

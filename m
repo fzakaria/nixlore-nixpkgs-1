@@ -1,30 +1,23 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libf2c: mark cross as broken
-Date: Fri, 03 Jan 2025 19:14:37 +0000
-Message-ID: <370600.c2569698018@nixpkgs.nixlore.dev>
-In-Reply-To: <370600@nixpkgs.nixlore.dev>
-References: <370600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 24.3.2 -> 24.3.3
+Date: Fri, 03 Jan 2025 19:14:42 +0000
+Message-ID: <370696.rc1902088256@nixpkgs.nixlore.dev>
+In-Reply-To: <370696.patch.22ed6be32516@nixpkgs.nixlore.dev>
+References: <370696@nixpkgs.nixlore.dev> <370696.patch.22ed6be32516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370600#issuecomment-2569698018
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370696#discussion_r1902088256
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/mesa/gbm.nix b/pkgs/development/libraries/mesa/gbm.nix
+> @@ -15,9 +15,19 @@
+>  let
+>    common = import ./common.nix { inherit lib fetchFromGitLab; };
+>  in
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370600`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- flopoco
-- freecad
-- freecad-wayland
-- libf2c
-- wcpg
+Also, `finalAttrs`?

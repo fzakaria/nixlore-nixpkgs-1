@@ -1,15 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-replicate: fix typo in comment
-Date: Fri, 03 Jan 2025 07:45:05 +0000
-Message-ID: <370524.merged.1735890305@nixpkgs.nixlore.dev>
-In-Reply-To: <370524@nixpkgs.nixlore.dev>
-References: <370524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pypy{27,310}: 7.3.12 -> 7.3.17
+Date: Fri, 03 Jan 2025 07:47:17 +0000
+Message-ID: <370527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370524
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370527
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67f493b587f910b203f162447ac05778d332229e.
+Regular update. I checked, tcl-8_5 for prebuilt pypy can't be updated.
+
+Fixes #280855
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370527
+base-commit: dbbc4b1b28a9d2d2043fbf23aefbb86a6b06a25a

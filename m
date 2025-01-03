@@ -1,27 +1,24 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-tidy: 4.14.0 -> 4.15.0
-Date: Fri, 03 Jan 2025 09:59:43 +0000
-Message-ID: <369775.c2568970930@nixpkgs.nixlore.dev>
-In-Reply-To: <369775@nixpkgs.nixlore.dev>
-References: <369775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
+Date: Fri, 03 Jan 2025 09:59:47 +0000
+Message-ID: <369746.rc1901630805@nixpkgs.nixlore.dev>
+In-Reply-To: <369746.rc1901630284@nixpkgs.nixlore.dev>
+References: <369746@nixpkgs.nixlore.dev> <369746.rc1901630284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369775#issuecomment-2568970930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#discussion_r1901630805
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6820,7 +6820,7 @@ with pkgs;
+>      zig = buildPackages.zig_0_12;
+>      inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+>    };
+> -  cargo-msrv = callPackage ../development/tools/rust/cargo-msrv {
+> +  cargo-msrv = callPackage ../by-name/ca/cargo-msrv/package.nix {
+>      inherit (darwin.apple_sdk.frameworks) Security;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369775`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- robotframework-tidy
-- robotframework-tidy.dist
+(Also `libconv` is probably not required anymore for Darwin).

@@ -1,18 +1,25 @@
-From: "sents" <sents@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ansible-compat
-Date: Fri, 03 Jan 2025 07:21:25 +0000
-Message-ID: <370517.c2568787610@nixpkgs.nixlore.dev>
-In-Reply-To: <370517@nixpkgs.nixlore.dev>
-References: <370517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fbvnc: fix build with GCC 14
+Date: Fri, 03 Jan 2025 07:28:59 +0000
+Message-ID: <370523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370517#issuecomment-2568787610
-X-GitHub-Login: sents
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370523
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test `test_config.py` fails because  test in 24.9.1 is incompatible with current ansible releases as it requests the deprecated `DEFAULT_GATHER_TIMEOUT` option.
-We should update ansible-compat to 24.10.0.
+Alternative would be to drop the package. It has seen no code changes in 13 years.
 
-Edit: I should put on my glasses when looking for existing pull-requests
+ref. #356812
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370523
+base-commit: 4138c1b330db6ac6f67abcc9988202e231b3ec54

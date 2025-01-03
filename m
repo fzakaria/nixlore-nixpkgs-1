@@ -1,35 +1,47 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] workflows/eval: Minor cleanup
-Date: Fri, 03 Jan 2025 20:30:57 +0000
-Message-ID: <370709.patch.0fb6e88fe33f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] ci/request-reviews: Don't request reviews from non-repo-collaborators
+Date: Fri, 03 Jan 2025 20:30:58 +0000
+Message-ID: <370709.patch.1b7595a92291@nixpkgs.nixlore.dev>
 In-Reply-To: <370709@nixpkgs.nixlore.dev>
 References: <370709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370709/commits/0fb6e88fe33fc8114ad369eb66097ccf40b67365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370709/commits/1b7595a92291fa854447fb8d049b0d197392f276
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ${{ }} syntax is best avoided in scripts. While it wouldn't be a
-problem here, let's do this for consistency
+Fixes this problem for maintainer-based reviews when the maintainer
+didn't yet accept or missed the automated invite:
 
-(cherry picked from commit ab248be504bc38a3ea0f7409d31109b45e619224)
+    gh: Reviews may only be requested from collaborators. One or more of
+the users or teams you specified is not a collaborator of the
+NixOS/nixpkgs repository. (HTTP 422)
+
+(cherry picked from commit 077007a65827b7c8127458adf2c3661b91fc5545)
 ---
- .github/workflows/eval.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ci/request-reviews/process-reviewers.sh | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index a813c7297288..2e99bb17b8bb 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -293,7 +293,7 @@ jobs:
-           # Request reviewers from maintainers of changed output paths
-           GH_TOKEN=${{ steps.app-token.outputs.token }} gh api \
-             --method POST \
--            /repos/${{ github.repository }}/pulls/${{ github.event.number }}/requested_reviewers \
-+            /repos/"$REPOSITORY"/pulls/"$NUMBER"/requested_reviewers \
-             --input reviewers.json
+diff --git a/ci/request-reviews/process-reviewers.sh b/ci/request-reviews/process-reviewers.sh
+index ec929e25b900..52c0dca0b559 100755
+--- a/ci/request-reviews/process-reviewers.sh
++++ b/ci/request-reviews/process-reviewers.sh
+@@ -47,6 +47,16 @@ while read -r user; do
+     fi
+ done < "$tmp/already-reviewed-by"
  
-         env:
++for user in "${!users[@]}"; do
++    if ! gh api \
++        -H "Accept: application/vnd.github+json" \
++        -H "X-GitHub-Api-Version: 2022-11-28" \
++        "/repos/$baseRepo/collaborators/$user" >&2; then
++        log "User $user is not a repository collaborator, probably missed the automated invite to the maintainers team (see <https://github.com/NixOS/nixpkgs/issues/234293>), ignoring"
++        unset 'users[$user]'
++    fi
++done
++
+ # Turn it into a JSON for the GitHub API call to request PR reviewers
+ jq -n \
+     --arg users "${!users[*]}" \

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "juliuskreutz" <juliuskreutz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: 2.4.11 -> 2.5.1
-Date: Fri, 03 Jan 2025 01:37:03 +0000
-Message-ID: <364121.c2568592744@nixpkgs.nixlore.dev>
-In-Reply-To: <364121@nixpkgs.nixlore.dev>
-References: <364121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
+Date: Fri, 03 Jan 2025 06:51:59 +0000
+Message-ID: <364133.rc1901511696@nixpkgs.nixlore.dev>
+In-Reply-To: <364133.rc1901356737@nixpkgs.nixlore.dev>
+References: <364133@nixpkgs.nixlore.dev> <364133.rc1901356737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364121#issuecomment-2568592744
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133#discussion_r1901511696
+X-GitHub-Login: juliuskreutz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I forgot that ofborg is dead... But it still doesn't build on my machine, it seems?
+> diff --git a/pkgs/by-name/zo/zoho-mail-desktop/package.nix b/pkgs/by-name/zo/zoho-mail-desktop/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  extracted = appimageTools.extract { inherit pname version src; };
+> +
+> +  extraInstallCommands = ''
+> +    install -m 444 -D ${extracted}/${pname}.desktop -t $out/share/applications
+> +    substituteInPlace $out/share/applications/${pname}.desktop \
+> +      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+
+Just curious. What's the reasoning behind these changes?

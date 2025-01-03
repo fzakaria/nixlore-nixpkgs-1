@@ -1,19 +1,31 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "Michael Livshin" <mlivshin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] udev: substitute /usr/bin/cat in rules
-Date: Fri, 03 Jan 2025 23:00:43 +0000
-Message-ID: <370740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] udev: substitute /usr/bin/cat in rules
+Date: Fri, 03 Jan 2025 23:00:44 +0000
+Message-ID: <370740.patch.cdc84fcc96b0@nixpkgs.nixlore.dev>
+In-Reply-To: <370740@nixpkgs.nixlore.dev>
+References: <370740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370740/commits/cdc84fcc96b0608021937393a1230242882043d5
 X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alsa-utils 1.2.13 introduced a change to a udev rules file that references /usr/bin/cat, so let's substitute that too.
-
-avoids NixOS build failure with "/usr/bin/cat is called in udev rules but is not executable or does not exist".
-
+Used by alsa-utils 1.2.13.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/370740
-base-commit: 7f5756b006eb2761bc02c1e0482fd074f21e6917
+ nixos/modules/services/hardware/udev.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index 0d6c78cf29c4..fe08a472bbae 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -66,6 +66,7 @@ let
+           --replace \"/sbin/blkid \"${pkgs.util-linux}/sbin/blkid \
+           --replace \"/bin/mount \"${pkgs.util-linux}/bin/mount \
+           --replace /usr/bin/readlink ${pkgs.coreutils}/bin/readlink \
++          --replace /usr/bin/cat ${pkgs.coreutils}/bin/cat \
+           --replace /usr/bin/basename ${pkgs.coreutils}/bin/basename 2>/dev/null
+       ${lib.optionalString (initrdBin != null) ''
+         substituteInPlace $i --replace '/run/current-system/systemd' "${lib.removeSuffix "/bin" initrdBin}"

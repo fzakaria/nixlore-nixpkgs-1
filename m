@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotifyd: 0.3.5-unstable-2024-10-21 -> 0.3.5-unstable-2024-12-27
-Date: Fri, 03 Jan 2025 05:32:11 +0000
-Message-ID: <370499.patch.3e77619fae72@nixpkgs.nixlore.dev>
-In-Reply-To: <370499@nixpkgs.nixlore.dev>
-References: <370499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-tauri: 2.1.1 -> 2.2.0
+Date: Fri, 03 Jan 2025 05:36:12 +0000
+Message-ID: <370500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370499/commits/3e77619fae721b7be83691b537f2a9665d4458cc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370500
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64c4ca10bc72a675aed054182599b18f9033af3f)
----
- pkgs/by-name/sp/spotifyd/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/tauri-apps/tauri/compare/refs/tags/tauri-v2.1.1...tauri-v2.2.0
 
-diff --git a/pkgs/by-name/sp/spotifyd/package.nix b/pkgs/by-name/sp/spotifyd/package.nix
-index 45e43876ae0c..627a15215fdc 100644
---- a/pkgs/by-name/sp/spotifyd/package.nix
-+++ b/pkgs/by-name/sp/spotifyd/package.nix
-@@ -25,16 +25,16 @@
- 
- rustPackages.rustPlatform.buildRustPackage rec {
-   pname = "spotifyd";
--  version = "0.3.5-unstable-2024-10-21";
-+  version = "0.3.5-unstable-2024-12-27";
- 
-   src = fetchFromGitHub {
-     owner = "Spotifyd";
-     repo = "spotifyd";
--    rev = "b25538f5c4dfc5b376927e7edf71c7c988492ace";
--    hash = "sha256-50eUVax3yqwncQUWgCPc0PHVUuUERQ9iORSSajPHB9c=";
-+    rev = "c6e6af449b75225224158aeeef64de485db1139e";
-+    hash = "sha256-0HDrnEeqynb4vtJBnXyItprJkP+ZOAKIBP68Ht9xr2c=";
-   };
- 
--  cargoHash = "sha256-3aEBLPyf72o9gF58j9OANpcqD/IClb2alfAEKRFzatU=";
-+  cargoHash = "sha256-bRO7cK+BlAUEr6DlK7GSJf/WNoCM4SYq/lZ8e9ENJZw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.2.0
+```console
+$ nix-build -A cargo-tauri -A cargo-tauri.passthru.tests
+/nix/store/wgx7pfdw5rws1v50hbir14s8z46pw9d9-tauri-2.2.0
+/nix/store/m3kchmzyrhpyfh8wm83wwzjdzdr27axs-test-app-2.2.0
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370500
+base-commit: c45cf01ad93e0ba6676ed44501ed3d755d30298b

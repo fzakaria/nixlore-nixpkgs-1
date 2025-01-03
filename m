@@ -1,26 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprfocus: fix build
-Date: Fri, 03 Jan 2025 15:42:23 +0000
-Message-ID: <370636.c2569437103@nixpkgs.nixlore.dev>
-In-Reply-To: <370636@nixpkgs.nixlore.dev>
-References: <370636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wesnoth: 1.18.2 -> 1.18.3; Revert "wesnoth: pin to boost183 to restore the build"
+Date: Fri, 03 Jan 2025 15:44:17 +0000
+Message-ID: <370612.r2529304258@nixpkgs.nixlore.dev>
+In-Reply-To: <370612@nixpkgs.nixlore.dev>
+References: <370612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370636#issuecomment-2569437103
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370612#pullrequestreview-2529304258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370636`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprlandPlugins.hyprfocus
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

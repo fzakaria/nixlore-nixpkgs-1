@@ -1,29 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.json-api-doc: init at 0.15.0
-Date: Fri, 03 Jan 2025 22:09:06 +0000
-Message-ID: <370382.rc1902203218@nixpkgs.nixlore.dev>
-In-Reply-To: <370382.patch.0675fe18c7fa@nixpkgs.nixlore.dev>
-References: <370382@nixpkgs.nixlore.dev> <370382.patch.0675fe18c7fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: build webapp from source
+Date: Fri, 03 Jan 2025 22:10:53 +0000
+Message-ID: <370450.rc1902204131@nixpkgs.nixlore.dev>
+In-Reply-To: <370450.rc1902115539@nixpkgs.nixlore.dev>
+References: <370450@nixpkgs.nixlore.dev> <370450.rc1902115539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370382#discussion_r1902203218
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902204131
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyflick/default.nix b/pkgs/development/python-modules/pyflick/default.nix
-> @@ -1,27 +1,36 @@
+> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+> @@ -32,14 +34,54 @@ buildGoModule rec {
 > [...]
->  
->  buildPythonPackage rec {
-> -  pname = "pyflick";
-> -  version = "0.0.2";
-> -  format = "setuptools";
-> -
-> -  disabled = pythonOlder "3.6";
-> +  pname = "py-flick";
+> +  webapp = buildNpmPackage rec {
+> +    pname = "mattermost-webapp";
+> +    inherit version src;
+> +
+> +    sourceRoot = "${src.name}/webapp";
+> +
+> +    # Fix build dependency conflicts
+> +    patchedPackageJSON = runCommand "package.json" { } ''
 
-https://github.com/ZephireNZ/PyFlick/blob/v1.1.2/pyproject.toml#L6
+This postFetch is our approach in Bruno. Works flawless. Updates automatically on bumps, r-ryantm friendly.
 
-That should be pyflick.
+If the issue is not in missing stuff in package.json there is no reason to not use it.

@@ -1,23 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Fri, 03 Jan 2025 18:48:07 +0000
-Message-ID: <369283.r2529546624@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 18:50:24 +0000
+Message-ID: <369283.rc1902071143@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.rc1902062531@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.rc1902062531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#pullrequestreview-2529546624
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1902071143
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  ...
+> +}@attrs:
+> +let
+> +  typstPkgPrefix = "typst-package";
+> +in
+> +stdenvNoCC.mkDerivation (
+> +  attrs
+> +  // (with attrs; rec {
 
-Hello,
-
-Thanks for tackling this, I have a few comments, let me know if you have questions.
-
-@jtojnar : I know you're busy these days, but if you could have a look at this, it would be great.
-
-Thanks!
+That `rec` in particular is doing nothing. https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1902049807

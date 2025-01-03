@@ -1,175 +1,37 @@
-From: "Emily" <vcs@emily.moe>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aegisub-arch1t3cht: init at feature_12
-Date: Fri, 03 Jan 2025 00:23:07 +0000
-Message-ID: <370431.patch.ad65ce447bde@nixpkgs.nixlore.dev>
-In-Reply-To: <370431@nixpkgs.nixlore.dev>
-References: <370431@nixpkgs.nixlore.dev>
+Subject: Re: error: expected a set but found a list
+Date: Fri, 03 Jan 2025 00:23:30 +0000
+Message-ID: <370426.c2568552146@nixpkgs.nixlore.dev>
+In-Reply-To: <370426@nixpkgs.nixlore.dev>
+References: <370426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370431/commits/ad65ce447bde33a569f4772b9c934b33132d8aaf
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370426#issuecomment-2568552146
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/ae/aegisub-arch1t3cht/package.nix | 150 ++++++++++++++++++
- 1 file changed, 150 insertions(+)
- create mode 100644 pkgs/by-name/ae/aegisub-arch1t3cht/package.nix
+you might want to place your code surounded by  ```, otherwise it is not really good readable.
 
-diff --git a/pkgs/by-name/ae/aegisub-arch1t3cht/package.nix b/pkgs/by-name/ae/aegisub-arch1t3cht/package.nix
-new file mode 100644
-index 000000000000..a10007c5bb9b
---- /dev/null
-+++ b/pkgs/by-name/ae/aegisub-arch1t3cht/package.nix
-@@ -0,0 +1,150 @@
-+{
-+  lib,
-+  alsa-lib,
-+  boost,
-+  meson,
-+  config,
-+  expat,
-+  fetchFromGitHub,
-+  ffmpeg,
-+  ffms,
-+  fftw,
-+  fontconfig,
-+  freetype,
-+  fribidi,
-+  harfbuzz,
-+  hunspell,
-+  icu,
-+  intltool,
-+  libGL,
-+  libass,
-+  libpulseaudio,
-+  libuchardet,
-+  luajit,
-+  ninja,
-+  openal,
-+  pkg-config,
-+  portaudio,
-+  python3,
-+  stdenv,
-+  vapoursynth-bestsource,
-+  wrapGAppsHook3,
-+  wxGTK32,
-+  zlib,
-+  # Boolean guard flags
-+  alsaSupport ? stdenv.hostPlatform.isLinux,
-+  openalSupport ? true,
-+  portaudioSupport ? true,
-+  pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
-+  spellcheckSupport ? true,
-+  useBundledLuaJIT ? false,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "aegisub";
-+  version = "feature_12";
-+
-+  src = fetchFromGitHub {
-+    owner = "arch1t3cht";
-+    repo = "aegisub";
-+    tag = finalAttrs.version;
-+    hash = "sha256-P+0aUeFsjke3Jj/QtGJRdaS0negYSnhiuf5QCw2Of5Q=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    intltool
-+    ninja
-+    pkg-config
-+    python3
-+    wxGTK32
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs =
-+    [
-+      boost
-+      expat
-+      ffmpeg
-+      ffms
-+      fftw
-+      fontconfig
-+      freetype
-+      fribidi
-+      harfbuzz
-+      icu
-+      libGL
-+      libass
-+      libuchardet
-+      vapoursynth-bestsource
-+      wxGTK32
-+      zlib
-+    ]
-+    ++ lib.optionals alsaSupport [ alsa-lib ]
-+    ++ lib.optionals (openalSupport && !stdenv.hostPlatform.isDarwin) [ openal ]
-+    ++ lib.optionals portaudioSupport [ portaudio ]
-+    ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
-+    ++ lib.optionals spellcheckSupport [ hunspell ]
-+    ++ lib.optionals (!useBundledLuaJIT) [ (luajit.override { enable52Compat = true; }) ];
-+
-+  mesonFlags = [
-+    (lib.mesonEnable "alsa" alsaSupport)
-+    (lib.mesonEnable "openal" openalSupport)
-+    (lib.mesonEnable "libpulse" pulseaudioSupport)
-+    (lib.mesonEnable "portaudio" portaudioSupport)
-+
-+    (lib.mesonEnable "avisynth" false)
-+    # TODO: Requires upstream changes to allow using system VapourSynth.
-+    (lib.mesonEnable "vapoursynth" false)
-+
-+    (lib.mesonEnable "hunspell" spellcheckSupport)
-+
-+    (lib.mesonBool "system_luajit" (!useBundledLuaJIT))
-+  ];
-+
-+  hardeningDisable = [
-+    "bindnow"
-+    "relro"
-+  ];
-+
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    patchShebangs tools/respack.py
-+
-+    # TODO: Tests require wrapped GoogleTest; upstream support for
-+    # system version?
-+    substituteInPlace meson.build \
-+      --replace-fail "subdir('tests')" "# subdir('tests')"
-+  '';
-+
-+  # Inject the version, per the AUR package:
-+  # <https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=aegisub-arch1t3cht&id=bbbea73953858fc7bf2775a0fb92cec49afb586c>
-+  preBuild = ''
-+    cat > git_version.h <<EOF
-+    #define BUILD_GIT_VERSION_NUMBER 0
-+    #define BUILD_GIT_VERSION_STRING "${finalAttrs.version}"
-+    EOF
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/arch1t3cht/Aegisub";
-+    description = "Advanced subtitle editor";
-+    longDescription = ''
-+      Aegisub is a free, cross-platform open source tool for creating and
-+      modifying subtitles. Aegisub makes it quick and easy to time subtitles to
-+      audio, and features many powerful tools for styling them, including a
-+      built-in real-time video preview.
-+    '';
-+    # The Aegisub sources are itself BSD/ISC, but they are linked against GPL'd
-+    # softwares - so the resulting program will be GPL
-+    license = with lib.licenses; [
-+      bsd3
-+    ];
-+    mainProgram = "aegisub";
-+    maintainers = with lib.maintainers; [ wegank ];
-+    platforms = lib.platforms.unix;
-+    # https://github.com/arch1t3cht/Aegisub/issues/154
-+    badPlatforms = lib.platforms.darwin;
-+  };
-+})
+according the eval error, i kind of suspect `programs.nix-ld.libraries` causing partly the issue, to be specific `pkgs.steam-run.fhsenv.args.multiPkgs`, as evaling that on my config without any passed arguments raises the same error 
+
+```
+nix-repl> pkgs.steam-run.fhsenv.args.multiPkgs pkgs  
+error:
+       … while evaluating the attribute 'steam-run.fhsenv.args.multiPkgs'
+         at /nix/store/c6nv2fj1iyqi6cn670k6h9mi1ml1p746-source/pkgs/stdenv/generic/make-derivation.nix:403:7:
+          402|       builder = attrs.realBuilder or stdenv.shell;
+          403|       args = attrs.args or ["-e" ./source-stdenv.sh (attrs.builder or ./default-builder.sh)];
+             |       ^
+          404|       inherit stdenv;
+
+       … while selecting an attribute
+         at «string»:1:1:
+            1| pkgs.steam-run.fhsenv.args.multiPkgs pkgs
+             | ^
+
+       error: expected a set but found a list: [ "-e" /nix/store/c6nv2fj1iyqi6cn670k6h9mi1ml1p746-source/pkgs/stdenv/generic/source-stdenv.sh «thunk» ]
+```
+
+Is that by chance new? otherwise it fhs builder might have changed here, if i recall correctly there was quite some work done on it between 24.05 and 24.11

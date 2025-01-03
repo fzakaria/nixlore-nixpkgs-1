@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twitchapi: 4.3.1 -> 4.4.0
-Date: Fri, 03 Jan 2025 20:59:15 +0000
-Message-ID: <370368.merged.1735937955@nixpkgs.nixlore.dev>
-In-Reply-To: <370368@nixpkgs.nixlore.dev>
-References: <370368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.keba-kecontact: 4.0.2 -> 4.2.1
+Date: Fri, 03 Jan 2025 21:02:35 +0000
+Message-ID: <370376.closed.1735938155@nixpkgs.nixlore.dev>
+In-Reply-To: <370376@nixpkgs.nixlore.dev>
+References: <370376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370376
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53679511ce32f1a5cf9ae1a09142be40ab760ae2.
+Closed without merging.

@@ -1,23 +1,19 @@
-From: "GasInfinity" <GasInfinity@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/build-support: cc-wrapper.sh not detecting c++ files by extension
-Date: Fri, 03 Jan 2025 18:47:05 +0000
-Message-ID: <357527.c2569667899@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 18:58:50 +0000
+Message-ID: <357527.c2569680867@nixpkgs.nixlore.dev>
 In-Reply-To: <357527@nixpkgs.nixlore.dev>
 References: <357527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527#issuecomment-2569667899
-X-GitHub-Login: GasInfinity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527#issuecomment-2569680867
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, never thought that this simple patch would break firefox, weirdly. However, I don't know of any other way to fix the issue that this fix was trying to solve. I think the title is missing some context, the real problem is that some compilers like `clang` expect the standard cpp include paths to be present when compiling cpp source, not that the compiler doesn't change to cpp mode when compiling with cpp files.
+No harm done, it’s only in `staging` so only a couple of contributors have been hit by this so far :)
 
-As nixpkgs wraps the compiler invocation with a script and that same script adds the cpp standard include paths I thought that just checking for the extension like a lot of compilers do would solve this in a quick way.
+The long‐term plan involves moving more functionality into compiler drivers and configuring them with fixed flags and configuration files rather than having a wrapper that re‐parses the whole command line. So we’d hope that we can, say, specify C++ include directories for the compiler to use only when compiling C++, and let it determine whether it is or not by itself. The ideal is that we wouldn’t be parsing any flags ourselves at all. That’s a pretty long road, though, since our wrappers do some weird stuff and the compiler frontends aren’t always that flexible; it would require working with upstream and thinking hard about what functionality we need and how to provide it. If we can solve the immediate issue with this PR then it should be okay to bring this approach back temporarily, but probably anything like this we do in these wrappers will never be wholly correct.
 
-I'd be glad to get some help as I'm not very experienced with the nixpkgs codebase and this was the only way I thought of fixing the issue. Maybe someone could give me a pointer to how this could be fixed?
-
-In the meantime, as this is a very niche usecase that only affects some build systems like `xmake` when using clang to build cpp, I'll reopen the issue linked to this PR.
-
-This was a quick and dirty way to fix it. Sorry for the inconvenience.
+FWIW, in this case I suspect the issue was https://github.com/GasInfinity-Forks/nixpkgs/blob/8e3b8e080571ee2c8a2bf6c31a4f10b093547d93/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L181-L183 and perhaps that might be exposing some other problem in our WASM machinery (i.e. some dubious value of `NIX_CXXSTDLIB_LINK` for the platform).

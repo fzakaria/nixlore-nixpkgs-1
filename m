@@ -1,57 +1,38 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchFromGitHub: use passthru instead of // to expose rev and friends; fetchgit: support adding extra passthru values
-Date: Fri, 03 Jan 2025 00:25:08 +0000
-Message-ID: <370432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchgit: support adding extra passthru values
+Date: Fri, 03 Jan 2025 00:25:09 +0000
+Message-ID: <370432.patch.75c308b93351@nixpkgs.nixlore.dev>
+In-Reply-To: <370432@nixpkgs.nixlore.dev>
+References: <370432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370432/commits/75c308b9335188d482668e3952ebb9c6fcec7db1
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/370418
-
-Other than the main change about passing some values with `passthru` instead of `//` there are some minor extra changes which should not cause any issues:
-- Rename `passthruAttrs` to `extraFetcherAttrs` to not have two meanings of passthru in the same file.
-- `inherit name` is now a bit earlier in the construction of the combined attrset.
-  Since we don't filter `name` out from `@attrs` the `// extraFetcherAttrs` will automatically include the `name` value if it is passed to the function.
-  This means the only thing `inherit name;` does is that it sets the default value.
-  I could replace `inherit name;` with `name = "source";` and everything would be the same.
-  - Should I do this? Then we could remove the `name ? "source"` from the function args
-
-Note: I did not update `fetchFromGitLab` and other fetchers.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchgit/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370432
-base-commit: 27bb06116e8858a2a2cdae719c9f208fad6826f8
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index fd267fe34de8..42e449059a6d 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -33,6 +33,7 @@ lib.makeOverridable (lib.fetchers.withNormalizedHash { } (
+ , # Impure env vars (https://nixos.org/nix/manual/#sec-advanced-attributes)
+   # needed for netrcPhase
+   netrcImpureEnvVars ? []
++, passthru ? {}
+ , meta ? {}
+ , allowedRequisites ? null
+ }:
+@@ -121,6 +122,6 @@ stdenvNoCC.mkDerivation {
+   passthru = {
+     gitRepoUrl = url;
+     inherit tag;
+-  };
++  } // passthru;
+ }
+ ))

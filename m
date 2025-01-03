@@ -1,27 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 0.3.1 -> 1.7.4
-Date: Fri, 03 Jan 2025 13:10:09 +0000
-Message-ID: <369640.c2569200658@nixpkgs.nixlore.dev>
-In-Reply-To: <369640@nixpkgs.nixlore.dev>
-References: <369640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-forgit: 24.11.0 -> 25.01.0
+Date: Fri, 03 Jan 2025 13:20:15 +0000
+Message-ID: <369848.r2529073190@nixpkgs.nixlore.dev>
+In-Reply-To: <369848@nixpkgs.nixlore.dev>
+References: <369848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369640#issuecomment-2569200658
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369848#pullrequestreview-2529073190
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369640`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mise
-- usage
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>

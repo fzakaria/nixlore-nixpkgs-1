@@ -1,23 +1,22 @@
-From: "trim21" <trim21@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtorrent: 0.10.0-unstable-2024-12-15 -> 0.15.1 / libtorrent: 0.14.0 -> 0.15.1
-Date: Fri, 03 Jan 2025 14:28:09 +0000
-Message-ID: <368724.rc1901835523@nixpkgs.nixlore.dev>
-In-Reply-To: <368724.rc1901830453@nixpkgs.nixlore.dev>
-References: <368724@nixpkgs.nixlore.dev> <368724.rc1901830453@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Fri, 03 Jan 2025 14:31:48 +0000
+Message-ID: <368739.c2569305144@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368724#discussion_r1901835523
-X-GitHub-Login: trim21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2569305144
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
-> @@ -16,13 +15,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "rakshasa-libtorrent";
-> -  version = "0.14.0";
-> +  version = "0.15.0";
+i see..
+anything you would wanna make me do?
+Like running commands to check something else?
+I mean i was badly stuck till now
+but after the above mentioned changes i am at least able to sudo nixos-rebuild switch and copy-paste and do GC
+So i came from worse to mildly bad now tbh
 
-done
+Also was the above reproducible process a bug or something i did to cause this?

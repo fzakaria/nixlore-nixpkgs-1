@@ -1,15 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] broot: 1.44.3 -> 1.44.4
-Date: Fri, 03 Jan 2025 20:38:35 +0000
-Message-ID: <369992.merged.1735936715@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 20:39:08 +0000
+Message-ID: <369992.c2569787503@nixpkgs.nixlore.dev>
 In-Reply-To: <369992@nixpkgs.nixlore.dev>
 References: <369992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369992
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369992#issuecomment-2569787503
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a545d0b363193f2ebd6a06198f6c8a311f95b3fa.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-369992-to-release-24.11 origin/release-24.11
+cd .worktree/backport-369992-to-release-24.11
+git switch --create backport-369992-to-release-24.11
+git cherry-pick -x 4df61545b62b640ddf68f62f640092d77c0fc2f9
+```

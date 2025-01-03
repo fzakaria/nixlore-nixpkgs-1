@@ -1,22 +1,20 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Fri, 03 Jan 2025 14:31:48 +0000
-Message-ID: <368739.c2569305144@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtorrent: 0.10.0-unstable-2024-12-15 -> 0.15.1 / libtorrent: 0.14.0 -> 0.15.1
+Date: Fri, 03 Jan 2025 14:42:38 +0000
+Message-ID: <368724.r2529198743@nixpkgs.nixlore.dev>
+In-Reply-To: <368724@nixpkgs.nixlore.dev>
+References: <368724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2569305144
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368724#pullrequestreview-2529198743
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i see..
-anything you would wanna make me do?
-Like running commands to check something else?
-I mean i was badly stuck till now
-but after the above mentioned changes i am at least able to sudo nixos-rebuild switch and copy-paste and do GC
-So i came from worse to mildly bad now tbh
+Please squash your commits and don't merge `master` (always rebase).
 
-Also was the above reproducible process a bug or something i did to cause this?
+```
+rtorrent: 0.10.0-unstable-2024-12-15 -> 0.15.1
+libtorrent: 0.14.0 -> 0.15.1
+```

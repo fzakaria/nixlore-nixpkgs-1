@@ -1,39 +1,42 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] alpaca: 3.1.0 -> 3.2.0
-Date: Fri, 03 Jan 2025 23:55:32 +0000
-Message-ID: <370755.patch.df8c70a0438e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] broot: 1.44.3 -> 1.44.4
+Date: Fri, 03 Jan 2025 23:55:33 +0000
+Message-ID: <370755.patch.4df61545b62b@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/df8c70a0438eef70a7059a7be754fc37bd1a15a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/4df61545b62b640ddf68f62f640092d77c0fc2f9
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alpaca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/br/broot/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
-index eb2462d6c9b1..83065ff554ed 100644
---- a/pkgs/by-name/al/alpaca/package.nix
-+++ b/pkgs/by-name/al/alpaca/package.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
+index df98fa357568..3fc4650292ac 100644
+--- a/pkgs/by-name/br/broot/package.nix
++++ b/pkgs/by-name/br/broot/package.nix
+@@ -16,16 +16,16 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "alpaca";
--  version = "3.1.0";
-+  version = "3.2.0";
-   pyproject = false; # Built with meson
+ rustPlatform.buildRustPackage rec {
+   pname = "broot";
+-  version = "1.44.3";
++  version = "1.44.4";
  
    src = fetchFromGitHub {
-     owner = "Jeffser";
-     repo = "Alpaca";
-     tag = version;
--    hash = "sha256-KPab5TU+Ra1o0FWpD5pkhtP7ylno903GQTqqWlir26s=";
-+    hash = "sha256-Mh+LYslVmb4l+ZCB1Si7hxugzHPz/mULUMBNeJI12r0=";
+     owner = "Canop";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-45QNcnx9sEjm02woIpxxLuir4Kep8SPlSZDdiifZNL8=";
++    hash = "sha256-tNmhLEB2L+2KFzsVk8hjh6gB6pxAeHqssr3e/9FFAOA=";
    };
  
+-  cargoHash = "sha256-2hqpltfKE8fIFlvXMQfXVT41jPILL/INXQRUHfi1EhY=";
++  cargoHash = "sha256-sQX282C4rYtkbk7koO3ep9O0hPDpYHNYhVKBlYyXqZw=";
+ 
    nativeBuildInputs = [
+     installShellFiles

@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsdgames: fix build
-Date: Fri, 03 Jan 2025 11:00:40 +0000
-Message-ID: <369352.rc1901677595@nixpkgs.nixlore.dev>
-In-Reply-To: <369352.rc1901669828@nixpkgs.nixlore.dev>
-References: <369352@nixpkgs.nixlore.dev> <369352.rc1901669828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlinkhub: init at 0.4.3
+Date: Fri, 03 Jan 2025 11:03:18 +0000
+Message-ID: <369358.c2569051629@nixpkgs.nixlore.dev>
+In-Reply-To: <369358@nixpkgs.nixlore.dev>
+References: <369358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369352#discussion_r1901677595
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369358#issuecomment-2569051629
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bsdgames/package.nix b/pkgs/by-name/bs/bsdgames/package.nix
-> @@ -27,13 +28,44 @@ stdenv.mkDerivation rec {
-> [...]
-> +    })
-> +    (fetchpatch {
->        url = "http://svn.exactcode.de/t2/trunk/package/games/bsd-games/dm-noutmpx.patch";
-> -      sha256 = "1k3qp3jj0dksjr4dnppv6dvkwslrgk9c7p2n9vipqildpxgqp7w2";
-> +      hash = "sha256-oioJ5M7DAUVzX8k998p2h/APn8azw9Z8txmBuly2ouw=";
-> +    })
-> +    (fetchpatch {
-> +      url = "http://svn.exactcode.de/t2/trunk/package/games/bsd-games/group-games.patch";
-
-But the patch is only relevant in a context completely different from ours, we can just skip it.
+@GaetanLepage No way to make it print version.

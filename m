@@ -1,15 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 19.1.1 -> 19.1.2
-Date: Fri, 03 Jan 2025 20:09:38 +0000
-Message-ID: <370268.c2569757283@nixpkgs.nixlore.dev>
-In-Reply-To: <370268@nixpkgs.nixlore.dev>
-References: <370268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-spotify: 5.0.0a2 -> 5.0.0a3
+Date: Fri, 03 Jan 2025 20:10:02 +0000
+Message-ID: <370521.c2569757692@nixpkgs.nixlore.dev>
+In-Reply-To: <370521@nixpkgs.nixlore.dev>
+References: <370521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370268#issuecomment-2569757283
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370521#issuecomment-2569757692
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Untested, but everything builds!

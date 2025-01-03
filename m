@@ -1,37 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] microsoft-edge: 131.0.2903.86 -> 131.0.2903.112
-Date: Fri, 03 Jan 2025 13:48:41 +0000
-Message-ID: <370606.patch.b8607ad72ac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nixos/firmware: make compression configurable
+Date: Fri, 03 Jan 2025 13:48:42 +0000
+Message-ID: <370606.patch.4b39b2b37a73@nixpkgs.nixlore.dev>
 In-Reply-To: <370606@nixpkgs.nixlore.dev>
 References: <370606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/b8607ad72ac22e2cfe776b4de02e36d349d15a10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/4b39b2b37a732a8e6d45281ed1bef1c316894e50
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62234a6e1f30c240a14892d983617a00fe5b13a7)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In nixos-images for nixos-anywhere, we optimize for the smallest
+possible image size because our installer is loaded into RAM.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index c89d5e1c5592..2157c76f29a6 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -168,11 +168,11 @@ in
+(cherry picked from commit 0a9dd5612dbd6c574628618d2294c5d141b3ab1c)
+---
+ nixos/modules/services/hardware/udev.nix | 44 +++++++++++++++++++-----
+ 1 file changed, 35 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index a532f629efd0..b0c68c41cd1c 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -162,15 +162,9 @@ let
+     '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "131.0.2903.86";
-+  version = "131.0.2903.112";
+   compressFirmware = firmware:
+-    let
+-      inherit (config.boot.kernelPackages) kernelAtLeast;
+-    in
+-      if ! (firmware.compressFirmware or true) then
+-        firmware
+-      else
+-        if kernelAtLeast "5.19" then pkgs.compressFirmwareZstd firmware
+-        else if kernelAtLeast "5.3" then pkgs.compressFirmwareXz firmware
+-        else firmware;
++    if config.hardware.firmwareCompression == "none" || (firmware.compressFirmware or false) == false then firmware
++    else if config.hardware.firmwareCompression == "zstd" then pkgs.compressFirmwareZstd firmware
++    else pkgs.compressFirmwareXz firmware;
  
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-THhE5R/++/WllfPZPmM0gcYIHw/ZVNFcwIBm6iPdrPM=";
-+    hash = "sha256-4qQNcoBXOS4Uz+MR4jItOgcnMKqB6J541cvrb5md/oc=";
-   };
+   # Udev has a 512-character limit for ENV{PATH}, so create a symlink
+   # tree to work around this.
+@@ -279,6 +273,21 @@ in
+       };
+     };
  
-   # With strictDeps on, some shebangs were not being patched correctly
++    hardware.firmwareCompression = lib.mkOption {
++      type = lib.types.enum [ "xz" "zstd" "none" ];
++      default = if config.boot.kernelPackages.kernelAtLeast "5.19" then "zstd"
++        else if config.boot.kernelPackages.kernelAtLeast "5.3" then "xz"
++        else "none";
++      defaultText = "auto";
++      description = ''
++        Whether to compress firmware files.
++        Defaults depend on the kernel version.
++        For kernels older than 5.3, firmware files are not compressed.
++        For kernels 5.3 and newer, firmware files are compressed with xz.
++        For kernels 5.19 and newer, firmware files are compressed with zstd.
++      '';
++    };
++
+     networking.usePredictableInterfaceNames = lib.mkOption {
+       default = true;
+       type = lib.types.bool;
+@@ -346,6 +355,23 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+ 
++    assertions = [
++      {
++        assertion = config.hardware.firmwareCompression == "zstd" -> config.boot.kernelPackages.kernelAtLeast "5.19";
++        message = ''
++          The firmware compression method is set to zstd, but the kernel version is too old.
++          The kernel version must be at least 5.3 to use zstd compression.
++        '';
++      }
++      {
++        assertion = config.hardware.firmwareCompression == "xz" -> config.boot.kernelPackages.kernelAtLeast "5.3";
++        message = ''
++          The firmware compression method is set to xz, but the kernel version is too old.
++          The kernel version must be at least 5.3 to use xz compression.
++        '';
++      }
++    ];
++
+     services.udev.extraRules = nixosRules;
+ 
+     services.udev.packages = [ extraUdevRules extraHwdbFile ];

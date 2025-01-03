@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nom: 2.6.2 -> 2.7.1
-Date: Fri, 03 Jan 2025 04:08:14 +0000
-Message-ID: <370488.patch.7d832b60c0cc@nixpkgs.nixlore.dev>
-In-Reply-To: <370488@nixpkgs.nixlore.dev>
-References: <370488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.frigidaire: Init at 0.1.1
+Date: Fri, 03 Jan 2025 04:15:09 +0000
+Message-ID: <370486.c2568672788@nixpkgs.nixlore.dev>
+In-Reply-To: <370486@nixpkgs.nixlore.dev>
+References: <370486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370488/commits/7d832b60c0cc38b0eda3a670fe1f798e762175b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370486#issuecomment-2568672788
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/nom/package.nix b/pkgs/by-name/no/nom/package.nix
-index 97c43e597fda..23369e12e628 100644
---- a/pkgs/by-name/no/nom/package.nix
-+++ b/pkgs/by-name/no/nom/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "nom";
--  version = "2.6.2";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "guyfedwards";
-     repo = "nom";
-     rev = "v${version}";
--    hash = "sha256-oaManxhksEBwbe1jmkRmOJMhYFiulGTVCuto4RMznvg=";
-+    hash = "sha256-8zUIqOKbiD8tOWfTU9ixyxWMIRsmskmJVcXyM6X9JNs=";
-   };
- 
--  vendorHash = "sha256-xolhwdWRjYZMgwI4jq0fGzvxnNjx6EplvZC7XMvBw+M=";
-+  vendorHash = "sha256-d5KTDZKfuzv84oMgmsjJoXGO5XYLVKxOB5XehqgRvYw=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/guyfedwards/nom";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370486`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.frigidaire

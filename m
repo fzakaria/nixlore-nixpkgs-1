@@ -1,49 +1,79 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.zxcvbn-rs-py: 0.1.1 -> 0.2.0
-Date: Fri, 03 Jan 2025 13:39:06 +0000
-Message-ID: <370603.patch.b17003001218@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.scim2-models: init at 0.3.0
+Date: Fri, 03 Jan 2025 13:39:07 +0000
+Message-ID: <370603.patch.c6029e808fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <370603@nixpkgs.nixlore.dev>
 References: <370603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370603/commits/b17003001218849d25bb69b8a0115fd74505c5e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370603/commits/c6029e808fc00f1b38e146d5287b3971955c70e8
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zxcvbn-rs-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/scim2-models/default.nix   | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scim2-models/default.nix
 
-diff --git a/pkgs/development/python-modules/zxcvbn-rs-py/default.nix b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
-index dcfc2f8d6640..fd636b09b9c8 100644
---- a/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
-+++ b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/scim2-models/default.nix b/pkgs/development/python-modules/scim2-models/default.nix
+new file mode 100644
+index 000000000000..ada6c553129d
+--- /dev/null
++++ b/pkgs/development/python-modules/scim2-models/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchPypi,
++  hatchling,
++  pydantic,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "scim2-models";
++  version = "0.3.0";
++
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "scim2_models";
++    hash = "sha256-odtiOF54IOZ8lP11gkaBU5frOzvRvKeXoqPvNG6B2Cc=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [ pydantic ] ++ pydantic.optional-dependencies.email;
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "scim2_models" ];
++
++  meta = with lib; {
++    description = "SCIM2 models serialization and validation with pydantic";
++    homepage = "https://github.com/python-scim/scim2-models";
++    changelog = "https://github.com/python-scim/scim2-models/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 959365d03a30..2ae5ee5c028a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14435,6 +14435,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "zxcvbn-rs-py";
--  version = "0.1.1";
-+  version = "0.2.0";
+   scim2-filter-parser = callPackage ../development/python-modules/scim2-filter-parser { };
  
-   pyproject = true;
++  scim2-models = callPackage ../development/python-modules/scim2-models { };
++
+   scikit-bio = callPackage ../development/python-modules/scikit-bio { };
  
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "zxcvbn_rs_py";
-     inherit version;
--    hash = "sha256-7EZJ/WGekfsnisqTs9dwwbQia6OlDEx3MR9mkqSI+gA=";
-+    hash = "sha256-DQzdOngHGZma2NyfrNuMppG6GzpGoKfwVQGUVmN7erA=";
-   };
- 
-   build-system = [
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${pname}-${version}";
-     inherit src;
--    hash = "sha256-OA6iyojBMAG9GtjHaIQ9cM0SEMwMa2bKFRIXmqp4OBE=";
-+    hash = "sha256-tb0puFu4T3KW75U7GXjYzjH72diH/tboSwmpnkGwG0k=";
-   };
- 
-   pythonImportsCheck = [ "zxcvbn_rs_py" ];
+   scikit-build = callPackage ../development/python-modules/scikit-build { };

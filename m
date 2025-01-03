@@ -1,30 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bpfman: init at 0.5.4
-Date: Fri, 03 Jan 2025 19:15:54 +0000
-Message-ID: <369098.c2569699350@nixpkgs.nixlore.dev>
-In-Reply-To: <369098@nixpkgs.nixlore.dev>
-References: <369098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter2: add patch to fix missing import
+Date: Fri, 03 Jan 2025 22:41:37 +0000
+Message-ID: <369086.merged.1735944097@nixpkgs.nixlore.dev>
+In-Reply-To: <369086@nixpkgs.nixlore.dev>
+References: <369086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369098#issuecomment-2569699350
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369086
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369098`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.bpfman
-
-  :white_check_mark: 1 package built:
-
-- bpfman
+Merged into master as 7f5756b006eb2761bc02c1e0482fd074f21e6917.

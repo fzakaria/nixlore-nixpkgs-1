@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/55] python313Packages.home-assistant-chip-wheels: hackfix pylint dep
-Date: Fri, 03 Jan 2025 14:29:55 +0000
-Message-ID: <370625.patch.b8327e3728dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/55] python313Packages.aioacaia: 0.1.12 -> 0.1.13
+Date: Fri, 03 Jan 2025 14:29:56 +0000
+Message-ID: <370625.patch.900a1bdf2666@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/b8327e3728dc963aef5e9457f47ff8119568d7c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/900a1bdf2666ca18432fe6f4fee49223076d6042
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/zweckj/aioacaia/releases/tag/v0.1.13
 ---
- .../python-modules/home-assistant-chip-wheels/default.nix      | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aioacaia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-index 16c51f4e537a..584858a36bd3 100644
---- a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-@@ -44,6 +44,7 @@
-   pyserial,
-   python,
-   python-daemon,
-+  pythonOlder,
-   pyyaml,
-   requests,
-   setuptools,
-@@ -200,7 +201,7 @@ stdenv.mkDerivation rec {
-         pyelftools
-         pygments
-         pykwalify
--        pylint
-+        (pylint.overridePythonAttrs { doCheck = pythonOlder "3.13"; })
-         pyperclip
-         pyserial
-         python-daemon
+diff --git a/pkgs/development/python-modules/aioacaia/default.nix b/pkgs/development/python-modules/aioacaia/default.nix
+index a0cb33f61d23..52fff8c8a6eb 100644
+--- a/pkgs/development/python-modules/aioacaia/default.nix
++++ b/pkgs/development/python-modules/aioacaia/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioacaia";
+-  version = "0.1.12";
++  version = "0.1.13";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "zweckj";
+     repo = "aioacaia";
+     tag = "v${version}";
+-    hash = "sha256-XtHze2EYLSGm3u8aG6vbogqki83k1mBKy/bC8gCCoWQ=";
++    hash = "sha256-c+xtVUSyH9dBz97eI+8YYG/yW08kZFLNXnHudxYchCE=";
+   };
+ 
+   build-system = [ setuptools ];

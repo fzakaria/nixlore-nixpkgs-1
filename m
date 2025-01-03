@@ -1,88 +1,75 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.scim2-server: init at 0.1.2
-Date: Fri, 03 Jan 2025 13:39:08 +0000
-Message-ID: <370603.patch.9ec82d8ab4d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.otpauth: init at 2.1.1
+Date: Fri, 03 Jan 2025 13:39:09 +0000
+Message-ID: <370603.patch.85391824b8ed@nixpkgs.nixlore.dev>
 In-Reply-To: <370603@nixpkgs.nixlore.dev>
 References: <370603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370603/commits/9ec82d8ab4d157583e879468450091dba6db62c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370603/commits/85391824b8ed292bab6ccf548053172134f299f3
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scim2-server/default.nix   | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/scim2-server/default.nix
+ .../python-modules/otpauth/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/otpauth/default.nix
 
-diff --git a/pkgs/development/python-modules/scim2-server/default.nix b/pkgs/development/python-modules/scim2-server/default.nix
+diff --git a/pkgs/development/python-modules/otpauth/default.nix b/pkgs/development/python-modules/otpauth/default.nix
 new file mode 100644
-index 000000000000..bd0bac6a1ddd
+index 000000000000..167a69e34b1c
 --- /dev/null
-+++ b/pkgs/development/python-modules/scim2-server/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/otpauth/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  pythonOlder,
 +  fetchPypi,
-+  hatchling,
-+  scim2-filter-parser,
-+  scim2-models,
-+  werkzeug,
++  setuptools,
 +  pytestCheckHook,
-+  httpx,
-+  time-machine,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "scim2-server";
-+  version = "0.1.2";
++  pname = "otpauth";
++  version = "2.1.1";
 +
 +  pyproject = true;
 +
++  disabled = pythonOlder "3.7";
++
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "scim2_server";
-+    hash = "sha256-6MHQVo0vqJ/69iBz3GtH1f2YO/Vh/MORSkEETwy/9pE=";
++    inherit pname version;
++    hash = "sha256-4J7WOgGzWs14t7sPmB/c29HZ2cAb4aPg1wJMZdDnTio=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    scim2-filter-parser
-+    scim2-models
-+    werkzeug
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    httpx
-+    time-machine
-+  ];
-+
-+  pythonImportsCheck = [ "scim2_server" ];
++  pythonImportsCheck = [ pname ];
 +
 +  meta = with lib; {
-+    description = "Lightweight SCIM2 server prototype";
-+    homepage = "https://github.com/python-scim/scim2-server";
-+    changelog = "https://github.com/python-scim/scim2-server/releases/tag/${version}";
-+    license = licenses.asl20;
++    description = "Implements one time password of HOTP/TOTP";
++    homepage = "https://otp.authlib.org/";
++    changelog = "https://github.com/authlib/otpauth/releases/tag/v${version}";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ erictapen ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ae5ee5c028a..57453b092912 100644
+index 57453b092912..69d0ebc0fd31 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14437,6 +14437,8 @@ self: super: with self; {
+@@ -9868,6 +9868,8 @@ self: super: with self; {
  
-   scim2-models = callPackage ../development/python-modules/scim2-models { };
+   osxphotos = callPackage ../development/python-modules/osxphotos { };
  
-+  scim2-server = callPackage ../development/python-modules/scim2-server { };
++  otpauth = callPackage ../development/python-modules/otpauth { };
 +
-   scikit-bio = callPackage ../development/python-modules/scikit-bio { };
+   ots-python = callPackage ../development/python-modules/ots-python { };
  
-   scikit-build = callPackage ../development/python-modules/scikit-build { };
+   outcome = callPackage ../development/python-modules/outcome { };

@@ -1,30 +1,56 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Fri, 03 Jan 2025 18:16:28 +0000
-Message-ID: <369283.rc1902047040@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rasdaemon: 0.8.0 -> 0.8.2
+Date: Fri, 03 Jan 2025 18:18:41 +0000
+Message-ID: <369375.c2569636995@nixpkgs.nixlore.dev>
+In-Reply-To: <369375@nixpkgs.nixlore.dev>
+References: <369375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1902047040
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375#issuecomment-2569636995
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +stdenvNoCC.mkDerivation (
-> +  attrs
-> +  // (with attrs; rec {
-> +    name = lib.concatStringsSep "-" [
-> +      typstPkgPrefix
-> +      pname
-> +      version
-> +    ];
+it does build and run on `aarch64-linux` as well
+```shellsession
+[mateidibu@rockpro64:~]$ ras-mc-ctl --mainboard
+ras-mc-ctl: mainboard: PINE64 model ROCKPro64
 
-```suggestion
-    name = "typst-package-${pname}-${version}";
+[mateidibu@rockpro64:~]$ ras-mc-ctl --errors
+No Memory errors.
+
+No PCIe AER errors.
+
+No ARM processor errors.
+
+No CXL AER uncorrectable errors.
+
+No CXL AER correctable errors.
+
+No CXL overflow errors.
+
+No CXL poison errors.
+
+No CXL generic errors.
+
+No CXL general media errors.
+
+No CXL DRAM errors.
+
+No CXL memory module errors.
+
+No Extlog errors.
+
+No devlink errors.
+
+No disk errors.
+
+No Memory failure errors.
+
+No MCE errors.
+
+
+[mateidibu@rockpro64:~]$ readlink $(which ras-mc-ctl)
+/nix/store/0993pmcs12fnfxalmhqsqrvrm9hbl5g9-rasdaemon-0.8.2/bin/ras-mc-ctl
 ```
-No reason to make this complicated.

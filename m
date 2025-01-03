@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: breakpad: src/common/module.cc:194:52: error: 'find_if' is not a member of 'std'
-Date: Fri, 03 Jan 2025 01:18:22 +0000
-Message-ID: <368994.closed.1735867102@nixpkgs.nixlore.dev>
-In-Reply-To: <368994@nixpkgs.nixlore.dev>
-References: <368994@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.llvm.libc
+Date: Fri, 03 Jan 2025 01:22:21 +0000
+Message-ID: <368672.c2568584576@nixpkgs.nixlore.dev>
+In-Reply-To: <368672@nixpkgs.nixlore.dev>
+References: <368672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368994
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672#issuecomment-2568584576
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Side note, to make the cc-wrapper logic of #370435 robust (i.e. to get rid of the `extraBuildCommands` that adds libcxx flags to the C compiler), I really want to do a one-line change to `cc-wrapper.sh`, but I would have to rebuild the entire world for that so perhaps not yet :sweat_smile:

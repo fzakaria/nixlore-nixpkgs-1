@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqldef: 0.17.24 -> 0.17.25
-Date: Fri, 03 Jan 2025 03:44:22 +0000
-Message-ID: <370482.patch.5dc23ffa5b3e@nixpkgs.nixlore.dev>
-In-Reply-To: <370482@nixpkgs.nixlore.dev>
-References: <370482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/eval: fix maintainer requests
+Date: Fri, 03 Jan 2025 03:46:06 +0000
+Message-ID: <370456.rc1901446599@nixpkgs.nixlore.dev>
+In-Reply-To: <370456.patch.077007a65827@nixpkgs.nixlore.dev>
+References: <370456@nixpkgs.nixlore.dev> <370456.patch.077007a65827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370482/commits/5dc23ffa5b3e3ae927434815d4eabdebc950aeee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370456#discussion_r1901446599
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqldef/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/ci/request-reviews/process-reviewers.sh b/ci/request-reviews/process-reviewers.sh
+> @@ -0,0 +1,65 @@
+> [...]
+> +    unset 'users[${prAuthor,,}]'
+> +fi
+> +
+> +gh api \
+> +    -H "Accept: application/vnd.github+json" \
+> +    -H "X-GitHub-Api-Version: 2022-11-28" \
+> +    "/repos/$baseRepo/pulls/$prNumber/reviews" \
+> +    --jq '.[].user.login' > "$tmp/already-reviewed-by"
 
-diff --git a/pkgs/by-name/sq/sqldef/package.nix b/pkgs/by-name/sq/sqldef/package.nix
-index a662f2852fb0..91ffd679b8e4 100644
---- a/pkgs/by-name/sq/sqldef/package.nix
-+++ b/pkgs/by-name/sq/sqldef/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "sqldef";
--  version = "0.17.24";
-+  version = "0.17.25";
- 
-   src = fetchFromGitHub {
-     owner = "sqldef";
-     repo = "sqldef";
-     rev = "v${version}";
--    hash = "sha256-hX7qQMmrRmIcVCsNysb+Aj1SV+PEI4ezAlt1OucN8VE=";
-+    hash = "sha256-lJZbSAh5wjC51EhXc1v0flxQmBGrAQkpBbYNApxeDMo=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-R4PTgqx8PmW5WJxt5Hdc7JfYD+93J6MPFGRddZxp2dg=";
-+  vendorHash = "sha256-0dE90AjGmM0cUC0YUMLHqGnoxTzWchH96nhDYpdXxMw=";
- 
-   ldflags = [
-     "-s"
+*thank you* for this! Was always annoying when you'd beat OfBorg to it, just to get another review request anyway.
+
+Although I guess that is far less likely to happen now, huh?

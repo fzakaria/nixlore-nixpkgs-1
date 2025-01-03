@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtester: 4.7.0 -> 4.7.1
-Date: Fri, 03 Jan 2025 17:58:27 +0000
-Message-ID: <370681.patch.cf837ebe9208@nixpkgs.nixlore.dev>
-In-Reply-To: <370681@nixpkgs.nixlore.dev>
-References: <370681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] .github/workflows/ofborg-pending.yml: delete
+Date: Fri, 03 Jan 2025 17:59:04 +0000
+Message-ID: <370682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370681/commits/cf837ebe92085575ad57fbd8642fb38e197ac697
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memtester/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #370427.
 
-diff --git a/pkgs/by-name/me/memtester/package.nix b/pkgs/by-name/me/memtester/package.nix
-index 557ff9d6c94f..7ced9be0a7bb 100644
---- a/pkgs/by-name/me/memtester/package.nix
-+++ b/pkgs/by-name/me/memtester/package.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "memtester";
--  version = "4.7.0";
-+  version = "4.7.1";
- 
-   preConfigure = ''
-     echo "$CC" > conf-cc
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://pyropus.ca/software/memtester/old-versions/memtester-${version}.tar.gz";
--    sha256 = "sha256-MycYBfiqMMEZ+79exOeimOn0wrydLZMCAio+0wHrcCg=";
-+    sha256 = "sha256-5CfeZj970i0evuivElBqhSwBC9T8vKHg5rApctKYtbs=";
-   };
- 
-   installFlags = [ "INSTALLPATH=$(out)" ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370682
+base-commit: d29ab98cd4a70a387b8ceea3e930b3340d41ac5a

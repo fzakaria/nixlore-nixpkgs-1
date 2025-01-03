@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6: don't treat absolute paths without known suffix as library
-Date: Fri, 03 Jan 2025 09:20:52 +0000
-Message-ID: <367206.c2568923054@nixpkgs.nixlore.dev>
-In-Reply-To: <367206@nixpkgs.nixlore.dev>
-References: <367206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] libajantv2: 16.2-bugfix5 -> 17.1.0
+Date: Fri, 03 Jan 2025 11:27:10 +0000
+Message-ID: <367135.c2569079338@nixpkgs.nixlore.dev>
+In-Reply-To: <367135@nixpkgs.nixlore.dev>
+References: <367135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367206#issuecomment-2568923054
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367135#issuecomment-2569079338
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will make its way into unstable after a staging cycle.
+Regressed gst-plugins-bad on musl. Fix is https://github.com/NixOS/nixpkgs/pull/370562.

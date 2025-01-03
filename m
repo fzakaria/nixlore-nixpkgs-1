@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: unpin apple-sdk_11 pt. 1
-Date: Fri, 03 Jan 2025 13:27:45 +0000
-Message-ID: <370470.merged.1735910865@nixpkgs.nixlore.dev>
-In-Reply-To: <370470@nixpkgs.nixlore.dev>
-References: <370470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-12-23 -> 0-unstable-2025-01-02
+Date: Fri, 03 Jan 2025 13:28:33 +0000
+Message-ID: <370533.r2529084097@nixpkgs.nixlore.dev>
+In-Reply-To: <370533@nixpkgs.nixlore.dev>
+References: <370533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370470
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370533#pullrequestreview-2529084097
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed738b515f7291582a4913b0bf8f88df3a203368.
+Approved.
+
+@matthiasbeyer Thanks for testing this! Looking good!
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>

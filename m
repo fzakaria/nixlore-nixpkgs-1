@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go2tv: 1.17.1 -> 1.18.0
-Date: Fri, 03 Jan 2025 04:01:49 +0000
-Message-ID: <370484.patch.2f31400365d4@nixpkgs.nixlore.dev>
-In-Reply-To: <370484@nixpkgs.nixlore.dev>
-References: <370484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom-numpy: fix build
+Date: Fri, 03 Jan 2025 04:01:57 +0000
+Message-ID: <370449.c2568666031@nixpkgs.nixlore.dev>
+In-Reply-To: <370449@nixpkgs.nixlore.dev>
+References: <370449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370484/commits/2f31400365d4af0bbfab8e4383547f19671257d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370449#issuecomment-2568666031
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/go2tv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/go2tv/default.nix b/pkgs/applications/video/go2tv/default.nix
-index d203d8b62400..3cece12fbda2 100644
---- a/pkgs/applications/video/go2tv/default.nix
-+++ b/pkgs/applications/video/go2tv/default.nix
-@@ -15,16 +15,16 @@
- 
- buildGoModule rec {
-   pname = "go2tv" + lib.optionalString (!withGui) "-lite";
--  version = "1.17.1";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "alexballas";
-     repo = "go2tv";
-     tag = "v${version}";
--    hash = "sha256-NCfr6FXxHFFTe9l7K68MkKU71Hu/vWQFZcJXFAB94q8=";
-+    hash = "sha256-WAJGnHKfNOqignMQ7v8H+g3x+dRrM3Jzfq32ClB1raY=";
-   };
- 
--  vendorHash = "sha256-5XiY3tSgd6lmQMbkUxt8IylSNXXW4fsmquy3SIMMsWw=";
-+  vendorHash = "sha256-xp/zdkNV4z3rQMV0b/7TD+ApiaDWxR/aqOKvakGKAcI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370449`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dicom-numpy
+- python312Packages.dicom-numpy.dist
+- python313Packages.dicom-numpy
+- python313Packages.dicom-numpy.dist

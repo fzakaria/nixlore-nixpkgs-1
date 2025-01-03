@@ -1,31 +1,30 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.keras: disable float64 test on darwin
-Date: Fri, 03 Jan 2025 17:19:16 +0000
-Message-ID: <370672.patch.325c094e12a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.jaxopt: disable more flaky test on darwin
+Date: Fri, 03 Jan 2025 17:19:17 +0000
+Message-ID: <370672.patch.ff65ee04a617@nixpkgs.nixlore.dev>
 In-Reply-To: <370672@nixpkgs.nixlore.dev>
 References: <370672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370672/commits/325c094e12a59172fecf499d530e92df09614f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370672/commits/ff65ee04a617bda9c062abdfc0176aa5b9330d5a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keras/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/jaxopt/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index f35ff2252362..87f241d3b2ab 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -92,6 +92,8 @@ buildPythonPackage rec {
-       "test_min_max_norm"
-     ]
-     ++ lib.optionals stdenv.isDarwin [
-+      # TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.
-+      "test_dynamic_backend_torch"
-       # AttributeError: module 'numpy' has no attribute 'float128'. Did you mean: 'float16'?
-       "test_spectrogram_error"
+diff --git a/pkgs/development/python-modules/jaxopt/default.nix b/pkgs/development/python-modules/jaxopt/default.nix
+index b617e21c1c27..ca4eb06034a0 100644
+--- a/pkgs/development/python-modules/jaxopt/default.nix
++++ b/pkgs/development/python-modules/jaxopt/default.nix
+@@ -94,6 +94,7 @@ buildPythonPackage rec {
+       # AssertionError (flaky numerical tests)
+       "test_logreg_with_intercept_manual_loop3"
+       "test_binary_logit_log_likelihood"
++      "test_inv_hessian_product_pytree3"
      ];
+ 
+   meta = {

@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lammps: Use cudaPackages.backendStdenv if needed
-Date: Fri, 03 Jan 2025 12:39:58 +0000
-Message-ID: <366528.rc1901748913@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 13:01:18 +0000
+Message-ID: <366528.rc1901764869@nixpkgs.nixlore.dev>
 In-Reply-To: <366528.rc1897861164@nixpkgs.nixlore.dev>
 References: <366528@nixpkgs.nixlore.dev> <366528.rc1897861164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366528#discussion_r1901748913
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366528#discussion_r1901764869
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  stdenv' =
 > +    if overrideStdenv && (config.cudaSupport || ((extraCmakeFlags.GPU_API or "") == "cuda")) then
 
-Sorry for the late reply. I do understand your motivation to handle the `stdenv` logic internally. It seems like an acceptable compromise for now.
-For now the situation with CUDA is a global mess.
+> For now the situation with CUDA is a global mess.
+
+I just thought of another idea that @NixOS/cuda-maintainers might like: Add a setup hook to `cudaPackages.cudatoolkit` that would prevent it from being compiled with a `gcc --version` lower then `cudaPackages.backendStdenv.cc.version`!

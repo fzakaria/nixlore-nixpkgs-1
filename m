@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox/virtualboxGuestAdditions: update/fix license to gpl3Only
-Date: Thu, 02 Jan 2025 10:02:14 +0000
-Message-ID: <352640.c2567524950@nixpkgs.nixlore.dev>
-In-Reply-To: <352640@nixpkgs.nixlore.dev>
-References: <352640@nixpkgs.nixlore.dev>
+Subject: Re: Xwayland-satellite broken on master
+Date: Fri, 03 Jan 2025 05:27:32 +0000
+Message-ID: <352725.c2568710580@nixpkgs.nixlore.dev>
+In-Reply-To: <352725@nixpkgs.nixlore.dev>
+References: <352725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352640#issuecomment-2567524950
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352725#issuecomment-2568710580
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would switch to gpl3Only, since it is less wrong than gpl2
+Is this still an issue?

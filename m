@@ -1,22 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: only include used optional dependencies in check
-Date: Fri, 03 Jan 2025 03:07:14 +0000
-Message-ID: <369859.rc1901435901@nixpkgs.nixlore.dev>
-In-Reply-To: <369859.patch.891adb43721c@nixpkgs.nixlore.dev>
-References: <369859@nixpkgs.nixlore.dev> <369859.patch.891adb43721c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libtmux: 0.39.0 -> 0.40.1, tmuxp: 1.49.0 -> 1.50.1
+Date: Fri, 03 Jan 2025 03:41:58 +0000
+Message-ID: <369758.c2568656451@nixpkgs.nixlore.dev>
+In-Reply-To: <369758@nixpkgs.nixlore.dev>
+References: <369758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369859#discussion_r1901435901
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369758#issuecomment-2568656451
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysaml2/default.nix b/pkgs/development/python-modules/pysaml2/default.nix
-> @@ -97,5 +97,6 @@ buildPythonPackage rec {
->      changelog = "https://github.com/IdentityPython/pysaml2/blob/v${version}/CHANGELOG.md";
->      license = licenses.asl20;
->      maintainers = [ ];
-> +    broken = true;
+## `nixpkgs-review` result
 
-This should receive a comment with a reason
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369758`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+
+  :white_check_mark: 10 packages built:
+
+- arsenal
+- arsenal.dist
+- python312Packages.libtmux
+- python312Packages.libtmux.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- tmuxp
+- tmuxp.dist

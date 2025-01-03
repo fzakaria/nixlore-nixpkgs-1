@@ -1,15 +1,26 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: 2.1.10 -> 2.2.0
-Date: Fri, 03 Jan 2025 13:44:45 +0000
-Message-ID: <369805.c2569243406@nixpkgs.nixlore.dev>
-In-Reply-To: <369805@nixpkgs.nixlore.dev>
-References: <369805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
+Date: Fri, 03 Jan 2025 13:44:47 +0000
+Message-ID: <369746.c2569243442@nixpkgs.nixlore.dev>
+In-Reply-To: <369746@nixpkgs.nixlore.dev>
+References: <369746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369805#issuecomment-2569243406
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#issuecomment-2569243442
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369746`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-msrv

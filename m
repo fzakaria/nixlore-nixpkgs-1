@@ -1,19 +1,15 @@
-From: "k-e-l-p" <k-e-l-p@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender 4.3.2 crashes under certain conditions
-Date: Fri, 03 Jan 2025 20:27:45 +0000
-Message-ID: <369850.c2569775814@nixpkgs.nixlore.dev>
-In-Reply-To: <369850@nixpkgs.nixlore.dev>
-References: <369850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: Fix exit status on bootloader install error
+Date: Fri, 03 Jan 2025 20:34:16 +0000
+Message-ID: <369867.c2569782644@nixpkgs.nixlore.dev>
+In-Reply-To: <369867@nixpkgs.nixlore.dev>
+References: <369867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369850#issuecomment-2569775814
-X-GitHub-Login: k-e-l-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369867#issuecomment-2569782644
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting the same console output under a different condition, specifically, when importing texture files, though I haven't tried importing an OBJ.
-
-Interestingly enough, it also completely freezes my audio output while blender is frozen.
-
-I am encountering these issues under hyprland and blender installed through home-manager.
+Can we change `die()` to always exit with a non-zero status code if `errno` is `0`? We don't ever use `die` in the happy path.

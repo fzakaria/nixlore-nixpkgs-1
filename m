@@ -1,35 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] stanc: 2.35.0 -> 2.36.0
-Date: Fri, 03 Jan 2025 21:37:58 +0000
-Message-ID: <363952.c2569849918@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 21:38:12 +0000
+Message-ID: <363952.merged.1735940292@nixpkgs.nixlore.dev>
 In-Reply-To: <363952@nixpkgs.nixlore.dev>
 References: <363952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363952#issuecomment-2569849918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363952
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363952`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- cmdstan
-- python312Packages.cmdstanpy
-- python312Packages.cmdstanpy.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- python313Packages.cmdstanpy
-- python313Packages.cmdstanpy.dist
-- python313Packages.prophet
-- python313Packages.prophet.dist
-- stanc
+Merged into master as c5d27a33b9fbbd8e8dd46236a637c30856effc4b.

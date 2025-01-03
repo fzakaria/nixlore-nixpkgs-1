@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.344 -> 3.2.346
-Date: Fri, 03 Jan 2025 09:35:23 +0000
-Message-ID: <370543.patch.e8ba8fba97fd@nixpkgs.nixlore.dev>
-In-Reply-To: <370543@nixpkgs.nixlore.dev>
-References: <370543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcalc: fix clang-19 build
+Date: Fri, 03 Jan 2025 09:36:44 +0000
+Message-ID: <370176.rc1901611507@nixpkgs.nixlore.dev>
+In-Reply-To: <370176.rc1901430437@nixpkgs.nixlore.dev>
+References: <370176@nixpkgs.nixlore.dev> <370176.rc1901430437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370543/commits/e8ba8fba97fd7100e89a4a62f986442855b74920
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370176#discussion_r1901611507
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/lc/lcalc/package.nix b/pkgs/by-name/lc/lcalc/package.nix
+> @@ -19,6 +19,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # workaround for vendored GCC 3.5 <complex>
+> +  # https://gitlab.com/sagemath/lcalc/-/issues/16
+> +  env.NIX_CFLAGS_COMPILE = toString [
+> +    "-D_GLIBCXX_COMPLEX"
+> +    "-D_LIBCPP_COMPLEX"
+> +    "-D_LIBCPP___FWD_COMPLEX_H"
+> +  ];
+> +
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index af1d4e07db6f..c74648165775 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.344";
-+  version = "3.2.346";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     tag = version;
--    hash = "sha256-wmQJSqoFOrWi5ihGFd0PA+hSW/H4si+N6wprFHWDYbM=";
-+    hash = "sha256-hdnS4fCDhLIhMOiIEamncGqDhNcyuoy6FxVfEGIkVpM=";
-   };
- 
-   patches = [ ./flake8-compat-5.x.patch ];
+it only breaks with clang / libc++ so gcc / libstd++ is fine.  will setup a PR in a little bit.

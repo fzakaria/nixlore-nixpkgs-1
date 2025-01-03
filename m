@@ -1,17 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfishsound: fix build failure
-Date: Fri, 03 Jan 2025 14:57:35 +0000
-Message-ID: <369257.c2569356880@nixpkgs.nixlore.dev>
-In-Reply-To: <369257@nixpkgs.nixlore.dev>
-References: <369257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lm4flash: init at 0.1.3
+Date: Fri, 03 Jan 2025 14:58:05 +0000
+Message-ID: <369386.merged.1735916285@nixpkgs.nixlore.dev>
+In-Reply-To: <369386@nixpkgs.nixlore.dev>
+References: <369386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369257#issuecomment-2569356880
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369386
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The changes were suggested by @paparodeo in [#369109 (comment)](https://github.com/NixOS/nixpkgs/issues/369109#issuecomment-2564721825) Feel free to apply them on your own.
-
-https://github.com/NixOS/nixpkgs/pull/370633
+Merged into master as dca5800d3b4081517370155393cf331143882287.

@@ -1,27 +1,47 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: unbundle vendored libraries
-Date: Fri, 03 Jan 2025 08:50:48 +0000
-Message-ID: <370353.rc1901577591@nixpkgs.nixlore.dev>
-In-Reply-To: <370353.rc1901417481@nixpkgs.nixlore.dev>
-References: <370353@nixpkgs.nixlore.dev> <370353.rc1901417481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdownlint-cli2: 0.16.0 -> 0.17.1
+Date: Fri, 03 Jan 2025 08:51:19 +0000
+Message-ID: <370537.c2568873262@nixpkgs.nixlore.dev>
+In-Reply-To: <370537@nixpkgs.nixlore.dev>
+References: <370537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370353#discussion_r1901577591
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370537#issuecomment-2568873262
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -34,24 +36,15 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -      hash = "sha256-zW/oUo2EGcnsxAfbbbhTKGui/lwCqovyrvUnylfRQzc=";
-> -    })
-> -  ];
-> +  prePatch = ''
-> +    tar -xf ${freetype.src} --strip-components=1 -C deps/freetype/freetype2
-> +    tar -xf ${libpng.src} --strip-components=1 -C deps/freetype/libpng
-> +    tar -xf ${zlib.src} --strip-components=1 -C deps/freetype/zlib
-> +    tar -xf ${harfbuzz.src} --strip-components=1 -C deps/harfbuzz/harfbuzz
+## `nixpkgs-review` result
 
-Upstream just updated all libraries to their last version when I asked them, so it seems fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370537`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- markdownlint-cli2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- markdownlint-cli2
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- markdownlint-cli2
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- markdownlint-cli2

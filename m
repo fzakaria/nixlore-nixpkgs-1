@@ -1,28 +1,93 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.cryptpad
-Date: Fri, 03 Jan 2025 21:05:54 +0000
-Message-ID: <370717.c2569818028@nixpkgs.nixlore.dev>
-In-Reply-To: <370717@nixpkgs.nixlore.dev>
-References: <370717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bazel_{5,6,7}: use new apple sdk pattern
+Date: Fri, 03 Jan 2025 21:06:21 +0000
+Message-ID: <370672.c2569818415@nixpkgs.nixlore.dev>
+In-Reply-To: <370672@nixpkgs.nixlore.dev>
+References: <370672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370717#issuecomment-2569818028
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370672#issuecomment-2569818415
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So...
+## `nixpkgs-review` result
 
-working in https://hydra.nixos.org/build/282397430#tabs-buildinputs d70bd19e0a38ad4790d3913bf08fcbfc9eeca507
-first broken [that wasn't just cancelled] in https://hydra.nixos.org/build/283182159#tabs-buildinputs bdfccb2c88b683979b99eec8f91003a89aba7878
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-And there doesn't seem to be anything changed there:
-```
-$ git diff d70bd19e0a38ad4790d3913bf08fcbfc9eeca507 bdfccb2c88b683979b99eec8f91003a89aba7878 pkgs/by-name/cr/cryptpad/
-<empty>
-```
-I wanted to compare other inputs, but the build inputs tab fails in error 500... I guess a nodejs update happened or something?
-This is going to be fun... I'll try to look at some point.
+Command: `nixpkgs-review pr 370672`
 
-(hydra is pretty bad with this, considering the first cancelled build as failed... and then showing up changes between the last cancelled build and the first failure if you look at the failure...)
+---
+### `aarch64-darwin`
+
+  :fast_forward: 14 packages marked as broken and skipped:
+
+- libtensorflow
+- libtensorflow.python
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :x: 25 packages failed to build:
+
+- protoc-gen-js
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+
+  :white_check_mark: 23 packages built:
+
+- bazel (bazel_6)
+- bazel_5
+- bazel_7
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist

@@ -1,19 +1,35 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucc: CUDA fixups
-Date: Fri, 03 Jan 2025 22:28:28 +0000
-Message-ID: <369956.c2569892297@nixpkgs.nixlore.dev>
-In-Reply-To: <369956@nixpkgs.nixlore.dev>
-References: <369956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Fri, 03 Jan 2025 22:31:10 +0000
+Message-ID: <369729.c2569894282@nixpkgs.nixlore.dev>
+In-Reply-To: <369729@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#issuecomment-2569892297
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2569894282
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ...deserves its own issue. Would you mind creating one for it?
+> > some of them are leaning towards consensual style
+> 
+> There is no such consensual style. That'd require an RFC as that'd be a broader community decision.
+> 
+> We have that for formatting now but not for which patterns to use in derivations.
+> 
+> Unless there is a very good technical reason (tag or finalAttrs do not reach this bar), you're free to choose any solution.
+> 
+> Of course you as a reviewer can make the author aware of the existence of such patterns but you shouldn't insist on them until explicit community consensus exists.
+> 
+> > For instance, using `tag` is something that is currently being enforced treewide (#368177).
+> 
+> It's being migrated because it's seen as an obvious improvement over the `refs/tags/` boilerplate case but no migration from rev is planned and nothing is being enforced. If someone really wanted to remain on `refs/tags/`, sure. Again there is no consensus or significant issue.
+> 
+> > Nevertheless, I also acknowledge that I tend to nit-picking too much. Thank you for your feedback.
+> 
+> Nitpicks are fine to make but their purpose should be information, not gatekeeping IMHO. You should explicitly mark them as such and not require them to be followed.
+> 
+> When I only have nitpicks or even some minor non-nickpick requests I usually even signal approval to make it clear that following these is optional.
 
-I can. OTOH we've been creating backlog issues one after another, faster than we close issues... I'm not saying "not every thought is worth writing down" but at least in the format of github issues, feels a bit pointless. It would make sense in Logseq or a wiki though, where you have backlinks
-
-As for the question itself, maybe instead of an issue it needs a discourse thread with at least some analysis of the existing practices, i.e. it's just more work that needs getting done
+Understood, thanks for sharing your point of view.

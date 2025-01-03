@@ -1,27 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-tidy: 4.14.0 -> 4.15.0
-Date: Fri, 03 Jan 2025 03:42:22 +0000
-Message-ID: <369775.c2568656599@nixpkgs.nixlore.dev>
-In-Reply-To: <369775@nixpkgs.nixlore.dev>
-References: <369775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] [Backport release-24.11] GitHub Actions PRs
+Date: Fri, 03 Jan 2025 03:52:33 +0000
+Message-ID: <369914.r2528520352@nixpkgs.nixlore.dev>
+In-Reply-To: <369914@nixpkgs.nixlore.dev>
+References: <369914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369775#issuecomment-2568656599
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914#pullrequestreview-2528520352
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Kind of a pain to have to backport all of these all the time, but for now the only way
 
-Command: `nixpkgs-review pr 369775`
+Thanks!
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- robotframework-tidy
-- robotframework-tidy.dist
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

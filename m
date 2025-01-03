@@ -1,92 +1,62 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.beacontools: init at 2.1.0
+Subject: am2rlauncher: The game no longer launches
 Date: Fri, 03 Jan 2025 17:56:38 +0000
-Message-ID: <370679.patch.14a209797201@nixpkgs.nixlore.dev>
-In-Reply-To: <370679@nixpkgs.nixlore.dev>
-References: <370679@nixpkgs.nixlore.dev>
+Message-ID: <370680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370679/commits/14a209797201a28c3bca21dcb12229d6168df9d1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370680
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/beacontools/default.nix    | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/beacontools/default.nix
+## Describe the bug
 
-diff --git a/pkgs/development/python-modules/beacontools/default.nix b/pkgs/development/python-modules/beacontools/default.nix
-new file mode 100644
-index 000000000000..8e6315db900f
---- /dev/null
-+++ b/pkgs/development/python-modules/beacontools/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  ahocorapy,
-+  buildPythonPackage,
-+  construct,
-+  fetchFromGitHub,
-+  lib,
-+  pybluez,
-+  pytestCheckHook,
-+  setuptools,
-+  stdenv,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "beacontools";
-+  version = "2.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "citruz";
-+    repo = "beacontools";
-+    tag = "v${version}";
-+    hash = "sha256-3a/HDssOqIfReSijRvmiXwuZjvWLJfDaDyUdA2vv/jA=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonRelaxDeps = [
-+    "ahocorapy"
-+  ];
-+
-+  dependencies = [
-+    ahocorapy
-+    construct
-+  ];
-+
-+  optional-dependencies = {
-+    scan = lib.optionals stdenv.hostPlatform.isLinux [ pybluez ];
-+  };
-+
-+  pythonImportsCheck = [ "beacontools" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/citruz/beacontools/releases/tag/${src.tag}";
-+    description = "Python library for working with various types of Bluetooth LE Beacons";
-+    homepage = "https://github.com/citruz/beacontools";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc05102e2f8d..8b08a9a7abfa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1567,6 +1567,8 @@ self: super: with self; {
- 
-   bdffont = callPackage ../development/python-modules/bdffont { };
- 
-+  beacontools = callPackage ../development/python-modules/beacontools { };
-+
-   beaker = callPackage ../development/python-modules/beaker { };
- 
-   before-after = callPackage ../development/python-modules/before-after { };
+When attempting to run AM2R, the game doesn't run. Looks like it's probably due to OpenSSL support for 1.0.0 not being there (See the log for more details).
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. `nix run nixpkgs#am2rlauncher`
+2. go through full setup process
+3. try and press play
+
+## Expected behavior
+Game runs and plays as normal
+
+## Screenshots
+
+## Additional context
+
+Log file from AM2R
+```
+AM2RLauncher 2.3.0 log generated at 2025.01.03 09-47-21/home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped: /lib32/libcurl.so: version `OPENSSL_1.0.0' not found (required by /home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped)
+/home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped: /lib32/libcurl.so: version `OPENSSL_1.0.0' not found (required by /home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped)
+```
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.7, NixOS, 25.05 (Warbler), 25.05.20241229.88195a9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/store/8vz84mqgnm1gz5yk7hgnnb5gir5hjxas-source`
+## Notify maintainers
+
+@peeley
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370680

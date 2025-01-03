@@ -1,19 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raze: fix build with gcc14
-Date: Fri, 03 Jan 2025 23:08:21 +0000
-Message-ID: <370738.r2529815366@nixpkgs.nixlore.dev>
-In-Reply-To: <370738@nixpkgs.nixlore.dev>
-References: <370738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catboost: tweak, fix build
+Date: Fri, 03 Jan 2025 23:08:56 +0000
+Message-ID: <370663.c2569919613@nixpkgs.nixlore.dev>
+In-Reply-To: <370663@nixpkgs.nixlore.dev>
+References: <370663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370738#pullrequestreview-2529815366
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370663#issuecomment-2569919613
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Playing as intended.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+FWIW this uses CUDA 11 which is [scheduled for removal from 25.05](https://github.com/NixOS/nixpkgs/pull/342112). It’s probably worth trying to bump it to CUDA 12 if there’s interest in keeping it working.

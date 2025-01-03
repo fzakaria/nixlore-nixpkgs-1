@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.libtmux: 0.39.0 -> 0.40.1, tmuxp: 1.49.0 -> 1.50.1
-Date: Fri, 03 Jan 2025 10:11:47 +0000
-Message-ID: <369758.c2568986465@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 10:16:22 +0000
+Message-ID: <369758.c2568992440@nixpkgs.nixlore.dev>
 In-Reply-To: <369758@nixpkgs.nixlore.dev>
 References: <369758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369758#issuecomment-2568986465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369758#issuecomment-2568992440
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 369758`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
   :x: 2 packages failed to build:
 

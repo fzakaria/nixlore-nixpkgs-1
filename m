@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: unpin apple-sdk_11
-Date: Fri, 03 Jan 2025 01:53:59 +0000
-Message-ID: <370445.c2568600770@nixpkgs.nixlore.dev>
-In-Reply-To: <370445@nixpkgs.nixlore.dev>
-References: <370445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/automx2: multi-domain support, service improvements, configurability
+Date: Fri, 03 Jan 2025 01:54:08 +0000
+Message-ID: <370074.rc1901414971@nixpkgs.nixlore.dev>
+In-Reply-To: <370074.patch.89aa3123ed96@nixpkgs.nixlore.dev>
+References: <370074@nixpkgs.nixlore.dev> <370074.patch.89aa3123ed96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370445#issuecomment-2568600770
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074#discussion_r1901414971
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we just do a treewide to remove all `apple-sdk_11`s and `darwinMinVersionHook`s ≤ 11.3? (No worries if you don’t feel like it, but it was on my to‐do list, so if you’re already doing this then maybe we can just knock it all out in one go. It’s not as big a job as it sounds like since a lot of the long tail of packages are still on the old pattern; those I can check my old branch for later.)
+> diff --git a/nixos/modules/services/mail/automx2.nix b/nixos/modules/services/mail/automx2.nix
 
-I can try doing that, if you'd like.
+The `` nixos/automx2: deprecate sleep hack, use sdnotify `` commit can be squashed into the last commit

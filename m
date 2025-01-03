@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gccWithoutTargetLibc: enable langCC
-Date: Fri, 03 Jan 2025 20:13:03 +0000
-Message-ID: <370683.c2569760552@nixpkgs.nixlore.dev>
-In-Reply-To: <370683@nixpkgs.nixlore.dev>
-References: <370683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catboost: tweak, fix build
+Date: Fri, 03 Jan 2025 20:23:12 +0000
+Message-ID: <370663.c2569771012@nixpkgs.nixlore.dev>
+In-Reply-To: <370663@nixpkgs.nixlore.dev>
+References: <370663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370683#issuecomment-2569760552
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370663#issuecomment-2569771012
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-137 rebuilds really doesn’t need to go to `staging`.
+It didn't work
+
+BTW catboost seems to work. I think I will deliver this first and deal with the python package in another PR.

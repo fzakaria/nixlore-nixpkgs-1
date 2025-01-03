@@ -1,81 +1,42 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/32] swapspace: refactor
-Date: Fri, 03 Jan 2025 10:28:21 +0000
-Message-ID: <370551.patch.c783fed7cb0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/32] mise: 2024.12.17 -> 2025.1.0
+Date: Fri, 03 Jan 2025 10:28:22 +0000
+Message-ID: <370551.patch.d2fb42f5e06d@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/c783fed7cb0ce18890b389fa875318d8a3132664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/d2fb42f5e06d63ed15c45debb82eae707ad377d3
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-
-Update pkgs/by-name/sw/swapspace/package.nix
-
-Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- pkgs/by-name/sw/swapspace/package.nix | 31 +++++++++++++++------------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ pkgs/by-name/mi/mise/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sw/swapspace/package.nix b/pkgs/by-name/sw/swapspace/package.nix
-index c9250663c8e0..997d8bdbd177 100644
---- a/pkgs/by-name/sw/swapspace/package.nix
-+++ b/pkgs/by-name/sw/swapspace/package.nix
-@@ -10,14 +10,14 @@
-   nixosTests,
- }:
+diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+index 976d1b9357bb..c8ee85eff0c9 100644
+--- a/pkgs/by-name/mi/mise/package.nix
++++ b/pkgs/by-name/mi/mise/package.nix
+@@ -20,16 +20,16 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "swapspace";
-   version = "1.18.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "mise";
+-  version = "2024.12.17";
++  version = "2025.1.0";
  
    src = fetchFromGitHub {
-     owner = "Tookmund";
-     repo = "Swapspace";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     sha256 = "sha256-KrPdmF1H7WFI78ZJlLqDyfxbs7fymSUQpXL+7XjN9bI=";
+     owner = "jdx";
+     repo = "mise";
+     rev = "v${version}";
+-    hash = "sha256-kdI7GEtUlVUJYN7ch8RjG1aWBMDkvLkdUGfyqWv4yAQ=";
++    hash = "sha256-q6kzDs2YBeO3H/4LuKszkelT1SKfe5yK8j5yG41WHQQ=";
    };
  
-@@ -45,21 +45,24 @@ stdenv.mkDerivation rec {
-     install --mode=444 -D 'swapspace.service' "$out/etc/systemd/system/swapspace.service"
-   '';
+-  cargoHash = "sha256-7ORbX2rWZ4tuf7qQo5lwTpHGFNCpo8R5ywJDdBjZcMU=";
++  cargoHash = "sha256-c/PgxIdLrKfDdeHL3HNuhvmgtSsFr/lhMPR6r2NVWBg=";
  
--  # Nothing in swapspace --help or swapspace’s man page mentions
--  # anything about swapspace executing its arguments.
--  passthru.binlore.out = binlore.synthesize swapspace ''
--    execer cannot bin/swapspace
--  '';
--  passthru.tests = {
--    inherit (nixosTests) swapspace;
-+  passthru = {
-+    # Nothing in swapspace --help or swapspace’s man page mentions
-+    # anything about swapspace executing its arguments.
-+    binlore.out = binlore.synthesize swapspace ''
-+      execer cannot bin/swapspace
-+    '';
-+    tests = {
-+      inherit (nixosTests) swapspace;
-+    };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Dynamic swap manager for Linux";
-     homepage = "https://github.com/Tookmund/Swapspace";
--    license = licenses.gpl2Only;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ Luflosi ];
-+    changelog = "https://github.com/Tookmund/Swapspace/releases/tag/v${finalAttrs.version}";
-     mainProgram = "swapspace";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ Luflosi ];
-   };
--}
-+})
+   nativeBuildInputs = [
+     installShellFiles

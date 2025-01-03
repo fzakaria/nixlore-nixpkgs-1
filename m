@@ -1,23 +1,22 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cinnabar: disable version check
-Date: Fri, 03 Jan 2025 16:09:44 +0000
-Message-ID: <367438.rc1901940104@nixpkgs.nixlore.dev>
-In-Reply-To: <367438.rc1896109293@nixpkgs.nixlore.dev>
-References: <367438@nixpkgs.nixlore.dev> <367438.rc1896109293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python313Packages.pyzmq: disable flaky tests
+Date: Fri, 03 Jan 2025 16:10:17 +0000
+Message-ID: <367255.rc1901940605@nixpkgs.nixlore.dev>
+In-Reply-To: <367255.rc1901411023@nixpkgs.nixlore.dev>
+References: <367255@nixpkgs.nixlore.dev> <367255.rc1901411023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367438#discussion_r1901940104
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367255#discussion_r1901940605
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-cinnabar/default.nix b/pkgs/applications/version-management/git-cinnabar/default.nix
-> @@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
+> @@ -63,6 +63,8 @@ buildPythonPackage rec {
+>      rm -r zmq
+>    '';
 >  
->    enableParallelBuilding = true;
->  
-> +  postPatch = ''
-> +    substituteInPlace Cargo.toml --replace-fail 'default = ["version-check"]' 'default = []'
+> +  pytestFlagsArray = [ "-m 'not flaky'" ];
 
-Rebased and amended.
+I guess it’s fine for now then; migrating off the broken `pytestFlagsArray` semantics is a task for another time.

@@ -1,27 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucc: CUDA fixups
-Date: Fri, 03 Jan 2025 12:27:02 +0000
-Message-ID: <369956.rc1901740020@nixpkgs.nixlore.dev>
-In-Reply-To: <369956.rc1900432775@nixpkgs.nixlore.dev>
-References: <369956@nixpkgs.nixlore.dev> <369956.rc1900432775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.44.3 -> 1.44.4
+Date: Fri, 03 Jan 2025 12:28:36 +0000
+Message-ID: <369992.c2569150676@nixpkgs.nixlore.dev>
+In-Reply-To: <369992@nixpkgs.nixlore.dev>
+References: <369992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#discussion_r1901740020
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369992#issuecomment-2569150676
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
-> @@ -33,43 +56,55 @@ stdenv.mkDerivation rec {
-> [...]
-> -        --replace "/bin/bash" "${stdenv.shell}"
-> +      if ! grep -q "/bin/bash" "$comp"; then
-> +        continue
-> +      fi
-> +      substituteInPlace "$comp" \
-> +        --replace-fail \
-> +          "/bin/bash" \
-> +          "${effectiveStdenv.shell}"
+@lucasew do you mind running nixpkgs-review again?
 
-There is also `--replace-quiet` which should do the job.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369992`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- broot

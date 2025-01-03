@@ -1,31 +1,65 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Mathew Polzin" <matt.polzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] yt-dlp: drop inactive maintainer
-Date: Fri, 03 Jan 2025 13:49:15 +0000
-Message-ID: <370606.patch.335ee5c9d9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] idris2Packages.pack: fix runtime building of Idris2 versions
+Date: Fri, 03 Jan 2025 13:49:16 +0000
+Message-ID: <370606.patch.fc0be3dec8dd@nixpkgs.nixlore.dev>
 In-Reply-To: <370606@nixpkgs.nixlore.dev>
 References: <370606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/335ee5c9d9e90eaaa550ad5de5a128cf3b17f19e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/fc0be3dec8dd1598e29bad89516a01280d2e16df
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc61427f23d9fdb28742b5ed3892f0adb2675180)
+(cherry picked from commit f1beac4cd1023cb0d81ef32264fbc781f34f7776)
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/compilers/idris2/pack.nix | 28 ++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index d9c0ca2ba1fb..8317d9da71bb 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -98,7 +98,6 @@ python3Packages.buildPythonApplication rec {
-     changelog = "https://github.com/yt-dlp/yt-dlp/blob/HEAD/Changelog.md";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [
--      mkg20001
-       SuperSandro2000
-       donteatoreo
+diff --git a/pkgs/development/compilers/idris2/pack.nix b/pkgs/development/compilers/idris2/pack.nix
+index 7e65a3f73a77..f041e3bce857 100644
+--- a/pkgs/development/compilers/idris2/pack.nix
++++ b/pkgs/development/compilers/idris2/pack.nix
+@@ -2,6 +2,12 @@
+   lib,
+   idris2Packages,
+   fetchFromGitHub,
++  clang,
++  chez,
++  gmp,
++  zsh,
++  makeBinaryWrapper,
++  stdenv,
+ }:
+ let
+   inherit (idris2Packages) idris2Api buildIdris;
+@@ -42,6 +48,28 @@ let
+       filepath
      ];
+ 
++    nativeBuildInputs = [ makeBinaryWrapper ];
++
++    buildInputs = [
++      gmp
++      clang
++      chez
++    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ];
++
++    postInstall = ''
++      wrapProgram $out/bin/pack \
++        --suffix C_INCLUDE_PATH : ${lib.makeIncludePath [ gmp ]} \
++        --suffix PATH : ${
++          lib.makeBinPath (
++            [
++              clang
++              chez
++            ]
++            ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ]
++          )
++        }
++    '';
++
+     meta = {
+       description = "An Idris2 Package Manager with Curated Package Collections";
+       mainProgram = "pack";

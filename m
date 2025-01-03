@@ -1,46 +1,29 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ```onedrive v2.5.3``` service does not exist
-Date: Thu, 02 Jan 2025 16:14:07 +0000
-Message-ID: <363336.c2568021114@nixpkgs.nixlore.dev>
-In-Reply-To: <363336@nixpkgs.nixlore.dev>
-References: <363336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.bk7231tools: init at 2.0.2
+Date: Fri, 03 Jan 2025 02:13:17 +0000
+Message-ID: <363371.rc1901420497@nixpkgs.nixlore.dev>
+In-Reply-To: <363371.patch.b24892b5b2a0@nixpkgs.nixlore.dev>
+References: <363371@nixpkgs.nixlore.dev> <363371.patch.b24892b5b2a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363336#issuecomment-2568021114
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363371#discussion_r1901420497
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm one of the maintainers. Running my own service was my solution as well. This is how I configured it with home-manager
+> diff --git a/pkgs/development/python-modules/py-datastruct/default.nix b/pkgs/development/python-modules/py-datastruct/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  pname = "py-datastruct";
+> +  version = "1.1.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kuba2k2";
+> +    repo = "datastruct";
+> +    rev = "refs/tags/v${version}";
 
-```nix
-{ pkgs, ... }:
-let
-  onedriveCmd = "${pkgs.onedrive}/bin/onedrive --monitor";
-in
-{
-  systemd.user.services."onedrive" = {
-    Unit = {
-      Description = "OneDrive synchronization service";
-      After = [ "network.target" ];
-      PartOf = [ "default.target" ];
-    };
-    Install = {
-      WantedBy = [ "default.target" ];
-    };
-    Service = {
-      ExecStart = onedriveCmd;
-      Restart = "always";
-      RestartSec = "30s";
-    };
-  };
-}
+```suggestion
+    tag = "v${version}";
 ```
-
-The `onedrive` executable should be run by the user, so this was the easier option for me.
-You also need a first execution from the terminal for the initial login.
-
-I'm not using this app frequently anymore (thankfully, MS is a mess). The systemd configurations that are packaged come from the upstream and can be disabled on the package if you don't want them.
-
-To be honest I don't like user services to be enabled system-wide. Not sure which is the best option here.

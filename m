@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] nom: Add matthiasbeyer as maintainer
-Date: Fri, 03 Jan 2025 08:26:54 +0000
-Message-ID: <370535.patch.0e5a5e5aa773@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] qownnotes: Add matthiasbeyer as maintainer
+Date: Fri, 03 Jan 2025 08:26:55 +0000
+Message-ID: <370535.patch.d47abc02ccca@nixpkgs.nixlore.dev>
 In-Reply-To: <370535@nixpkgs.nixlore.dev>
 References: <370535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535/commits/0e5a5e5aa7733f3deb47d2cc41a0aaae476c6b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535/commits/d47abc02ccca4632fb2505c3586364df8ada1fb4
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/no/nom/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/qo/qownnotes/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/no/nom/package.nix b/pkgs/by-name/no/nom/package.nix
-index 97c43e597fda..487d14f5aed7 100644
---- a/pkgs/by-name/no/nom/package.nix
-+++ b/pkgs/by-name/no/nom/package.nix
-@@ -21,7 +21,10 @@ buildGoModule rec {
-     description = "RSS reader for the terminal";
-     platforms = platforms.linux ++ platforms.darwin;
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ nadir-ishiguro ];
-+    maintainers = with maintainers; [
-+      nadir-ishiguro
+diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
+index 78608b0b53e0..ac84c552e7ca 100644
+--- a/pkgs/by-name/qo/qownnotes/package.nix
++++ b/pkgs/by-name/qo/qownnotes/package.nix
+@@ -88,6 +88,7 @@ qt6Packages.stdenv.mkDerivation {
+     maintainers = with maintainers; [
+       pbek
+       totoroot
 +      matthiasbeyer
-+    ];
-     mainProgram = "nom";
+     ];
+     platforms = platforms.unix;
    };
- }

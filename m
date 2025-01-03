@@ -1,15 +1,15 @@
-From: "joerdav" <joerdav@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xc: 0.8.0 -> 0.8.5, tweak, add update script and sanity checks
-Date: Fri, 03 Jan 2025 15:59:43 +0000
-Message-ID: <369830.c2569460533@nixpkgs.nixlore.dev>
-In-Reply-To: <369830@nixpkgs.nixlore.dev>
-References: <369830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 2.1.10 -> 2.2.0
+Date: Fri, 03 Jan 2025 16:09:05 +0000
+Message-ID: <369805.merged.1735920545@nixpkgs.nixlore.dev>
+In-Reply-To: <369805@nixpkgs.nixlore.dev>
+References: <369805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369830#issuecomment-2569460533
-X-GitHub-Login: joerdav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369805
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1242fcea90b7d2938d41360329e5bc8e4c08e33d.

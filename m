@@ -1,45 +1,52 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] conduwuit: remove code for macOS < 11
-Date: Fri, 03 Jan 2025 18:20:15 +0000
-Message-ID: <370693.patch.af029e268dff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] golem: remove code for macOS < 11
+Date: Fri, 03 Jan 2025 18:20:16 +0000
+Message-ID: <370693.patch.6945ed91ddb8@nixpkgs.nixlore.dev>
 In-Reply-To: <370693@nixpkgs.nixlore.dev>
 References: <370693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370693/commits/af029e268dff50e271f7c8dd1d6633f57fbfb243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370693/commits/6945ed91ddb878785b8f6b165fd592a4b0a3f630
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/conduwuit/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/by-name/go/golem/package.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/co/conduwuit/package.nix b/pkgs/by-name/co/conduwuit/package.nix
-index bf5c4cdbfda6..135321c59470 100644
---- a/pkgs/by-name/co/conduwuit/package.nix
-+++ b/pkgs/by-name/co/conduwuit/package.nix
-@@ -6,8 +6,6 @@
-   bzip2,
-   zstd,
-   stdenv,
+diff --git a/pkgs/by-name/go/golem/package.nix b/pkgs/by-name/go/golem/package.nix
+index a04ebeddbe60..cabb64312a08 100644
+--- a/pkgs/by-name/go/golem/package.nix
++++ b/pkgs/by-name/go/golem/package.nix
+@@ -11,8 +11,6 @@
+   # buildInputs
+   fontconfig,
+   openssl,
 -  apple-sdk_15,
 -  darwinMinVersionHook,
-   rocksdb,
-   nix-update-script,
-   testers,
-@@ -55,12 +53,7 @@ rustPlatform.buildRustPackage rec {
-       zstd
-     ]
-     ++ lib.optional enableJemalloc rust-jemalloc-sys'
--    ++ lib.optional enableLiburing liburing
+ 
+   redis,
+   versionCheckHook,
+@@ -40,16 +38,10 @@ rustPlatform.buildRustPackage rec {
+     rustPlatform.bindgenHook
+   ];
+ 
+-  buildInputs =
+-    [
+-      fontconfig
+-      (lib.getDev openssl)
+-    ]
 -    ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -      apple-sdk_15
 -      # aws-lc-sys requires CryptoKit's CommonCrypto, which is available on macOS 10.15+
 -      (darwinMinVersionHook "10.15")
 -    ];
-+    ++ lib.optional enableLiburing liburing;
++  buildInputs = [
++    fontconfig
++    (lib.getDev openssl)
++  ];
  
-   env = {
-     ZSTD_SYS_USE_PKG_CONFIG = true;
+   # Required for golem-wasm-rpc's build.rs to find the required protobuf files
+   # https://github.com/golemcloud/wasm-rpc/blob/v1.0.6/wasm-rpc/build.rs#L7

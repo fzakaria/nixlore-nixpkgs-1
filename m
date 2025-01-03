@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.oelint-parser: 5.1.0 -> 6.5.0, oelint-adv: 6.1.0 -> 6.6.6
-Date: Fri, 03 Jan 2025 13:04:08 +0000
-Message-ID: <369754.c2569192948@nixpkgs.nixlore.dev>
-In-Reply-To: <369754@nixpkgs.nixlore.dev>
-References: <369754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 0.3.1 -> 1.7.4
+Date: Fri, 03 Jan 2025 13:10:09 +0000
+Message-ID: <369640.c2569200658@nixpkgs.nixlore.dev>
+In-Reply-To: <369640@nixpkgs.nixlore.dev>
+References: <369640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369754#issuecomment-2569192948
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369640#issuecomment-2569200658
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369754`
+Command: `nixpkgs-review pr 369640`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.oelint-parser
-- python312Packages.oelint-parser.dist
-- python313Packages.oelint-parser
-- python313Packages.oelint-parser.dist
+- mise
+- usage

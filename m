@@ -1,135 +1,82 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] zfs-replicate: move to by-name
-Date: Fri, 03 Jan 2025 10:28:24 +0000
-Message-ID: <370551.patch.ef8fab1b2c8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] zfs-replicate: clean derivation
+Date: Fri, 03 Jan 2025 10:28:25 +0000
+Message-ID: <370551.patch.d70411a127cf@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/ef8fab1b2c8cc6220c368e47bb28ca373efcc59f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/d70411a127cfd95aeb64f595de690384b229d05e
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zf/zfs-replicate/package.nix   | 41 ++++++++++++++++++
- pkgs/tools/backup/zfs-replicate/default.nix | 47 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 41 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/by-name/zf/zfs-replicate/package.nix
- delete mode 100644 pkgs/tools/backup/zfs-replicate/default.nix
+ pkgs/by-name/zf/zfs-replicate/package.nix | 33 ++++++++++++-----------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/zf/zfs-replicate/package.nix b/pkgs/by-name/zf/zfs-replicate/package.nix
-new file mode 100644
-index 000000000000..9accd9234462
---- /dev/null
+index 9accd9234462..b787a02aaf65 100644
+--- a/pkgs/by-name/zf/zfs-replicate/package.nix
 +++ b/pkgs/by-name/zf/zfs-replicate/package.nix
-@@ -0,0 +1,41 @@
-+{
+@@ -1,7 +1,7 @@
+ {
+-  python3Packages,
+-  fetchPypi,
+   lib,
 +  python3Packages,
-+  fetchPypi,
-+  lib,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "zfs_replicate";
-+  version = "4.0.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-9WD2IW7GRxMF7hOa8HTI/+cuOjVaYMT4OnrYU/xFgME=";
-+  };
-+
-+  nativeBuildInputs = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    hypothesis
-+    pytest-cov-stub
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
++  fetchFromGitHub,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -9,33 +9,36 @@ python3Packages.buildPythonApplication rec {
+   version = "4.0.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-9WD2IW7GRxMF7hOa8HTI/+cuOjVaYMT4OnrYU/xFgME=";
++  src = fetchFromGitHub {
++    owner = "alunduil";
++    repo = "zfs-replicate";
++    tag = "v${version}";
++    hash = "sha256-VajMSoFZ4SQXpuF1Lo6S9IhxvspCfUwpNw5zg16uA3M=";
+   };
+ 
+-  nativeBuildInputs = with python3Packages; [
++  build-system = with python3Packages; [
+     poetry-core
+   ];
+ 
++  dependencies = with python3Packages; [
 +    click
 +    stringcase
 +  ];
 +
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/alunduil/zfs-replicate";
-+    description = "ZFS Snapshot Replication";
-+    mainProgram = "zfs-replicate";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ alunduil ];
-+  };
-+}
-diff --git a/pkgs/tools/backup/zfs-replicate/default.nix b/pkgs/tools/backup/zfs-replicate/default.nix
-deleted file mode 100644
-index 37781400c15b..000000000000
---- a/pkgs/tools/backup/zfs-replicate/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  buildPythonApplication,
--  click,
--  fetchPypi,
--  hypothesis,
--  lib,
--  poetry-core,
--  pytest-cov-stub,
--  pytestCheckHook,
--  stringcase,
--}:
--
--buildPythonApplication rec {
--  pname = "zfs_replicate";
--  version = "4.0.0";
--  pyproject = true;
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-9WD2IW7GRxMF7hOa8HTI/+cuOjVaYMT4OnrYU/xFgME=";
--  };
--
--  nativeBuildInputs = [
--    poetry-core
--  ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    hypothesis
--    pytest-cov-stub
--  ];
--
--  propagatedBuildInputs = [
+   nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+     hypothesis
+     pytest-cov-stub
+   ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
 -    click
 -    stringcase
 -  ];
 -
--  doCheck = true;
--
+   doCheck = true;
+ 
 -  meta = with lib; {
 -    homepage = "https://github.com/alunduil/zfs-replicate";
--    description = "ZFS Snapshot Replication";
--    mainProgram = "zfs-replicate";
++  meta = {
+     description = "ZFS Snapshot Replication";
++    homepage = "https://github.com/alunduil/zfs-replicate";
++    changelog = "https://github.com/alunduil/zfs-replicate/blob/v${version}/CHANGELOG.md";
+     mainProgram = "zfs-replicate";
 -    license = licenses.bsd2;
 -    maintainers = with maintainers; [ alunduil ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index faf644bc957b..fef19d6a26ff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18571,8 +18571,6 @@ with pkgs;
- 
-   wfuzz = with python3Packages; toPythonApplication wfuzz;
- 
--  zfs-replicate = python3Packages.callPackage ../tools/backup/zfs-replicate { };
--
-   kodelife = callPackage ../applications/graphics/kodelife {
-     inherit (gst_all_1) gstreamer gst-plugins-base;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ alunduil ];
    };
+ }

@@ -1,47 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/55] home-assistant-custom-components.dirigera_platform: 2.6.4 -> 2.6.6
-Date: Fri, 03 Jan 2025 14:30:31 +0000
-Message-ID: <370625.patch.2a53b0683dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/55] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.191 -> 0.13.200
+Date: Fri, 03 Jan 2025 14:30:32 +0000
+Message-ID: <370625.patch.e4b5d93ec254@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/2a53b0683dd8b8374ceff08b58a8a00563020365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/e4b5d93ec2549ea0bcab2965ef77dcfe7e891b16
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.200/CHANGELOG.md
 ---
- .../custom-components/dirigera_platform/package.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix b/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix
-index 4cc44ef19db0..095fd4b5cd8c 100644
---- a/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "sanjoyg";
-   domain = "dirigera_platform";
--  version = "2.6.4";
-+  version = "2.6.6";
+diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+index 167b0e023c04..23c821a49738 100644
+--- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
++++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+@@ -18,7 +18,7 @@
  
-   src = fetchFromGitHub {
-     owner = "sanjoyg";
-     repo = "dirigera_platform";
-     rev = version;
--    hash = "sha256-ftJUmJ5UWgm22YBfCIBAxRjG+niougw5ekrQNuSRgzI=";
-+    hash = "sha256-OoTmEVjo6pzFQ5uoZOcmpOhVUoM2DM8HBAvJA58zjAU=";
+ buildPythonPackage rec {
+   pname = "pytest-homeassistant-custom-component";
+-  version = "0.13.191";
++  version = "0.13.200";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "MatthewFlamm";
+     repo = "pytest-homeassistant-custom-component";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Fm7Sg5u5rkCQFGHnOWimRM4X0EB4xGwY59gdgA1ZFBA=";
++    hash = "sha256-aZeC003EGa8qBR+sN3EK1EbbwLZqdzNf1bjTQyQ6l9I=";
    };
  
-   postPatch = ''
-@@ -24,6 +24,8 @@ buildHomeAssistantComponent rec {
- 
-   dependencies = [ dirigera ];
- 
-+  ignoreVersionRequirement = [ "dirigera" ];
-+
-   meta = with lib; {
-     description = "Home-assistant integration for IKEA Dirigera hub";
-     homepage = "https://github.com/sanjoyg/dirigera_platform";
+   build-system = [ setuptools ];

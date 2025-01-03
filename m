@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
-Date: Fri, 03 Jan 2025 13:53:19 +0000
-Message-ID: <369746.r2529117591@nixpkgs.nixlore.dev>
-In-Reply-To: <369746@nixpkgs.nixlore.dev>
-References: <369746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] addwater: 1.1.6 -> 1.2.2
+Date: Fri, 03 Jan 2025 13:56:59 +0000
+Message-ID: <370045.c2569258508@nixpkgs.nixlore.dev>
+In-Reply-To: <370045@nixpkgs.nixlore.dev>
+References: <370045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#pullrequestreview-2529117591
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370045#issuecomment-2569258508
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Result of `nixpkgs-review pr 370045` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

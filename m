@@ -1,13 +1,13 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bsdgames: fix build
-Date: Fri, 03 Jan 2025 10:55:08 +0000
-Message-ID: <369352.rc1901673710@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 11:00:40 +0000
+Message-ID: <369352.rc1901677595@nixpkgs.nixlore.dev>
 In-Reply-To: <369352.rc1901669828@nixpkgs.nixlore.dev>
 References: <369352@nixpkgs.nixlore.dev> <369352.rc1901669828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369352#discussion_r1901673710
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369352#discussion_r1901677595
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "http://svn.exactcode.de/t2/trunk/package/games/bsd-games/group-games.patch";
 
-This is from the homepage.
+But the patch is only relevant in a context completely different from ours, we can just skip it.

@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsdgames: fix build
-Date: Fri, 03 Jan 2025 10:12:18 +0000
-Message-ID: <369352.c2568987192@nixpkgs.nixlore.dev>
-In-Reply-To: <369352@nixpkgs.nixlore.dev>
-References: <369352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.72.2 -> 0.73.0
+Date: Fri, 03 Jan 2025 10:17:29 +0000
+Message-ID: <369408.r2528843514@nixpkgs.nixlore.dev>
+In-Reply-To: <369408@nixpkgs.nixlore.dev>
+References: <369408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369352#issuecomment-2568987192
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369408#pullrequestreview-2528843514
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should discuss whether https://github.com/NixOS/nixpkgs/pull/370331 is better  or not.
+Approved.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/top-level/release.nix: enable pkgsLLVM
-Date: Sun, 29 Dec 2024 06:39:58 +0000
-Message-ID: <330567.c2564630299@nixpkgs.nixlore.dev>
-In-Reply-To: <330567@nixpkgs.nixlore.dev>
-References: <330567@nixpkgs.nixlore.dev>
+Subject: Re: opensnitch: Setting `services.opensnitch.settings.ProcMonitorMethod` causes error
+Date: Fri, 03 Jan 2025 21:12:58 +0000
+Message-ID: <330935.c2569824563@nixpkgs.nixlore.dev>
+In-Reply-To: <330935@nixpkgs.nixlore.dev>
+References: <330935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330567#issuecomment-2564630299
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330935#issuecomment-2569824563
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not able to reproduce the Ofborg error, trying a rebase to see if that fixes it.
+fixed in https://github.com/NixOS/nixpkgs/pull/368415

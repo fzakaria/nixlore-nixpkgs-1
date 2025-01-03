@@ -1,103 +1,92 @@
 From: "jan" <jan.lellmann@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] davinci-resolve: refactor FHS environment
-Date: Fri, 03 Jan 2025 20:54:44 +0000
-Message-ID: <370719.patch.965b1a0ddbe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] davinci-resolve: add udev rules for panels and hardware dongle
+Date: Fri, 03 Jan 2025 20:54:45 +0000
+Message-ID: <370719.patch.31d0d18b153c@nixpkgs.nixlore.dev>
 In-Reply-To: <370719@nixpkgs.nixlore.dev>
 References: <370719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370719/commits/965b1a0ddbe3772c4f7480ad82dcb4b867c53bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370719/commits/31d0d18b153c87342bf6a93e3c7a6d39234628d9
 X-GitHub-Login: httpdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactors the FHS environment into a reusable wrapper to prepare for
-supporting the currently unavailable tools supplied in the binary
-distribution file. Adds a davinci-resolve-*-shell command which wraps a
-shell inside the FHS for scripting and debugging. Adds corresponding
-documentation in longDescription.
+fixes #366384
+fixes #364991
+possible fix for #364646 and #168789 (untested)
+
+The udev rules now follow the same naming and priority as when
+installing Resolve on Non-NixOS. These files were formerly mapped from
+the unpacked archive (99-*.rules), but in the Resolve install script
+they are actually modified and a new file is added for the dongle, which
+results in 75-davincipanel.rules, 75-davincikb.rules, and 75-sdx.rules
+(new). Rules are in etc/udev/rules.d.
+
+Expanded longDescription to hint users to the fact that the package
+needs to be added to services.udev.packages in order for the panels to
+work, which was not documented.
 ---
- pkgs/by-name/da/davinci-resolve/package.nix | 41 +++++++++++++++++++--
- 1 file changed, 37 insertions(+), 4 deletions(-)
+ pkgs/by-name/da/davinci-resolve/package.nix | 28 ++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index ec22c2d055c7..3303b87a1b4d 100644
+index 3303b87a1b4d..8b5f9cd4080a 100644
 --- a/pkgs/by-name/da/davinci-resolve/package.nix
 +++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -12,6 +12,8 @@
-   xorg,
-   buildFHSEnv,
-   bash,
-+  symlinkJoin,
-+  writeShellScriptBin,
-   writeText,
-   ocl-icd,
-   xkeyboard_config,
-@@ -190,9 +192,10 @@ let
-       ];
-     }
-   );
--in
--buildFHSEnv {
--  inherit (davinci) pname version;
+@@ -151,7 +151,12 @@ let
+           test -e ${lib.escapeShellArg appimageName}
+           appimage-exec.sh -x $out ${lib.escapeShellArg appimageName}
+ 
+-          mkdir -p $out/{"Apple Immersive/Calibration",configs,DolbyVision,easyDCP,Extras,Fairlight,GPUCache,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
++          mkdir -p $out/{"Apple Immersive/Calibration",configs,DolbyVision,easyDCP,Extras,Fairlight,GPUCache,lib,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
 +
-+fhs = buildFHSEnv {
-+  pname = "${davinci.pname}-fhs";
-+  inherit (davinci) version;
++          # For hardware panel support, Resolve requires the panel libraries to be unpacked to the
++          # library search path within the FHS environment.
++          tar xf $out/share/panels/dvpanel-framework-linux-x86_64.tgz -C $out/lib
++
+           runHook postInstall
+         '';
  
-   targetPkgs =
-     pkgs: with pkgs; [
-@@ -260,7 +263,7 @@ buildFHSEnv {
-     export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
-     export QT_PLUGIN_PATH="${davinci}/libs/plugins:$QT_PLUGIN_PATH"
-     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib:/usr/lib32:${davinci}/libs
--    ${davinci}/bin/resolve
-+    exec "$@"
-   ''}";
- 
-   extraInstallCommands = ''
-@@ -268,6 +271,30 @@ buildFHSEnv {
-     ln -s ${davinci}/share/applications/*.desktop $out/share/applications/
-     ln -s ${davinci}/graphics/DV_Resolve.png $out/share/icons/hicolor/128x128/apps/davinci-resolve${lib.optionalString studioVariant "-studio"}.png
+@@ -273,6 +278,19 @@ fhs = buildFHSEnv {
    '';
-+};
+ };
+ 
++resolveUdev = runCommandLocal "davinci-resolve${lib.optionalString studioVariant "-studio"}-udev" {} ''
++  mkdir -p $out/etc/udev/rules.d
++  # follows the resolve install script, see scripts/post_install.sh
++  DVP_RULES=$out/etc/udev/rules.d/75-davincipanel.rules
++  DVK_RULES=$out/etc/udev/rules.d/75-davincikb.rules
++  SDX_RULES=$out/etc/udev/rules.d/75-sdx.rules
++  cat ${davinci}/share/etc/udev/rules.d/99-BlackmagicDevices.rules > $DVP_RULES
++  echo 'KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0777", GROUP="resolve"' >> $DVP_RULES
++  cat ${davinci}/share/etc/udev/rules.d/99-ResolveKeyboardHID.rules > $DVK_RULES
++  echo 'SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="096e", MODE="0666"' > $SDX_RULES
++'';
 +
-+wrapper = ''${fhs}/bin/${davinci.pname}-fhs'';
 +
-+# creates a derivation that wraps the "path" command with arguments in "args" list to run inside the FHS
-+mkWrapper = path: args: writeShellScriptBin path ''${lib.strings.concatMapStringsSep " " lib.escapeShellArg ([wrapper] ++ args)} "$@"'';
+ wrapper = ''${fhs}/bin/${davinci.pname}-fhs'';
+ 
+ # creates a derivation that wraps the "path" command with arguments in "args" list to run inside the FHS
+@@ -294,6 +312,8 @@ symlinkJoin {
+   paths = [
+     resolveWrapper
+     resolveShellWrapper
 +
-+# wrap main executable
-+resolveWrapper = mkWrapper "davinci-resolve${lib.optionalString studioVariant "-studio"}" ["${davinci}/bin/resolve"];
-+
-+# This provides the "davinci-resolve-shell"/"davinci-resolve-studio-shell" command to open a shell in the correct FHS
-+# in order to simplify running Resolve and related tools from the command line.
-+resolveShellWrapper = mkWrapper "davinci-resolve${lib.optionalString studioVariant "-studio"}-shell" ["/usr/bin/env" "bash"];
-+
-+in
-+symlinkJoin {
-+
-+  pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
-+  inherit (davinci) version;
-+
-+  paths = [
-+    resolveWrapper
-+    resolveShellWrapper
-+  ];
++    resolveUdev
+   ];
  
    passthru = {
-     inherit davinci;
-@@ -300,6 +327,12 @@ buildFHSEnv {
- 
-   meta = {
-     description = "Professional video editing, color, effects and audio post-processing";
-+    longDescription = ''
-+      DaVinci Resolve${lib.optionalString studioVariant " Studio"} includes a non-linear video editor, color grading tool, video effects
-+      editor and track-based audio post-processing tool. The main executable davinci-resolve{lib.optionalString studioVariant "-studio"}
-+      is wrapped in an FHS environment. For scripting and other purposes, the package provides the
-+      davinci-resolve${lib.optionalString studioVariant "-studio"}-shell command, which opens a shell within the FHS environment.
-+    '';
+@@ -332,6 +352,12 @@ symlinkJoin {
+       editor and track-based audio post-processing tool. The main executable davinci-resolve{lib.optionalString studioVariant "-studio"}
+       is wrapped in an FHS environment. For scripting and other purposes, the package provides the
+       davinci-resolve${lib.optionalString studioVariant "-studio"}-shell command, which opens a shell within the FHS environment.
++
++      Using hardware hardware panels with Resolve requires a physical USB connection and setting `udev` rules via
++          services.udev.packages =
++            with pkgs; [
++              davinci-resolve${lib.optionalString studioVariant "-studio"}
++            ];
+     '';
      homepage = "https://www.blackmagicdesign.com/products/davinciresolve";
      license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [

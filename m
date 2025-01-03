@@ -1,43 +1,103 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turnon: 2.0.0 -> 2.3.1
-Date: Fri, 03 Jan 2025 00:14:46 +0000
-Message-ID: <370430.patch.64195abc2753@nixpkgs.nixlore.dev>
-In-Reply-To: <370430@nixpkgs.nixlore.dev>
-References: <370430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.databricks-sdk: 0.38.0 -> 0.40.0
+Date: Fri, 03 Jan 2025 00:15:25 +0000
+Message-ID: <370425.c2568546737@nixpkgs.nixlore.dev>
+In-Reply-To: <370425@nixpkgs.nixlore.dev>
+References: <370425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370430/commits/64195abc27536fbdbf87c3451ad9f8ffca27e3b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370425#issuecomment-2568546737
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turnon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/turnon/package.nix b/pkgs/by-name/tu/turnon/package.nix
-index d9c5a345fedb..37c4a04ed449 100644
---- a/pkgs/by-name/tu/turnon/package.nix
-+++ b/pkgs/by-name/tu/turnon/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "turnon";
--  version = "2.0.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "swsnr";
-     repo = "turnon";
-     rev = "v${version}";
--    hash = "sha256-HCeK0aOGxeiZD7Am+kUf3z4rT7JENQxyrAufBStrSms=";
-+    hash = "sha256-Dl0uTPXy57W18WBxHpytL6Nq9tTrzYOdC3u1O4Dnm3w=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Ya4HiYGotRjl6HTIQGcBgqsJRoj6wl56MC1UAmw+qNA=";
-+  cargoHash = "sha256-EL7xLXtOzvitVMsDeMUcLR9hdvM2wjBZBEgJPJLanUE=";
- 
-   nativeBuildInputs = [
-     cairo
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370425`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+
+  :x: 2 packages failed to build:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker.dist
+
+  :white_check_mark: 12 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :x: 2 packages failed to build:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker.dist
+
+  :white_check_mark: 8 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :x: 2 packages failed to build:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker.dist
+
+  :white_check_mark: 8 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist

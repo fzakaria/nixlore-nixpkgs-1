@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
-Date: Fri, 03 Jan 2025 04:36:26 +0000
-Message-ID: <365218.rc1901460035@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 04:36:51 +0000
+Message-ID: <365218.rc1901460141@nixpkgs.nixlore.dev>
 In-Reply-To: <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
 References: <365218@nixpkgs.nixlore.dev> <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1901460035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1901460141
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/archtika.nix b/nixos/modules/services/web-apps/archtika.nix
 > @@ -0,0 +1,309 @@
 > [...]
-> +    users.groups.${cfg.group} = {
-> +      members = [
-> +        "nginx"
-> +        "postgres"
-> +      ];
-> +    };
-> +
-> +    systemd.tmpfiles.rules = [
+> +          };
+> +          maxUserWebsites = mkOption {
+> +            type = types.int;
+> +            default = 2;
+> +            description = "Maximum number of websites allowed per user by default.";
+> +          };
+> +          maxWebsiteStorageSize = mkOption {
+> +            type = types.int;
 
-Please use the new syntax
+```suggestion
+            type = types.integer.positive;
+```

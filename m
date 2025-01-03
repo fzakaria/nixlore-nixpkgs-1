@@ -1,31 +1,54 @@
-From: "K900" <me@0upti.me>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/galene: fix type error
-Date: Fri, 03 Jan 2025 11:04:14 +0000
-Message-ID: <370556.patch.ef133efd7148@nixpkgs.nixlore.dev>
-In-Reply-To: <370556@nixpkgs.nixlore.dev>
-References: <370556@nixpkgs.nixlore.dev>
+Subject: Allow multiple instances of restic prometheus exporter
+Date: Fri, 03 Jan 2025 11:06:24 +0000
+Message-ID: <370557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370556/commits/ef133efd7148ff97d21e1c5e61e7af204d83da47
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370557
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/galene.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Describe the bug
 
-diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
-index aec180702abc..013b8b3da8a0 100644
---- a/nixos/modules/services/web-apps/galene.nix
-+++ b/nixos/modules/services/web-apps/galene.nix
-@@ -152,7 +152,7 @@ in
-           WorkingDirectory = cfg.stateDir;
-           ExecStart = ''${cfg.package}/bin/galene \
-           ${optionalString (cfg.insecure) "-insecure"} \
--          -http ${cfg.httpAddress}:${cfg.httpPort} \
-+          -http ${cfg.httpAddress}:${toString cfg.httpPort} \
-           -turn ${cfg.turnAddress} \
-           -data ${cfg.dataDir} \
-           -groups ${cfg.groupsDir} \
+One can use restic to backup to multiple repositories because `services.restic.backups` is of type `attrsOf ...`.
+
+But then, one can only create a single instance of the restic prometheus exporter because `services.prometheus.exporters.restic` is of type `submodule`. This means we can only add prometheus metric to only repository.
+
+I'd like to be able to monitor every instance of restic backup.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Define two or more restic backup instances.
+2. There's no way to have a prometheus exporter for each.
+
+## Expected behavior
+
+It should be possible to have as many instances of prometheus exporters as there are restic backup jobs.
+
+## Additional context
+
+We must support creating multiple instances of the exporter, instead of for example making the repository field a `listOf` option, because the upstream package wants it that way https://github.com/ngosang/restic-exporter/issues/26
+
+I intend to create a PR for this myself.
+
+## Notify maintainers
+
+@MinerSebas @Maroka-chan 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370557

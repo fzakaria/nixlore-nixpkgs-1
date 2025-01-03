@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.oelint-parser: 5.1.0 -> 6.5.0, oelint-adv: 6.1.0 -> 6.6.6
-Date: Fri, 03 Jan 2025 12:57:11 +0000
-Message-ID: <369754.c2569183148@nixpkgs.nixlore.dev>
-In-Reply-To: <369754@nixpkgs.nixlore.dev>
-References: <369754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.2.1
+Date: Fri, 03 Jan 2025 12:57:29 +0000
+Message-ID: <369751.c2569183472@nixpkgs.nixlore.dev>
+In-Reply-To: <369751@nixpkgs.nixlore.dev>
+References: <369751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369754#issuecomment-2569183148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369751#issuecomment-2569183472
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369754`
+Command: `nixpkgs-review pr 369751`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.oelint-parser
-- python312Packages.oelint-parser.dist
-- python313Packages.oelint-parser
-- python313Packages.oelint-parser.dist
+- cargo-valgrind

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: init at 5.8.0
-Date: Fri, 03 Jan 2025 15:48:39 +0000
-Message-ID: <357533.c2569445609@nixpkgs.nixlore.dev>
-In-Reply-To: <357533@nixpkgs.nixlore.dev>
-References: <357533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/build-support: cc-wrapper.sh not detecting c++ files by extension
+Date: Fri, 03 Jan 2025 18:21:43 +0000
+Message-ID: <357527.c2569640244@nixpkgs.nixlore.dev>
+In-Reply-To: <357527@nixpkgs.nixlore.dev>
+References: <357527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357533#issuecomment-2569445609
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527#issuecomment-2569640244
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #370645
+Feel free to reapply, when it doesn't break Firefox any more.

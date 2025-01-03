@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dtbloader
-Date: Fri, 03 Jan 2025 14:28:41 +0000
-Message-ID: <365172.closed.1735914521@nixpkgs.nixlore.dev>
-In-Reply-To: <365172@nixpkgs.nixlore.dev>
-References: <365172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtbloader: init at 1.2.2
+Date: Fri, 03 Jan 2025 14:29:21 +0000
+Message-ID: <365174.c2569301771@nixpkgs.nixlore.dev>
+In-Reply-To: <365174@nixpkgs.nixlore.dev>
+References: <365174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365172
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365174#issuecomment-2569301771
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-24.11`:
+- #370624

@@ -1,82 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix: 24.07 -> 25.01
-Date: Fri, 03 Jan 2025 20:39:27 +0000
-Message-ID: <370713.patch.e9f23698d056@nixpkgs.nixlore.dev>
-In-Reply-To: <370713@nixpkgs.nixlore.dev>
-References: <370713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mono: fix build on gcc 14
+Date: Fri, 03 Jan 2025 20:39:38 +0000
+Message-ID: <370711.c2569788010@nixpkgs.nixlore.dev>
+In-Reply-To: <370711@nixpkgs.nixlore.dev>
+References: <370711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713/commits/e9f23698d0562cd4dce6abd9d28fa70ad3550db6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370711#issuecomment-2569788010
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/helix-editor/helix/compare/None...25.01
----
- pkgs/by-name/he/helix/package.nix | 30 ++++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-index 1a918acf6e31..549e1ca1b2ba 100644
---- a/pkgs/by-name/he/helix/package.nix
-+++ b/pkgs/by-name/he/helix/package.nix
-@@ -4,21 +4,23 @@
-   rustPlatform,
-   git,
-   installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "helix";
--  version = "24.07";
-+  version = "25.01";
- 
-   # This release tarball includes source code for the tree-sitter grammars,
-   # which is not ordinarily part of the repository.
-   src = fetchzip {
-     url = "https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz";
--    hash = "sha256-R8foMx7YJ01ZS75275xPQ52Ns2EB3OPop10F4nicmoA=";
-+    hash = "sha256-HyDsHimDug+8vX0wfon4pK0DEYH5402CDinp3EZpaWs=";
-     stripRoot = false;
-   };
- 
--  cargoHash = "sha256-Y8zqdS8vl2koXmgFY0hZWWP1ZAO8JgwkoPTYPVpkWsA=";
-+  cargoHash = "sha256-G3gJRI12JFk+A4DP65TOcD9jBJvNrb4aPr9V9uv4JP0=";
- 
-   nativeBuildInputs = [
-     git
-@@ -39,12 +41,28 @@ rustPlatform.buildRustPackage rec {
-     cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
-   '';
- 
--  meta = with lib; {
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  # `hx --version` outputs 25.1 instead of 25.01
-+  preVersionCheck = ''
-+    export version=${lib.replaceStrings [ ".0" ] [ "." ] version}
-+  '';
-+  versionCheckProgram = "${placeholder "out"}/bin/hx";
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-     description = "Post-modern modal text editor";
-     homepage = "https://helix-editor.com";
--    license = licenses.mpl20;
-+    changelog = "https://github.com/helix-editor/helix/blob/${version}/CHANGELOG.md";
-+    license = lib.licenses.mpl20;
-     mainProgram = "hx";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       danth
-       yusdacra
-       zowoq
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370711`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- appindicator-sharp
+- gtk-sharp-3_0
+- notify-sharp
+- picoscope
+- renode
+- renode-unstable
+- sparkleshare
+- webkit2-sharp

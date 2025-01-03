@@ -1,100 +1,52 @@
-From: "Davis Schirmer" <git@djds.dev>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] Remove with lib from minimal profile; group config
-Date: Fri, 03 Jan 2025 23:55:22 +0000
-Message-ID: <370755.patch.26e66c536c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.tinytag: 1.10.4 -> 2.0.0
+Date: Fri, 03 Jan 2025 23:55:23 +0000
+Message-ID: <370755.patch.e94b558c5c77@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/26e66c536c5b223c8489c24af19245f7a3b8aa1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/e94b558c5c775df08af57edaa66e2e2e26e8feb6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/profiles/minimal.nix | 68 ++++++++++++++++--------------
- 1 file changed, 37 insertions(+), 31 deletions(-)
+ pkgs/development/python-modules/tinytag/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-index 4ca2b8cc207f..f4b0ea0668a6 100644
---- a/nixos/modules/profiles/minimal.nix
-+++ b/nixos/modules/profiles/minimal.nix
-@@ -1,40 +1,46 @@
- # This module defines a small NixOS configuration.  It does not
- # contain any graphical stuff.
+diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
+index c15501951792..935c7e4d0686 100644
+--- a/pkgs/development/python-modules/tinytag/default.nix
++++ b/pkgs/development/python-modules/tinytag/default.nix
+@@ -3,22 +3,26 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
++  flit-core,
+   pytestCheckHook,
+ }:
  
--{ config, lib, ... }:
--
--with lib;
--
- {
--  documentation.enable = mkDefault false;
--
--  documentation.doc.enable = mkDefault false;
--
--  documentation.info.enable = mkDefault false;
--
--  documentation.man.enable = mkDefault false;
--
--  documentation.nixos.enable = mkDefault false;
--
--  # Perl is a default package.
--  environment.defaultPackages = mkDefault [ ];
--
--  environment.stub-ld.enable = mkDefault false;
--
--  # The lessopen package pulls in Perl.
--  programs.less.lessopen = mkDefault null;
-+  lib,
-+  ...
-+}:
-+let
-+  inherit (lib) mkDefault;
-+in
-+{
-+  documentation = {
-+    enable = mkDefault false;
-+    doc.enable = mkDefault false;
-+    info.enable = mkDefault false;
-+    man.enable = mkDefault false;
-+    nixos.enable = mkDefault false;
-+  };
-+
-+  environment = {
-+    # Perl is a default package.
-+    defaultPackages = mkDefault [ ];
-+    stub-ld.enable = mkDefault false;
-+  };
-+
-+  programs = {
-+    # The lessopen package pulls in Perl.
-+    less.lessopen = mkDefault null;
-+    command-not-found.enable = mkDefault false;
-+  };
+ buildPythonPackage rec {
+   pname = "tinytag";
+-  version = "1.10.1";
++  version = "2.0.0";
+   pyproject = true;
  
-   # This pulls in nixos-containers which depends on Perl.
-   boot.enableContainers = mkDefault false;
+   src = fetchFromGitHub {
+     owner = "tinytag";
+     repo = "tinytag";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Kg67EwDIi/Io7KKnNiqPzQKginrfuE6FAeOCjFgEJkY=";
++    hash = "sha256-HSDEsyM9jGmS0o/EQj0GS/Ur4aepFgv8VpVNoJTyZGA=";
+   };
  
--  programs.command-not-found.enable = mkDefault false;
--
--  services.logrotate.enable = mkDefault false;
--
--  services.udisks2.enable = mkDefault false;
--
--  xdg.autostart.enable = mkDefault false;
--  xdg.icons.enable = mkDefault false;
--  xdg.mime.enable = mkDefault false;
--  xdg.sounds.enable = mkDefault false;
-+  services = {
-+    logrotate.enable = mkDefault false;
-+    udisks2.enable = mkDefault false;
-+  };
-+
-+  xdg = {
-+    autostart.enable = mkDefault false;
-+    icons.enable = mkDefault false;
-+    mime.enable = mkDefault false;
-+    sounds.enable = mkDefault false;
-+  };
- }
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    flit-core
++  ];
+ 
+   pythonImportsCheck = [ "tinytag" ];
+ 

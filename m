@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
-Date: Fri, 03 Jan 2025 04:37:22 +0000
-Message-ID: <365218.rc1901460311@nixpkgs.nixlore.dev>
-In-Reply-To: <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
-References: <365218@nixpkgs.nixlore.dev> <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtbloader: init at 1.2.2
+Date: Fri, 03 Jan 2025 11:44:25 +0000
+Message-ID: <365174.rc1901708550@nixpkgs.nixlore.dev>
+In-Reply-To: <365174.patch.eac962017005@nixpkgs.nixlore.dev>
+References: <365174@nixpkgs.nixlore.dev> <365174.patch.eac962017005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1901460311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365174#discussion_r1901708550
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/archtika.nix b/nixos/modules/services/web-apps/archtika.nix
-> @@ -0,0 +1,309 @@
+> diff --git a/pkgs/by-name/dt/dtbloader/package.nix b/pkgs/by-name/dt/dtbloader/package.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +      type = types.str;
-> +      description = "DNS provider for the DNS-01 challenge (required for wildcard domains).";
-> +    };
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  llvmPackages,
+> +  nix-update-script,
+> +}:
 > +
-> +    dnsEnvironmentFile = mkOption {
-> +      type = types.path;
-> +      description = "API secrets for the DNS-01 challenge (required for wildcard domains).";
-> +    };
+> +stdenv.mkDerivation rec {
 
-Please drop those option and make people configure certs themselves.
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

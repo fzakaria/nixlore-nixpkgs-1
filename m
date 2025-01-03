@@ -1,29 +1,40 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.2.1
-Date: Fri, 03 Jan 2025 10:30:17 +0000
-Message-ID: <369751.rc1901655266@nixpkgs.nixlore.dev>
-In-Reply-To: <369751.patch.61f481492906@nixpkgs.nixlore.dev>
-References: <369751@nixpkgs.nixlore.dev> <369751.patch.61f481492906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libtmux: 0.39.0 -> 0.40.1, tmuxp: 1.49.0 -> 1.50.1
+Date: Fri, 03 Jan 2025 10:33:33 +0000
+Message-ID: <369758.c2569014857@nixpkgs.nixlore.dev>
+In-Reply-To: <369758@nixpkgs.nixlore.dev>
+References: <369758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369751#discussion_r1901655266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369758#issuecomment-2569014857
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-valgrind/package.nix b/pkgs/by-name/ca/cargo-valgrind/package.nix
-> @@ -9,16 +9,16 @@
-> [...]
-> +  version = "2.2.1";
->  
->    src = fetchFromGitHub {
->      owner = "jfrimmel";
->      repo = "cargo-valgrind";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-l/1paghG/ARD0JfzNh0xj2UD5kW6FddM8Xrd/FCygYc=";
-> +    rev = "${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369758`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+
+  :white_check_mark: 10 packages built:
+
+- arsenal
+- arsenal.dist
+- python312Packages.libtmux
+- python312Packages.libtmux.dist
+- python312Packages.presenterm-export
+- python312Packages.presenterm-export.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- tmuxp
+- tmuxp.dist

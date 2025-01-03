@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] blesh: Add matthiasbeyer as maintainer
-Date: Fri, 03 Jan 2025 08:27:04 +0000
-Message-ID: <370535.patch.bdeb0475faf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] fd: Add matthiasbeyer as maintainer
+Date: Fri, 03 Jan 2025 08:27:05 +0000
+Message-ID: <370535.patch.ec7571253026@nixpkgs.nixlore.dev>
 In-Reply-To: <370535@nixpkgs.nixlore.dev>
 References: <370535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535/commits/bdeb0475faf6b136b5b07ddf6c75a9e37b3838ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535/commits/ec7571253026a5f2a62d98e8545aa4d54cda2769
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/bl/blesh/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/fd/fd/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/bl/blesh/package.nix b/pkgs/by-name/bl/blesh/package.nix
-index 2ae1f5914b66..79fb35dd0701 100644
---- a/pkgs/by-name/bl/blesh/package.nix
-+++ b/pkgs/by-name/bl/blesh/package.nix
-@@ -60,7 +60,10 @@ stdenvNoCC.mkDerivation rec {
-     description = "Bash Line Editor -- a full-featured line editor written in pure Bash";
-     mainProgram = "blesh-share";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ aiotter ];
-+    maintainers = with maintainers; [
-+      aiotter
+diff --git a/pkgs/by-name/fd/fd/package.nix b/pkgs/by-name/fd/fd/package.nix
+index 9984e3274392..dd055f18f70d 100644
+--- a/pkgs/by-name/fd/fd/package.nix
++++ b/pkgs/by-name/fd/fd/package.nix
+@@ -69,6 +69,7 @@ rustPlatform.buildRustPackage rec {
+       globin
+       ma27
+       zowoq
 +      matthiasbeyer
-+    ];
-     platforms = platforms.unix;
+     ];
+     mainProgram = "fd";
    };
- }

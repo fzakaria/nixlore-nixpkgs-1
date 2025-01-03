@@ -1,15 +1,25 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: starship-sf64
-Date: Fri, 03 Jan 2025 18:52:34 +0000
-Message-ID: <370290.c2569673923@nixpkgs.nixlore.dev>
-In-Reply-To: <370290@nixpkgs.nixlore.dev>
-References: <370290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.llvm.clang: remove -nostdlibinc flag
+Date: Fri, 03 Jan 2025 18:53:58 +0000
+Message-ID: <370180.rc1902073643@nixpkgs.nixlore.dev>
+In-Reply-To: <370180.patch.7d27fd2b04ed@nixpkgs.nixlore.dev>
+References: <370180@nixpkgs.nixlore.dev> <370180.patch.7d27fd2b04ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370290#issuecomment-2569673923
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370180#discussion_r1902073643
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a fair analogy, and I apologise; I also do not wish to fan the proverbial fires. I do wish the SC reaches a decision on this relatively soon though. Package acceptance criteria in general is something that we should have defined long ago.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -639,7 +639,7 @@ stdenvNoCC.mkDerivation {
+>      # no `/usr/include`, there’s essentially no risk to dropping
+>      # the flag there. See discussion in NixOS/nixpkgs#191152.
+>      #
+> -    + optionalString ((cc.isClang or false) && !targetPlatform.isDarwin) ''
+> +    + optionalString ((cc.isClang or false) && !(cc.isROCm or false) && !targetPlatform.isDarwin) ''
+
+Could this be e.g. `!targetPlatform.isROCm`? Or is ROCm not actually using the proper cross‐compilation machinery?
+
+LGTM as a temporary fix, anyway.

@@ -1,103 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel_{5,6,7}: use new apple sdk pattern
-Date: Fri, 03 Jan 2025 22:15:03 +0000
-Message-ID: <370672.c2569882806@nixpkgs.nixlore.dev>
-In-Reply-To: <370672@nixpkgs.nixlore.dev>
-References: <370672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curseofwar-sdl: set mainProgram
+Date: Fri, 03 Jan 2025 22:17:41 +0000
+Message-ID: <370730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370672#issuecomment-2569882806
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370730
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370672`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- libtensorflow
-- libtensorflow.python
-
-  :x: 3 packages failed to build:
-
-- bazel (bazel_6)
-- bazel_7
-- protoc-gen-js
-
-  :white_check_mark: 1 package built:
-
-- bazel_5
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 14 packages marked as broken and skipped:
-
-- libtensorflow
-- libtensorflow.python
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.objax
-- python312Packages.objax.dist
-- python312Packages.tf2onnx
-- python312Packages.tf2onnx.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :x: 25 packages failed to build:
-
-- protoc-gen-js
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.oryx
-- python312Packages.oryx.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-
-  :white_check_mark: 15 packages built:
-
-- bazel (bazel_6)
-- bazel_5
-- bazel_7
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/370730
+base-commit: 4246e8e0e86abc030660ade5429d8170c755e543

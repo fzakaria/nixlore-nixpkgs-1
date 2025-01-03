@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: 0.9.0 -> 0.10.0
-Date: Fri, 03 Jan 2025 06:23:18 +0000
-Message-ID: <369818.merged.1735885398@nixpkgs.nixlore.dev>
-In-Reply-To: <369818@nixpkgs.nixlore.dev>
-References: <369818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-spotify: 5.0.0a2 -> 5.0.0a3
+Date: Fri, 03 Jan 2025 06:52:03 +0000
+Message-ID: <370044.closed.1735887123@nixpkgs.nixlore.dev>
+In-Reply-To: <370044@nixpkgs.nixlore.dev>
+References: <370044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369818
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370044
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d12700ed21311abd9edad3811c8c78e6a9ab9e75.
+Closed without merging.

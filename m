@@ -1,15 +1,27 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmsquic: init at 2.4.7
-Date: Fri, 03 Jan 2025 23:02:01 +0000
-Message-ID: <370390.c2569915243@nixpkgs.nixlore.dev>
-In-Reply-To: <370390@nixpkgs.nixlore.dev>
-References: <370390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: build webapp from source
+Date: Fri, 03 Jan 2025 23:17:58 +0000
+Message-ID: <370450.rc1902231157@nixpkgs.nixlore.dev>
+In-Reply-To: <370450.rc1902115539@nixpkgs.nixlore.dev>
+References: <370450@nixpkgs.nixlore.dev> <370450.rc1902115539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390#issuecomment-2569915243
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902231157
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+> @@ -32,14 +34,54 @@ buildGoModule rec {
+> [...]
+> +  webapp = buildNpmPackage rec {
+> +    pname = "mattermost-webapp";
+> +    inherit version src;
+> +
+> +    sourceRoot = "${src.name}/webapp";
+> +
+> +    # Fix build dependency conflicts
+> +    patchedPackageJSON = runCommand "package.json" { } ''
+
+It worked! We don't need to maintain package-lock.json at all.

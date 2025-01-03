@@ -1,15 +1,27 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnijfilter2: Add patch for missing include in keytext.c
-Date: Fri, 03 Jan 2025 21:34:06 +0000
-Message-ID: <370156.c2569846217@nixpkgs.nixlore.dev>
-In-Reply-To: <370156@nixpkgs.nixlore.dev>
-References: <370156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: build webapp from source
+Date: Fri, 03 Jan 2025 21:38:03 +0000
+Message-ID: <370450.rc1902186377@nixpkgs.nixlore.dev>
+In-Reply-To: <370450.patch.99947385e7c2@nixpkgs.nixlore.dev>
+References: <370450@nixpkgs.nixlore.dev> <370450.patch.99947385e7c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370156#issuecomment-2569846217
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902186377
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also @martiert, could you edit the PR's description to mention that it fixes https://github.com/NixOS/nixpkgs/issues/368651, https://github.com/NixOS/nixpkgs/issues/368624 ?
+> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+> @@ -32,14 +34,54 @@ buildGoModule rec {
+> [...]
+> +    pname = "mattermost-webapp";
+> +    inherit version src;
+> +
+> +    sourceRoot = "${src.name}/webapp";
+> +
+> +    # Fix build dependency conflicts
+> +    patchedPackageJSON = runCommand "package.json" { } ''
+> +      ${jq}/bin/jq '.devDependencies.ajv = "8.17.1" |
+
+Is it possible to use `lib.getExe jq` instead?

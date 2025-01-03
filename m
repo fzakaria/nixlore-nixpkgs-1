@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
-Date: Fri, 03 Jan 2025 12:20:17 +0000
-Message-ID: <361759.rc1901735212@nixpkgs.nixlore.dev>
-In-Reply-To: <361759.rc1901671512@nixpkgs.nixlore.dev>
-References: <361759@nixpkgs.nixlore.dev> <361759.rc1901671512@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 12:20:38 +0000
+Message-ID: <361759.rc1901735452@nixpkgs.nixlore.dev>
+In-Reply-To: <361759.rc1901671367@nixpkgs.nixlore.dev>
+References: <361759@nixpkgs.nixlore.dev> <361759.rc1901671367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1901735212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1901735452
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/glpi-agent.nix b/nixos/modules/services/monitoring/glpi-agent.nix
 > @@ -0,0 +1,118 @@
 > [...]
-> +
-> +      extraConfig = lib.mkOption {
-> +        type = lib.types.lines;
-> +        default = "";
-> +        description = ''
-> +          Configuration options that will be written to the configuration file.
+> +          logger = stderr
 > +        '';
-> +        example = ''
+> +      };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    users.users.glpi-agent = {
 
-That doesn't mean it's the right thing to do. See RFC 42.
+Because it's more flexible than taking up another persistent UID/GID.

@@ -1,15 +1,42 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/32] zfs-replicate: patch path to lz4 binary (#370241)
-Date: Fri, 03 Jan 2025 10:28:37 +0000
-Message-ID: <370551.patch.82314c394949@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/32] zfs-replicate: fix typo in comment
+Date: Fri, 03 Jan 2025 10:28:38 +0000
+Message-ID: <370551.patch.f23381a2ee32@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/82314c394949f6ae382b67f2ae5afd18ae7ab13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/f23381a2ee322543203e928da6053a7c3eda44e1
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 82314c394949f6ae382b67f2ae5afd18ae7ab13c is a merge and has no patch of its own.]
+---
+ pkgs/by-name/zf/zfs-replicate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zf/zfs-replicate/package.nix b/pkgs/by-name/zf/zfs-replicate/package.nix
+index ab110b740786..130d6e813c04 100644
+--- a/pkgs/by-name/zf/zfs-replicate/package.nix
++++ b/pkgs/by-name/zf/zfs-replicate/package.nix
+@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
+   };
+ 
+   # For compression to work, both local and remote systems must have lz4 installed.
+-  # This hard codes the path to the lz4 when running it on the local system.
++  # This hard codes the path to the lz4 binary when running it on the local system.
+   postPatch = ''
+     substituteInPlace zfs/replicate/compress/command.py \
+       --replace-fail \
+@@ -37,9 +37,9 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+     hypothesis
+     pytest-cov-stub
++    pytestCheckHook
+   ];
+ 
+   doCheck = true;

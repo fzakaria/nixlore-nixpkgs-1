@@ -1,27 +1,29 @@
-From: "mevatron" <mevatron@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.bk7231tools: init at 2.0.2
-Date: Fri, 03 Jan 2025 03:57:10 +0000
-Message-ID: <363371.rc1901449648@nixpkgs.nixlore.dev>
-In-Reply-To: <363371.rc1901420497@nixpkgs.nixlore.dev>
-References: <363371@nixpkgs.nixlore.dev> <363371.rc1901420497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngn-k: unstable-2022-11-28 -> unstable-2024-06-28
+Date: Fri, 03 Jan 2025 08:54:55 +0000
+Message-ID: <363315.rc1901580284@nixpkgs.nixlore.dev>
+In-Reply-To: <363315.patch.ddddfdc0591d@nixpkgs.nixlore.dev>
+References: <363315@nixpkgs.nixlore.dev> <363315.patch.ddddfdc0591d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363371#discussion_r1901449648
-X-GitHub-Login: mevatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363315#discussion_r1901580284
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-datastruct/default.nix b/pkgs/development/python-modules/py-datastruct/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
+> @@ -3,44 +3,35 @@
 > [...]
-> +  pname = "py-datastruct";
-> +  version = "1.1.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "kuba2k2";
-> +    repo = "datastruct";
-> +    rev = "refs/tags/v${version}";
+> -  useStdenv = if withLibc || doCheck then stdenv else stdenvNoLibs;
+> -in
+> -
+> -useStdenv.mkDerivation {
+> +stdenv.mkDerivation {
+>    pname = "ngn-k";
+> -  version = "unstable-2022-11-28";
+> +  version = "unstable-2024-06-28";
 
-Done!
+```suggestion
+  version = "0-unstable-2024-06-28";
+```

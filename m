@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] [Backport release-24.11] GitHub Actions PRs
-Date: Fri, 03 Jan 2025 03:52:39 +0000
-Message-ID: <369914.merged.1735876359@nixpkgs.nixlore.dev>
-In-Reply-To: <369914@nixpkgs.nixlore.dev>
-References: <369914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangayomi: remove unnecessary dependencies
+Date: Fri, 03 Jan 2025 04:41:49 +0000
+Message-ID: <369722.merged.1735879309@nixpkgs.nixlore.dev>
+In-Reply-To: <369722@nixpkgs.nixlore.dev>
+References: <369722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369914
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369722
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 2aa4fe313846dff3ebafe061657f16de43eab2b7.
+Merged into master as 4dee0f81bd7fd77efa2d4f3db0096a99b374f5c6.

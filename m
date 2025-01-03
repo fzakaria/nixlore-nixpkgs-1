@@ -1,17 +1,17 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 24.11.0 -> 25.01.0
-Date: Fri, 03 Jan 2025 13:20:15 +0000
-Message-ID: <369848.r2529073190@nixpkgs.nixlore.dev>
-In-Reply-To: <369848@nixpkgs.nixlore.dev>
-References: <369848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.2.1
+Date: Fri, 03 Jan 2025 13:27:59 +0000
+Message-ID: <369751.r2529083391@nixpkgs.nixlore.dev>
+In-Reply-To: <369751@nixpkgs.nixlore.dev>
+References: <369751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369848#pullrequestreview-2529073190
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369751#pullrequestreview-2529083391
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

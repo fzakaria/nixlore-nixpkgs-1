@@ -1,39 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philippmd" <philippmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst: 1.202.0 -> 1.204.0
-Date: Fri, 03 Jan 2025 14:40:17 +0000
-Message-ID: <370629.patch.4f99920579f2@nixpkgs.nixlore.dev>
-In-Reply-To: <370629@nixpkgs.nixlore.dev>
-References: <370629@nixpkgs.nixlore.dev>
+Subject: DuckDB Extensions
+Date: Fri, 03 Jan 2025 14:40:59 +0000
+Message-ID: <370630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370629/commits/4f99920579f2e62b75d9976e53d4706d01f824c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370630
+X-GitHub-Login: philippmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b9d78d1fb230..a7e2ebf9a363 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1192,13 +1192,13 @@
-     "vendorHash": "sha256-c3R/7k7y7XS2Qli00nSj7gh/3Mj88PY4WybBTq/+pPs="
-   },
-   "spotinst": {
--    "hash": "sha256-vy0IOtH1S7Krud9JfID8oYYKpSrxolU4eStnppPjvpM=",
-+    "hash": "sha256-odW3iNfCrl6VLWZGjwZoVfwWHJXCJXzfbjoh+QitbTo=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.202.0",
-+    "rev": "v1.204.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-ehPfPVaIkeKXNfuqNYjL2WwEHV/kMVoOQDOIfYRfY2A="
-+    "vendorHash": "sha256-m2WVp5FdEl1yyvdAqAe0tqbH7GC6M5WkxJxXevXxCL4="
-   },
-   "ssh": {
-     "hash": "sha256-1UN5QJyjCuxs2vQYlSuz2jsu/HgGTxOoWWRcv4qcwow=",
+DuckDB from nixpkgs does not support extensions. I assume this is due to a libcxx, or ABI mismatch.
+The extension mechanism from DuckDB relies on statically compiling DuckDB instances into the extensions. These extensions are then loaded dynamically by DuckDB at runtime.
+
+For correct behavior of some extensions it is important that DuckDB can catch exceptions thrown by the extension.
+
+All extensions(?) should be built against the official DuckDB binary which seems to differ from the nix DuckDB binary (but I don't know in what sense). I guess that a potential fix could be building duckdb extensions in nixpkgs, but I'm not sure if that makes sense, especially since extensions could be closed source.
+
+Note that I'm a nix newbie so sorry if this doesn't make 100% sense.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior. I'm using the official delta extension for showcasing but every extension that throws exceptions will suffer the same issue:
+```
+nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/release-24.11.tar.gz -p duckdb
+
+duckdb
+v1.1.3 19864453f7
+Enter ".help" for usage hints.
+Connected to a transient in-memory database.
+Use ".open FILENAME" to reopen on a persistent database.
+D install delta;
+D load delta;
+D SELECT * FROM delta_scan('az://my-container/my-table');
+libc++abi: terminating due to uncaught exception of type duckdb::IOException: {"exception_type":"IO","exception_message":"Hit DeltaKernel FFI error (from: While trying to read from delta table: 'az://my-container/my-table/'): Hit error: 8 (ObjectStoreError) with message (Error interacting with object store: Generic MicrosoftAzure error: Account must be specified)"}
+[1]    70909 abort      duckdb
+```
+## Expected behavior
+
+I would expect the exception to be caught and execution to continue. E.g. if I download the official duckdb binary from the website (`wget https://github.com/duckdb/duckdb/releases/download/v1.1.3/duckdb_cli-osx-universal.zip && unzip duckdb_cli-osx-universal.zip`)
+```
+❯ ./duckdb
+v1.1.3 19864453f7
+Enter ".help" for usage hints.
+Connected to a transient in-memory database.
+Use ".open FILENAME" to reopen on a persistent database.
+D install delta;
+D load delta;
+D SELECT * FROM delta_scan('az://my-container/my-table');
+IO Error: Hit DeltaKernel FFI error (from: While trying to read from delta table: 'az://my-container/my-table/'): Hit error: 8 (ObjectStoreError) with message (Error interacting with object store: Generic MicrosoftAzure error: Account must be specified)
+D
+```
+## Metadata
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/zgzjib5vbxl9l2ridhjfvs1ll6lil8s6-source`
+```
+## Notify maintainers
+@costrouc @cpcloud
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370630

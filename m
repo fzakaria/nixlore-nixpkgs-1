@@ -1,51 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.smear-cursor-nvim: init at 2024-12-30
-Date: Fri, 03 Jan 2025 21:37:52 +0000
-Message-ID: <370725.patch.3e8917672f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <370725@nixpkgs.nixlore.dev>
-References: <370725@nixpkgs.nixlore.dev>
+Subject: Renaming error: option `services.etebase-server.settings.secret_file' does not exist.'
+Date: Fri, 03 Jan 2025 21:40:48 +0000
+Message-ID: <370726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370725/commits/3e8917672f4fda426e2741611da353377cfd058d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370726
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix    | 6 +++---
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 2 files changed, 4 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 5ffbeb90305a..70db5c5e1b46 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -11485,12 +11485,12 @@ final: prev:
- 
-   smear-cursor-nvim = buildVimPlugin {
-     pname = "smear-cursor.nvim";
--    version = "2024-12-26";
-+    version = "2024-12-30";
-     src = fetchFromGitHub {
-       owner = "sphamba";
-       repo = "smear-cursor.nvim";
--      rev = "e6de22fc4efbf7b2703317115e9c288d00e02f60";
--      sha256 = "05j8yb7whr6fa8lsar9nc6bc0gkzqr6829ypa1xb5y7wk7wlc160";
-+      rev = "051fe67e0081da273e07cd33ab8357d6b720f08f";
-+      sha256 = "02rr3p0lmv6jqjk3q3csfdsgxpq5lfn1889x8m71qsffpbbczxnc";
-     };
-     meta.homepage = "https://github.com/sphamba/smear-cursor.nvim/";
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 26579292c051..9ae02d99983f 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -954,6 +954,7 @@ https://github.com/m4xshen/smartcolumn.nvim/,,
- https://github.com/gorkunov/smartpairs.vim/,,
- https://github.com/ibhagwan/smartyank.nvim/,,
- https://github.com/sphamba/smear-cursor.nvim/,HEAD,
-+https://github.com/sphamba/smear-cursor.nvim/,HEAD,
- https://github.com/folke/snacks.nvim/,HEAD,
- https://github.com/camspiers/snap/,,
- https://github.com/leath-dub/snipe.nvim/,HEAD,
+If I understand correctly, this means there's a typo in https://github.com/NixOS/nixpkgs/blob/ad53f9b801dc6b679692d9ab8f511dab18d333f7/nixos/modules/services/misc/etebase-server.nix#L30
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Evaluate `config.services.etebase-server`
+
+## Actual behavior
+
+> «error: evaluation aborted with the following error message: 'Renaming error: option `services.etebase-server.settings.secret_file' does not exist.'»;"
+
+## Expected behavior
+
+Should evaluate.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241217.ee90e6b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/l244w5dq4777ywqinrjmbi2gknd50czl-source`
+
+## Notify maintainers
+
+@felschr @phaer
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370726

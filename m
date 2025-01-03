@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.8.5 -> 0.8.6
-Date: Fri, 03 Jan 2025 21:07:52 +0000
-Message-ID: <370506.r2529720917@nixpkgs.nixlore.dev>
-In-Reply-To: <370506@nixpkgs.nixlore.dev>
-References: <370506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.10.5 -> 5.10.6
+Date: Fri, 03 Jan 2025 21:08:37 +0000
+Message-ID: <370532.merged.1735938517@nixpkgs.nixlore.dev>
+In-Reply-To: <370532@nixpkgs.nixlore.dev>
+References: <370532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370506#pullrequestreview-2529720917
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370532
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as 30c3d621f48176058cb10b589ff2541b8627f2d2.

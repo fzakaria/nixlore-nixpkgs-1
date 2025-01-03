@@ -1,15 +1,26 @@
-From: "JuxGD" <JuxGD@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: triton-llvm
-Date: Fri, 03 Jan 2025 21:26:45 +0000
-Message-ID: <370664.c2569838972@nixpkgs.nixlore.dev>
-In-Reply-To: <370664@nixpkgs.nixlore.dev>
-References: <370664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour_7: fix dependencies
+Date: Fri, 03 Jan 2025 21:27:06 +0000
+Message-ID: <370642.c2569839283@nixpkgs.nixlore.dev>
+In-Reply-To: <370642@nixpkgs.nixlore.dev>
+References: <370642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370664#issuecomment-2569838972
-X-GitHub-Login: JuxGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370642#issuecomment-2569839283
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had the same happen to me. [My config at that point](https://github.com/JuxGD/nixconfig/tree/819bbccaba5c9f255b8429b0a073dfce6e6fe78d) in case it's helpful
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370642`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ardour_7

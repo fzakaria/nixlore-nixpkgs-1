@@ -1,27 +1,57 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/automx2: multi-domain support, service improvements, configurability
-Date: Fri, 03 Jan 2025 01:51:07 +0000
-Message-ID: <370074.rc1901414164@nixpkgs.nixlore.dev>
-In-Reply-To: <370074.patch.89aa3123ed96@nixpkgs.nixlore.dev>
-References: <370074@nixpkgs.nixlore.dev> <370074.patch.89aa3123ed96@nixpkgs.nixlore.dev>
+Subject: systemd initrd does not manage hardware watchdog
+Date: Fri, 03 Jan 2025 01:52:09 +0000
+Message-ID: <370446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074#discussion_r1901414164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370446
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/automx2.nix b/nixos/modules/services/mail/automx2.nix
-> @@ -8,6 +8,64 @@
-> [...]
-> +      if !lib.isList x then
-> +        false
-> +      else if builtins.length x < 1 then
-> +        false
-> +      else if !lib.all (item: imapSmtpServerType.check item || davServerType.check item) x then
-> +        false
-> +      else
-> +        true;
+## Describe the bug
 
-or that
+systemd initrd does not respect the `systemd.watchdog` config and does not manage the hardware watchdog.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Configure `systemd.watchdog.runtimeTime = "30s"`.
+2. `/etc/systemd/system.conf` in the fully booted system contains `RuntimeWatchdogSec=30s`.
+3. `/etc/systemd/system.conf` in the initrd doesn't set `RuntimeWatchdogSec`.
+
+## Expected behavior
+
+systemd in stage 1 should respect the same watchdog settings as in stage 2.
+
+## Additional context
+
+I manually configured the watchdog in systemd initrd with
+```nix
+{
+  boot.initrd.systemd.extraConfig = ''
+    RuntimeWatchdogSec=60s
+  '';
+}
+```
+and triggered a kernel panic with an initrd service. The system correctly reset after a minute.
+
+## Notify maintainers
+
+@ElvishJerricco @mdlayher
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370446

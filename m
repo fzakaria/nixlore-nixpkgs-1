@@ -1,26 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsigrokdecode: 0.5.3-unstable-2023-10-23 -> 0.5.3-unstable-2024-10-01
-Date: Fri, 03 Jan 2025 10:46:42 +0000
-Message-ID: <370372.c2569031123@nixpkgs.nixlore.dev>
-In-Reply-To: <370372@nixpkgs.nixlore.dev>
-References: <370372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pypy{27,310}: 7.3.12 -> 7.3.17
+Date: Fri, 03 Jan 2025 10:46:57 +0000
+Message-ID: <370527.rc1901667769@nixpkgs.nixlore.dev>
+In-Reply-To: <370527.rc1901665751@nixpkgs.nixlore.dev>
+References: <370527@nixpkgs.nixlore.dev> <370527.rc1901665751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370372#issuecomment-2569031123
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370527#discussion_r1901667769
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 370372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/tcl/8.5.nix b/pkgs/development/interpreters/tcl/8.5.nix
+> @@ -12,5 +12,9 @@ callPackage ./generic.nix (
+>        url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
+>        sha256 = "066vlr9k5f44w9gl9382hlxnryq00d5p6c7w5vq1fgc7v9b49w6k";
+>      };
+> +
+> +    extraPatch = ''
+> +      substituteInPlace 'generic/tclInt.h' --replace-fail 'typedef int ptrdiff_t;' ""
+> +    '';
 
-  8 packages built:
-
-- collectd
-- libsigrok
-- libsigrokdecode
-- pulseview
-- python312Packages.sigrok
-- python313Packages.sigrok
-- sigrok-cli
-- smuview
+Oh right. I must have used an old checkout of master when starting this PR.

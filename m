@@ -1,26 +1,19 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace darwin.apple_sdk_11_0.stdenv with stdenv on darwin
-Date: Fri, 03 Jan 2025 16:58:31 +0000
-Message-ID: <370661.rc1901982505@nixpkgs.nixlore.dev>
-In-Reply-To: <370661.rc1901970867@nixpkgs.nixlore.dev>
-References: <370661@nixpkgs.nixlore.dev> <370661.rc1901970867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb{,-6_0}: use new apple sdk pattern
+Date: Fri, 03 Jan 2025 16:59:04 +0000
+Message-ID: <370666.r2529415678@nixpkgs.nixlore.dev>
+In-Reply-To: <370666@nixpkgs.nixlore.dev>
+References: <370666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370661#discussion_r1901982505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370666#pullrequestreview-2529415678
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11740,7 +11728,7 @@ with pkgs;
->      boost = boost178.override { enableShared = false; };
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
->      stdenv = if stdenv.hostPlatform.isDarwin then
-> -      darwin.apple_sdk_11_0.stdenv.override (old: {
-> +      stdenv.override (old: {
->          hostPlatform = old.hostPlatform // { darwinMinVersion = "10.14"; };
->          buildPlatform = old.buildPlatform // { darwinMinVersion = "10.14"; };
->          targetPlatform = old.targetPlatform // { darwinMinVersion = "10.14"; };
+Approved.
 
-Those aren’t built on Hydra FWIW, so you can do whatever.
+LGTM, haven’t built.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,22 +1,17 @@
-From: "b-m-f" <b-m-f@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jupyter: migrate service to jupyter 7 setup
-Date: Fri, 03 Jan 2025 17:11:12 +0000
-Message-ID: <367106.rc1901992885@nixpkgs.nixlore.dev>
-In-Reply-To: <367106.rc1901986187@nixpkgs.nixlore.dev>
-References: <367106@nixpkgs.nixlore.dev> <367106.rc1901986187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prusa-slicer: 2.8.0 -> 2.9.0
+Date: Fri, 03 Jan 2025 18:33:51 +0000
+Message-ID: <367376.c2569653977@nixpkgs.nixlore.dev>
+In-Reply-To: <367376@nixpkgs.nixlore.dev>
+References: <367376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1901992885
-X-GitHub-Login: b-m-f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367376#issuecomment-2569653977
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -338,6 +338,8 @@
->  
->  - `programs.fzf.keybindings` now supports the fish shell.
->  
-> +- The `jupyter` service is now compatible with `Jupyter Notebook 7`. See [https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html](https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html) for details.
+...that was daft. I backed out 910f66b28b86f4747973d69f3c7693cdff3c7c26 because I'd interpreted the error I saw to mean the patch wasn't necessary. Turns out it just means the file the patch was applying to was in a different file.
 
-Added to 24.11 release notes.
+Assuming it doesn't find any other problems, I'll push an updated branch as soon as my local build has finished.

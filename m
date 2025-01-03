@@ -1,32 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] regripper: fix perl libs not in path; 0-unstable-2024-11-02 -> 0-unstable-2024-12-12
-Date: Fri, 03 Jan 2025 01:34:24 +0000
-Message-ID: <370415.r2528468121@nixpkgs.nixlore.dev>
-In-Reply-To: <370415@nixpkgs.nixlore.dev>
-References: <370415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: use passthru instead of // to expose rev and friends; fetchgit: support adding extra passthru values
+Date: Fri, 03 Jan 2025 01:34:58 +0000
+Message-ID: <370432.r2528466400@nixpkgs.nixlore.dev>
+In-Reply-To: <370432@nixpkgs.nixlore.dev>
+References: <370432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370415#pullrequestreview-2528468121
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370432#pullrequestreview-2528466400
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested `regripper -h`
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370415`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- regripper
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+I really like this direction, and I'd love to see the other fetchers brought into line. I have a few questions about order of application and expectations from these derivation factory functions. They're more curious than hard opinions.

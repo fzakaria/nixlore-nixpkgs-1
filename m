@@ -1,17 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: firebase-tools
-Date: Fri, 03 Jan 2025 11:51:24 +0000
-Message-ID: <369813.c2569107199@nixpkgs.nixlore.dev>
-In-Reply-To: <369813@nixpkgs.nixlore.dev>
-References: <369813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ucc: CUDA fixups
+Date: Fri, 03 Jan 2025 12:27:02 +0000
+Message-ID: <369956.rc1901740020@nixpkgs.nixlore.dev>
+In-Reply-To: <369956.rc1900432775@nixpkgs.nixlore.dev>
+References: <369956@nixpkgs.nixlore.dev> <369956.rc1900432775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369813#issuecomment-2569107199
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369956#discussion_r1901740020
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure if I am missing something, but I fixed the issue by running `npm update nan` which bumped the version of `nan` in the lockfile to a version that supports `nodejs_22`.
+> diff --git a/pkgs/by-name/uc/ucc/package.nix b/pkgs/by-name/uc/ucc/package.nix
+> @@ -33,43 +56,55 @@ stdenv.mkDerivation rec {
+> [...]
+> -        --replace "/bin/bash" "${stdenv.shell}"
+> +      if ! grep -q "/bin/bash" "$comp"; then
+> +        continue
+> +      fi
+> +      substituteInPlace "$comp" \
+> +        --replace-fail \
+> +          "/bin/bash" \
+> +          "${effectiveStdenv.shell}"
 
-Also I tried `fetchpatch`-ing the upstream PR, but it did not seem to fix it (I don't know why)
+There is also `--replace-quiet` which should do the job.

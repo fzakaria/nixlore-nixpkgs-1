@@ -1,55 +1,40 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] no-broken-symlinks: check for reflexivity before dangling
-Date: Fri, 03 Jan 2025 23:35:04 +0000
-Message-ID: <370750.patch.9b9badd9578d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] no-broken-symlinks: exit instead of returning 1 for cleaner log
+Date: Fri, 03 Jan 2025 23:35:05 +0000
+Message-ID: <370750.patch.ba1297b0d3ef@nixpkgs.nixlore.dev>
 In-Reply-To: <370750@nixpkgs.nixlore.dev>
 References: <370750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750/commits/9b9badd9578d7a2306177f51c629c5be4a68dcc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750/commits/ba1297b0d3ef7ba992e0d5ffe2712bca71a3b0c2
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/no-broken-symlinks.sh         | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/build-support/setup-hooks/no-broken-symlinks.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/no-broken-symlinks.sh b/pkgs/build-support/setup-hooks/no-broken-symlinks.sh
-index 8117da45d80d..142a2fca720f 100644
+index 142a2fca720f..6711e0deace4 100644
 --- a/pkgs/build-support/setup-hooks/no-broken-symlinks.sh
 +++ b/pkgs/build-support/setup-hooks/no-broken-symlinks.sh
-@@ -51,22 +51,22 @@ noBrokenSymlinks() {
+@@ -47,7 +47,7 @@ noBrokenSymlinks() {
+       # If it does, Nix probably won't be able to resolve or track dependencies.
+       if [[ $symlinkTarget != "$output" && $symlinkTarget != "$output"/* ]]; then
+         nixErrorLog "symlink $path points to target $symlinkTarget, which escapes the current store path $output"
+-        return 1
++        exit 1
        fi
      fi
  
--    if [[ ! -e $symlinkTarget ]]; then
--      # symlinkTarget does not exist
--      errorMessage="the symlink $path points to a missing target $symlinkTarget"
--      if [[ -z ${allowDanglingSymlinks-} ]]; then
-+    if [[ $path == "$symlinkTarget" ]]; then
-+      # symlinkTarget is reflexive
-+      errorMessage="the symlink $path is reflexive $symlinkTarget"
-+      if [[ -z ${allowReflexiveSymlinks-} ]]; then
-         nixErrorLog "$errorMessage"
--        numDanglingSymlinks+=1
-+        numReflexiveSymlinks+=1
-       else
-         nixInfoLog "$errorMessage"
-       fi
+@@ -79,7 +79,7 @@ noBrokenSymlinks() {
  
--    elif [[ $path == "$symlinkTarget" ]]; then
--      # symlinkTarget is exists and is reflexive
--      errorMessage="the symlink $path is reflexive $symlinkTarget"
--      if [[ -z ${allowReflexiveSymlinks-} ]]; then
-+    elif [[ ! -e $symlinkTarget ]]; then
-+      # symlinkTarget does not exist
-+      errorMessage="the symlink $path points to a missing target $symlinkTarget"
-+      if [[ -z ${allowDanglingSymlinks-} ]]; then
-         nixErrorLog "$errorMessage"
--        numReflexiveSymlinks+=1
-+        numDanglingSymlinks+=1
-       else
-         nixInfoLog "$errorMessage"
-       fi
+   if ((numDanglingSymlinks > 0 || numReflexiveSymlinks > 0)); then
+     nixErrorLog "found $numDanglingSymlinks dangling symlinks and $numReflexiveSymlinks reflexive symlinks"
+-    return 1
++    exit 1
+   fi
+   return 0
+ }

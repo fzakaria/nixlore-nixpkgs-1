@@ -1,22 +1,15 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Update empty epsilon
+Subject: [PATCH 085/100] [Backport release-24.11] standardnotes: 3.181.23 -> 3.195.13 (#368270)
 Date: Fri, 03 Jan 2025 13:49:54 +0000
-Message-ID: <370606.c2569249830@nixpkgs.nixlore.dev>
+Message-ID: <370606.patch.c556b6355e5e@nixpkgs.nixlore.dev>
 In-Reply-To: <370606@nixpkgs.nixlore.dev>
 References: <370606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606#issuecomment-2569249830
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/c556b6355e5eb808cba4c22340d4d375786571cd
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 3798 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
-  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 edf04b75c13c2ac0e54df5ec5c543e300f76f1c9
-  git push --force-with-lease
-  ```
+[nixlore: commit c556b6355e5eb808cba4c22340d4d375786571cd is a merge and has no patch of its own.]

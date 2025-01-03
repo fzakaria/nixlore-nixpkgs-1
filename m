@@ -1,35 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dtbloader: init at 1.2.2
-Date: Fri, 03 Jan 2025 14:19:13 +0000
-Message-ID: <365174.c2569287552@nixpkgs.nixlore.dev>
-In-Reply-To: <365174@nixpkgs.nixlore.dev>
-References: <365174@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 14:23:07 +0000
+Message-ID: <365174.rc1901830944@nixpkgs.nixlore.dev>
+In-Reply-To: <365174.patch.eac962017005@nixpkgs.nixlore.dev>
+References: <365174@nixpkgs.nixlore.dev> <365174.patch.eac962017005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365174#issuecomment-2569287552
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365174#discussion_r1901830944
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dt/dtbloader/package.nix b/pkgs/by-name/dt/dtbloader/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    llvm
+> +  ];
+> +
+> +  # Disable hardening which adds incompatible flags like -fPIC
+> +  hardeningDisable = [ "all" ];
+> +
+> +  buildPhase = ''
+> +    make -j$NIX_BUILD_CORES
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365174`
-
----
-### `x86_64-linux`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dtbloader
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Why is an explicit `buildPhase` necessary? If you want parallel builds, just use `enableParallelBuilding = true;`.

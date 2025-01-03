@@ -1,26 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
-Date: Thu, 02 Jan 2025 23:50:52 +0000
-Message-ID: <369746.c2568530915@nixpkgs.nixlore.dev>
-In-Reply-To: <369746@nixpkgs.nixlore.dev>
-References: <369746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.collectModules: improve readability by replacing implication
+Date: Fri, 03 Jan 2025 00:43:06 +0000
+Message-ID: <369792.r2528448280@nixpkgs.nixlore.dev>
+In-Reply-To: <369792@nixpkgs.nixlore.dev>
+References: <369792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#issuecomment-2568530915
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369792#pullrequestreview-2528448280
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`->` conveys the meaning well for me, but I guess it's a niche operator, unlike `||`.
 
-Command: `nixpkgs-review pr 369746`
+I guess you could also do a De Morgan and flip the branches to pick out the bad case instead of the good cases, but it's all the same to me.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-msrv
+Reviewed-by: roberth <roberth@users.noreply.github.com>

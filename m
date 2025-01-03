@@ -1,40 +1,20 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.libvirt: fix cross build
-Date: Fri, 03 Jan 2025 14:29:17 +0000
-Message-ID: <370623.patch.5945ce7d74c0@nixpkgs.nixlore.dev>
-In-Reply-To: <370623@nixpkgs.nixlore.dev>
-References: <370623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] dtbloader: init at 1.2.2
+Date: Fri, 03 Jan 2025 14:29:18 +0000
+Message-ID: <370624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370623/commits/5945ce7d74c0a09f5c7bc0a5c616335f73f2acbf
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libvirt/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #365174.
 
-diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
-index fa0b83e607e5..527cc81b75cb 100644
---- a/pkgs/development/python-modules/libvirt/default.nix
-+++ b/pkgs/development/python-modules/libvirt/default.nix
-@@ -1,4 +1,5 @@
- {
-+  stdenv,
-   lib,
-   buildPythonPackage,
-   fetchFromGitLab,
-@@ -21,6 +22,11 @@ buildPythonPackage rec {
-     hash = "sha256-zOjTGXwxjd6QT01AaIln0FdP/8UZS0W3yPltUhlocpk=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'pkg-config' "${stdenv.cc.targetPrefix}pkg-config"
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   nativeBuildInputs = [ pkg-config ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370624
+base-commit: 0d6c06397dae74150464848fe917013cc3c73e8b

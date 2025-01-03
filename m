@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.triton: fix torch.compile
-Date: Fri, 03 Jan 2025 22:11:26 +0000
-Message-ID: <369495.rc1902204409@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 22:15:48 +0000
+Message-ID: <369495.rc1902206193@nixpkgs.nixlore.dev>
 In-Reply-To: <369495.rc1900438281@nixpkgs.nixlore.dev>
 References: <369495@nixpkgs.nixlore.dev> <369495.rc1900438281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369495#discussion_r1902204409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369495#discussion_r1902206193
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          'libs = subprocess.check_output(["/sbin/ldconfig", "-p"]).decode()' \
 > +          'libs = ""'
 
-Or, well, they probably reuse it for both purposes, the linkage and the dynamic loading...
+Staring at this line from PR description and trying to match it with the new diff:
+
+> finding libcuda.so will fall back to LD_LIBRARY_PATH per https://github.com/triton-lang/triton/commit/0149bf70042efb998fc7a1ea30ed99e3a0f75053
+
+Side note: LD_LIBRARY_PATH for sure is about the real driver

@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: unbundle vendored libraries
-Date: Fri, 03 Jan 2025 16:50:46 +0000
-Message-ID: <370353.c2569530174@nixpkgs.nixlore.dev>
-In-Reply-To: <370353@nixpkgs.nixlore.dev>
-References: <370353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmsquic: init at 2.4.7
+Date: Fri, 03 Jan 2025 16:51:23 +0000
+Message-ID: <370390.rc1901976396@nixpkgs.nixlore.dev>
+In-Reply-To: <370390.rc1901957385@nixpkgs.nixlore.dev>
+References: <370390@nixpkgs.nixlore.dev> <370390.rc1901957385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370353#issuecomment-2569530174
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390#discussion_r1901976396
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I talked with Wez in Matrix and he said he will update the embedded `freetype` libraries. Also the only reason there is a fork is because Freetype repo in GitLab was slow to clone from GitHub and the GitHub fork was out of date (this doesn't seem to be an issue anymore though).  
+> diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    sha256 = "WveyZ9rMevLTc5C4cgMFcnj0O6Hd+HcfU8ccD6VBgyU=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    perl
+> +    coreutils
 
-There is no plan to support system libraries though, so I think the best thing for now will be to switch to unstable branch for Wezterm. Once this happens I can open a PR switching to unstable, does this looks like a good solution @SuperSandro2000 @emilazy ?
+Done

@@ -1,15 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sillytavern: init at 1.13.0
-Date: Fri, 03 Jan 2025 14:59:52 +0000
-Message-ID: <370468.c2569359795@nixpkgs.nixlore.dev>
-In-Reply-To: <370468@nixpkgs.nixlore.dev>
-References: <370468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: unpin apple-sdk_11 pt 3
+Date: Fri, 03 Jan 2025 15:05:55 +0000
+Message-ID: <370472.c2569368512@nixpkgs.nixlore.dev>
+In-Reply-To: <370472@nixpkgs.nixlore.dev>
+References: <370472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370468#issuecomment-2569359795
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370472#issuecomment-2569368512
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can fill arbitary cookieSecret (such as `111`) into the default config.yaml. I have tested such operation can make sillytavern work well.
+Might have more rebuilds than intended in this. Double checking which package is raising it a lot. Assuming rcodesign

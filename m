@@ -1,40 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/55] python313Packages.pillow-heif: test without pympler
-Date: Fri, 03 Jan 2025 14:30:43 +0000
-Message-ID: <370625.patch.ddf9bd393c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/55] python313Packages.nextcord: fix build
+Date: Fri, 03 Jan 2025 14:30:44 +0000
+Message-ID: <370625.patch.8152cf0acc7e@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/ddf9bd393c7dac89aa59d48fa99dc983e20d2f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/8152cf0acc7eb293cb00c607440c98aa6c7dbc15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They failed to catch up with Python 3.11 test failures, so I have no
-faith in them.
 ---
- pkgs/development/python-modules/pillow-heif/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../python-modules/nextcord/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
-index 7c3a051c7b43..947dc7dd6b0e 100644
---- a/pkgs/development/python-modules/pillow-heif/default.nix
-+++ b/pkgs/development/python-modules/pillow-heif/default.nix
-@@ -22,7 +22,6 @@
-   # tests
-   opencv4,
-   numpy,
--  pympler,
-   pytestCheckHook,
- }:
- 
-@@ -72,7 +71,6 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     opencv4
-     numpy
--    pympler
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/nextcord/default.nix b/pkgs/development/python-modules/nextcord/default.nix
+index 930f2e83216c..6aa365990de3 100644
+--- a/pkgs/development/python-modules/nextcord/default.nix
++++ b/pkgs/development/python-modules/nextcord/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
++  pythonAtLeast,
+   pythonOlder,
+   fetchFromGitHub,
+   substituteAll,
+@@ -9,6 +10,7 @@
+   libopus,
+   aiohttp,
+   aiodns,
++  audioop-lts,
+   brotli,
+   faust-cchardet,
+   orjson,
+@@ -42,15 +44,19 @@ buildPythonPackage rec {
+     setuptools
    ];
  
+-  dependencies = [
+-    aiodns
+-    aiohttp
+-    brotli
+-    faust-cchardet
+-    orjson
+-    pynacl
+-    setuptools # for pkg_resources, remove with next release
+-  ];
++  dependencies =
++    [
++      aiodns
++      aiohttp
++      brotli
++      faust-cchardet
++      orjson
++      pynacl
++      setuptools # for pkg_resources, remove with next release
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      audioop-lts
++    ];
+ 
+   # upstream has no tests
+   doCheck = false;

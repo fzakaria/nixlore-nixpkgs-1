@@ -1,51 +1,47 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openconnect: 9.12 -> 9.12-unstable-2025-01-14
-Date: Fri, 03 Jan 2025 10:56:04 +0000
-Message-ID: <370555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openconnect: 9.12 -> 9.12-unstable-2025-01-14
+Date: Fri, 03 Jan 2025 10:56:05 +0000
+Message-ID: <370555.patch.a5ea75e611fb@nixpkgs.nixlore.dev>
+In-Reply-To: <370555@nixpkgs.nixlore.dev>
+References: <370555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370555/commits/a5ea75e611fb5bf6898d7d72401f6cb2aacf30f0
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.infradead.org/openconnect/changelog.html (section OpenConnect HEAD)
-
-Version 9.12 stopped working for me because of https://gitlab.com/openconnect/openconnect/-/issues/773, which is fixed in master but not released yet.
-
-This PR updates openconnect to the latest master.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/openconnect/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370555
-base-commit: 937c7c3d4b16df2a83145945c3f22be28a39e2c6
+diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
+index d81fe2ef67b2..0e465f4f109f 100644
+--- a/pkgs/tools/networking/openconnect/default.nix
++++ b/pkgs/tools/networking/openconnect/default.nix
+@@ -1,16 +1,18 @@
+ {
+   callPackage,
+-  fetchurl,
++  fetchFromGitLab,
+ }:
+ let
+   common = opts: callPackage (import ./common.nix opts) { };
+ in
+ rec {
+-  openconnect = common rec {
+-    version = "9.12";
+-    src = fetchurl {
+-      url = "ftp://ftp.infradead.org/pub/openconnect/openconnect-${version}.tar.gz";
+-      sha256 = "sha256-or7c46pN/nXjbkB+SOjovJHUbe9TNayVZPv5G9SyQT4=";
++  openconnect = common {
++    version = "9.12-unstable-2025-01-14";
++    src = fetchFromGitLab {
++      owner = "openconnect";
++      repo = "openconnect";
++      rev = "f17fe20d337b400b476a73326de642a9f63b59c8";
++      hash = "sha256-OBEojqOf7cmGtDa9ToPaJUHrmBhq19/CyZ5agbP7WUw=";
+     };
+   };
+ 

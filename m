@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lazysql: 0.3.2 -> 0.3.3
-Date: Fri, 03 Jan 2025 04:24:36 +0000
-Message-ID: <370490.patch.40813ebb3d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lazysql: fix version test
+Date: Fri, 03 Jan 2025 04:24:37 +0000
+Message-ID: <370490.patch.1ba64a57390f@nixpkgs.nixlore.dev>
 In-Reply-To: <370490@nixpkgs.nixlore.dev>
 References: <370490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370490/commits/40813ebb3d7d83d18bfc1f0f44ce8257a1950d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370490/commits/1ba64a57390f783b91da8c5e62f56436b23c02e4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lazysql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/la/lazysql/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index 81d76a2417e5..96af3dc89b5e 100644
+index 96af3dc89b5e..171585a0b42a 100644
 --- a/pkgs/by-name/la/lazysql/package.nix
 +++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -10,16 +10,16 @@
+@@ -29,7 +29,7 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "lazysql";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "jorgerojas26";
-     repo = "lazysql";
-     rev = "v${version}";
--    hash = "sha256-W07C5EqBz+PgtRTJPGmuvoO8wf9t0RWi1toQzeyAq2I=";
-+    hash = "sha256-+7KchZbd/XJ+c5ndA4arbKabeMxX1ZTOVs7Nw+TSxGI=";
+   passthru.tests.version = testers.testVersion {
+     package = lazysql;
+-    command = "lazysql version";
++    command = "lazysql --version";
    };
  
--  vendorHash = "sha256-HPfk9jWNwL4C4CIrh5IJrA9v+EhaWba+lbZbIuERpkU=";
-+  vendorHash = "sha256-ef3GngaaoNEJAOF5IlTQhTrO5P22w5p7G91TYJasfGk=";
- 
-   ldflags = [
-    "-X main.version=${version}"
+   meta = with lib; {

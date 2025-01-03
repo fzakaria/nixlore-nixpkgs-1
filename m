@@ -1,56 +1,54 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Trim21" <trim21.me@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] netlify-cli: Pin to nodejs_20
-Date: Fri, 03 Jan 2025 23:56:10 +0000
-Message-ID: <370755.patch.097be59b2a8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] libtorrent: 0.15.0 -> 0.15.1
+Date: Fri, 03 Jan 2025 23:56:11 +0000
+Message-ID: <370755.patch.9890298bfc32@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/097be59b2a8fd1b358b4b129ee0cf4d0b7b38e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/9890298bfc32d9d4a775885dc0d1d6798c69d3df
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a node gyp compilation failure
 ---
- pkgs/development/web/netlify-cli/default.nix | 3 +++
- pkgs/top-level/all-packages.nix              | 4 +++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libtorrent/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
-index 6a7897307246..653c4c0f0649 100644
---- a/pkgs/development/web/netlify-cli/default.nix
-+++ b/pkgs/development/web/netlify-cli/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   lib,
-   nix-update-script,
-+  nodejs,
+diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
+index 3faae47e02ce..1b5ff8e0c9d3 100644
+--- a/pkgs/by-name/li/libtorrent/package.nix
++++ b/pkgs/by-name/li/libtorrent/package.nix
+@@ -7,7 +7,6 @@
+   autoconf-archive,
+   autoreconfHook,
+   cppunit,
+-  libsigcxx,
+   openssl,
    pkg-config,
-   vips,
- }:
-@@ -21,6 +22,8 @@ buildNpmPackage rec {
+   zlib,
+@@ -16,13 +15,13 @@
  
-   npmDepsHash = "sha256-pJaNdR9jyFSdfE+yLnQn9/Gbq2CbH6y3aEVbpg3Ft/o=";
+ stdenv.mkDerivation rec {
+   pname = "rakshasa-libtorrent";
+-  version = "0.15.0";
++  version = "0.15.1";
  
-+  inherit nodejs;
-+
-   buildInputs = [ vips ];
-   nativeBuildInputs = [ pkg-config ];
+   src = fetchFromGitHub {
+     owner = "rakshasa";
+     repo = "libtorrent";
+     rev = "v${version}";
+-    hash = "sha256-FtuVDXH9vIdz+Wz7PLY2lRZkR+j9NYmgaHPDDx2SA98=";
++    hash = "sha256-ejDne7vaV+GYP6M0n3VAEva4UHuxRGwfc2rgxf7U/EM=";
+   };
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3dbd8ab633b6..a0936fa097f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4405,7 +4405,9 @@ with pkgs;
-     };
-   });
+   nativeBuildInputs = [
+@@ -33,7 +32,6 @@ stdenv.mkDerivation rec {
  
--  netlify-cli = callPackage ../development/web/netlify-cli { };
-+  netlify-cli = callPackage ../development/web/netlify-cli {
-+    nodejs = nodejs_20;
-+  };
- 
-   netpbm = callPackage ../tools/graphics/netpbm { };
- 
+   buildInputs = [
+     cppunit
+-    libsigcxx
+     openssl
+     zlib
+   ];

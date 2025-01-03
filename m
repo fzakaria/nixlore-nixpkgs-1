@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocmPackages.llvm.clang: remove -nostdlibinc flag
-Date: Fri, 03 Jan 2025 18:57:01 +0000
-Message-ID: <370180.rc1902075897@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 18:59:53 +0000
+Message-ID: <370180.rc1902078117@nixpkgs.nixlore.dev>
 In-Reply-To: <370180.rc1902073643@nixpkgs.nixlore.dev>
 References: <370180@nixpkgs.nixlore.dev> <370180.rc1902073643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370180#discussion_r1902075897
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370180#discussion_r1902078117
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,11 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    + optionalString ((cc.isClang or false) && !targetPlatform.isDarwin) ''
 > +    + optionalString ((cc.isClang or false) && !(cc.isROCm or false) && !targetPlatform.isDarwin) ''
 
-Offload code is treated as an auxiliary arch and doesn't fit into the current cross machinery.
+I see; sounds complicated :)
 
-eg:
-
-host, target = x86-64
-auxiliary-targets = [gfx908, gfx90a, ...]
-
-auxiliary target code objects are embedded in the same output library/bin in a separate section.
+This seems fine for now.

@@ -1,15 +1,20 @@
-From: "robert-richter-praxipal" <robert-richter-praxipal@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-menu: 0.4.3 -> 0.4.5
-Date: Fri, 03 Jan 2025 08:41:18 +0000
-Message-ID: <362553.c2568862182@nixpkgs.nixlore.dev>
-In-Reply-To: <362553@nixpkgs.nixlore.dev>
-References: <362553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] strongswan: 5.9.14 -> 6.0.2
+Date: Fri, 03 Jan 2025 10:04:27 +0000
+Message-ID: <362302.c2568976919@nixpkgs.nixlore.dev>
+In-Reply-To: <362302@nixpkgs.nixlore.dev>
+References: <362302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362553#issuecomment-2568862182
-X-GitHub-Login: robert-richter-praxipal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362302#issuecomment-2568976919
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this? (i.e., `@NixOS/nixpkgs-merge-bot merge`)
+@NickCao at first glance, LGTM. But I have two suggestions:
+
+1. Rename the current strongswan package to strongswan_5 or strongswan_5_9 and make "strongswan" a meta-package pointing to v5.9 (for now).
+2. Parameterize the existing NixOS test for strongswan-swanctl to run tests for both 5.9 and 6.0
+
+re 2) I tried manually hacking the current test-case to use strongswan_6 and it passes. So I believe it's just a matter of making actual support for package arg in the test.

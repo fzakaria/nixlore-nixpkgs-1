@@ -1,83 +1,62 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] licenses: add faircode parameter and checks to mkLicense
-Date: Fri, 03 Jan 2025 18:06:18 +0000
-Message-ID: <370685.patch.0c935628a30c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] licenses: mark faircode licenses as faircode
+Date: Fri, 03 Jan 2025 18:06:19 +0000
+Message-ID: <370685.patch.e4fecc318b37@nixpkgs.nixlore.dev>
 In-Reply-To: <370685@nixpkgs.nixlore.dev>
 References: <370685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685/commits/0c935628a30c0a57b05c8bc0bf2e6866ccea7baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685/commits/e4fecc318b37c61951901d76b46be2c78943b47d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 54 +++++++++++++++++++++++++++++++-----------------
- 1 file changed, 35 insertions(+), 19 deletions(-)
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 11b0314e9d70..1e81e5717571 100644
+index 1e81e5717571..44eca35b919b 100644
 --- a/lib/licenses.nix
 +++ b/lib/licenses.nix
-@@ -2,25 +2,41 @@
- let
-   inherit (lib) optionalAttrs;
+@@ -258,6 +258,7 @@ lib.mapAttrs mkLicense ({
+     fullName = "Business Source License 1.1";
+     free = false;
+     redistributable = true;
++    faircode = true;
+   };
  
--  mkLicense = lname: {
--    shortName ? lname,
--    # Most of our licenses are Free, explicitly declare unfree additions as such!
--    free ? true,
--    deprecated ? false,
--    spdxId ? null,
--    url ? null,
--    fullName ? null,
--    redistributable ? free
--  }@attrs: {
--    inherit shortName free deprecated redistributable;
--  } // optionalAttrs (attrs ? spdxId) {
--    inherit spdxId;
--    url = "https://spdx.org/licenses/${spdxId}.html";
--  } // optionalAttrs (attrs ? url) {
--    inherit url;
--  } // optionalAttrs (attrs ? fullName) {
--    inherit fullName;
--  };
-+  mkLicense =
-+    lname:
-+    {
-+      shortName ? lname,
-+      # Most of our licenses are Free, explicitly declare unfree additions as such!
-+      free ? true,
-+      deprecated ? false,
-+      spdxId ? null,
-+      url ? null,
-+      fullName ? null,
-+      redistributable ? free,
-+      faircode ? false,
-+    }@attrs:
-+    lib.throwIf (free && !redistributable) "License ${lname} is marked as free but not redistributable" (
-+      lib.throwIf (free && faircode) "License ${lname} is marked as free but also Faircode" (
-+        {
-+          inherit
-+            shortName
-+            free
-+            deprecated
-+            redistributable
-+            ;
-+        }
-+        // optionalAttrs (attrs ? spdxId) {
-+          inherit spdxId;
-+          url = "https://spdx.org/licenses/${spdxId}.html";
-+        }
-+        // optionalAttrs (attrs ? url) {
-+          inherit url;
-+        }
-+        // optionalAttrs (attrs ? fullName) {
-+          inherit fullName;
-+        }
-+      )
-+    );
+   caossl = {
+@@ -441,6 +442,7 @@ lib.mapAttrs mkLicense ({
+     fullName = "Commons Clause License";
+     url = "https://commonsclause.com/";
+     free = false;
++    faircode = true;
+   };
  
- in
- lib.mapAttrs mkLicense ({
+   cpl10 = {
+@@ -494,6 +496,7 @@ lib.mapAttrs mkLicense ({
+     spdxId = "Elastic-2.0";
+     fullName = "Elastic License 2.0";
+     free = false;
++    faircode = true;
+   };
+ 
+   epl10 = {
+@@ -1187,6 +1190,7 @@ lib.mapAttrs mkLicense ({
+     fullName = "Server Side Public License";
+     url = "https://www.mongodb.com/licensing/server-side-public-license";
+     free = false;
++    faircode = true;
+     # NOTE Debatable.
+     # The license a slightly modified AGPL but still considered unfree by the
+     # OSI for what seem like political reasons
+@@ -1210,6 +1214,7 @@ lib.mapAttrs mkLicense ({
+     fullName = "Sustainable Use License";
+     url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
+     free = false;
++    faircode = true;
+     redistributable = false; # only free to redistribute "for non-commercial purposes"
+   };
+ 

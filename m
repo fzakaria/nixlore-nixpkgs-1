@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcft: 3.1.9 -> 3.1.10
-Date: Fri, 03 Jan 2025 01:38:43 +0000
-Message-ID: <370442.patch.75e8096a5edb@nixpkgs.nixlore.dev>
-In-Reply-To: <370442@nixpkgs.nixlore.dev>
-References: <370442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpraWithNvenc: add nvjpeg support
+Date: Fri, 03 Jan 2025 01:38:48 +0000
+Message-ID: <370396.c2568593605@nixpkgs.nixlore.dev>
+In-Reply-To: <370396@nixpkgs.nixlore.dev>
+References: <370396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370442/commits/75e8096a5edb0f355c3665c6e2a308d702c3c7f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2568593605
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Python has a way to pass a different stdenv and CUDA packages are built using their own stdenv.
+> 
+> Please clarify what this means exactly. I don't know what "python has a different way to pass stdenv" means and when it comes to CUDA, should I make a separate package with the CUDA builder which only compiles the cuda kernels?
 
-diff --git a/pkgs/by-name/fc/fcft/package.nix b/pkgs/by-name/fc/fcft/package.nix
-index 5809b417aa22..e67572e056d0 100644
---- a/pkgs/by-name/fc/fcft/package.nix
-+++ b/pkgs/by-name/fc/fcft/package.nix
-@@ -34,14 +34,14 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "fcft";
--  version = "3.1.9";
-+  version = "3.1.10";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "fcft";
-     rev = version;
--    hash = "sha256-D4W62IHuM7ofEeU/3sp038tv2a1+xQd0mdSKXaY7Ikg=";
-+    hash = "sha256-SRNsxXCpJig+uLcyiJKmc+7fRrVz+7IPpkiwMPiFzUM=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+https://github.com/NixOS/nixpkgs/blob/a981ebf8bbcf8abf26b12c6afa79682e08bdbabe/pkgs/development/python-modules/vllm/default.nix#L64

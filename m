@@ -1,38 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.heudiconv: fix build
-Date: Fri, 03 Jan 2025 02:00:54 +0000
-Message-ID: <370451.patch.582399a5d928@nixpkgs.nixlore.dev>
-In-Reply-To: <370451@nixpkgs.nixlore.dev>
-References: <370451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: unbundle vendored libraries
+Date: Fri, 03 Jan 2025 02:03:25 +0000
+Message-ID: <370353.rc1901417481@nixpkgs.nixlore.dev>
+In-Reply-To: <370353.patch.306cf783ecb3@nixpkgs.nixlore.dev>
+References: <370353@nixpkgs.nixlore.dev> <370353.patch.306cf783ecb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370451/commits/582399a5d92819c94129f576cc7c1d85e6c6279a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370353#discussion_r1901417481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/heudiconv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -34,24 +36,15 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -      hash = "sha256-zW/oUo2EGcnsxAfbbbhTKGui/lwCqovyrvUnylfRQzc=";
+> -    })
+> -  ];
+> +  prePatch = ''
+> +    tar -xf ${freetype.src} --strip-components=1 -C deps/freetype/freetype2
+> +    tar -xf ${libpng.src} --strip-components=1 -C deps/freetype/libpng
+> +    tar -xf ${zlib.src} --strip-components=1 -C deps/freetype/zlib
+> +    tar -xf ${harfbuzz.src} --strip-components=1 -C deps/harfbuzz/harfbuzz
 
-diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
-index 6d19a460fde1..b44c00fb041a 100644
---- a/pkgs/development/python-modules/heudiconv/default.nix
-+++ b/pkgs/development/python-modules/heudiconv/default.nix
-@@ -8,6 +8,7 @@
-   fetchPypi,
-   filelock,
-   git,
-+  git-annex,
-   nibabel,
-   nipype,
-   pydicom,
-@@ -53,6 +54,7 @@ buildPythonPackage rec {
-     dcm2niix
-     pytestCheckHook
-     git
-+    git-annex
-   ];
- 
-   preCheck = ''
+Not sure if we should do that when there are files that are generated against the source code https://github.com/wez/wezterm/blob/main/deps/harfbuzz/src/lib.rs

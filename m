@@ -1,41 +1,38 @@
-From: "Iain Majer" <iainvm@outlook.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] go-task: update shell completions
-Date: Fri, 03 Jan 2025 23:55:37 +0000
-Message-ID: <370755.patch.783d48a7233c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] irssi: fix cross build
+Date: Fri, 03 Jan 2025 23:55:38 +0000
+Message-ID: <370755.patch.fb8b7c30c931@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/783d48a7233c1f411bedbb8403daf2273697cd24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/fb8b7c30c9317ba2354449dbead6c246812bba47
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/go-task/package.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/applications/networking/irc/irssi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/go-task/package.nix b/pkgs/by-name/go/go-task/package.nix
-index 3f605df660ee..46f1442502a9 100644
---- a/pkgs/by-name/go/go-task/package.nix
-+++ b/pkgs/by-name/go/go-task/package.nix
-@@ -37,14 +37,10 @@ buildGoModule rec {
-   postInstall = ''
-     ln -s $out/bin/task $out/bin/go-task
+diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
+index 1495b2daca70..4c4a1ccb04df 100644
+--- a/pkgs/applications/networking/irc/irssi/default.nix
++++ b/pkgs/applications/networking/irc/irssi/default.nix
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     meson
+     ninja
++    perl
+     pkg-config
+   ];
  
--    installShellCompletion completion/{bash,fish,zsh}/*
--
--    substituteInPlace $out/share/bash-completion/completions/task.bash \
--      --replace-fail 'complete -F _task task' 'complete -F _task task go-task'
--    substituteInPlace $out/share/fish/vendor_completions.d/task.fish \
--      --replace-fail 'complete -c $GO_TASK_PROGNAME' 'complete -c $GO_TASK_PROGNAME -c go-task'
--    substituteInPlace $out/share/zsh/site-functions/_task \
--      --replace-fail '#compdef task' '#compdef task go-task'
-+    installShellCompletion --cmd task \
-+      --bash <($out/bin/task --completion bash) \
-+      --fish <($out/bin/task --completion fish) \
-+      --zsh <($out/bin/task --completion zsh)
-   '';
+@@ -38,7 +39,6 @@ stdenv.mkDerivation rec {
+     libotr
+     ncurses
+     openssl
+-    perl
+   ];
  
-   passthru = {
+   configureFlags = [

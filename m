@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] git-fame: Add matthiasbeyer as maintainer
-Date: Fri, 03 Jan 2025 08:27:01 +0000
-Message-ID: <370535.patch.933d3d83ac1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] git-gone: Add matthiasbeyer as maintainer
+Date: Fri, 03 Jan 2025 08:27:02 +0000
+Message-ID: <370535.patch.16686e5ac492@nixpkgs.nixlore.dev>
 In-Reply-To: <370535@nixpkgs.nixlore.dev>
 References: <370535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535/commits/933d3d83ac1a11dd40b2d275c7928f3b7dda6bb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535/commits/16686e5ac4928afe18d2ad827103e0fc31471c42
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/applications/version-management/git-fame/default.nix | 5 ++++-
+ pkgs/applications/version-management/git-gone/default.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-fame/default.nix b/pkgs/applications/version-management/git-fame/default.nix
-index 08009920b61a..92ce90465b83 100644
---- a/pkgs/applications/version-management/git-fame/default.nix
-+++ b/pkgs/applications/version-management/git-fame/default.nix
-@@ -20,7 +20,10 @@ bundlerEnv {
-     '';
-     homepage = "http://oleander.io/git-fame-rb";
-     license = licenses.mit;
--    maintainers = with maintainers; [ nicknovitski ];
+diff --git a/pkgs/applications/version-management/git-gone/default.nix b/pkgs/applications/version-management/git-gone/default.nix
+index fe29587a05df..6211b3f080f2 100644
+--- a/pkgs/applications/version-management/git-gone/default.nix
++++ b/pkgs/applications/version-management/git-gone/default.nix
+@@ -33,7 +33,10 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/swsnr/git-gone";
+     changelog = "https://github.com/swsnr/git-gone/raw/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ cafkafk ];
 +    maintainers = with maintainers; [
-+      nicknovitski
++      cafkafk
 +      matthiasbeyer
 +    ];
-     platforms = platforms.unix;
-     mainProgram = "git-fame";
+     mainProgram = "git-gone";
    };
+ }

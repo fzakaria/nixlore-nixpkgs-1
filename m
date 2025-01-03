@@ -1,27 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcalc: fix clang-19 build
-Date: Fri, 03 Jan 2025 09:36:44 +0000
-Message-ID: <370176.rc1901611507@nixpkgs.nixlore.dev>
-In-Reply-To: <370176.rc1901430437@nixpkgs.nixlore.dev>
-References: <370176@nixpkgs.nixlore.dev> <370176.rc1901430437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pypy{27,310}: 7.3.12 -> 7.3.17
+Date: Fri, 03 Jan 2025 09:37:58 +0000
+Message-ID: <370527.c2568944681@nixpkgs.nixlore.dev>
+In-Reply-To: <370527@nixpkgs.nixlore.dev>
+References: <370527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370176#discussion_r1901611507
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370527#issuecomment-2568944681
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lc/lcalc/package.nix b/pkgs/by-name/lc/lcalc/package.nix
-> @@ -19,6 +19,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +  # workaround for vendored GCC 3.5 <complex>
-> +  # https://gitlab.com/sagemath/lcalc/-/issues/16
-> +  env.NIX_CFLAGS_COMPILE = toString [
-> +    "-D_GLIBCXX_COMPLEX"
-> +    "-D_LIBCPP_COMPLEX"
-> +    "-D_LIBCPP___FWD_COMPLEX_H"
-> +  ];
-> +
+> I checked, it can't be updated
 
-it only breaks with clang / libc++ so gcc / libstd++ is fine.  will setup a PR in a little bit.
+Can we ask upstream to update it? Tcl 8.5 is old and unsupported, and pypy is the only (maintained) package that depends on it

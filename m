@@ -1,41 +1,17 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "peeley" <peeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] workflows/eval: add swap to tackle recent borderline OOM
-Date: Fri, 03 Jan 2025 20:31:11 +0000
-Message-ID: <370709.patch.a6ea384dc002@nixpkgs.nixlore.dev>
-In-Reply-To: <370709@nixpkgs.nixlore.dev>
-References: <370709@nixpkgs.nixlore.dev>
+Subject: Re: am2rlauncher: The game no longer launches
+Date: Fri, 03 Jan 2025 20:32:07 +0000
+Message-ID: <370680.c2569780317@nixpkgs.nixlore.dev>
+In-Reply-To: <370680@nixpkgs.nixlore.dev>
+References: <370680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370709/commits/a6ea384dc002be2b1716d454613ed84f7a4caed8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370680#issuecomment-2569780317
+X-GitHub-Login: peeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed in https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1844961453
+That's a shame. We have to do some `patchelf` surgery on the game binary itself to try and remove dependency on OpenSSL 1.0.0 ([src](https://github.com/AM2R-Community-Developers/AM2R-Autopatcher-Linux/blob/2ae107f65e4502f692612b2aab18f649e967fd65/patcher.sh#L161)). This seemed to work well enough for a while, but it looks like some update somewhere may have broken it - it was working for me across a few different machines until I updated NixOS just now.
 
-Due to https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2566688172 https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2559907806 https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2543915995
-
-(cherry picked from commit 9ccdc413e40b4c4c5dd2cf03822e9c13ce9e7d2e)
----
- .github/workflows/eval.yml | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index fba8e23649e5..62505af39dd2 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -85,6 +85,13 @@ jobs:
-       matrix:
-         system: ${{ fromJSON(needs.attrs.outputs.systems) }}
-     steps:
-+      - name: Enable swap
-+        run: |
-+          sudo fallocate -l 10G /swapfile
-+          sudo chmod 600 /swapfile
-+          sudo mkswap /swapfile
-+          sudo swapon /swapfile
-+
-       - name: Download the list of all attributes
-         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
-         with:
+I'll do some sleuthing and see what was changed/broken. Fair warning; this package may need to just get marked as `broken`. We kind of lucked out the last time we were able to get it to work with `patchelf` (we're relying on some undocumented behavior/functionality), and we might not get as lucky this time.

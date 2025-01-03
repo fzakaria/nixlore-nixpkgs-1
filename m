@@ -1,15 +1,36 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.libtmux: 0.39.0 -> 0.40.1, tmuxp: 1.49.0 -> 1.50.1
-Date: Fri, 03 Jan 2025 10:35:44 +0000
-Message-ID: <369758.merged.1735900544@nixpkgs.nixlore.dev>
-In-Reply-To: <369758@nixpkgs.nixlore.dev>
-References: <369758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.oelint-parser: 5.1.0 -> 6.5.0, oelint-adv: 6.1.0 -> 6.6.6
+Date: Fri, 03 Jan 2025 10:38:51 +0000
+Message-ID: <369754.c2569021524@nixpkgs.nixlore.dev>
+In-Reply-To: <369754@nixpkgs.nixlore.dev>
+References: <369754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369754#issuecomment-2569021524
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aed4cd8437a7ae8b13815b6ea7bf5f4cb96d8238.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369754`
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.oelint-parser
+- python312Packages.oelint-parser.dist
+- python313Packages.oelint-parser
+- python313Packages.oelint-parser.dist

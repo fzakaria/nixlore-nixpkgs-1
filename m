@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fbvnc: fix build with GCC 14
-Date: Fri, 03 Jan 2025 11:18:10 +0000
-Message-ID: <370523.c2569068751@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 11:19:57 +0000
+Message-ID: <370523.c2569070724@nixpkgs.nixlore.dev>
 In-Reply-To: <370523@nixpkgs.nixlore.dev>
 References: <370523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370523#issuecomment-2569068751
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370523#issuecomment-2569070724
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be fair, neither VNC protocol nor userspace interface to Linux framebuffer are supposed to change!
+True. Not responding to bug reports for >1 year is not looking good though, https://github.com/zohead/fbvnc/issues/2

@@ -1,62 +1,37 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: am2rlauncher: The game no longer launches
-Date: Fri, 03 Jan 2025 17:56:38 +0000
-Message-ID: <370680@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: support eddystone_temperature component
+Date: Fri, 03 Jan 2025 17:56:39 +0000
+Message-ID: <370679.patch.2c596c1cb249@nixpkgs.nixlore.dev>
+In-Reply-To: <370679@nixpkgs.nixlore.dev>
+References: <370679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370680
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370679/commits/2c596c1cb249ccf41c48bb3988b4fafd7a5bdc65
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-
-When attempting to run AM2R, the game doesn't run. Looks like it's probably due to OpenSSL support for 1.0.0 not being there (See the log for more details).
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. `nix run nixpkgs#am2rlauncher`
-2. go through full setup process
-3. try and press play
-
-## Expected behavior
-Game runs and plays as normal
-
-## Screenshots
-
-## Additional context
-
-Log file from AM2R
-```
-AM2RLauncher 2.3.0 log generated at 2025.01.03 09-47-21/home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped: /lib32/libcurl.so: version `OPENSSL_1.0.0' not found (required by /home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped)
-/home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped: /lib32/libcurl.so: version `OPENSSL_1.0.0' not found (required by /home/nathaniel/.local/share/AM2RLauncher/Profiles/Community Updates (Latest)/.runner-unwrapped)
-```
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.7, NixOS, 25.05 (Warbler), 25.05.20241229.88195a9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/store/8vz84mqgnm1gz5yk7hgnnb5gir5hjxas-source`
-## Notify maintainers
-
-@peeley
-
 ---
+ pkgs/servers/home-assistant/component-packages.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/370680
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 11305c417806..464c96cd15e5 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -1323,8 +1323,12 @@
+         aioecowitt
+       ];
+     "eddystone_temperature" =
+-      ps: with ps; [
+-      ]; # missing inputs: beacontools
++      ps:
++      with ps;
++      [
++        beacontools
++      ]
++      ++ beacontools.optional-dependencies.scan;
+     "edimax" =
+       ps: with ps; [
+         pyedimax

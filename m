@@ -1,12 +1,12 @@
 From: "b-m-f" <b-m-f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/jupyter: migrate service to jupyter 7 setup
-Date: Fri, 03 Jan 2025 17:08:23 +0000
-Message-ID: <367106.rc1901990617@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 17:11:12 +0000
+Message-ID: <367106.rc1901992885@nixpkgs.nixlore.dev>
 In-Reply-To: <367106.rc1901986187@nixpkgs.nixlore.dev>
 References: <367106@nixpkgs.nixlore.dev> <367106.rc1901986187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1901990617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367106#discussion_r1901992885
 X-GitHub-Login: b-m-f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The `jupyter` service is now compatible with `Jupyter Notebook 7`. See [https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html](https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html) for details.
 
-Updated
+Added to 24.11 release notes.

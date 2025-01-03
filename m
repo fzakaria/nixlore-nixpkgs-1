@@ -1,42 +1,17 @@
-From: "seth" <getchoo@tuta.io>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mopidy-spotify: 5.0.0a2 -> 5.0.0a3
-Date: Fri, 03 Jan 2025 06:51:56 +0000
-Message-ID: <370521.patch.bd2b24b72349@nixpkgs.nixlore.dev>
-In-Reply-To: <370521@nixpkgs.nixlore.dev>
-References: <370521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-delinker-extension: 0.5.0 -> 0.5.1
+Date: Fri, 03 Jan 2025 06:55:39 +0000
+Message-ID: <370447.r2528624463@nixpkgs.nixlore.dev>
+In-Reply-To: <370447@nixpkgs.nixlore.dev>
+References: <370447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370521/commits/bd2b24b72349e6fd3b4b4c91218780ec5b94fcac
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370447#pullrequestreview-2528624463
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mopidy/mopidy-spotify/compare/v5.0.0a2...v5.0.0a3
+Approved.
 
-Changelog: https://github.com/mopidy/mopidy-spotify/releases/tag/v5.0.0a3
----
- pkgs/applications/audio/mopidy/spotify.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index d719a03c7cff..876f6c2d67c7 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -8,14 +8,14 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-spotify";
--  version = "5.0.0a2";
-+  version = "5.0.0a3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy-spotify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QeABG9rQKJ8sIoK38R74N0s5rRG+zws7AZR0xPysdcY=";
-+    hash = "sha256-pM+kqeWYiPXv9DZDBTgwiEwC6Sbqv6uz5vJ5odcixOw=";
-   };
- 
-   build-system = [ pythonPackages.setuptools ];
+Reviewed-by: jchv <jchv@users.noreply.github.com>

@@ -1,45 +1,80 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jogl: use new apple sdk pattern
-Date: Fri, 03 Jan 2025 16:25:25 +0000
-Message-ID: <370655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jogl: use new apple sdk pattern
+Date: Fri, 03 Jan 2025 16:25:26 +0000
+Message-ID: <370655.patch.f937f7a3e4c4@nixpkgs.nixlore.dev>
+In-Reply-To: <370655@nixpkgs.nixlore.dev>
+References: <370655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370655/commits/f937f7a3e4c41a9adca2d6d6cadc2c4e9a4b3f81
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jo/jogl/package.nix | 28 +++++++++++-----------------
+ pkgs/top-level/all-packages.nix  |  4 ----
+ 2 files changed, 11 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370655
-base-commit: 0d2230e8ea4fe6286dc158e9c4dd37c37da6fba7
+diff --git a/pkgs/by-name/jo/jogl/package.nix b/pkgs/by-name/jo/jogl/package.nix
+index ed4968e78353..5614e73ba0cd 100644
+--- a/pkgs/by-name/jo/jogl/package.nix
++++ b/pkgs/by-name/jo/jogl/package.nix
+@@ -11,7 +11,6 @@
+   udev,
+   xorg,
+   libgbm,
+-  darwin,
+   coreutils,
+ }:
+ 
+@@ -78,22 +77,17 @@ stdenv.mkDerivation {
+       xcbuild
+     ];
+ 
+-  buildInputs =
+-    lib.optionals stdenv.hostPlatform.isLinux [
+-      udev
+-      xorg.libX11
+-      xorg.libXrandr
+-      xorg.libXcursor
+-      xorg.libXi
+-      xorg.libXt
+-      xorg.libXxf86vm
+-      xorg.libXrender
+-      libgbm
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      darwin.apple_sdk_11_0.frameworks.AppKit
+-      darwin.apple_sdk_11_0.frameworks.Cocoa
+-    ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    udev
++    xorg.libX11
++    xorg.libXrandr
++    xorg.libXcursor
++    xorg.libXi
++    xorg.libXt
++    xorg.libXxf86vm
++    xorg.libXrender
++    libgbm
++  ];
+ 
+   env = {
+     SOURCE_LEVEL = "1.8";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 58f4ab07d90a..0d4ffc506e45 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3854,10 +3854,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };
+ 
+-  jogl = callPackage ../by-name/jo/jogl/package.nix {
+-    stdenv = if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then overrideSDK stdenv "11.0" else stdenv;
+-  };
+-
+   joplin = nodePackages.joplin;
+ 
+   jpylyzer = with python3Packages; toPythonApplication jpylyzer;

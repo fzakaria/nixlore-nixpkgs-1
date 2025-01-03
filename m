@@ -1,44 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgbm: 24.3.2 -> 24.3.3
-Date: Fri, 03 Jan 2025 19:19:42 +0000
-Message-ID: <370701.patch.cce7fa4032f1@nixpkgs.nixlore.dev>
-In-Reply-To: <370701@nixpkgs.nixlore.dev>
-References: <370701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace darwin.apple_sdk_11_0.stdenv with stdenv on darwin
+Date: Fri, 03 Jan 2025 19:20:02 +0000
+Message-ID: <370661.rc1902091742@nixpkgs.nixlore.dev>
+In-Reply-To: <370661.rc1902086645@nixpkgs.nixlore.dev>
+References: <370661@nixpkgs.nixlore.dev> <370661.rc1902086645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370701/commits/cce7fa4032f1c97a491025c170c105d9133451ec
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370661#discussion_r1902091742
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/gbm.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+> @@ -27,7 +27,10 @@ makeScopeWithSplicing' {
+>      inherit (self) callPackage;
+>      noExtraAttrs = set: lib.attrsets.removeAttrs set [ "extend" "override" "overrideScope" "overrideDerivation" ];
+>    in (noExtraAttrs qt6) // {
+> -  inherit stdenv;
+> +  stdenv =
+> +    lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2411)
 
-diff --git a/pkgs/development/libraries/mesa/gbm.nix b/pkgs/development/libraries/mesa/gbm.nix
-index 7b4021b37201..61a502adffda 100644
---- a/pkgs/development/libraries/mesa/gbm.nix
-+++ b/pkgs/development/libraries/mesa/gbm.nix
-@@ -15,19 +15,9 @@
- let
-   common = import ./common.nix { inherit lib fetchFromGitLab; };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "mesa-libgbm";
--  inherit (common) meta;
--
--  version = "24.3.2";
--
--  src = fetchFromGitLab {
--    domain = "gitlab.freedesktop.org";
--    owner = "mesa";
--    repo = "mesa";
--    rev = "mesa-${version}";
--    hash = "sha256-6EcSOE73wEz+aS4C+GUVfcbJtGB0MvIL4a6zA1ohVGA=";
--  };
-+  inherit (common) version src meta;
- 
-   mesonAutoFeatures = "disabled";
- 
+I think `2411` actually works, because for 24.11 branches `lib.trivial.oldestSupportedRelease` should be `2405`...

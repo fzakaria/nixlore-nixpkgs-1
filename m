@@ -1,27 +1,15 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bsdgames: fix build
-Date: Fri, 03 Jan 2025 11:22:23 +0000
-Message-ID: <369352.rc1901693128@nixpkgs.nixlore.dev>
-In-Reply-To: <369352.rc1901669828@nixpkgs.nixlore.dev>
-References: <369352@nixpkgs.nixlore.dev> <369352.rc1901669828@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 11:23:06 +0000
+Message-ID: <369352.c2569074539@nixpkgs.nixlore.dev>
+In-Reply-To: <369352@nixpkgs.nixlore.dev>
+References: <369352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369352#discussion_r1901693128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369352#issuecomment-2569074539
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bsdgames/package.nix b/pkgs/by-name/bs/bsdgames/package.nix
-> @@ -27,13 +28,44 @@ stdenv.mkDerivation rec {
-> [...]
-> +    })
-> +    (fetchpatch {
->        url = "http://svn.exactcode.de/t2/trunk/package/games/bsd-games/dm-noutmpx.patch";
-> -      sha256 = "1k3qp3jj0dksjr4dnppv6dvkwslrgk9c7p2n9vipqildpxgqp7w2";
-> +      hash = "sha256-oioJ5M7DAUVzX8k998p2h/APn8azw9Z8txmBuly2ouw=";
-> +    })
-> +    (fetchpatch {
-> +      url = "http://svn.exactcode.de/t2/trunk/package/games/bsd-games/group-games.patch";
-
-Ok. It may be better to skip it.
+@7c6f434c Done.

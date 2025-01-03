@@ -1,31 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: init at v2025.1
-Date: Fri, 03 Jan 2025 13:03:00 +0000
-Message-ID: <370147.rc1901766469@nixpkgs.nixlore.dev>
-In-Reply-To: <370147.patch.34478a3dbe85@nixpkgs.nixlore.dev>
-References: <370147@nixpkgs.nixlore.dev> <370147.patch.34478a3dbe85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.heudiconv: fix build
+Date: Fri, 03 Jan 2025 13:03:03 +0000
+Message-ID: <370451.merged.1735909383@nixpkgs.nixlore.dev>
+In-Reply-To: <370451@nixpkgs.nixlore.dev>
+References: <370451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370147#discussion_r1901766469
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370451
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  python3,
-> +  llvmPackages_13,
-> +  xorg,
-> +}:
-> +stdenv.mkDerivation rec {
-
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
-
-https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes
+Merged into master as 29fea70ad2bba53539a66f0c2cca4434ef240749.

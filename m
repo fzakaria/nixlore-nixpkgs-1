@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mathjiajia" <mathjiajia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains.idea-community
-Date: Fri, 03 Jan 2025 09:03:03 +0000
-Message-ID: <367486.closed.1735894983@nixpkgs.nixlore.dev>
-In-Reply-To: <367486@nixpkgs.nixlore.dev>
-References: <367486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: don't treat absolute paths without known suffix as library
+Date: Fri, 03 Jan 2025 09:19:58 +0000
+Message-ID: <367206.c2568921890@nixpkgs.nixlore.dev>
+In-Reply-To: <367206@nixpkgs.nixlore.dev>
+References: <367206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367486
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367206#issuecomment-2568921890
+X-GitHub-Login: mathjiajia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+should we also merge this fix to unstable branch?

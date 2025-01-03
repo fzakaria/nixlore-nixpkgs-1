@@ -1,72 +1,42 @@
-From: "Sirius902" <10891979+Sirius902@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/32] jetbrains.idea-community: fix build (#367486)
-Date: Fri, 03 Jan 2025 10:28:31 +0000
-Message-ID: <370551.patch.b73aee9fde61@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/32] pql: 0.1.0 -> 0.2.0
+Date: Fri, 03 Jan 2025 10:28:32 +0000
+Message-ID: <370551.patch.155ee7ec3442@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/b73aee9fde619e974b4d6a3a1789ab680813ef56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/155ee7ec3442150cc4947612dc58b74715aeb36d
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/jetbrains/source/build.nix            | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/by-name/pq/pql/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
-index 41550a6303a9..ad44e4ab435f 100644
---- a/pkgs/applications/editors/jetbrains/source/build.nix
-+++ b/pkgs/applications/editors/jetbrains/source/build.nix
-@@ -32,6 +32,13 @@
- }:
+diff --git a/pkgs/by-name/pq/pql/package.nix b/pkgs/by-name/pq/pql/package.nix
+index 590364b3a9cf..df0424707dc9 100644
+--- a/pkgs/by-name/pq/pql/package.nix
++++ b/pkgs/by-name/pq/pql/package.nix
+@@ -6,16 +6,16 @@
  
- let
-+  kotlin_2_0_21 = kotlin.overrideAttrs (oldAttrs: {
-+    version = "2.0.21";
-+    src = fetchurl {
-+      url = oldAttrs.src.url;
-+      sha256 = "sha256-A1LApFvSL4D2sm5IXNBNqAR7ql3lSGUoH7n4mkp7zyo=";
-+    };
-+  });
+ buildGoModule rec {
+   pname = "pql";
+-  version = "0.1.0";
++  version = "0.2.0";
  
-   jbr = jetbrains.jdk-no-jcef-17;
+   src = fetchFromGitHub {
+     owner = "runreveal";
+     repo = "pql";
+     rev = "v${version}";
+-    hash = "sha256-xNWwjDdnF4+IvS814iJlqCFYNOGNF2nHEnnbRqxJsjM=";
++    hash = "sha256-/112LQfIkya/9hzq3nxtpdSarHIshPw4mezNcKm4xyI=";
+   };
  
-@@ -147,7 +154,7 @@ let
-     sourceRoot = "${src.name}/platform/jps-bootstrap";
-     nativeBuildInputs = [ ant makeWrapper jbr ];
-     patches = [ ../patches/kotlinc-path.patch ];
--    postPatch = "sed -i 's|KOTLIN_PATH_HERE|${kotlin}|' src/main/java/org/jetbrains/jpsBootstrap/KotlinCompiler.kt";
-+    postPatch = "sed -i 's|KOTLIN_PATH_HERE|${kotlin_2_0_21}|' src/main/java/org/jetbrains/jpsBootstrap/KotlinCompiler.kt";
-     buildPhase = ''
-       runHook preInstall
+-  vendorHash = "sha256-j/R+1PWfX+lmm99cHWSuo+v8RxKg089Bvb4rFHpmpfE=";
++  vendorHash = "sha256-hYCbwDChI7pnc9aZ/i2PffTwSBjUjc0Qc71D4EfUOI8=";
  
-@@ -234,7 +241,7 @@ stdenvNoCC.mkDerivation rec {
-     substituteInPlace \
-       platform/build-scripts/src/org/jetbrains/intellij/build/kotlin/KotlinCompilerDependencyDownloader.kt \
-       --replace-fail 'JPS_PLUGIN_CLASSPATH_HERE' '${kotlin-jps-plugin-classpath}' \
--      --replace-fail 'KOTLIN_PATH_HERE' '${kotlin}'
-+      --replace-fail 'KOTLIN_PATH_HERE' '${kotlin_2_0_21}'
-     substituteInPlace \
-       platform/build-scripts/downloader/src/org/jetbrains/intellij/build/dependencies/JdkDownloader.kt \
-       --replace-fail 'JDK_PATH_HERE' '${jbr}/lib/openjdk'
-@@ -259,7 +266,7 @@ stdenvNoCC.mkDerivation rec {
-     export JPS_BOOTSTRAP_COMMUNITY_HOME=/build/source
-     jps-bootstrap \
-       -Dbuild.number=${buildNumber} \
--      -Djps.kotlin.home=${kotlin} \
-+      -Djps.kotlin.home=${kotlin_2_0_21} \
-       -Dintellij.build.target.os=linux \
-       -Dintellij.build.target.arch=x64 \
-       -Dintellij.build.skip.build.steps=mac_artifacts,mac_dmg,mac_sit,windows_exe_installer,windows_sign,repair_utility_bundle_step,sources_archive \
-@@ -275,7 +282,7 @@ stdenvNoCC.mkDerivation rec {
-     runHook preBuild
- 
-     java \
--      -Djps.kotlin.home=${kotlin} \
-+      -Djps.kotlin.home=${kotlin_2_0_21} \
-       "@java_argfile"
- 
-     runHook postBuild
+   ldflags = [
+     "-s"

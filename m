@@ -1,32 +1,41 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] erlang_27: 27.1.2 -> 27.2
-Date: Fri, 03 Jan 2025 13:49:12 +0000
-Message-ID: <370606.patch.1ae17bdd4b39@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] yt-dlp: 2024.12.13 -> 2024.12.23
+Date: Fri, 03 Jan 2025 13:49:13 +0000
+Message-ID: <370606.patch.0fbac75b05c4@nixpkgs.nixlore.dev>
 In-Reply-To: <370606@nixpkgs.nixlore.dev>
 References: <370606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/1ae17bdd4b3934bd34067db67229c5c2ffc48a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/0fbac75b05c4c395fb5714b29e599db0901bedbc
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94ae2805dcb3788c1268c107d9dddcec030c9fd2)
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2024.12.23
+Diff: https://github.com/yt-dlp/yt-dlp/compare/2024.12.13...2024.12.23
+(cherry picked from commit 24233b7e1b9ee14a8237f9a2a0e16f6d81966eb5)
 ---
- pkgs/development/interpreters/erlang/27.nix | 4 ++--
+ pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
-index 91845a1bc28a..9085ecf4017c 100644
---- a/pkgs/development/interpreters/erlang/27.nix
-+++ b/pkgs/development/interpreters/erlang/27.nix
-@@ -1,6 +1,6 @@
- { mkDerivation }:
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index f149d318b121..490a5eef9fd0 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2024.12.13";
++  version = "2024.12.23";
+   pyproject = true;
  
- mkDerivation {
--  version = "27.1.2";
--  sha256 = "sha256-urHJMPo9XG+sIBuCaWvEhAcykGxlVSdKKem7vCiMjcg=";
-+  version = "27.2";
-+  sha256 = "sha256-8kRneNkDErUX/AiWy8WDCpFxxS1w4DfM+5V6Hz8D8wM=";
- }
+   src = fetchPypi {
+     inherit version;
+     pname = "yt_dlp";
+-    hash = "sha256-d+Fa+51GDstylKObteOdyfTopl86N+9NtYgAuU0JVRE=";
++    hash = "sha256-rA5ytakBe6EEtCWFRiAafO3DjovSByfgxjt3yCm0Jek=";
+   };
+ 
+   build-system = with python3Packages; [

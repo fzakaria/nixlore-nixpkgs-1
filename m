@@ -1,15 +1,27 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Restic: add unitConfig option
-Date: Fri, 03 Jan 2025 10:09:32 +0000
-Message-ID: <368234.c2568983532@nixpkgs.nixlore.dev>
-In-Reply-To: <368234@nixpkgs.nixlore.dev>
-References: <368234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: build from source
+Date: Fri, 03 Jan 2025 11:13:05 +0000
+Message-ID: <368138.rc1901686079@nixpkgs.nixlore.dev>
+In-Reply-To: <368138.rc1901456338@nixpkgs.nixlore.dev>
+References: <368138@nixpkgs.nixlore.dev> <368138.rc1901456338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368234#issuecomment-2568983532
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368138#discussion_r1901686079
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad I failed to realize there were two commits. You did the right thing!
+> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+> @@ -1,34 +1,116 @@
+> [...]
+> -    substituteInPlace $out/share/applications/rquickshare.desktop \
+> -      --replace-fail 'Exec=rquickshare' 'Exec=rquickshare %u'
+> -    cp -r ${appimageContents}/usr/share/icons $out/share
+> +
+> +  # from https://github.com/NixOS/nixpkgs/blob/04e40bca2a68d7ca85f1c47f00598abb062a8b12/pkgs/by-name/ca/cargo-tauri/test-app.nix#L23-L26
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+> +      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+
+Done, thanks!

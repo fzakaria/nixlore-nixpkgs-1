@@ -1,15 +1,24 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: replace darwin.apple_sdk_11_0.stdenv with stdenv on darwin
-Date: Fri, 03 Jan 2025 23:02:26 +0000
-Message-ID: <370661.c2569915534@nixpkgs.nixlore.dev>
-In-Reply-To: <370661@nixpkgs.nixlore.dev>
-References: <370661@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 23:03:46 +0000
+Message-ID: <370661.rc1902226342@nixpkgs.nixlore.dev>
+In-Reply-To: <370661.patch.2b969610d645@nixpkgs.nixlore.dev>
+References: <370661@nixpkgs.nixlore.dev> <370661.patch.2b969610d645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370661#issuecomment-2569915534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370661#discussion_r1902226342
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there’s a few more of these references remaining in `all-packages.nix` and elsewhere (and not just because of stuff that needs to go to staging)? I ran into one while preparing another clean‐up PR. (Happy to deal with them myself since I have like ~100 commits for this kind of thing queued up anyway.)
+> diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
+> @@ -62,8 +62,7 @@ buildPythonPackage rec {
+>      hash = "sha256-slBJleeDi0mCVThty4NUX4M9vaCLV+E8rnp1Ab77TmE=";
+>    };
+>  
+> -  stdenv =
+> -    if python.stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else python.stdenv;
+> +  stdenv = python.stdenv;
+
+BTW, I think these are no‐ops (probably should have caught them during review).

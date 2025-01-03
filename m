@@ -1,45 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/55] python313Packages.munch: backport test fixes
-Date: Fri, 03 Jan 2025 14:30:13 +0000
-Message-ID: <370625.patch.5a95e4901263@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/55] python313Packages.plugwise: 1.6.4 -> 1.6.4
+Date: Fri, 03 Jan 2025 14:30:14 +0000
+Message-ID: <370625.patch.e9eadd94c8c8@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/5a95e4901263ab8066e851b4a4c5eea357e33637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/e9eadd94c8c8cd6863ea9b4d8edf9cc433383727
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/plugwise/python-plugwise/releases/tag/v1.6.4
 ---
- pkgs/development/python-modules/munch/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/plugwise/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/munch/default.nix b/pkgs/development/python-modules/munch/default.nix
-index aa7c359cdf2e..e81fc579ce0b 100644
---- a/pkgs/development/python-modules/munch/default.nix
-+++ b/pkgs/development/python-modules/munch/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index 172415230716..9254d9e17962 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -17,7 +17,7 @@
  
-   # build-system
-   pbr,
-@@ -24,6 +25,14 @@ buildPythonPackage rec {
-     hash = "sha256-p7DvOGRhkCmtJ32EfttyKXGGmO5kfb2bQGqok/RJtU8=";
+ buildPythonPackage rec {
+   pname = "plugwise";
+-  version = "1.6.3";
++  version = "1.6.4";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "plugwise";
+     repo = "python-plugwise";
+     tag = "v${version}";
+-    hash = "sha256-REWU3ngf93HUVDnyiErML41E+nPoqphfhBKmAYvV2+U=";
++    hash = "sha256-mzMa+i+DESgOo67SIUBofeY+KoEWdFCcNac7oqEZFgU=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      # python3.13 compat
-+      url = "https://github.com/Infinidat/munch/commit/84651ee872f9ea6dbaed986fd3818202933a8b50.patch";
-+      hash = "sha256-n/uBAP7pnlGZcnDuxdMKWgAEdG9gWeGoLWB97T1KloY=";
-+    })
-+  ];
-+
-   env.PBR_VERSION = version;
- 
-   nativeBuildInputs = [
+   postPatch = ''

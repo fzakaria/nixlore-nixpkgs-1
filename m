@@ -1,43 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] helix: 24.07 -> 25.01
-Date: Fri, 03 Jan 2025 21:55:33 +0000
-Message-ID: <370713.c2569867202@nixpkgs.nixlore.dev>
-In-Reply-To: <370713@nixpkgs.nixlore.dev>
-References: <370713@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 21:56:31 +0000
+Message-ID: <370713.rc1902197036@nixpkgs.nixlore.dev>
+In-Reply-To: <370713.rc1902169004@nixpkgs.nixlore.dev>
+References: <370713@nixpkgs.nixlore.dev> <370713.rc1902169004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713#issuecomment-2569867202
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713#discussion_r1902197036
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -39,12 +41,28 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>  
+> -  meta = with lib; {
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  # `hx --version` outputs 25.1 instead of 25.01
+> +  preVersionCheck = ''
+> +    export version=${lib.replaceStrings [ "0" ] [ "" ] version}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370713`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- evil-helix
-- helix
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- evil-helix
-- helix
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- evil-helix
-- helix
+Is this solved? Can I mark it as resolved?

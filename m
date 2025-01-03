@@ -1,15 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocmPackages.llvm.libc
-Date: Fri, 03 Jan 2025 01:29:33 +0000
-Message-ID: <368672.c2568588737@nixpkgs.nixlore.dev>
-In-Reply-To: <368672@nixpkgs.nixlore.dev>
-References: <368672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pydicom: 2.4.4 -> 3.0.1; unbreak
+Date: Fri, 03 Jan 2025 01:32:05 +0000
+Message-ID: <368584.c2568590201@nixpkgs.nixlore.dev>
+In-Reply-To: <368584@nixpkgs.nixlore.dev>
+References: <368584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672#issuecomment-2568588737
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368584#issuecomment-2568590201
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I really think that ROCm’s LLVM should be part of the main `llvmPackages_*` derivations if possible. It would help cut down on these kind of issues and divergences to use our existing LLVM build infrastructure if at all possible. We’re trying to accomplish something similar with Swift’s LLVM fork currently.
+Failing packages:
+
+- [x] expliot (#370455)
+- [x] python312Packages.dcmstack / python313Packages.dcmstack (#370451)
+- [ ] python312Packages.deid / python313Packages.deid
+- [x] python312Packages.dicom-numpy / python313Packages.dicom-numpy (#370449)
+- [ ] python312Packages.dicom2nifti / python313Packages.dicom2nifti
+- [x] python312Packages.heudiconv (#370451)
+- [ ] python312Packages.highdicom / python313Packages.highdicom (#373214)
+- [ ] python313Packages.intensity-normalization
+- [x] python312Packages.nipy / python313Packages.nipy (#370454)
+- [ ] python312Packages.niworkflows
+- [ ] python312Packages.pydicom-seg / python313Packages.pydicom-seg
+- [x] python312Packages.pynetdicom / python313Packages.pynetdicom (#370455)
+- [ ] python312Packages.pyorthanc / python313Packages.pyorthanc

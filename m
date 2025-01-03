@@ -1,72 +1,306 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sillytavern: init at 1.13.0
-Date: Fri, 03 Jan 2025 03:26:56 +0000
-Message-ID: <370468.patch.f554cb1b0d08@nixpkgs.nixlore.dev>
-In-Reply-To: <370468@nixpkgs.nixlore.dev>
-References: <370468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl-cffi: 0.7.2 (broken) -> 0.7.4
+Date: Fri, 03 Jan 2025 03:29:29 +0000
+Message-ID: <370324.c2568650561@nixpkgs.nixlore.dev>
+In-Reply-To: <370324@nixpkgs.nixlore.dev>
+References: <370324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370468/commits/f554cb1b0d08408af51a9147e99766ebdc404e21
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370324#issuecomment-2568650561
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sillytavern/package.nix | 47 +++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/si/sillytavern/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sillytavern/package.nix b/pkgs/by-name/si/sillytavern/package.nix
-new file mode 100644
-index 000000000000..160e2bd5e64f
---- /dev/null
-+++ b/pkgs/by-name/si/sillytavern/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  makeBinaryWrapper,
-+  buildNpmPackage,
-+  nodejs,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+buildNpmPackage (finalAttrs: {
-+  pname = "sillytavern";
-+  version = "1.13.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "SillyTavern";
-+    repo = "SillyTavern";
-+    tag = finalAttrs.version;
-+    hash = "sha256-HUlypAPadlad12J60Xfa30qE18II6MceVYkMqANWlyI=";
-+  };
-+  npmDepsHash = "sha256-IZMwDgazY+6oyuOlE7zdWcDn5D2/8v2mHX9yDBwK+4I=";
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  dontNpmBuild = true;
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,opt}
-+    cp -r . $out/opt/sillytavern
-+    makeWrapper ${lib.getExe nodejs} $out/bin/sillytavern \
-+      --add-flags $out/opt/sillytavern/server.js \
-+      --set-default NODE_ENV production
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "LLM Frontend for Power Users";
-+    longDescription = ''
-+      SillyTavern is a user interface you can install on your computer (and Android phones) that allows you to interact with
-+      text generation AIs and chat/roleplay with characters you or the community create.
-+    '';
-+    downloadPage = "https://github.com/SillyTavern/SillyTavern/releases";
-+    homepage = "https://docs.sillytavern.app/";
-+    mainProgram = "sillytavern";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = [ lib.maintainers.wrvsrx ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370324`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- deepin.deepin-voice-note
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- tartube
+- tartube.dist
+- ytui-music
+
+  :x: 97 packages failed to build:
+
+- backgroundremover
+- backgroundremover.dist
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- liquidsoap
+- private-gpt
+- private-gpt.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.spacy
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python313Packages.moviepy
+- python313Packages.moviepy.dist
+- tts
+- tts.dist
+
+  :white_check_mark: 166 packages built:
+
+- adl
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- auto-editor
+- auto-editor.dist
+- bloomeetunes
+- bloomeetunes.debug
+- bloomeetunes.pubcache
+- botamusique
+- castero
+- castero.dist
+- catt
+- catt.dist
+- celluloid
+- clipgrab
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- delfin
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- gallery-dl.dist
+- gonic
+- gpodder
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- harmony-music
+- harmony-music.debug
+- harmony-music.pubcache
+- haruna
+- home-assistant-component-tests.media_extractor
+- hydrus
+- hydrus.doc
+- hypnotix
+- invidtui
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jftui
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kikoplay
+- klipperscreen
+- komikku
+- libsForQt5.audiotube (plasma5Packages.audiotube)
+- libsForQt5.plasmatube (plasma5Packages.plasmatube)
+- libsForQt5.tokodon (plasma5Packages.tokodon)
+- linux-wallpaperengine
+- lollypop
+- mangayomi
+- mangayomi.debug
+- mangayomi.pubcache
+- memento
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- minitube
+- monophony
+- moodle-dl
+- moodle-dl.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- oneanime
+- oneanime.debug
+- oneanime.pubcache
+- parabolic
+- parrot
+- persepolis
+- photoqt
+- pilipalax
+- pilipalax.debug
+- pilipalax.pubcache
+- pipe-viewer
+- pipe-viewer.devdoc
+- plex-media-player
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- previewqt
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.curl-cffi
+- python312Packages.curl-cffi.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tubeup
+- python312Packages.tubeup.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python312Packages.yark
+- python312Packages.yark.dist
+- yt-dlp (python312Packages.yt-dlp)
+- yt-dlp-light (python312Packages.yt-dlp-light)
+- yt-dlp-light.dist (python312Packages.yt-dlp-light.dist)
+- yt-dlp.dist (python312Packages.yt-dlp.dist)
+- python313Packages.curl-cffi
+- python313Packages.curl-cffi.dist
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- python313Packages.tubeup
+- python313Packages.tubeup.dist
+- python313Packages.yark
+- python313Packages.yark.dist
+- python313Packages.yt-dlp
+- python313Packages.yt-dlp-light
+- python313Packages.yt-dlp-light.dist
+- python313Packages.yt-dlp.dist
+- qimgv
+- radio-cli
+- radioboat
+- sharedown
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- somafm-cli
+- spotdl
+- spotdl.dist
+- stremio
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- svp
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tomato-c
+- vidcutter
+- vidcutter.dist
+- video-downloader
+- wtwitch
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdl-sub
+- ytdl-sub.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist

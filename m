@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] canaille: 0.0.56 -> 0.0.57
+Subject: Re: [PATCH 0/1] treewide: replace darwin.apple_sdk_11_0.stdenv with stdenv on darwin
 Date: Fri, 03 Jan 2025 20:10:30 +0000
-Message-ID: <370603.c2569758135@nixpkgs.nixlore.dev>
-In-Reply-To: <370603@nixpkgs.nixlore.dev>
-References: <370603@nixpkgs.nixlore.dev>
+Message-ID: <370661.r2529656230@nixpkgs.nixlore.dev>
+In-Reply-To: <370661@nixpkgs.nixlore.dev>
+References: <370661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370603#issuecomment-2569758135
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370661#pullrequestreview-2529656230
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, caused an eval error at first by misspelling `maintainers`
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

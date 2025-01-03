@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] epson-escpr: 1.7.20 -> 1.8.6
-Date: Fri, 03 Jan 2025 03:05:13 +0000
-Message-ID: <369304.rc1901435447@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 03:12:04 +0000
+Message-ID: <369304.rc1901437316@nixpkgs.nixlore.dev>
 In-Reply-To: <369304.rc1901366995@nixpkgs.nixlore.dev>
 References: <369304@nixpkgs.nixlore.dev> <369304.rc1901366995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369304#discussion_r1901435447
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369304#discussion_r1901437316
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    ./1.8.6-warnings-src.patch
 > +    ./1.8-missing-include.patch
 
-Oh. That's... weird. Is `fetchpatch` converting Gentoo's correct line endings then? If so, then it can still be fetched with `fetchurl`.
+No, gentoo is using dos2unix 
+https://gitweb.gentoo.org/repo/gentoo.git/tree/net-print/epson-inkjet-printer-escpr/epson-inkjet-printer-escpr-1.8.6.ebuild#n31. 
+
+Edit: They are converting the entire source tarball to unix style endings

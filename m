@@ -1,29 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.pydicom: 2.4.4 -> 3.0.1; unbreak
-Date: Fri, 03 Jan 2025 01:32:05 +0000
-Message-ID: <368584.c2568590201@nixpkgs.nixlore.dev>
-In-Reply-To: <368584@nixpkgs.nixlore.dev>
-References: <368584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: fix wrong patch for lib/; add missing patch for kde
+Date: Fri, 03 Jan 2025 02:09:23 +0000
+Message-ID: <368754.rc1901419264@nixpkgs.nixlore.dev>
+In-Reply-To: <368754.patch.061e93f35743@nixpkgs.nixlore.dev>
+References: <368754@nixpkgs.nixlore.dev> <368754.patch.061e93f35743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368584#issuecomment-2568590201
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368754#discussion_r1901419264
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing packages:
+> diff --git a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
+> @@ -32,7 +34,11 @@ rustPlatform.buildRustPackage {
+> [...]
+>  
+>        substituteInPlace $cargoDepsCopy/sysproxy-*/src/linux.rs \
+> -        --replace-fail '"gsettings"' '"${glib.bin}/bin/gsettings"'
+> +        --replace-fail '"gsettings"' '"${glib.bin}/bin/gsettings"' \
+> +        --replace-fail '"kreadconfig5"' '"${libsForQt5.kconfig}/bin/kreadconfig5"' \
+> +        --replace-fail '"kreadconfig6"' '"${kdePackages.kconfig}/bin/kreadconfig6"' \
+> +        --replace-fail '"kwriteconfig5"' '"${libsForQt5.kconfig}/bin/kwriteconfig5"' \
+> +        --replace-fail '"kwriteconfig6"' '"${kdePackages.kconfig}/bin/kwriteconfig6"'
 
-- [x] expliot (#370455)
-- [x] python312Packages.dcmstack / python313Packages.dcmstack (#370451)
-- [ ] python312Packages.deid / python313Packages.deid
-- [x] python312Packages.dicom-numpy / python313Packages.dicom-numpy (#370449)
-- [ ] python312Packages.dicom2nifti / python313Packages.dicom2nifti
-- [x] python312Packages.heudiconv (#370451)
-- [ ] python312Packages.highdicom / python313Packages.highdicom (#373214)
-- [ ] python313Packages.intensity-normalization
-- [x] python312Packages.nipy / python313Packages.nipy (#370454)
-- [ ] python312Packages.niworkflows
-- [ ] python312Packages.pydicom-seg / python313Packages.pydicom-seg
-- [x] python312Packages.pynetdicom / python313Packages.pynetdicom (#370455)
-- [ ] python312Packages.pyorthanc / python313Packages.pyorthanc
+Do we really need qt5 and qt6?

@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.netcdf4: 1.7.1.post2 -> 1.7.2
-Date: Thu, 02 Jan 2025 13:51:50 +0000
-Message-ID: <361953.closed.1735825910@nixpkgs.nixlore.dev>
-In-Reply-To: <361953@nixpkgs.nixlore.dev>
-References: <361953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
+Date: Fri, 03 Jan 2025 10:51:22 +0000
+Message-ID: <361759.rc1901670960@nixpkgs.nixlore.dev>
+In-Reply-To: <361759.patch.6a5dff7af0e7@nixpkgs.nixlore.dev>
+References: <361759@nixpkgs.nixlore.dev> <361759.patch.6a5dff7af0e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361953
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1901670960
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/monitoring/glpi-agent.nix b/nixos/modules/services/monitoring/glpi-agent.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +            mode = "0755";
+> +            user = "glpi-agent";
+> +            group = "glpi-agent";
+> +          };
+> +        };
+> +      };
+> +
+> +      "02-glpi-agent-conf" = {
+
+Why is this not using `environment.etc`?

@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nb: 7.15.0 -> 7.15.1
-Date: Fri, 03 Jan 2025 23:55:45 +0000
-Message-ID: <370755.patch.3ed899a4ebcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.aioacaia: 0.1.11 -> 0.1.12
+Date: Fri, 03 Jan 2025 23:55:46 +0000
+Message-ID: <370755.patch.b9895413188b@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/3ed899a4ebccfd4bce39643093555c28ff63963c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/b9895413188b5b4f83f1ff1872e0f01dc683876a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/zweckj/aioacaia/compare/refs/tags/v0.1.11...v0.1.12
+
+Changelog: https://github.com/zweckj/aioacaia/releases/tag/v0.1.12
 ---
- pkgs/by-name/nb/nb/package.nix | 4 ++--
+ pkgs/development/python-modules/aioacaia/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nb/nb/package.nix b/pkgs/by-name/nb/nb/package.nix
-index aabac99ab728..cde39aad99bc 100644
---- a/pkgs/by-name/nb/nb/package.nix
-+++ b/pkgs/by-name/nb/nb/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/aioacaia/default.nix b/pkgs/development/python-modules/aioacaia/default.nix
+index a92d44a6bb30..cb16f0513039 100644
+--- a/pkgs/development/python-modules/aioacaia/default.nix
++++ b/pkgs/development/python-modules/aioacaia/default.nix
+@@ -9,7 +9,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "nb";
--  version = "7.15.0";
-+  version = "7.15.1";
+ buildPythonPackage rec {
+   pname = "aioacaia";
+-  version = "0.1.11";
++  version = "0.1.12";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "xwmx";
-     repo = "nb";
-     rev = version;
--    hash = "sha256-dZl/WYmm+UTPYuvVf+7zvU7ms5x/cwnC56y+PIRx3Hc=";
-+    hash = "sha256-ep3EHqYz4xkTQSTSr0gnPqu8f04j2xAVbSpa1VUZJB4=";
+   disabled = pythonOlder "3.12";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "zweckj";
+     repo = "aioacaia";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-9lRF3NrJ/Zl7ZOihiUiflxCjUi9WHjovgbpFebJJl9M=";
++    hash = "sha256-XtHze2EYLSGm3u8aG6vbogqki83k1mBKy/bC8gCCoWQ=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
+   build-system = [ setuptools ];

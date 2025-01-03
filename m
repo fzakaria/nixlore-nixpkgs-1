@@ -1,17 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add concatMapAttrsToList
-Date: Fri, 03 Jan 2025 23:11:11 +0000
-Message-ID: <369146.r2529814040@nixpkgs.nixlore.dev>
-In-Reply-To: <369146@nixpkgs.nixlore.dev>
-References: <369146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umu-launcher[-unwrapped]: init at 1.1.4
+Date: Fri, 03 Jan 2025 23:37:57 +0000
+Message-ID: <369259.rc1902237335@nixpkgs.nixlore.dev>
+In-Reply-To: <369259.patch.4f4441e5cb04@nixpkgs.nixlore.dev>
+References: <369259@nixpkgs.nixlore.dev> <369259.patch.4f4441e5cb04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369146#pullrequestreview-2529814040
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369259#discussion_r1902237335
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is, I think, `f: attrs: concatLists (attrValues (mapAttrs f attrs))`?
+> diff --git a/pkgs/by-name/um/umu-launcher-unwrapped/package.nix b/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    makeFlagsArray+=(
+> +      "PYTHON_INTERPRETER=${lib.getExe python3Packages.python}"
+> +      "SHELL_INTERPRETER=${lib.getExe bash}"
+> +      "PREFIX="
+> +      "PYTHONDIR=/lib/python${python3Packages.python.pythonVersion}/site-packages"
+> +      "DESTDIR=$out"
+> +    )
+> +  '';
 
-Should we be aiming for giving a name to all combinations of `builtins` primitives like this below some size? If not, what's the argument for why this combination gets special treatment? (I'm not presupposing that there isn't one; I'd just like to understand what you have in mind.)
+Q: These look like env-vars but are being passed to make flags? (forgive my ignorance)

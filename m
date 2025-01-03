@@ -1,62 +1,52 @@
 From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Fri, 03 Jan 2025 11:50:34 +0000
-Message-ID: <368739.c2569106247@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 11:52:21 +0000
+Message-ID: <368739.c2569108246@nixpkgs.nixlore.dev>
 In-Reply-To: <368739@nixpkgs.nixlore.dev>
 References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2569106247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2569108246
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
-I fixed the issue!
+Ignore the warning but here is the output of successful fix:
 
-I even know how to reproduce it now!
-I am pretty sure its a bug.
+```
+sudo nixos-rebuild switch --upgrade-all 
+unpacking 2 channels...
+unpacking 2 channels...
+unpacking 2 channels...
+unpacking 'https://github.com/nix-community/home-manager/archive/release-24.11.tar.gz' into the Git cache...
+building Nix...
+building the system configuration...
+evaluation warning: Kihsir profile: You are using
 
-so to explain i went through the `logs`
-and what happened was,
-i use neovim on this Laptop (Idk if i mention its a Laptop)
+                      Home Manager version 24.11 and
+                      Nixpkgs version 25.05.
 
-And i had kept opened multiples windows of `kitty` 
-in which 4 of them were of `neovim`,
-2 of them have importance here:
-One of them was `sudo` 
-while other one was normal user.
-both of which opened `configuration.nix` of _nixos_
+                    Using mismatched versions is likely to cause errors and unexpected
+                    behavior. It is therefore highly recommended to use a release of Home
+                    Manager that corresponds with your chosen release of Nixpkgs.
 
-Just incase to let you know (pretty sure you obv do)
-`Sudo nvim configuration.nix` opens `read-write`
-while `nvim configuration.nix` opens `read-only`.
+                    If you insist then you can disable this warning by adding
 
-Now I had opened another tab of `Kitty`
-in which i did `sudo nixos-rebuild switch`
+                      home.enableNixpkgsReleaseCheck = false;
 
-and in that moment my Laptop hanged and i stupidly just forgot about it
-and force shutdowned it
-which bugged `neovim` somehow
-and i saw and tailed the error 
-and found out i need to clear 
-`/root/.local/state/nvim/shada/`
+                    to your configuration.
+activating the configuration...
+setting up /etc...
+reloading user units for Kihsir...
+restarting sysinit-reactivation.target
+the following new units were started: NetworkManager-dispatcher.service
+```
 
-After clearing this out, 
-i was now able to do 
-`sudo nixos-rebuild switch`
+i am pretty sure, 
+this bug doesn't require you to have to have `neovim`
+and can do with `vim` as well
 
-This can be reproduced again as well
-Since in my 11 tries i succeeded 1 times
-where you have to do the exact same steps above
-
-IDK whether you need to keep 2 `nvim` tabs of `configuration.nix` open or not
-but you need to somehow forcefully freeze/lag your laptop somehow,
-and forcefully shutdown..
-
-Simply Force shutdown while Laptop is normal (not frozen) doesn't seem to bug it out for me in my 11 tries..
-
-and when you restart whalaa!
-you cant use `sudo nixos-rebuild switch` or `sudo btrfs balance` or even copy paste from `neovim`!!
-also `clipse` also gets broken as a side product for some reason but can easily be fixed by clearing the stored copied stuff.
+Dont know about `nano` tho..
+However `nano` does get affected after the bug tho
+Since i was unable to `copy-paste` in `nano` as well showing `no space left`

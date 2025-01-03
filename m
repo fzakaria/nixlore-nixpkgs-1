@@ -1,43 +1,74 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/55] python313Packages.ical: 8.2.0 -> 8.3.0
-Date: Fri, 03 Jan 2025 14:29:58 +0000
-Message-ID: <370625.patch.59235992dbae@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/55] python313Packages.aioautomower: 2024.10.3 -> 2024.12.0
+Date: Fri, 03 Jan 2025 14:29:59 +0000
+Message-ID: <370625.patch.2baaafa443e7@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/59235992dbae52b43e57899c993bc99bdc27dc97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/2baaafa443e7d86bc8250480d731d7598ff84cc6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/ical/compare/refs/tags/8.2.0...8.3.0
-
-Changelog: https://github.com/allenporter/ical/releases/tag/8.3.0
+https://github.com/Thomas55555/aioautomower/releases/tag/2024.12.0
 ---
- pkgs/development/python-modules/ical/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aioautomower/default.nix           | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index f065711d53d1..e31545f3be97 100644
---- a/pkgs/development/python-modules/ical/default.nix
-+++ b/pkgs/development/python-modules/ical/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
+index 9c05c265f905..068a7c72ec05 100644
+--- a/pkgs/development/python-modules/aioautomower/default.nix
++++ b/pkgs/development/python-modules/aioautomower/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   aiohttp,
++  aioresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+   freezegun,
+@@ -18,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "ical";
--  version = "8.2.0";
-+  version = "8.3.0";
+   pname = "aioautomower";
+-  version = "2024.10.3";
++  version = "2024.12.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "ical";
+   disabled = pythonOlder "3.11";
+@@ -27,7 +28,7 @@ buildPythonPackage rec {
+     owner = "Thomas55555";
+     repo = "aioautomower";
      tag = version;
--    hash = "sha256-9mnyhDKcZTZAGRxojQN9I9ZAgBmsSSsBPzCMZO6Rl5k=";
-+    hash = "sha256-Hva4yCN46ACmKFZL5geR/NnEiEFHOCW/s+LOusnb1MI=";
+-    hash = "sha256-kLsHJBmNxh+PmJQ9Y9Ve/CACovzsRZyzVjor/VKUmYk=";
++    hash = "sha256-JLlmvd6Hgf1a3YU9xfbw8plEbRDNgCzxF3PpveGsrPg=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+@@ -47,6 +48,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    aioresponses
+     freezegun
+     pytest-asyncio
+     pytest-cov-stub
+@@ -56,13 +58,14 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "aioautomower" ];
+ 
+-  pytestFlagsArray = [ "--snapshot-update" ];
+-
+   disabledTests = [
+     # File is missing
+     "test_standard_mower"
+     # Call no found
+     "test_post_commands"
++    # Timezone mismatches
++    "test_full_planner_event"
++    "test_sinlge_planner_event"
+   ];
+ 
+   meta = with lib; {

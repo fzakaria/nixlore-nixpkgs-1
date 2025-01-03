@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.44.3 -> 1.44.4
-Date: Fri, 03 Jan 2025 13:32:31 +0000
-Message-ID: <369992.c2569228119@nixpkgs.nixlore.dev>
-In-Reply-To: <369992@nixpkgs.nixlore.dev>
-References: <369992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
+Date: Fri, 03 Jan 2025 13:35:08 +0000
+Message-ID: <369746.c2569231318@nixpkgs.nixlore.dev>
+In-Reply-To: <369746@nixpkgs.nixlore.dev>
+References: <369746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369992#issuecomment-2569228119
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#issuecomment-2569231318
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369992`
+Command: `nixpkgs-review pr 369746`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- broot
+- cargo-msrv

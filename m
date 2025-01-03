@@ -1,70 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libajantv2: fix build for musl
-Date: Fri, 03 Jan 2025 11:26:42 +0000
-Message-ID: <370562.patch.0d6a439f7e97@nixpkgs.nixlore.dev>
-In-Reply-To: <370562@nixpkgs.nixlore.dev>
-References: <370562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openroad: Use recommended swig SWIG_Python_AppendOutput() workaround
+Date: Fri, 03 Jan 2025 11:27:19 +0000
+Message-ID: <370563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370562/commits/0d6a439f7e9718c3cf5bbfbdf7ef89589c326535
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370563
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libajantv2/musl.patch  | 32 ++++++++++++++++++++++++++
- pkgs/by-name/li/libajantv2/package.nix |  1 +
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/li/libajantv2/musl.patch
+Update patch to use recommended swit update workaround according to https://www.swig.org/Release/CHANGES.current (2024-06-15)
 
-diff --git a/pkgs/by-name/li/libajantv2/musl.patch b/pkgs/by-name/li/libajantv2/musl.patch
-new file mode 100644
-index 000000000000..d27e9b7495da
---- /dev/null
-+++ b/pkgs/by-name/li/libajantv2/musl.patch
-@@ -0,0 +1,32 @@
-+From 6b27c75125f2b2c66d5d6dd8d35569260ac72f17 Mon Sep 17 00:00:00 2001
-+From: Alyssa Ross <hi@alyssa.is>
-+Date: Fri, 3 Jan 2025 12:21:28 +0100
-+Subject: [PATCH] Don't use non-standard ACCESSPERMS macro
-+
-+This macro is non-standard, and is not defined by e.g. musl libc.
-+It's just a define for 0777, so just use that instead.
-+
-+Link: https://github.com/aja-video/libajantv2/pull/42
-+---
-+ ajabase/test/main.cpp | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/ajabase/test/main.cpp b/ajabase/test/main.cpp
-+index 78196446..e18b10a3 100644
-+--- a/ajabase/test/main.cpp
-++++ b/ajabase/test/main.cpp
-+@@ -1951,9 +1951,9 @@ TEST_SUITE("file" * doctest::description("functions in ajabase/system/file_io.h"
-+ 				_mkdir(tempDir.c_str());
-+ 				_getcwd(cwdBuf, AJA_MAX_PATH);
-+ 	#else
-+-				if (mkdir(tempDir.c_str(), ACCESSPERMS) == 0)
-++				if (mkdir(tempDir.c_str(), 0777) == 0)
-+ 				{
-+-					chmod(tempDir.c_str(), ACCESSPERMS);
-++					chmod(tempDir.c_str(), 0777);
-+ 				}
-+ 				char* result = getcwd(cwdBuf, AJA_MAX_PATH);
-+ 				AJA_UNUSED(result);
-+-- 
-+2.47.0
-+
-diff --git a/pkgs/by-name/li/libajantv2/package.nix b/pkgs/by-name/li/libajantv2/package.nix
-index 781166e6002f..ef582206401e 100644
---- a/pkgs/by-name/li/libajantv2/package.nix
-+++ b/pkgs/by-name/li/libajantv2/package.nix
-@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./use-system-mbedtls.patch
-     ./device-info-list.patch
-+    ./musl.patch
-   ];
- 
-   outputs = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370563
+base-commit: 0a481ad4f334b7405ae95d4001e990852ad2d3e7

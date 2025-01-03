@@ -1,15 +1,30 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.copilot: bump and fix
-Date: Fri, 03 Jan 2025 02:52:53 +0000
-Message-ID: <370235.merged.1735872773@nixpkgs.nixlore.dev>
-In-Reply-To: <370235@nixpkgs.nixlore.dev>
-References: <370235@nixpkgs.nixlore.dev>
+Subject: Package request: ConverterNOW
+Date: Fri, 03 Jan 2025 02:56:32 +0000
+Message-ID: <370463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370463
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9883c610b51ce78d1ef1fd3feaa19b83ab1fdf09.
+## Project description
+
+The Unit Converter app: easy, immediate and multi-platform
+
+## Metadata
+
+* homepage URL: https://converter-now.web.app
+* source URL: https://github.com/ferraridamiano/ConverterNOW
+* license: GPL3
+* platforms: Linux, Android, iOS, Windows, MacOS, Web, Docker.
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370463

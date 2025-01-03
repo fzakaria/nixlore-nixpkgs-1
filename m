@@ -1,29 +1,31 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: build webapp from source
-Date: Fri, 03 Jan 2025 22:10:53 +0000
-Message-ID: <370450.rc1902204131@nixpkgs.nixlore.dev>
-In-Reply-To: <370450.rc1902115539@nixpkgs.nixlore.dev>
-References: <370450@nixpkgs.nixlore.dev> <370450.rc1902115539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/automx2: multi-domain support, service improvements, configurability
+Date: Fri, 03 Jan 2025 22:12:40 +0000
+Message-ID: <370074.rc1902204931@nixpkgs.nixlore.dev>
+In-Reply-To: <370074.rc1901414030@nixpkgs.nixlore.dev>
+References: <370074@nixpkgs.nixlore.dev> <370074.rc1901414030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902204131
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074#discussion_r1902204931
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-> @@ -32,14 +34,54 @@ buildGoModule rec {
+> diff --git a/nixos/modules/services/mail/automx2.nix b/nixos/modules/services/mail/automx2.nix
+> @@ -8,6 +8,64 @@
 > [...]
-> +  webapp = buildNpmPackage rec {
-> +    pname = "mattermost-webapp";
-> +    inherit version src;
-> +
-> +    sourceRoot = "${src.name}/webapp";
-> +
-> +    # Fix build dependency conflicts
-> +    patchedPackageJSON = runCommand "package.json" { } ''
+> +      else if x.type != "imap" && x.type != "smtp" then
+> +        false
+> +      else if !lib.types.str.check x.name then
+> +        false
+> +      else if !lib.types.port.check x.port then
+> +        false
+> +      else
+> +        true;
 
-This postFetch is our approach in Bruno. Works flawless. Updates automatically on bumps, r-ryantm friendly.
-
-If the issue is not in missing stuff in package.json there is no reason to not use it.
+Do you refer to the individual checks or the overall approach?
+- individual checks: I'll add comments to make them easier to understand
+- general approach: my goal was, to properly validate the JSON datastructure that needs to be passed to `/initdb` to catch issues at evaluation instead of at runtime with a failing service startup…
+  - Is there a better way than using custom types?
+  - Is my approach of using type checks wrong?

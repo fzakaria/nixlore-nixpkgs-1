@@ -1,52 +1,34 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "FUNABARA Masao" <masao@masoo.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] [Backport release-24.11] keypunch: 4.0 -> 5.0 (#368286)
-Date: Fri, 03 Jan 2025 13:49:55 +0000
-Message-ID: <370606.patch.2ef6cb75ba14@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] ruby_3_4: 3.4.0.preview2 -> 3.4.1
+Date: Fri, 03 Jan 2025 13:49:56 +0000
+Message-ID: <370606.patch.37aee4f04e43@nixpkgs.nixlore.dev>
 In-Reply-To: <370606@nixpkgs.nixlore.dev>
 References: <370606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/2ef6cb75ba14df45c688ecb343eadabdb0c88cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/37aee4f04e4344b4b4a540bfc434facf7d4843b7
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-keypunch: 4.0 -> 5.0
-
-Changelog: https://github.com/bragefuglseth/keypunch/releases/tag/v5.0
-Diff: https://github.com/bragefuglseth/keypunch/compare/v4.0...v5.0
-(cherry picked from commit 0bc5b5d1bb374b73e9fd133c6f0adc5cc95430c3)
-
-Co-authored-by: seth <getchoo@tuta.io>
+(cherry picked from commit bc5ff8d5ec0d50866edf7937a8a1e63d09a72b3f)
 ---
- pkgs/by-name/ke/keypunch/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
-index 2efc9afb44ce..a9c91fc3d1c5 100644
---- a/pkgs/by-name/ke/keypunch/package.nix
-+++ b/pkgs/by-name/ke/keypunch/package.nix
-@@ -19,18 +19,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keypunch";
--  version = "4.0";
-+  version = "5.0";
- 
-   src = fetchFromGitHub {
-     owner = "bragefuglseth";
-     repo = "keypunch";
--    rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-Xd4fzreComOUnoJ6l2ncMWn6DlUeRCM+YwApilhFd/8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oP/rbtX72Ng4GVsXl5s8eESrUlJiJ/n05KArZHVo00c=";
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 7834d4292939..e8c651d26e4f 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -441,8 +441,8 @@ in
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-agFOxSZBi8f0zEPd+ha5c3IAbSH2jHfUx2iNeHFs9jI=";
-+    hash = "sha256-Uz9YbD4k3o3WOXCoIW41eUdi+HIfZLZJNszr9y3qezI=";
+   ruby_3_4 = generic {
+-    version = rubyVersion "3" "4" "0" "preview2";
+-    hash = "sha256-RDzX7FSt5HhryXTOn11J8XKmD47chLWXt/4r0qlLg3E=";
++    version = rubyVersion "3" "4" "1" "";
++    hash = "sha256-PTheXSLTaLBkyBehPtjjzD9xp3BdftG654ATwzqnyH8=";
+     cargoHash = "sha256-kdfNY8wVmSRR+cwEDYge/HDPRvdTNKLk/BhgqQeelOg=";
    };
- 
-   strictDeps = true;
+ }

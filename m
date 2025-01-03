@@ -1,34 +1,47 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] bacon: Add matthiasbeyer as maintainer
-Date: Fri, 03 Jan 2025 08:27:08 +0000
-Message-ID: <370535.patch.d99385401e1c@nixpkgs.nixlore.dev>
-In-Reply-To: <370535@nixpkgs.nixlore.dev>
-References: <370535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.5.13 -> 0.5.14
+Date: Fri, 03 Jan 2025 08:27:39 +0000
+Message-ID: <370536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535/commits/d99385401e1cce1c90b4fe0211dff85657982f41
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370536
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/ba/bacon/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://github.com/astral-sh/uv/releases/tag/0.5.14
 
-diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
-index 39cdac8e7beb..0f3e322bef8d 100644
---- a/pkgs/by-name/ba/bacon/package.nix
-+++ b/pkgs/by-name/ba/bacon/package.nix
-@@ -34,6 +34,9 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/Canop/bacon";
-     changelog = "https://github.com/Canop/bacon/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ FlorianFranzen ];
-+    maintainers = with lib.maintainers; [
-+      FlorianFranzen
-+      matthiasbeyer
-+    ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370536
+base-commit: c11fd6e9b899e03dcd5dfb286279a14fd84b6fab

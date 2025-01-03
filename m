@@ -1,49 +1,61 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/klipper: build genconf, firmware & flasher using package option
-Date: Fri, 03 Jan 2025 16:28:15 +0000
-Message-ID: <370659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/klipper: build genconf, firmware & flasher using package opt
+Date: Fri, 03 Jan 2025 16:28:16 +0000
+Message-ID: <370659.patch.39e4dd9d60a5@nixpkgs.nixlore.dev>
+In-Reply-To: <370659@nixpkgs.nixlore.dev>
+References: <370659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370659/commits/39e4dd9d60a53d3fffcc3df697babe30d8cbc550
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that when I tried using a custom fork of klipper (https://github.com/jpcurti/ender3-v3-se-klipper-with-display), genconf and firmware were still being generated for the upstream klipper.
-
-This PR ensures that all associated packages build based off of the klipper defined in `services.klipper.package`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/klipper.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370659
-base-commit: b0128a106c4803806a71844d9397b42ee86c1943
+diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+index b2345cbf7f33..bac0c5cf14bb 100644
+--- a/nixos/modules/services/misc/klipper.nix
++++ b/nixos/modules/services/misc/klipper.nix
+@@ -227,9 +227,11 @@ in
+       };
+ 
+     environment.systemPackages =
+-      with pkgs;
+       let
+         default = a: b: if a != null then a else b;
++        genconf = pkgs.klipper-genconf.override {
++          klipper = cfg.package;
++        };
+         firmwares = lib.filterAttrs (n: v: v != null) (
+           lib.mapAttrs (
+             mcu:
+@@ -241,6 +243,7 @@ in
+             }:
+             if enable then
+               pkgs.klipper-firmware.override {
++                klipper = cfg.package;
+                 mcu = lib.strings.sanitizeDerivationName mcu;
+                 firmwareConfig = configFile;
+               }
+@@ -251,14 +254,15 @@ in
+         firmwareFlasher = lib.mapAttrsToList (
+           mcu: firmware:
+           pkgs.klipper-flash.override {
+-            mcu = lib.strings.sanitizeDerivationName mcu;
++            klipper = cfg.package;
+             klipper-firmware = firmware;
++            mcu = lib.strings.sanitizeDerivationName mcu;
+             flashDevice = default cfg.firmwares."${mcu}".serial cfg.settings."${mcu}".serial;
+             firmwareConfig = cfg.firmwares."${mcu}".configFile;
+           }
+         ) (lib.filterAttrs (mcu: firmware: cfg.firmwares."${mcu}".enableKlipperFlash) firmwares);
+       in
+-      [ klipper-genconf ] ++ firmwareFlasher ++ lib.attrValues firmwares;
++      [ genconf ] ++ firmwareFlasher ++ lib.attrValues firmwares;
+   };
+   meta.maintainers = [
+     lib.maintainers.cab404

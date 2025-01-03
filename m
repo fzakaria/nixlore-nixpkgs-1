@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiohttp: 3.11.9 -> 3.11.11
-Date: Fri, 03 Jan 2025 00:55:24 +0000
-Message-ID: <367401.merged.1735865724@nixpkgs.nixlore.dev>
-In-Reply-To: <367401@nixpkgs.nixlore.dev>
-References: <367401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python313Packages.pyzmq: disable flaky tests
+Date: Fri, 03 Jan 2025 01:40:00 +0000
+Message-ID: <367255.rc1901411023@nixpkgs.nixlore.dev>
+In-Reply-To: <367255.patch.be63334c99a5@nixpkgs.nixlore.dev>
+References: <367255@nixpkgs.nixlore.dev> <367255.patch.be63334c99a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367401
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367255#discussion_r1901411023
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5e4cd3d97a82472de5c8a1ba572b6777f824da65.
+> diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
+> @@ -63,6 +63,8 @@ buildPythonPackage rec {
+>      rm -r zmq
+>    '';
+>  
+> +  pytestFlagsArray = [ "-m 'not flaky'" ];
+
+Not sure if this will work with structured attributes (https://github.com/NixOS/nixpkgs/pull/347194); might need `pytestFlagsArray+=(-m 'not flaky')` in a Bash phase? cc @ShamrockLee

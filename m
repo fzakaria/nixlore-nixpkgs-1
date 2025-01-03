@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mattermost: build webapp from source
-Date: Fri, 03 Jan 2025 22:17:59 +0000
-Message-ID: <370450.rc1902207104@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 22:19:30 +0000
+Message-ID: <370450.rc1902207914@nixpkgs.nixlore.dev>
 In-Reply-To: <370450.rc1902115539@nixpkgs.nixlore.dev>
 References: <370450@nixpkgs.nixlore.dev> <370450.rc1902115539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902207104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902207914
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    # Fix build dependency conflicts
 > +    patchedPackageJSON = runCommand "package.json" { } ''
 
-I saw the Bruno postFetch and that's what I tried just above. Probably still worth doing for us.
+Oh:
 
-The ENOTCACHED we're getting is from @hot-loader/react-dom which is actually in the package-lock for MM 9.11.6... But there's no integrity hash. The fix NPM deps tool should have gotten this, right? 🤔
+```
+source> Could not fetch metadata for node_modules/@hot-loader/react-dom@17.0.2+4.13.0.                                                                                                                                 
+source> foo https://registry.npmjs.org/@hot-loader/react-dom/17.0.2+4.13.0                                 
+source> Status code: 404.  
+```

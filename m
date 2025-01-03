@@ -1,17 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: add patches for GCC 14 and Boost 1.86
-Date: Fri, 03 Jan 2025 15:14:02 +0000
-Message-ID: <370304.r2529247282@nixpkgs.nixlore.dev>
-In-Reply-To: <370304@nixpkgs.nixlore.dev>
-References: <370304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amarok: 3.1.1 -> 3.2.0
+Date: Fri, 03 Jan 2025 15:17:25 +0000
+Message-ID: <370492.c2569384850@nixpkgs.nixlore.dev>
+In-Reply-To: <370492@nixpkgs.nixlore.dev>
+References: <370492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370304#pullrequestreview-2529247282
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370492#issuecomment-2569384850
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Nice, nice. Do we have both the kf5 and 6 versions here since it seems to build both?

@@ -1,30 +1,36 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twitchapi: 4.3.1 -> 4.4.0
-Date: Fri, 03 Jan 2025 02:30:23 +0000
-Message-ID: <370368.c2568621592@nixpkgs.nixlore.dev>
-In-Reply-To: <370368@nixpkgs.nixlore.dev>
-References: <370368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] workflows/eval: fix maintainer requests
+Date: Fri, 03 Jan 2025 02:30:39 +0000
+Message-ID: <370456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370368#issuecomment-2568621592
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370456
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes the problems after https://github.com/NixOS/nixpkgs/pull/366046, including:
+- Avoiding requests from PR authors (therefore superseding https://github.com/NixOS/nixpkgs/pull/370186)
+- Avoiding requests from people that aren't repo collaborators (which happens if you didn't accept the automated maintainer team invite)
+- Avoiding requests from people that already left a review
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This reuses part of a script that deals with requests from code owners introduced in https://github.com/NixOS/nixpkgs/pull/336261
 
-Command: `nixpkgs-review pr 370368`
+Best reviewed commit-by-commit
+
+## Things done
+- [x] Tested codeowner reviews: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/39#issuecomment-2568634578
+- [x] Tested maintainer reviews: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/38#issuecomment-2568637395
+- [x] Tested that org membership is not enough to be requested as reviewer: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/40#issuecomment-2568654606
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- home-assistant-component-tests.twitch
-- python312Packages.twitchapi
-- python312Packages.twitchapi.dist
-- python313Packages.twitchapi
-- python313Packages.twitchapi.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370456
+base-commit: 0ac1641b1ec3c009c8942ede0e30a21e91b1f726

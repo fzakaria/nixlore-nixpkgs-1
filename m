@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
-Date: Fri, 03 Jan 2025 18:10:32 +0000
-Message-ID: <369729.c2569628362@nixpkgs.nixlore.dev>
-In-Reply-To: <369729@nixpkgs.nixlore.dev>
-References: <369729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 3.2.0 -> 3.2.1
+Date: Fri, 03 Jan 2025 18:21:26 +0000
+Message-ID: <370038.r2529527147@nixpkgs.nixlore.dev>
+In-Reply-To: <370038@nixpkgs.nixlore.dev>
+References: <370038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2569628362
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370038#pullrequestreview-2529527147
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage those are nitpicks/personal preference. Please mark them as such and don't block on them.
+Approved.
 
-Well, I would argue that some of them are leaning towards consensual style. For instance, using `tag` is something that is currently being enforced treewide (https://github.com/NixOS/nixpkgs/pull/368177).
+Did a simple test on my machine.
 
-Nevertheless, I also acknowledge that I tend to nit-picking too much. Thank you for your feedback.
+Reviewed-by: linyinfeng <linyinfeng@users.noreply.github.com>

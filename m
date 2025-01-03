@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-cffi: 0.7.2 (broken) -> 0.7.4
-Date: Fri, 03 Jan 2025 01:20:05 +0000
-Message-ID: <370324.r2528462050@nixpkgs.nixlore.dev>
-In-Reply-To: <370324@nixpkgs.nixlore.dev>
-References: <370324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpraWithNvenc: add nvjpeg support
+Date: Fri, 03 Jan 2025 01:20:34 +0000
+Message-ID: <370396.c2568583787@nixpkgs.nixlore.dev>
+In-Reply-To: <370396@nixpkgs.nixlore.dev>
+References: <370396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370324#pullrequestreview-2528462050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2568583787
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Python has a way to pass a different stdenv and CUDA packages are built using their own stdenv.

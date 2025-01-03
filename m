@@ -1,47 +1,89 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-tss: provide darwin support
-Date: Fri, 03 Jan 2025 06:43:51 +0000
-Message-ID: <370516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-tss: provide darwin support
+Date: Fri, 03 Jan 2025 06:43:52 +0000
+Message-ID: <370516.patch.643435c19a9a@nixpkgs.nixlore.dev>
+In-Reply-To: <370516@nixpkgs.nixlore.dev>
+References: <370516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370516/commits/643435c19a9a1dc222be884849b767a5bbf9804c
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This provides support for darwin. This is convenient to work on tools interacting with either a virtual TPM or just development.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/tpm2-tss/default.nix            | 31 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370516
-base-commit: 85d08481dda5881c99afeee2709ac5beef6e2a47
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 85bc5a64f0d8..64cdd247636d 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -19,6 +19,7 @@
+   which,
+   libuuid,
+   libtpms,
++  util-linux,
+ }:
+ let
+   # Avoid a circular dependency on Linux systems (systemd depends on tpm2-tss,
+@@ -68,9 +69,10 @@ stdenv.mkDerivation rec {
+     # when unit and/or integration testing is enabled
+     # cmocka doesn't build with pkgsStatic, and we don't need it anyway
+     # when tests are not run
+-    ++ lib.optional doInstallCheck cmocka;
++    ++ lib.optional doInstallCheck cmocka
++    ++ lib.optional stdenv.hostPlatform.isDarwin util-linux;
+ 
+-  nativeInstallCheckInputs = [
++  nativeInstallCheckInputs = lib.optionals (!doInstallCheck) [
+     cmocka
+     which
+     openssl
+@@ -126,10 +128,22 @@ stdenv.mkDerivation rec {
+       }' Makefile-test.am
+     '';
+ 
+-  configureFlags = lib.optionals doInstallCheck [
+-    "--enable-unit"
+-    "--enable-integration"
+-  ];
++  configureFlags =
++    lib.optionals doInstallCheck [
++      "--enable-unit"
++      "--enable-integration"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # sys/prctl.h required
++      "--disable-tcti-cmd"
++      # uchar.h required
++      "--disable-fapi"
++      "--disable-policy"
++      # uses fallocate
++      "--disable-tcti-libtpms"
++      # iproute2 required
++      "--disable-integration"
++    ];
+ 
+   postInstall = ''
+     # Do not install the upstream udev rules, they rely on specific
+@@ -138,7 +152,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   doCheck = false;
+-  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  doInstallCheck =
++    stdenv.buildPlatform.canExecute stdenv.hostPlatform && !stdenv.hostPlatform.isDarwin;
+   # Since we rewrote the load path in the dynamic loader for the TCTI
+   # The various tcti implementation should be placed in their target directory
+   # before we could run tests, so we make turn checkPhase into installCheckPhase
+@@ -148,7 +163,7 @@ stdenv.mkDerivation rec {
+     description = "OSS implementation of the TCG TPM2 Software Stack (TSS2)";
+     homepage = "https://github.com/tpm2-software/tpm2-tss";
+     license = licenses.bsd2;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ baloo ];
+   };
+ }

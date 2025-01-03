@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ryansobol" <ryansobol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] positron-bin: fix build by adding openssl
-Date: Fri, 03 Jan 2025 00:36:09 +0000
-Message-ID: <370408.c2568560091@nixpkgs.nixlore.dev>
-In-Reply-To: <370408@nixpkgs.nixlore.dev>
-References: <370408@nixpkgs.nixlore.dev>
+Subject: Re: Unable to install vagrant. "failed to build"
+Date: Fri, 03 Jan 2025 00:39:16 +0000
+Message-ID: <370158.c2568561809@nixpkgs.nixlore.dev>
+In-Reply-To: <370158@nixpkgs.nixlore.dev>
+References: <370158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370408#issuecomment-2568560091
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370158#issuecomment-2568561809
+X-GitHub-Login: ryansobol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370408`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- positron-bin
+Just ran into this issue as well. I'm using aarch64-darwin

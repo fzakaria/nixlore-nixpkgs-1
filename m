@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/32] pql: 0.1.0 -> 0.2.0
-Date: Fri, 03 Jan 2025 10:28:32 +0000
-Message-ID: <370551.patch.155ee7ec3442@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/32] simdutf: 5.7.1 -> 5.7.2
+Date: Fri, 03 Jan 2025 10:28:33 +0000
+Message-ID: <370551.patch.cc9ec42710d2@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/155ee7ec3442150cc4947612dc58b74715aeb36d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/cc9ec42710d2a0f62034759d6c910317a43a267d
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pq/pql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/simdutf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pq/pql/package.nix b/pkgs/by-name/pq/pql/package.nix
-index 590364b3a9cf..df0424707dc9 100644
---- a/pkgs/by-name/pq/pql/package.nix
-+++ b/pkgs/by-name/pq/pql/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
+index 06f75f403f8e..23bf0aa51313 100644
+--- a/pkgs/by-name/si/simdutf/package.nix
++++ b/pkgs/by-name/si/simdutf/package.nix
+@@ -8,13 +8,13 @@
  
- buildGoModule rec {
-   pname = "pql";
--  version = "0.1.0";
-+  version = "0.2.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "simdutf";
+-  version = "5.7.1";
++  version = "5.7.2";
  
    src = fetchFromGitHub {
-     owner = "runreveal";
-     repo = "pql";
-     rev = "v${version}";
--    hash = "sha256-xNWwjDdnF4+IvS814iJlqCFYNOGNF2nHEnnbRqxJsjM=";
-+    hash = "sha256-/112LQfIkya/9hzq3nxtpdSarHIshPw4mezNcKm4xyI=";
+     owner = "simdutf";
+     repo = "simdutf";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-CrWFs8fjgkvElbsvfS3jOyk1G+fBQB1lt63EvU6p11c=";
++    hash = "sha256-rSEl5g9FZiOrYRoHkBAUbMWE1kZvl3pbhkskzoMbIb0=";
    };
  
--  vendorHash = "sha256-j/R+1PWfX+lmm99cHWSuo+v8RxKg089Bvb4rFHpmpfE=";
-+  vendorHash = "sha256-hYCbwDChI7pnc9aZ/i2PffTwSBjUjc0Qc71D4EfUOI8=";
- 
-   ldflags = [
-     "-s"
+   # Fix build on darwin

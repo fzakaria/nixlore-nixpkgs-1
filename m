@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/periodic-merge: merge merge-base into haskell-updates
-Date: Fri, 03 Jan 2025 13:12:24 +0000
-Message-ID: <367709.merged.1735909944@nixpkgs.nixlore.dev>
-In-Reply-To: <367709@nixpkgs.nixlore.dev>
-References: <367709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-3ds: init at 0.1.3
+Date: Fri, 03 Jan 2025 14:53:40 +0000
+Message-ID: <367583.merged.1735916020@nixpkgs.nixlore.dev>
+In-Reply-To: <367583@nixpkgs.nixlore.dev>
+References: <367583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367709
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367583
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9f5325ad936789caf621ab2faba8863fc4fb278.
+Merged into master as 3cbcf3eb71f77f483c8e52d59959ddbb956468ac.

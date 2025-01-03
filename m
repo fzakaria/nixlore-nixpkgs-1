@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: 5.10.5 -> 5.10.6
-Date: Fri, 03 Jan 2025 08:24:30 +0000
-Message-ID: <370532.c2568843586@nixpkgs.nixlore.dev>
-In-Reply-To: <370532@nixpkgs.nixlore.dev>
-References: <370532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fna3d: 24.12 -> 25.01
+Date: Fri, 03 Jan 2025 08:24:37 +0000
+Message-ID: <370091.merged.1735892677@nixpkgs.nixlore.dev>
+In-Reply-To: <370091@nixpkgs.nixlore.dev>
+References: <370091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370532#issuecomment-2568843586
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370091
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fine, I trust you, I was just asking for confirmation.
+Merged into master as c11fd6e9b899e03dcd5dfb286279a14fd84b6fab.

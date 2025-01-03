@@ -1,106 +1,46 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/32] nixos/swapspace: add installWrapper option
-Date: Fri, 03 Jan 2025 10:28:17 +0000
-Message-ID: <370551.patch.64b06b0a1948@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/32] python3Packages.pyopengl-accelerate: fix build with numpy 2 and gcc 14
+Date: Fri, 03 Jan 2025 10:28:18 +0000
+Message-ID: <370551.patch.e1b6c3f112f7@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/64b06b0a1948233098e60d25be150effb6bffd9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/e1b6c3f112f72337c7bd51d091702b02d0e5dce9
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-Co-authored-by: Luflosi <luflosi@luflosi.de>
 ---
- nixos/modules/services/system/swapspace.nix | 29 ++++++++++++++++++---
- nixos/tests/swapspace.nix                   |  7 +++--
- 2 files changed, 31 insertions(+), 5 deletions(-)
+ .../python-modules/pyopengl-accelerate/default.nix     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/services/system/swapspace.nix b/nixos/modules/services/system/swapspace.nix
-index 9dfea492cd67..4fe0ca3a3b07 100644
---- a/nixos/modules/services/system/swapspace.nix
-+++ b/nixos/modules/services/system/swapspace.nix
-@@ -9,11 +9,27 @@ let
-   cfg = config.services.swapspace;
-   inherit (lib)
-     types
-+    mkIf
-     mkOption
-     mkPackageOption
-     mkEnableOption
-     ;
--  configFile = pkgs.writeText "swapspace.conf" (lib.generators.toKeyValue { } cfg.settings);
-+  inherit (pkgs)
-+    makeWrapper
-+    runCommand
-+    writeText
-+    ;
-+  configFile = writeText "swapspace.conf" (lib.generators.toKeyValue { } cfg.settings);
-+  userWrapper =
-+    runCommand "swapspace"
-+      {
-+        buildInputs = [ makeWrapper ];
-+      }
-+      ''
-+        mkdir -p "$out/bin"
-+        makeWrapper '${lib.getExe cfg.package}' "$out/bin/swapspace" \
-+          --add-flags "-c '${configFile}'"
-+      '';
- in
- {
-   options.services.swapspace = {
-@@ -28,6 +44,13 @@ in
-       ];
-       description = "Any extra arguments to pass to swapspace";
-     };
-+    installWrapper = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        This will add swapspace wrapped with the generated config, to environment.systemPackages
-+      '';
-+    };
-     settings = mkOption {
-       type = types.submodule {
-         options = {
-@@ -92,8 +115,8 @@ in
-     };
+diff --git a/pkgs/development/python-modules/pyopengl-accelerate/default.nix b/pkgs/development/python-modules/pyopengl-accelerate/default.nix
+index f32d555d7589..c138af55ea6a 100644
+--- a/pkgs/development/python-modules/pyopengl-accelerate/default.nix
++++ b/pkgs/development/python-modules/pyopengl-accelerate/default.nix
+@@ -19,6 +19,11 @@ buildPythonPackage rec {
+     hash = "sha256-KxI2ISc6k59/0uwidUHjmfm11OgV1prgvbG2xwopNoA=";
    };
  
--  config = lib.mkIf cfg.enable {
--    environment.systemPackages = [ cfg.package ];
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ (if cfg.installWrapper then userWrapper else cfg.package) ];
-     systemd.packages = [ cfg.package ];
-     systemd.services.swapspace = {
-       wantedBy = [ "multi-user.target" ];
-diff --git a/nixos/tests/swapspace.nix b/nixos/tests/swapspace.nix
-index ab0174629eb8..89153d3e30a4 100644
---- a/nixos/tests/swapspace.nix
-+++ b/nixos/tests/swapspace.nix
-@@ -1,10 +1,10 @@
- import ./make-test-python.nix (
--  { pkgs, lib, ... }:
-+  { lib, ... }:
- 
-   {
-     name = "swapspace";
- 
--    meta = with pkgs.lib.maintainers; {
-+    meta = with lib.maintainers; {
-       maintainers = [
-         Luflosi
-         phanirithvij
-@@ -38,6 +38,9 @@ import ./make-test-python.nix (
-       machine.wait_for_unit("swapspace.service")
-       machine.wait_for_unit("root-swapfile.swap")
- 
-+      # ensure swapspace wrapper command runs
-+      machine.succeed("swapspace --inspect")
++  postPatch = ''
++    substituteInPlace src/numpy_formathandler.pyx \
++      --replace-fail 'Py_intptr_t' 'npy_intp'
++  '';
 +
-       swamp = False
-       with subtest("swapspace works"):
-         machine.execute("mkdir /root/memfs")
+   nativeBuildInputs = [
+     cython
+     numpy
+@@ -26,6 +31,11 @@ buildPythonPackage rec {
+     wheel
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=int-conversion"
++    "-Wno-error=incompatible-pointer-types"
++  ];
++
+   meta = {
+     description = "This set of C (Cython) extensions provides acceleration of common operations for slow points in PyOpenGL 3.x";
+     homepage = "https://pyopengl.sourceforge.net/";

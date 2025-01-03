@@ -1,85 +1,78 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "platoali" <platoali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] faustPhysicalModeling: fix strictDeps build, disable PIE
-Date: Fri, 03 Jan 2025 12:57:02 +0000
-Message-ID: <370582.patch.787fa53e45a7@nixpkgs.nixlore.dev>
-In-Reply-To: <370582@nixpkgs.nixlore.dev>
-References: <370582@nixpkgs.nixlore.dev>
+Subject: Build failure: 0ad
+Date: Fri, 03 Jan 2025 12:57:37 +0000
+Message-ID: <370584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370582/commits/787fa53e45a7757821b4744511e7b422323931c1
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370584
+X-GitHub-Login: platoali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fa/faustPhysicalModeling/package.nix      | 22 ++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/fa/faustPhysicalModeling/package.nix b/pkgs/by-name/fa/faustPhysicalModeling/package.nix
-index 09ce68b451c9..572a04b492f4 100644
---- a/pkgs/by-name/fa/faustPhysicalModeling/package.nix
-+++ b/pkgs/by-name/fa/faustPhysicalModeling/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   lib,
-+  bash,
-   fetchFromGitHub,
-   faust2jaqt,
-   faust2lv2,
-@@ -16,28 +17,45 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-j5Qg/H7aMBZ6A8gh6v6+ICxmCZ7ya2tVF2FjueVtvHo=";
-   };
- 
--  buildInputs = [
-+  nativeBuildInputs = [
-     faust2jaqt
-     faust2lv2
-   ];
- 
-+  buildInputs = [
-+    bash
-+  ];
-+
-+  # ld: /nix/store/*-gcc-14-20241116/lib/gcc/x86_64-unknown-linux-gnu/14.2.1/crtbegin.o:
-+  #  relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a PIE object
-+  hardeningDisable = [ "pie" ];
-+
-   dontWrapQtApps = true;
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-     cd examples/physicalModeling
- 
-     for f in *MIDI.dsp; do
-       faust2jaqt -time -vec -double -midi -nvoices 16 -t 99999 $f
-       faust2lv2  -time -vec -double -gui -nvoices 16 -t 99999 $f
-     done
-+
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/lib/lv2 $out/bin
-     mv *.lv2/ $out/lib/lv2
-     for f in $(find . -executable -type f); do
-       cp $f $out/bin/
-     done
-+    patchShebangs --host $out/bin
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-@@ -46,5 +64,7 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ magnetophon ];
-+    # compiles stuff for the build platform, difficult to do properly
-+    broken = stdenv.hostPlatform != stdenv.buildPlatform;
-   };
- }
+I build the zeroad with the following command:
+
+nix-shell -p zeroad
+
+## Build log
+ full build log is attached.
+
+Build Log
+```
+
+
+../../binmodules/luasocket/src/mime.c: In function 'dot':
+../../binmodules/luasocket/src/mime.c:690:16: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  690 |             if (state == 2)
+      |                ^
+../../binmodules/luasocket/src/mime.c:692:9: note: here
+  692 |         default:
+      |         ^~~~~~~
+system_win32.c
+telnet.c
+tftp.c
+timeval.c
+transfer.c
+version.c
+url.c
+vauth.c
+vtls.c
+warnless.c
+wildcard.c
+x509asn1.c
+Linking luasocket
+Linking zlib-lib
+Linking lua-lib
+Linking curl-lib
+Linking mbedtls-lib
+make: Leaving directory '/build/0ad-0.0.26-alpha/build/premake/premake5/build/gmake2.unix'
+ERROR: Premake build failed
+```
+## Metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.68, NixOS, 25.05 (Warbler), 25.05.20241229.88195a9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/8vz84mqgnm1gz5yk7hgnnb5gir5hjxas-source`
+
+## Notify maintainers
+
+Charlotte Van Petegem <nixpkgs@cvpetegem.be>
+
+@chvp
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+[adbuild.log](https://github.com/user-attachments/files/18299787/adbuild.log)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370584

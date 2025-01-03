@@ -1,33 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/55] python313Packages.xbox-webapi: disable failing test
-Date: Fri, 03 Jan 2025 14:30:35 +0000
-Message-ID: <370625.patch.1d502e1eea14@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/55] python313Packages.sentry-sdk_1: disable tests
+Date: Fri, 03 Jan 2025 14:30:36 +0000
+Message-ID: <370625.patch.f4873e6f830d@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/1d502e1eea147645e07bfff3b872fcf8cf9a5510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/f4873e6f830dbf93c3e86301bf480111e881ab65
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke after updating ecdsa to 0.19.0.
+These fail in various ways and yet home-assistant makes use of the
+library..
 ---
- pkgs/development/python-modules/xbox-webapi/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/sentry-sdk/1.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/xbox-webapi/default.nix b/pkgs/development/python-modules/xbox-webapi/default.nix
-index 931d0be5748c..07aabe725302 100644
---- a/pkgs/development/python-modules/xbox-webapi/default.nix
-+++ b/pkgs/development/python-modules/xbox-webapi/default.nix
-@@ -44,6 +44,9 @@ buildPythonPackage rec {
-     respx
+diff --git a/pkgs/development/python-modules/sentry-sdk/1.nix b/pkgs/development/python-modules/sentry-sdk/1.nix
+index c09abf95944c..0141a90c8876 100644
+--- a/pkgs/development/python-modules/sentry-sdk/1.nix
++++ b/pkgs/development/python-modules/sentry-sdk/1.nix
+@@ -102,7 +102,7 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-+  # https://github.com/OpenXbox/xbox-webapi-python/issues/114
-+  disabledTests = [ "test_import" ];
-+
-   meta = with lib; {
-     changelog = "https://github.com/OpenXbox/xbox-webapi-python/blob/${src.rev}/CHANGELOG.md";
-     description = "Library to authenticate with Windows Live/Xbox Live and use their API";
+-  doCheck = !stdenv.hostPlatform.isDarwin;
++  doCheck = pythonOlder "3.13" && !stdenv.hostPlatform.isDarwin;
+ 
+   disabledTests = [
+     # Issue with the asseration

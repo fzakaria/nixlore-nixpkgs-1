@@ -1,45 +1,59 @@
 From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] [Backport release-24.11] tuba: 0.9.0 -> 0.9.1 (#368090)
-Date: Fri, 03 Jan 2025 13:49:51 +0000
-Message-ID: <370606.patch.a2ce4ebab7a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] [Backport release-24.11] slskd: 0.22.0 -> 0.22.1 (#368257)
+Date: Fri, 03 Jan 2025 13:49:52 +0000
+Message-ID: <370606.patch.1dd8f51e62c0@nixpkgs.nixlore.dev>
 In-Reply-To: <370606@nixpkgs.nixlore.dev>
 References: <370606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/a2ce4ebab7a8bf4e8cba25f86676de6ba0f45f94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/1dd8f51e62c0ff199e551744ab46fc4fbe6f827a
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tuba: 0.9.0 -> 0.9.1
+slskd: 0.22.0 -> 0.22.1 (#368181)
 
-Changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.9.1
-Diff: https://github.com/GeopJr/Tuba/compare/v0.9.0...v0.9.1
-(cherry picked from commit 749f0858bf46c9b6f304600c3316eab53bc7a5e2)
+(cherry picked from commit b22aa24f13ec3dbe4dc4f42f07f6cde631d96cb2)
 
-Co-authored-by: seth <getchoo@tuta.io>
+Co-authored-by: Melvyn <melvyn2@dnsense.pub>
 ---
- pkgs/by-name/tu/tuba/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sl/slskd/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
-index 0713c2b1022c..35cacc8c3c86 100644
---- a/pkgs/by-name/tu/tuba/package.nix
-+++ b/pkgs/by-name/tu/tuba/package.nix
-@@ -36,13 +36,13 @@
+diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
+index 0ff197d692ab..795da25133d0 100644
+--- a/pkgs/by-name/sl/slskd/package.nix
++++ b/pkgs/by-name/sl/slskd/package.nix
+@@ -9,6 +9,7 @@
+   nodejs_18,
+   slskd,
+   testers,
++  nix-update-script,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "tuba";
--  version = "0.9.0";
-+  version = "0.9.1";
+ let
+@@ -18,13 +19,13 @@ let
+ in
+ buildDotnetModule rec {
+   pname = "slskd";
+-  version = "0.22.0";
++  version = "0.22.1";
  
    src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${version}";
--    hash = "sha256-+Xw5mf1iLXvHMZsdpcANglsMOsebvHNOTuVRrXCqBOk=";
-+    hash = "sha256-ouS/aGfjTLd88nWc5lJwYJ20ukzuXE+b7uZ4eMEsdSk=";
+     owner = "slskd";
+     repo = "slskd";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-qRK6O2f9nbjmcTN3fr5xZDlCiTgX6m1iz2VYVBOLWaU=";
++    hash = "sha256-2IMEkNc7LqevTwsW6r6WR+2xH760wFYT5/S8dvjOz4o=";
    };
  
    nativeBuildInputs = [
+@@ -68,6 +69,7 @@ buildDotnetModule rec {
+ 
+   passthru = {
+     tests.version = testers.testVersion { package = slskd; };
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {

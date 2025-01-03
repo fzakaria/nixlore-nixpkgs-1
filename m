@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-tidy: 4.14.0 -> 4.15.0
-Date: Fri, 03 Jan 2025 10:29:55 +0000
-Message-ID: <369775.c2569010196@nixpkgs.nixlore.dev>
-In-Reply-To: <369775@nixpkgs.nixlore.dev>
-References: <369775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.2.1
+Date: Fri, 03 Jan 2025 10:30:17 +0000
+Message-ID: <369751.rc1901655266@nixpkgs.nixlore.dev>
+In-Reply-To: <369751.patch.61f481492906@nixpkgs.nixlore.dev>
+References: <369751@nixpkgs.nixlore.dev> <369751.patch.61f481492906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369775#issuecomment-2569010196
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369751#discussion_r1901655266
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #370552
+> diff --git a/pkgs/by-name/ca/cargo-valgrind/package.nix b/pkgs/by-name/ca/cargo-valgrind/package.nix
+> @@ -9,16 +9,16 @@
+> [...]
+> +  version = "2.2.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jfrimmel";
+>      repo = "cargo-valgrind";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-l/1paghG/ARD0JfzNh0xj2UD5kW6FddM8Xrd/FCygYc=";
+> +    rev = "${version}";
+
+```suggestion
+    tag = "${version}";
+```

@@ -1,30 +1,28 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.imgw-pib: 1.0.7 -> 1.0.8
-Date: Fri, 03 Jan 2025 21:05:48 +0000
-Message-ID: <370677.c2569817946@nixpkgs.nixlore.dev>
-In-Reply-To: <370677@nixpkgs.nixlore.dev>
-References: <370677@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixosTests.cryptpad
+Date: Fri, 03 Jan 2025 21:05:54 +0000
+Message-ID: <370717.c2569818028@nixpkgs.nixlore.dev>
+In-Reply-To: <370717@nixpkgs.nixlore.dev>
+References: <370717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370677#issuecomment-2569817946
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370717#issuecomment-2569818028
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+So...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+working in https://hydra.nixos.org/build/282397430#tabs-buildinputs d70bd19e0a38ad4790d3913bf08fcbfc9eeca507
+first broken [that wasn't just cancelled] in https://hydra.nixos.org/build/283182159#tabs-buildinputs bdfccb2c88b683979b99eec8f91003a89aba7878
 
-Command: `nixpkgs-review pr 370677`
+And there doesn't seem to be anything changed there:
+```
+$ git diff d70bd19e0a38ad4790d3913bf08fcbfc9eeca507 bdfccb2c88b683979b99eec8f91003a89aba7878 pkgs/by-name/cr/cryptpad/
+<empty>
+```
+I wanted to compare other inputs, but the build inputs tab fails in error 500... I guess a nodejs update happened or something?
+This is going to be fun... I'll try to look at some point.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.imgw_pib
-- python312Packages.imgw-pib
-- python312Packages.imgw-pib.dist
-- python313Packages.imgw-pib
-- python313Packages.imgw-pib.dist
+(hydra is pretty bad with this, considering the first cancelled build as failed... and then showing up changes between the last cancelled build and the first failure if you look at the failure...)

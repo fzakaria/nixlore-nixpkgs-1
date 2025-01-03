@@ -1,53 +1,59 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jack1: 0.125.0 -> 0.126.0
-Date: Fri, 03 Jan 2025 18:54:02 +0000
-Message-ID: <370697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jack1: 0.125.0 -> 0.126.0
+Date: Fri, 03 Jan 2025 18:54:03 +0000
+Message-ID: <370697.patch.9e93bb5054e3@nixpkgs.nixlore.dev>
+In-Reply-To: <370697@nixpkgs.nixlore.dev>
+References: <370697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370697/commits/9e93bb5054e38e1028de935262fb55730aabe853
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 celt should be pinned to celt_0_7 for compatibility reasons.
-Specifically definition of celt_encoder_create, celt_decoder_create functions changed in later versions of celt.
+Specifically definition of celt_encoder_create, celt_decoder_create functions changed in laters of celt.
 This wasn't required in GCC_13 or older because the compiler would ignore it and print just an incompatible pointer to int conversion warning.
 
-Additionally version bumping of jack1 fixes another bug with port_rename_callback definition. This currently fixes build failure in master.
+Additionally version bumping of jack1 fixes another bug with port_rename_callback definition.
+This currently fixes build failure in master.
 
-Closes https://github.com/NixOS/nixpkgs/issues/367870
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ pkgs/misc/jackaudio/jack1.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370697
-base-commit: a5af1da13031048da9c54fdd9c6aef0889585fc1
+diff --git a/pkgs/misc/jackaudio/jack1.nix b/pkgs/misc/jackaudio/jack1.nix
+index 8d30e863fb9a..fa31d8ae5fbb 100644
+--- a/pkgs/misc/jackaudio/jack1.nix
++++ b/pkgs/misc/jackaudio/jack1.nix
+@@ -9,7 +9,7 @@
+   db ? null,
+   libuuid ? null,
+   libffado ? null,
+-  celt ? null,
++  celt_0_7 ? null,
+ 
+   testers,
+ }:
+@@ -22,15 +22,15 @@ let
+   optDb = shouldUsePkg db;
+   optLibuuid = shouldUsePkg libuuid;
+   optLibffado = shouldUsePkg libffado;
+-  optCelt = shouldUsePkg celt;
++  optCelt = shouldUsePkg celt_0_7;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jack1";
+-  version = "0.125.0";
++  version = "0.126.0";
+ 
+   src = fetchurl {
+-    url = "https://jackaudio.org/downloads/jack-audio-connection-kit-${finalAttrs.version}.tar.gz";
+-    sha256 = "0i6l25dmfk2ji2lrakqq9icnwjxklgcjzzk65dmsff91z2zva5rm";
++    url = "https://github.com/jackaudio/jack1/releases/download/${finalAttrs.version}/jack1-${finalAttrs.version}.tar.gz";
++    hash = "sha256-eykOnce5JirDKNQe74DBBTyXAT76y++jBHfLmypUReo=";
+   };
+ 
+   configureFlags = [

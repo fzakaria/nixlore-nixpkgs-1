@@ -1,45 +1,94 @@
-From: "melvyn" <melvyn2@dnsense.pub>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seafile-server: apply GCC 14 compatibility patch
-Date: Fri, 03 Jan 2025 23:51:29 +0000
-Message-ID: <370753.patch.3d8dc15ab30b@nixpkgs.nixlore.dev>
-In-Reply-To: <370753@nixpkgs.nixlore.dev>
-References: <370753@nixpkgs.nixlore.dev>
+Subject: buildDotnetModule: Cannot build ILAsm projects: Package runtime.linux-x64.microsoft.netcore.ilasm\x.x.x was not restored
+Date: Fri, 03 Jan 2025 23:54:03 +0000
+Message-ID: <370754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753/commits/3d8dc15ab30b5fa6f20e42c357817e337ee0ba3a
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370754
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seafile-server/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Describe the bug
 
-diff --git a/pkgs/by-name/se/seafile-server/package.nix b/pkgs/by-name/se/seafile-server/package.nix
-index f9510c3c5fb6..0c030b9d8e27 100644
---- a/pkgs/by-name/se/seafile-server/package.nix
-+++ b/pkgs/by-name/se/seafile-server/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   pkg-config,
-   python3,
-   autoreconfHook,
-@@ -69,6 +70,14 @@ stdenv.mkDerivation {
-     oniguruma
-   ];
- 
-+  patches = [
-+    # https://github.com/haiwen/seafile-server/pull/658
-+    (fetchpatch {
-+      url = "https://github.com/haiwen/seafile-server/commit/8029a11a731bfe142af43f230f47b93811ebaaaa.patch";
-+      hash = "sha256-AWNDXIyrKXgqgq3p0m8+s3YH8dKxWnf7uEMYzSsjmX4=";
-+    })
-+  ];
-+
-   postInstall = ''
-     mkdir -p $out/share/seafile/sql
-     cp -r scripts/sql $out/share/seafile
+`buildDotnetModule` cannot be used to build ILAsm projects.
+
+## Steps To Reproduce
+```nix
+{
+  lib,
+  fetchFromGitHub,
+  buildDotnetModule,
+} :
+
+let
+  pname = "il-hello-world";
+  version = "0-unstable-2025-01-03";
+in
+buildDotnetModule {
+  inherit pname version;
+  src = fetchFromGitHub {
+    owner = "UlyssesZh";
+    repo = "dotnet-il-hello-world";
+    rev = "e42f14be1ecfcf19d8e52681e8efc20ad11cb912";
+    hash = "sha256-EVh1wUVYyogh+lXa9Y5O1U5TbSW+ph+YXpnBDvZ0dIQ=";
+  };
+  nugetDeps = ./deps.json;
+  meta = {
+    platforms = lib.platforms.unix;
+    license = lib.licenses.mit;
+    mainProgram = "HelloWorld";
+  };
+}
+```
+```
+il-hello-world> Running phase: unpackPhase
+il-hello-world> unpacking source archive /nix/store/92m9mr1jay6zsf7izg2wnq8dcm34xdlv-source
+il-hello-world> source root is source
+il-hello-world> Running phase: patchPhase
+il-hello-world> Running phase: configureNuget
+il-hello-world> The template "NuGet Config" was created successfully.
+il-hello-world> Processing post-creation actions...
+il-hello-world> Running phase: updateAutotoolsGnuConfigScriptsPhase
+il-hello-world> Running phase: configurePhase
+il-hello-world> Executing dotnetConfigureHook
+il-hello-world>   Determining projects to restore...
+il-hello-world>   Restored /build/source/HelloWorld/HelloWorld.ilproj (in 176 ms).
+il-hello-world> Finished dotnetConfigureHook
+il-hello-world> Running phase: buildPhase
+il-hello-world> Executing dotnetBuildHook
+il-hello-world> /build/nuget.ruQP8r/fallback/microsoft.net.sdk.il/6.0.0/targets/Microsoft.NET.Sdk.IL.targets(72,5): error : Package runtime.linux-x64.microsoft.netcore.ilasm\6.0.0 was not restored [/build/source/HelloWorld/HelloWorld.ilproj]
+il-hello-world> Build FAILED.
+il-hello-world> /build/nuget.ruQP8r/fallback/microsoft.net.sdk.il/6.0.0/targets/Microsoft.NET.Sdk.IL.targets(72,5): error : Package runtime.linux-x64.microsoft.netcore.ilasm\6.0.0 was not restored [/build/source/HelloWorld/HelloWorld.ilproj]
+il-hello-world>     0 Warning(s)
+il-hello-world>     1 Error(s)
+il-hello-world> Time Elapsed 00:00:00.47
+```
+## Expected behavior
+
+Builds.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@NixOS/dotnet
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370754

@@ -1,38 +1,44 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python312Packages.materialx: remove code for macOS < 11
-Date: Fri, 03 Jan 2025 18:20:19 +0000
-Message-ID: <370693.patch.9a69c7090c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] dosbox-staging: remove code for macOS < 11
+Date: Fri, 03 Jan 2025 18:20:20 +0000
+Message-ID: <370693.patch.cd670972bec8@nixpkgs.nixlore.dev>
 In-Reply-To: <370693@nixpkgs.nixlore.dev>
 References: <370693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370693/commits/9a69c7090c126ef07afcdf6adf6342e88f40c946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370693/commits/cd670972bec82054e8dd8997c530e15564336c88
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/materialx/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/do/dosbox-staging/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
-index 2e7af7b89b1f..b3ad7bbe0804 100644
---- a/pkgs/development/python-modules/materialx/default.nix
-+++ b/pkgs/development/python-modules/materialx/default.nix
-@@ -11,7 +11,6 @@
-   openimageio,
-   imath,
-   python,
+diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+index 43d4377d614a..4c92038abd3b 100644
+--- a/pkgs/by-name/do/dosbox-staging/package.nix
++++ b/pkgs/by-name/do/dosbox-staging/package.nix
+@@ -29,8 +29,6 @@
+   stdenv,
+   testers,
+   zlib-ng,
+-  apple-sdk_15,
 -  darwinMinVersionHook,
-   apple-sdk_14,
  }:
  
-@@ -40,7 +39,6 @@ buildPythonPackage rec {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -81,11 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+       speexdsp
+       zlib-ng
      ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       apple-sdk_14
--      (darwinMinVersionHook "10.15")
-     ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-       libX11
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      apple-sdk_15
+-      (darwinMinVersionHook "10.15") # from https://www.dosbox-staging.org/releases/macos/
+-    ];
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+ 
+   outputs = [ "out" "man" ];
+ 

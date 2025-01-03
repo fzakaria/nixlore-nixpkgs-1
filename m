@@ -1,48 +1,64 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libfishsound: add debian patches
-Date: Fri, 03 Jan 2025 14:52:14 +0000
-Message-ID: <370633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "libfishsound: fix build with gcc14"
+Date: Fri, 03 Jan 2025 14:52:15 +0000
+Message-ID: <370633.patch.a5f897d4640c@nixpkgs.nixlore.dev>
+In-Reply-To: <370633@nixpkgs.nixlore.dev>
+References: <370633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370633/commits/a5f897d4640c6475ecff444a81d9114ff41ed689
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resurrected from https://github.com/NixOS/nixpkgs/pull/369257
+This reverts commit fdd1a8c1e02a2e9784ff73979c9e881e784578d9.
 
-@emilazy
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+reverting in to apply a more comprehensive fix
 ---
+ .../li/libfishsound/fix-callbacks.patch       | 20 -------------------
+ pkgs/by-name/li/libfishsound/package.nix      |  4 ----
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libfishsound/fix-callbacks.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370633
-base-commit: a27871180d30ebee8aa6b11bf7fef8a52f024733
+diff --git a/pkgs/by-name/li/libfishsound/fix-callbacks.patch b/pkgs/by-name/li/libfishsound/fix-callbacks.patch
+deleted file mode 100644
+index 992efcf23ec8..000000000000
+--- a/pkgs/by-name/li/libfishsound/fix-callbacks.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+---- a/src/libfishsound/flac.c
+-+++ b/src/libfishsound/flac.c
+-@@ -106,7 +106,7 @@ fs_flac_command (FishSound * fsound, int command, void * data, int datasize)
+- #if FS_DECODE
+- static FLAC__StreamDecoderReadStatus
+- fs_flac_read_callback(const FLAC__StreamDecoder *decoder,
+--                      FLAC__byte buffer[], unsigned int *bytes,
+-+                      FLAC__byte buffer[], size_t *bytes,
+-                       void *client_data)
+- {
+-   FishSound* fsound = (FishSound*)client_data;
+-@@ -346,7 +346,7 @@ dec_err:
+- #if FS_ENCODE
+- static FLAC__StreamEncoderWriteStatus
+- fs_flac_enc_write_callback(const FLAC__StreamEncoder *encoder,
+--                           const FLAC__byte buffer[], unsigned bytes,
+-+                           const FLAC__byte buffer[], size_t bytes,
+-                            unsigned samples, unsigned current_frame,
+-                            void *client_data)
+- {
+diff --git a/pkgs/by-name/li/libfishsound/package.nix b/pkgs/by-name/li/libfishsound/package.nix
+index 63b0838b4b01..0c5ea9c4c023 100644
+--- a/pkgs/by-name/li/libfishsound/package.nix
++++ b/pkgs/by-name/li/libfishsound/package.nix
+@@ -17,10 +17,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1iz7mn6hw2wg8ljaw74f4g2zdj68ib88x4vjxxg3gjgc5z75f2rf";
+   };
+ 
+-  patches = [
+-    ./fix-callbacks.patch
+-  ];
+-
+   propagatedBuildInputs = [
+     libvorbis
+     speex

@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sirius902" <10891979+Sirius902@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/32] vacuum-go: 0.14.3 -> 0.15.0
-Date: Fri, 03 Jan 2025 10:28:28 +0000
-Message-ID: <370551.patch.732c2f23f156@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/32] kotlin: refactor to use finalAttrs
+Date: Fri, 03 Jan 2025 10:28:29 +0000
+Message-ID: <370551.patch.4909d74216e1@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/732c2f23f156b7a5fc36529f381734481b120ce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/4909d74216e14f21f706d9ebf5a638327766a2d2
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/va/vacuum-go/package.nix | 6 +++---
+ pkgs/development/compilers/kotlin/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
-index 87861b665d6d..5eaf9e47a396 100644
---- a/pkgs/by-name/va/vacuum-go/package.nix
-+++ b/pkgs/by-name/va/vacuum-go/package.nix
-@@ -8,17 +8,17 @@
+diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+index 32d75157dd7c..329e1a731e5a 100644
+--- a/pkgs/development/compilers/kotlin/default.nix
++++ b/pkgs/development/compilers/kotlin/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, makeWrapper, jre, unzip }:
  
- buildGoModule rec {
-   pname = "vacuum-go";
--  version = "0.14.3";
-+  version = "0.15.0";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kotlin";
+   version = "2.1.0";
  
-   src = fetchFromGitHub {
-     owner = "daveshanley";
-     repo = "vacuum";
-     # using refs/tags because simple version gives: 'the given path has multiple possibilities' error
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EVAfaZ/cbhBKSoAlrNP2QOM/2zKFxhe2uBoVfB4DL4c=";
-+    hash = "sha256-OsujmYu0QNyfyj6W8+aPcV4xsjpwZDWSJC7WjIw+rOc=";
+   src = fetchurl {
+-    url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
++    url = "https://github.com/JetBrains/kotlin/releases/download/v${finalAttrs.version}/kotlin-compiler-${finalAttrs.version}.zip";
+     sha256 = "sha256-tmmNVyitj57c3QFhfWOAcxkdigMTnMU4o5G043Wa0pc=";
    };
  
--  vendorHash = "sha256-M9+AKgZwqnOtejIHdBF8MAWg2sJLX2cJtNdMZylp1UE=";
-+  vendorHash = "sha256-xTqrKkCRO6lUbzXI4/UrBoZsKU9mQW8cMrnZ2X3wzog=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
+@@ -40,4 +40,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ SubhrajyotiSen ];
+     platforms = lib.platforms.all;
+   };
+-}
++})

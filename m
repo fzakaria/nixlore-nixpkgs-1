@@ -1,15 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.3.0.* -> 6.3.1.*
-Date: Fri, 03 Jan 2025 01:41:18 +0000
-Message-ID: <370327.merged.1735868478@nixpkgs.nixlore.dev>
-In-Reply-To: <370327@nixpkgs.nixlore.dev>
-References: <370327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpraWithNvenc: add nvjpeg support
+Date: Fri, 03 Jan 2025 01:42:40 +0000
+Message-ID: <370396.c2568595335@nixpkgs.nixlore.dev>
+In-Reply-To: <370396@nixpkgs.nixlore.dev>
+References: <370396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370327
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2568595335
+X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6e60687b5cb7f8d367d291024ae8ddc65e47b2a.
+> > > Python has a way to pass a different stdenv and CUDA packages are built using their own stdenv.
+> > 
+> > 
+> > Please clarify what this means exactly. I don't know what "python has a different way to pass stdenv" means and when it comes to CUDA, should I make a separate package with the CUDA builder which only compiles the cuda kernels?
+> 
+> https://github.com/NixOS/nixpkgs/blob/a981ebf8bbcf8abf26b12c6afa79682e08bdbabe/pkgs/development/python-modules/vllm/default.nix#L64
+
+Alright, try now

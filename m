@@ -1,26 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
-Date: Fri, 03 Jan 2025 13:44:47 +0000
-Message-ID: <369746.c2569243442@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 13:53:19 +0000
+Message-ID: <369746.r2529117591@nixpkgs.nixlore.dev>
 In-Reply-To: <369746@nixpkgs.nixlore.dev>
 References: <369746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#issuecomment-2569243442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#pullrequestreview-2529117591
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369746`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cargo-msrv
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

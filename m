@@ -1,39 +1,40 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.wat: 0.3.0 -> 0.4.3
-Date: Fri, 03 Jan 2025 23:55:52 +0000
-Message-ID: <370755.patch.33510a9252e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python312Packages.boto3-stubs: 1.35.90 -> 1.35.91
+Date: Fri, 03 Jan 2025 23:55:53 +0000
+Message-ID: <370755.patch.085d37112f50@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/33510a9252e717586abb2abec73ee3888fed32b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/085d37112f50fdc584b289ae0bdaf3ef49c0197b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wat/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wat/default.nix b/pkgs/development/python-modules/wat/default.nix
-index 4231336c31ce..243f4aab3044 100644
---- a/pkgs/development/python-modules/wat/default.nix
-+++ b/pkgs/development/python-modules/wat/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index d993a647f170..a77a5e07cfbf 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -359,7 +359,7 @@
  
  buildPythonPackage rec {
-   pname = "wat";
--  version = "0.3.0";
-+  version = "0.4.3";
+   pname = "boto3-stubs";
+-  version = "1.35.90";
++  version = "1.35.91";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "igrek51";
-     repo = "wat";
-     rev = version;
--    hash = "sha256-WCMMj4KtfWOp6LsS4XHD/M/iepstVasHknEvEUTMMM8=";
-+    hash = "sha256-AiCu62Kemlziv7whFmXwsumJSAFxLWPkwm4gFh1IGko=";
+   disabled = pythonOlder "3.7";
+@@ -367,7 +367,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit version;
+-    hash = "sha256-I6ODTVHGA7gIhH313Va2x12cOeiXhI5lVw2GtBXV9Gk=";
++    hash = "sha256-eA9xQGFHt4+YYNeJB7XAFYdFN9ghNkWI7IN8TNHuz5E=";
    };
  
    build-system = [ setuptools ];

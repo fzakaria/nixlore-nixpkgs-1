@@ -1,22 +1,51 @@
-From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
+From: "asumbek" <asumbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpraWithNvenc: add nvjpeg support
-Date: Fri, 03 Jan 2025 01:42:40 +0000
-Message-ID: <370396.c2568595335@nixpkgs.nixlore.dev>
-In-Reply-To: <370396@nixpkgs.nixlore.dev>
-References: <370396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openutau: Provide desktop file
+Date: Fri, 03 Jan 2025 01:44:12 +0000
+Message-ID: <370443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370396#issuecomment-2568595335
-X-GitHub-Login: corbinwunderlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370443
+X-GitHub-Login: asumbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Python has a way to pass a different stdenv and CUDA packages are built using their own stdenv.
-> > 
-> > 
-> > Please clarify what this means exactly. I don't know what "python has a different way to pass stdenv" means and when it comes to CUDA, should I make a separate package with the CUDA builder which only compiles the cuda kernels?
-> 
-> https://github.com/NixOS/nixpkgs/blob/a981ebf8bbcf8abf26b12c6afa79682e08bdbabe/pkgs/development/python-modules/vllm/default.nix#L64
+This PR changed the package to provide a desktop file for `OpenUtau` executable.
 
-Alright, try now
+Fixes #370436.
+
+---
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370443
+base-commit: a6e60687b5cb7f8d367d291024ae8ddc65e47b2a

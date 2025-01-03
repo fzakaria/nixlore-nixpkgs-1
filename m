@@ -1,29 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.oelint-parser: 5.1.0 -> 6.5.0, oelint-adv: 6.1.0 -> 6.6.6
-Date: Fri, 03 Jan 2025 10:40:13 +0000
-Message-ID: <369754.rc1901662670@nixpkgs.nixlore.dev>
-In-Reply-To: <369754.patch.34a69e1e7bfd@nixpkgs.nixlore.dev>
-References: <369754@nixpkgs.nixlore.dev> <369754.patch.34a69e1e7bfd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uuu: fix passthru.updateScript version's regex to proper match the version
+Date: Fri, 03 Jan 2025 11:31:24 +0000
+Message-ID: <369752.c2569084199@nixpkgs.nixlore.dev>
+In-Reply-To: <369752@nixpkgs.nixlore.dev>
+References: <369752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369754#discussion_r1901662670
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369752#issuecomment-2569084199
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-> @@ -14,14 +14,14 @@
-> [...]
-> -  version = "5.1.0";
-> +  version = "6.5.0";
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "priv-kweihmann";
->      repo = "oelint-parser";
->      rev = "refs/tags/${version}";
+@thiagokokada, I saw the pull request you mentioned; however, I don't think the changes for this specific recipe are right. Without the change I'm making here, the package update will not succeed.
 
-```suggestion
-    tag = version;
-```
+I noticed the error in this recipe when I ran the update script across all the packages I maintain.

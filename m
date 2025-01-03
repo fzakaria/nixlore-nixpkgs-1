@@ -1,31 +1,47 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foxtrotgps: fix for GCC 14
-Date: Fri, 03 Jan 2025 13:51:43 +0000
-Message-ID: <370609.patch.e20c21e12cf1@nixpkgs.nixlore.dev>
-In-Reply-To: <370609@nixpkgs.nixlore.dev>
-References: <370609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] verapdf: 1.26.2 -> 1.26.4
+Date: Fri, 03 Jan 2025 13:56:43 +0000
+Message-ID: <370610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370609/commits/e20c21e12cf12c4ae68732eec4f4ade3855f2191
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370610
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/foxtrotgps/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+https://github.com/veraPDF/veraPDF-apps/releases/tag/v1.26.4
 
-diff --git a/pkgs/by-name/fo/foxtrotgps/package.nix b/pkgs/by-name/fo/foxtrotgps/package.nix
-index 43e176471a5c..b915c758eb40 100644
---- a/pkgs/by-name/fo/foxtrotgps/package.nix
-+++ b/pkgs/by-name/fo/foxtrotgps/package.nix
-@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
-     ))
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+
-   postUnpack = ''
-     cp -R ${srcs.screenshots} $sourceRoot/doc/screenshots
-     chmod -R u+w $sourceRoot/doc/screenshots
+
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370610
+base-commit: 241f922dc1a6f54b41d68be57c6ca8055edb7cd4

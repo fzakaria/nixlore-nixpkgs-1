@@ -1,52 +1,53 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] houdini: make houdini run again
-Date: Fri, 03 Jan 2025 02:47:47 +0000
-Message-ID: <370461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] houdini: make houdini run again
+Date: Fri, 03 Jan 2025 02:47:48 +0000
+Message-ID: <370461.patch.d5ab5f922e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <370461@nixpkgs.nixlore.dev>
+References: <370461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370461/commits/d5ab5f922e9a8bdbf05ad67425d9e976981afbe0
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After #363168, houdini can't run anymore becase of infinite loop in shell script. `extraInstallCommands` of #363168 gives such script `$out/bin/houdini`:
+After #363168, houdini can't run anymore becase of infinite loop in
+shell script. `extraInstallCommands` of #363168 gives such script
+`$out/bin/houdini`:
+
 ```bash
 \#!${stdenv.shell}
 exec $out/bin/houdini ${unwrapped}/bin/houdini "$@"
 ```
+
 This script exec itself infinitely.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ho/houdini/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370461
-base-commit: 4f4897472c706d72179d63b10c1ff9c581774463
+diff --git a/pkgs/by-name/ho/houdini/package.nix b/pkgs/by-name/ho/houdini/package.nix
+index bfe0ba6e057f..5c5fc81dde57 100644
+--- a/pkgs/by-name/ho/houdini/package.nix
++++ b/pkgs/by-name/ho/houdini/package.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv, writeScript, ncurses5, callPackage, buildFHSEnv, unwrapped ? callPackage ./runtime.nix {} }:
+ 
+-buildFHSEnv rec {
+-  inherit (unwrapped) pname version;
++buildFHSEnv {
++  pname = "houdini";
++  inherit (unwrapped) version;
+ 
+   # houdini spawns hserver (and other license tools) that is supposed to live beyond the lifespan of houdini process
+   dieWithParent = false;
+@@ -76,7 +77,8 @@ buildFHSEnv rec {
+       "houdini/sbin/sesinetd"
+     ];
+   in ''
+-    WRAPPER=$out/bin/houdini
++    mv $out/bin/houdini $out/bin/houdini-wrapper
++    WRAPPER=$out/bin/houdini-wrapper
+     EXECUTABLES="${lib.concatStringsSep " " executables}"
+     for executable in $EXECUTABLES; do
+       mkdir -p $out/$(dirname $executable)

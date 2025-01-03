@@ -1,45 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/55] python313Packages.hassil: 2.0.5 -> 2.1.0
-Date: Fri, 03 Jan 2025 14:30:09 +0000
-Message-ID: <370625.patch.5a974159e38b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/55] home-assistant.intents: 2024.12.9 -> 2025.1.1
+Date: Fri, 03 Jan 2025 14:30:10 +0000
+Message-ID: <370625.patch.bc17ee7a4bc4@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/5a974159e38b8f097ccd50b78a1a3ef90f7f691b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/bc17ee7a4bc44557b892c1c910a8a53b167c7624
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/hassil/blob/2.1.0/CHANGELOG.md
+https://github.com/home-assistant/intents/releases/tag/2025.1.1
 ---
- pkgs/development/python-modules/hassil/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
-index 5fe012e54966..a961b278c024 100644
---- a/pkgs/development/python-modules/hassil/default.nix
-+++ b/pkgs/development/python-modules/hassil/default.nix
-@@ -17,19 +17,17 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index 1acce31705b2..af4f2a7c32fb 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -22,7 +22,7 @@
  
- let
-   pname = "hassil";
--  version = "2.0.5";
-+  version = "2.1.0";
- in
- buildPythonPackage {
-   inherit pname version;
+ buildPythonPackage rec {
+   pname = "home-assistant-intents";
+-  version = "2024.12.9";
++  version = "2025.1.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "home-assistant";
-     repo = "hassil";
-     tag = "v${version}";
--    hash = "sha256-e6Y0GGURGKzbX1dniBbYEJB9K3/R84n3UmnMO0HPPPo=";
-+    hash = "sha256-CGobMgaDHcruvOzVBIc6xS0tuaMT410t62KD3Hg30EY=";
+   disabled = pythonOlder "3.9";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     repo = "intents-package";
+     rev = "refs/tags/${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-tjJLm3SCSKy2PWahzpEOHz1PgD1VNuxxpszhBWPrcOw=";
++    hash = "sha256-OeGupmeZ2KLpQHc0d50itTvlrA5XziKU8cAz9i6ztSw=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [

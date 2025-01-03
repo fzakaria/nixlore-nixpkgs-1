@@ -1,25 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: build webapp from source
-Date: Fri, 03 Jan 2025 04:59:50 +0000
-Message-ID: <370450.rc1901468017@nixpkgs.nixlore.dev>
-In-Reply-To: <370450.rc1901462431@nixpkgs.nixlore.dev>
-References: <370450@nixpkgs.nixlore.dev> <370450.rc1901462431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynetdicom: 2.1.1 -> 2.1.1-unstable-2024-12-22
+Date: Fri, 03 Jan 2025 05:03:00 +0000
+Message-ID: <370455.r2528552537@nixpkgs.nixlore.dev>
+In-Reply-To: <370455@nixpkgs.nixlore.dev>
+References: <370455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1901468017
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370455#pullrequestreview-2528552537
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-> @@ -64,17 +107,18 @@ buildGoModule rec {
->    ];
->  
->    postInstall = ''
-> -    tar --strip 1 --directory $out -xf $webapp \
-> -      mattermost/{client,i18n,fonts,templates,config}
+Approved.
 
-I've actually never generated this before but maybe it comes from here?
-
-https://github.com/mattermost/mattermost/blob/master/server/Makefile#L706
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

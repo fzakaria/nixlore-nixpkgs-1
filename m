@@ -1,18 +1,27 @@
-From: "ScharadaValcta" <ScharadaValcta@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: automatic-ripping-machine
-Date: Fri, 03 Jan 2025 21:15:44 +0000
-Message-ID: <370710.c2569827210@nixpkgs.nixlore.dev>
-In-Reply-To: <370710@nixpkgs.nixlore.dev>
-References: <370710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 24.07 -> 25.01
+Date: Fri, 03 Jan 2025 21:17:34 +0000
+Message-ID: <370713.rc1902173792@nixpkgs.nixlore.dev>
+In-Reply-To: <370713.rc1902169004@nixpkgs.nixlore.dev>
+References: <370713@nixpkgs.nixlore.dev> <370713.rc1902169004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370710#issuecomment-2569827210
-X-GitHub-Login: ScharadaValcta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713#discussion_r1902173792
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/automatic-ripping-machine/arm-dependencies/blob/3b7c1106a4e0cc8a3506c7cfd23e905b995a65e4/requirements.txt is a bit of a list. 
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -39,12 +41,28 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>  
+> -  meta = with lib; {
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  # `hx --version` outputs 25.1 instead of 25.01
+> +  preVersionCheck = ''
+> +    export version=${lib.replaceStrings [ "0" ] [ "" ] version}
 
-At least robobrowser and tinydownload don't appear to be in nixpkgs, so that'd be some extra work for those, too.
-Should i create for those other package requests ??
+It's definitely better, thanks for the suggestion.

@@ -1,23 +1,50 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piston-cli: 1.4.3 -> 1.5.0
-Date: Fri, 03 Jan 2025 22:35:33 +0000
-Message-ID: <370707.c2569897467@nixpkgs.nixlore.dev>
-In-Reply-To: <370707@nixpkgs.nixlore.dev>
-References: <370707@nixpkgs.nixlore.dev>
+Subject: sysdig: extend supported architecture list to support aarch64-linux
+Date: Fri, 03 Jan 2025 22:39:46 +0000
+Message-ID: <370737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370707#issuecomment-2569897467
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370737
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 370707`
-> ### `x86_64-linux`
-> ❌ 2 packages failed to build:
+## Describe the bug
 
-Unrelated, but I tried to run nixpkgs-review and for over an hour it did not finish. I have 16GB or ram and a Ryzen 2600X. My machine is not old or slow. Since when does nixpkgs-review take so much memory and so much time to use? It wasn't like this ~3 years ago when I first got into Nix.
+Upstream sysdig supports arm64/aarch64, in addition to x86_64.
+
+The list of platforms in the packaging should be updated accordingly.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Attempt to install sysdig on an aarch64-linux host.
+2. Observe this to fail.
+3. Reattempt with `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1`
+4. Observe this to succeed.
+
+## Metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.11.0-9-generic, Ubuntu, 24.10 (Oracular Oriole), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/p171b66grkl59wsxsf5v06q9kkllajxf-source`
+
+## Notify maintainers
+
+@raskin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370737

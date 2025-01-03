@@ -1,26 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vet: fix compilation on darwin
-Date: Fri, 03 Jan 2025 07:35:04 +0000
-Message-ID: <370510.rc1901531994@nixpkgs.nixlore.dev>
-In-Reply-To: <370510.patch.438f606c36b5@nixpkgs.nixlore.dev>
-References: <370510@nixpkgs.nixlore.dev> <370510.patch.438f606c36b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nipy: 0.6.0 -> 0.6.1
+Date: Fri, 03 Jan 2025 07:35:50 +0000
+Message-ID: <370454.c2568798973@nixpkgs.nixlore.dev>
+In-Reply-To: <370454@nixpkgs.nixlore.dev>
+References: <370454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370510#discussion_r1901531994
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370454#issuecomment-2568798973
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-vet/default.nix b/pkgs/development/tools/rust/cargo-vet/default.nix
-> @@ -19,7 +20,10 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoHash = "sha256-M8sZzgSEMIB6pPVaE+tC18MCbwYaYpHOnhrEvm9JTso=";
->  
-> -  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    Security
+## `nixpkgs-review` result
 
-```suggestion
-```
-This one should not be necessary anymore.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370454`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nipy
+- python312Packages.nipy.dist
+- python313Packages.nipy
+- python313Packages.nipy.dist

@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: 0.4.18 -> 0.6.10
-Date: Fri, 03 Jan 2025 02:50:02 +0000
-Message-ID: <370422.c2568631149@nixpkgs.nixlore.dev>
-In-Reply-To: <370422@nixpkgs.nixlore.dev>
-References: <370422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacsPackages.copilot: bump and fix
+Date: Fri, 03 Jan 2025 02:52:53 +0000
+Message-ID: <370235.merged.1735872773@nixpkgs.nixlore.dev>
+In-Reply-To: <370235@nixpkgs.nixlore.dev>
+References: <370235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370422#issuecomment-2568631149
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370235
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370422`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pay-respects
+Merged into master as 9883c610b51ce78d1ef1fd3feaa19b83ab1fdf09.

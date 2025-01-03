@@ -1,49 +1,82 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helix: 24.07 -> 25.01
-Date: Fri, 03 Jan 2025 20:39:26 +0000
-Message-ID: <370713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helix: 24.07 -> 25.01
+Date: Fri, 03 Jan 2025 20:39:27 +0000
+Message-ID: <370713.patch.e9f23698d056@nixpkgs.nixlore.dev>
+In-Reply-To: <370713@nixpkgs.nixlore.dev>
+References: <370713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713/commits/e9f23698d0562cd4dce6abd9d28fa70ad3550db6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/helix-editor/helix/blob/25.01/CHANGELOG.md
-
-cc @zowoq @yusdacra @danth
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/helix-editor/helix/compare/None...25.01
 ---
+ pkgs/by-name/he/helix/package.nix | 30 ++++++++++++++++++++++++------
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370713
-base-commit: 30c3d621f48176058cb10b589ff2541b8627f2d2
+diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+index 1a918acf6e31..549e1ca1b2ba 100644
+--- a/pkgs/by-name/he/helix/package.nix
++++ b/pkgs/by-name/he/helix/package.nix
+@@ -4,21 +4,23 @@
+   rustPlatform,
+   git,
+   installShellFiles,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "helix";
+-  version = "24.07";
++  version = "25.01";
+ 
+   # This release tarball includes source code for the tree-sitter grammars,
+   # which is not ordinarily part of the repository.
+   src = fetchzip {
+     url = "https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz";
+-    hash = "sha256-R8foMx7YJ01ZS75275xPQ52Ns2EB3OPop10F4nicmoA=";
++    hash = "sha256-HyDsHimDug+8vX0wfon4pK0DEYH5402CDinp3EZpaWs=";
+     stripRoot = false;
+   };
+ 
+-  cargoHash = "sha256-Y8zqdS8vl2koXmgFY0hZWWP1ZAO8JgwkoPTYPVpkWsA=";
++  cargoHash = "sha256-G3gJRI12JFk+A4DP65TOcD9jBJvNrb4aPr9V9uv4JP0=";
+ 
+   nativeBuildInputs = [
+     git
+@@ -39,12 +41,28 @@ rustPlatform.buildRustPackage rec {
+     cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
+   '';
+ 
+-  meta = with lib; {
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  # `hx --version` outputs 25.1 instead of 25.01
++  preVersionCheck = ''
++    export version=${lib.replaceStrings [ ".0" ] [ "." ] version}
++  '';
++  versionCheckProgram = "${placeholder "out"}/bin/hx";
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
+     description = "Post-modern modal text editor";
+     homepage = "https://helix-editor.com";
+-    license = licenses.mpl20;
++    changelog = "https://github.com/helix-editor/helix/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.mpl20;
+     mainProgram = "hx";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       danth
+       yusdacra
+       zowoq

@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mandown: 1.10.0 -> 1.10.1
-Date: Fri, 03 Jan 2025 13:57:57 +0000
-Message-ID: <370595.c2569259611@nixpkgs.nixlore.dev>
-In-Reply-To: <370595@nixpkgs.nixlore.dev>
-References: <370595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.guidance: fix build
+Date: Fri, 03 Jan 2025 13:58:57 +0000
+Message-ID: <370608.c2569260858@nixpkgs.nixlore.dev>
+In-Reply-To: <370608@nixpkgs.nixlore.dev>
+References: <370608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370595#issuecomment-2569259611
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370608#issuecomment-2569260858
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,52 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370595`
+Command: `nixpkgs-review pr 370608`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- comic-mandown
-- comic-mandown.dist
-- python312Packages.comicon
-- python312Packages.comicon.dist
-- python312Packages.mandown
-- python312Packages.mandown.dist
-- python313Packages.comicon
-- python313Packages.comicon.dist
-- python313Packages.mandown
-- python313Packages.mandown.dist
+- python312Packages.guidance
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.guidance
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- comic-mandown
-- comic-mandown.dist
-- python312Packages.comicon
-- python312Packages.comicon.dist
-- python312Packages.mandown
-- python312Packages.mandown.dist
-- python313Packages.comicon
-- python313Packages.comicon.dist
-- python313Packages.mandown
-- python313Packages.mandown.dist
+- python312Packages.guidance
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- comic-mandown
-- comic-mandown.dist
-- python312Packages.comicon
-- python312Packages.comicon.dist
-- python312Packages.mandown
-- python312Packages.mandown.dist
-- python313Packages.comicon
-- python313Packages.comicon.dist
-- python313Packages.mandown
-- python313Packages.mandown.dist
+- python312Packages.guidance

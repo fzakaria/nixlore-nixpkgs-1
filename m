@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Iain Majer" <iainvm@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] fwup: 1.11.0 -> 1.12.0
-Date: Fri, 03 Jan 2025 23:55:36 +0000
-Message-ID: <370755.patch.5d239ccac976@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] go-task: update shell completions
+Date: Fri, 03 Jan 2025 23:55:37 +0000
+Message-ID: <370755.patch.783d48a7233c@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/5d239ccac976f2862b2498d87989336a233fe38c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/783d48a7233c1f411bedbb8403daf2273697cd24
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fwup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/go-task/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
-index 1c68448b9729..1b434c71aea8 100644
---- a/pkgs/tools/misc/fwup/default.nix
-+++ b/pkgs/tools/misc/fwup/default.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/by-name/go/go-task/package.nix b/pkgs/by-name/go/go-task/package.nix
+index 3f605df660ee..46f1442502a9 100644
+--- a/pkgs/by-name/go/go-task/package.nix
++++ b/pkgs/by-name/go/go-task/package.nix
+@@ -37,14 +37,10 @@ buildGoModule rec {
+   postInstall = ''
+     ln -s $out/bin/task $out/bin/go-task
  
- stdenv.mkDerivation rec {
-   pname = "fwup";
--  version = "1.11.0";
-+  version = "1.12.0";
+-    installShellCompletion completion/{bash,fish,zsh}/*
+-
+-    substituteInPlace $out/share/bash-completion/completions/task.bash \
+-      --replace-fail 'complete -F _task task' 'complete -F _task task go-task'
+-    substituteInPlace $out/share/fish/vendor_completions.d/task.fish \
+-      --replace-fail 'complete -c $GO_TASK_PROGNAME' 'complete -c $GO_TASK_PROGNAME -c go-task'
+-    substituteInPlace $out/share/zsh/site-functions/_task \
+-      --replace-fail '#compdef task' '#compdef task go-task'
++    installShellCompletion --cmd task \
++      --bash <($out/bin/task --completion bash) \
++      --fish <($out/bin/task --completion fish) \
++      --zsh <($out/bin/task --completion zsh)
+   '';
  
-   src = fetchFromGitHub {
-     owner = "fhunleth";
-     repo = "fwup";
-     rev = "v${version}";
--    sha256 = "sha256-XdWEvIM+gNQVmNPwtcka+lZwmNIWpxAIMGBjY0b9QNM=";
-+    sha256 = "sha256-WYolvHAK7l1HJZuBXsPJ+X6uzWFHBlHELx4zvD/S934=";
-   };
- 
-   nativeBuildInputs = [
+   passthru = {

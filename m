@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/32] codeql: 2.19.4 -> 2.20.0
-Date: Fri, 03 Jan 2025 10:28:19 +0000
-Message-ID: <370551.patch.53d760beee14@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/32] fna3d: 24.12 -> 25.01
+Date: Fri, 03 Jan 2025 10:28:20 +0000
+Message-ID: <370551.patch.7417184aa10d@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/53d760beee14374095f682f983666652fd2ef715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/7417184aa10d4d5072c94fd54513eee3a315c3d1
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codeql/package.nix | 4 ++--
+ pkgs/by-name/fn/fna3d/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/codeql/package.nix b/pkgs/by-name/co/codeql/package.nix
-index 9c3eb34894f3..6a4208c1f72c 100644
---- a/pkgs/by-name/co/codeql/package.nix
-+++ b/pkgs/by-name/co/codeql/package.nix
-@@ -11,7 +11,7 @@
- 
+diff --git a/pkgs/by-name/fn/fna3d/package.nix b/pkgs/by-name/fn/fna3d/package.nix
+index 2655ca4eaeee..7b415cd053e0 100644
+--- a/pkgs/by-name/fn/fna3d/package.nix
++++ b/pkgs/by-name/fn/fna3d/package.nix
+@@ -7,14 +7,14 @@
+ }:
  stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.19.4";
-+  version = "2.20.0";
+   pname = "fna3d";
+-  version = "24.12";
++  version = "25.01";
  
-   dontConfigure = true;
-   dontBuild = true;
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    hash = "sha256-eRRZwtrTOWsebDm5uAj/ABFrlbov39e6Xeb+K7WAIG8=";
-+    hash = "sha256-c9O4rmAuCBuFeM8R2ha6wBCAnGwYRdapNpPhlSvgYjg=";
+   src = fetchFromGitHub {
+     owner = "FNA-XNA";
+     repo = "FNA3D";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-ieodMkzBDPq8WCTEyPMENFxoGwrknWV6qsVCZmi0TwQ=";
++    hash = "sha256-0BD3aFIg3miBhGr6YuWJyrRxWsNnPNIFNiZSzPalJ/c=";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [ SDL2 ];

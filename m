@@ -1,49 +1,43 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] wordpressPackages.plugins.wp-fail2ban: init at 5.3.2
-Date: Fri, 03 Jan 2025 13:48:44 +0000
-Message-ID: <370606.patch.e98ac0fde62d@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] vault-ssh-plus: 0.7.6 -> 0.7.7
+Date: Fri, 03 Jan 2025 13:48:45 +0000
+Message-ID: <370606.patch.291332a128ec@nixpkgs.nixlore.dev>
 In-Reply-To: <370606@nixpkgs.nixlore.dev>
 References: <370606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/e98ac0fde62d21293731f7c3481c8681418c4538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370606/commits/291332a128ec53d3669ca86c4035bb788e14a4cf
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e619721c9bd245b1817b073eab5c8a3250983ac0)
+(cherry picked from commit 6d6ede03a2aaabcde91b0cf0d9928edab7299e20)
 ---
- pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
- .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
- 2 files changed, 7 insertions(+)
+ pkgs/by-name/va/vault-ssh-plus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-index 0f376bcf2b90..cd50e5f2c9a3 100644
---- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-@@ -191,6 +191,12 @@
-     "sha256": "12r17xxwrnci5v18x71y44289z5dvvrj8xr3sfl1ipvlrvzggbfh",
-     "version": "3.0"
-   },
-+  "wp-fail2ban": {
-+    "path": "wp-fail2ban/tags/5.3.2",
-+    "rev": "3131194",
-+    "sha256": "1svp2a3xr6ajfhabz2n4rqcf9bzfr9dilc2n27ral9akc86lj1ii",
-+    "version": "5.3.2"
-+  },
-   "wp-fastest-cache": {
-     "path": "wp-fastest-cache/tags/1.3.2",
-     "rev": "3181365",
-diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-index f5db899e8bb2..8a83301bfdf9 100644
---- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-@@ -31,6 +31,7 @@
- , "wordpress-seo": "gpl3Only"
- , "worker": "gpl3Plus"
- , "wp-change-email-sender": "gpl2Plus"
-+, "wp-fail2ban": "gpl3Plus"
- , "wp-fastest-cache": "gpl2Plus"
- , "wp-gdpr-compliance": "gpl2Plus"
- , "wp-import-export-lite": "gpl3Plus"
+diff --git a/pkgs/by-name/va/vault-ssh-plus/package.nix b/pkgs/by-name/va/vault-ssh-plus/package.nix
+index 9034e1ec93af..56d8a92197f4 100644
+--- a/pkgs/by-name/va/vault-ssh-plus/package.nix
++++ b/pkgs/by-name/va/vault-ssh-plus/package.nix
+@@ -9,16 +9,16 @@
+ }:
+ buildGoModule rec {
+   pname = "vault-ssh-plus";
+-  version = "0.7.6";
++  version = "0.7.7";
+ 
+   src = fetchFromGitHub {
+     owner = "isometry";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-bP1edeJj3BXsXZJn7/71AVMEnHvMi8jB4eNc5cpfxyE=";
++    hash = "sha256-l2Gr4AxikPWbSGeZqmkZa1wTRXNZ0l6fTSAcjl+6P8s=";
+   };
+ 
+-  vendorHash = "sha256-Xfan2UykDkmndePiyaHpQ050McAreOq0VmDxAm+2K9A=";
++  vendorHash = "sha256-AYScvuhsK6GUzOhONBl1C89yvu85SntoW7CxCr7wWmo=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 

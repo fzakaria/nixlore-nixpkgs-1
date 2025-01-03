@@ -1,8 +1,8 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bsdgames: fix build
-Date: Fri, 03 Jan 2025 10:11:18 +0000
-Message-ID: <369352.closed.1735899078@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 10:11:28 +0000
+Message-ID: <369352.reopened.1735899088@nixpkgs.nixlore.dev>
 In-Reply-To: <369352@nixpkgs.nixlore.dev>
 References: <369352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

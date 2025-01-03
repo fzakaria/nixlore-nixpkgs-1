@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/swapspace: add installWrapper option
-Date: Fri, 03 Jan 2025 11:46:12 +0000
-Message-ID: <370529.merged.1735904772@nixpkgs.nixlore.dev>
-In-Reply-To: <370529@nixpkgs.nixlore.dev>
-References: <370529@nixpkgs.nixlore.dev>
+Subject: Re: error: expected a set but found a list
+Date: Fri, 03 Jan 2025 12:00:52 +0000
+Message-ID: <370426.c2569117973@nixpkgs.nixlore.dev>
+In-Reply-To: <370426@nixpkgs.nixlore.dev>
+References: <370426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370529
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370426#issuecomment-2569117973
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0d6c06397dae74150464848fe917013cc3c73e8b.
+I am not sure if you need that line, as its based on your use cases.
+Generally one uses nix-ld to run unpatched/prebuild binaries.
+As you are "just" grabbing steams pkgs on the shown code, you could also just run `steam-run <binary name>`, which then also provides a fhs-env.
+
+If a steam game wants additional libraries, that are not on the default environment, you want to add then with `programs.steam.extraLibraries`  (so something like that: https://github.com/Shawn8901/nixos-configuration/blob/c7125b1f30d081999b88be4eb66e8a67fec47085/modules/nixos/private/desktop.nix#L145 )

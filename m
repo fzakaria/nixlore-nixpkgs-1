@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: unbundle vendored libraries
-Date: Fri, 03 Jan 2025 15:51:46 +0000
-Message-ID: <370353.c2569449963@nixpkgs.nixlore.dev>
-In-Reply-To: <370353@nixpkgs.nixlore.dev>
-References: <370353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: fix missing strptime build error
+Date: Fri, 03 Jan 2025 15:53:14 +0000
+Message-ID: <370448.rc1901925084@nixpkgs.nixlore.dev>
+In-Reply-To: <370448.rc1901874258@nixpkgs.nixlore.dev>
+References: <370448@nixpkgs.nixlore.dev> <370448.rc1901874258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370353#issuecomment-2569449963
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370448#discussion_r1901925084
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are not going to set knownVulnerabilities as long as hydra is not building the package! Wezterm takes ages to compile (30+ minutes on my laptop) and that will make the experience miserable for everyone! If we would just build vulnerable packages I would not care that much but that idea was heavily desputes for reasons I totally do not agree with.
+> diff --git a/pkgs/by-name/gm/gmsh/package.nix b/pkgs/by-name/gm/gmsh/package.nix
+> @@ -2,6 +2,7 @@
+>    lib,
+>    stdenv,
+>    fetchurl,
+> +  fetchpatch,
 
-IMO I have my doubts that those CVEs are actually exploitable in wezterm. I need to double check for what zlib is used but the font rendering libraries are only parsing fonts set by the user and not untrusted user input, so the risk is acceptable IMO.
+Thx was left over from an earlier iteration when I'd originally written it with `fetchpatch` and then decided to add the patch file instead. Reverted back to the earlier `fetchpatch` version now.

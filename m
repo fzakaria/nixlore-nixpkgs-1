@@ -1,19 +1,27 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Immich upgrades might fail because of pgvectors indices
-Date: Fri, 03 Jan 2025 15:38:59 +0000
-Message-ID: <367967.c2569430051@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 16:43:34 +0000
+Message-ID: <367967.c2569521374@nixpkgs.nixlore.dev>
 In-Reply-To: <367967@nixpkgs.nixlore.dev>
 References: <367967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367967#issuecomment-2569430051
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367967#issuecomment-2569521374
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, I’m not completely sure whether this bug is more or less the issue of Immich or of NixOS.
+> * finally `SELECT pgvectors_upgrade();`
 
-Reporting this bug to Immich itself feels wrong to me as NixOS seems to deploy Immich in a "unsupported" way (the [Immich docs](https://immich.app/docs/install/requirements) make it clear that they see Docker Compose as a hard requirement, while NixOS runs Immich outside of Docker). I have searched for this bug on Immich’s issues at time of writing & have not found any, despite that this Immich version I deployed was not relatively new.
+That should be done by Immich regardless of the Docker setup: https://github.com/immich-app/immich/blob/v1.123.0/server/src/repositories/database.repository.ts#L104
 
-Also, neither Immich’s docs nor bug reports have given me the solution, but the documentation of a library/framework Immich uses itself. I cannot pinpoint it due to the lack of time, but I assume that given the lack of reports from users using Immich’s Docker image and the lack of instructions in the release notes from Immich, that the official Docker Compose deployment is managing the state of its database (plugins) correctly. And that this part is missing from the deployment in NixOS. So in case my assumption is right, IMO this is something which has to be fixed in NixOS as the Immich devs would probably just say "use the official Docker Compose, it’s fixed there".
+> To install Immich on NixOS 24.05, I "sideloaded" the NixOS module & the package from the unstable branch at that time.
+
+Maybe the Postgres version on 24.05 was too old.
+
+> I then upgraded my VM now to 24.11
+
+Or more likely, this upgrade changed the default Postgres version.
+Does someone know if Immich stores the version of Postgres used so we can run this upgrade if it changes?
+Does it make sense to always run `pgvectors_upgrade()` in `immich-pgvectors-setup.sql`?

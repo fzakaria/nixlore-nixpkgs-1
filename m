@@ -1,15 +1,36 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-msrv: 0.16.2 -> 0.17.1
-Date: Fri, 03 Jan 2025 13:01:08 +0000
-Message-ID: <369746.c2569189296@nixpkgs.nixlore.dev>
-In-Reply-To: <369746@nixpkgs.nixlore.dev>
-References: <369746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.oelint-parser: 5.1.0 -> 6.5.0, oelint-adv: 6.1.0 -> 6.6.6
+Date: Fri, 03 Jan 2025 13:04:08 +0000
+Message-ID: <369754.c2569192948@nixpkgs.nixlore.dev>
+In-Reply-To: <369754@nixpkgs.nixlore.dev>
+References: <369754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369746#issuecomment-2569189296
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369754#issuecomment-2569192948
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada I have applied the suggested changes. Please review it again.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369754`
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.oelint-parser
+- python312Packages.oelint-parser.dist
+- python313Packages.oelint-parser
+- python313Packages.oelint-parser.dist

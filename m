@@ -1,18 +1,15 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Fri, 03 Jan 2025 06:28:13 +0000
-Message-ID: <368739.c2568748065@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nifty8: 8.5.2 -> 8.5.4
+Date: Fri, 03 Jan 2025 07:15:21 +0000
+Message-ID: <368906.merged.1735888521@nixpkgs.nixlore.dev>
+In-Reply-To: <368906@nixpkgs.nixlore.dev>
+References: <368906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2568748065
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368906
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-sorry to reply so late
-it only shows the error as the partition is in read-only mode and cancels out the operation.
-I would like to send the screenshot but since its a live disk and it doesn't even allow me to save the operation in root
+Merged into master as 4138c1b330db6ac6f67abcc9988202e231b3ec54.

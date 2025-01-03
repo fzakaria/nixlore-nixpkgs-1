@@ -1,40 +1,34 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wesnoth: 1.18.2 -> 1.18.3
-Date: Fri, 03 Jan 2025 14:04:20 +0000
-Message-ID: <370612.patch.9863b117532a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "wesnoth: pin to boost183 to restore the build"
+Date: Fri, 03 Jan 2025 14:04:21 +0000
+Message-ID: <370612.patch.9c163546ee0f@nixpkgs.nixlore.dev>
 In-Reply-To: <370612@nixpkgs.nixlore.dev>
 References: <370612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370612/commits/9863b117532a91a26044d3d0eeec58473aa9f01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370612/commits/9c163546ee0f9fdbc52b88d34aed74d88de5be83
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/wesnoth/wesnoth/blob/1.18.3/changelog.md
-(cherry picked from commit 68e7b65bf3e0b348ab711e833d8712c6b4ad29f1)
----
- pkgs/games/wesnoth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No longer required with 1.18.3.
 
-diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
-index 5017216aecc4..92ac3e6b4c08 100644
---- a/pkgs/games/wesnoth/default.nix
-+++ b/pkgs/games/wesnoth/default.nix
-@@ -7,13 +7,13 @@
+This reverts commit e780bc8e5e3c25ee131dc99c92c119203c2886f7.
+---
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3dbd8ab633b6..cc85069f3b69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16918,8 +16918,6 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "wesnoth";
--  version = "1.18.2";
-+  version = "1.18.3";
- 
-   src = fetchFromGitHub {
-     rev = version;
-     owner = "wesnoth";
-     repo = "wesnoth";
--    hash = "sha256-nr+WUFzHeaPxCzwc+8JZRL86X8XEsnsGM1HXnNqOIF0=";
-+    hash = "sha256-Uk8omtXYZaneyBr4TASRtIKEyJLGwfKWu9vRQNVpdVA=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+   wesnoth = callPackage ../games/wesnoth {
+     inherit (darwin.apple_sdk.frameworks) Cocoa Foundation;
+-    # fails to build against latest boost
+-    boost = boost183;
+     # wesnoth requires lua built with c++, see https://github.com/wesnoth/wesnoth/pull/8234
+     lua = lua5_4.override {
+       postConfigure = ''

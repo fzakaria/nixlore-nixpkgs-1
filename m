@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-3ds: init at 0.1.3
-Date: Fri, 03 Jan 2025 14:53:40 +0000
-Message-ID: <367583.merged.1735916020@nixpkgs.nixlore.dev>
-In-Reply-To: <367583@nixpkgs.nixlore.dev>
-References: <367583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerstation: init at 0.4.2
+Date: Fri, 03 Jan 2025 15:35:28 +0000
+Message-ID: <367781.c2569417651@nixpkgs.nixlore.dev>
+In-Reply-To: <367781@nixpkgs.nixlore.dev>
+References: <367781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367583
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367781#issuecomment-2569417651
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cbcf3eb71f77f483c8e52d59959ddbb956468ac.
+PowerStation v0.4.2 should correctly build for ARM now

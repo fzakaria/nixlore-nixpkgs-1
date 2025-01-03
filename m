@@ -1,55 +1,26 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_openafs:_1.8.13_?= =?utf-8?q?=E2=86=92_1.8.13.1?=
-Date: Fri, 03 Jan 2025 07:33:16 +0000
-Message-ID: <370441.c2568796889@nixpkgs.nixlore.dev>
-In-Reply-To: <370441@nixpkgs.nixlore.dev>
-References: <370441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-vet: fix compilation on darwin
+Date: Fri, 03 Jan 2025 07:35:04 +0000
+Message-ID: <370510.rc1901531994@nixpkgs.nixlore.dev>
+In-Reply-To: <370510.patch.438f606c36b5@nixpkgs.nixlore.dev>
+References: <370510@nixpkgs.nixlore.dev> <370510.patch.438f606c36b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370441#issuecomment-2568796889
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370510#discussion_r1901531994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/tools/rust/cargo-vet/default.nix b/pkgs/development/tools/rust/cargo-vet/default.nix
+> @@ -19,7 +20,10 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoHash = "sha256-M8sZzgSEMIB6pPVaE+tC18MCbwYaYpHOnhrEvm9JTso=";
+>  
+> -  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    Security
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370441`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_10_hardened.openafs
-- linuxKernel.packages.linux_5_15_hardened.openafs
-- linuxKernel.packages.linux_5_4_hardened.openafs
-- linuxKernel.packages.linux_6_11_hardened.openafs
-- linuxKernel.packages.linux_6_12_hardened.openafs
-- linuxKernel.packages.linux_6_1_hardened.openafs
-- linuxKernel.packages.linux_6_6_hardened.openafs
-- linuxKernel.packages.linux_hardened.openafs
-
-  :white_check_mark: 19 packages built:
-
-- kstart
-- kstart.man
-- linuxKernel.packages.linux_5_10.openafs
-- linuxKernel.packages.linux_5_15.openafs
-- linuxKernel.packages.linux_5_4.openafs
-- linuxKernel.packages.linux_6_1.openafs
-- linuxKernel.packages.linux_6_11.openafs
-- linuxKernel.packages.linux_6_12.openafs
-- linuxKernel.packages.linux_6_6.openafs
-- linuxKernel.packages.linux_latest_libre.openafs
-- linuxKernel.packages.linux_libre.openafs
-- linuxKernel.packages.linux_lqx.openafs
-- linuxKernel.packages.linux_xanmod.openafs
-- linuxKernel.packages.linux_xanmod_latest.openafs (linuxKernel.packages.linux_xanmod_stable.openafs)
-- linuxKernel.packages.linux_zen.openafs
-- openafs
-- openafs.dev
-- openafs.doc
-- openafs.man
+```suggestion
+```
+This one should not be necessary anymore.

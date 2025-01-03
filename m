@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.triton: fix torch.compile
-Date: Fri, 03 Jan 2025 22:10:57 +0000
-Message-ID: <369495.rc1902204175@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 22:11:26 +0000
+Message-ID: <369495.rc1902204409@nixpkgs.nixlore.dev>
 In-Reply-To: <369495.rc1900438281@nixpkgs.nixlore.dev>
 References: <369495@nixpkgs.nixlore.dev> <369495.rc1900438281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369495#discussion_r1902204175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369495#discussion_r1902204409
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          'libs = subprocess.check_output(["/sbin/ldconfig", "-p"]).decode()' \
 > +          'libs = ""'
 
-Huh? I think the function in `driver.py` is used for detecting the real driver?
+Or, well, they probably reuse it for both purposes, the linkage and the dynamic loading...

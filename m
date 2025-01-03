@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_3.24.4_=E2=86=92_3.27.0?=
-Date: Fri, 03 Jan 2025 04:12:42 +0000
-Message-ID: <364874.closed.1735877562@nixpkgs.nixlore.dev>
-In-Reply-To: <364874@nixpkgs.nixlore.dev>
-References: <364874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadow-launcher: init at 9.9.10132
+Date: Fri, 03 Jan 2025 07:25:02 +0000
+Message-ID: <365034.c2568790440@nixpkgs.nixlore.dev>
+In-Reply-To: <365034@nixpkgs.nixlore.dev>
+References: <365034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365034#issuecomment-2568790440
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5039

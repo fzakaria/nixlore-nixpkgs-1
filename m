@@ -1,19 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python: Remove test & runtime dependencies from build time closure tracking issue
-Date: Fri, 03 Jan 2025 05:05:41 +0000
-Message-ID: <272178.c2568698612@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jan 2025 23:00:03 +0000
+Message-ID: <272178.c2569913756@nixpkgs.nixlore.dev>
 In-Reply-To: <272178@nixpkgs.nixlore.dev>
 References: <272178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272178#issuecomment-2568698612
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272178#issuecomment-2569913756
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone interested in tackling this going forward:
-I don't believe in the incremental approach I tried here any more. Both for technical and social reasons.
+> This effort is fundamentally incompatible with what nixpkgs is doing.
 
-See https://pyproject-nix.github.io/pyproject.nix/build.html for my take on Pythonic Nix builders that fixes the problems described in this issue and many more.
-This effort is fundamentally incompatible with what nixpkgs is doing.
+With what the current `python3Packages` are doing, as such nixpkgs is not incompatible with selective late-binding.
+
+I think one approach to probe (I'll try when I can) is putting together a pyproject-nix-style package set under a completely different name (meaning like `python3PackagesNG`) denying any compatibility expectations concerning the existing `python3Packages`

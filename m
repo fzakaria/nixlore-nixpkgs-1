@@ -1,46 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dicom-numpy: fix build
-Date: Fri, 03 Jan 2025 01:57:17 +0000
-Message-ID: <370449.patch.8ab64aad563f@nixpkgs.nixlore.dev>
-In-Reply-To: <370449@nixpkgs.nixlore.dev>
-References: <370449@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gmsh
+Date: Fri, 03 Jan 2025 01:57:54 +0000
+Message-ID: <370244.c2568602579@nixpkgs.nixlore.dev>
+In-Reply-To: <370244@nixpkgs.nixlore.dev>
+References: <370244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370449/commits/8ab64aad563f68b7f9c2a53831d884176b207d82
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370244#issuecomment-2568602579
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/dicom-numpy/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+@pingponghero12 Name checks out. Great detective work!
 
-diff --git a/pkgs/development/python-modules/dicom-numpy/default.nix b/pkgs/development/python-modules/dicom-numpy/default.nix
-index aeb867e0a019..c532a7dfea5b 100644
---- a/pkgs/development/python-modules/dicom-numpy/default.nix
-+++ b/pkgs/development/python-modules/dicom-numpy/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pythonOlder,
-   pytestCheckHook,
-+  setuptools,
-   numpy,
-   pydicom,
- }:
-@@ -22,6 +23,15 @@ buildPythonPackage rec {
-     hash = "sha256-pgmREQlstr0GY2ThIWt4hbcSWmaNWgkr2gO4PSgGHqE=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace dicom_numpy/zip_archive.py \
-+      --replace-fail "pydicom.read_file" "pydicom.dcmread"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     numpy
-     pydicom
+It seems the latest tag (`4.13.1`) which Nixpkgs is using was published 1 month before that patch was produced and there has not been a release since `4.13.1`. I was able to successfully build it with that commit added to the patches list, and have added a PR which adds this to fix the build.
+
+Thanks again

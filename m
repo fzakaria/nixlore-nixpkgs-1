@@ -1,62 +1,50 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] licenses: mark faircode licenses as faircode
-Date: Fri, 03 Jan 2025 18:06:19 +0000
-Message-ID: <370685.patch.e4fecc318b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] licenses: add confluent community license
+Date: Fri, 03 Jan 2025 18:06:20 +0000
+Message-ID: <370685.patch.b31a9261f23d@nixpkgs.nixlore.dev>
 In-Reply-To: <370685@nixpkgs.nixlore.dev>
 References: <370685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685/commits/e4fecc318b37c61951901d76b46be2c78943b47d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685/commits/b31a9261f23d0173b493c3a3e888cafbb281fe9d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ lib/licenses.nix                          | 7 +++++++
+ pkgs/by-name/co/confluent-cli/package.nix | 2 +-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 1e81e5717571..44eca35b919b 100644
+index 44eca35b919b..82eb44784c8c 100644
 --- a/lib/licenses.nix
 +++ b/lib/licenses.nix
-@@ -258,6 +258,7 @@ lib.mapAttrs mkLicense ({
-     fullName = "Business Source License 1.1";
-     free = false;
-     redistributable = true;
-+    faircode = true;
+@@ -445,6 +445,13 @@ lib.mapAttrs mkLicense ({
+     faircode = true;
    };
  
-   caossl = {
-@@ -441,6 +442,7 @@ lib.mapAttrs mkLicense ({
-     fullName = "Commons Clause License";
-     url = "https://commonsclause.com/";
-     free = false;
++  confluent-community = {
++    fullName = "Confluent Community License";
++    url = "https://www.confluent.io/confluent-community-license";
++    free = false;
 +    faircode = true;
-   };
- 
++  };
++
    cpl10 = {
-@@ -494,6 +496,7 @@ lib.mapAttrs mkLicense ({
-     spdxId = "Elastic-2.0";
-     fullName = "Elastic License 2.0";
-     free = false;
-+    faircode = true;
-   };
- 
-   epl10 = {
-@@ -1187,6 +1190,7 @@ lib.mapAttrs mkLicense ({
-     fullName = "Server Side Public License";
-     url = "https://www.mongodb.com/licensing/server-side-public-license";
-     free = false;
-+    faircode = true;
-     # NOTE Debatable.
-     # The license a slightly modified AGPL but still considered unfree by the
-     # OSI for what seem like political reasons
-@@ -1210,6 +1214,7 @@ lib.mapAttrs mkLicense ({
-     fullName = "Sustainable Use License";
-     url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
-     free = false;
-+    faircode = true;
-     redistributable = false; # only free to redistribute "for non-commercial purposes"
-   };
- 
+     spdxId = "CPL-1.0";
+     fullName = "Common Public License 1.0";
+diff --git a/pkgs/by-name/co/confluent-cli/package.nix b/pkgs/by-name/co/confluent-cli/package.nix
+index 9358210fb256..a41d7a12cc37 100644
+--- a/pkgs/by-name/co/confluent-cli/package.nix
++++ b/pkgs/by-name/co/confluent-cli/package.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     description = "Confluent CLI";
+     homepage = "https://docs.confluent.io/confluent-cli/current/overview.html";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
++    license = licenses.confluent-community;
+     maintainers = with maintainers; [
+       rguevara84
+       autophagy

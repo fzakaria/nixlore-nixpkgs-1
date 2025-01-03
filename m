@@ -1,15 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timg: 1.6.0 -> 1.6.1
-Date: Fri, 03 Jan 2025 10:10:30 +0000
-Message-ID: <370321.c2568984797@nixpkgs.nixlore.dev>
-In-Reply-To: <370321@nixpkgs.nixlore.dev>
-References: <370321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Add myself as maintainer to a bunch of packages
+Date: Fri, 03 Jan 2025 10:16:15 +0000
+Message-ID: <370535.c2568992272@nixpkgs.nixlore.dev>
+In-Reply-To: <370535@nixpkgs.nixlore.dev>
+References: <370535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370321#issuecomment-2568984797
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370535#issuecomment-2568992272
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea what is up with the ['tag' CI failure](https://github.com/NixOS/nixpkgs/actions/runs/12586762328/job/35081521659?pr=370321), but it looks somewhat unrelated to the PR and more hinting at some CI configuration issue.
+```
+Some new/changed Nix files are not properly formatted
+Please format them using the Nixpkgs-specific `nixfmt` by going to the Nixpkgs root directory, running `nix-shell`, then:
+nixfmt 'pkgs/applications/version-management/git-absorb/default.nix' 'pkgs/applications/version-management/git-annex-metadata-gui/default.nix' 'pkgs/applications/version-management/git-fame/default.nix' 'pkgs/applications/version-management/git-gone/default.nix' 'pkgs/applications/version-management/git-quickfix/default.nix' 'pkgs/by-name/bl/blesh/package.nix' 'pkgs/by-name/no/nom/package.nix' 'pkgs/by-name/ri/rip2/package.nix' 'pkgs/development/tools/rust/cargo-c/default.nix' 'pkgs/development/tools/rust/cargo-pgrx/default.nix'
+```

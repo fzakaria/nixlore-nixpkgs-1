@@ -1,42 +1,57 @@
-From: "Sirius902" <10891979+Sirius902@users.noreply.github.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/32] kotlin: refactor to use finalAttrs
-Date: Fri, 03 Jan 2025 10:28:29 +0000
-Message-ID: <370551.patch.4909d74216e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/32] python3Packages.nifty8: 8.5.2 -> 8.5.4
+Date: Fri, 03 Jan 2025 10:28:30 +0000
+Message-ID: <370551.patch.8c98f9da9ef7@nixpkgs.nixlore.dev>
 In-Reply-To: <370551@nixpkgs.nixlore.dev>
 References: <370551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/4909d74216e14f21f706d9ebf5a638327766a2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370551/commits/8c98f9da9ef797694c6dc1cc800c9a34c7e048dc
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/kotlin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nifty8/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index 32d75157dd7c..329e1a731e5a 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, unzip }:
+diff --git a/pkgs/development/python-modules/nifty8/default.nix b/pkgs/development/python-modules/nifty8/default.nix
+index 70e9140123db..9e816b01b7fb 100644
+--- a/pkgs/development/python-modules/nifty8/default.nix
++++ b/pkgs/development/python-modules/nifty8/default.nix
+@@ -27,15 +27,15 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "kotlin";
-   version = "2.1.0";
+ buildPythonPackage rec {
+   pname = "nifty8";
+-  version = "8.5.2";
++  version = "8.5.4";
+   pyproject = true;
  
-   src = fetchurl {
--    url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
-+    url = "https://github.com/JetBrains/kotlin/releases/download/v${finalAttrs.version}/kotlin-compiler-${finalAttrs.version}.zip";
-     sha256 = "sha256-tmmNVyitj57c3QFhfWOAcxkdigMTnMU4o5G043Wa0pc=";
+   src = fetchFromGitLab {
+     domain = "gitlab.mpcdf.mpg.de";
+     owner = "ift";
+     repo = "nifty";
+-    rev = "v${version}";
+-    hash = "sha256-EWsJX+iqKOhQXEWlQfYUiPYqyfOfrwLtbI+DVn7vCQI=";
++    tag = "v${version}";
++    hash = "sha256-Q42ZhQ/T8JmkG75BexevbvVKQqfDmMG6+oTYR0Ze718=";
    };
  
-@@ -40,4 +40,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ SubhrajyotiSen ];
-     platforms = lib.platforms.all;
+   build-system = [ setuptools ];
+@@ -76,7 +76,15 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://gitlab.mpcdf.mpg.de/ift/nifty";
++    changelog = "https://gitlab.mpcdf.mpg.de/ift/nifty/-/blob/${src.tag}/ChangeLog.md";
+     description = "Bayesian Imaging library for high-dimensional posteriors";
++    longDescription = ''
++      NIFTy, "Numerical Information Field Theory", is a Bayesian imaging library.
++      It is designed to infer the million to billion dimensional posterior
++      distribution in the image space from noisy input data.  At the core of
++      NIFTy lies a set of powerful Gaussian Process (GP) models and accurate
++      Variational Inference (VI) algorithms.
++    '';
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ parras ];
    };
--}
-+})

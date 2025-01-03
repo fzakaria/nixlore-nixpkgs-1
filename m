@@ -1,54 +1,55 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow multiple instances of restic prometheus exporter
-Date: Fri, 03 Jan 2025 11:06:24 +0000
-Message-ID: <370557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] `lib.dropEnd`
+Date: Fri, 03 Jan 2025 11:09:31 +0000
+Message-ID: <370558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370557
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370558
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+- Test `drop`
+- Add `dropEnd`
 
-One can use restic to backup to multiple repositories because `services.restic.backups` is of type `attrsOf ...`.
+Naming borrowed from Haskell
+- `base`: [`dropWhileEnd`]
+- `extra`, `mono-traversable`, ...: [`dropEnd`]
 
-But then, one can only create a single instance of the restic prometheus exporter because `services.prometheus.exporters.restic` is of type `submodule`. This means we can only add prometheus metric to only repository.
+[`dropEnd`]: https://hackage.haskell.org/package/mono-traversable-1.0.21.0/docs/Data-Sequences.html#v:dropEnd
+[`dropWhileEnd`]: https://hackage.haskell.org/package/base-4.21.0.0/docs/Data-List.html#v:dropWhileEnd
 
-I'd like to be able to monitor every instance of restic backup.
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Define two or more restic backup instances.
-2. There's no way to have a prometheus exporter for each.
-
-## Expected behavior
-
-It should be possible to have as many instances of prometheus exporters as there are restic backup jobs.
-
-## Additional context
-
-We must support creating multiple instances of the exporter, instead of for example making the repository field a `listOf` option, because the upstream package wants it that way https://github.com/ngosang/restic-exporter/issues/26
-
-I intend to create a PR for this myself.
-
-## Notify maintainers
-
-@MinerSebas @Maroka-chan 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370557
+GitHub: https://github.com/NixOS/nixpkgs/pull/370558
+base-commit: dbbc4b1b28a9d2d2043fbf23aefbb86a6b06a25a

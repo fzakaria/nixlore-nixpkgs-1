@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmsquic: init at 2.4.7
-Date: Fri, 03 Jan 2025 19:52:07 +0000
-Message-ID: <370390.c2569739352@nixpkgs.nixlore.dev>
-In-Reply-To: <370390@nixpkgs.nixlore.dev>
-References: <370390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: build webapp from source
+Date: Fri, 03 Jan 2025 19:53:13 +0000
+Message-ID: <370450.rc1902115539@nixpkgs.nixlore.dev>
+In-Reply-To: <370450.patch.99947385e7c2@nixpkgs.nixlore.dev>
+References: <370450@nixpkgs.nixlore.dev> <370450.patch.99947385e7c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390#issuecomment-2569739352
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902115539
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please run nixfmt again, it looks like the formatting broke.
+> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+> @@ -32,14 +34,54 @@ buildGoModule rec {
+> [...]
+> +  webapp = buildNpmPackage rec {
+> +    pname = "mattermost-webapp";
+> +    inherit version src;
+> +
+> +    sourceRoot = "${src.name}/webapp";
+> +
+> +    # Fix build dependency conflicts
+> +    patchedPackageJSON = runCommand "package.json" { } ''
+
+Do we need this if we use the npm-lockfile-fix suggestion?

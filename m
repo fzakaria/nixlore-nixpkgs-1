@@ -1,39 +1,100 @@
-From: "Jeremy Kolb" <kjeremy@gmail.com>
+From: "Davis Schirmer" <git@djds.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] vmware-guest: Don't use lib directly for maintainers
-Date: Fri, 03 Jan 2025 23:55:21 +0000
-Message-ID: <370755.patch.7d4abac4b50f@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Remove with lib from minimal profile; group config
+Date: Fri, 03 Jan 2025 23:55:22 +0000
+Message-ID: <370755.patch.26e66c536c5b@nixpkgs.nixlore.dev>
 In-Reply-To: <370755@nixpkgs.nixlore.dev>
 References: <370755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/7d4abac4b50fa60e8239365965723d418b16a63b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370755/commits/26e66c536c5b223c8489c24af19245f7a3b8aa1b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/vmware-guest.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/profiles/minimal.nix | 68 ++++++++++++++++--------------
+ 1 file changed, 37 insertions(+), 31 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-index 5b9f309f153a..74dc7d4156a8 100644
---- a/nixos/modules/virtualisation/vmware-guest.nix
-+++ b/nixos/modules/virtualisation/vmware-guest.nix
-@@ -8,6 +8,7 @@ let
-   inherit (lib)
-     getExe'
-     literalExpression
-+    maintainers
-     mkEnableOption
-     mkIf
-     mkOption
-@@ -25,7 +26,7 @@ in
-   ];
+diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
+index 4ca2b8cc207f..f4b0ea0668a6 100644
+--- a/nixos/modules/profiles/minimal.nix
++++ b/nixos/modules/profiles/minimal.nix
+@@ -1,40 +1,46 @@
+ # This module defines a small NixOS configuration.  It does not
+ # contain any graphical stuff.
  
-   meta = {
--    maintainers = [ lib.maintainers.kjeremy ];
-+    maintainers = [ maintainers.kjeremy ];
-   };
+-{ config, lib, ... }:
+-
+-with lib;
+-
+ {
+-  documentation.enable = mkDefault false;
+-
+-  documentation.doc.enable = mkDefault false;
+-
+-  documentation.info.enable = mkDefault false;
+-
+-  documentation.man.enable = mkDefault false;
+-
+-  documentation.nixos.enable = mkDefault false;
+-
+-  # Perl is a default package.
+-  environment.defaultPackages = mkDefault [ ];
+-
+-  environment.stub-ld.enable = mkDefault false;
+-
+-  # The lessopen package pulls in Perl.
+-  programs.less.lessopen = mkDefault null;
++  lib,
++  ...
++}:
++let
++  inherit (lib) mkDefault;
++in
++{
++  documentation = {
++    enable = mkDefault false;
++    doc.enable = mkDefault false;
++    info.enable = mkDefault false;
++    man.enable = mkDefault false;
++    nixos.enable = mkDefault false;
++  };
++
++  environment = {
++    # Perl is a default package.
++    defaultPackages = mkDefault [ ];
++    stub-ld.enable = mkDefault false;
++  };
++
++  programs = {
++    # The lessopen package pulls in Perl.
++    less.lessopen = mkDefault null;
++    command-not-found.enable = mkDefault false;
++  };
  
-   options.virtualisation.vmware.guest = {
+   # This pulls in nixos-containers which depends on Perl.
+   boot.enableContainers = mkDefault false;
+ 
+-  programs.command-not-found.enable = mkDefault false;
+-
+-  services.logrotate.enable = mkDefault false;
+-
+-  services.udisks2.enable = mkDefault false;
+-
+-  xdg.autostart.enable = mkDefault false;
+-  xdg.icons.enable = mkDefault false;
+-  xdg.mime.enable = mkDefault false;
+-  xdg.sounds.enable = mkDefault false;
++  services = {
++    logrotate.enable = mkDefault false;
++    udisks2.enable = mkDefault false;
++  };
++
++  xdg = {
++    autostart.enable = mkDefault false;
++    icons.enable = mkDefault false;
++    mime.enable = mkDefault false;
++    sounds.enable = mkDefault false;
++  };
+ }

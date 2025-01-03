@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elf2uf2-rs: 2.0.0 -> 2.1.1
-Date: Fri, 03 Jan 2025 19:16:12 +0000
-Message-ID: <368805.c2569699692@nixpkgs.nixlore.dev>
-In-Reply-To: <368805@nixpkgs.nixlore.dev>
-References: <368805@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.llvm.libc
+Date: Fri, 03 Jan 2025 19:32:29 +0000
+Message-ID: <368672.closed.1735932749@nixpkgs.nixlore.dev>
+In-Reply-To: <368672@nixpkgs.nixlore.dev>
+References: <368672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368805#issuecomment-2569699692
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build elf2uf2-rs
+Closed.

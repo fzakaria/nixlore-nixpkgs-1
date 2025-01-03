@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace darwin.apple_sdk_11_0.stdenv with stdenv on darwin
-Date: Fri, 03 Jan 2025 18:56:41 +0000
-Message-ID: <370661.rc1902075641@nixpkgs.nixlore.dev>
-In-Reply-To: <370661.rc1902056409@nixpkgs.nixlore.dev>
-References: <370661@nixpkgs.nixlore.dev> <370661.rc1902056409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: clean up remnants of overrideLibcxx
+Date: Fri, 03 Jan 2025 18:57:15 +0000
+Message-ID: <370673.c2569679103@nixpkgs.nixlore.dev>
+In-Reply-To: <370673@nixpkgs.nixlore.dev>
+References: <370673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370661#discussion_r1902075641
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370673#issuecomment-2569679103
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-> @@ -27,7 +26,6 @@ makeScopeWithSplicing' {
->      inherit (self) callPackage;
->      noExtraAttrs = set: lib.attrsets.removeAttrs set [ "extend" "override" "overrideScope" "overrideDerivation" ];
->    in (noExtraAttrs qt6) // {
-> -  inherit stdenv;
+The reason for using `overrideLibcxx` with Swift is due to its support for C++ interoperability. The way the derivation is currently written, it requires using an older Clang release instead of the one in the stdenv. What happens when Swift is linked against libc++15 while the library you’re importing is linked against libc++19? I wouldn’t expect it to work.
 
-I've reverted this change, since I'm not sure how to properly add a warning here...
+I would like to try to remove that limitation (re: Swift and Clang), but that’s just wishful thinking right now.

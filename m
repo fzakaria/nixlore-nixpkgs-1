@@ -1,33 +1,54 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: build webapp from source
-Date: Fri, 03 Jan 2025 04:52:16 +0000
-Message-ID: <370450.rc1901465222@nixpkgs.nixlore.dev>
-In-Reply-To: <370450.rc1901462431@nixpkgs.nixlore.dev>
-References: <370450@nixpkgs.nixlore.dev> <370450.rc1901462431@nixpkgs.nixlore.dev>
+Subject: `jemalloc` (`jemallocator`) C toolchain / compilation issues
+Date: Fri, 03 Jan 2025 04:58:08 +0000
+Message-ID: <370494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1901465222
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370494
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-> @@ -64,17 +107,18 @@ buildGoModule rec {
->    ];
->  
->    postInstall = ''
-> -    tar --strip 1 --directory $out -xf $webapp \
-> -      mattermost/{client,i18n,fonts,templates,config}
+## Describe the bug
 
-Try `nix-build -A nixosTests.mattermost`:
+It seems like [Rust `tikv-jemalloc-sys` crate fails on compilation of vendored C `jemalloc` code](https://github.com/tikv/jemallocator/issues/108),
+but only on NixOS, only with newer C toolchains and only when optimizations are NOT enabled.
 
-```
-immutable # [   22.406253] systemd[1]: mattermost.service: Scheduled restart job, restart counter is at 1.
-immutable # [   22.410582] systemd[1]: Starting Mattermost chat service...
-immutable # [   22.450395] mattermost-pre-start[923]: jq: error: Could not open file /nix/store/wz95pscg85lwj7mlyd350lqx5f3r8srq-mattermost-9.11.6/config/config.json: No such file or directory
-immutable # [   22.452419] mattermost-pre-start[923]: jq: error (at /nix/store/5av55n1nkcn56zk8jc2kf4dxh1n4gvr7-mattermost-config.json:0): object ({"PluginSet...) and null (null) cannot be multiplied
-immutable # [   22.455838] systemd[1]: mattermost.service: Control process exited, code=exited, status=2/INVALIDARGUMENT
-immutable # [   22.457054] systemd[1]: mattermost.service: Failed with result 'exit-code'.
-immutable # [   22.461767] systemd[1]: Failed to start Mattermost chat service.
-```
+The developers investigating it point out to [odd behavior of the toolchains](https://github.com/tikv/jemallocator/issues/108#issuecomment-2550338214) suggesting some misconfiguration/misbehavior. I have been experiencing it with clang, some other user with gcc, but both of us are on NixOS, and problem doesn't repro on other distros as far as we can tell. (**Edit**: it does repro on other distros if Nix toolchain is used e.g. from a nix develop shell).
+
+## Steps To Reproduce
+
+Compile a Rust project using `tikv-jemalloc` crate in debug mode on NixOS.
+
+## Expected behavior
+
+It should compile.
+
+## Screenshots
+
+NA
+
+## Additional context
+
+NA
+
+## Metadata
+
+NA
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370494

@@ -1,20 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel_{5,6,7}: use new apple sdk pattern
-Date: Fri, 03 Jan 2025 21:14:12 +0000
-Message-ID: <370672.c2569825776@nixpkgs.nixlore.dev>
-In-Reply-To: <370672@nixpkgs.nixlore.dev>
-References: <370672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.17.5 -> 2.17.7
+Date: Fri, 03 Jan 2025 21:14:24 +0000
+Message-ID: <370652.c2569825965@nixpkgs.nixlore.dev>
+In-Reply-To: <370652@nixpkgs.nixlore.dev>
+References: <370652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370672#issuecomment-2569825776
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370652#issuecomment-2569825965
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the last two commits, affected packages have been failing since long:
+## `nixpkgs-review` result
 
-https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.keras.aarch64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.jaxopt.aarch64-darwin
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'll stop trying to fix more packages on Darwin, it's like pulling in an infinite number of irrelevant package patches. There's no rebuild on Linux anyway.
+Command: `nixpkgs-review pr 370652`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.audiobookshelf
+
+  :white_check_mark: 1 package built:
+
+- audiobookshelf

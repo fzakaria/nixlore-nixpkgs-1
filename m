@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/55] python313Packages.plugwise: 1.6.4 -> 1.6.4
-Date: Fri, 03 Jan 2025 14:30:14 +0000
-Message-ID: <370625.patch.e9eadd94c8c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/55] python313Packages.pyblu: 1.0.4 -> 2.0.0
+Date: Fri, 03 Jan 2025 14:30:15 +0000
+Message-ID: <370625.patch.0fa08fd41860@nixpkgs.nixlore.dev>
 In-Reply-To: <370625@nixpkgs.nixlore.dev>
 References: <370625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/e9eadd94c8c8cd6863ea9b4d8edf9cc433383727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370625/commits/0fa08fd41860b257905aaa4ad32d89636a2a74dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/plugwise/python-plugwise/releases/tag/v1.6.4
+https://github.com/LouisChrist/pyblu/releases/tag/v2.0.0
 ---
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
+ pkgs/development/python-modules/pyblu/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 172415230716..9254d9e17962 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/pyblu/default.nix b/pkgs/development/python-modules/pyblu/default.nix
+index 1fd0acec7288..583618944f91 100644
+--- a/pkgs/development/python-modules/pyblu/default.nix
++++ b/pkgs/development/python-modules/pyblu/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "plugwise";
--  version = "1.6.3";
-+  version = "1.6.4";
+   pname = "pyblu";
+-  version = "1.0.4";
++  version = "2.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "plugwise";
-     repo = "python-plugwise";
+   src = fetchFromGitHub {
+     owner = "LouisChrist";
+     repo = "pyblu";
      tag = "v${version}";
--    hash = "sha256-REWU3ngf93HUVDnyiErML41E+nPoqphfhBKmAYvV2+U=";
-+    hash = "sha256-mzMa+i+DESgOo67SIUBofeY+KoEWdFCcNac7oqEZFgU=";
+-    hash = "sha256-BDuptBC72XG+q/5MlbPMjYDIhWKg4gfEo2pLOflwQaM=";
++    hash = "sha256-Y/9mPaOgynQock8nakjQHCs9VUs7w7EysYsGsDOM87Y=";
    };
  
-   postPatch = ''
+   pythonRelaxDeps = [ "aiohttp" ];

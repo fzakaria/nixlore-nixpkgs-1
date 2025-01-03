@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.oelint-parser: 5.1.0 -> 6.5.0, oelint-adv: 6.1.0 -> 6.6.6
-Date: Fri, 03 Jan 2025 10:23:43 +0000
-Message-ID: <369754.c2569001958@nixpkgs.nixlore.dev>
-In-Reply-To: <369754@nixpkgs.nixlore.dev>
-References: <369754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robotframework-tidy: 4.14.0 -> 4.15.0
+Date: Fri, 03 Jan 2025 10:26:06 +0000
+Message-ID: <369775.c2569005273@nixpkgs.nixlore.dev>
+In-Reply-To: <369775@nixpkgs.nixlore.dev>
+References: <369775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369754#issuecomment-2569001958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369775#issuecomment-2569005273
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 369754`
+Command: `nixpkgs-review pr 369775`
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.oelint-parser
-- python312Packages.oelint-parser.dist
-- python313Packages.oelint-parser
-- python313Packages.oelint-parser.dist
+- robotframework-tidy
+- robotframework-tidy.dist

@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: stop depending on gnome-settings-daemon at runtime
-Date: Wed, 01 Jan 2025 20:10:55 +0000
-Message-ID: <347739.rc1900454904@nixpkgs.nixlore.dev>
-In-Reply-To: <347739.rc1795977363@nixpkgs.nixlore.dev>
-References: <347739@nixpkgs.nixlore.dev> <347739.rc1795977363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
+Date: Fri, 03 Jan 2025 15:45:49 +0000
+Message-ID: <347781.r2529306440@nixpkgs.nixlore.dev>
+In-Reply-To: <347781@nixpkgs.nixlore.dev>
+References: <347781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347739#discussion_r1900454904
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#pullrequestreview-2529306440
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-> @@ -36,8 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (runCommand "gnome-settings-daemon-${gnome-settings-daemon.version}-gsettings-schemas" {} ''
-> +      mkdir -p $out/share
-> +      cp -r ${gnome-settings-daemon}/share/gsettings-schemas/ $out/share/
-> +    '')
-> +  ];
-> +
-> +  mesonFlags = [
-> +    # only useful on Gnome which uses xdg-desktop-portal-gnome
+Approved.
 
-Then we will be back where we started (before https://github.com/NixOS/nixpkgs/pull/345979) – conflicting packages when multiple DEs are installed.
+Reviewed-by: justDeeevin <justDeeevin@users.noreply.github.com>

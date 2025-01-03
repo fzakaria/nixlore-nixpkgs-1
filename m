@@ -1,26 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.44.3 -> 1.44.4
-Date: Fri, 03 Jan 2025 08:09:46 +0000
-Message-ID: <369992.c2568828649@nixpkgs.nixlore.dev>
-In-Reply-To: <369992@nixpkgs.nixlore.dev>
-References: <369992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lhapdf: update/fix meta, update pdf_sets
+Date: Fri, 03 Jan 2025 09:47:57 +0000
+Message-ID: <369896.merged.1735897677@nixpkgs.nixlore.dev>
+In-Reply-To: <369896@nixpkgs.nixlore.dev>
+References: <369896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369992#issuecomment-2568828649
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369896
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369992`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- broot
+Merged into master as b4e1c1f013a24039b6a9e9e80655e3bab96c90a5.

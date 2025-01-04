@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velero: 1.15.0 -> 1.15.1
-Date: Sat, 04 Jan 2025 13:49:35 +0000
-Message-ID: <368534.merged.1735998575@nixpkgs.nixlore.dev>
-In-Reply-To: <368534@nixpkgs.nixlore.dev>
-References: <368534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubecm: 0.32.0 -> 0.32.1
+Date: Sat, 04 Jan 2025 13:50:03 +0000
+Message-ID: <368533.r2530745543@nixpkgs.nixlore.dev>
+In-Reply-To: <368533@nixpkgs.nixlore.dev>
+References: <368533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368533#pullrequestreview-2530745543
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5de30af259528aaf25474db66dbdedccb70aceba.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

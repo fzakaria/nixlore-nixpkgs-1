@@ -1,47 +1,47 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "fumnanya" <fmowete@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsperf: add musl fix
-Date: Sat, 04 Jan 2025 15:56:03 +0000
-Message-ID: <370881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsperf: add musl fix (#370881)
+Date: Sat, 04 Jan 2025 15:56:04 +0000
+Message-ID: <370881.patch.df13bea6f478@nixpkgs.nixlore.dev>
+In-Reply-To: <370881@nixpkgs.nixlore.dev>
+References: <370881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370881/commits/df13bea6f478c1c8e4be79c46415522ac761691b
 X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #370498.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dn/dnsperf/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370881
-base-commit: 79db1dc70a9ef1bf5e284b57fca44b4440be81cd
+diff --git a/pkgs/by-name/dn/dnsperf/package.nix b/pkgs/by-name/dn/dnsperf/package.nix
+index d93cc772420e..6c6abd4db0b7 100644
+--- a/pkgs/by-name/dn/dnsperf/package.nix
++++ b/pkgs/by-name/dn/dnsperf/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   autoreconfHook,
+   fetchFromGitHub,
++  fetchpatch,
+   ldns,
+   libck,
+   nghttp2,
+@@ -33,6 +34,16 @@ stdenv.mkDerivation rec {
+     openssl
+   ];
+ 
++  patches = lib.optionals stdenv.hostPlatform.isMusl [
++    # dnsperf doesn't have support for musl (https://github.com/DNS-OARC/dnsperf/issues/265)
++    # and strerror_r returns int on non-glibc: https://github.com/NixOS/nixpkgs/issues/370498
++    # TODO: remove if better non-glibc detection is ever upstreamed
++    (fetchpatch {
++      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/5bd92b8f86a0bf15dddf8fa180adf14344d6cc15/testing/dnsperf/musl-perf_strerror_r.patch";
++      hash = "sha256-yTJHXkti/xSklmVfAV45lEsOiHy7oL1phImNTNtcPkM=";
++    })
++  ];
++
+   doCheck = true;
+ 
+   meta = with lib; {

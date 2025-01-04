@@ -1,15 +1,17 @@
-From: "jennydaman" <jennydaman@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_appflowy_0.7.1_=E2=86=92_0.7.9?=
-Date: Sat, 04 Jan 2025 18:41:15 +0000
-Message-ID: <370928.c2571379749@nixpkgs.nixlore.dev>
-In-Reply-To: <370928@nixpkgs.nixlore.dev>
-References: <370928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piston-cli: 1.4.3 -> 1.5.0, tweak, fetchFromGitHub, versionCheckHook
+Date: Sat, 04 Jan 2025 18:43:21 +0000
+Message-ID: <370904.c2571380203@nixpkgs.nixlore.dev>
+In-Reply-To: <370904@nixpkgs.nixlore.dev>
+References: <370904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370928#issuecomment-2571379749
-X-GitHub-Login: jennydaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370904#issuecomment-2571380203
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/351509
+Builds but does not run. After running the binary, it should prompt your for a language, then code to run.
+
+EDIT: at least that was the case on 1.4.3. Let me try installing it the non-nix way and see what happens.

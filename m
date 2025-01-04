@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.ariadne: 0.23.0 -> 0.24
 Date: Sat, 04 Jan 2025 01:37:15 +0000
-Message-ID: <368287.c2569992235@nixpkgs.nixlore.dev>
+Message-ID: <368287.closed.1735954635@nixpkgs.nixlore.dev>
 In-Reply-To: <368287@nixpkgs.nixlore.dev>
 References: <368287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368287#issuecomment-2569992235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368287
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict, please open a new PR.
+Closed without merging.

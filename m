@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starpls: 0.1.20 -> 0.1.21
-Date: Sat, 04 Jan 2025 14:41:22 +0000
-Message-ID: <369895.merged.1736001682@nixpkgs.nixlore.dev>
-In-Reply-To: <369895@nixpkgs.nixlore.dev>
-References: <369895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 8.36.1 -> 8.36.3
+Date: Sat, 04 Jan 2025 14:41:47 +0000
+Message-ID: <369886.r2530751311@nixpkgs.nixlore.dev>
+In-Reply-To: <369886@nixpkgs.nixlore.dev>
+References: <369886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369886#pullrequestreview-2530751311
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6f512cbafb8dd2dfab170997bdc3265b1d116c4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

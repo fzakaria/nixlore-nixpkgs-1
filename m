@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stanc: 2.35.0 -> 2.36.0
-Date: Fri, 03 Jan 2025 21:38:12 +0000
-Message-ID: <363952.merged.1735940292@nixpkgs.nixlore.dev>
-In-Reply-To: <363952@nixpkgs.nixlore.dev>
-References: <363952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 4.1.0 -> 4.2.0
+Date: Sat, 04 Jan 2025 09:49:35 +0000
+Message-ID: <364052.merged.1735984175@nixpkgs.nixlore.dev>
+In-Reply-To: <364052@nixpkgs.nixlore.dev>
+References: <364052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363952
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364052
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5d27a33b9fbbd8e8dd46236a637c30856effc4b.
+Merged into master as 1720332faf133b20c49e3695f4bb78ab06c570e4.

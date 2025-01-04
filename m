@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 3.2.0 -> 3.2.1
-Date: Sat, 04 Jan 2025 09:42:58 +0000
-Message-ID: <370800.merged.1735983778@nixpkgs.nixlore.dev>
-In-Reply-To: <370800@nixpkgs.nixlore.dev>
-References: <370800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlboiler: 4.17.1 -> 4.18.0
+Date: Sat, 04 Jan 2025 09:43:10 +0000
+Message-ID: <370788.c2571008977@nixpkgs.nixlore.dev>
+In-Reply-To: <370788@nixpkgs.nixlore.dev>
+References: <370788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370800
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370788#issuecomment-2571008977
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be325b3a29d0c551495efe1d267bf48f42dc4554.
+@NixOS/nixpkgs-merge-bot merge

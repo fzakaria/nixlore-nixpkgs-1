@@ -1,35 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-firewall-tool: fix cross-compilation
-Date: Sat, 04 Jan 2025 14:53:48 +0000
-Message-ID: <370712.c2571325352@nixpkgs.nixlore.dev>
-In-Reply-To: <370712@nixpkgs.nixlore.dev>
-References: <370712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-dl: 2.9.2 -> 2.9.3
+Date: Sat, 04 Jan 2025 14:54:00 +0000
+Message-ID: <370852.r2530752683@nixpkgs.nixlore.dev>
+In-Reply-To: <370852@nixpkgs.nixlore.dev>
+References: <370852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370712#issuecomment-2571325352
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370852#pullrequestreview-2530752683
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 370712`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 6 packages built:
-
-- nixos-firewall-tool
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

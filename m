@@ -1,65 +1,100 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] build-support: add new hooks
-Date: Sat, 04 Jan 2025 15:03:24 +0000
-Message-ID: <370869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] build-support: add `addBinToPathHook` hook
+Date: Sat, 04 Jan 2025 15:03:25 +0000
+Message-ID: <370869.patch.87521c59b636@nixpkgs.nixlore.dev>
+In-Reply-To: <370869@nixpkgs.nixlore.dev>
+References: <370869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869/commits/87521c59b636ae9073c58bd549b4cdc334a3dc28
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello everyone,
-
-During the holidays, I spent some time packaging Python packages and noticed that some of them require a valid and mutable home directory to build or function properly.
-
-Currently, the default behavior of the Nix stdenv is to set the `HOME` environment variable to `/homeless-shelter`, a read-only directory. While this approach is consistent, it can cause issues for packages that expect a writable home directory.
-
-After performing a treewide search in `nixpkgs`, I found approximately 500 instances where `export HOME` is used (`rg -c "export HOME" | wc -l`) and 300 where `export PATH` is used (`rg -c "export PATH" | wc -l`). These repetitive patterns inspired me to propose a solution adhering to the DRY principle.
-
-I created custom hooks, `tmpdirAsHomeHook`, which sets up a mutable home directory automatically when added to `nativeBuildInputs` or another appropriate place. Additionally, `addBinToPath`, which modifies the `PATH` environment variable to include `bin/` if available.
-
-I’d appreciate your feedback on this approach and have a few questions:
-
-1. Do you think this would be a valuable addition to `nixpkgs`?
-2. Regarding naming, I’m considering renaming `tmpdirAsHomeHook` to `mutableHomeDirHook` for better clarity. What do you think?
-3. In the hooks, I use the line `addEnvHooks "$targetOffset" addBinToPath`. I’m not entirely confident about the best way to implement this. Could you provide some guidance?
-
-Thanks for taking the time to review this. I look forward to hearing your thoughts and suggestions!
-
-Best regards
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/redirects.json                                |  3 +++
+ doc/stdenv/stdenv.chapter.md                      | 14 ++++++++++++++
+ pkgs/build-support/setup-hooks/add-bin-to-path.sh | 15 +++++++++++++++
+ pkgs/top-level/all-packages.nix                   |  7 +++++++
+ 4 files changed, 39 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/add-bin-to-path.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370869
-base-commit: f83ce36690091b6945fafc2114f986872d22a192
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 4fada4e6cf2f..5bf6394e422b 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -827,6 +827,9 @@
+   "set-source-date-epoch-to-latest.sh": [
+     "index.html#set-source-date-epoch-to-latest.sh"
+   ],
++  "add-bin-to-path.sh": [
++    "index.html#add-bin-to-path.sh"
++  ],
+   "bintools-wrapper": [
+     "index.html#bintools-wrapper"
+   ],
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 853b56f3c510..bc32c7ec404f 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -1375,6 +1375,20 @@ This hook only runs when compiling for Linux.
+ 
+ This sets `SOURCE_DATE_EPOCH` to the modification time of the most recent file.
+ 
++### `add-bin-to-path.sh` {#add-bin-to-path.sh}
++
++This setup hook checks if the `bin/` directory exists in the `$out` output path
++and, if so, adds it to the `PATH` environment variable. This ensures that
++executables located in `$out/bin` are accessible.
++
++This hook is particularly useful during testing, as it allows packages to locate their executables without requiring manual modifications to the `PATH`.
++
++**Note**: This hook is specifically designed for the `$out/bin` directory only
++and does not handle and support other paths like `$sourceRoot/bin`. It may not
++work as intended in cases with multiple outputs or when binaries are located in
++directories like `sbin/`. These caveats should be considered when using this
++hook, as they might introduce unexpected behavior in some specific cases.
++
+ ### Bintools Wrapper and hook {#bintools-wrapper}
+ 
+ The Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous purposes. These are GNU Binutils when targeting Linux, and a mix of cctools and GNU binutils for Darwin. \[The “Bintools” name is supposed to be a compromise between “Binutils” and “cctools” not denoting any specific implementation.\] Specifically, the underlying bintools package, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper. Packages typically depend on CC Wrapper, which in turn (at run time) depends on the Bintools Wrapper.
+diff --git a/pkgs/build-support/setup-hooks/add-bin-to-path.sh b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+new file mode 100644
+index 000000000000..308c2706fd05
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+@@ -0,0 +1,15 @@
++# shellcheck shell=bash
++# This setup hook add $out/bin to the PATH environment variable.
++
++export PATH
++
++addBinToPath () {
++    # shellcheck disable=SC2154
++    if [ -d "$out/bin" ]; then
++        PATH="$out/bin:$PATH"
++        export PATH
++    fi
++}
++
++# shellcheck disable=SC2154
++addEnvHooks "$targetOffset" addBinToPath
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4c00c5bcb56..8e2bd6b78370 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -163,6 +163,13 @@ with pkgs;
+ 
+   __flattenIncludeHackHook = callPackage ../build-support/setup-hooks/flatten-include-hack { };
+ 
++  addBinToPathHook = callPackage (
++    { makeSetupHook }:
++    makeSetupHook {
++      name = "add-bin-to-path-hook";
++    } ../build-support/setup-hooks/add-bin-to-path.sh
++  ) { };
++
+   autoreconfHook = callPackage (
+     { makeSetupHook, autoconf, automake, gettext, libtool }:
+     makeSetupHook {

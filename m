@@ -1,27 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
-Date: Sat, 04 Jan 2025 00:04:29 +0000
-Message-ID: <370184.rc1902244643@nixpkgs.nixlore.dev>
-In-Reply-To: <370184.patch.d7d59e137cdd@nixpkgs.nixlore.dev>
-References: <370184@nixpkgs.nixlore.dev> <370184.patch.d7d59e137cdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
+Date: Sat, 04 Jan 2025 00:06:20 +0000
+Message-ID: <370444.c2569950304@nixpkgs.nixlore.dev>
+In-Reply-To: <370444@nixpkgs.nixlore.dev>
+References: <370444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#discussion_r1902244643
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#issuecomment-2569950304
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/breakpointHook/package.nix b/pkgs/by-name/br/breakpointHook/package.nix
-> @@ -1,6 +1,38 @@
-> [...]
->    name = "breakpoint-hook";
->    meta.broken = !stdenv.buildPlatform.isLinux;
-> +  substitutions = {
-> +    attach = "${attach}/bin/attach";
-> +    # The default interactive shell in case $debugShell is not set in the derivation.
-> +    # Can be overridden to zsh or fish, etc.
-> +    # This shell is also used to load the env variables before the $debugShell is started.
-> +    bashInteractive = "${bashInteractive}/bin/bash";
+> How this compares to sops-nix?
 
-lib.getExe
+This enhances sops-nix, It is more of an upstream evolution of [agenix-rekey](https://github.com/oddlama/agenix-rekey).
+
+The gist is: This supports declaring how to generate the secrets you store in sops-nix in nixpkgs in the service module.
+
+I will add a declaration to a service soon, so it is easier to understand :)

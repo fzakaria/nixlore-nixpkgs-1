@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unbound: fix cross-compilation
-Date: Sat, 04 Jan 2025 12:39:18 +0000
-Message-ID: <370087.merged.1735994358@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 12:46:07 +0000
+Message-ID: <370087.c2571278456@nixpkgs.nixlore.dev>
 In-Reply-To: <370087@nixpkgs.nixlore.dev>
 References: <370087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370087
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370087#issuecomment-2571278456
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8f36e39dcd9ac6f76c9ca5a9856401fd322d464.
+This was merged into staging some time ago: https://github.com/NixOS/nixpkgs/pull/364656

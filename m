@@ -1,21 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SyntaxualSugar" <SyntaxualSugar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.google-api-core: 2.20.0 -> 2.24.0
-Date: Sat, 04 Jan 2025 22:26:36 +0000
-Message-ID: <370975.rc1903161431@nixpkgs.nixlore.dev>
-In-Reply-To: <370975.patch.cf655a5c29fd@nixpkgs.nixlore.dev>
-References: <370975@nixpkgs.nixlore.dev> <370975.patch.cf655a5c29fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stl-thumb: init at 0.5.0
+Date: Sat, 04 Jan 2025 22:26:39 +0000
+Message-ID: <370942.c2571427421@nixpkgs.nixlore.dev>
+In-Reply-To: <370942@nixpkgs.nixlore.dev>
+References: <370942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370975#discussion_r1903161431
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942#issuecomment-2571427421
+X-GitHub-Login: SyntaxualSugar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-api-core/default.nix b/pkgs/development/python-modules/google-api-core/default.nix
-> @@ -28,12 +28,12 @@ buildPythonPackage rec {
->      owner = "googleapis";
->      repo = "python-api-core";
->      rev = "v${version}";
+> 1. For consistency with other packages, consider running `nix-shell -p nixpkgs-hammering --run "nixpkgs-hammer stl-thumb"` in the root Nixpkgs directory, and make the edits the program tells you to.
+> 
+>     2. Please review the [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) and squash your commits appropriately. There should be two commits total:
+>        
+>        1. `maintainers: add SyntaxualSugar`
+>        2. `stl-thumb: init at 0.5.0`
 
-Looks like that this way not picked-up by the tree-wide change to `tag`.
+Thank you for all of the feedback! I will clean up the changes and come back with a new pull request.

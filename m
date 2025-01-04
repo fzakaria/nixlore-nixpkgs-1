@@ -1,24 +1,100 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uosis" <uosis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-forecast: 0.1.0 -> 0.2.0
-Date: Sat, 04 Jan 2025 07:13:48 +0000
-Message-ID: <370794.c2570458134@nixpkgs.nixlore.dev>
-In-Reply-To: <370794@nixpkgs.nixlore.dev>
-References: <370794@nixpkgs.nixlore.dev>
+Subject: Build failure: harlequin
+Date: Sat, 04 Jan 2025 07:14:49 +0000
+Message-ID: <370797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370794#issuecomment-2570458134
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370797
+X-GitHub-Login: uosis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## Steps To Reproduce
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-370794-to-release-24.11 origin/release-24.11
-cd .worktree/backport-370794-to-release-24.11
-git switch --create backport-370794-to-release-24.11
-git cherry-pick -x 3c989f13bbd086d5f2310b62a2d0a91333027592 af240f2fd5a2b0aa2398da4618b1515ff46d4ab6 5d3993b95de59a146cd406bf8d58a60d6eac3c07
+Steps to reproduce the behavior:
+
+1. build *harlequin*
+
+## Build log
+
+Build Log
 ```
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Using versionCheckHook
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/59fzfh0k0vqg9bqz2xpywcqdcn19k4k0-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/unit_tests/test_s3_tree.py
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built harlequin-1.25.2-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/harlequin-1.25.2...OK
+Repacking wheel as ./harlequin-1.25.2-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for harlequin-1.25.2-py3-none-any.whl
+  - numpy<2.0.0,>=1.26.0 not satisfied by version 2.2.0
+```
+## Additional context
+
+Looks like numpy needs to be pinned: https://github.com/tconbeer/harlequin/blob/main/pyproject.toml#L48-L51
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.69, NixOS, 25.05 (Warbler), 25.05.20250102.6df2492`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/etc/nixos/inputs/nixpkgs`
+
+## Notify maintainers
+
+@pcboy
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370797

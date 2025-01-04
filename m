@@ -1,15 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.taichi: init at 1.7.2
-Date: Sat, 04 Jan 2025 01:57:33 +0000
-Message-ID: <367617.closed.1735955853@nixpkgs.nixlore.dev>
-In-Reply-To: <367617@nixpkgs.nixlore.dev>
-References: <367617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: fix opening
+Date: Sat, 04 Jan 2025 03:15:54 +0000
+Message-ID: <367605.merged.1735960554@nixpkgs.nixlore.dev>
+In-Reply-To: <367605@nixpkgs.nixlore.dev>
+References: <367605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367617
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367605
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f2fe8798d211e29e8aa68004e735784b568b8c0b.

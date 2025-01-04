@@ -1,32 +1,47 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ci/request-reviews: use generic wording instead of "code owner"
-Date: Sat, 04 Jan 2025 13:51:51 +0000
-Message-ID: <370857.patch.ffb0ace1e759@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] workflows/eval: make "requesting maintainer reviews" separate step
+Date: Sat, 04 Jan 2025 13:51:52 +0000
+Message-ID: <370857.patch.2e6119462e51@nixpkgs.nixlore.dev>
 In-Reply-To: <370857@nixpkgs.nixlore.dev>
 References: <370857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370857/commits/ffb0ace1e759bd2b3ff6a6a6680b3cc1c52cd517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370857/commits/2e6119462e512932cc563e085cb9c4e59156eefd
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now re-used for both code owners and maintainers.
+Odd to have this in the "Tagging pull request" step, which is only about
+labels otherwise.
 ---
- ci/request-reviews/process-reviewers.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .github/workflows/eval.yml | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/ci/request-reviews/process-reviewers.sh b/ci/request-reviews/process-reviewers.sh
-index de969c5c9e4f..4ca5b8ace7aa 100755
---- a/ci/request-reviews/process-reviewers.sh
-+++ b/ci/request-reviews/process-reviewers.sh
-@@ -42,7 +42,7 @@ gh api \
- # And we don't want to rerequest reviews from people who already reviewed
- while read -r user; do
-     if [[ -v users[${user,,}] ]]; then
--        log "User $user is a code owner but has already left a review, ignoring"
-+        log "User $user is a potential reviewer, but has already left a review, ignoring"
-         unset 'users[${user,,}]'
-     fi
- done < "$tmp/already-reviewed-by"
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 2e99bb17b8bb..3c24ec77ae2f 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -254,7 +254,7 @@ jobs:
+       - name: Build the requestReviews derivation
+         run: nix-build base/ci -A requestReviews
+ 
+-      - name: Tagging pull request
++      - name: Labelling pull request
+         run: |
+           # Get all currently set rebuild labels
+           gh api \
+@@ -283,6 +283,13 @@ jobs:
+               -f "labels[]=$toAdd"
+           done < <(comm -13 before after)
+ 
++        env:
++          GH_TOKEN: ${{ github.token }}
++          REPOSITORY: ${{ github.repository }}
++          NUMBER: ${{ github.event.number }}
++
++      - name: Requesting maintainer reviews
++        run: |
+           # maintainers.json contains GitHub IDs. Look up handles to request reviews from.
+           # There appears to be no API to request reviews based on GitHub IDs
+           jq -r 'keys[]' comparison/maintainers.json \

@@ -1,47 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-theme-user: init at 1.12.1
-Date: Sat, 04 Jan 2025 06:35:09 +0000
-Message-ID: <364145.c2570300881@nixpkgs.nixlore.dev>
-In-Reply-To: <364145@nixpkgs.nixlore.dev>
-References: <364145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
+Date: Sat, 04 Jan 2025 07:42:25 +0000
+Message-ID: <364167.c2570566160@nixpkgs.nixlore.dev>
+In-Reply-To: <364167@nixpkgs.nixlore.dev>
+References: <364167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364145#issuecomment-2570300881
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#issuecomment-2570566160
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364145`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nezha-theme-user
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nezha-theme-user
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nezha-theme-user
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nezha-theme-user
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5043

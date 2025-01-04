@@ -1,62 +1,54 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Arne Keller" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] unbound: fetch source from GitHub
-Date: Sat, 04 Jan 2025 18:19:31 +0000
-Message-ID: <370926.patch.49f36465ae5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] unbound: support dynlib module (#333301)
+Date: Sat, 04 Jan 2025 18:19:32 +0000
+Message-ID: <370926.patch.fab2289e1180@nixpkgs.nixlore.dev>
 In-Reply-To: <370926@nixpkgs.nixlore.dev>
 References: <370926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370926/commits/49f36465ae5e41b46d0084a8a6e88bf695ccfb5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370926/commits/fab2289e118025e14a84f0886e107309f75f8822
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid a xz-style supply chain attack.
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit c011c36c003c801a21d60d884128c87710a00c02)
+(cherry picked from commit eafaee722ece971b77011e8ea85a07ecf957efdc)
 ---
- pkgs/by-name/un/unbound/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/un/unbound/package.nix | 4 ++++
+ pkgs/top-level/all-packages.nix     | 1 +
+ 2 files changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index 083fd738cc28..eac74c88fc93 100644
+index eac74c88fc93..a6afe5399be4 100644
 --- a/pkgs/by-name/un/unbound/package.nix
 +++ b/pkgs/by-name/un/unbound/package.nix
-@@ -1,9 +1,10 @@
- { stdenv
- , lib
--, fetchurl
-+, fetchFromGitHub
- , openssl
- , nettle
- , expat
-+, flex
- , libevent
- , libsodium
- , protobufc
-@@ -52,9 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
-   version = "1.22.0";
- 
--  src = fetchurl {
--    url = "https://nlnetlabs.nl/downloads/unbound/unbound-${finalAttrs.version}.tar.gz";
--    hash = "sha256-xd0b3vXVaFss7bdJFY3RUsUtRPZVKaNKwVzYjUsbPUM=";
-+  src = fetchFromGitHub {
-+    owner = "NLnetLabs";
-+    repo = "unbound";
-+    rev = "refs/tags/release-${finalAttrs.version}";
-+    hash = "sha256-CFsd8tdFL+JbxmDZoWdStvWcs9azSaLtMG8Ih5oXE/A=";
-   };
- 
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
-@@ -62,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs =
-     lib.optionals withMakeWrapper [ makeWrapper ]
-     ++ lib.optionals withDNSTAP [ protobufc ]
--    ++ [ pkg-config ]
-+    ++ [ pkg-config flex ]
-     ++ lib.optionals withPythonModule [ swig ];
- 
-   buildInputs = [ openssl nettle expat libevent ]
+@@ -41,6 +41,8 @@
+ # enable support for python plugins in unbound: note this is distinct from pyunbound
+ # see https://unbound.docs.nlnetlabs.nl/en/latest/developer/python-modules.html
+ , withPythonModule ? false
++# enable support for .so plugins
++, withDynlibModule ? false
+ , withLto ? !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isMinGW
+ , withMakeWrapper ? !stdenv.hostPlatform.isMinGW
+ , libnghttp2
+@@ -91,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-systemd"
+   ] ++ lib.optionals withPythonModule [
+     "--with-pythonmodule"
++  ] ++ lib.optionals withDynlibModule [
++    "--with-dynlibmodule"
+   ] ++ lib.optionals withDoH [
+     "--with-libnghttp2=${libnghttp2.dev}"
+   ] ++ lib.optionals withECS [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b98fc495e3ad..abd33cd89fbb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5714,6 +5714,7 @@ with pkgs;
+   unbound-full = unbound.override {
+     python = python3;
+     withSystemd = true;
++    withDynlibModule = true;
+     withPythonModule = true;
+     withDoH = true;
+     withECS = true;

@@ -1,27 +1,19 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stl-thumb: init at 0.5.0
-Date: Sat, 04 Jan 2025 21:48:58 +0000
-Message-ID: <370942.rc1903157823@nixpkgs.nixlore.dev>
-In-Reply-To: <370942.patch.257eef70a245@nixpkgs.nixlore.dev>
-References: <370942@nixpkgs.nixlore.dev> <370942.patch.257eef70a245@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 21:49:04 +0000
+Message-ID: <370942.r2530794993@nixpkgs.nixlore.dev>
+In-Reply-To: <370942@nixpkgs.nixlore.dev>
+References: <370942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942#discussion_r1903157823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942#pullrequestreview-2530794993
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stl-thumb/package.nix b/pkgs/by-name/st/stl-thumb/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    platforms = platforms.linux;
-> +    maintainers = with lib.maintainers; [ SyntaxualSugar ];
-> +  };
-> +  buildInputs = with pkgs; [
-> +    fontconfig
-> +    libX11
-> +  ];
-> +  propagatedBuildInputs = [
+1. For consistency with other packages, consider running `nix-shell -p nixpkgs-hammering --run "nixpkgs-hammer stl-thumb"` in the root Nixpkgs directory, and make the edits the program tells you to.
 
-Why are we propagating these?
+2. Please review the [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) and squash your commits appropriately. There should be two commits total:
+    1. `maintainers: add SyntaxualSugar`
+    2. `stl-thumb: init at 0.5.0`

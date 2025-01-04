@@ -1,17 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] suyu: init at 0.0.4
-Date: Sat, 04 Jan 2025 11:30:32 +0000
-Message-ID: <368117.c2571261081@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 11:31:50 +0000
+Message-ID: <368117.c2571261355@nixpkgs.nixlore.dev>
 In-Reply-To: <368117@nixpkgs.nixlore.dev>
 References: <368117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368117#issuecomment-2571261081
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368117#issuecomment-2571261355
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Possible it is but I don't think it fits the purpose of the stable branch. I did a overlay that exposes unstable as `pkgs.unstable` and stopped worrying about this tho.
+## `nixpkgs-review` result
 
-Yes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368117`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- suyu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- suyu

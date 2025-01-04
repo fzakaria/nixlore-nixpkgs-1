@@ -1,67 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/40] pre-commit: replace `git` with `gitMinimal`
-Date: Sat, 04 Jan 2025 16:35:05 +0000
-Message-ID: <370895.patch.fcff431ba53a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/40] stellar-core: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 16:35:06 +0000
+Message-ID: <370895.patch.d3826bcd89eb@nixpkgs.nixlore.dev>
 In-Reply-To: <370895@nixpkgs.nixlore.dev>
 References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/fcff431ba53a2aec882993bfc95a96fd926b6fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/d3826bcd89eb68be63e288b6dfae192353b4cab4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pre-commit/package.nix | 5 ++---
- pkgs/by-name/pr/pre-commit/tests.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/st/stellar-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index d071d53f7218..334ab8816faf 100644
---- a/pkgs/by-name/pr/pre-commit/package.nix
-+++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -6,13 +6,12 @@
-   cargo,
-   coursier,
-   dotnet-sdk,
+diff --git a/pkgs/by-name/st/stellar-core/package.nix b/pkgs/by-name/st/stellar-core/package.nix
+index 930efaa35dc6..a92100844a10 100644
+--- a/pkgs/by-name/st/stellar-core/package.nix
++++ b/pkgs/by-name/st/stellar-core/package.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   fetchpatch,
+   flex,
 -  git,
 +  gitMinimal,
-   glibcLocales,
-   go,
-   nodejs,
-   perl,
-   cabal-install,
--  testers,
-   pre-commit,
- }:
- 
-@@ -50,7 +49,7 @@ buildPythonApplication rec {
-     cargo
-     coursier
-     dotnet-sdk
+   lib,
+   libtool,
+   libunwind,
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     automake
+     autoconf
 -    git
 +    gitMinimal
-     glibcLocales
-     go
-     libiconv # For rust tests on Darwin
-diff --git a/pkgs/by-name/pr/pre-commit/tests.nix b/pkgs/by-name/pr/pre-commit/tests.nix
-index a1b40bc2d8cc..2c9de8cbfc6f 100644
---- a/pkgs/by-name/pr/pre-commit/tests.nix
-+++ b/pkgs/by-name/pr/pre-commit/tests.nix
-@@ -1,5 +1,5 @@
- {
--  git,
-+  gitMinimal,
-   pre-commit,
-   runCommand,
-   testers,
-@@ -9,7 +9,7 @@
-     runCommand "check-meta-hooks"
-       {
-         nativeBuildInputs = [
--          git
-+          gitMinimal
-           pre-commit
-         ];
-       }
+     libtool
+     pkg-config
+     ripgrep

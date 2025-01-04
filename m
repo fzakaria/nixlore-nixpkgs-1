@@ -1,45 +1,47 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] unbound: bison is required when cross-compiling
-Date: Sat, 04 Jan 2025 18:19:33 +0000
-Message-ID: <370926.patch.057f17db15dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.pyunbound: fix build
+Date: Sat, 04 Jan 2025 18:19:34 +0000
+Message-ID: <370926.patch.251d6a3f84e6@nixpkgs.nixlore.dev>
 In-Reply-To: <370926@nixpkgs.nixlore.dev>
 References: <370926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370926/commits/057f17db15ddcc3304c517e92b9527aadfbbaba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370926/commits/251d6a3f84e69eaf2a5b8796757f0da7672bdb2d
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e40f855105b0c458eeef2d64db6d21ae7fc2ccf)
----
- pkgs/by-name/un/unbound/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+This was broken by c011c36c003c801a21d60d884128c87710a00c02.
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index a6afe5399be4..963ed960da37 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -64,10 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
+(cherry picked from commit 9518d1f831bb38de42b6a16bbf5fb525645a6f23)
+---
+ pkgs/development/python-modules/pyunbound/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyunbound/default.nix b/pkgs/development/python-modules/pyunbound/default.nix
+index a8378b5ad22b..0878c20a2c24 100644
+--- a/pkgs/development/python-modules/pyunbound/default.nix
++++ b/pkgs/development/python-modules/pyunbound/default.nix
+@@ -5,6 +5,8 @@
+   openssl,
+   expat,
+   libevent,
++  bison,
++  flex,
+   swig,
+   python,
+   stdenv,
+@@ -17,7 +19,11 @@ buildPythonPackage rec {
  
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+   patches = unbound.patches or null;
  
--  nativeBuildInputs =
--    lib.optionals withMakeWrapper [ makeWrapper ]
-+  nativeBuildInputs = [ bison flex pkg-config ]
-+    ++ lib.optionals withMakeWrapper [ makeWrapper ]
-     ++ lib.optionals withDNSTAP [ protobufc ]
--    ++ [ pkg-config flex ]
-     ++ lib.optionals withPythonModule [ swig ];
+-  nativeBuildInputs = [ swig ];
++  nativeBuildInputs = [
++    bison
++    flex
++    swig
++  ];
  
-   buildInputs = [ openssl nettle expat libevent ]
-@@ -121,8 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -E '/CONFCMDLINE/ s;${storeDir}/[a-z0-9]{32}-;${storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-;g' -i config.h
-   '';
- 
--  nativeCheckInputs = [ bison ];
--
-   doCheck = true;
- 
-   postPatch = lib.optionalString withPythonModule ''
+   buildInputs = [
+     openssl

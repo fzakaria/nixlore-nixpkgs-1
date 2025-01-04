@@ -1,17 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] houdini: make houdini run again
-Date: Sat, 04 Jan 2025 12:06:35 +0000
-Message-ID: <370461.c2571268846@nixpkgs.nixlore.dev>
-In-Reply-To: <370461@nixpkgs.nixlore.dev>
-References: <370461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: 3.5.10 -> 3.5.11
+Date: Sat, 04 Jan 2025 12:07:08 +0000
+Message-ID: <370402.c2571268999@nixpkgs.nixlore.dev>
+In-Reply-To: <370402@nixpkgs.nixlore.dev>
+References: <370402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370461#issuecomment-2571268846
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370402#issuecomment-2571268999
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `versionCheckHook` to nativeBuildInputs and set `doInstallCheck = true` make `Using versionCheckHook` appears in `nix log .#houdini`. 
-
-However, `nix eval .#houdini.doInstallCheck` gives `false`, which means also hook is added, `doInstallCheck` is not passed to the final derivation.
+Manual backport: https://github.com/NixOS/nixpkgs/pull/370837

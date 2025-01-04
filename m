@@ -1,75 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.mkdocstrings-python: 1.12.2 -> 1.13.0
-Date: Sat, 04 Jan 2025 21:53:51 +0000
-Message-ID: <370989.patch.7d6edd1442c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python313Packages.drf-extra-fields: disable failing test on Python 3.13
+Date: Sat, 04 Jan 2025 21:53:52 +0000
+Message-ID: <370989.patch.5ea9b7404efd@nixpkgs.nixlore.dev>
 In-Reply-To: <370989@nixpkgs.nixlore.dev>
 References: <370989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370989/commits/7d6edd1442c6226f1128ee5529600b580b8b22ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370989/commits/5ea9b7404efde2f18925b5e3914c8050041552c6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mkdocstrings/python/blob/1.13.0/CHANGELOG.md
 ---
- .../python-modules/mkdocstrings-python/default.nix   | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../python-modules/drf-extra-fields/default.nix    | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index 445867512658..dbf84e3b9f4e 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -1,8 +1,11 @@
+diff --git a/pkgs/development/python-modules/drf-extra-fields/default.nix b/pkgs/development/python-modules/drf-extra-fields/default.nix
+index 76966803cf29..a96ef316fbaa 100644
+--- a/pkgs/development/python-modules/drf-extra-fields/default.nix
++++ b/pkgs/development/python-modules/drf-extra-fields/default.nix
+@@ -1,15 +1,16 @@
  {
    lib,
-+  beautifulsoup4,
    buildPythonPackage,
-   fetchFromGitHub,
-   griffe,
-+  inline-snapshot,
-+  mkdocs-autorefs,
-   mkdocs-material,
-   mkdocstrings,
-   pdm-backend,
-@@ -12,7 +15,7 @@
+-  fetchFromGitHub,
+-  setuptools,
+   django,
+   djangorestframework,
++  fetchFromGitHub,
+   filetype,
+   pillow,
+   psycopg2,
+-  pytestCheckHook,
+   pytest-django,
++  pytestCheckHook,
++  pythonAtLeast,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "1.12.2";
-+  version = "1.13.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,17 +24,20 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     tag = version;
--    hash = "sha256-dc9RXbrwZS/7eAF0BrGS2kJxG62rB5RLxf3yNZ6+g4Q=";
-+    hash = "sha256-NgVCKV3AWk4pRT7/+6YGXmKSZETL4ZOWDWGeb/qjdng=";
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "hipo";
+     repo = "drf-extra-fields";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-Ym4vnZ/t0ZdSxU53BC0ducJl1YiTygRSWql/35PNbOU";
    };
  
-   build-system = [ pdm-backend ];
+@@ -45,6 +46,11 @@ buildPythonPackage rec {
  
-   dependencies = [
-     griffe
-+    mkdocs-autorefs
-     mkdocstrings
-   ];
+   pythonImportsCheck = [ "drf_extra_fields" ];
  
-   nativeCheckInputs = [
-+    beautifulsoup4
-+    inline-snapshot
-     mkdocs-material
-     pytestCheckHook
-   ];
-@@ -41,6 +47,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Tests fails with AssertionError
-     "test_windows_root_conversion"
-+    # TypeError
-+    "test_format_code"
-   ];
- 
-   meta = with lib; {
++  disabledTests = lib.optionals (pythonAtLeast "3.13") [
++    # https://github.com/Hipo/drf-extra-fields/issues/210
++    "test_read_source_with_context"
++  ];
++
+   meta = {
+     description = "Extra Fields for Django Rest Framework";
+     homepage = "https://github.com/Hipo/drf-extra-fields";

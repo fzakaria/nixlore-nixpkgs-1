@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependency-track: fix build
-Date: Sat, 04 Jan 2025 00:57:03 +0000
-Message-ID: <370700.c2569973836@nixpkgs.nixlore.dev>
-In-Reply-To: <370700@nixpkgs.nixlore.dev>
-References: <370700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move fonts to pkgs/by-name
+Date: Sat, 04 Jan 2025 01:00:13 +0000
+Message-ID: <370731.merged.1735952413@nixpkgs.nixlore.dev>
+In-Reply-To: <370731@nixpkgs.nixlore.dev>
+References: <370731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370700#issuecomment-2569973836
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370731
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370700`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dependency-track
+Merged into master as 3ba0cf21cec6ab7a962a9e84e1eb9bfd55349022.

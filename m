@@ -1,80 +1,36 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lomiri.lomiri-schemas: 0.1.5 -> 0.1.6
-Date: Sat, 04 Jan 2025 20:33:57 +0000
-Message-ID: <370966.patch.0da0d93fe056@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lomiri.lomiri-app-launch: Fix crash on Lomiri startup when resolving relative icons for pinned apps
+Date: Sat, 04 Jan 2025 20:33:58 +0000
+Message-ID: <370966.patch.cc3a613c5a01@nixpkgs.nixlore.dev>
 In-Reply-To: <370966@nixpkgs.nixlore.dev>
 References: <370966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370966/commits/0da0d93fe056b25f2b231e095df911c3a0c18113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370966/commits/cc3a613c5a01b83842f7cae051256e74842f7f69
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri/data/lomiri-schemas/default.nix    | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ .../lomiri/development/lomiri-app-launch/default.nix       | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix b/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
-index 31d963884877..11a16f224d83 100644
---- a/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
-+++ b/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
-@@ -1,7 +1,8 @@
- {
--  stdenv,
-+  stdenvNoCC,
-   lib,
-   fetchFromGitLab,
-+  fetchpatch,
-   gitUpdater,
-   testers,
-   cmake,
-@@ -12,17 +13,26 @@
-   validatePkgConfig,
- }:
+diff --git a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
+index a095aee3d092..71a233beb181 100644
+--- a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
++++ b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
+@@ -58,6 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-11pEhFi39Cvqb9Hg47kT8+5hq+bz6WmySqaIdwt1MVk=";
+     })
  
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "lomiri-schemas";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-schemas";
-     rev = finalAttrs.version;
--    hash = "sha256-OjSMt9XKqGoStF5O2zJTh3drHWe7Vk2cM94OYMSQmoU=";
-+    hash = "sha256-hCKsjZ2xW+Jimm8IT6E6ZaPGwXydiNTxyaHxY0gOEpg=";
-   };
- 
-+  patches = [
-+    # Remove when version > 0.1.6
++    # Remove when version > 0.1.9
 +    (fetchpatch {
-+      name = "0001-lomiri-schemas-Declare-no-compilers-needed.patch";
-+      url = "https://gitlab.com/ubports/development/core/lomiri-schemas/-/commit/6eec0513d2348dcfe49ce5969a091584888a79e5.patch";
-+      hash = "sha256-pbHNeP28WQ9wDdRkgsS8WY24ZKLS3G3h4gEd22DPuH8=";
++      name = "0002-lomiri-app-launch-Fix-parallel-access-to-_iconFinders.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-app-launch/-/commit/74da7db2d59e91d95129dcaa5f6d8960fbc32eca.patch";
++      hash = "sha256-3r12eS9uLJIoBqSiKE2xnkfrJ7uPhyvYxXsxXs0cykg=";
 +    })
-+  ];
 +
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-@@ -48,13 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = gitUpdater { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "GSettings / AccountsService schema files for Lomiri";
-     homepage = "https://gitlab.com/ubports/development/core/lomiri-schemas";
-     changelog = "https://gitlab.com/ubports/development/core/lomiri-schemas/-/blob/${finalAttrs.version}/ChangeLog";
--    license = licenses.lgpl21Plus;
--    maintainers = teams.lomiri.members;
--    platforms = platforms.linux;
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = lib.teams.lomiri.members;
-+    platforms = lib.platforms.linux;
-     pkgConfigModules = [
-       "lomiri-schemas"
-     ];
+     # Use /run/current-system/sw/bin fallback for desktop file Exec= lookups, propagate to launched applications
+     ./2001-Inject-current-system-PATH.patch
+   ];

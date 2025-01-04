@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blink-cmp: match fuzzy finder with correct version
-Date: Sat, 04 Jan 2025 22:19:11 +0000
-Message-ID: <369219.closed.1736029151@nixpkgs.nixlore.dev>
-In-Reply-To: <369219@nixpkgs.nixlore.dev>
-References: <369219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmamba: 2.0.4 -> 2.0.5
+Date: Sat, 04 Jan 2025 22:26:19 +0000
+Message-ID: <369262.merged.1736029579@nixpkgs.nixlore.dev>
+In-Reply-To: <369262@nixpkgs.nixlore.dev>
+References: <369262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369219
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369262
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9ef4ffbd0569b8e407731ddd3af693e98a962135.

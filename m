@@ -1,51 +1,15 @@
-From: "PerchunPak" <git@perchun.it>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] hyprlandPlugins.hyprfocus: fix build
-Date: Sat, 04 Jan 2025 00:28:11 +0000
-Message-ID: <370761.patch.db3c2922ab7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] rocmPackages.llvm.clang: remove -nostdlibinc flag (#370180)
+Date: Sat, 04 Jan 2025 00:28:12 +0000
+Message-ID: <370761.patch.634ef3757f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/db3c2922ab7e048b9983535e1acbe7200af07e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/634ef3757f4d608b10b8c7bb2d1ce8e27c5c7ef2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hyprwm/hyprland-plugins/hyprfocus.nix              | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix
-index a3f80eb83607..befba9e11a3d 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix
-@@ -3,12 +3,13 @@
-   mkHyprlandPlugin,
-   hyprland,
-   fetchFromGitHub,
-+  fetchpatch2,
-   nix-update-script,
- }:
- 
- mkHyprlandPlugin hyprland {
-   pluginName = "hyprfocus";
--  version = "0-unstable-2024-10-09";
-+  version = "0-unstable-2024-11-09";
- 
-   src = fetchFromGitHub {
-     owner = "pyt0xic";
-@@ -17,6 +18,13 @@ mkHyprlandPlugin hyprland {
-     hash = "sha256-qIl7opF7fA1ZmC91TGQ7D12tB7kHc6Sn9DrfUN6sbBY=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/pyt0xic/hyprfocus/commit/e7d9ee3c470b194fe16179ff2f16fc4233e928ef.patch";
-+      hash = "sha256-iETrtvoIZfcaD3TcKIIwFL8Rua0dFEqboml9AgQ/RZ0=";
-+    })
-+  ];
-+
-   installPhase = ''
-     runHook preInstall
- 
+[nixlore: commit 634ef3757f4d608b10b8c7bb2d1ce8e27c5c7ef2 is a merge and has no patch of its own.]

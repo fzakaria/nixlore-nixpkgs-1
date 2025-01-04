@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kwaa" <kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hatsu: 0.3.0 -> 0.3.2
-Date: Sat, 04 Jan 2025 13:52:22 +0000
-Message-ID: <370567.rc1903102822@nixpkgs.nixlore.dev>
-In-Reply-To: <370567.patch.9bf1108bad5b@nixpkgs.nixlore.dev>
-References: <370567@nixpkgs.nixlore.dev> <370567.patch.9bf1108bad5b@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 13:56:31 +0000
+Message-ID: <370567.rc1903103398@nixpkgs.nixlore.dev>
+In-Reply-To: <370567.rc1903102822@nixpkgs.nixlore.dev>
+References: <370567@nixpkgs.nixlore.dev> <370567.rc1903102822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370567#discussion_r1903102822
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370567#discussion_r1903103398
+X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -  cargoHash = "sha256-+fNFy3WnQKtDjpNU3veoR2JrBNHj6/Wz2MQP38SR23I=";
 > +  cargoHash = "sha256-0pZ7g0HxceIYlflxeGnAs+SFSaSVNySbZxwK/ihRIAg=";
 
-```suggestion
+> May I suggest to add `versionCheckHook` in the meantime ?
 
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = [ "--version" ];
-  doInstallCheck = true;
-
-
-```
-May I suggest to add `versionCheckHook` in the meantime ?
+Sure, but how do I write in a commit message?

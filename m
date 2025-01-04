@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] halo: 2.20.12 -> 2.20.13
-Date: Sat, 04 Jan 2025 15:35:51 +0000
-Message-ID: <370594.c2571335655@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 15:35:57 +0000
+Message-ID: <370594.c2571335682@nixpkgs.nixlore.dev>
 In-Reply-To: <370594@nixpkgs.nixlore.dev>
 References: <370594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370594#issuecomment-2571335655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370594#issuecomment-2571335682
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

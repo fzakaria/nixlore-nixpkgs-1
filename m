@@ -1,17 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove obsolete aligned allocation workarounds
-Date: Sat, 04 Jan 2025 21:33:14 +0000
-Message-ID: <370749.c2571417305@nixpkgs.nixlore.dev>
-In-Reply-To: <370749@nixpkgs.nixlore.dev>
-References: <370749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyliblo: Fix build
+Date: Sat, 04 Jan 2025 21:37:33 +0000
+Message-ID: <370735.rc1903156516@nixpkgs.nixlore.dev>
+In-Reply-To: <370735.rc1902940765@nixpkgs.nixlore.dev>
+References: <370735@nixpkgs.nixlore.dev> <370735.rc1902940765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370749#issuecomment-2571417305
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370735#discussion_r1903156516
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther This showed up quite noisily on my open tab, though refreshing seems to coalesce it:
+> diff --git a/pkgs/development/python-modules/pyliblo/default.nix b/pkgs/development/python-modules/pyliblo/default.nix
+> @@ -23,6 +23,11 @@ buildPythonPackage rec {
+>        url = "https://git.alpinelinux.org/aports/plain/community/py3-pyliblo/py3.11.patch?id=a7e1eca5533657ddd7e37c43e67e8126e3447258";
+>        hash = "sha256-4yCWNQaE/9FHGTVuvNEimBNuViWZ9aSJMcpTOP0fnM0=";
+>      })
+> +    # Fix compile error due to  incompatible pointer type 'lo_blob_dataptr'
+> +    (fetchurl {
+> +      url = "https://github.com/s0600204/pyliblo/commit/ebbb255d6a73384ec2560047eab236660d4589db.patch";
 
-https://github.com/user-attachments/assets/247834b8-f53d-4f5b-ad4d-d77b5aa3f9ee
+I've by replaced it the url to the commit within the main repo

@@ -1,17 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-ga: fix missing 'passwd' executable
-Date: Sat, 04 Jan 2025 22:44:40 +0000
-Message-ID: <370546.c2571430731@nixpkgs.nixlore.dev>
-In-Reply-To: <370546@nixpkgs.nixlore.dev>
-References: <370546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple64-netplay-server: 2024.12.2 -> 2024.12.3
+Date: Sat, 04 Jan 2025 23:02:03 +0000
+Message-ID: <370113.r2530801157@nixpkgs.nixlore.dev>
+In-Reply-To: <370113@nixpkgs.nixlore.dev>
+References: <370113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370546#issuecomment-2571430731
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370113#pullrequestreview-2530801157
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the fix in any ongoing PR?
+Approved.
 
-This PR is breaking `qemu_full`. It cannot be merged before it fixes the `qemu_full` build.
+LGTM
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

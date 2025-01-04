@@ -1,44 +1,53 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
-Date: Sat, 04 Jan 2025 17:15:11 +0000
-Message-ID: <370858.c2571359415@nixpkgs.nixlore.dev>
-In-Reply-To: <370858@nixpkgs.nixlore.dev>
-References: <370858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcmciaUtils: Fix udev rule path
+Date: Sat, 04 Jan 2025 17:15:59 +0000
+Message-ID: <370912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858#issuecomment-2571359415
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370912
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logs
+The pcmciaUtils udev rules failed to apply, as some paths were not replaced correctly. For example, the following udev line is in the source package:
 ```
-error: builder for '/nix/store/5wkc1x20w39h2fgas5b714di9xxsmq92-python3.12-awkward-2.7.2.drv' failed with exit code 1;
-       last 25 log lines:
-       > SKIPPED [1] tests/test_3292_to_tensorflow_from_tensorflow.py:13: could not import 'tensorflow': No module named 'tensorflow'
-       > SKIPPED [1] tests/test_0652_tests_of_complex_numbers.py:220: Remember to implement sorting for complex numbers.
-       > SKIPPED [1] tests/test_0115_generic_reducer_operation.py:1211: I can't think of a canonical UnionArray (non-mergeable contents) that can be used in a reducer
-       > SKIPPED [1] tests/test_1072_sort.py:716: I can't think of a canonical UnionArray (non-mergeable contents) that can be used in sorting
-       > SKIPPED [1] tests/test_1072_sort.py:741: I can't think of a canonical UnionArray (non-mergeable contents) that can be used in sorting
-       > SKIPPED [1] tests/test_1672_broadcast_parameters.py:11: string broadcasting is broken
-       > SKIPPED [1] tests/test_1672_broadcast_parameters.py:25: string broadcasting is broken
-       > SKIPPED [1] tests/test_1672_broadcast_parameters.py:39: string broadcasting is broken
-       > SKIPPED [1] tests/test_1672_broadcast_parameters.py:57: string broadcasting is broken
-       > SKIPPED [4] tests/test_1440_start_v2_to_parquet.py:224: Categorical arrays can't roundtrip through Parquet due to ARROW-14525
-       > SKIPPED [1] tests/test_2297_common_backend.py:58: could not import 'ROOT': No module named 'ROOT'
-       > SKIPPED [1] tests/test_1764_jax_jacobian.py:16: Jacobian support not implemented
-       > SKIPPED [2] tests/test_2793_nep_50_gradual_support.py:44: NumPy >= 1.24.0 has NEP-50 support
-       > SKIPPED [1] tests/test_2799_numba_ufunc_resolution.py:39: Numba has NEP-50 support
-       > FAILED tests/test_1447_jax_autodiff_slices_ufuncs.py::test_regular_array_4 - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1447_jax_autodiff_slices_ufuncs.py::test_regular_array_5 - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1447_jax_autodiff_slices_ufuncs.py::test_regular_array_2 - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1447_jax_autodiff_slices_ufuncs.py::test_recordarray_4 - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1447_jax_autodiff_slices_ufuncs.py::test_recordarray_5 - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1447_jax_autodiff_slices_ufuncs.py::test_recordarray_6 - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1490_jax_reducers_combinations.py::test_reducer[min-0] - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1490_jax_reducers_combinations.py::test_reducer[min-1] - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1490_jax_reducers_combinations.py::test_reducer[max-0] - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > FAILED tests/test_1490_jax_reducers_combinations.py::test_reducer[max-1] - jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A funct...
-       > ============ 10 failed, 2957 passed, 36 skipped in 63.03s (0:01:03) ============
+SUBSYSTEM=="pcmcia", ENV{MODALIAS}=="?*", \
+		RUN+="__UDEVHELPERDIR__/pcmcia-check-broken-cis"
 ```
+The Makefile by default replaces the `__UDEVHELPERDIR__` with `${prefix}/lib/udev`, which is the wrong place on NixOS. To quickly set the correct path, just replace this placeholder string directly. With this patch, the udev rules can be applied, as it is done with `hardware.pcmcia.enable`. The files are referenced correctly and pcmcia works fine on real hardware.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] i686-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370912
+base-commit: a1945f760a8fe019a4d753808de424dcd4e5b3cf

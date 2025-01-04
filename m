@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicadAddons.kikit, kicadAddons.kikit-library: add pname
-Date: Sat, 04 Jan 2025 00:12:58 +0000
-Message-ID: <359681.merged.1735949578@nixpkgs.nixlore.dev>
-In-Reply-To: <359681@nixpkgs.nixlore.dev>
-References: <359681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] switch-to-configuration: Better handling of socket-activated units
+Date: Sat, 04 Jan 2025 15:48:26 +0000
+Message-ID: <359724.r2530759951@nixpkgs.nixlore.dev>
+In-Reply-To: <359724@nixpkgs.nixlore.dev>
+References: <359724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359681
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359724#pullrequestreview-2530759951
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b16a62cd6010999a77f2e9ee290397278030f41f.
+Approved.
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>

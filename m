@@ -1,44 +1,54 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "Trim21" <trim21.me@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] haskellPackages.iCalendar: unbreak it
-Date: Sat, 04 Jan 2025 00:27:51 +0000
-Message-ID: <370761.patch.8b9f68815be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] libtorrent: 0.15.0 -> 0.15.1
+Date: Sat, 04 Jan 2025 00:27:52 +0000
+Message-ID: <370761.patch.9890298bfc32@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/8b9f68815be79bda3725ad2f14923d3bbffd282f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/9890298bfc32d9d4a775885dc0d1d6798c69d3df
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/by-name/li/libtorrent/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index a34c5110db85..d6efd52d2e1e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3055,7 +3055,6 @@ broken-packages:
-   - iap-verifier # failure in job https://hydra.nixos.org/build/233202491 at 2023-09-02
-   - iban # failure in job https://hydra.nixos.org/build/233236424 at 2023-09-02
-   - ib-api # failure in job https://hydra.nixos.org/build/233223054 at 2023-09-02
--  - iCalendar # failure in job https://hydra.nixos.org/build/252886686 at 2024-03-16
-   - ical # failure in job https://hydra.nixos.org/build/233200229 at 2023-09-02
-   - icepeak # failure in job https://hydra.nixos.org/build/233242326 at 2023-09-02
-   - icfpc2020-galaxy # failure in job https://hydra.nixos.org/build/233208746 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index b3437248fc93..5ad83946195e 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -172001,8 +172001,6 @@ self: {
-        ];
-        description = "iCalendar data types, parser, and printer";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
+diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
+index 3faae47e02ce..1b5ff8e0c9d3 100644
+--- a/pkgs/by-name/li/libtorrent/package.nix
++++ b/pkgs/by-name/li/libtorrent/package.nix
+@@ -7,7 +7,6 @@
+   autoconf-archive,
+   autoreconfHook,
+   cppunit,
+-  libsigcxx,
+   openssl,
+   pkg-config,
+   zlib,
+@@ -16,13 +15,13 @@
  
-   "iException" = callPackage
+ stdenv.mkDerivation rec {
+   pname = "rakshasa-libtorrent";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rakshasa";
+     repo = "libtorrent";
+     rev = "v${version}";
+-    hash = "sha256-FtuVDXH9vIdz+Wz7PLY2lRZkR+j9NYmgaHPDDx2SA98=";
++    hash = "sha256-ejDne7vaV+GYP6M0n3VAEva4UHuxRGwfc2rgxf7U/EM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -33,7 +32,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     cppunit
+-    libsigcxx
+     openssl
+     zlib
+   ];

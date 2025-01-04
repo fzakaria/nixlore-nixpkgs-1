@@ -1,27 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-firewall-tool: fix cross-compilation
-Date: Sat, 04 Jan 2025 00:32:23 +0000
-Message-ID: <370712.rc1902251304@nixpkgs.nixlore.dev>
-In-Reply-To: <370712.patch.d2fa4b5d460a@nixpkgs.nixlore.dev>
-References: <370712@nixpkgs.nixlore.dev> <370712.patch.d2fa4b5d460a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] merge from staging-next
+Date: Sat, 04 Jan 2025 00:32:38 +0000
+Message-ID: <370761.c2569964270@nixpkgs.nixlore.dev>
+In-Reply-To: <370761@nixpkgs.nixlore.dev>
+References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370712#discussion_r1902251304
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761#issuecomment-2569964270
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
-> @@ -6,14 +6,15 @@
-> [...]
->    name = "nixos-firewall-tool";
->  
->    src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
->  
->    strictDeps = true;
->    buildInputs = [ bash ];
->    nativeBuildInputs = [ installShellFiles ];
-> +  nativeCheckInputs = lib.optionals finalAttrs.doCheck [ shellcheck-minimal ];
-
-Pretty sure the `optionals` isn't necessary here since `nativeCheckInputs` are already not included if `doCheck` is false.
+The PR's base branch is set to staging, but 144 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto a2891e6416a43fd4288c2697dc0012b768d08014 b16a62cd6010999a77f2e9ee290397278030f41f
+  git push --force-with-lease
+  ```

@@ -1,36 +1,67 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/request-reviews: lowercase handles consistently
-Date: Sat, 04 Jan 2025 11:11:01 +0000
-Message-ID: <370824.patch.213dbf17746f@nixpkgs.nixlore.dev>
-In-Reply-To: <370824@nixpkgs.nixlore.dev>
-References: <370824@nixpkgs.nixlore.dev>
+Subject: `security.acme` requires too strict assertions.
+Date: Sat, 04 Jan 2025 11:13:50 +0000
+Message-ID: <370825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370824/commits/213dbf17746f910121b609bcb1a7db35478236d2
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370825
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This script assumed to get lowercased input before, but with the
-addition of pinging maintainers that's not necessarily true anymore.
+## Describe the bug
 
-Since the checks for prAuthor and already-reviewed-by already lowercase,
-make sure to lowercase the handles in the users array, too.
+Currently, the definition contains an assertion that checks that an email has been provided.
+
+https://github.com/NixOS/nixpkgs/blob/6df24922a1400241dae323af55f30e4318a6ca65/nixos/modules/security/acme/default.nix#L899-L906
+
+According to official documentation, this value can also be provided via `LEGO_ACCOUNT_EMAIL`:
+
+https://github.com/go-acme/lego/blob/b83c1d5f648a4e01adf247908ab2b5818b938dfb/docs/content/usage/cli/Obtain-a-Certificate.md?plain=1#L111-L122
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Do neither set `defaults.email` or `certs.<name>.email`.
+
+## Expected behavior
+
+The derivation does not pass the `--email <value>` pair to the `lego` CLI inside its systemd activation unit.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.61, NixOS, 24.05 (Uakari), 24.05.20241116.e8c38b7`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.8`
+ - nixpkgs: `/nix/store/ly4s3hw35dd1c2vsd694y2715pc1d2c1-source`
+```
+## Notify maintainers
+
+@aanderse
+@arianvp
+@emily
+@flokli
+@m1cr0man
+
 ---
- ci/request-reviews/process-reviewers.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/ci/request-reviews/process-reviewers.sh b/ci/request-reviews/process-reviewers.sh
-index 52c0dca0b559..de969c5c9e4f 100755
---- a/ci/request-reviews/process-reviewers.sh
-+++ b/ci/request-reviews/process-reviewers.sh
-@@ -24,7 +24,7 @@ trap 'rm -rf "$tmp"' exit
- 
- declare -A users=()
- while read -r handle && [[ -n "$handle" ]]; do
--    users[$handle]=
-+    users[${handle,,}]=
- done
- 
- # Cannot request a review from the author
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370825

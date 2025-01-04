@@ -1,45 +1,739 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka, iosevka-bin: move to pkgs/by-name
-Date: Sat, 04 Jan 2025 18:55:24 +0000
-Message-ID: <370937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka, iosevka-bin: move to pkgs/by-name
+Date: Sat, 04 Jan 2025 18:55:25 +0000
+Message-ID: <370937.patch.bf1e9b307fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <370937@nixpkgs.nixlore.dev>
+References: <370937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370937/commits/bf1e9b307fd6bbd840f27d2affe5ea336a5107e6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/io/iosevka-bin/package.nix   |  47 +++++++
+ pkgs/by-name/io/iosevka-bin/update-bin.sh |  28 ++++
+ pkgs/by-name/io/iosevka-bin/variants.nix  |  93 +++++++++++++
+ pkgs/by-name/io/iosevka/package.nix       | 154 ++++++++++++++++++++++
+ pkgs/data/fonts/iosevka/bin.nix           |  47 -------
+ pkgs/data/fonts/iosevka/default.nix       | 154 ----------------------
+ pkgs/data/fonts/iosevka/update-bin.sh     |  28 ----
+ pkgs/data/fonts/iosevka/variants.nix      |  93 -------------
+ pkgs/top-level/all-packages.nix           |   2 -
+ 9 files changed, 322 insertions(+), 324 deletions(-)
+ create mode 100644 pkgs/by-name/io/iosevka-bin/package.nix
+ create mode 100755 pkgs/by-name/io/iosevka-bin/update-bin.sh
+ create mode 100644 pkgs/by-name/io/iosevka-bin/variants.nix
+ create mode 100644 pkgs/by-name/io/iosevka/package.nix
+ delete mode 100644 pkgs/data/fonts/iosevka/bin.nix
+ delete mode 100644 pkgs/data/fonts/iosevka/default.nix
+ delete mode 100755 pkgs/data/fonts/iosevka/update-bin.sh
+ delete mode 100644 pkgs/data/fonts/iosevka/variants.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370937
-base-commit: 576aac572ba45c42f54508cfb7647255a6201231
+diff --git a/pkgs/by-name/io/iosevka-bin/package.nix b/pkgs/by-name/io/iosevka-bin/package.nix
+new file mode 100644
+index 000000000000..753b347b895a
+--- /dev/null
++++ b/pkgs/by-name/io/iosevka-bin/package.nix
+@@ -0,0 +1,47 @@
++{ stdenv
++, lib
++, fetchurl
++, iosevka
++, unzip
++, variant ? ""
++}:
++
++let
++  name =
++    if lib.hasPrefix "SGr-" variant then variant
++    else "Iosevka" + variant;
++
++  variantHashes = import ./variants.nix;
++  validVariants = map (lib.removePrefix "Iosevka")
++    (builtins.attrNames (builtins.removeAttrs variantHashes [ "Iosevka" ]));
++in
++stdenv.mkDerivation rec {
++  pname = "${name}-bin";
++  version = "32.3.1";
++
++  src = fetchurl {
++    url = "https://github.com/be5invis/Iosevka/releases/download/v${version}/PkgTTC-${name}-${version}.zip";
++    sha256 = variantHashes.${name} or (throw ''
++      No such variant "${variant}" for package iosevka-bin.
++      Valid variants are: ${lib.concatStringsSep ", " validVariants}.
++    '');
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  dontInstall = true;
++
++  unpackPhase = ''
++    mkdir -p $out/share/fonts
++    unzip -d $out/share/fonts/truetype $src
++  '';
++
++  meta = {
++    inherit (iosevka.meta) homepage downloadPage description license platforms;
++    maintainers = with lib.maintainers; [
++      montchr
++    ];
++  };
++
++  passthru.updateScript = ./update-bin.sh;
++}
+diff --git a/pkgs/by-name/io/iosevka-bin/update-bin.sh b/pkgs/by-name/io/iosevka-bin/update-bin.sh
+new file mode 100755
+index 000000000000..287ca1cdade4
+--- /dev/null
++++ b/pkgs/by-name/io/iosevka-bin/update-bin.sh
+@@ -0,0 +1,28 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p curl jq
++
++set -euo pipefail
++cd "$(dirname "${BASH_SOURCE[0]}")"
++
++release=$(curl -s https://api.github.com/repos/be5invis/Iosevka/releases/latest)
++
++oldVersion=$(nix-instantiate --eval -E 'with import ../../../.. {}; lib.getVersion iosevka-bin' | tr -d '"')
++version=$(echo "$release" | jq -r .tag_name | tr -d v)
++
++if test "$oldVersion" = "$version"; then
++    echo "New version same as old version, nothing to do." >&2
++    exit 0
++fi
++
++sed -i "s/$oldVersion/$version/" package.nix
++
++{
++    echo '# This file was autogenerated. DO NOT EDIT!'
++    echo '{'
++    for asset in $(echo "$release" | jq -r '.assets[].name | select(startswith("PkgTTC"))'); do
++        printf '  %s = "%s";\n' \
++            $(echo "$asset" | sed -r "s/^PkgTTC-(.*)-$version.zip$/\1/") \
++            $(nix-prefetch-url "https://github.com/be5invis/Iosevka/releases/download/v$version/$asset")
++    done
++    echo '}'
++} >variants.nix
+diff --git a/pkgs/by-name/io/iosevka-bin/variants.nix b/pkgs/by-name/io/iosevka-bin/variants.nix
+new file mode 100644
+index 000000000000..dcc9a09f2568
+--- /dev/null
++++ b/pkgs/by-name/io/iosevka-bin/variants.nix
+@@ -0,0 +1,93 @@
++# This file was autogenerated. DO NOT EDIT!
++{
++  Iosevka = "1lpjvk31is2wm7705ilb826cpsgwfsx5182ic6lavpjigjnwi4qr";
++  IosevkaAile = "0bagp60c44ksl1irh02hdjn4dw963l1z0k77nkmipqrgxl8g00vc";
++  IosevkaCurly = "1sp72p2vxmjqjlxfkiyzg5gibymss8vxrvp7c32fybi5dfyixy28";
++  IosevkaCurlySlab = "0wbrca2qjwd5g1jic10lfzgg3rpd70plx0q73fjlj7gpx4af7j25";
++  IosevkaEtoile = "0jnbn5w04brx87ir708vi9nh0zx41znvk8anbxhi8smn7p8krd52";
++  IosevkaSlab = "1l70z14xrh4aiib3yx32ypnxaj96gimiq72ar1w06mi445s3bka1";
++  IosevkaSS01 = "0wfcjlkl2l6nyxy8gpsrmmvp5dsjz5qbz94ixviian2067lmy9n6";
++  IosevkaSS02 = "0lj1vjvk3977kszc21p2pjmmfj68gj43dj69qn01wzfh6sy8qjwm";
++  IosevkaSS03 = "0qd8nrd1j62khj865w52p9sanliyw19i8i3c49haw5pcwpylsgw5";
++  IosevkaSS04 = "0dpm6jkszr75w6v023wd4yk1zrvfw1p3q7a9n4svr8vxmimn0b7m";
++  IosevkaSS05 = "1naqv4nfl1bkl1gkmccls7104ixah9bkjyw6hn1434dgfgb7fhh3";
++  IosevkaSS06 = "1cknkhcj8pqaz65s62rvpw1c6mr59hkn623lr8jzfz5wy018xy73";
++  IosevkaSS07 = "0skn5i6wd40kzrlh6b483j0861imwa0zfalv6d022lxadznzld9f";
++  IosevkaSS08 = "0lj48zk5il5jd7p3wyhcgqszkcyjzdmskbldjp31avjhjpmv0l78";
++  IosevkaSS09 = "0w7w7jvs3jk6iimkb2g3c6w1a6rmmwnvh7gzh7zs5dirzyx2wcsd";
++  IosevkaSS10 = "0f61cpjlw05r21i8pjx005yjy3wiw1rkrxmp12fd5v5hmj88m7wh";
++  IosevkaSS11 = "138svbwr42hhhxbi330adhbyjqp1zfxvbv1nnc74pj94zijj6vzp";
++  IosevkaSS12 = "1dil93hrghpg38wz3988zfd25hm7bx69zm6qw369x5216hcknz2v";
++  IosevkaSS13 = "1ah6s1akc1m4hl21j64xnvd2jy2pmdafkkkvi1jhdvcq36k6nsm9";
++  IosevkaSS14 = "1v2780dzyaazp0r2z1nclms2f26v4g2s7k1wqxw34fjzlzpkfcfa";
++  IosevkaSS15 = "0m2fkvrnbz4h6ncsim9ixvp15g6rl1lsb62cvhfpq9bnydpzzxby";
++  IosevkaSS16 = "0b3d6zkd5rn5dg6zq9airj96cjmbc30ds8qi3c610jvca865gh1m";
++  IosevkaSS17 = "16x4n7cvhp017dg3a94chg5pg2svimlblmhbxnyic5nzy27hq26f";
++  IosevkaSS18 = "18iab2dafsj1y18rvhvr53dyfawk6gxxsss4h4r9vajvp08y3qra";
++  SGr-Iosevka = "0523fpvvypb0a1zj881n352vkbgybwz8859i8rqayxn1l766w8kx";
++  SGr-IosevkaCurly = "0gfpw0ilk5j4r7kz53w99jsc309j8c4a9cxcahpssb6cnygpm6cp";
++  SGr-IosevkaCurlySlab = "1gig9h22x9nw3zds3z9bqry9kvvgl197lkjf5x9pbbc8ah9m25iz";
++  SGr-IosevkaFixed = "1bqn0v3z2vqi7lgxhwmbm7s62llyammpbs524na59m99g8rxa8dr";
++  SGr-IosevkaFixedCurly = "1pwv91cpf672wdrvmv6adjkbnnrrdqqla2iyd9baxni44qmk9dji";
++  SGr-IosevkaFixedCurlySlab = "0wsgx32d45a1iwz67hl40kwbz6j7g6c83f3nhq156pqa5v0afk2d";
++  SGr-IosevkaFixedSlab = "04ms0gnz55fp6y01f6qskwmxfj8hy3kwxigpmqlghlzygbyfx7mf";
++  SGr-IosevkaFixedSS01 = "0ffrhysjr5qggx5ccglsa44j5l25jz7a7kypcanpglpfzja011q2";
++  SGr-IosevkaFixedSS02 = "1a0khkqs6fw9vzrd23a1nnjzz5vimgx1d5m1bzk761fsbrgv9jn0";
++  SGr-IosevkaFixedSS03 = "0h25vb2d3qs778pv01l6slx3d4q5mz9vmqr5lb6ch1zczilz5i9q";
++  SGr-IosevkaFixedSS04 = "0za23nay4909cyy3vjh2k28975cbabrqqxifw5wlyqwsi8ajr8hs";
++  SGr-IosevkaFixedSS05 = "1kgfryzqddywdv8wyc38fwhx6nbh9fij2g4xfs25xiwfsprl36lm";
++  SGr-IosevkaFixedSS06 = "0z9y16sipzqdgi36315zsa3hr4cy394g0f6j99lz8p027r14mbd1";
++  SGr-IosevkaFixedSS07 = "1rfpri0fl7iihi6850zr96jlvcsarvv1jfsyhkmj8rclpd1zqgwk";
++  SGr-IosevkaFixedSS08 = "046pwn81w7ijda9v7hwwgxja76n15l70c2zaa3wx5cqpkkadm4f3";
++  SGr-IosevkaFixedSS09 = "1dqb4d8dr1mj34625pzvp8sngky98900vv9m1n8fid9lg1kix0jp";
++  SGr-IosevkaFixedSS10 = "0d29vzvw1mhb6i1i8fmwgiycx30lpjgv38jmx8gnb837q5295r62";
++  SGr-IosevkaFixedSS11 = "0khvm0bxm207va69a932v45dsafqlgzyx4fi146msx67h9nz9i57";
++  SGr-IosevkaFixedSS12 = "1l1imghykch93n11y0a6hs1512xlcsxq3c4mk040zzy8dflbl9w4";
++  SGr-IosevkaFixedSS13 = "1xb6janlz1cpns2pacsj2pbchghgzbz6mqgnq14z2x646ag90290";
++  SGr-IosevkaFixedSS14 = "085q55s1rn52swlizcxw6wrdy73ilv6h0ypysh6zjqcrlgpda3x6";
++  SGr-IosevkaFixedSS15 = "1m2adjy4rh7w2hjfb86kdagwasvai5fk83lincbh84avxlwz28sf";
++  SGr-IosevkaFixedSS16 = "1w2f2glipy3h9sdw8l3ng7abl0421v176fi7phxjci90mxdj1i2l";
++  SGr-IosevkaFixedSS17 = "1dvnxfyp89x7qrmjrkgzc14c0xxdfq1qb71bbks69zcnsmcm4zr1";
++  SGr-IosevkaFixedSS18 = "1hms6c5g0p0j2dxyp1jdkc0kar1jwqzmjafafm6vjpnm8gaz5pz1";
++  SGr-IosevkaSlab = "04539yj4yq854af0lm9p68njjigarigpk16h3qv8x8n1l2rkrq0z";
++  SGr-IosevkaSS01 = "1gfcnj0wbm1x6zb1w9acp0q7775wdahdwd397fmpg662l0ss25mq";
++  SGr-IosevkaSS02 = "0pm76nkpgjsnz44ngk93slsy5jv32821l4vrzn5d785bbdzzzf8d";
++  SGr-IosevkaSS03 = "0cvmam87jzk83zfzjb2pcqvzh2zvr4ljjbg55ij1q7xhd64rqpaj";
++  SGr-IosevkaSS04 = "1jq16mz0p8xy4ikyn7bjbvnrhlpvkz6y0ih84xbfkgig66hq43g1";
++  SGr-IosevkaSS05 = "1phvc0ssssh7l5rdn1xby0bp4q3asr333xrf3dfiavx7ldysyipq";
++  SGr-IosevkaSS06 = "0ybb7slxwsg87avhyyyvyrx469lf00bb8aw4371ypp34bbs10zr8";
++  SGr-IosevkaSS07 = "0c2ym41kzxq3jnj131qc4q451blmaks5rd5ai1fb8xkzzwzfjin3";
++  SGr-IosevkaSS08 = "0305v7pzxwp34kvwp6ysiirw0vl0z81hh629nsg3dm8a4da86b7h";
++  SGr-IosevkaSS09 = "14zl7lab38xwp2k1fmqgnmm3bxf6ribk23bk531l6bgwdzxd84ds";
++  SGr-IosevkaSS10 = "19a24pfcwiidpvfncf955q856kz2imqwmcvf93afwmpd7aya5gi2";
++  SGr-IosevkaSS11 = "1b9ayk0ykxdcxlafqh49g5gyck1s9kpyd66nfg6jd1d3ql3ryajh";
++  SGr-IosevkaSS12 = "01rby2jx0gc6n5ch79qjdfq8sp2bm4ji28dcixycv03sjq96agdz";
++  SGr-IosevkaSS13 = "0rmkx6bzwvbcqaa950lng8aizkm9m3zrrwxzrfydgf6xx1s37ac5";
++  SGr-IosevkaSS14 = "0xf41gjq55xk1fkys1j324zrh1ds545s8bdlliq1kzik0i6gbjli";
++  SGr-IosevkaSS15 = "0izk1snd2rsh1gaa6rikr1grn3lwfkg3hnsikfqj16fixpxm752j";
++  SGr-IosevkaSS16 = "1zr5706wq1jbfhngwnd6i9dy4izhv43p8pz0l0ly6f4zgcx3533a";
++  SGr-IosevkaSS17 = "1lwj5mdhmnq9qkjkql2vawihbjf0dp50s8s8i2gq5cciy861i0qx";
++  SGr-IosevkaSS18 = "155kwdny6fcaavd8mg8j1j6s9sfj35ig2cx75h7dkqsblbmcz2z2";
++  SGr-IosevkaTerm = "0snj7i9ipa1ilancqcdwcw12s427nj9z3vgmmf71hbba9f82az1c";
++  SGr-IosevkaTermCurly = "119ay1rxci8bg59687ckd2n61a6g09h4a6lk7319caw3s1w3mj6d";
++  SGr-IosevkaTermCurlySlab = "0j1pis6aj1sblm4png0y1mihz3b1f4l8g768grnrfzl338nfg90v";
++  SGr-IosevkaTermSlab = "05vqfdhrxrbsb81j2yrsfjqzmrhin9qf9jncx220dp7qvkjpjsza";
++  SGr-IosevkaTermSS01 = "1j2sgpgnavll25ah6dr408bbq1i0mp0jvd5cgdfa4lq9nk9aa6c2";
++  SGr-IosevkaTermSS02 = "0rx3kdin2rf8nr1jf7kw1ch6zgilgirflgkq9lyx83qq79dhakma";
++  SGr-IosevkaTermSS03 = "1984r56grgrcm6lmm8mkik6n79pvwhzpfygd204rcqm267mw3hml";
++  SGr-IosevkaTermSS04 = "168dxikfxqc66j3k8amf9bqcdzw053g4rl1cbxw3mxa72ay822j9";
++  SGr-IosevkaTermSS05 = "0fy5mxw3yb82mr7jqm5fr2990xav794x3w419n7zs5bx8gj3l28c";
++  SGr-IosevkaTermSS06 = "1fiw3qmkfhfzhns0b9gkb6bzfn17qkwyx3a8i3y2q2567hr6j1v4";
++  SGr-IosevkaTermSS07 = "14fmhhrv1f39b6shp4y8aqmmvf245l12ga00af75mdan13mqsj1s";
++  SGr-IosevkaTermSS08 = "1mcjlhvg1sci7y3whj4zc3lf8k880pvl8w2lf2fkyyz01x4x3ixw";
++  SGr-IosevkaTermSS09 = "17wlci26hzjxawgars1dfdj0nn4a64r24fh1m8xvay8c6n0id50d";
++  SGr-IosevkaTermSS10 = "113mjv8hxzjcimzwg1fy1z3ii44ncaxd1kcq1n2f5czdcsawx1lj";
++  SGr-IosevkaTermSS11 = "0hp6b8c4ggzl6j4bjbw6dwphh4klwg6qrfmksqng0p8hvsf5lkp6";
++  SGr-IosevkaTermSS12 = "1v7l7x8c7dmaim5rjdlvn66parfpzslc8y5c77r0c1rxafxgkycd";
++  SGr-IosevkaTermSS13 = "1z855ikw3d8gnsz8xsdnfzl4pzxyp6p6yx6mjkw8rigjgk95kq8s";
++  SGr-IosevkaTermSS14 = "1m7csblfpc0i6ly6jlizma5h6j73y9c2dhgqgqqw0r3cgrg249wi";
++  SGr-IosevkaTermSS15 = "10l5b9p0b5m1884wmq0jk5i31hbizy6rn19i3qj6ifnf0mni3zxs";
++  SGr-IosevkaTermSS16 = "07rb6vpa9rq7czdc68jw68n9k742hbd1hcwa9zgd0njnwf78fjjr";
++  SGr-IosevkaTermSS17 = "0sm63f8r27lfvk7is9ldaa9shcfwbkydd16zd78g0n13nniiw0h7";
++  SGr-IosevkaTermSS18 = "1rx38sqclkxiql402fc33d9v4y65y3cz9wyx1p97c5wa3j686ngh";
++}
+diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
+new file mode 100644
+index 000000000000..4b4ce4f1e47e
+--- /dev/null
++++ b/pkgs/by-name/io/iosevka/package.nix
+@@ -0,0 +1,154 @@
++{
++  stdenv,
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  cctools,
++  remarshal,
++  ttfautohint-nox,
++  # Custom font set options.
++  # See https://typeof.net/Iosevka/customizer
++  # Can be a raw TOML string, or a Nix attrset.
++
++  # Ex:
++  # privateBuildPlan = ''
++  #   [buildPlans.iosevka-custom]
++  #   family = "Iosevka Custom"
++  #   spacing = "normal"
++  #   serifs = "sans"
++  #
++  #   [buildPlans.iosevka-custom.variants.design]
++  #   capital-j = "serifless"
++  #
++  #   [buildPlans.iosevka-custom.variants.italic]
++  #   i = "tailed"
++  # '';
++
++  # Or:
++  # privateBuildPlan = {
++  #   family = "Iosevka Custom";
++  #   spacing = "normal";
++  #   serifs = "sans";
++  #
++  #   variants = {
++  #     design.capital-j = "serifless";
++  #     italic.i = "tailed";
++  #   };
++  # }
++  privateBuildPlan ? null,
++  # Extra parameters. Can be used for ligature mapping.
++  # It must be a raw TOML string.
++
++  # Ex:
++  # extraParameters = ''
++  #   [[iosevka.compLig]]
++  #   unicode = 57808 # 0xe1d0
++  #   featureTag = 'XHS0'
++  #   sequence = "+>"
++  # '';
++  extraParameters ? null,
++  # Custom font set name. Required if any custom settings above.
++  set ? null,
++}:
++
++assert (privateBuildPlan != null) -> set != null;
++assert (extraParameters != null) -> set != null;
++
++buildNpmPackage rec {
++  pname = "Iosevka${toString set}";
++  version = "32.3.1";
++
++  src = fetchFromGitHub {
++    owner = "be5invis";
++    repo = "iosevka";
++    rev = "v${version}";
++    hash = "sha256-WoRBDLCqLglTXeXtC8ZVELgDOv18dsCDvToUq3iPoDU=";
++  };
++
++  npmDepsHash = "sha256-gmaFzcTbocx3RYW4G4Lw/08f3c71draxRwzV0BA2/KY=";
++
++  nativeBuildInputs =
++    [
++      remarshal
++      ttfautohint-nox
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # libtool
++      cctools
++    ];
++
++  buildPlan =
++    if builtins.isAttrs privateBuildPlan then
++      builtins.toJSON { buildPlans.${pname} = privateBuildPlan; }
++    else
++      privateBuildPlan;
++
++  inherit extraParameters;
++  passAsFile =
++    [ "extraParameters" ]
++    ++ lib.optionals (
++      !(builtins.isString privateBuildPlan && lib.hasPrefix builtins.storeDir privateBuildPlan)
++    ) [ "buildPlan" ];
++
++  configurePhase = ''
++    runHook preConfigure
++    ${lib.optionalString (builtins.isAttrs privateBuildPlan) ''
++      remarshal -i "$buildPlanPath" -o private-build-plans.toml -if json -of toml
++    ''}
++    ${lib.optionalString
++      (builtins.isString privateBuildPlan && (!lib.hasPrefix builtins.storeDir privateBuildPlan))
++      ''
++        cp "$buildPlanPath" private-build-plans.toml
++      ''
++    }
++    ${lib.optionalString
++      (builtins.isString privateBuildPlan && (lib.hasPrefix builtins.storeDir privateBuildPlan))
++      ''
++        cp "$buildPlan" private-build-plans.toml
++      ''
++    }
++    ${lib.optionalString (extraParameters != null) ''
++      echo -e "\n" >> params/parameters.toml
++      cat "$extraParametersPath" >> params/parameters.toml
++    ''}
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    export HOME=$TMPDIR
++    runHook preBuild
++
++    # pipe to cat to disable progress bar
++    npm run build --no-update-notifier --targets ttf::$pname -- --jCmd=$NIX_BUILD_CORES --verbosity=9 | cat
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    fontdir="$out/share/fonts/truetype"
++    install -d "$fontdir"
++    install "dist/$pname/TTF"/* "$fontdir"
++    runHook postInstall
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://typeof.net/Iosevka/";
++    downloadPage = "https://github.com/be5invis/Iosevka/releases";
++    description = "Versatile typeface for code, from code";
++    longDescription = ''
++      Iosevka is an open-source, sans-serif + slab-serif, monospace +
++      quasi‑proportional typeface family, designed for writing code, using in
++      terminals, and preparing technical documents.
++    '';
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = with maintainers; [
++      ttuegel
++      rileyinman
++      lunik1
++    ];
++  };
++}
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+deleted file mode 100644
+index 753b347b895a..000000000000
+--- a/pkgs/data/fonts/iosevka/bin.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, iosevka
+-, unzip
+-, variant ? ""
+-}:
+-
+-let
+-  name =
+-    if lib.hasPrefix "SGr-" variant then variant
+-    else "Iosevka" + variant;
+-
+-  variantHashes = import ./variants.nix;
+-  validVariants = map (lib.removePrefix "Iosevka")
+-    (builtins.attrNames (builtins.removeAttrs variantHashes [ "Iosevka" ]));
+-in
+-stdenv.mkDerivation rec {
+-  pname = "${name}-bin";
+-  version = "32.3.1";
+-
+-  src = fetchurl {
+-    url = "https://github.com/be5invis/Iosevka/releases/download/v${version}/PkgTTC-${name}-${version}.zip";
+-    sha256 = variantHashes.${name} or (throw ''
+-      No such variant "${variant}" for package iosevka-bin.
+-      Valid variants are: ${lib.concatStringsSep ", " validVariants}.
+-    '');
+-  };
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  dontInstall = true;
+-
+-  unpackPhase = ''
+-    mkdir -p $out/share/fonts
+-    unzip -d $out/share/fonts/truetype $src
+-  '';
+-
+-  meta = {
+-    inherit (iosevka.meta) homepage downloadPage description license platforms;
+-    maintainers = with lib.maintainers; [
+-      montchr
+-    ];
+-  };
+-
+-  passthru.updateScript = ./update-bin.sh;
+-}
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+deleted file mode 100644
+index 4b4ce4f1e47e..000000000000
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ /dev/null
+@@ -1,154 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  buildNpmPackage,
+-  fetchFromGitHub,
+-  cctools,
+-  remarshal,
+-  ttfautohint-nox,
+-  # Custom font set options.
+-  # See https://typeof.net/Iosevka/customizer
+-  # Can be a raw TOML string, or a Nix attrset.
+-
+-  # Ex:
+-  # privateBuildPlan = ''
+-  #   [buildPlans.iosevka-custom]
+-  #   family = "Iosevka Custom"
+-  #   spacing = "normal"
+-  #   serifs = "sans"
+-  #
+-  #   [buildPlans.iosevka-custom.variants.design]
+-  #   capital-j = "serifless"
+-  #
+-  #   [buildPlans.iosevka-custom.variants.italic]
+-  #   i = "tailed"
+-  # '';
+-
+-  # Or:
+-  # privateBuildPlan = {
+-  #   family = "Iosevka Custom";
+-  #   spacing = "normal";
+-  #   serifs = "sans";
+-  #
+-  #   variants = {
+-  #     design.capital-j = "serifless";
+-  #     italic.i = "tailed";
+-  #   };
+-  # }
+-  privateBuildPlan ? null,
+-  # Extra parameters. Can be used for ligature mapping.
+-  # It must be a raw TOML string.
+-
+-  # Ex:
+-  # extraParameters = ''
+-  #   [[iosevka.compLig]]
+-  #   unicode = 57808 # 0xe1d0
+-  #   featureTag = 'XHS0'
+-  #   sequence = "+>"
+-  # '';
+-  extraParameters ? null,
+-  # Custom font set name. Required if any custom settings above.
+-  set ? null,
+-}:
+-
+-assert (privateBuildPlan != null) -> set != null;
+-assert (extraParameters != null) -> set != null;
+-
+-buildNpmPackage rec {
+-  pname = "Iosevka${toString set}";
+-  version = "32.3.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "be5invis";
+-    repo = "iosevka";
+-    rev = "v${version}";
+-    hash = "sha256-WoRBDLCqLglTXeXtC8ZVELgDOv18dsCDvToUq3iPoDU=";
+-  };
+-
+-  npmDepsHash = "sha256-gmaFzcTbocx3RYW4G4Lw/08f3c71draxRwzV0BA2/KY=";
+-
+-  nativeBuildInputs =
+-    [
+-      remarshal
+-      ttfautohint-nox
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # libtool
+-      cctools
+-    ];
+-
+-  buildPlan =
+-    if builtins.isAttrs privateBuildPlan then
+-      builtins.toJSON { buildPlans.${pname} = privateBuildPlan; }
+-    else
+-      privateBuildPlan;
+-
+-  inherit extraParameters;
+-  passAsFile =
+-    [ "extraParameters" ]
+-    ++ lib.optionals (
+-      !(builtins.isString privateBuildPlan && lib.hasPrefix builtins.storeDir privateBuildPlan)
+-    ) [ "buildPlan" ];
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-    ${lib.optionalString (builtins.isAttrs privateBuildPlan) ''
+-      remarshal -i "$buildPlanPath" -o private-build-plans.toml -if json -of toml
+-    ''}
+-    ${lib.optionalString
+-      (builtins.isString privateBuildPlan && (!lib.hasPrefix builtins.storeDir privateBuildPlan))
+-      ''
+-        cp "$buildPlanPath" private-build-plans.toml
+-      ''
+-    }
+-    ${lib.optionalString
+-      (builtins.isString privateBuildPlan && (lib.hasPrefix builtins.storeDir privateBuildPlan))
+-      ''
+-        cp "$buildPlan" private-build-plans.toml
+-      ''
+-    }
+-    ${lib.optionalString (extraParameters != null) ''
+-      echo -e "\n" >> params/parameters.toml
+-      cat "$extraParametersPath" >> params/parameters.toml
+-    ''}
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    export HOME=$TMPDIR
+-    runHook preBuild
+-
+-    # pipe to cat to disable progress bar
+-    npm run build --no-update-notifier --targets ttf::$pname -- --jCmd=$NIX_BUILD_CORES --verbosity=9 | cat
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    fontdir="$out/share/fonts/truetype"
+-    install -d "$fontdir"
+-    install "dist/$pname/TTF"/* "$fontdir"
+-    runHook postInstall
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://typeof.net/Iosevka/";
+-    downloadPage = "https://github.com/be5invis/Iosevka/releases";
+-    description = "Versatile typeface for code, from code";
+-    longDescription = ''
+-      Iosevka is an open-source, sans-serif + slab-serif, monospace +
+-      quasi‑proportional typeface family, designed for writing code, using in
+-      terminals, and preparing technical documents.
+-    '';
+-    license = licenses.ofl;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [
+-      ttuegel
+-      rileyinman
+-      lunik1
+-    ];
+-  };
+-}
+diff --git a/pkgs/data/fonts/iosevka/update-bin.sh b/pkgs/data/fonts/iosevka/update-bin.sh
+deleted file mode 100755
+index bfa50e1a6e52..000000000000
+--- a/pkgs/data/fonts/iosevka/update-bin.sh
++++ /dev/null
+@@ -1,28 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p curl jq
+-
+-set -euo pipefail
+-cd "$(dirname "${BASH_SOURCE[0]}")"
+-
+-release=$(curl -s https://api.github.com/repos/be5invis/Iosevka/releases/latest)
+-
+-oldVersion=$(nix-instantiate --eval -E 'with import ../../../.. {}; lib.getVersion iosevka-bin' | tr -d '"')
+-version=$(echo "$release" | jq -r .tag_name | tr -d v)
+-
+-if test "$oldVersion" = "$version"; then
+-    echo "New version same as old version, nothing to do." >&2
+-    exit 0
+-fi
+-
+-sed -i "s/$oldVersion/$version/" bin.nix
+-
+-{
+-    echo '# This file was autogenerated. DO NOT EDIT!'
+-    echo '{'
+-    for asset in $(echo "$release" | jq -r '.assets[].name | select(startswith("PkgTTC"))'); do
+-        printf '  %s = "%s";\n' \
+-            $(echo "$asset" | sed -r "s/^PkgTTC-(.*)-$version.zip$/\1/") \
+-            $(nix-prefetch-url "https://github.com/be5invis/Iosevka/releases/download/v$version/$asset")
+-    done
+-    echo '}'
+-} >variants.nix
+diff --git a/pkgs/data/fonts/iosevka/variants.nix b/pkgs/data/fonts/iosevka/variants.nix
+deleted file mode 100644
+index dcc9a09f2568..000000000000
+--- a/pkgs/data/fonts/iosevka/variants.nix
++++ /dev/null
+@@ -1,93 +0,0 @@
+-# This file was autogenerated. DO NOT EDIT!
+-{
+-  Iosevka = "1lpjvk31is2wm7705ilb826cpsgwfsx5182ic6lavpjigjnwi4qr";
+-  IosevkaAile = "0bagp60c44ksl1irh02hdjn4dw963l1z0k77nkmipqrgxl8g00vc";
+-  IosevkaCurly = "1sp72p2vxmjqjlxfkiyzg5gibymss8vxrvp7c32fybi5dfyixy28";
+-  IosevkaCurlySlab = "0wbrca2qjwd5g1jic10lfzgg3rpd70plx0q73fjlj7gpx4af7j25";
+-  IosevkaEtoile = "0jnbn5w04brx87ir708vi9nh0zx41znvk8anbxhi8smn7p8krd52";
+-  IosevkaSlab = "1l70z14xrh4aiib3yx32ypnxaj96gimiq72ar1w06mi445s3bka1";
+-  IosevkaSS01 = "0wfcjlkl2l6nyxy8gpsrmmvp5dsjz5qbz94ixviian2067lmy9n6";
+-  IosevkaSS02 = "0lj1vjvk3977kszc21p2pjmmfj68gj43dj69qn01wzfh6sy8qjwm";
+-  IosevkaSS03 = "0qd8nrd1j62khj865w52p9sanliyw19i8i3c49haw5pcwpylsgw5";
+-  IosevkaSS04 = "0dpm6jkszr75w6v023wd4yk1zrvfw1p3q7a9n4svr8vxmimn0b7m";
+-  IosevkaSS05 = "1naqv4nfl1bkl1gkmccls7104ixah9bkjyw6hn1434dgfgb7fhh3";
+-  IosevkaSS06 = "1cknkhcj8pqaz65s62rvpw1c6mr59hkn623lr8jzfz5wy018xy73";
+-  IosevkaSS07 = "0skn5i6wd40kzrlh6b483j0861imwa0zfalv6d022lxadznzld9f";
+-  IosevkaSS08 = "0lj48zk5il5jd7p3wyhcgqszkcyjzdmskbldjp31avjhjpmv0l78";
+-  IosevkaSS09 = "0w7w7jvs3jk6iimkb2g3c6w1a6rmmwnvh7gzh7zs5dirzyx2wcsd";
+-  IosevkaSS10 = "0f61cpjlw05r21i8pjx005yjy3wiw1rkrxmp12fd5v5hmj88m7wh";
+-  IosevkaSS11 = "138svbwr42hhhxbi330adhbyjqp1zfxvbv1nnc74pj94zijj6vzp";
+-  IosevkaSS12 = "1dil93hrghpg38wz3988zfd25hm7bx69zm6qw369x5216hcknz2v";
+-  IosevkaSS13 = "1ah6s1akc1m4hl21j64xnvd2jy2pmdafkkkvi1jhdvcq36k6nsm9";
+-  IosevkaSS14 = "1v2780dzyaazp0r2z1nclms2f26v4g2s7k1wqxw34fjzlzpkfcfa";
+-  IosevkaSS15 = "0m2fkvrnbz4h6ncsim9ixvp15g6rl1lsb62cvhfpq9bnydpzzxby";
+-  IosevkaSS16 = "0b3d6zkd5rn5dg6zq9airj96cjmbc30ds8qi3c610jvca865gh1m";
+-  IosevkaSS17 = "16x4n7cvhp017dg3a94chg5pg2svimlblmhbxnyic5nzy27hq26f";
+-  IosevkaSS18 = "18iab2dafsj1y18rvhvr53dyfawk6gxxsss4h4r9vajvp08y3qra";
+-  SGr-Iosevka = "0523fpvvypb0a1zj881n352vkbgybwz8859i8rqayxn1l766w8kx";
+-  SGr-IosevkaCurly = "0gfpw0ilk5j4r7kz53w99jsc309j8c4a9cxcahpssb6cnygpm6cp";
+-  SGr-IosevkaCurlySlab = "1gig9h22x9nw3zds3z9bqry9kvvgl197lkjf5x9pbbc8ah9m25iz";
+-  SGr-IosevkaFixed = "1bqn0v3z2vqi7lgxhwmbm7s62llyammpbs524na59m99g8rxa8dr";
+-  SGr-IosevkaFixedCurly = "1pwv91cpf672wdrvmv6adjkbnnrrdqqla2iyd9baxni44qmk9dji";
+-  SGr-IosevkaFixedCurlySlab = "0wsgx32d45a1iwz67hl40kwbz6j7g6c83f3nhq156pqa5v0afk2d";
+-  SGr-IosevkaFixedSlab = "04ms0gnz55fp6y01f6qskwmxfj8hy3kwxigpmqlghlzygbyfx7mf";
+-  SGr-IosevkaFixedSS01 = "0ffrhysjr5qggx5ccglsa44j5l25jz7a7kypcanpglpfzja011q2";
+-  SGr-IosevkaFixedSS02 = "1a0khkqs6fw9vzrd23a1nnjzz5vimgx1d5m1bzk761fsbrgv9jn0";
+-  SGr-IosevkaFixedSS03 = "0h25vb2d3qs778pv01l6slx3d4q5mz9vmqr5lb6ch1zczilz5i9q";
+-  SGr-IosevkaFixedSS04 = "0za23nay4909cyy3vjh2k28975cbabrqqxifw5wlyqwsi8ajr8hs";
+-  SGr-IosevkaFixedSS05 = "1kgfryzqddywdv8wyc38fwhx6nbh9fij2g4xfs25xiwfsprl36lm";
+-  SGr-IosevkaFixedSS06 = "0z9y16sipzqdgi36315zsa3hr4cy394g0f6j99lz8p027r14mbd1";
+-  SGr-IosevkaFixedSS07 = "1rfpri0fl7iihi6850zr96jlvcsarvv1jfsyhkmj8rclpd1zqgwk";
+-  SGr-IosevkaFixedSS08 = "046pwn81w7ijda9v7hwwgxja76n15l70c2zaa3wx5cqpkkadm4f3";
+-  SGr-IosevkaFixedSS09 = "1dqb4d8dr1mj34625pzvp8sngky98900vv9m1n8fid9lg1kix0jp";
+-  SGr-IosevkaFixedSS10 = "0d29vzvw1mhb6i1i8fmwgiycx30lpjgv38jmx8gnb837q5295r62";
+-  SGr-IosevkaFixedSS11 = "0khvm0bxm207va69a932v45dsafqlgzyx4fi146msx67h9nz9i57";
+-  SGr-IosevkaFixedSS12 = "1l1imghykch93n11y0a6hs1512xlcsxq3c4mk040zzy8dflbl9w4";
+-  SGr-IosevkaFixedSS13 = "1xb6janlz1cpns2pacsj2pbchghgzbz6mqgnq14z2x646ag90290";
+-  SGr-IosevkaFixedSS14 = "085q55s1rn52swlizcxw6wrdy73ilv6h0ypysh6zjqcrlgpda3x6";
+-  SGr-IosevkaFixedSS15 = "1m2adjy4rh7w2hjfb86kdagwasvai5fk83lincbh84avxlwz28sf";
+-  SGr-IosevkaFixedSS16 = "1w2f2glipy3h9sdw8l3ng7abl0421v176fi7phxjci90mxdj1i2l";
+-  SGr-IosevkaFixedSS17 = "1dvnxfyp89x7qrmjrkgzc14c0xxdfq1qb71bbks69zcnsmcm4zr1";
+-  SGr-IosevkaFixedSS18 = "1hms6c5g0p0j2dxyp1jdkc0kar1jwqzmjafafm6vjpnm8gaz5pz1";
+-  SGr-IosevkaSlab = "04539yj4yq854af0lm9p68njjigarigpk16h3qv8x8n1l2rkrq0z";
+-  SGr-IosevkaSS01 = "1gfcnj0wbm1x6zb1w9acp0q7775wdahdwd397fmpg662l0ss25mq";
+-  SGr-IosevkaSS02 = "0pm76nkpgjsnz44ngk93slsy5jv32821l4vrzn5d785bbdzzzf8d";
+-  SGr-IosevkaSS03 = "0cvmam87jzk83zfzjb2pcqvzh2zvr4ljjbg55ij1q7xhd64rqpaj";
+-  SGr-IosevkaSS04 = "1jq16mz0p8xy4ikyn7bjbvnrhlpvkz6y0ih84xbfkgig66hq43g1";
+-  SGr-IosevkaSS05 = "1phvc0ssssh7l5rdn1xby0bp4q3asr333xrf3dfiavx7ldysyipq";
+-  SGr-IosevkaSS06 = "0ybb7slxwsg87avhyyyvyrx469lf00bb8aw4371ypp34bbs10zr8";
+-  SGr-IosevkaSS07 = "0c2ym41kzxq3jnj131qc4q451blmaks5rd5ai1fb8xkzzwzfjin3";
+-  SGr-IosevkaSS08 = "0305v7pzxwp34kvwp6ysiirw0vl0z81hh629nsg3dm8a4da86b7h";
+-  SGr-IosevkaSS09 = "14zl7lab38xwp2k1fmqgnmm3bxf6ribk23bk531l6bgwdzxd84ds";
+-  SGr-IosevkaSS10 = "19a24pfcwiidpvfncf955q856kz2imqwmcvf93afwmpd7aya5gi2";
+-  SGr-IosevkaSS11 = "1b9ayk0ykxdcxlafqh49g5gyck1s9kpyd66nfg6jd1d3ql3ryajh";
+-  SGr-IosevkaSS12 = "01rby2jx0gc6n5ch79qjdfq8sp2bm4ji28dcixycv03sjq96agdz";
+-  SGr-IosevkaSS13 = "0rmkx6bzwvbcqaa950lng8aizkm9m3zrrwxzrfydgf6xx1s37ac5";
+-  SGr-IosevkaSS14 = "0xf41gjq55xk1fkys1j324zrh1ds545s8bdlliq1kzik0i6gbjli";
+-  SGr-IosevkaSS15 = "0izk1snd2rsh1gaa6rikr1grn3lwfkg3hnsikfqj16fixpxm752j";
+-  SGr-IosevkaSS16 = "1zr5706wq1jbfhngwnd6i9dy4izhv43p8pz0l0ly6f4zgcx3533a";
+-  SGr-IosevkaSS17 = "1lwj5mdhmnq9qkjkql2vawihbjf0dp50s8s8i2gq5cciy861i0qx";
+-  SGr-IosevkaSS18 = "155kwdny6fcaavd8mg8j1j6s9sfj35ig2cx75h7dkqsblbmcz2z2";
+-  SGr-IosevkaTerm = "0snj7i9ipa1ilancqcdwcw12s427nj9z3vgmmf71hbba9f82az1c";
+-  SGr-IosevkaTermCurly = "119ay1rxci8bg59687ckd2n61a6g09h4a6lk7319caw3s1w3mj6d";
+-  SGr-IosevkaTermCurlySlab = "0j1pis6aj1sblm4png0y1mihz3b1f4l8g768grnrfzl338nfg90v";
+-  SGr-IosevkaTermSlab = "05vqfdhrxrbsb81j2yrsfjqzmrhin9qf9jncx220dp7qvkjpjsza";
+-  SGr-IosevkaTermSS01 = "1j2sgpgnavll25ah6dr408bbq1i0mp0jvd5cgdfa4lq9nk9aa6c2";
+-  SGr-IosevkaTermSS02 = "0rx3kdin2rf8nr1jf7kw1ch6zgilgirflgkq9lyx83qq79dhakma";
+-  SGr-IosevkaTermSS03 = "1984r56grgrcm6lmm8mkik6n79pvwhzpfygd204rcqm267mw3hml";
+-  SGr-IosevkaTermSS04 = "168dxikfxqc66j3k8amf9bqcdzw053g4rl1cbxw3mxa72ay822j9";
+-  SGr-IosevkaTermSS05 = "0fy5mxw3yb82mr7jqm5fr2990xav794x3w419n7zs5bx8gj3l28c";
+-  SGr-IosevkaTermSS06 = "1fiw3qmkfhfzhns0b9gkb6bzfn17qkwyx3a8i3y2q2567hr6j1v4";
+-  SGr-IosevkaTermSS07 = "14fmhhrv1f39b6shp4y8aqmmvf245l12ga00af75mdan13mqsj1s";
+-  SGr-IosevkaTermSS08 = "1mcjlhvg1sci7y3whj4zc3lf8k880pvl8w2lf2fkyyz01x4x3ixw";
+-  SGr-IosevkaTermSS09 = "17wlci26hzjxawgars1dfdj0nn4a64r24fh1m8xvay8c6n0id50d";
+-  SGr-IosevkaTermSS10 = "113mjv8hxzjcimzwg1fy1z3ii44ncaxd1kcq1n2f5czdcsawx1lj";
+-  SGr-IosevkaTermSS11 = "0hp6b8c4ggzl6j4bjbw6dwphh4klwg6qrfmksqng0p8hvsf5lkp6";
+-  SGr-IosevkaTermSS12 = "1v7l7x8c7dmaim5rjdlvn66parfpzslc8y5c77r0c1rxafxgkycd";
+-  SGr-IosevkaTermSS13 = "1z855ikw3d8gnsz8xsdnfzl4pzxyp6p6yx6mjkw8rigjgk95kq8s";
+-  SGr-IosevkaTermSS14 = "1m7csblfpc0i6ly6jlizma5h6j73y9c2dhgqgqqw0r3cgrg249wi";
+-  SGr-IosevkaTermSS15 = "10l5b9p0b5m1884wmq0jk5i31hbizy6rn19i3qj6ifnf0mni3zxs";
+-  SGr-IosevkaTermSS16 = "07rb6vpa9rq7czdc68jw68n9k742hbd1hcwa9zgd0njnwf78fjjr";
+-  SGr-IosevkaTermSS17 = "0sm63f8r27lfvk7is9ldaa9shcfwbkydd16zd78g0n13nniiw0h7";
+-  SGr-IosevkaTermSS18 = "1rx38sqclkxiql402fc33d9v4y65y3cz9wyx1p97c5wa3j686ngh";
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c1246415e951..2d626ee7372a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12766,8 +12766,6 @@ with pkgs;
+     inherit (plasma5Packages) breeze-icons;
+   };
+ 
+-  iosevka = callPackage ../data/fonts/iosevka { };
+-  iosevka-bin = callPackage ../data/fonts/iosevka/bin.nix { };
+   iosevka-comfy = recurseIntoAttrs (callPackages ../data/fonts/iosevka/comfy.nix {});
+ 
+   kde-rounded-corners = kdePackages.callPackage ../data/themes/kwin-decorations/kde-rounded-corners { };

@@ -1,42 +1,21 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: 5.9.0 -> 5.10.0
-Date: Sat, 04 Jan 2025 15:57:36 +0000
-Message-ID: <370884.patch.2cb36224ec9d@nixpkgs.nixlore.dev>
-In-Reply-To: <370884@nixpkgs.nixlore.dev>
-References: <370884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] belle-sip: update homepage
+Date: Sat, 04 Jan 2025 15:58:31 +0000
+Message-ID: <370885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370884/commits/2cb36224ec9df0e7548103c1f03cccf80cda1d25
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370885
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.9.0...v5.10.0
+Previous URL 404s
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.10.0
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index b35707d421c5..33a78c5ebeba 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.9.0";
-+  version = "5.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-X29+VKY2L5kIh7eV1b3gMJ6Oi8Jjbr6uZuysKzH9roQ=";
-+    hash = "sha256-gkwu28VWelUhjkvcosBnGuT1J0MLykOufcsn9jl7vqU=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/370885
+base-commit: dcf2debdd677291ae9059a9848eabd076898ae93

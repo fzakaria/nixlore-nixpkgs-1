@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev: substitute /usr/bin/cat in rules
-Date: Sat, 04 Jan 2025 21:38:40 +0000
-Message-ID: <370740.r2530794652@nixpkgs.nixlore.dev>
-In-Reply-To: <370740@nixpkgs.nixlore.dev>
-References: <370740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyliblo: Fix build
+Date: Sat, 04 Jan 2025 21:38:56 +0000
+Message-ID: <370735.c2571418474@nixpkgs.nixlore.dev>
+In-Reply-To: <370735@nixpkgs.nixlore.dev>
+References: <370735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370740#pullrequestreview-2530794652
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370735#issuecomment-2571418474
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+![image](https://github.com/user-attachments/assets/d03d0f3d-025a-41b9-9862-11bae2fdb3c2)

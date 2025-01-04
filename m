@@ -1,15 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ax25-apps
-Date: Sat, 04 Jan 2025 22:21:35 +0000
-Message-ID: <370906.c2571426510@nixpkgs.nixlore.dev>
-In-Reply-To: <370906@nixpkgs.nixlore.dev>
-References: <370906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile-server: fix broken build on GCC 14
+Date: Sat, 04 Jan 2025 22:21:46 +0000
+Message-ID: <370753.c2571426544@nixpkgs.nixlore.dev>
+In-Reply-To: <370753@nixpkgs.nixlore.dev>
+References: <370753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370906#issuecomment-2571426510
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#issuecomment-2571426544
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danwdart https://linux-ax25.in-berlin.de/wiki/Main_Page appears to be back online. They were getting a DDOSed but theyve resolved that issue.
+Used the commit patch instead as requested. The build failure in `matrix-synapse` is seemingly unrelated to the `pysaml2` fix, as I only disabled a few tests, and the failure is in some database tests.

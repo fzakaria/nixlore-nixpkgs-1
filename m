@@ -1,17 +1,26 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkBinaryCache: fix FileHashes
-Date: Sat, 04 Jan 2025 01:39:15 +0000
-Message-ID: <367241.r2529866018@nixpkgs.nixlore.dev>
-In-Reply-To: <367241@nixpkgs.nixlore.dev>
-References: <367241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-wallpaperengine: disable aarch64-linux build on hydra
+Date: Sat, 04 Jan 2025 09:46:08 +0000
+Message-ID: <367149.c2571020675@nixpkgs.nixlore.dev>
+In-Reply-To: <367149@nixpkgs.nixlore.dev>
+References: <367149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367241#pullrequestreview-2529866018
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367149#issuecomment-2571020675
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367149`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linux-wallpaperengine

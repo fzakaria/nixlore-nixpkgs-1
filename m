@@ -1,39 +1,33 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-server: fix broken build on GCC 14
-Date: Sat, 04 Jan 2025 05:31:17 +0000
-Message-ID: <370753.rc1902347435@nixpkgs.nixlore.dev>
-In-Reply-To: <370753.rc1902253597@nixpkgs.nixlore.dev>
-References: <370753@nixpkgs.nixlore.dev> <370753.rc1902253597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-forecast: 0.1.0 -> 0.2.0
+Date: Sat, 04 Jan 2025 05:38:39 +0000
+Message-ID: <370794.c2570133352@nixpkgs.nixlore.dev>
+In-Reply-To: <370794@nixpkgs.nixlore.dev>
+References: <370794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#discussion_r1902347435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370794#issuecomment-2570133352
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seafile-server/package.nix b/pkgs/by-name/se/seafile-server/package.nix
-> @@ -69,6 +70,13 @@ stdenv.mkDerivation {
->      oniguruma
->    ];
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/haiwen/seafile-server/pull/658.patch";
+## `nixpkgs-review` result
 
-> I thought the PR merged is very unlikely to change
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It is, but it's still possible and there's no reason to depend on it when we don't have to
+Command: `nixpkgs-review pr 370794`
 
-> Also we should avoid vendoring patches as this just leads to size increase of nixpkgs tarball.
+---
+### `x86_64-linux`
 
-But yeah this isn't fun. I suggest grabbing the patch for the current HEAD SHA over completely vendoring it -- and leaving a comment for anyone looking this over in the future
+  :white_check_mark: 1 package built:
 
-```nix
-# https://github.com/haiwen/seafile-server/pull/658
-# Favored over backporting the eventually merged commit as it doesn't contain behavioral changes
-fetchpatch {
-  url = "https://github.com/haiwen/seafile-server/commit/8029a11a731bfe142af43f230f47b93811ebaaaa.patch";
-  hash = "sha256-HEbuvPDOvRQfgj4kHGe004DdXdi5gCTcuOTsUG+Trcs=";
-};
-```
+- nix-forecast
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nix-forecast

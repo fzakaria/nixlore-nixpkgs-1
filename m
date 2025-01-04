@@ -1,143 +1,73 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wxhexeditor: refactor
-Date: Sat, 04 Jan 2025 18:45:52 +0000
-Message-ID: <370935.patch.b00775ff87cb@nixpkgs.nixlore.dev>
-In-Reply-To: <370935@nixpkgs.nixlore.dev>
-References: <370935@nixpkgs.nixlore.dev>
+Subject: `<pkg>.overridePythonAttrs { .. }` does not support `.override`
+Date: Sat, 04 Jan 2025 18:46:02 +0000
+Message-ID: <370936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370935/commits/b00775ff87cb6a9261b9b436f0dc8f04b02ec64f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370936
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wx/wxhexeditor/package.nix | 63 ++++++++++++-------------
- pkgs/top-level/all-packages.nix         |  6 ---
- 2 files changed, 31 insertions(+), 38 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/wx/wxhexeditor/package.nix b/pkgs/by-name/wx/wxhexeditor/package.nix
-index 9dda57287fc4..e581b8c50ba8 100644
---- a/pkgs/by-name/wx/wxhexeditor/package.nix
-+++ b/pkgs/by-name/wx/wxhexeditor/package.nix
-@@ -8,22 +8,41 @@
-   gettext,
-   libtool,
-   python3,
--  wxGTK,
--  openmp,
--  Cocoa,
-+  wxGTK32,
-+  llvmPackages,
- }:
- 
- stdenv.mkDerivation rec {
--  pname = "wxHexEditor";
-+  pname = "wxhexeditor";
-   version = "0.24";
- 
-   src = fetchFromGitHub {
-     repo = "wxHexEditor";
-     owner = "EUA";
-     rev = "v${version}";
--    sha256 = "08xnhaif8syv1fa0k6lc3jm7yg2k50b02lyds8w0jyzh4xi5crqj";
-+    hash = "sha256-EmdWYifwewk40s1TARYoUzx/qhyMmgmUC9tr5KKCtiM=";
-   };
- 
-+  patches = [
-+    # https://github.com/EUA/wxHexEditor/issues/90
-+    (fetchpatch {
-+      url = "https://github.com/EUA/wxHexEditor/commit/d0fa3ddc3e9dc9b05f90b650991ef134f74eed01.patch";
-+      hash = "sha256-0m+dvsPlEoRnc22O73InR+NLPWb5JiSzEwdDmyE4i/E=";
-+    })
-+    ./missing-semicolon.patch
-+  ];
-+
-+  postPatch =
-+    ''
-+      substituteInPlace Makefile \
-+        --replace-fail "/usr" "$out" \
-+        --replace-fail "mhash; ./configure" "mhash; ./configure --prefix=$out"
-+    ''
-+    + lib.optionalString stdenv.cc.isClang ''
-+      substituteInPlace Makefile \
-+        --replace-fail "-lgomp" "-lomp"
-+    '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-@@ -32,39 +51,19 @@ stdenv.mkDerivation rec {
-     gettext
-     libtool
-     python3
--    wxGTK
-+    wxGTK32
-   ];
- 
--  buildInputs =
--    lib.optionals stdenv.cc.isClang [
--      openmp
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      Cocoa
--    ];
-+  buildInputs = lib.optionals stdenv.cc.isClang [
-+    llvmPackages.openmp
-+  ];
- 
-   preConfigure = "patchShebangs .";
- 
--  prePatch =
--    ''
--      substituteInPlace Makefile --replace "/usr" "$out"
--      substituteInPlace Makefile --replace "mhash; ./configure" "mhash; ./configure --prefix=$out"
--    ''
--    + lib.optionalString stdenv.cc.isClang ''
--      substituteInPlace Makefile --replace "-lgomp" "-lomp"
--    '';
--
--  patches = [
--    # https://github.com/EUA/wxHexEditor/issues/90
--    (fetchpatch {
--      url = "https://github.com/EUA/wxHexEditor/commit/d0fa3ddc3e9dc9b05f90b650991ef134f74eed01.patch";
--      sha256 = "1wcb70hrnhq72frj89prcqylpqs74xrfz3kdfdkq84p5qfz9svyj";
--    })
--    ./missing-semicolon.patch
-+  makeFlags = lib.optionals stdenv.cc.isGNU [
-+    "OPTFLAGS=-fopenmp"
-   ];
- 
--  makeFlags = lib.optionals stdenv.cc.isGNU [ "OPTFLAGS=-fopenmp" ];
--
-   meta = {
-     description = "Hex Editor / Disk Editor for Huge Files or Devices";
-     longDescription = ''
-@@ -79,8 +78,8 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "http://www.wxhexeditor.org/";
-     license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ wegank ];
-     mainProgram = "wxHexEditor";
-+    platforms = lib.platforms.unix;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12a611fa2e95..0b233356a78f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15879,12 +15879,6 @@ with pkgs;
- 
-   wsjtx = qt5.callPackage ../applications/radio/wsjtx { };
- 
--  wxhexeditor = callPackage ../by-name/wx/wxhexeditor/package.nix {
--    inherit (darwin.apple_sdk.frameworks) Cocoa;
--    inherit (llvmPackages) openmp;
--    wxGTK = wxGTK32;
--  };
--
-   x11basic = callPackage ../development/compilers/x11basic {
-     autoconf = buildPackages.autoconf269;
-   };
+The result of `<pkg>.overridePythonAttrs { .. }` is missing a `.override` attribute.
+
+This differs from the behavior of `overrideAttrs`, and makes it impossible to override packages in some NixOS services that call `package.override` (e.g. https://github.com/NixOS/nixpkgs/blob/01988fe46ef80fd060eaeafb31dc1f4b645dcce4/nixos/modules/services/misc/paperless.nix#L200).
+
+## Steps To Reproduce
+```
+nix-repl> pkgs.python3Packages.six.overridePythonAttrs {} ? override
+false
+```
+Note that the result of `<pkg>.overrideAttrs` does have the `override` attribute, and it seems to behave as expected (although `overrideAttrs` does not behave as intended on results of `buildPythonPackage`):
+```
+nix-repl> (pkgs.python3Packages.six.overrideAttrs {}).override { buildPythonPackage = null; }
+...
+error: attempt to call something which is not a function but null: null
+```
+## Expected behavior
+
+`<pkg>.overridePythonAttrs { .. }` should have a `.override` attribute, and this should have the same behavior as `(<pkg>.overrideAttrs { .. }).override` (namely, allowing one to replace arguments of the original derivation).
+
+## Additional context
+
+It seems that the following commit removed the `override` attribute from the result of `overridePythonAttrs`: https://github.com/NixOS/nixpkgs/commit/58bfe741230877e32be930a581bd2f89980b40d5
+
+However, prior to this commit, the `override` attribute did not work in the same way as it does for `overrideAttrs`; instead, it appears to silently fail to replace arguments:
+```
+nix-repl> :lf github:nixos/nixpkgs/168b78645b485176babf8353dfff1511c659b858 # parent of 58bfe74
+nix-repl> pkgs = legacyPackages.x86_64-linux
+nix-repl> (pkgs.python3Packages.six.overridePythonAttrs {}).override { buildPythonPackage = null; }
+«derivation /nix/store/q18h7hmjqhi3b371q9mr9b40xyypr67k-python3.12-six-1.16.0.drv»
+```
+Possibly related: https://github.com/NixOS/nixpkgs/issues/267293
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.68, NixOS, 24.11 (Vicuna), 24.11.20241231.edf04b7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/mr3pq6jnd0j7vny01q8r8a2ij8z2mn2d-source
+
+## Notify maintainers
+
+@FRidh
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370936

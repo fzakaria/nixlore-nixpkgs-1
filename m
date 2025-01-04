@@ -1,26 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux-wallpaperengine: disable aarch64-linux build on hydra
-Date: Sat, 04 Jan 2025 09:46:08 +0000
-Message-ID: <367149.c2571020675@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 11:42:35 +0000
+Message-ID: <367149.c2571263478@nixpkgs.nixlore.dev>
 In-Reply-To: <367149@nixpkgs.nixlore.dev>
 References: <367149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367149#issuecomment-2571020675
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367149#issuecomment-2571263478
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367149`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linux-wallpaperengine
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5042

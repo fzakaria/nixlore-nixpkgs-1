@@ -1,66 +1,93 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] dune-release: replace `git` with `gitMinimal`
-Date: Sat, 04 Jan 2025 16:35:30 +0000
-Message-ID: <370895.patch.1a91e2f24b01@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/40] cargo-crev: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 16:35:31 +0000
+Message-ID: <370895.patch.756d00ccfb96@nixpkgs.nixlore.dev>
 In-Reply-To: <370895@nixpkgs.nixlore.dev>
 References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/1a91e2f24b014f14e81fb56032a3b88521120902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/756d00ccfb963491c4eafd60882bc1b1af39860c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/dune-release/default.nix | 9 ++++++---
- pkgs/top-level/ocaml-packages.nix                     | 2 +-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ .../tools/rust/cargo-crev/default.nix         | 54 +++++++++++++------
+ 1 file changed, 37 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
-index bd061e4bddf6..d402387a7778 100644
---- a/pkgs/development/tools/ocaml/dune-release/default.nix
-+++ b/pkgs/development/tools/ocaml/dune-release/default.nix
-@@ -19,7 +19,7 @@
-   yojson,
-   astring,
-   opam,
--  git,
+diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
+index 31bc6f219ab4..b9ee51deb2ee 100644
+--- a/pkgs/development/tools/rust/cargo-crev/default.nix
++++ b/pkgs/development/tools/rust/cargo-crev/default.nix
+@@ -1,15 +1,17 @@
+-{ lib, stdenv
+-, fetchFromGitHub
+-, rustPlatform
+-, perl
+-, pkg-config
+-, SystemConfiguration
+-, Security
+-, CoreFoundation
+-, curl
+-, libiconv
+-, openssl
+-, git
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  perl,
++  pkg-config,
++  SystemConfiguration,
++  Security,
++  CoreFoundation,
++  curl,
++  libiconv,
++  openssl,
 +  gitMinimal,
-   findlib,
-   mercurial,
-   bzip2,
-@@ -34,7 +34,7 @@ let
-   runtimeInputs = [
-     opam
-     findlib
--    git
-+    gitMinimal
-     mercurial
-     bzip2
-     gnutar
-@@ -78,7 +78,10 @@ buildDunePackage rec {
-     astring
-     fpath
-   ];
--  nativeCheckInputs = [ odoc ];
-+  nativeCheckInputs = [
-+    odoc
-+    gitMinimal
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -31,17 +33,35 @@ rustPlatform.buildRustPackage rec {
+     git config --global user.email "nobody@example.com"
+   '';
+ 
+-  nativeBuildInputs = [ perl pkg-config ];
++  nativeBuildInputs = [
++    perl
++    pkg-config
 +  ];
-   checkInputs = [ alcotest ] ++ runtimeInputs;
-   doCheck = true;
  
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 093a0638c8c7..9f389c1be5dd 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -418,7 +418,7 @@ let
-     dune-private-libs = callPackage ../development/ocaml-modules/dune-private-libs { };
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ SystemConfiguration Security CoreFoundation libiconv curl ];
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      SystemConfiguration
++      Security
++      CoreFoundation
++      libiconv
++      curl
++    ];
  
-     dune-release = callPackage ../development/tools/ocaml/dune-release {
--      inherit (pkgs) opam git mercurial coreutils gnutar bzip2;
-+      inherit (pkgs) opam gitMinimal mercurial coreutils gnutar bzip2;
-     };
+-  nativeCheckInputs = [ git ];
++  nativeCheckInputs = [ gitMinimal ];
  
-     dune-rpc = callPackage ../development/ocaml-modules/dune-rpc { };
+   meta = with lib; {
+     description = "Cryptographically verifiable code review system for the cargo (Rust) package manager";
+     mainProgram = "cargo-crev";
+     homepage = "https://github.com/crev-dev/cargo-crev";
+-    license = with licenses; [ asl20 mit mpl20 ];
+-    maintainers = with maintainers; [ b4dm4n matthiasbeyer ];
++    license = with licenses; [
++      asl20
++      mit
++      mpl20
++    ];
++    maintainers = with maintainers; [
++      b4dm4n
++      matthiasbeyer
++    ];
+   };
+ }

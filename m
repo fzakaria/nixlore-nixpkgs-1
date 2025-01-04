@@ -1,42 +1,27 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "mr-cheffy" <mr-cheffy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiqc: init at 1.25.1
-Date: Sat, 04 Jan 2025 23:06:38 +0000
-Message-ID: <364029.r2530800531@nixpkgs.nixlore.dev>
-In-Reply-To: <364029@nixpkgs.nixlore.dev>
-References: <364029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
+Date: Sat, 04 Jan 2025 23:34:40 +0000
+Message-ID: <363992.rc1903168302@nixpkgs.nixlore.dev>
+In-Reply-To: <363992.patch.2e6e6a9e8553@nixpkgs.nixlore.dev>
+References: <363992@nixpkgs.nixlore.dev> <363992.patch.2e6e6a9e8553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364029#pullrequestreview-2530800531
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#discussion_r1903168302
+X-GitHub-Login: mr-cheffy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, tests fails to run : 
-```bash
-       last 25 log lines:
-       >     custom_content | some_science: Found 1 sample (image)
-       > ------------------------------ Captured log call -------------------------------
-       > INFO     multiqc.core.file_search:file_search.py:56 Search path: /build/multiqc/test-data/data/custom_content
-       > INFO     multiqc.core.file_search:file_search.py:56 Search path: /build/multiqc
-       > INFO     multiqc.core.file_search:file_search.py:76 Only using modules: custom_content
-       > ERROR    multiqc.report:report.py:365 Error: MultiQC is running in source code directory! /build/multiqc
-       > WARNING  multiqc.report:report.py:366 Please see the docs for how to use MultiQC: https://docs.seqera.io/multiqc/#running-multiqc
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:238 Not able to parse custom data in box_single_sample_mqc.txt
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:238 Not able to parse custom data in linegraph_multiple_samples_mqc.txt
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:707 Inconsistent number of columns found in table_data_mqc.out! Skipping..
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:238 Not able to parse custom data in table_data_mqc.out
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:707 Inconsistent number of columns found in with_parent_id_table_mqc.txt! Skipping..
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:238 Not able to parse custom data in with_parent_id_table_mqc.txt
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:238 Not able to parse custom data in general_stats_txt_mqc.tsv
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:707 Inconsistent number of columns found in table_txt_mqc.txt! Skipping..
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:238 Not able to parse custom data in table_txt_mqc.txt
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:537 Image plot type found with more than one dataset in Test-Mire2
-       > INFO     multiqc.modules.custom_content.custom_content:custom_content.py:351 Test-Mire2: Found 1 sample (image)
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:537 Image plot type found with more than one dataset in dupRadar_plot
-       > INFO     multiqc.modules.custom_content.custom_content:custom_content.py:351 dupRadar_plot: Found 1 sample (image)
-       > WARNING  multiqc.modules.custom_content.custom_content:custom_content.py:537 Image plot type found with more than one dataset in some_science
-       > INFO     multiqc.modules.custom_content.custom_content:custom_content.py:351 some_science: Found 1 sample (image)
-       > =========================== short test summary info ============================
-       > FAILED tests/test_custom_content.py::test_on_all_example_files - pydantic_core._pydantic_core.ValidationError: 9 validation errors for InputRow
-```
+> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+> @@ -0,0 +1,440 @@
+> [...]
+> +      echo "ac_add_options --with-libclang-path=/usr/lib64" >> ./configs/linux/mozconfig
+> +
+> +      # linux mozconfig
+> +      sed -i 's/x86-\(64\|64-v3\)/native/g' ./configs/linux/mozconfig
+> +      sed -i 's/x86_64-pc-linux/aarch64-linux-gnu/g' ./configs/linux/mozconfig
+> +
+> +      # eme/widevine must be disabled on arm64 (thx google)
+> +      sed -i '/--enable-eme/s/^/# /' ./configs/common/mozconfig
+
+You can just set `exoirt SURFER_COMPAT="arm64"` at build time

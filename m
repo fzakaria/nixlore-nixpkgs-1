@@ -1,66 +1,52 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] vscode-extensions.visualjj.visualjj: add sources for the different architectures
-Date: Sat, 04 Jan 2025 00:28:09 +0000
-Message-ID: <370761.patch.962d4a81a4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] pocl: 0.6.0 -> 6.0-unstable-2025-01-02
+Date: Sat, 04 Jan 2025 00:28:10 +0000
+Message-ID: <370761.patch.f5ef950cfe12@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/962d4a81a4cdb6bc3ae409d11a1fd6183d55d605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/f5ef950cfe12ef5f85b10c5cb4ca2f2c3a7c2660
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/visualjj.visualjj/default.nix  | 34 +++++++++++++++----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+This fixes build with LLVM 19. The needed commit in question is https://github.com/pocl/pocl/commit/2ec5e820a9b5d58fb770cf9a3dc1795ca1a418d4 but it couldn't be applied automatically due to merge conflict. So let's move to unstable (latest commit as of now).
 
-diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-index 2950e7ab0006..ceece0447b0f 100644
---- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-@@ -1,15 +1,37 @@
- {
-+  stdenvNoCC,
-   lib,
-   vscode-utils,
- }:
+Additionally add johnrtitor as maintainer
+
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+---
+ pkgs/by-name/po/pocl/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
+index 795a3893d873..4f1d93a72eb8 100644
+--- a/pkgs/by-name/po/pocl/package.nix
++++ b/pkgs/by-name/po/pocl/package.nix
+@@ -36,13 +36,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pocl";
+-  version = "6.0";
++  version = "6.0-unstable-2025-01-02";
  
- vscode-utils.buildVscodeMarketplaceExtension {
--  mktplcRef = {
--    name = "visualjj";
--    publisher = "visualjj";
--    version = "0.13.4";
--    hash = "sha256-/uuLRkEY430R5RS7B6972iginpA3pWpApjI6RUTxcHM=";
--  };
-+  mktplcRef =
-+    let
-+      sources = {
-+        "x86_64-linux" = {
-+          arch = "linux-x64";
-+          hash = "sha256-q9ubYkhrV28sB9CV1dyBEIFEkTrkGHRXdz5+4xjeVzI=";
-+        };
-+        "x86_64-darwin" = {
-+          arch = "darwin-x64";
-+          hash = "sha256-vV5u1QBICz3GIYRgH9UWM38a8YXtvW0u8r7c1SaKwxM=";
-+        };
-+        "aarch64-linux" = {
-+          arch = "linux-arm64";
-+          hash = "sha256-fgT4brIhHI6gNCcsbHpz+v4/diyox2VoFlvCnhPIbPM=";
-+        };
-+        "aarch64-darwin" = {
-+          arch = "darwin-arm64";
-+          hash = "sha256-/uuLRkEY430R5RS7B6972iginpA3pWpApjI6RUTxcHM=";
-+        };
-+      };
-+    in
-+    {
-+      name = "visualjj";
-+      publisher = "visualjj";
-+      version = "0.13.4";
-+    }
-+    // sources.${stdenvNoCC.system} or (throw "Unsupported system ${stdenvNoCC.system}");
+   src = fetchFromGitHub {
+     owner = "pocl";
+     repo = "pocl";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-NHR9yrI6Odb/s/OBnEVifdcLEXvwqzAMZWpGViv2cJg=";
++    rev = "acf4ea163b7346d20b3023d41c1141f094acc755";
++    hash = "sha256-d/BD8YkdMYtu6yFlGNXrsz7PVIrzBvvYLU1JRv7ZJmc=";
+   };
  
-   meta = {
-     description = "Jujutsu version control integration, for simpler Git workflow";
+   cmakeFlags = [
+@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       jansol
++      johnrtitor
+       xddxdd
+     ];
+     platforms = lib.platforms.unix;

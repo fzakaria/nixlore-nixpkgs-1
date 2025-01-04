@@ -1,52 +1,44 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Mitchell Skaggs" <skaggsm333@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.tinytag: 1.10.4 -> 2.0.0
-Date: Sat, 04 Jan 2025 00:27:00 +0000
-Message-ID: <370761.patch.e94b558c5c77@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] dell-command-configure: fix missing include in wrapper
+Date: Sat, 04 Jan 2025 00:27:01 +0000
+Message-ID: <370761.patch.ed4bda45fed3@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/e94b558c5c775df08af57edaa66e2e2e26e8feb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/ed4bda45fed3c0c5958f551f59d3f14bc85315e5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also removes unused `rec`.
 ---
- pkgs/development/python-modules/tinytag/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/de/dell-command-configure/package.nix   | 2 +-
+ pkgs/by-name/de/dell-command-configure/wrapper-lib.c | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
-index c15501951792..935c7e4d0686 100644
---- a/pkgs/development/python-modules/tinytag/default.nix
-+++ b/pkgs/development/python-modules/tinytag/default.nix
-@@ -3,22 +3,26 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  flit-core,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "tinytag";
--  version = "1.10.1";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tinytag";
-     repo = "tinytag";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Kg67EwDIi/Io7KKnNiqPzQKginrfuE6FAeOCjFgEJkY=";
-+    hash = "sha256-HSDEsyM9jGmS0o/EQj0GS/Ur4aepFgv8VpVNoJTyZGA=";
+diff --git a/pkgs/by-name/de/dell-command-configure/package.nix b/pkgs/by-name/de/dell-command-configure/package.nix
+index 52e79a25082e..d7df3dcf31ea 100644
+--- a/pkgs/by-name/de/dell-command-configure/package.nix
++++ b/pkgs/by-name/de/dell-command-configure/package.nix
+@@ -70,7 +70,7 @@ let
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    flit-core
-+  ];
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   inherit version;
+   pname = "dell-command-configure";
  
-   pythonImportsCheck = [ "tinytag" ];
+diff --git a/pkgs/by-name/de/dell-command-configure/wrapper-lib.c b/pkgs/by-name/de/dell-command-configure/wrapper-lib.c
+index f93bcd58ab75..90ea786f727b 100755
+--- a/pkgs/by-name/de/dell-command-configure/wrapper-lib.c
++++ b/pkgs/by-name/de/dell-command-configure/wrapper-lib.c
+@@ -1,5 +1,6 @@
+ #include <stdio.h>
+ #include <string.h>
++#include <unistd.h>
  
+ static const char from[] =  "/usr/lib/ext/dell/omreg.cfg";
+ static const char to[] = "@to@";

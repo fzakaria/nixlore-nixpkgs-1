@@ -1,39 +1,29 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] magnetophonDSP.VoiceOfFaust: fix strictDeps build, disable PIE
-Date: Sat, 04 Jan 2025 22:08:15 +0000
-Message-ID: <370993.patch.571db1ae4a17@nixpkgs.nixlore.dev>
-In-Reply-To: <370993@nixpkgs.nixlore.dev>
-References: <370993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piston-cli: 1.4.3 -> 1.5.0, tweak, fetchFromGitHub, versionCheckHook
+Date: Sat, 04 Jan 2025 22:08:29 +0000
+Message-ID: <370904.rc1903159712@nixpkgs.nixlore.dev>
+In-Reply-To: <370904.patch.cde58d04b20d@nixpkgs.nixlore.dev>
+References: <370904@nixpkgs.nixlore.dev> <370904.patch.cde58d04b20d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370993/commits/571db1ae4a174e3ce709137fc4ef19758735b99f
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370904#discussion_r1903159712
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/magnetophonDSP/VoiceOfFaust/default.nix           | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/pi/piston-cli/package.nix b/pkgs/by-name/pi/piston-cli/package.nix
+> @@ -2,48 +2,67 @@
+> [...]
+>      "more-itertools"
+>      "PyYAML"
+> +    "requests-cache"
+>    ];
+>  
+> -  meta = with lib; {
+> -    broken = stdenv.hostPlatform.isDarwin;
+> +  doInstallCheck = true;
 
-diff --git a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-index 983e3924f815..50a5aa29af4e 100644
---- a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-+++ b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-@@ -27,11 +27,15 @@ stdenv.mkDerivation rec {
- 
-   pitchTracker = puredata-with-plugins plugins;
- 
--  buildInputs = [
-+  nativeBuildInputs = [
-     faust2jack
-     faust2lv2
-   ];
- 
-+  # ld: crtbegin.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a PIE object
-+  # ld: failed to set dynamic section sizes: bad value
-+  hardeningDisable = [ "pie" ];
-+
-   enableParallelBuilding = true;
- 
-   dontWrapQtApps = true;
+```suggestion
+```
+This is useless I think.

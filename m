@@ -1,125 +1,40 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] changedetection-io: format
-Date: Sat, 04 Jan 2025 11:40:57 +0000
-Message-ID: <370831.patch.fc4cb7000ef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] changedetection-io: 0.48.01 -> 0.48.05
+Date: Sat, 04 Jan 2025 11:40:58 +0000
+Message-ID: <370831.patch.570d0e8edc08@nixpkgs.nixlore.dev>
 In-Reply-To: <370831@nixpkgs.nixlore.dev>
 References: <370831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370831/commits/fc4cb7000ef5948c743f31383b985795e6d3d196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370831/commits/570d0e8edc0836657716df8855b80f6c01adb5bb
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 9f95a717f998f8019ecc79fba81c28edc04be126)
 ---
- .../by-name/ch/changedetection-io/package.nix | 92 ++++++++++---------
- 1 file changed, 48 insertions(+), 44 deletions(-)
+ pkgs/by-name/ch/changedetection-io/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
-index bce23a1042fc..797c6096e2d0 100644
+index 797c6096e2d0..390f4079216b 100644
 --- a/pkgs/by-name/ch/changedetection-io/package.nix
 +++ b/pkgs/by-name/ch/changedetection-io/package.nix
-@@ -1,6 +1,7 @@
--{ lib
--, fetchFromGitHub
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
- }:
+@@ -6,14 +6,14 @@
  
  python3.pkgs.buildPythonApplication rec {
-@@ -17,47 +18,50 @@ python3.pkgs.buildPythonApplication rec {
+   pname = "changedetection-io";
+-  version = "0.48.01";
++  version = "0.48.05";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+     tag = version;
+-    hash = "sha256-iUg6AzI92t8tZGX9LXkU1n8Q94qm/F7xWwsCMkClBnw=";
++    hash = "sha256-oOuHPOvs3qcQcibKyChe2AK1OB3JK/xRKUp1cj5p5PU=";
+   };
  
    pythonRelaxDeps = true;
- 
--  propagatedBuildInputs = with python3.pkgs; [
--    apprise
--    beautifulsoup4
--    brotli
--    babel
--    chardet
--    cryptography
--    dnspython
--    elementpath
--    eventlet
--    feedgen
--    flask
--    flask-compress
--    flask-cors
--    flask-expects-json
--    flask-login
--    flask-paginate
--    flask-restful
--    flask-wtf
--    greenlet
--    inscriptis
--    jinja2
--    jinja2-time
--    jsonpath-ng
--    jq
--    loguru
--    lxml
--    paho-mqtt
--    playwright
--    pyee
--    pyppeteer
--    pytz
--    requests
--    selenium
--    setuptools
--    timeago
--    urllib3
--    validators
--    werkzeug
--    wtforms
--  ] ++ requests.optional-dependencies.socks;
-+  propagatedBuildInputs =
-+    with python3.pkgs;
-+    [
-+      apprise
-+      beautifulsoup4
-+      brotli
-+      babel
-+      chardet
-+      cryptography
-+      dnspython
-+      elementpath
-+      eventlet
-+      feedgen
-+      flask
-+      flask-compress
-+      flask-cors
-+      flask-expects-json
-+      flask-login
-+      flask-paginate
-+      flask-restful
-+      flask-wtf
-+      greenlet
-+      inscriptis
-+      jinja2
-+      jinja2-time
-+      jsonpath-ng
-+      jq
-+      loguru
-+      lxml
-+      paho-mqtt
-+      playwright
-+      pyee
-+      pyppeteer
-+      pytz
-+      requests
-+      selenium
-+      setuptools
-+      timeago
-+      urllib3
-+      validators
-+      werkzeug
-+      wtforms
-+    ]
-+    ++ requests.optional-dependencies.socks;
- 
-   # tests can currently not be run in one pytest invocation and without docker
-   doCheck = false;

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 19.1.1 -> 19.1.2
-Date: Sat, 04 Jan 2025 11:05:38 +0000
-Message-ID: <370268.c2571255481@nixpkgs.nixlore.dev>
-In-Reply-To: <370268@nixpkgs.nixlore.dev>
-References: <370268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: 7.8.5 -> 7.8.6
+Date: Sat, 04 Jan 2025 11:07:21 +0000
+Message-ID: <370423.merged.1735988841@nixpkgs.nixlore.dev>
+In-Reply-To: <370423@nixpkgs.nixlore.dev>
+References: <370423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370268#issuecomment-2571255481
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370423
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Merged into master as 3284e76996df787a84e0de0c724c26fb102d70d2.

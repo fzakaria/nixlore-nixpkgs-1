@@ -1,23 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
-Date: Sat, 04 Jan 2025 17:32:59 +0000
-Message-ID: <341421.c2571363308@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 17:55:54 +0000
+Message-ID: <341421.c2571368634@nixpkgs.nixlore.dev>
 In-Reply-To: <341421@nixpkgs.nixlore.dev>
 References: <341421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#issuecomment-2571363308
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#issuecomment-2571368634
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like this broke https://www.postgresql.org/docs/current/view-pg-config.html
+> What's your use-case for the pg_config view / function?
 
-Yes, we broke this intentionally.
+@wolfgangwalther previously anonymizer extension added with `postgresql_15.withPackages` worked because pg_config were returning correct sharedir https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/1.3.2/anon.sql#L917-919
 
-Otherwise it's impossible to keep the default output free from references to the dev output - and thus a huge closure size.
-
-Instead of returning useless nuked references in that view, we opted to just strip its entire contents away.
-
-What's your use-case for the pg_config view / function?
+I can probably fix my usecase passing sharedir into the script.
+Not sure how widespread pg_config() usage,  github search shows 800+ matches for  https://github.com/search?q=%2Fselect.*pg_config%2F&type=code

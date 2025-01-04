@@ -1,63 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-exporters/fastly: fix secret handling
-Date: Sat, 04 Jan 2025 17:00:55 +0000
-Message-ID: <370903.patch.f247dc37f7b1@nixpkgs.nixlore.dev>
-In-Reply-To: <370903@nixpkgs.nixlore.dev>
-References: <370903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] piston-cli: 1.4.3 -> 1.5.0, tweak, fetchFromGitHub, versionCheckHook
+Date: Sat, 04 Jan 2025 17:01:21 +0000
+Message-ID: <370904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370903/commits/f247dc37f7b1785aca7599988770da7a3e5e1b52
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370904
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The exporter expects the token as an environment variable, not a path
-to the file containing the token.
+piston-cli: 1.4.3 -> 1.5.0, tweak, fetchFromGitHub, versionCheckHook
 
-(cherry picked from commit 62f35da2a1d8bee6fcbf650e282f09e161b98c88)
+Replaces: https://github.com/NixOS/nixpkgs/pull/370707
+
+Tested and it works even though the upstream repo is archived.
+
+nativeInstallCheckInputs is being a no-op for some reason so I put versionCheckHook in nativeCheckInputs.
+
+Signed-off-by: lucasew <lucas59356@gmail.com>
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../services/monitoring/prometheus/exporters/fastly.nix  | 9 ++++-----
- nixos/tests/prometheus-exporters.nix                     | 2 +-
- 2 files changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-index e470ebe2eb59..dab8b7a283b8 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-@@ -31,18 +31,17 @@ in
-       '';
-     };
- 
--    tokenPath = mkOption {
-+    environmentFile = mkOption {
-       type = path;
-       description = ''
--        A run-time path to the token file, which is supposed to be provisioned
--        outside of Nix store.
-+        An environment file containg at least the FASTLY_API_TOKEN= environment
-+        variable.
-       '';
-     };
-   };
-   serviceOpts = {
-     serviceConfig = {
--      LoadCredential = "fastly-api-token:${cfg.tokenPath}";
--      Environment = [ "FASTLY_API_TOKEN=%d/fastly-api-token" ];
-+      EnvironmentFile = cfg.environmentFile;
-       ExecStart = escapeSystemdExecArgs (
-         [
-           (getExe pkgs.prometheus-fastly-exporter)
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 4aacd8e5a849..347bf9131489 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -399,7 +399,7 @@ let
-     fastly = {
-       exporterConfig = {
-         enable = true;
--        tokenPath = pkgs.writeText "token" "abc123";
-+        environmentFile = pkgs.writeText "fastly-exporter-env" "FASTLY_API_TOKEN=abc123";
-       };
- 
-       exporterTest = ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370904
+base-commit: aec3457418b2176287e71b7b740996227d3979ce

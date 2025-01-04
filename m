@@ -1,42 +1,30 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] mmex: remove code for macOS < 11
-Date: Sat, 04 Jan 2025 22:10:48 +0000
-Message-ID: <370995.patch.c10bb4c2a6a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] kitty: remove code for macOS < 11
+Date: Sat, 04 Jan 2025 22:10:49 +0000
+Message-ID: <370995.patch.f84d6275fee2@nixpkgs.nixlore.dev>
 In-Reply-To: <370995@nixpkgs.nixlore.dev>
 References: <370995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370995/commits/c10bb4c2a6a6a878df48772cee59421137357655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370995/commits/f84d6275fee2301f052b2bde665496d736d0953c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/mmex/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/applications/terminal-emulators/kitty/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
-index af29fa9e9b05..c45500832f64 100644
---- a/pkgs/applications/office/mmex/default.nix
-+++ b/pkgs/applications/office/mmex/default.nix
-@@ -39,15 +39,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index 8e788f270867..d596b8f936e2 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -146,7 +146,6 @@ buildPythonApplication rec {
+     mkdir ./fonts/
+     cp "${nerd-fonts.symbols-only}/share/fonts/truetype/NerdFonts/Symbols/SymbolsNerdFontMono-Regular.ttf" ./fonts/
  
--  postPatch =
--    lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
--      substituteInPlace src/platfdep_mac.mm \
--        --replace "appearance.name == NSAppearanceNameDarkAqua" "NO"
--    ''
--    + lib.optionalString (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isx86_64) ''
--      substituteInPlace 3rd/CMakeLists.txt \
--        --replace "-msse4.2 -maes" ""
--    '';
-+  postPatch = lib.optionalString (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isx86_64) ''
-+    substituteInPlace 3rd/CMakeLists.txt \
-+      --replace "-msse4.2 -maes" ""
-+  '';
- 
-   nativeBuildInputs =
-     [
+-    ${ lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) "export MACOSX_DEPLOYMENT_TARGET=11" }
+     ${if stdenv.hostPlatform.isDarwin then ''
+       ${python.pythonOnBuildForHost.interpreter} setup.py build ${darwinOptions}
+       make docs

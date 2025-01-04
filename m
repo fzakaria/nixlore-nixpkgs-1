@@ -1,80 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vimPlugins.nvim-java: init at 2024-12-24
-Date: Sat, 04 Jan 2025 14:24:51 +0000
-Message-ID: <370865.patch.7e1e0345a393@nixpkgs.nixlore.dev>
-In-Reply-To: <370865@nixpkgs.nixlore.dev>
-References: <370865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unbound: pull changes to master
+Date: Sat, 04 Jan 2025 14:25:25 +0000
+Message-ID: <370866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370865/commits/7e1e0345a3932df5b594831574bb0844517bf317
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370866
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/vim/plugins/generated.nix | 12 ++++++++++++
- .../applications/editors/vim/plugins/overrides.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 3 files changed, 27 insertions(+)
+Fixes https://github.com/NixOS/nixpkgs/pull/370087#issuecomment-2571278456
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 32789a8c3fb9..9b513f61f2a5 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -9126,6 +9126,18 @@ final: prev:
-     meta.homepage = "https://github.com/idanarye/nvim-impairative/";
-   };
- 
-+  nvim-java = buildVimPlugin {
-+    pname = "nvim-java";
-+    version = "2024-12-24";
-+    src = fetchFromGitHub {
-+      owner = "nvim-java";
-+      repo = "nvim-java";
-+      rev = "e8e84413ca03e7d0541921e795b2e6bf8801f186";
-+      sha256 = "0hhjhigmwydsa4wq5f6gkkv09bajvdyajg21k5xfqmh1mblxf5sr";
-+    };
-+    meta.homepage = "https://github.com/nvim-java/nvim-java/";
-+  };
-+
-   nvim-java-core = buildVimPlugin {
-     pname = "nvim-java-core";
-     version = "2024-12-25";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index a797d0669055..34c5dcb6d04e 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2129,6 +2129,20 @@ in
-     dependencies = [ self.nvim-treesitter ];
-   };
- 
-+  nvim-java = super.nvim-java.overrideAttrs {
-+    dependencies = with self; [
-+      lua-async-await
-+      mason-nvim
-+      nui-nvim
-+      nvim-dap
-+      nvim-java-core
-+      nvim-java-dap
-+      nvim-java-refactor
-+      nvim-java-test
-+      nvim-lspconfig
-+    ];
-+  };
-+
-   nvim-java-core = super.nvim-java-core.overrideAttrs {
-     dependencies = with self; [
-       mason-nvim
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index f6a21ad7d6dc..5509813fb019 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -757,6 +757,7 @@ https://github.com/Iron-E/nvim-highlite/,,
- https://github.com/kevinhwang91/nvim-hlslens/,,
- https://github.com/neovimhaskell/nvim-hs.vim/,,
- https://github.com/idanarye/nvim-impairative/,HEAD,
-+https://github.com/nvim-java/nvim-java/,HEAD,
- https://github.com/nvim-java/nvim-java-core/,HEAD,
- https://github.com/nvim-java/nvim-java-dap/,HEAD,
- https://github.com/mfussenegger/nvim-jdtls/,,
+A similar change was already pushed to staging (see #364656). To make staging easier to merge, revert the previous commit and apply the one in staging.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370866
+base-commit: 743ee1fb71cdedf23bac62d730e1809d7895e8a2

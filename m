@@ -1,29 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.taichi: init at 1.7.3
-Date: Sat, 04 Jan 2025 18:37:43 +0000
-Message-ID: <370780.c2571378923@nixpkgs.nixlore.dev>
-In-Reply-To: <370780@nixpkgs.nixlore.dev>
-References: <370780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: enable whatsapp module
+Date: Sat, 04 Jan 2025 18:38:27 +0000
+Message-ID: <370927.rc1903137276@nixpkgs.nixlore.dev>
+In-Reply-To: <370927.patch.9308a1c1deb0@nixpkgs.nixlore.dev>
+References: <370927@nixpkgs.nixlore.dev> <370927.patch.9308a1c1deb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370780#issuecomment-2571378923
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370927#discussion_r1903137276
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/nc/nchat/package.nix b/pkgs/by-name/nc/nchat/package.nix
+> @@ -24,16 +27,56 @@ stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+> +  libcgowm = buildGoModule {
+> +    pname = "nchat-wmchat-libcgowm";
+> +    inherit version;
+> +
+> +    inherit src;
+> +    sourceRoot = "source/lib/wmchat/go";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370780`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.taichi
-- python312Packages.taichi.dist
-- python313Packages.taichi
-- python313Packages.taichi.dist
+```suggestion
+    sourceRoot = "${src.name}/lib/wmchat/go";
+```

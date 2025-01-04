@@ -1,59 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mcdreforged: 2.13.2 -> 2.14.4
-Date: Sat, 04 Jan 2025 07:57:52 +0000
-Message-ID: <365373.c2570620857@nixpkgs.nixlore.dev>
-In-Reply-To: <365373@nixpkgs.nixlore.dev>
-References: <365373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: build from source
+Date: Sat, 04 Jan 2025 12:09:06 +0000
+Message-ID: <365210.c2571269543@nixpkgs.nixlore.dev>
+In-Reply-To: <365210@nixpkgs.nixlore.dev>
+References: <365210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365373#issuecomment-2570620857
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365210#issuecomment-2571269543
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365373`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mcdreforged
-- python312Packages.mcdreforged.dist
-- python313Packages.mcdreforged
-- python313Packages.mcdreforged.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mcdreforged
-- python312Packages.mcdreforged.dist
-- python313Packages.mcdreforged
-- python313Packages.mcdreforged.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mcdreforged
-- python312Packages.mcdreforged.dist
-- python313Packages.mcdreforged
-- python313Packages.mcdreforged.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mcdreforged
-- python312Packages.mcdreforged.dist
-- python313Packages.mcdreforged
-- python313Packages.mcdreforged.dist
+I think you need to package butlerd too and replace it in the souce directory

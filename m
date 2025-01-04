@@ -1,64 +1,59 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] virtualbox: fix X11 shared clipboard
-Date: Sat, 04 Jan 2025 00:28:06 +0000
-Message-ID: <370761.patch.d584a8bb0d54@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] jack1: 0.125.0 -> 0.126.0
+Date: Sat, 04 Jan 2025 00:28:07 +0000
+Message-ID: <370761.patch.9e93bb5054e3@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/d584a8bb0d54fa041654481bd264ac934b4b5e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/9e93bb5054e38e1028de935262fb55730aabe853
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the update to version 7.1.4,
-clipboard sharing is broken if the host runs in X11.
-The exact preconditions to trigger the bug are still unclear to me:
-It can reliably be reproduced if the host
-runs within a plasma5 desktop environemnt,
-while the bug does not occur in an Xfce environment.
-The guest OS doesn't seem to matter
-(tested with Windows 11 and NixOS).
+celt should be pinned to celt_0_7 for compatibility reasons.
+Specifically definition of celt_encoder_create, celt_decoder_create functions changed in laters of celt.
+This wasn't required in GCC_13 or older because the compiler would ignore it and print just an incompatible pointer to int conversion warning.
 
-Corresponding log messages (virtualbox machine log) are:
+Additionally version bumping of jack1 fixes another bug with port_rename_callback definition.
+This currently fixes build failure in master.
 
-> Shared Clipboard: Initializing X11 clipboard (regular mode)
-> Shared Clipboard: libxFixes.so.* not found!
-> Shared Clipboard: Failed to load the XFIXES extension
-> Shared Clipboard: Initialisation failed: VERR_NOT_SUPPORTED
-> Shared Clipboard: X11 event thread reported an error while starting
-
-The underlying problem here is that virtualbox
-dlopens `libXfixes.so.*` which is not in the RPATH:
-https://github.com/mirror/vbox/blob/74117a1cb257c00e2a92cf522e8e930bd1c4d64b/src/VBox/GuestHost/SharedClipboard/clipboard-x11.cpp#L961
-
-To fix the issue, the commit at hand does what has already been
-done for other libraries (like `libpulse` or `libasound`):
-The full path to the library is patched into the dlopen call.
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- pkgs/applications/virtualization/virtualbox/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/misc/jackaudio/jack1.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index e734319a7a19..be348027945a 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -14,6 +14,7 @@
-   xorgproto,
-   libXext,
-   libXcursor,
-+  libXfixes,
-   libXmu,
-   libIDL,
-   SDL2,
-@@ -204,6 +205,9 @@ stdenv.mkDerivation (finalAttrs: {
-     grep 'libdbus-1\.so\.3'     src include -rI --files-with-match | xargs sed -i -e '
-       s@"libdbus-1\.so\.3"@"${dbus.lib}/lib/libdbus-1.so.3"@g'
+diff --git a/pkgs/misc/jackaudio/jack1.nix b/pkgs/misc/jackaudio/jack1.nix
+index 8d30e863fb9a..fa31d8ae5fbb 100644
+--- a/pkgs/misc/jackaudio/jack1.nix
++++ b/pkgs/misc/jackaudio/jack1.nix
+@@ -9,7 +9,7 @@
+   db ? null,
+   libuuid ? null,
+   libffado ? null,
+-  celt ? null,
++  celt_0_7 ? null,
  
-+    grep 'libXfixes\.so\.3'     src include -rI --files-with-match | xargs sed -i -e '
-+      s@"libXfixes\.so\.3"@"${libXfixes.out}/lib/libXfixes.so.3"@g'
-+
-     grep 'libasound\.so\.2'     src include -rI --files-with-match | xargs sed -i -e '
-       s@"libasound\.so\.2"@"${alsa-lib.out}/lib/libasound.so.2"@g'
+   testers,
+ }:
+@@ -22,15 +22,15 @@ let
+   optDb = shouldUsePkg db;
+   optLibuuid = shouldUsePkg libuuid;
+   optLibffado = shouldUsePkg libffado;
+-  optCelt = shouldUsePkg celt;
++  optCelt = shouldUsePkg celt_0_7;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jack1";
+-  version = "0.125.0";
++  version = "0.126.0";
  
+   src = fetchurl {
+-    url = "https://jackaudio.org/downloads/jack-audio-connection-kit-${finalAttrs.version}.tar.gz";
+-    sha256 = "0i6l25dmfk2ji2lrakqq9icnwjxklgcjzzk65dmsff91z2zva5rm";
++    url = "https://github.com/jackaudio/jack1/releases/download/${finalAttrs.version}/jack1-${finalAttrs.version}.tar.gz";
++    hash = "sha256-eykOnce5JirDKNQe74DBBTyXAT76y++jBHfLmypUReo=";
+   };
+ 
+   configureFlags = [

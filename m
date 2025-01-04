@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.13.2 -> 2.13.3
-Date: Sat, 04 Jan 2025 15:38:22 +0000
-Message-ID: <370763.merged.1736005102@nixpkgs.nixlore.dev>
-In-Reply-To: <370763@nixpkgs.nixlore.dev>
-References: <370763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] dtbloader: init at 1.2.2
+Date: Sat, 04 Jan 2025 15:39:00 +0000
+Message-ID: <370624.c2571336365@nixpkgs.nixlore.dev>
+In-Reply-To: <370624@nixpkgs.nixlore.dev>
+References: <370624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370763
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370624#issuecomment-2571336365
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2610e8ac58e72c304ec29f3ab5f50423787059cc.
+Should also take #370647.

@@ -1,34 +1,43 @@
-From: "StrangeGirlMurph" <StrangeGirlMurph@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: insync-dolphin
-Date: Sat, 04 Jan 2025 14:03:52 +0000
-Message-ID: <370860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.projections-nvim: init at 2023-06-29
+Date: Sat, 04 Jan 2025 14:05:14 +0000
+Message-ID: <370855.c2571313926@nixpkgs.nixlore.dev>
+In-Reply-To: <370855@nixpkgs.nixlore.dev>
+References: <370855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370860
-X-GitHub-Login: StrangeGirlMurph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370855#issuecomment-2571313926
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## `nixpkgs-review` result
 
-It would be nice if we also had the other [insync](https://www.insynchq.com/) plugins for different file managers. Currently there is just nautilus ([nixos search](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=insync)).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Insync provides lots more though: https://www.insynchq.com/downloads/linux#dolphin
-Adding them should be fairly similar to the nautilus one.
-
-One can also take inspiration from the AUR. They have all: https://aur.archlinux.org/packages?O=0&SeB=nd&K=insync&outdated=&SB=p&SO=d&PP=50&submit=Go
+Command: `nixpkgs-review pr 370855`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 2 packages built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- vimPlugins.projections-nvim
+- vimPluginsUpdater
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370860
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.projections-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.projections-nvim
+- vimPluginsUpdater

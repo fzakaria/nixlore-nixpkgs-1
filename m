@@ -1,41 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python311Packages.angr: 9.2.134 -> 9.2.135
-Date: Sat, 04 Jan 2025 00:27:23 +0000
-Message-ID: <370761.patch.a2f3aabf5743@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] nb: 7.15.0 -> 7.15.1
+Date: Sat, 04 Jan 2025 00:27:24 +0000
+Message-ID: <370761.patch.3ed899a4ebcc@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/a2f3aabf57430baa980a4e02466ab8f0374a1159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/3ed899a4ebccfd4bce39643093555c28ff63963c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.134...v9.2.135
 ---
- pkgs/development/python-modules/angr/default.nix | 4 ++--
+ pkgs/by-name/nb/nb/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index d24131f42230..01165f93e3ea 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -36,7 +36,7 @@
+diff --git a/pkgs/by-name/nb/nb/package.nix b/pkgs/by-name/nb/nb/package.nix
+index aabac99ab728..cde39aad99bc 100644
+--- a/pkgs/by-name/nb/nb/package.nix
++++ b/pkgs/by-name/nb/nb/package.nix
+@@ -10,13 +10,13 @@
  
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.134";
-+  version = "9.2.135";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "nb";
+-  version = "7.15.0";
++  version = "7.15.1";
  
-   disabled = pythonOlder "3.11";
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "angr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wBneJJ+kR99hNHf0Ki1U6CS9pru60wiwIGV26JC8lWU=";
-+    hash = "sha256-jxCcftc9sVuEp7VoUTNiGGhLR9HBYmjQqHBn/UXIlNY=";
+   src = fetchFromGitHub {
+     owner = "xwmx";
+     repo = "nb";
+     rev = version;
+-    hash = "sha256-dZl/WYmm+UTPYuvVf+7zvU7ms5x/cwnC56y+PIRx3Hc=";
++    hash = "sha256-ep3EHqYz4xkTQSTSr0gnPqu8f04j2xAVbSpa1VUZJB4=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ installShellFiles ];

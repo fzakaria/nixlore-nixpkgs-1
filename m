@@ -1,39 +1,47 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <greyrol@kiosc.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] symfony-cli: 5.10.5 -> 5.10.6
-Date: Sat, 04 Jan 2025 00:27:46 +0000
-Message-ID: <370761.patch.64b7779cf25c@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] usql: 0.19.14 -> 0.19.15
+Date: Sat, 04 Jan 2025 00:27:47 +0000
+Message-ID: <370761.patch.278286c93e33@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/64b7779cf25c7b5960311f4508f9c2df798d7df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/278286c93e33e2b8ae232d42ecc49d32e430c4c3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/symfony-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/us/usql/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-index 50842e433ca2..3364aebb692e 100644
---- a/pkgs/by-name/sy/symfony-cli/package.nix
-+++ b/pkgs/by-name/sy/symfony-cli/package.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/by-name/us/usql/package.nix b/pkgs/by-name/us/usql/package.nix
+index 4f99c2d6a3e3..4fcc79347bf6 100644
+--- a/pkgs/by-name/us/usql/package.nix
++++ b/pkgs/by-name/us/usql/package.nix
+@@ -11,13 +11,13 @@
  
  buildGoModule rec {
-   pname = "symfony-cli";
--  version = "5.10.5";
-+  version = "5.10.6";
-   vendorHash = "sha256-UqaRZPCgjiexeeylfP8p0rye6oc+rWac87p8KbVKrdc=";
+   pname = "usql";
+-  version = "0.19.14";
++  version = "0.19.15";
  
    src = fetchFromGitHub {
-     owner = "symfony-cli";
-     repo = "symfony-cli";
+     owner = "xo";
+     repo = "usql";
      rev = "v${version}";
--    hash = "sha256-0QYv7C3n1VtmR3OOVqIXI13MtPTJD4wBTX1NDoKP6f8=";
-+    hash = "sha256-II8dPbvi8Ys+7JzzLDPipKHMJDxZOFib3Lv/9qLTjg0=";
-     leaveDotGit = true;
-     postFetch = ''
-       git --git-dir $out/.git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
+-    hash = "sha256-RKeUh+a2fyvvwm1dcRY2ydAloD9kD9mgLcrjmKSl1Xw=";
++    hash = "sha256-sZre2hMJvUyAmsTeXXzwQZhLzZUTx3eFmi7mGHHTAkk=";
+   };
+ 
+   buildInputs = [
+@@ -25,7 +25,7 @@ buildGoModule rec {
+     icu
+   ];
+ 
+-  vendorHash = "sha256-AA4w9ROVozDXx2F/3PoOe0BSDC/GFkmsVmt/daK9MQU=";
++  vendorHash = "sha256-DpqQK6PQaqNYaLL0SsWLyKy8xFZdsYk9RjRx3178g7U=";
+   proxyVendor = true;
+ 
+   # Exclude drivers from the bad group

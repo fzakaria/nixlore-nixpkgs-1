@@ -1,17 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.8.5 -> 0.8.6
-Date: Sat, 04 Jan 2025 21:27:12 +0000
-Message-ID: <370863.r2530793661@nixpkgs.nixlore.dev>
-In-Reply-To: <370863@nixpkgs.nixlore.dev>
-References: <370863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-adventure: init at 1.20
+Date: Sat, 04 Jan 2025 21:27:46 +0000
+Message-ID: <370955.rc1903155588@nixpkgs.nixlore.dev>
+In-Reply-To: <370955.patch.1bd30bda6670@nixpkgs.nixlore.dev>
+References: <370955@nixpkgs.nixlore.dev> <370955.patch.1bd30bda6670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370863#pullrequestreview-2530793661
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370955#discussion_r1903155588
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/open-adventure/package.nix b/pkgs/by-name/op/open-adventure/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    python312
+> +    python312Packages.pyyaml
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [ libedit ];
+> +
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+```suggestion
+
+  doCheck = true;
+
+```
+
+Looks like upstream has included some tests in the Makefile. Would be great if we also built those.

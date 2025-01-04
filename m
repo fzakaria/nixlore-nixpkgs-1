@@ -1,59 +1,91 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] jack1: 0.125.0 -> 0.126.0
-Date: Sat, 04 Jan 2025 00:28:07 +0000
-Message-ID: <370761.patch.9e93bb5054e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] rocmPackages.llvm.clang: remove -nostdlibinc flag
+Date: Sat, 04 Jan 2025 00:28:08 +0000
+Message-ID: <370761.patch.7d27fd2b04ed@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/9e93bb5054e38e1028de935262fb55730aabe853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/7d27fd2b04ede95f27fdce6b8902745777ad4844
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-celt should be pinned to celt_0_7 for compatibility reasons.
-Specifically definition of celt_encoder_create, celt_decoder_create functions changed in laters of celt.
-This wasn't required in GCC_13 or older because the compiler would ignore it and print just an incompatible pointer to int conversion warning.
-
-Additionally version bumping of jack1 fixes another bug with port_rename_callback definition.
-This currently fixes build failure in master.
-
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- pkgs/misc/jackaudio/jack1.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix              | 2 +-
+ pkgs/development/rocm-modules/5/llvm/base.nix          | 1 +
+ pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix | 3 +++
+ pkgs/development/rocm-modules/6/llvm/base.nix          | 1 +
+ pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix | 3 +++
+ 5 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/jackaudio/jack1.nix b/pkgs/misc/jackaudio/jack1.nix
-index 8d30e863fb9a..fa31d8ae5fbb 100644
---- a/pkgs/misc/jackaudio/jack1.nix
-+++ b/pkgs/misc/jackaudio/jack1.nix
-@@ -9,7 +9,7 @@
-   db ? null,
-   libuuid ? null,
-   libffado ? null,
--  celt ? null,
-+  celt_0_7 ? null,
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index d9174df31a2a..8558a9f3d8d2 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -639,7 +639,7 @@ stdenvNoCC.mkDerivation {
+     # no `/usr/include`, there’s essentially no risk to dropping
+     # the flag there. See discussion in NixOS/nixpkgs#191152.
+     #
+-    + optionalString ((cc.isClang or false) && !targetPlatform.isDarwin) ''
++    + optionalString ((cc.isClang or false) && !(cc.isROCm or false) && !targetPlatform.isDarwin) ''
+       echo " -nostdlibinc" >> $out/nix-support/cc-cflags
+     ''
  
-   testers,
- }:
-@@ -22,15 +22,15 @@ let
-   optDb = shouldUsePkg db;
-   optLibuuid = shouldUsePkg libuuid;
-   optLibffado = shouldUsePkg libffado;
--  optCelt = shouldUsePkg celt;
-+  optCelt = shouldUsePkg celt_0_7;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jack1";
--  version = "0.125.0";
-+  version = "0.126.0";
+diff --git a/pkgs/development/rocm-modules/5/llvm/base.nix b/pkgs/development/rocm-modules/5/llvm/base.nix
+index 1330d9d84b37..86a865613487 100644
+--- a/pkgs/development/rocm-modules/5/llvm/base.nix
++++ b/pkgs/development/rocm-modules/5/llvm/base.nix
+@@ -180,6 +180,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     isLLVM = targetDir == "llvm";
+     isClang = targetDir == "clang" || builtins.elem "clang" targetProjects;
++    isROCm = true;
  
-   src = fetchurl {
--    url = "https://jackaudio.org/downloads/jack-audio-connection-kit-${finalAttrs.version}.tar.gz";
--    sha256 = "0i6l25dmfk2ji2lrakqq9icnwjxklgcjzzk65dmsff91z2zva5rm";
-+    url = "https://github.com/jackaudio/jack1/releases/download/${finalAttrs.version}/jack1-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-eykOnce5JirDKNQe74DBBTyXAT76y++jBHfLmypUReo=";
-   };
+     updateScript = rocmUpdateScript {
+       name = finalAttrs.pname;
+diff --git a/pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix b/pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix
+index a0e4e79e4337..c702334140d7 100644
+--- a/pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix
++++ b/pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix
+@@ -40,8 +40,11 @@ wrapCCWith rec {
+     '';
  
-   configureFlags = [
+     passthru.isClang = true;
++    passthru.isROCm = true;
+   });
+ 
++  gccForLibs = stdenv.cc.cc;
++
+   extraPackages = [
+     llvm
+     lld
+diff --git a/pkgs/development/rocm-modules/6/llvm/base.nix b/pkgs/development/rocm-modules/6/llvm/base.nix
+index bbe964547a9c..8b85ae53bcaa 100644
+--- a/pkgs/development/rocm-modules/6/llvm/base.nix
++++ b/pkgs/development/rocm-modules/6/llvm/base.nix
+@@ -188,6 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     isLLVM = targetDir == "llvm";
+     isClang = targetDir == "clang" || builtins.elem "clang" targetProjects;
++    isROCm = true;
+ 
+     updateScript = rocmUpdateScript {
+       name = finalAttrs.pname;
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix b/pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix
+index 894ffed8b8b6..4afaa726ad78 100644
+--- a/pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix
++++ b/pkgs/development/rocm-modules/6/llvm/stage-3/clang.nix
+@@ -40,8 +40,11 @@ wrapCCWith rec {
+     '';
+ 
+     passthru.isClang = true;
++    passthru.isROCm = true;
+   });
+ 
++  gccForLibs = stdenv.cc.cc;
++
+   extraPackages = [
+     llvm
+     lld

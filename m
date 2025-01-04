@@ -1,95 +1,61 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fetch-nupkg SkiaSharp.NativeAssets.Linux 3.0.0-preview.4.1
-Date: Sat, 04 Jan 2025 19:32:04 +0000
-Message-ID: <370827.c2571391256@nixpkgs.nixlore.dev>
-In-Reply-To: <370827@nixpkgs.nixlore.dev>
-References: <370827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.28.0 -> 1.28.1
+Date: Sat, 04 Jan 2025 19:32:08 +0000
+Message-ID: <370952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370827#issuecomment-2571391256
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370952
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Long term solution
-I was thinking of actually changing how `nugetDeps` works.
+Bugfixes:
 
-Instead of having a hidden layer of `addNugetDeps`, we could instead provide something like `mkNugetDeps` or similar whose arguments could be modified to add new overrides, libraries for `autoPatchelf` and etc.
+- Folder overlap not detected when using tilde
+- WebUI table column widths broken on iPhone 12 Pro Max and wider
+- Sync status stays at 'Syncing xx%" when remote device pauses the folder.
+- Firefox, dark theme: device ID is hard to read
+- Junctions as dirs doesn't work anymore
+- Disabled checkbox panels don't respect dark theme
+- Address override not respected in fresh default config
+- panic: runtime error: index out of range [-1]
 
-## Short term solution
-In the meanwhile, it should be possible to manually ignore the missing dep:
-```nix
-{
-  fetchFromGitHub,
-  buildDotnetModule,
-  lib,
-  git,
-  libxcrypt-legacy,
-  dotnetCorePackages,
-  callPackage,
-  stdenv,
-}:
+Enhancements:
+- Ignoring symbolic links when syncing on android as well
 
-let
-  buildDotnetModule' = buildDotnetModule.override {
-    addNuGetDeps = dotnetCorePackages.addNuGetDeps.override {
-      fetchNupkg =
-        let
-          baseOverrides = callPackage <nixpkgs/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix> { };
-        in
-        dotnetCorePackages.fetchNupkg.override {
-          overrides = baseOverrides // {
-            "SkiaSharp.NativeAssets.Linux" =
-              package:
-              (baseOverrides."SkiaSharp.NativeAssets.Linux" package).overrideAttrs (
-                old:
-                lib.optionalAttrs stdenv.hostPlatform.isLinux {
-                  autoPatchelfIgnoreMissingDeps = [ "libc.musl-x86_64.so.1" ];
-                }
-              );
-          };
-        };
-    };
-  };
-in
-buildDotnetModule' rec {
-  pname = "StabilityMatrix";
-  version = "2.13.0";
+Closes #370900
 
-  src = fetchFromGitHub {
-    owner = "LykosAI";
-    repo = pname;
-    rev = "v${version}";
-    hash = "sha256-VN0jR8n1AJ8giu1p1xXsARYVXyno4k6aeRqpOlS5mKs=";
-    leaveDotGit = true; # the build needs the git dir for whatever reason
-  };
+## Things done
 
-  projectFile = "StabilityMatrix.Avalonia/StabilityMatrix.Avalonia.csproj";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  dotnet-sdk =
-    with dotnetCorePackages;
-    combinePackages [
-      sdk_8_0
-      sdk_9_0
-    ];
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
+---
 
-  nativeBuildInputs = [
-    git
-  ];
+Add a :+1: [reaction] to [pull requests you find important].
 
-  nugetDeps = ./deps.json;
-  runtimeDeps = [
-    libxcrypt-legacy
-  ];
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  meta = with lib; {
-    homepage = "https://github.com/LykosAI/StabilityMatrix";
-    description = "Multi-Platform Package Manager for Stable Diffusion";
-    license = licenses.gpl3;
-  };
-}
-
-```
-cc: @NixOS/dotnet
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370952
+base-commit: f3b0ad4cb125bc51fc9249ec3ba6c1bd8162d063

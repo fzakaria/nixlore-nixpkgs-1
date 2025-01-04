@@ -1,23 +1,15 @@
-From: "anatawa12" <anatawa12@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcom: init at 1.8.1
-Date: Fri, 27 Dec 2024 18:04:51 +0000
-Message-ID: <348118.c2563921040@nixpkgs.nixlore.dev>
-In-Reply-To: <348118@nixpkgs.nixlore.dev>
-References: <348118@nixpkgs.nixlore.dev>
+Subject: Re: libdrm: xf86drm.h refers to the wrong drm.h
+Date: Sat, 04 Jan 2025 07:14:09 +0000
+Message-ID: <348171.c2570459033@nixpkgs.nixlore.dev>
+In-Reply-To: <348171@nixpkgs.nixlore.dev>
+References: <348171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348118#issuecomment-2563921040
-X-GitHub-Login: anatawa12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348171#issuecomment-2570459033
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! author of ALCOM here!
-
-I found that alcom is incorrectly registered with version names of vrc-get.
-vrc-get is incremented independently with ALCOM releases.
-
-Could you fix version name?
-if possible, could you update them?
-
-Actually latest ALCOM, v0.1.17, is far new than ALCOM at the time vrc-get 1.8.2 is released.
+Closing as this seems to be a non-issue with the right usage.

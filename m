@@ -1,34 +1,41 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] git: skip patching test files when unused
-Date: Sat, 04 Jan 2025 16:02:21 +0000
-Message-ID: <370888.patch.ec85d0a7c952@nixpkgs.nixlore.dev>
-In-Reply-To: <370888@nixpkgs.nixlore.dev>
-References: <370888@nixpkgs.nixlore.dev>
+Subject: Build failure: qsstv (source gone)
+Date: Sat, 04 Jan 2025 16:02:23 +0000
+Message-ID: <370889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370888/commits/ec85d0a7c9522a4627b327706788660445521875
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370889
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To save a small amount of time during builds, don't patch shebangs in
-test scripts when the test scripts won't be used.
----
- pkgs/applications/version-management/git/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 5ebb445595ee..79f9acec2a8a 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -116,7 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
-       # Fix references to gettext introduced by ./git-sh-i18n.patch
-       substituteInPlace git-sh-i18n.sh \
-           --subst-var-by gettext ${gettext}
--
-+    ''
-+    + lib.optionalString doInstallCheck ''
-       # ensure we are using the correct shell when executing the test scripts
-       patchShebangs t/*.sh
-     ''
+Visit homepage http://users.telenet.be/on4qz/ or try to download source without cache.
+
+## Build log
+
+N/A
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@hax404 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370889

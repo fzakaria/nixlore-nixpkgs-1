@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_14: fix build
-Date: Sat, 04 Jan 2025 11:41:19 +0000
-Message-ID: <368091.c2571263227@nixpkgs.nixlore.dev>
-In-Reply-To: <368091@nixpkgs.nixlore.dev>
-References: <368091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: init at 5.8.3
+Date: Sat, 04 Jan 2025 11:42:34 +0000
+Message-ID: <368375.c2571263475@nixpkgs.nixlore.dev>
+In-Reply-To: <368375@nixpkgs.nixlore.dev>
+References: <368375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368091#issuecomment-2571263227
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368375#issuecomment-2571263475
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing is that I believe it's not rare to have a year old nix (or even older).  So I'd say we're mainly "lucky" that no really important package seems affected so far.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5042

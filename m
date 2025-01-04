@@ -1,31 +1,85 @@
-From: "Arne Keller" <arne.keller@posteo.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] belle-sip: update homepage
-Date: Sat, 04 Jan 2025 15:58:32 +0000
-Message-ID: <370885.patch.b78f2e31747d@nixpkgs.nixlore.dev>
-In-Reply-To: <370885@nixpkgs.nixlore.dev>
-References: <370885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.8.5 -> 0.8.6
+Date: Sat, 04 Jan 2025 15:59:20 +0000
+Message-ID: <370863.c2571341535@nixpkgs.nixlore.dev>
+In-Reply-To: <370863@nixpkgs.nixlore.dev>
+References: <370863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370885/commits/b78f2e31747d7c1952c359dcbc9de8542b58f27d
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370863#issuecomment-2571341535
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/belle-sip/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/be/belle-sip/package.nix b/pkgs/by-name/be/belle-sip/package.nix
-index dd9d46102dbf..b8b33f175818 100644
---- a/pkgs/by-name/be/belle-sip/package.nix
-+++ b/pkgs/by-name/be/belle-sip/package.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://linphone.org/technical-corner/belle-sip";
-+    homepage = "https://gitlab.linphone.org/BC/public/belle-sip";
-     description = "Modern library implementing SIP (RFC 3261) transport, transaction and dialog layers. Part of the Linphone project";
-     mainProgram = "belle_sip_tester";
-     license = licenses.gpl3Plus;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370863`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+
+  :white_check_mark: 53 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python312Packages.ifcopenshell
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist

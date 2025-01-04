@@ -1,53 +1,96 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] usbutils: 017 -> 018; add darwin support
-Date: Sat, 04 Jan 2025 17:10:53 +0000
-Message-ID: <370911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] usbutils: 017 -> 018
+Date: Sat, 04 Jan 2025 17:10:54 +0000
+Message-ID: <370911.patch.d94b52ff981d@nixpkgs.nixlore.dev>
+In-Reply-To: <370911@nixpkgs.nixlore.dev>
+References: <370911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370911/commits/d94b52ff981d41eff1bb1858b6ab945cf4a3cd63
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v018 migrated from Autoconf and Makefile to to Meson, and lsusb.py is no longer a `.in`
-
-Changelog: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usbutils.git/tree/NEWS?h=v018
-
-(Fun fact: upstream metioned Nix in [`008e330`](https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usbutils.git/commit/?id=008e3307592965c88862d79591da2a8e3f434c15))
-
-The patch to make it build on Darwin is pulled from Homebrew. Added myself as a maintainer to assist maintaining on Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/us/usbutils/fix-paths.patch | 21 ++++++++++++---------
+ pkgs/by-name/us/usbutils/package.nix     | 14 ++++++--------
+ 2 files changed, 18 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370911
-base-commit: f9115f9d607784db5ecdc4457cfc08cb9383ac1a
+diff --git a/pkgs/by-name/us/usbutils/fix-paths.patch b/pkgs/by-name/us/usbutils/fix-paths.patch
+index ef63a41e726c..af522ac50d7b 100644
+--- a/pkgs/by-name/us/usbutils/fix-paths.patch
++++ b/pkgs/by-name/us/usbutils/fix-paths.patch
+@@ -1,11 +1,14 @@
+---- a/Makefile.am
+-+++ b/Makefile.am
+-@@ -61,7 +61,7 @@ EXTRA_DIST = \
+- 	LICENSES/GPL-3.0-only.txt
++diff --git a/lsusb.py b/lsusb.py
++index bbc4dbb..8af1b1f 100755
++--- a/lsusb.py
+++++ b/lsusb.py
++@@ -27,8 +27,7 @@ showwakeup = False
+  
+- lsusb.py: $(srcdir)/lsusb.py.in
+--	sed 's|VERSION|$(VERSION)|g;s|@usbids@|$(datadir)/usb.ids|g' $< >$@
+-+	sed 's|VERSION|$(VERSION)|g;s|@usbids@|@hwdata@/share/hwdata/usb.ids|g' $< >$@
+- 	chmod 755 $@
++ prefix = "/sys/bus/usb/devices/"
++ usbids = [
++-	"/usr/share/hwdata/usb.ids",
++-	"/usr/share/usb.ids",
+++	"@hwdata@/share/hwdata/usb.ids",
++ ]
++ cols = ("", "", "", "", "", "")
+  
+- lsusb.8: $(srcdir)/lsusb.8.in
+diff --git a/pkgs/by-name/us/usbutils/package.nix b/pkgs/by-name/us/usbutils/package.nix
+index 3ffd5fe88a66..627069dafd65 100644
+--- a/pkgs/by-name/us/usbutils/package.nix
++++ b/pkgs/by-name/us/usbutils/package.nix
+@@ -3,7 +3,8 @@
+   stdenv,
+   fetchurl,
+   substituteAll,
+-  autoreconfHook,
++  meson,
++  ninja,
+   pkg-config,
+   libusb1,
+   hwdata,
+@@ -12,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "usbutils";
+-  version = "017";
++  version = "018";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/usb/usbutils/usbutils-${version}.tar.xz";
+-    hash = "sha256-pqJf/c+RA+ONekRzKsoXBz9OYCuS5K5VYlIxqCcC4Fs=";
++    hash = "sha256-g/aLWbWFR1icACZugmcYZGJ1k6tDYtjIB/UO6pI8rZM=";
+   };
+ 
+   patches = [
+@@ -27,7 +28,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
+-    autoreconfHook
++    meson
++    ninja
+     pkg-config
+   ];
+   buildInputs = [
+@@ -41,10 +43,6 @@ stdenv.mkDerivation rec {
+     "python"
+   ];
+ 
+-  postBuild = ''
+-    $CC $NIX_CFLAGS -o usbreset usbreset.c
+-  '';
+-
+   postInstall = ''
+     moveToOutput "bin/lsusb.py" "$python"
+     install -Dm555 usbreset -t $out/bin

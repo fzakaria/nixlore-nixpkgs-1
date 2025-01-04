@@ -1,57 +1,78 @@
-From: "rein" <manavrj.07@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.28.0 -> 1.28.1
-Date: Sat, 04 Jan 2025 19:32:09 +0000
-Message-ID: <370952.patch.d00a13d9f3b8@nixpkgs.nixlore.dev>
-In-Reply-To: <370952@nixpkgs.nixlore.dev>
-References: <370952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bleak-esphome: 1.1.1 -> 2.0.0
+Date: Sat, 04 Jan 2025 19:33:37 +0000
+Message-ID: <370947.c2571391635@nixpkgs.nixlore.dev>
+In-Reply-To: <370947@nixpkgs.nixlore.dev>
+References: <370947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370952/commits/d00a13d9f3b87a799ca96d2d2eecfa0246f6b1b7
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370947#issuecomment-2571391635
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugfixes:
+## `nixpkgs-review` result
 
-- Folder overlap not detected when using tilde
-- WebUI table column widths broken on iPhone 12 Pro Max and wider
-- Sync status stays at 'Syncing xx%" when remote device pauses the folder.
-- Firefox, dark theme: device ID is hard to read
-- Junctions as dirs doesn't work anymore
-- Disabled checkbox panels don't respect dark theme
-- Address override not respected in fresh default config
-- panic: runtime error: index out of range [-1]
-Enhancements:
-- Ignoring symbolic links when syncing on android as well
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 370947`
 
-Closes #370900
 ---
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 8c0e1ef2ca79..06208da05641 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,16 +13,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.28.0";
-+      version = "1.28.1";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         tag = "v${version}";
--        hash = "sha256-JW78n/3hssH600uXn4YLxcIJylPbSpEZICtKmqfqamI=";
-+        hash = "sha256-Xr2765+DDK7dm3WDIwB3vbMG5CrguxsFp9qGd4wwhnA=";
-       };
- 
--      vendorHash = "sha256-9/PfiOSCInduQXZ47KbrD3ca9O0Zt+TP7XoX+HjwQgs=";
-+      vendorHash = "sha256-V8mMvIiEaYzTIFwUsdcV5ntHklR7Cs3ZhB5nYUT0180=";
- 
-       nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-         # Recent versions of macOS seem to require binaries to be signed when
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.esphome
+
+  :white_check_mark: 49 packages built:
+
+- home-assistant-component-tests.acaia
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eq3btsmart
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.gardena_bluetooth
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.husqvarna_automower_ble
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.idasen_desk
+- home-assistant-component-tests.improv_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.iron_os
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.lamarzocco
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.leaone
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.melnor
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.motionblinds_ble
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python312Packages.bleak-esphome
+- python312Packages.bleak-esphome.dist
+- python313Packages.bleak-esphome
+- python313Packages.bleak-esphome.dist

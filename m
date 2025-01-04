@@ -1,63 +1,66 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/40] python312Packages.pypass: replace `git` with `gitMinimal`
-Date: Sat, 04 Jan 2025 16:35:29 +0000
-Message-ID: <370895.patch.2a4bb2ea5933@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] dune-release: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 16:35:30 +0000
+Message-ID: <370895.patch.1a91e2f24b01@nixpkgs.nixlore.dev>
 In-Reply-To: <370895@nixpkgs.nixlore.dev>
 References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/2a4bb2ea5933144c609326335cf1420a6cf2e246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/1a91e2f24b014f14e81fb56032a3b88521120902
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pypass/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/tools/ocaml/dune-release/default.nix | 9 ++++++---
+ pkgs/top-level/ocaml-packages.nix                     | 2 +-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
-index 1b9dc08d6720..d1581e898547 100644
---- a/pkgs/development/python-modules/pypass/default.nix
-+++ b/pkgs/development/python-modules/pypass/default.nix
-@@ -5,7 +5,7 @@
-   click,
-   colorama,
-   fetchPypi,
+diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
+index bd061e4bddf6..d402387a7778 100644
+--- a/pkgs/development/tools/ocaml/dune-release/default.nix
++++ b/pkgs/development/tools/ocaml/dune-release/default.nix
+@@ -19,7 +19,7 @@
+   yojson,
+   astring,
+   opam,
 -  git,
 +  gitMinimal,
-   gnugrep,
-   gnupg,
-   pbr,
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   patches = [
-     (substituteAll {
-       src = ./mark-executables.patch;
--      git_exec = "${git}/bin/git";
-+      git_exec = "${gitMinimal}/bin/git";
-       grep_exec = "${gnugrep}/bin/grep";
-       gpg_exec = "${gnupg}/bin/gpg2";
-       tree_exec = "${tree}/bin/tree";
-@@ -57,15 +57,18 @@ buildPythonPackage rec {
-     pexpect
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
+   findlib,
+   mercurial,
+   bzip2,
+@@ -34,7 +34,7 @@ let
+   runtimeInputs = [
+     opam
+     findlib
+-    git
 +    gitMinimal
-+    pytestCheckHook
+     mercurial
+     bzip2
+     gnutar
+@@ -78,7 +78,10 @@ buildDunePackage rec {
+     astring
+     fpath
+   ];
+-  nativeCheckInputs = [ odoc ];
++  nativeCheckInputs = [
++    odoc
++    gitMinimal
 +  ];
+   checkInputs = [ alcotest ] ++ runtimeInputs;
+   doCheck = true;
  
-   # Configuration so that the tests work
-   preCheck = ''
-     export HOME=$(mktemp -d)
-     export GNUPGHOME=pypass/tests/gnupg
--    ${git}/bin/git config --global user.email "nix-builder@nixos.org"
--    ${git}/bin/git config --global user.name "Nix Builder"
--    ${git}/bin/git config --global pull.ff only
-+    git config --global user.email "nix-builder@nixos.org"
-+    git config --global user.name "Nix Builder"
-+    git config --global pull.ff only
-     make setup_gpg
-   '';
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 093a0638c8c7..9f389c1be5dd 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -418,7 +418,7 @@ let
+     dune-private-libs = callPackage ../development/ocaml-modules/dune-private-libs { };
  
+     dune-release = callPackage ../development/tools/ocaml/dune-release {
+-      inherit (pkgs) opam git mercurial coreutils gnutar bzip2;
++      inherit (pkgs) opam gitMinimal mercurial coreutils gnutar bzip2;
+     };
+ 
+     dune-rpc = callPackage ../development/ocaml-modules/dune-rpc { };

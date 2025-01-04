@@ -1,39 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python312Packages.cmdstanpy: 1.2.4 -> 1.2.5
-Date: Sat, 04 Jan 2025 00:27:29 +0000
-Message-ID: <370761.patch.e4d3f51bbd74@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python312Packages.keba-kecontact: 4.0.2 -> 4.2.1
+Date: Sat, 04 Jan 2025 00:27:30 +0000
+Message-ID: <370761.patch.dab6fb969070@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/e4d3f51bbd74c6d74fbd17e09319fe41685ec381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/dab6fb969070751a3b9efabf3d87a5f208774f50
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/dannerph/keba-kecontact/compare/refs/tags/4.0.2...4.2.1
+
+Changelog: https://github.com/dannerph/keba-kecontact/releases/tag/4.2.1
 ---
- pkgs/development/python-modules/cmdstanpy/default.nix | 4 ++--
+ pkgs/development/python-modules/keba-kecontact/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cmdstanpy/default.nix b/pkgs/development/python-modules/cmdstanpy/default.nix
-index 6fcf618bafef..a38a717fc252 100644
---- a/pkgs/development/python-modules/cmdstanpy/default.nix
-+++ b/pkgs/development/python-modules/cmdstanpy/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/keba-kecontact/default.nix b/pkgs/development/python-modules/keba-kecontact/default.nix
+index 7768da48715d..8f95da8d2bb2 100644
+--- a/pkgs/development/python-modules/keba-kecontact/default.nix
++++ b/pkgs/development/python-modules/keba-kecontact/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "cmdstanpy";
--  version = "1.2.4";
-+  version = "1.2.5";
+   pname = "keba-kecontact";
+-  version = "4.0.2";
++  version = "4.2.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "stan-dev";
-     repo = "cmdstanpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SKDqLvWbzaBcL13E87kcphBJNIZfdkPp2g4SIDEKA0U=";
-+    hash = "sha256-/MiWawB1Y4/eMBHXQLjd+P+Pe8EtsLbGFrzQa1RNf6g=";
+   disabled = pythonOlder "3.11";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "dannerph";
+     repo = "keba-kecontact";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-HzfoWijsrtDNElqyxWB7f07OTMIoS/fEjmdX59G+Hw0=";
++    hash = "sha256-2XWZt9H+1m4TX0C3cjEIlkrXp6BSArUsbLi+VKGDqhE=";
    };
  
-   patches = [
+   build-system = [ hatchling ];

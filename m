@@ -1,15 +1,15 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Restic: add unitConfig option
-Date: Sat, 04 Jan 2025 23:35:45 +0000
-Message-ID: <368234.r2530803279@nixpkgs.nixlore.dev>
-In-Reply-To: <368234@nixpkgs.nixlore.dev>
-References: <368234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncnn: 20240820 -> 20241226
+Date: Sat, 04 Jan 2025 23:41:42 +0000
+Message-ID: <368320.merged.1736034102@nixpkgs.nixlore.dev>
+In-Reply-To: <368320@nixpkgs.nixlore.dev>
+References: <368320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368234#pullrequestreview-2530803279
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368320
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 28bb439c22e660f61a44105039b3de6d5ba200aa.

@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidd: 1.31.2 -> 1.31.4
-Date: Sat, 04 Jan 2025 11:08:27 +0000
-Message-ID: <370512.merged.1735988907@nixpkgs.nixlore.dev>
-In-Reply-To: <370512@nixpkgs.nixlore.dev>
-References: <370512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/eval: fix maintainer requests
+Date: Sat, 04 Jan 2025 11:14:50 +0000
+Message-ID: <370456.c2571257871@nixpkgs.nixlore.dev>
+In-Reply-To: <370456@nixpkgs.nixlore.dev>
+References: <370456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370512
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370456#issuecomment-2571257871
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20b1ca70a242d87158d35fa86e01f0dd7a322418.
+> FYI: https://github.com/NixOS/nixpkgs/actions/runs/12609376751/job/35142923617?pr=361515
+
+This should be fixed by #370824.

@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openutau: Provide desktop file
-Date: Sat, 04 Jan 2025 07:48:41 +0000
-Message-ID: <370443.c2570588479@nixpkgs.nixlore.dev>
-In-Reply-To: <370443@nixpkgs.nixlore.dev>
-References: <370443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timg: 1.6.0 -> 1.6.1
+Date: Sat, 04 Jan 2025 08:05:20 +0000
+Message-ID: <370321.merged.1735977920@nixpkgs.nixlore.dev>
+In-Reply-To: <370321@nixpkgs.nixlore.dev>
+References: <370321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370443#issuecomment-2570588479
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370321
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370443`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- openutau
+Merged into master as 76b11b7eab7f310ca98fea0ae8ad06163d79631e.

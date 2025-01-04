@@ -1,19 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stl-thumb: init at 0.5.0
-Date: Sat, 04 Jan 2025 21:49:04 +0000
-Message-ID: <370942.r2530794993@nixpkgs.nixlore.dev>
-In-Reply-To: <370942@nixpkgs.nixlore.dev>
-References: <370942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyliblo: Fix build
+Date: Sat, 04 Jan 2025 21:49:37 +0000
+Message-ID: <370735.rc1903157900@nixpkgs.nixlore.dev>
+In-Reply-To: <370735.rc1902940765@nixpkgs.nixlore.dev>
+References: <370735@nixpkgs.nixlore.dev> <370735.rc1902940765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942#pullrequestreview-2530794993
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370735#discussion_r1903157900
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. For consistency with other packages, consider running `nix-shell -p nixpkgs-hammering --run "nixpkgs-hammer stl-thumb"` in the root Nixpkgs directory, and make the edits the program tells you to.
+> diff --git a/pkgs/development/python-modules/pyliblo/default.nix b/pkgs/development/python-modules/pyliblo/default.nix
+> @@ -23,6 +23,11 @@ buildPythonPackage rec {
+>        url = "https://git.alpinelinux.org/aports/plain/community/py3-pyliblo/py3.11.patch?id=a7e1eca5533657ddd7e37c43e67e8126e3447258";
+>        hash = "sha256-4yCWNQaE/9FHGTVuvNEimBNuViWZ9aSJMcpTOP0fnM0=";
+>      })
+> +    # Fix compile error due to  incompatible pointer type 'lo_blob_dataptr'
+> +    (fetchurl {
+> +      url = "https://github.com/s0600204/pyliblo/commit/ebbb255d6a73384ec2560047eab236660d4589db.patch";
 
-2. Please review the [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) and squash your commits appropriately. There should be two commits total:
-    1. `maintainers: add SyntaxualSugar`
-    2. `stl-thumb: init at 0.5.0`
+If the fork is deleted, the commit will still stay in the upstream repo.

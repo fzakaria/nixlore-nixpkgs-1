@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatsu: 0.3.0 -> 0.3.2
-Date: Sat, 04 Jan 2025 02:04:53 +0000
-Message-ID: <370567.c2570004394@nixpkgs.nixlore.dev>
-In-Reply-To: <370567@nixpkgs.nixlore.dev>
-References: <370567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.sysdig: init at 1.42.0
+Date: Sat, 04 Jan 2025 02:05:56 +0000
+Message-ID: <370565.c2570004744@nixpkgs.nixlore.dev>
+In-Reply-To: <370565@nixpkgs.nixlore.dev>
+References: <370565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370567#issuecomment-2570004394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370565#issuecomment-2570004744
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370567`
+Command: `nixpkgs-review pr 370565`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- hatsu
+- terraform-providers.sysdig

@@ -1,15 +1,26 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Frida-tools update + frida-python update
-Date: Fri, 03 Jan 2025 15:52:49 +0000
-Message-ID: <362462.c2569451366@nixpkgs.nixlore.dev>
-In-Reply-To: <362462@nixpkgs.nixlore.dev>
-References: <362462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] megacmd: add ffmpeg and freeimage support; add darwin support
+Date: Sat, 04 Jan 2025 00:24:27 +0000
+Message-ID: <362308.c2569960092@nixpkgs.nixlore.dev>
+In-Reply-To: <362308@nixpkgs.nixlore.dev>
+References: <362308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362462#issuecomment-2569451366
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362308#issuecomment-2569960092
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@s1341 can you approve/request changes, if needed? So we can get this further. I've tried to pitch this PR in the nixpkgs PRs for review, but nobody wants to touch it :p
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362308`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- megacmd

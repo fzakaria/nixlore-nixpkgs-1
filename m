@@ -1,49 +1,125 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] changedetection-io: 0.47.06 -> 0.48.05
-Date: Sat, 04 Jan 2025 11:40:54 +0000
-Message-ID: <370831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Revert "treewide: format all inactive Nix files" for changedetection-io Commit d9d87c51960050e89c79e4025082ed965e770d68
+Date: Sat, 04 Jan 2025 11:40:55 +0000
+Message-ID: <370831.patch.6a4e3039d2da@nixpkgs.nixlore.dev>
+In-Reply-To: <370831@nixpkgs.nixlore.dev>
+References: <370831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370831/commits/6a4e3039d2da35e1d47d6d246b1bb1fe29b87682
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2024-56509
-https://github.com/advisories/GHSA-j5vv-6wjg-cfr8
-https://github.com/dgtlmoon/changedetection.io/releases/tag/0.48.05
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/ch/changedetection-io/package.nix | 92 +++++++++----------
+ 1 file changed, 44 insertions(+), 48 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370831
-base-commit: 7a3b83abc94b3dc7b9b7cea52a7731418c8ee254
+diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
+index b134024184b7..b5a13a11a1ec 100644
+--- a/pkgs/by-name/ch/changedetection-io/package.nix
++++ b/pkgs/by-name/ch/changedetection-io/package.nix
+@@ -1,7 +1,6 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  python3,
++{ lib
++, fetchFromGitHub
++, python3
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -18,50 +17,47 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pythonRelaxDeps = true;
+ 
+-  propagatedBuildInputs =
+-    with python3.pkgs;
+-    [
+-      apprise
+-      beautifulsoup4
+-      brotli
+-      babel
+-      chardet
+-      cryptography
+-      dnspython
+-      elementpath
+-      eventlet
+-      feedgen
+-      flask
+-      flask-compress
+-      flask-cors
+-      flask-expects-json
+-      flask-login
+-      flask-paginate
+-      flask-restful
+-      flask-wtf
+-      greenlet
+-      inscriptis
+-      jinja2
+-      jinja2-time
+-      jsonpath-ng
+-      jq
+-      loguru
+-      lxml
+-      paho-mqtt
+-      playwright
+-      pyee
+-      pyppeteer
+-      pytz
+-      requests
+-      selenium
+-      setuptools
+-      timeago
+-      urllib3
+-      validators
+-      werkzeug
+-      wtforms
+-    ]
+-    ++ requests.optional-dependencies.socks;
++  propagatedBuildInputs = with python3.pkgs; [
++    apprise
++    beautifulsoup4
++    brotli
++    babel
++    chardet
++    cryptography
++    dnspython
++    elementpath
++    eventlet
++    feedgen
++    flask
++    flask-compress
++    flask-cors
++    flask-expects-json
++    flask-login
++    flask-paginate
++    flask-restful
++    flask-wtf
++    greenlet
++    inscriptis
++    jinja2
++    jinja2-time
++    jsonpath-ng
++    jq
++    loguru
++    lxml
++    paho-mqtt
++    playwright
++    pyee
++    pyppeteer
++    pytz
++    requests
++    selenium
++    setuptools
++    timeago
++    urllib3
++    validators
++    werkzeug
++    wtforms
++  ] ++ requests.optional-dependencies.socks;
+ 
+   # tests can currently not be run in one pytest invocation and without docker
+   doCheck = false;

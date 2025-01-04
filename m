@@ -1,68 +1,145 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-24.11] broot: 1.44.1 -> 1.44.4
-Date: Sat, 04 Jan 2025 06:40:20 +0000
-Message-ID: <370796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Revert "treewide: format all inactive Nix files" for broot Commit d9d87c51960050e89c79e4025082ed965e770d68
+Date: Sat, 04 Jan 2025 06:40:21 +0000
+Message-ID: <370796.patch.a49dbd7e2676@nixpkgs.nixlore.dev>
+In-Reply-To: <370796@nixpkgs.nixlore.dev>
+References: <370796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370796/commits/a49dbd7e2676c0d0ac5c40fda9a46fc5e0e4614a
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Bot failed to backport broot: https://github.com/NixOS/nixpkgs/pull/369992#issuecomment-2569787503
-
-### `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370796`
-
 ---
-#### `x86_64-linux`
+ pkgs/tools/misc/broot/default.nix | 99 ++++++++++++++-----------------
+ 1 file changed, 45 insertions(+), 54 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- broot
-
----
-#### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- broot
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-(cherry picked from commit c231b53)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370796
-base-commit: a4c40a8a970c147cea7e98e86b2ff2ffb184aedd
+diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+index d05685bc1665..c162829b6ec9 100644
+--- a/pkgs/tools/misc/broot/default.nix
++++ b/pkgs/tools/misc/broot/default.nix
+@@ -1,21 +1,20 @@
+-{
+-  lib,
+-  stdenv,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  installShellFiles,
+-  makeWrapper,
+-  pkg-config,
+-  libgit2,
+-  oniguruma,
+-  libiconv,
+-  Foundation,
+-  Security,
+-  xorg,
+-  zlib,
+-  buildPackages,
+-  withClipboard ? !stdenv.hostPlatform.isDarwin,
+-  withTrash ? !stdenv.hostPlatform.isDarwin,
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, makeWrapper
++, pkg-config
++, libgit2
++, oniguruma
++, libiconv
++, Foundation
++, Security
++, xorg
++, zlib
++, buildPackages
++, withClipboard ? !stdenv.hostPlatform.isDarwin
++, withTrash ? !stdenv.hostPlatform.isDarwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -37,18 +36,12 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+   ];
+ 
+-  buildInputs =
+-    [
+-      libgit2
+-      oniguruma
+-      xorg.libxcb
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Foundation
+-      libiconv
+-      Security
+-      zlib
+-    ];
++  buildInputs = [ libgit2 oniguruma xorg.libxcb ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    Foundation
++    libiconv
++    Security
++    zlib
++  ];
+ 
+   buildFeatures = lib.optionals withTrash [ "trash" ] ++ lib.optionals withClipboard [ "clipboard" ];
+ 
+@@ -61,36 +54,34 @@ rustPlatform.buildRustPackage rec {
+       --replace "#version" "${version}"
+   '';
+ 
+-  postInstall =
+-    lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+-      # Install shell function for bash.
+-      ${stdenv.hostPlatform.emulator buildPackages} $out/bin/broot --print-shell-function bash > br.bash
+-      install -Dm0444 -t $out/etc/profile.d br.bash
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
++    # Install shell function for bash.
++    ${stdenv.hostPlatform.emulator buildPackages} $out/bin/broot --print-shell-function bash > br.bash
++    install -Dm0444 -t $out/etc/profile.d br.bash
+ 
+-      # Install shell function for zsh.
+-      ${stdenv.hostPlatform.emulator buildPackages} $out/bin/broot --print-shell-function zsh > br.zsh
+-      install -Dm0444 br.zsh $out/share/zsh/site-functions/br
++    # Install shell function for zsh.
++    ${stdenv.hostPlatform.emulator buildPackages} $out/bin/broot --print-shell-function zsh > br.zsh
++    install -Dm0444 br.zsh $out/share/zsh/site-functions/br
+ 
+-      # Install shell function for fish
+-      ${stdenv.hostPlatform.emulator buildPackages} $out/bin/broot --print-shell-function fish > br.fish
+-      install -Dm0444 -t $out/share/fish/vendor_functions.d br.fish
++    # Install shell function for fish
++    ${stdenv.hostPlatform.emulator buildPackages} $out/bin/broot --print-shell-function fish > br.fish
++    install -Dm0444 -t $out/share/fish/vendor_functions.d br.fish
+ 
+-    ''
+-    + ''
+-      # install shell completion files
+-      OUT_DIR=$releaseDir/build/broot-*/out
++  '' + ''
++    # install shell completion files
++    OUT_DIR=$releaseDir/build/broot-*/out
+ 
+-      installShellCompletion --bash $OUT_DIR/{br,broot}.bash
+-      installShellCompletion --fish $OUT_DIR/{br,broot}.fish
+-      installShellCompletion --zsh $OUT_DIR/{_br,_broot}
++    installShellCompletion --bash $OUT_DIR/{br,broot}.bash
++    installShellCompletion --fish $OUT_DIR/{br,broot}.fish
++    installShellCompletion --zsh $OUT_DIR/{_br,_broot}
+ 
+-      installManPage man/broot.1
++    installManPage man/broot.1
+ 
+-      # Do not nag users about installing shell integration, since
+-      # it is impure.
+-      wrapProgram $out/bin/broot \
+-        --set BR_INSTALL no
+-    '';
++    # Do not nag users about installing shell integration, since
++    # it is impure.
++    wrapProgram $out/bin/broot \
++      --set BR_INSTALL no
++  '';
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''

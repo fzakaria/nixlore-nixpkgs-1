@@ -1,33 +1,33 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic: update pinned electron version
-Date: Sat, 04 Jan 2025 03:05:31 +0000
-Message-ID: <370785.patch.8d05e1e78149@nixpkgs.nixlore.dev>
-In-Reply-To: <370785@nixpkgs.nixlore.dev>
-References: <370785@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule: Cannot build ILAsm projects: Package runtime.linux-x64.microsoft.netcore.ilasm\x.x.x was not restored
+Date: Sat, 04 Jan 2025 03:05:34 +0000
+Message-ID: <370754.c2570024424@nixpkgs.nixlore.dev>
+In-Reply-To: <370754@nixpkgs.nixlore.dev>
+References: <370754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370785/commits/8d05e1e781496464170e18cee9f78f3ad826fefd
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370754#issuecomment-2570024424
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67c59f43c4b1..be8a76018e77 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16246,8 +16246,8 @@ with pkgs;
-     fteqcc;
- 
-   heroic-unwrapped = callPackage ../games/heroic {
--    # Match the version used by the upstream package.
--    electron = electron_31;
-+    # Upstream uses EOL Electron 31.  Use next oldest version.
-+    electron = electron_32;
-   };
- 
-   heroic = callPackage ../games/heroic/fhsenv.nix { };
+```json
+[
+  {
+    "pname": "Microsoft.NET.Sdk.IL",
+    "version": "6.0.0",
+    "hash": "sha256-Zvmb2eoSatpwnpX06euqRphjTiZJCLA/VTqc9X8oX24="
+  },
+  {
+    "pname": "runtime.linux-x64.Microsoft.NETCore.ILAsm",
+    "version": "6.0.0",
+    "hash": "sha256-i/UcSf9HhYBtscSZKsaPReL/ntN8EQhmEpFIkEfoGhQ="
+  },
+  {
+    "pname": "runtime.linux-x64.Microsoft.NETCore.ILDAsm",
+    "version": "6.0.0",
+    "hash": "sha256-flN7eEFoqIUmbuGHgVu/R1F7trwjOXwxmBVw/+Jv2Hg="
+  }
+]
+```

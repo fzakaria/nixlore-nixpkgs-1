@@ -1,40 +1,58 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/40] gst: replace `git` with `gitMinimal`
-Date: Sat, 04 Jan 2025 16:35:22 +0000
-Message-ID: <370895.patch.375f99903358@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/40] zoekt: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 16:35:23 +0000
+Message-ID: <370895.patch.ad0ad6109678@nixpkgs.nixlore.dev>
 In-Reply-To: <370895@nixpkgs.nixlore.dev>
 References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/375f99903358a306b9ff61f65facad3817b5bba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/ad0ad610967810c0ce7650e1006020389c7f1130
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gs/gst/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/zo/zoekt/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/gs/gst/package.nix b/pkgs/by-name/gs/gst/package.nix
-index ac906d3003f9..e0411e873b4c 100644
---- a/pkgs/by-name/gs/gst/package.nix
-+++ b/pkgs/by-name/gs/gst/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  git,
+diff --git a/pkgs/by-name/zo/zoekt/package.nix b/pkgs/by-name/zo/zoekt/package.nix
+index eb5430d3742d..29f9df11b28f 100644
+--- a/pkgs/by-name/zo/zoekt/package.nix
++++ b/pkgs/by-name/zo/zoekt/package.nix
+@@ -1,8 +1,9 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, git
+-, nix-update-script
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
 +  gitMinimal,
-   ghq,
++  nix-update-script,
  }:
  
-@@ -22,7 +22,7 @@ buildGoModule rec {
-   doCheck = false;
+ buildGoModule {
+@@ -19,7 +20,7 @@ buildGoModule {
+   vendorHash = "sha256-Dvs8XMOxZEE9moA8aCxuxg947+x/6C8cKtgdcByL4Eo=";
  
-   nativeBuildInputs = [
+   nativeCheckInputs = [
 -    git
 +    gitMinimal
-     ghq
    ];
  
+   preCheck = ''
+@@ -28,7 +29,10 @@ buildGoModule {
+   '';
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version" "branch" ];
++    extraArgs = [
++      "--version"
++      "branch"
++    ];
+   };
+ 
+   meta = {

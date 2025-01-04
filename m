@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: 1.1.13 -> 1.1.14 and enable tests
-Date: Sat, 04 Jan 2025 21:14:59 +0000
-Message-ID: <370122.merged.1736025299@nixpkgs.nixlore.dev>
-In-Reply-To: <370122@nixpkgs.nixlore.dev>
-References: <370122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-ga: fix missing 'passwd' executable
+Date: Sat, 04 Jan 2025 21:19:39 +0000
+Message-ID: <370546.r2530793014@nixpkgs.nixlore.dev>
+In-Reply-To: <370546@nixpkgs.nixlore.dev>
+References: <370546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370122
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370546#pullrequestreview-2530793014
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a15b484823d87805895f688e2c3d644e154cfc.
+Changes requested.
+
+Blocking until `qemu_full` failure is fixed.

@@ -1,47 +1,79 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] iterm2: 3.5.4 -> 3.5.11
-Date: Sat, 04 Jan 2025 11:55:55 +0000
-Message-ID: <370837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Revert "treewide: format all inactive Nix files" for iterm2 Commit d9d87c51960050e89c79e4025082ed965e770d68
+Date: Sat, 04 Jan 2025 11:55:56 +0000
+Message-ID: <370837.patch.3cefd48d6256@nixpkgs.nixlore.dev>
+In-Reply-To: <370837@nixpkgs.nixlore.dev>
+References: <370837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370837/commits/3cefd48d62563859a36eedccf529a161bc6b1c98
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Bot failed to backport https://github.com/NixOS/nixpkgs/pull/370402#issuecomment-2571263689
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/it/iterm2/package.nix | 38 ++++++++++--------------------
+ 1 file changed, 13 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370837
-base-commit: 7a3b83abc94b3dc7b9b7cea52a7731418c8ee254
+diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
+index a01e20c3717d..dc9542be003d 100644
+--- a/pkgs/by-name/it/iterm2/package.nix
++++ b/pkgs/by-name/it/iterm2/package.nix
+@@ -1,26 +1,20 @@
+-{
+-  fetchzip,
+-  lib,
+-  stdenvNoCC,
+-}:
++{ fetchzip, lib, stdenvNoCC }:
+ 
+-/*
+-  This cannot be built from source as it requires entitlements and
+-  for that it needs to be code signed. Automatic updates will have
+-  to be disabled via preferences instead of at build time. To do
+-  that edit $HOME/Library/Preferences/com.googlecode.iterm2.plist
+-  and add:
+-  SUEnableAutomaticChecks = 0;
+-*/
++ /*
++ This cannot be built from source as it requires entitlements and
++ for that it needs to be code signed. Automatic updates will have
++ to be disabled via preferences instead of at build time. To do
++ that edit $HOME/Library/Preferences/com.googlecode.iterm2.plist
++ and add:
++ SUEnableAutomaticChecks = 0;
++ */
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "iterm2";
+   version = "3.5.4";
+ 
+   src = fetchzip {
+-    url = "https://iterm2.com/downloads/stable/iTerm2-${
+-      lib.replaceStrings [ "." ] [ "_" ] version
+-    }.zip";
++    url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
+     hash = "sha256-Sxj8OnaXh+UdAAf2hoHBQ8TuczYykhV37XvalNpwq7U=";
+   };
+ 
+@@ -43,16 +37,10 @@ stdenvNoCC.mkDerivation rec {
+   meta = with lib; {
+     description = "Replacement for Terminal and the successor to iTerm";
+     homepage = "https://www.iterm2.com/";
+-    hydraPlatforms = [ ]; # The build is little more than copying the binary
++    hydraPlatforms = []; # The build is little more than copying the binary
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [
+-      steinybot
+-      tricktron
+-    ];
+-    platforms = [
+-      "x86_64-darwin"
+-      "aarch64-darwin"
+-    ];
++    maintainers = with maintainers; [ steinybot tricktron ];
++    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
+     sourceProvenance = [ sourceTypes.binaryNativeCode ];
+   };
+ }

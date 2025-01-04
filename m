@@ -1,45 +1,305 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vanillatd: init vanillatd and vanillara
-Date: Sat, 04 Jan 2025 15:16:51 +0000
-Message-ID: <370873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vanillatd: init vanillatd and vanillara
+Date: Sat, 04 Jan 2025 15:16:52 +0000
+Message-ID: <370873.patch.88dfa61caa91@nixpkgs.nixlore.dev>
+In-Reply-To: <370873@nixpkgs.nixlore.dev>
+References: <370873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370873/commits/88dfa61caa91502153287ef7a6edace02c225ce4
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/va/vanillatd/package.nix | 264 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |   4 +
+ 2 files changed, 268 insertions(+)
+ create mode 100644 pkgs/by-name/va/vanillatd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370873
-base-commit: 0ae989008dfb3c24ee06f2b21ad048f59e12a98d
+diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
+new file mode 100644
+index 000000000000..1322e4941d75
+--- /dev/null
++++ b/pkgs/by-name/va/vanillatd/package.nix
+@@ -0,0 +1,264 @@
++{
++  lib,
++  stdenv,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchurl,
++  cmake,
++  pkg-config,
++  git,
++  libcxx,
++  SDL2,
++  openal,
++  imagemagick,
++  libicns,
++  symlinkJoin,
++  unar,
++  rsync,
++  makeDesktopItem,
++  copyDesktopItems,
++  appName,
++  CMAKE_BUILD_TYPE ? "RelWithDebInfo", # "Choose the type of build, recommended options are: Debug Release RelWithDebInfo"
++}:
++assert lib.assertOneOf "appName" appName [
++  "vanillatd"
++  "vanillara"
++];
++stdenv.mkDerivation (finalAttrs: {
++  pname = appName;
++  version = "0.0.0";
++
++  src = fetchFromGitHub {
++    owner = "TheAssemblyArmada";
++    repo = "Vanilla-Conquer";
++    # FIXME: This version has format-security
++    rev = "ebc8083d5d149f98abc20f460a512a2d16fdc59f";
++    hash = "sha256-iUF9UFc0FMvOwLkGqSyLYGy5E8YqNySqDp5VVUa+u4o=";
++  };
++  # TODO: Remove this. Just add this flag to ignore the format-security error temporarily.
++  NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
++
++  buildInputs = [
++    libcxx
++    SDL2
++    openal
++  ];
++  nativeBuildInputs =
++    [
++      cmake
++      pkg-config
++      git
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      libicns
++      imagemagick
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      copyDesktopItems
++    ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "BUILD_VANILLATD" (if appName == "vanillatd" then "ON" else "OFF"))
++    (lib.cmakeFeature "BUILD_VANILLARA" (if appName == "vanillara" then "ON" else "OFF"))
++    (lib.cmakeFeature "BUILD_REMASTERTD" (if appName == "remastertd" then "ON" else "OFF"))
++    (lib.cmakeFeature "BUILD_REMASTERRA" (if appName == "remasterra" then "ON" else "OFF"))
++    (lib.cmakeFeature "CMAKE_BUILD_TYPE" CMAKE_BUILD_TYPE)
++  ];
++
++  # TODO: Fix this from the upstream
++  # remove the old FindSDL2.cmake logic, use cmake's built-in SDL2 support
++  # replace ${SDL2_LIBRARY} to SDL2::SDL2 in CMakeLists.txt
++  preConfigure = ''
++    rm cmake/FindSDL2.cmake
++    sed -i 's/..SDL2_LIBRARY./SDL2::SDL2/g' CMakeLists.txt
++  '';
++
++  installPhase =
++    if stdenv.isDarwin then
++      ''
++        runHook preInstall
++
++        mkdir -p $out/Applications
++        mv ${appName}.app $out/Applications
++
++        runHook postInstall
++      ''
++    else
++      ''
++        runHook preInstall
++
++        mkdir -p $out/bin
++        mv ${appName} $out/bin/${appName}
++        install -Dm644 ../resources/${appName}_icon.svg $out/share/icons/hicolor/scalable/apps/${appName}.svg
++
++        runHook postInstall
++      '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = appName;
++      desktopName = appName;
++      comment =
++        {
++          "vanillatd" = "Command & Conquer: Tiberian Dawn";
++          "vanillara" = "Command & Conquer: Red Alert";
++        }
++        ."${appName}";
++      exec = appName;
++      terminal = false;
++      icon = appName;
++      startupWMClass = appName;
++      categories = [ "Game" ];
++    })
++  ];
++
++  meta = {
++    description =
++      {
++        "vanillatd" =
++          "Vanilla Conquer is a modern, multi-platform source port of Command & Conquer: Tiberian Dawn";
++        "vanillara" =
++          "Vanilla Conquer is a modern, multi-platform source port of Command & Conquer: Red Alert";
++      }
++      ."${appName}";
++    homepage = "https://github.com/TheAssemblyArmada/Vanilla-Conquer";
++    license = with lib.licenses; [ gpl3Only ];
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
++    platforms = with lib.platforms; darwin ++ linux;
++  };
++  passthru = rec {
++    packages =
++      builtins.mapAttrs
++        (
++          name: buildPhase:
++          stdenvNoCC.mkDerivation {
++            inherit name buildPhase;
++            phases = [ "buildPhase" ];
++            nativeBuildInputs = [ unar ];
++            meta = {
++              sourceProvenance = with lib.sourceTypes; [
++                binaryBytecode
++              ];
++              license = with lib.licenses; [
++                unfree
++              ];
++            };
++          }
++        )
++        (
++          if appName == "vanillatd" then
++            let
++              CCDEMO1_ZIP = fetchurl {
++                url = "https://archive.org/download/CommandConquerDemo/cc1demo1.zip";
++                hash = "sha256-KdM4SctFCocmJCbMWbJbql4DO5TC40leyU+BPzvAn4c=";
++              };
++              CCDEMO2_ZIP = fetchurl {
++                url = "https://archive.org/download/CommandConquerDemo/cc1demo2.zip";
++                hash = "sha256-pCgEuE5AFcJur3qUOTmP3GCb/Wp7p7JyVn8Yeq17PEg=";
++              };
++              demo = ''
++                unar -no-directory ${CCDEMO1_ZIP} DEMO.MIX DEMOL.MIX SOUNDS.MIX SPEECH.MIX
++                unar -no-directory ${CCDEMO2_ZIP} DEMOM.MIX
++                mkdir -p $out
++                mv DEMO.MIX $out/demo.mix
++                mv DEMOL.MIX $out/demol.mix
++                mv SOUNDS.MIX $out/sounds.mix
++                mv SPEECH.MIX $out/speech.mix
++                mv DEMOM.MIX $out/demom.mix
++              '';
++            in
++            # see https://github.com/TheAssemblyArmada/Vanilla-Conquer/wiki/Installing-VanillaTD
++            {
++              inherit demo;
++            }
++          else if appName == "vanillara" then
++            let
++              RA95DEMO_ZIP = fetchurl {
++                url = "https://archive.org/download/CommandConquerRedAlert_1020/ra95demo.zip";
++                hash = "sha256-jEi9tTUj6k01OnkU2SNM5OPm9YMu60eztrAFhT6HSNI=";
++              };
++              demo = ''
++                unar -no-directory ${RA95DEMO_ZIP} ra95demo/INSTALL/MAIN.MIX ra95demo/INSTALL/REDALERT.MIX
++                install -D ra95demo/INSTALL/REDALERT.MIX $out/redalert.mix
++                install -D ra95demo/INSTALL/MAIN.MIX $out/main.mix
++              '';
++              REDALERT_ALLIED_ISO = fetchurl {
++                url = "https://archive.org/download/cnc-red-alert/redalert_allied.iso";
++                hash = "sha256-Npx6hSTJetFlcb/Fi3UQEGuP0iLk9LIrRmAI7WgEtdw=";
++              };
++              REDALERT_SOVIETS_ISO = fetchurl {
++                url = "https://archive.org/download/cnc-red-alert/redalert_soviets.iso";
++                hash = "sha256-aJGr+w1BaGaLwX/pU0lMmu6Cgn9pZ2D/aVafBdtds2Q=";
++              };
++              retail-allied = ''
++                unar -output-directory allied -no-directory ${REDALERT_ALLIED_ISO} MAIN.MIX INSTALL/REDALERT.MIX
++                mkdir -p $out/allied/
++                mv allied/INSTALL/REDALERT.MIX $out/redalert.mix
++                mv allied/MAIN.MIX $out/allied/main.mix
++              '';
++              retail-soviet = ''
++                unar -output-directory soviet -no-directory ${REDALERT_SOVIETS_ISO} MAIN.MIX INSTALL/REDALERT.MIX
++                mkdir -p $out/soviet/
++                mv soviet/INSTALL/REDALERT.MIX $out/redalert.mix
++                mv soviet/MAIN.MIX $out/soviet/main.mix
++              '';
++              retail = ''
++                unar -output-directory allied -no-directory ${REDALERT_ALLIED_ISO} MAIN.MIX INSTALL/REDALERT.MIX
++                unar -output-directory soviet -no-directory ${REDALERT_SOVIETS_ISO} MAIN.MIX
++                mkdir -p $out/allied/ $out/soviet/
++                mv allied/INSTALL/REDALERT.MIX $out/redalert.mix
++                mv allied/MAIN.MIX $out/allied/main.mix
++                mv soviet/MAIN.MIX $out/soviet/main.mix
++              '';
++            in
++            # see https://github.com/TheAssemblyArmada/Vanilla-Conquer/wiki/Installing-VanillaRA
++            {
++              inherit
++                demo
++                retail-allied
++                retail-soviet
++                retail
++                ;
++            }
++          else
++            { }
++        );
++    withPackages =
++      cb:
++      let
++        dataDerivation = symlinkJoin {
++          name = "${appName}-data";
++          paths = if builtins.isFunction cb then cb packages else cb;
++        };
++      in
++      stdenvNoCC.mkDerivation {
++        pname = "${appName}-with-packages";
++        inherit (finalAttrs.finalPackage) version meta;
++
++        buildInputs = [ dataDerivation ] ++ finalAttrs.buildInputs;
++        nativeBuildInputs = [ rsync ];
++
++        phases = [ "buildPhase" ];
++        buildPhase =
++          let
++            Default_Data_Path =
++              if stdenv.isDarwin then
++                "$out/Applications/${appName}.app/Contents/share/${appName}"
++              else
++                "$out/share/${appName}";
++          in
++          ''
++            # The default Data_Path() is rely on the Program_Path(), which is the real path of executable, so we need to make executable non symlink here.
++            rsync --archive --mkpath --chmod=a+w ${finalAttrs.finalPackage}/ $out/
++
++            # Symlink the data derivation to the default data path
++            mkdir -p ${builtins.dirOf Default_Data_Path}
++            ln -s ${dataDerivation} ${Default_Data_Path}
++
++            # Fix `error: suspicious ownership or permission on '/nix/store/xxx-0.0.0' for output 'out'; rejecting this build output`
++            chmod 755 $out
++          '';
++      };
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86c329e9a1b4..bbde8eea78a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16215,6 +16215,10 @@ with pkgs;
+ 
+   pmars-x11 = pmars.override { enableXwinGraphics = true; };
+ 
++  vanillatd = callPackage ../by-name/va/vanillatd/package.nix { appName = "vanillatd"; };
++
++  vanillara = callPackage ../by-name/va/vanillatd/package.nix { appName = "vanillara"; };
++
+   ### GAMES/DOOM-PORTS
+ 
+   doomseeker = qt5.callPackage ../games/doom-ports/doomseeker { };

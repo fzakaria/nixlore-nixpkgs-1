@@ -1,27 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: enable whatsapp module
-Date: Sat, 04 Jan 2025 19:02:24 +0000
-Message-ID: <370927.rc1903140092@nixpkgs.nixlore.dev>
-In-Reply-To: <370927.rc1903138773@nixpkgs.nixlore.dev>
-References: <370927@nixpkgs.nixlore.dev> <370927.rc1903138773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.twentemilieu: 2.2.0 -> 2.2.1
+Date: Sat, 04 Jan 2025 19:05:02 +0000
+Message-ID: <370941.c2571384956@nixpkgs.nixlore.dev>
+In-Reply-To: <370941@nixpkgs.nixlore.dev>
+References: <370941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370927#discussion_r1903140092
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370941#issuecomment-2571384956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nc/nchat/package.nix b/pkgs/by-name/nc/nchat/package.nix
-> @@ -24,16 +24,56 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "set(GO_LIBRARIES ${libcgowm}/libcgowm.a)${nl}target_include_directories(wmchat PRIVATE ${libcgowm})"
-> +
-> +    substituteInPlace lib/wmchat/CMakeLists.txt \
-> +      --replace-fail "target_link_libraries(wmchat PUBLIC ref-cgowm ncutil \''${GO_LIBRARIES})" \
-> +      "target_link_libraries(wmchat PUBLIC ${libcgowm}/libcgowm.a ncutil \''${GO_LIBRARIES})"
-> +
-> +    substituteInPlace lib/wmchat/CMakeLists.txt \
-> +      --replace-fail "add_dependencies(wmchat ref-cgowm)" "#add_dependencies(wmchat ref-cgowm)"
+## `nixpkgs-review` result
 
-OK, I can do it myself on next update.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370941`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.twentemilieu
+- python312Packages.twentemilieu
+- python312Packages.twentemilieu.dist
+- python313Packages.twentemilieu
+- python313Packages.twentemilieu.dist

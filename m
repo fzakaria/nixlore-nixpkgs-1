@@ -1,52 +1,55 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "buildbot: python3Packages.service-identity: 24.1.0 -> 24.2.0"
-Date: Sat, 04 Jan 2025 20:15:27 +0000
-Message-ID: <370959.patch.298b99bc6ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.service-identity: 24.1.0 -> 24.2.0
+Date: Sat, 04 Jan 2025 20:15:28 +0000
+Message-ID: <370959.patch.bcc221a47108@nixpkgs.nixlore.dev>
 In-Reply-To: <370959@nixpkgs.nixlore.dev>
 References: <370959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370959/commits/298b99bc6ef4981827aced159820fe548d921e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370959/commits/bcc221a471084e8e770093283148bdcc06e9bbe6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7f9857f4bdb84f223cf97029dcfe33887e2f5b19.
-
-We update the global version now instead.
+Changelog: https://github.com/pyca/service-identity/releases/tag/24.2.0
 ---
- .../continuous-integration/buildbot/default.nix | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+ .../python-modules/service-identity/default.nix            | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildbot/default.nix b/pkgs/development/tools/continuous-integration/buildbot/default.nix
-index fc0ab09fd0a4..6a5da56092d8 100644
---- a/pkgs/development/tools/continuous-integration/buildbot/default.nix
-+++ b/pkgs/development/tools/continuous-integration/buildbot/default.nix
-@@ -3,25 +3,10 @@
-   newScope,
-   python3,
-   recurseIntoAttrs,
--  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/service-identity/default.nix b/pkgs/development/python-modules/service-identity/default.nix
+index f620568e1fa1..565655c5678c 100644
+--- a/pkgs/development/python-modules/service-identity/default.nix
++++ b/pkgs/development/python-modules/service-identity/default.nix
+@@ -12,11 +12,12 @@
+   pyasn1-modules,
+   pytestCheckHook,
+   pythonOlder,
++  pyopenssl,
  }:
- # Take packages from self first, then python.pkgs (and secondarily pkgs)
- lib.makeScope (self: newScope (self.python.pkgs // self)) (self: {
--  python = python3.override {
--    self = self.python;
--    packageOverrides = self: super: {
--      service-identity = super.service-identity.overridePythonAttrs (oldAttrs: {
--        version = "24.2.0";
--        src = fetchFromGitHub {
--          owner = "pyca";
--          repo = "service-identity";
--          tag = "24.2.0";
--          hash = "sha256-onxCUWqGVeenLqB5lpUpj3jjxTM61ogXCQOGnDnClT4=";
--        };
--        checkInputs = [ super.pyopenssl ];
--      });
--    };
--  };
-+  python = python3;
  
-   buildbot-pkg = self.callPackage ./pkg.nix { };
+ buildPythonPackage rec {
+   pname = "service-identity";
+-  version = "24.1.0";
++  version = "24.2.0";
+   format = "pyproject";
  
+   disabled = pythonOlder "3.8";
+@@ -25,7 +26,7 @@ buildPythonPackage rec {
+     owner = "pyca";
+     repo = pname;
+     tag = version;
+-    hash = "sha256-ibi9hls/VnVePv4fF2CyxI22P1RX6QpCwyeENWVPkx4=";
++    hash = "sha256-onxCUWqGVeenLqB5lpUpj3jjxTM61ogXCQOGnDnClT4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,6 +43,8 @@ buildPythonPackage rec {
+     pyasn1-modules
+   ];
+ 
++  checkInputs = [ pyopenssl ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "service_identity" ];

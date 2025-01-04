@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] denemo: 2.6.0 -> 2.6.43 (fix for GCC 14)
-Date: Sat, 04 Jan 2025 09:38:59 +0000
-Message-ID: <370292.c2570993549@nixpkgs.nixlore.dev>
-In-Reply-To: <370292@nixpkgs.nixlore.dev>
-References: <370292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchutils: fix cross build
+Date: Sat, 04 Jan 2025 09:39:20 +0000
+Message-ID: <370286.c2570994856@nixpkgs.nixlore.dev>
+In-Reply-To: <370286@nixpkgs.nixlore.dev>
+References: <370286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370292#issuecomment-2570993549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370286#issuecomment-2570994856
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370292`
+Command: `nixpkgs-review pr 370286`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- denemo
+- fetchutils

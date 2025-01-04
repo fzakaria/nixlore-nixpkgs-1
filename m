@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rbspy: 0.27.0 -> 0.28.0
-Date: Sat, 04 Jan 2025 09:57:30 +0000
-Message-ID: <370812.patch.f46d50213b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rbspy: fix tests in macos sandbox
+Date: Sat, 04 Jan 2025 09:57:31 +0000
+Message-ID: <370812.patch.de8b2a677251@nixpkgs.nixlore.dev>
 In-Reply-To: <370812@nixpkgs.nixlore.dev>
 References: <370812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370812/commits/f46d50213b7b7cab30241934548dfe47cf928846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370812/commits/de8b2a67725159b32eac31ff6f82fbe2b80ab601
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rbspy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rbspy/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/rbspy/default.nix b/pkgs/development/tools/rbspy/default.nix
-index 37ca9667833b..663b73e06456 100644
+index 663b73e06456..4a61021a00ca 100644
 --- a/pkgs/development/tools/rbspy/default.nix
 +++ b/pkgs/development/tools/rbspy/default.nix
-@@ -10,16 +10,16 @@
+@@ -35,6 +35,8 @@ rustPlatform.buildRustPackage rec {
+       --replace /usr/bin/which '${which}/bin/which'
+     substituteInPlace src/sampler/mod.rs \
+       --replace /usr/bin/which '${which}/bin/which'
++    substituteInPlace src/core/ruby_spy.rs \
++      --replace /usr/bin/ruby '${ruby}/bin/ruby'
+   '';
  
- rustPlatform.buildRustPackage rec {
-   pname = "rbspy";
--  version = "0.27.0";
-+  version = "0.28.0";
+   checkFlags = [
+@@ -45,10 +47,12 @@ rustPlatform.buildRustPackage rec {
+     "--skip=test_sample_subprocesses"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "rbspy";
-     repo = "rbspy";
-     tag = "v${version}";
--    hash = "sha256-K5zDM7HhSNklCMoj3yh5lf0HTITOl2UYXW0QCxDF2GU=";
-+    hash = "sha256-6tCTrplzoiimKvXEIXd2gUOXzcZ/eQ22npBqbVv0Nv0=";
-   };
+-  nativeBuildInputs = [
++  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin rustPlatform.bindgenHook;
++
++  nativeCheckInputs = [
+     ruby
+     which
+-  ] ++ lib.optional stdenv.hostPlatform.isDarwin rustPlatform.bindgenHook;
++  ];
  
--  cargoHash = "sha256-2yYv7Pp6UqHTPrmG4BM0py3GoPYYJW7e9LQSrgxx/3A=";
-+  cargoHash = "sha256-J+3v7O38+MhCoq1UKf0Sqaomw/SSu+JK3sWWv9rB6FI=";
+   passthru.updateScript = nix-update-script { };
  
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''

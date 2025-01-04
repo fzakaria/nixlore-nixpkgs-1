@@ -1,30 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.5.1 -> 0.5.4
-Date: Sat, 04 Jan 2025 00:35:42 +0000
-Message-ID: <360651.rc1902252042@nixpkgs.nixlore.dev>
-In-Reply-To: <360651.patch.d0c07d78d12b@nixpkgs.nixlore.dev>
-References: <360651@nixpkgs.nixlore.dev> <360651.patch.d0c07d78d12b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.truststore: 0.9.2 -> 0.10.0
+Date: Sat, 04 Jan 2025 01:35:57 +0000
+Message-ID: <360840.c2569991764@nixpkgs.nixlore.dev>
+In-Reply-To: <360840@nixpkgs.nixlore.dev>
+References: <360840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360651#discussion_r1902252042
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360840#issuecomment-2569991764
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
-> @@ -1,127 +1,70 @@
-> [...]
->  
->    nativeBuildInputs = [
-> -    cmake
-> +    cargo-tauri.hook
-> +    nodejs
->      pkg-config
-> -    cargo-tauri_1
->      wrapGAppsHook3
-
-```suggestion
-    wrapGAppsHook4
-```
-Tauri v2 uses GTK4
+Merge conflict, please open a new PR.

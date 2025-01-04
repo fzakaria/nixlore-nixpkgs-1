@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legcord: 1.0.5 -> 1.0.6
-Date: Sat, 04 Jan 2025 20:04:29 +0000
-Message-ID: <370330.c2571398722@nixpkgs.nixlore.dev>
-In-Reply-To: <370330@nixpkgs.nixlore.dev>
-References: <370330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] houdini: make houdini run again
+Date: Sat, 04 Jan 2025 20:05:57 +0000
+Message-ID: <370461.r2530786441@nixpkgs.nixlore.dev>
+In-Reply-To: <370461@nixpkgs.nixlore.dev>
+References: <370461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370330#issuecomment-2571398722
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370461#pullrequestreview-2530786441
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #370957
+Approved.
+
+LGTM. If you really want a version test, you could use `passthru.tests` / `testers.testVersion`
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

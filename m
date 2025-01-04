@@ -1,95 +1,74 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.textual: 0.86.1 -> 1.0.0
-Date: Sat, 04 Jan 2025 09:22:12 +0000
-Message-ID: <370103.r2530544982@nixpkgs.nixlore.dev>
-In-Reply-To: <370103@nixpkgs.nixlore.dev>
-References: <370103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: fix strictDeps build
+Date: Sat, 04 Jan 2025 09:35:19 +0000
+Message-ID: <370303.c2570978624@nixpkgs.nixlore.dev>
+In-Reply-To: <370303@nixpkgs.nixlore.dev>
+References: <370303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370103#pullrequestreview-2530544982
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370303#issuecomment-2570978624
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370103`
+Command: `nixpkgs-review pr 370303`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- harlequin
-- harlequin.dist
+- magnetophonDSP.ConstantDetuneChorus
 
-  :white_check_mark: 61 packages built:
+  :x: 4 packages failed to build:
 
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+- faust2csound
+- magnetophonDSP.VoiceOfFaust
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+  :white_check_mark: 38 packages built:
+
+- binaryen
+- emscripten
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- guitarix
+- kapitonov-plugins-pack
+- lldap
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- open-music-kontrollers.mephisto
+- pagefind
+- rerun
+- tambura
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_15
+- teleport_15.client
+- tetrio-plus
+- tinygo
+- tpsecore
+- vlang

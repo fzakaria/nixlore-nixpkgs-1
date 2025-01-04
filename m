@@ -1,25 +1,52 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frigate: Also listen on port 5000
-Date: Sat, 04 Jan 2025 13:02:51 +0000
-Message-ID: <370762.c2571282128@nixpkgs.nixlore.dev>
-In-Reply-To: <370762@nixpkgs.nixlore.dev>
-References: <370762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yandex-browser: 24.7.1.1120-1 -> 24.12.1.712-1
+Date: Sat, 04 Jan 2025 13:08:45 +0000
+Message-ID: <370847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370762#issuecomment-2571282128
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370847
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is strange...
+Description:
+ - yandex-browser{stable,beta,corporate} is updated to:
 
-Yes I'm using frigate with the default authentication enabled and depending on if I use port 80 or 5000 to connect, this works for me with and without authentication.
+    corporate = "24.10.4.817-1"
+    beta = "24.12.1.704-1"
+    stable = "24.12.1.712-1"
 
-The machanism isn't even that complicated so I'm not sure where this breaks for you. The /auth location with write the server port you connected to into the `x-server-port` header [here](https://github.com/fleaz/nixpkgs/blob/3c30d8182ee17525bf66e815b1fa56d58170a17d/nixos/modules/services/video/frigate.nix#L249) and then the Auth function in frigate will heck this header value and automatically accept your request as authenticated if the value is 5000 [here](https://github.com/blakeblackshear/frigate/blob/e7ad38d8274ceb99b4f4412c1c4d6a858065d895/frigate/api/auth.py#L197).
+## Things done
 
-The really weird part is that you get a `403 Forbidden` and not a `401 Authorization Required`, which I'm not even sure is coming from frigate...
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I extended the test for our module and added a unauthenticated call to localhost:5000 and the test is also working fine.
+---
 
-Can you please curl `/api/version` on your normal frigate nginx vhost as a test? This should definitively give you a 401 and not a 403.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370847
+base-commit: b548ccd972e0e78a6f774eb1352ead4c1b14481c

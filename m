@@ -1,47 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/40] git-aggregator: replace `git` with `gitMinimal`
-Date: Sat, 04 Jan 2025 16:35:18 +0000
-Message-ID: <370895.patch.31d810e933e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/40] git-bug-migration: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 16:35:19 +0000
+Message-ID: <370895.patch.7bb1650eed96@nixpkgs.nixlore.dev>
 In-Reply-To: <370895@nixpkgs.nixlore.dev>
 References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/31d810e933e3b10ef82a5928e6d9269cd87fc76e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/7bb1650eed96d116672a7e937f3af089eba94c6b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-aggregator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gi/git-bug-migration/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-aggregator/package.nix b/pkgs/by-name/gi/git-aggregator/package.nix
-index c74d926bde18..bb0fcabe04da 100644
---- a/pkgs/by-name/gi/git-aggregator/package.nix
-+++ b/pkgs/by-name/gi/git-aggregator/package.nix
+diff --git a/pkgs/by-name/gi/git-bug-migration/package.nix b/pkgs/by-name/gi/git-bug-migration/package.nix
+index df18c4fe8536..9bc2f1b30f41 100644
+--- a/pkgs/by-name/gi/git-bug-migration/package.nix
++++ b/pkgs/by-name/gi/git-bug-migration/package.nix
 @@ -2,7 +2,7 @@
    lib,
-   python3Packages,
+   buildGoModule,
    fetchFromGitHub,
 -  git,
 +  gitMinimal,
  }:
+ buildGoModule rec {
+   pname = "git-bug-migration";
+@@ -17,7 +17,7 @@ buildGoModule rec {
  
- python3Packages.buildPythonApplication rec {
-@@ -23,13 +23,13 @@ python3Packages.buildPythonApplication rec {
-   propagatedBuildInputs = with python3Packages; [
-     argcomplete
-     colorama
--    git
-+    gitMinimal
-     kaptan
-     requests
-   ];
+   vendorHash = "sha256-Hid9OK91LNjLmDHam0ZlrVQopVOsqbZ+BH2rfQi5lS0=";
  
-   nativeCheckInputs = [
--    git
-+    gitMinimal
-   ];
+-  nativeCheckInputs = [ git ];
++  nativeCheckInputs = [ gitMinimal ];
  
-   preCheck = ''
+   ldflags = [
+     "-X main.GitExactTag=${version}"

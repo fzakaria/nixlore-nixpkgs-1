@@ -1,58 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/40] zoekt: replace `git` with `gitMinimal`
-Date: Sat, 04 Jan 2025 16:35:23 +0000
-Message-ID: <370895.patch.ad0ad6109678@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/40] python312Packages.dunamai: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 16:35:24 +0000
+Message-ID: <370895.patch.2705763c5f61@nixpkgs.nixlore.dev>
 In-Reply-To: <370895@nixpkgs.nixlore.dev>
 References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/ad0ad610967810c0ce7650e1006020389c7f1130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/2705763c5f61a2d4a2e07952e4523086c7cc82f7
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zo/zoekt/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/dunamai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/zo/zoekt/package.nix b/pkgs/by-name/zo/zoekt/package.nix
-index eb5430d3742d..29f9df11b28f 100644
---- a/pkgs/by-name/zo/zoekt/package.nix
-+++ b/pkgs/by-name/zo/zoekt/package.nix
-@@ -1,8 +1,9 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, git
--, nix-update-script
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/dunamai/default.nix b/pkgs/development/python-modules/dunamai/default.nix
+index 24e765cfb35b..02ef9994acbb 100644
+--- a/pkgs/development/python-modules/dunamai/default.nix
++++ b/pkgs/development/python-modules/dunamai/default.nix
+@@ -7,7 +7,7 @@
+   importlib-metadata,
+   packaging,
+   pytestCheckHook,
+-  git,
 +  gitMinimal,
-+  nix-update-script,
  }:
  
- buildGoModule {
-@@ -19,7 +20,7 @@ buildGoModule {
-   vendorHash = "sha256-Dvs8XMOxZEE9moA8aCxuxg947+x/6C8cKtgdcByL4Eo=";
+ buildPythonPackage rec {
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+   '';
  
    nativeCheckInputs = [
 -    git
 +    gitMinimal
+     pytestCheckHook
    ];
  
-   preCheck = ''
-@@ -28,7 +29,10 @@ buildGoModule {
-   '';
- 
-   passthru.updateScript = nix-update-script {
--    extraArgs = [ "--version" "branch" ];
-+    extraArgs = [
-+      "--version"
-+      "branch"
-+    ];
-   };
- 
-   meta = {

@@ -1,27 +1,15 @@
-From: "okwilkins" <okwilkins@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-sessionx: init at 0-unstable-2024-09-22
-Date: Sat, 04 Jan 2025 19:18:33 +0000
-Message-ID: <343755.rc1903141732@nixpkgs.nixlore.dev>
-In-Reply-To: <343755.rc1831113935@nixpkgs.nixlore.dev>
-References: <343755@nixpkgs.nixlore.dev> <343755.rc1831113935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: xen: wrap the XSA descriptions inside <details>
+Date: Sat, 04 Jan 2025 22:26:52 +0000
+Message-ID: <343834.c2571427450@nixpkgs.nixlore.dev>
+In-Reply-To: <343834@nixpkgs.nixlore.dev>
+References: <343834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343755#discussion_r1903141732
-X-GitHub-Login: okwilkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343834#issuecomment-2571427450
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -771,6 +771,43 @@ in rec {
-> [...]
-> +      wrapProgram $target/scripts/preview.sh \
-> +        --prefix PATH : ${with pkgs; lib.makeBinPath [ coreutils gnugrep gnused ]}
-> +      chmod +x $target/scripts/reload_sessions.sh
-> +      wrapProgram $target/scripts/reload_sessions.sh \
-> +        --prefix PATH : ${with pkgs; lib.makeBinPath [ coreutils gnugrep gnused ]}
-> +    '';
-> +    meta = {
-> +      description = "A Tmux session manager, with preview, fuzzy finding, and MORE";
-
-Ok thanks for the info, I've changed that up.
+We no longer do this.

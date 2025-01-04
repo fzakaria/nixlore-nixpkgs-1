@@ -1,10 +1,12 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "Nicholas Sielicki" <nix@opensource.nslick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.ena: bump 2.13.1 -> 2.13.2
-Date: Sat, 04 Jan 2025 23:34:15 +0000
-Message-ID: <371003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.ena: bump 2.13.1 -> 2.13.2
+Date: Sat, 04 Jan 2025 23:34:16 +0000
+Message-ID: <371003.patch.27e6ab385cac@nixpkgs.nixlore.dev>
+In-Reply-To: <371003@nixpkgs.nixlore.dev>
+References: <371003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371003/commits/27e6ab385cac123b5358da86d7a95af4074928a0
 X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 fixes a build failure with 6.13-rcX
 
-broken by: https://github.com/torvalds/linux/commit/61bf000
-
-fixed by: https://github.com/amzn/amzn-drivers/commit/33c628c
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Nicholas Sielicki <nix@opensource.nslick.com>
 ---
+ pkgs/os-specific/linux/ena/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371003
-base-commit: b61d8a972ef099c3bb87d47b56d7ef85f765f5b6
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+index 8062b2ccb5de..963b683a8593 100644
+--- a/pkgs/os-specific/linux/ena/default.nix
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ let
+   rev-prefix = "ena_linux_";
+-  version = "2.13.1";
++  version = "2.13.2";
+ in
+ stdenv.mkDerivation {
+   inherit version;
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+     owner = "amzn";
+     repo = "amzn-drivers";
+     rev = "${rev-prefix}${version}";
+-    hash = "sha256-oFeTaulcnp9U7Zxhf08yNxpEtyxjI5QJmfITHVHDES0=";
++    hash = "sha256-v4S23lG3DGcsLcxwl4F11UlN7xD69mg0yS4fWs89+kM=";
+   };
+ 
+   hardeningDisable = [ "pic" ];

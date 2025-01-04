@@ -1,26 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
-Date: Sat, 04 Jan 2025 12:32:06 +0000
-Message-ID: <370838.c2571275097@nixpkgs.nixlore.dev>
-In-Reply-To: <370838@nixpkgs.nixlore.dev>
-References: <370838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-ripgrep-nvim: init at 2025-01-04
+Date: Sat, 04 Jan 2025 12:33:24 +0000
+Message-ID: <370830.r2530730772@nixpkgs.nixlore.dev>
+In-Reply-To: <370830@nixpkgs.nixlore.dev>
+References: <370830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370838#issuecomment-2571275097
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370830#pullrequestreview-2530730772
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370838`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

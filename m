@@ -1,15 +1,32 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlboiler: 4.17.1 -> 4.18.0
-Date: Sat, 04 Jan 2025 09:41:24 +0000
-Message-ID: <370788.c2571002349@nixpkgs.nixlore.dev>
-In-Reply-To: <370788@nixpkgs.nixlore.dev>
-References: <370788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 3.2.0 -> 3.2.1
+Date: Sat, 04 Jan 2025 09:42:52 +0000
+Message-ID: <370800.r2530581932@nixpkgs.nixlore.dev>
+In-Reply-To: <370800@nixpkgs.nixlore.dev>
+References: <370800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370788#issuecomment-2571002349
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370800#pullrequestreview-2530581932
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change is looking good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370800`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- godns
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

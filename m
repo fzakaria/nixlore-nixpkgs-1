@@ -1,54 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: drop myself (ma27) from maintainer list
-Date: Sat, 04 Jan 2025 13:42:37 +0000
-Message-ID: <370853.patch.d9452609f496@nixpkgs.nixlore.dev>
-In-Reply-To: <370853@nixpkgs.nixlore.dev>
-References: <370853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.nvim-FeMaco-lua: init at 2024-04-21
+Date: Sat, 04 Jan 2025 13:42:41 +0000
+Message-ID: <370854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370853/commits/d9452609f4966dda483b85fa0ae2264d4d4e06bb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370854
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently learned about the way, individuals from the Gitea community
-(and company apparently) treat the Forgejo people. Personally, I think
-this is entirely inappropriate. I hereby retract my maintainership
-since I don't want to support this project with packaging work any
-longer.
+## Things done
 
-Luckily, there's a viable alternative available.
+Add [nvim-FeMaco.lua](https://github.com/AckslD/nvim-FeMaco.lua), a small plugin allowing to edit injected language trees with correct filetype in a floating window.
 
-[1] https://codeberg.org/forgejo/discussions/issues/251
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(cherry picked from commit d1e24caf355d0d875f5fe1db76959ec35e6aedaa)
 ---
- nixos/tests/gitea.nix             | 1 -
- pkgs/by-name/gi/gitea/package.nix | 1 -
- 2 files changed, 2 deletions(-)
 
-diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-index 255ff3485e5a..eb16c4742993 100644
---- a/nixos/tests/gitea.nix
-+++ b/nixos/tests/gitea.nix
-@@ -36,7 +36,6 @@ let
-       meta.maintainers = with maintainers; [
-         aanderse
-         kolaente
--        ma27
-       ];
- 
-       nodes = {
-diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index fe7e7d28f413..ba555085083f 100644
---- a/pkgs/by-name/gi/gitea/package.nix
-+++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -112,7 +112,6 @@ buildGoModule rec {
-     homepage = "https://about.gitea.com";
-     license = licenses.mit;
-     maintainers = with maintainers; [
--      ma27
-       techknowlogick
-       SuperSandro2000
-     ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370854
+base-commit: a399e49042d54520ba7fedc62defbba73e225f10

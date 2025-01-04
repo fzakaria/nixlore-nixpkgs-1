@@ -1,33 +1,37 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refine: init at 0.4.0
-Date: Sat, 04 Jan 2025 08:30:14 +0000
-Message-ID: <370574.rc1902827379@nixpkgs.nixlore.dev>
-In-Reply-To: <370574.patch.e93a0ea58aaf@nixpkgs.nixlore.dev>
-References: <370574@nixpkgs.nixlore.dev> <370574.patch.e93a0ea58aaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatsu: 0.3.0 -> 0.3.2
+Date: Sat, 04 Jan 2025 13:52:22 +0000
+Message-ID: <370567.rc1903102822@nixpkgs.nixlore.dev>
+In-Reply-To: <370567.patch.9bf1108bad5b@nixpkgs.nixlore.dev>
+References: <370567@nixpkgs.nixlore.dev> <370567.patch.9bf1108bad5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370574#discussion_r1902827379
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370567#discussion_r1903102822
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/refine/package.nix b/pkgs/by-name/re/refine/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/ha/hatsu/package.nix b/pkgs/by-name/ha/hatsu/package.nix
+> @@ -1,26 +1,23 @@
 > [...]
-> +
-> +  meta = {
-> +    description = "Tweak various aspects of GNOME";
-> +    homepage = "https://gitlab.gnome.org/TheEvilSkeleton/Refine";
-> +    mainProgram = "refine";
-> +    platforms = lib.platforms.linux;
-> +    license = with lib.licenses; [ gpl3Plus ];
-> +    maintainers = with lib.maintainers; [ aucub ];
+>      repo = "hatsu";
+>      tag = "v${version}";
+> -    hash = "sha256-K+8X/bNPdjxBSJdlFIXUUOXlTq7Cgol3fFToj5KzbeE=";
+> +    hash = "sha256-lIuaG7xfBQ1r3SkgSsXj1Ph9apxwP3oI42uunMh+ijU=";
+>    };
+>  
+> -  cargoHash = "sha256-+fNFy3WnQKtDjpNU3veoR2JrBNHj6/Wz2MQP38SR23I=";
+> +  cargoHash = "sha256-0pZ7g0HxceIYlflxeGnAs+SFSaSVNySbZxwK/ihRIAg=";
 
 ```suggestion
-    maintainers = with lib.maintainers; [
-      aucub
-      getchoo
-    ];
+
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+  versionCheckProgramArg = [ "--version" ];
+  doInstallCheck = true;
+
+
 ```
-Feel free to add me as well :)
+May I suggest to add `versionCheckHook` in the meantime ?

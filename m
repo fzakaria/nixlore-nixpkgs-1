@@ -1,15 +1,27 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr: 1.7.20 -> 1.8.6
-Date: Sat, 04 Jan 2025 15:58:42 +0000
-Message-ID: <369304.merged.1736006322@nixpkgs.nixlore.dev>
-In-Reply-To: <369304@nixpkgs.nixlore.dev>
-References: <369304@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_notify-osd:_0.9.34_=E2=86=92_0.9.35+20.04.20191?= =?utf-8?q?129?=
+Date: Sat, 04 Jan 2025 17:25:44 +0000
+Message-ID: <369308.c2571361769@nixpkgs.nixlore.dev>
+In-Reply-To: <369308@nixpkgs.nixlore.dev>
+References: <369308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369304
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369308#issuecomment-2571361769
+X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75ad85225676171bb0743533f156b58b5023c35c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369308`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- notify-osd
+- nyxt

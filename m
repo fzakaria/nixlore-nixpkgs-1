@@ -1,54 +1,409 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <write@ownrisk.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/strongswan: improve testing of both swanctl and base strongswan module
-Date: Sat, 04 Jan 2025 12:10:04 +0000
-Message-ID: <370840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/strongswan: prepare for more tests with multiple packages
+Date: Sat, 04 Jan 2025 12:10:05 +0000
+Message-ID: <370840.patch.7c44399792a1@nixpkgs.nixlore.dev>
+In-Reply-To: <370840@nixpkgs.nixlore.dev>
+References: <370840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370840/commits/7c44399792a13daec7b8825e61c9b1ffcea5b7c5
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would like to see #362302 and #370067 merged. But I would also like to improve testing before approving.
-
-This PR:
-
-- Adds a new test case for the strongswan module
-- Prepares the new test as well as the existing swanctl test for testing with multiple packages
-
-cc @NickCao
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix          |   2 +-
+ nixos/tests/strongswan-swanctl.nix | 165 ----------------------------
+ nixos/tests/strongswan/default.nix |  22 ++++
+ nixos/tests/strongswan/swanctl.nix | 167 +++++++++++++++++++++++++++++
+ 4 files changed, 190 insertions(+), 166 deletions(-)
+ delete mode 100644 nixos/tests/strongswan-swanctl.nix
+ create mode 100644 nixos/tests/strongswan/default.nix
+ create mode 100644 nixos/tests/strongswan/swanctl.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370840
-base-commit: 5d563f1e66c88c9da539126e6a7787fd5122fb5f
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2952c67d19c2..712610931964 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -972,7 +972,7 @@ in {
+   static-web-server = handleTest ./web-servers/static-web-server.nix {};
+   step-ca = handleTestOn ["x86_64-linux"] ./step-ca.nix {};
+   stratis = handleTest ./stratis {};
+-  strongswan-swanctl = handleTest ./strongswan-swanctl.nix {};
++  strongswan = discoverTests (import ./strongswan {});
+   stub-ld = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./stub-ld.nix {};
+   stunnel = handleTest ./stunnel.nix {};
+   sudo = handleTest ./sudo.nix {};
+diff --git a/nixos/tests/strongswan-swanctl.nix b/nixos/tests/strongswan-swanctl.nix
+deleted file mode 100644
+index a36757bf9eaa..000000000000
+--- a/nixos/tests/strongswan-swanctl.nix
++++ /dev/null
+@@ -1,165 +0,0 @@
+-# This strongswan-swanctl test is based on:
+-# https://www.strongswan.org/testing/testresults/swanctl/rw-psk-ipv4/index.html
+-# https://github.com/strongswan/strongswan/tree/master/testing/tests/swanctl/rw-psk-ipv4
+-#
+-# The roadwarrior carol sets up a connection to gateway moon. The authentication
+-# is based on pre-shared keys and IPv4 addresses. Upon the successful
+-# establishment of the IPsec tunnels, the specified updown script automatically
+-# inserts iptables-based firewall rules that let pass the tunneled traffic. In
+-# order to test both tunnel and firewall, carol pings the client alice behind
+-# the gateway moon.
+-#
+-#     alice                       moon                        carol
+-#      eth1------vlan_0------eth1        eth2------vlan_1------eth1
+-#   192.168.0.1         192.168.0.3  192.168.1.3           192.168.1.2
+-#
+-# See the NixOS manual for how to run this test:
+-# https://nixos.org/nixos/manual/index.html#sec-running-nixos-tests-interactively
+-
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-
+-  let
+-    allowESP = "iptables --insert INPUT --protocol ESP --jump ACCEPT";
+-
+-    # Shared VPN settings:
+-    vlan0 = "192.168.0.0/24";
+-    carolIp = "192.168.1.2";
+-    moonIp = "192.168.1.3";
+-    version = 2;
+-    secret = "0sFpZAZqEN6Ti9sqt4ZP5EWcqx";
+-    esp_proposals = [ "aes128gcm128-x25519" ];
+-    proposals = [ "aes128-sha256-x25519" ];
+-  in
+-  {
+-    name = "strongswan-swanctl";
+-    meta.maintainers = with pkgs.lib.maintainers; [ basvandijk ];
+-    nodes = {
+-
+-      alice =
+-        { ... }:
+-        {
+-          virtualisation.vlans = [ 0 ];
+-          networking = {
+-            dhcpcd.enable = false;
+-            defaultGateway = "192.168.0.3";
+-          };
+-        };
+-
+-      moon =
+-        { config, ... }:
+-        let
+-          strongswan = config.services.strongswan-swanctl.package;
+-        in
+-        {
+-          virtualisation.vlans = [
+-            0
+-            1
+-          ];
+-          networking = {
+-            dhcpcd.enable = false;
+-            firewall = {
+-              allowedUDPPorts = [
+-                4500
+-                500
+-              ];
+-              extraCommands = allowESP;
+-            };
+-            nat = {
+-              enable = true;
+-              internalIPs = [ vlan0 ];
+-              internalInterfaces = [ "eth1" ];
+-              externalIP = moonIp;
+-              externalInterface = "eth2";
+-            };
+-          };
+-          environment.systemPackages = [ strongswan ];
+-          services.strongswan-swanctl = {
+-            enable = true;
+-            swanctl = {
+-              connections = {
+-                rw = {
+-                  local_addrs = [ moonIp ];
+-                  local.main = {
+-                    auth = "psk";
+-                  };
+-                  remote.main = {
+-                    auth = "psk";
+-                  };
+-                  children = {
+-                    net = {
+-                      local_ts = [ vlan0 ];
+-                      updown = "${strongswan}/libexec/ipsec/_updown iptables";
+-                      inherit esp_proposals;
+-                    };
+-                  };
+-                  inherit version;
+-                  inherit proposals;
+-                };
+-              };
+-              secrets = {
+-                ike.carol = {
+-                  id.main = carolIp;
+-                  inherit secret;
+-                };
+-              };
+-            };
+-          };
+-        };
+-
+-      carol =
+-        { config, ... }:
+-        let
+-          strongswan = config.services.strongswan-swanctl.package;
+-        in
+-        {
+-          virtualisation.vlans = [ 1 ];
+-          networking = {
+-            dhcpcd.enable = false;
+-            firewall.extraCommands = allowESP;
+-          };
+-          environment.systemPackages = [ strongswan ];
+-          services.strongswan-swanctl = {
+-            enable = true;
+-            swanctl = {
+-              connections = {
+-                home = {
+-                  local_addrs = [ carolIp ];
+-                  remote_addrs = [ moonIp ];
+-                  local.main = {
+-                    auth = "psk";
+-                    id = carolIp;
+-                  };
+-                  remote.main = {
+-                    auth = "psk";
+-                    id = moonIp;
+-                  };
+-                  children = {
+-                    home = {
+-                      remote_ts = [ vlan0 ];
+-                      start_action = "trap";
+-                      updown = "${strongswan}/libexec/ipsec/_updown iptables";
+-                      inherit esp_proposals;
+-                    };
+-                  };
+-                  inherit version;
+-                  inherit proposals;
+-                };
+-              };
+-              secrets = {
+-                ike.moon = {
+-                  id.main = moonIp;
+-                  inherit secret;
+-                };
+-              };
+-            };
+-          };
+-        };
+-
+-    };
+-    testScript = ''
+-      start_all()
+-      carol.wait_until_succeeds("ping -c 1 alice")
+-    '';
+-  }
+-)
+diff --git a/nixos/tests/strongswan/default.nix b/nixos/tests/strongswan/default.nix
+new file mode 100644
+index 000000000000..a9a6e972fab2
+--- /dev/null
++++ b/nixos/tests/strongswan/default.nix
+@@ -0,0 +1,22 @@
++{
++  system ? builtins.currentSystem,
++  pkgs ? import ../../.. { inherit system; },
++  lib ? pkgs.lib,
++}:
++let
++  withPackages = with pkgs; [
++    strongswan
++  ];
++  tests = {
++    swanctl = import ./swanctl.nix;
++  };
++in
++lib.mergeAttrsList (
++  map (
++    package:
++    lib.mapAttrs' (testName: test: {
++      name = "${package.pname}-${testName}";
++      value = test { inherit package; };
++    }) tests
++  ) withPackages
++)
+diff --git a/nixos/tests/strongswan/swanctl.nix b/nixos/tests/strongswan/swanctl.nix
+new file mode 100644
+index 000000000000..56f6138fd9e6
+--- /dev/null
++++ b/nixos/tests/strongswan/swanctl.nix
+@@ -0,0 +1,167 @@
++# This strongswan-swanctl test is based on:
++# https://www.strongswan.org/testing/testresults/swanctl/rw-psk-ipv4/index.html
++# https://github.com/strongswan/strongswan/tree/master/testing/tests/swanctl/rw-psk-ipv4
++#
++# The roadwarrior carol sets up a connection to gateway moon. The authentication
++# is based on pre-shared keys and IPv4 addresses. Upon the successful
++# establishment of the IPsec tunnels, the specified updown script automatically
++# inserts iptables-based firewall rules that let pass the tunneled traffic. In
++# order to test both tunnel and firewall, carol pings the client alice behind
++# the gateway moon.
++#
++#     alice                       moon                        carol
++#      eth1------vlan_0------eth1        eth2------vlan_1------eth1
++#   192.168.0.1         192.168.0.3  192.168.1.3           192.168.1.2
++#
++# See the NixOS manual for how to run this test:
++# https://nixos.org/nixos/manual/index.html#sec-running-nixos-tests-interactively
++{ package }:
++import ../make-test-python.nix (
++  { pkgs, ... }:
++
++  let
++    allowESP = "iptables --insert INPUT --protocol ESP --jump ACCEPT";
++
++    # Shared VPN settings:
++    vlan0 = "192.168.0.0/24";
++    carolIp = "192.168.1.2";
++    moonIp = "192.168.1.3";
++    version = 2;
++    secret = "0sFpZAZqEN6Ti9sqt4ZP5EWcqx";
++    esp_proposals = [ "aes128gcm128-x25519" ];
++    proposals = [ "aes128-sha256-x25519" ];
++  in
++  {
++    name = "strongswan-swanctl";
++    meta.maintainers = with pkgs.lib.maintainers; [ basvandijk ];
++    nodes = {
++
++      alice =
++        { ... }:
++        {
++          virtualisation.vlans = [ 0 ];
++          networking = {
++            dhcpcd.enable = false;
++            defaultGateway = "192.168.0.3";
++          };
++        };
++
++      moon =
++        { config, ... }:
++        let
++          strongswan = config.services.strongswan-swanctl.package;
++        in
++        {
++          virtualisation.vlans = [
++            0
++            1
++          ];
++          networking = {
++            dhcpcd.enable = false;
++            firewall = {
++              allowedUDPPorts = [
++                4500
++                500
++              ];
++              extraCommands = allowESP;
++            };
++            nat = {
++              enable = true;
++              internalIPs = [ vlan0 ];
++              internalInterfaces = [ "eth1" ];
++              externalIP = moonIp;
++              externalInterface = "eth2";
++            };
++          };
++          environment.systemPackages = [ strongswan ];
++          services.strongswan-swanctl = {
++            enable = true;
++            inherit package;
++            swanctl = {
++              connections = {
++                rw = {
++                  local_addrs = [ moonIp ];
++                  local.main = {
++                    auth = "psk";
++                  };
++                  remote.main = {
++                    auth = "psk";
++                  };
++                  children = {
++                    net = {
++                      local_ts = [ vlan0 ];
++                      updown = "${strongswan}/libexec/ipsec/_updown iptables";
++                      inherit esp_proposals;
++                    };
++                  };
++                  inherit version;
++                  inherit proposals;
++                };
++              };
++              secrets = {
++                ike.carol = {
++                  id.main = carolIp;
++                  inherit secret;
++                };
++              };
++            };
++          };
++        };
++
++      carol =
++        { config, ... }:
++        let
++          strongswan = config.services.strongswan-swanctl.package;
++        in
++        {
++          virtualisation.vlans = [ 1 ];
++          networking = {
++            dhcpcd.enable = false;
++            firewall.extraCommands = allowESP;
++          };
++          environment.systemPackages = [ strongswan ];
++          services.strongswan-swanctl = {
++            enable = true;
++            inherit package;
++            swanctl = {
++              connections = {
++                home = {
++                  local_addrs = [ carolIp ];
++                  remote_addrs = [ moonIp ];
++                  local.main = {
++                    auth = "psk";
++                    id = carolIp;
++                  };
++                  remote.main = {
++                    auth = "psk";
++                    id = moonIp;
++                  };
++                  children = {
++                    home = {
++                      remote_ts = [ vlan0 ];
++                      start_action = "trap";
++                      updown = "${strongswan}/libexec/ipsec/_updown iptables";
++                      inherit esp_proposals;
++                    };
++                  };
++                  inherit version;
++                  inherit proposals;
++                };
++              };
++              secrets = {
++                ike.moon = {
++                  id.main = moonIp;
++                  inherit secret;
++                };
++              };
++            };
++          };
++        };
++
++    };
++    testScript = ''
++      start_all()
++      carol.wait_until_succeeds("ping -c 1 alice")
++    '';
++  }
++)

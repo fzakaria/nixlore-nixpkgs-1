@@ -1,29 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.edk2-pytool-library: 0.22.3 -> 0.22.4
-Date: Sat, 04 Jan 2025 16:43:52 +0000
-Message-ID: <370886.c2571352053@nixpkgs.nixlore.dev>
-In-Reply-To: <370886@nixpkgs.nixlore.dev>
-References: <370886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pysensors: update homepage
+Date: Sat, 04 Jan 2025 16:44:23 +0000
+Message-ID: <370896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370886#issuecomment-2571352053
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370896
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Previous URL 404s
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 370886`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.edk2-pytool-library
-- python312Packages.edk2-pytool-library.dist
-- python313Packages.edk2-pytool-library
-- python313Packages.edk2-pytool-library.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/370896
+base-commit: b25a2b5ff462a7d198bdf12461d8b1c18563f7af

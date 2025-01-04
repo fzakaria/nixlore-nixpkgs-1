@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wiiuse: 0.15.5 -> 0.15.6
-Date: Sat, 04 Jan 2025 17:12:48 +0000
-Message-ID: <370819.c2571358873@nixpkgs.nixlore.dev>
-In-Reply-To: <370819@nixpkgs.nixlore.dev>
-References: <370819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctypes_sh: fix build with GCC 14
+Date: Sat, 04 Jan 2025 17:13:23 +0000
+Message-ID: <370818.c2571359015@nixpkgs.nixlore.dev>
+In-Reply-To: <370818@nixpkgs.nixlore.dev>
+References: <370818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370819#issuecomment-2571358873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370818#issuecomment-2571359015
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370819`
+Command: `nixpkgs-review pr 370818`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- superTuxKart
-- wiiuse
-- wiiuse.dev
-- wiiuse.doc
-- wiiuse.lib
+- ctypes_sh

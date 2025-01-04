@@ -1,19 +1,17 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-dl: 2.9.2 -> 2.9.3
-Date: Sat, 04 Jan 2025 17:25:31 +0000
-Message-ID: <370852.r2530770369@nixpkgs.nixlore.dev>
-In-Reply-To: <370852@nixpkgs.nixlore.dev>
-References: <370852@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ax25-apps
+Date: Sat, 04 Jan 2025 17:25:46 +0000
+Message-ID: <370906.c2571361775@nixpkgs.nixlore.dev>
+In-Reply-To: <370906@nixpkgs.nixlore.dev>
+References: <370906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370852#pullrequestreview-2530770369
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370906#issuecomment-2571361775
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@danwdart thanks for reporting this.
 
-Tested OK by downloading a clip
-
-Reviewed-by: hauskens <hauskens@users.noreply.github.com>
+I just reached out to one of the upstream ax25-apps maintainers about the site outage, well see what they say. I have a copy of the repo so worst case we can push it up somewhere else in the meantime.

@@ -1,65 +1,47 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "EmanuelM153" <EmanuelM153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: openarena
-Date: Sat, 04 Jan 2025 19:46:57 +0000
-Message-ID: <370954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] open-adventure: init at 1.20
+Date: Sat, 04 Jan 2025 19:56:52 +0000
+Message-ID: <370955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370954
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370955
+X-GitHub-Login: EmanuelM153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+[open-adventure](http://www.catb.org/~esr/open-adventure/history.html) is a forward-port of the Crowther/Woods Adventure 2.5 game from 1995
 
-Steps to reproduce the behavior:
+## Things done
 
-1. build openarena
-2. Fails to build with the below. Might be another gcc 14 thing.
-
-## Build log
-
-Build Log
-```
-code/renderergl2/tr_extensions.c: In function 'GLimp_InitExtraExtensions':
-code/renderergl2/tr_extensions.c:221:39: error: assignment to 'void (*)(GLenum,  GLint *, GLsizei *, GLsizei)' {aka 'void (*)(unsigned int,  int *, int *, int)'} from incompatible pointer type 'void (*)(GLenum,  const GLint *, const GLsizei *, GLsizei)' {aka 'void (*)(unsigned int,  const int *, const int *, int)'} [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
-  221 |                 qglMultiDrawArraysEXT = (PFNGLMULTIDRAWARRAYSEXTPROC) SDL_GL_GetProcAddress("glMultiDrawArraysEXT");
-      |                                       ^
-code/renderergl2/tr_extensions.c:222:41: error: assignment to 'void (*)(GLenum,  const GLsizei *, GLenum,  const GLvoid **, GLsizei)' {aka 'void (*)(unsigned int,  const int *, unsigned int,  const void **, int)'} from incompatible pointer type 'void (*)(GLenum,  const GLsizei *, GLenum,  const void * const*, GLsizei)' {aka 'void (*)(unsigned int,  const int *, unsigned int,  const void * const*, int)'} [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
-  222 |                 qglMultiDrawElementsEXT = (PFNGLMULTIDRAWELEMENTSEXTPROC) SDL_GL_GetProcAddress("glMultiDrawElementsEXT");
-      |                                         ^
-make[2]: *** [Makefile:2763: build/release-linux-x86_64/renderergl2/tr_extensions.o] Error 1
-```
-## Additional context
-
-They say in upstream that this file needn't be built by default anyway: https://github.com/OpenArena/engine/issues/94
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.7, NixOS, 25.05 (Warbler), 25.05beta732261.6df24922a140`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-
-@drupol & @wyvie
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-Thanks!
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/370954
+GitHub: https://github.com/NixOS/nixpkgs/pull/370955
+base-commit: 320649722ab1d50ab19540b1c9113fc7f789e6f0

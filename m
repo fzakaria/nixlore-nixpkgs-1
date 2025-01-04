@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.google-api-core: 2.20.0 -> 2.24.0
-Date: Sat, 04 Jan 2025 22:57:21 +0000
-Message-ID: <370975.merged.1736031441@nixpkgs.nixlore.dev>
-In-Reply-To: <370975@nixpkgs.nixlore.dev>
-References: <370975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-overseerr: 0.4.0 -> 0.5.0
+Date: Sat, 04 Jan 2025 22:57:42 +0000
+Message-ID: <370985.c2571433069@nixpkgs.nixlore.dev>
+In-Reply-To: <370985@nixpkgs.nixlore.dev>
+References: <370985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370975
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370985#issuecomment-2571433069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51bbe9791601f1fa34f4408381069c0bb1a5ebc4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370985`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-overseerr
+- python312Packages.python-overseerr.dist
+- python313Packages.python-overseerr
+- python313Packages.python-overseerr.dist

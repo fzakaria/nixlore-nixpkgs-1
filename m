@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-firewall-tool: fix cross compilation
-Date: Sat, 04 Jan 2025 00:34:26 +0000
-Message-ID: <370109.c2569965002@nixpkgs.nixlore.dev>
-In-Reply-To: <370109@nixpkgs.nixlore.dev>
-References: <370109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: build webapp from source
+Date: Sat, 04 Jan 2025 00:44:06 +0000
+Message-ID: <370450.rc1902253826@nixpkgs.nixlore.dev>
+In-Reply-To: <370450.rc1902115539@nixpkgs.nixlore.dev>
+References: <370450@nixpkgs.nixlore.dev> <370450.rc1902115539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370109#issuecomment-2569965002
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#discussion_r1902253826
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This got duplicated in #370712. I almost made a third PR about this but realized I should look if anyone else already did :P I think I prefer the approach in #370712, since it just uses normal native inputs.
+> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+> @@ -32,14 +34,54 @@ buildGoModule rec {
+> [...]
+> +  webapp = buildNpmPackage rec {
+> +    pname = "mattermost-webapp";
+> +    inherit version src;
+> +
+> +    sourceRoot = "${src.name}/webapp";
+> +
+> +    # Fix build dependency conflicts
+> +    patchedPackageJSON = runCommand "package.json" { } ''
+
+Cool. Seems worth giving this a shot with npmDeps and npm-lockfile-fix with the jq munging, then.

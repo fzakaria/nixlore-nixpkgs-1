@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python312Packages.aioacaia: 0.1.12 -> 0.1.13
-Date: Sat, 04 Jan 2025 23:13:05 +0000
-Message-ID: <370948.closed.1736032385@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 23:13:09 +0000
+Message-ID: <370948.reopened.1736032389@nixpkgs.nixlore.dev>
 In-Reply-To: <370948@nixpkgs.nixlore.dev>
 References: <370948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

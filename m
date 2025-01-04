@@ -1,54 +1,39 @@
-From: "Trim21" <trim21.me@gmail.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] rtorrent: 0.10.0-unstable-2024-12-15 -> 0.15.1
-Date: Sat, 04 Jan 2025 00:27:53 +0000
-Message-ID: <370761.patch.c30b953d03cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] audiobookshelf: 2.17.5 -> 2.17.7
+Date: Sat, 04 Jan 2025 00:27:54 +0000
+Message-ID: <370761.patch.c16c500c8190@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/c30b953d03cf0ab2f24a6f847d9b457dd813d5f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/c16c500c81903346715dba2a3d1a8f0c9090c2af
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.17.6
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.17.7
 ---
- pkgs/by-name/rt/rtorrent/package.nix | 10 +++++-----
+ pkgs/by-name/au/audiobookshelf/source.json | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
-index ed5866a666b9..60fc441ae999 100644
---- a/pkgs/by-name/rt/rtorrent/package.nix
-+++ b/pkgs/by-name/rt/rtorrent/package.nix
-@@ -15,18 +15,18 @@
-   pkg-config,
-   zlib,
-   nixosTests,
--  unstableGitUpdater,
-+  gitUpdater,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "rakshasa-rtorrent";
--  version = "0.10.0-unstable-2024-12-15";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "rakshasa";
-     repo = "rtorrent";
--    rev = "b8cb828d963719565528573123bb08b72cd50928";
--    hash = "sha256-nvyRRmZRdyRAazGAFqHDK+zME9bSkp+LwW9Na4M8+L0=";
-+    rev = "68fdb86c723a0ae67ebaffec416af99fec41dcbc";
-+    hash = "sha256-/GWC28LsY7GcUH+SBzi01sOWVfA1lyM0r9OdUDTYbT8=";
-   };
- 
-   outputs = [
-@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   passthru = {
--    updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-     tests = {
-       inherit (nixosTests) rtorrent;
-     };
+diff --git a/pkgs/by-name/au/audiobookshelf/source.json b/pkgs/by-name/au/audiobookshelf/source.json
+index 71053763cc20..ac2ed8e3a0b8 100644
+--- a/pkgs/by-name/au/audiobookshelf/source.json
++++ b/pkgs/by-name/au/audiobookshelf/source.json
+@@ -1,9 +1,9 @@
+ {
+   "owner": "advplyr",
+   "repo": "audiobookshelf",
+-  "rev": "190a1000d9b5909b5bcd953f32f39fa8f261ecb9",
+-  "hash": "sha256-92Or9AHqSqp0nWB37B18EkTKhAfYeIfZ4Z5ctaFElXU=",
+-  "version": "2.17.5",
+-  "depsHash": "sha256-18c8reQjCo914MDfZqoQCeMsGvd38lPKrdLu9NHl0Y8=",
+-  "clientDepsHash": "sha256-XslWtmvX8FExkdSgDHs10wzJFC4dFuAf034Jf53Twk0="
++  "rev": "de8b0abc3af740148bddde462fe809f03159d678",
++  "hash": "sha256-lLCG6xw1qWbIOxHbD8ONH7iYzayJ8OhMy+WgaXExcFQ=",
++  "version": "2.17.7",
++  "depsHash": "sha256-1uDCbgZNmx8e+LrsOHTfM29SZhS1TLDHmTg48XMbwkg=",
++  "clientDepsHash": "sha256-cDT45OtLbFDF0TXO4zVVj9+UOJhkb9TjCajtSWq4H8U="
+ }

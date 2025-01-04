@@ -1,43 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: fusee-launcher (source gone)
-Date: Sat, 04 Jan 2025 15:19:57 +0000
-Message-ID: <370875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piston-cli: 1.4.3 -> 1.5.0
+Date: Sat, 04 Jan 2025 15:21:32 +0000
+Message-ID: <370707.c2571332345@nixpkgs.nixlore.dev>
+In-Reply-To: <370707@nixpkgs.nixlore.dev>
+References: <370707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370875
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370707#issuecomment-2571332345
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+## `nixpkgs-review` result
 
-Visit https://github.com/Cease-and-DeSwitch/fusee-launcher or try to download the source without caching. Observe 404.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Build log
-
-N/A
-
-## Additional context
-
-There is the similarly-named https://github.com/benzhu56/fusee-launcher.
-
-## Metadata
-
-## Notify maintainers
-
-@kliu128 
+Command: `nixpkgs-review pr 370707`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :x: 2 packages failed to build:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/370875
+- piston-cli
+- piston-cli.dist

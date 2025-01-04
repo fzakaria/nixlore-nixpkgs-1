@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] sbt-with-scala-native: 1.10.6 -> 1.10.7
-Date: Sat, 04 Jan 2025 00:27:12 +0000
-Message-ID: <370761.patch.7c1fe22d7895@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] sbt: 1.10.6 -> 1.10.7
+Date: Sat, 04 Jan 2025 00:27:13 +0000
+Message-ID: <370761.patch.3a63b6f18dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/7c1fe22d78955f0cd0a97c9808d72dd960cfddc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/3a63b6f18dcf0c43634667a81c89721626f47af8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

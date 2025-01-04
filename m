@@ -1,159 +1,96 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] wezterm: move to pkgs/by-name
-Date: Sat, 04 Jan 2025 12:00:25 +0000
-Message-ID: <370838.patch.20c47244e507@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] wezterm: split headless variant in its own file
+Date: Sat, 04 Jan 2025 12:00:26 +0000
+Message-ID: <370838.patch.3b4a942ab4ec@nixpkgs.nixlore.dev>
 In-Reply-To: <370838@nixpkgs.nixlore.dev>
 References: <370838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370838/commits/20c47244e507f206052cd472e86fd7405cd0063b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370838/commits/3b4a942ab4ec7d0e3a79c0caf158b65edf877048
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../terminal-emulators/wezterm/default.nix    | 181 ------------------
- pkgs/by-name/we/wezterm/package.nix           | 181 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 181 insertions(+), 183 deletions(-)
- delete mode 100644 pkgs/applications/terminal-emulators/wezterm/default.nix
- create mode 100644 pkgs/by-name/we/wezterm/package.nix
+ pkgs/by-name/we/wezterm/headless.nix | 36 ++++++++++++++++++++++++++++
+ pkgs/by-name/we/wezterm/package.nix  | 32 +++++--------------------
+ 2 files changed, 42 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/by-name/we/wezterm/headless.nix
 
-diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-deleted file mode 100644
-index 1fc18b150e0e..000000000000
---- a/pkgs/applications/terminal-emulators/wezterm/default.nix
-+++ /dev/null
-@@ -1,181 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fontconfig,
--  installShellFiles,
--  libGL,
--  libX11,
--  libxcb,
--  libxkbcommon,
--  ncurses,
--  nixosTests,
--  openssl,
--  perl,
--  pkg-config,
--  python3,
--  runCommand,
--  rustPlatform,
--  unstableGitUpdater,
--  vulkan-loader,
--  wayland,
--  xcbutil,
--  xcbutilimage,
--  xcbutilkeysyms,
--  xcbutilwm,
--  zlib,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "wezterm";
--  version = "0-unstable-2025-01-03";
--
--  src = fetchFromGitHub {
--    owner = "wez";
--    repo = "wezterm";
--    rev = "8e9cf912e66f704f300fac6107206a75036de1e7";
--    fetchSubmodules = true;
--    hash = "sha256-JkAovAeoVrH2QlHzzcciraebfsSQPBQPsA3fUKEjRm8=";
--  };
--
--  postPatch = ''
--    echo ${version} > .tag
--
--    # tests are failing with: Unable to exchange encryption keys
--    rm -r wezterm-ssh/tests
--
--    # hash does not work well with NixOS
--    substituteInPlace assets/shell-integration/wezterm.sh \
--      --replace-fail 'hash wezterm 2>/dev/null' 'command type -P wezterm &>/dev/null' \
--      --replace-fail 'hash base64 2>/dev/null' 'command type -P base64 &>/dev/null' \
--      --replace-fail 'hash hostname 2>/dev/null' 'command type -P hostname &>/dev/null' \
--      --replace-fail 'hash hostnamectl 2>/dev/null' 'command type -P hostnamectl &>/dev/null'
--  '';
--
--  cargoHash = "sha256-UagPKPH/PRXk3EFe+rDbkSTSnHdi/Apz0Qek8YlNMxo=";
--  useFetchCargoVendor = true;
--
--  nativeBuildInputs = [
--    installShellFiles
--    ncurses # tic for terminfo
--    pkg-config
--    python3
--  ] ++ lib.optional stdenv.hostPlatform.isDarwin perl;
--
--  buildInputs =
--    [
--      fontconfig
--      zlib
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      libX11
--      libxcb
--      libxkbcommon
--      openssl
--      wayland
--      xcbutil
--      xcbutilimage
--      xcbutilkeysyms
--      xcbutilwm # contains xcb-ewmh among others
--    ];
--
--  buildFeatures = [ "distro-defaults" ];
--
--  postInstall = ''
--    mkdir -p $out/nix-support
--    echo "${passthru.terminfo}" >> $out/nix-support/propagated-user-env-packages
--
--    install -Dm644 assets/icon/terminal.png $out/share/icons/hicolor/128x128/apps/org.wezfurlong.wezterm.png
--    install -Dm644 assets/wezterm.desktop $out/share/applications/org.wezfurlong.wezterm.desktop
--    install -Dm644 assets/wezterm.appdata.xml $out/share/metainfo/org.wezfurlong.wezterm.appdata.xml
--
--    install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
--    installShellCompletion --cmd wezterm \
--      --bash assets/shell-completion/bash \
--      --fish assets/shell-completion/fish \
--      --zsh assets/shell-completion/zsh
--
--    install -Dm644 assets/wezterm-nautilus.py -t $out/share/nautilus-python/extensions
--  '';
--
--  preFixup =
--    lib.optionalString stdenv.hostPlatform.isLinux ''
--      patchelf \
--        --add-needed "${libGL}/lib/libEGL.so.1" \
--        --add-needed "${vulkan-loader}/lib/libvulkan.so.1" \
--        $out/bin/wezterm-gui
--    ''
--    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      mkdir -p "$out/Applications"
--      OUT_APP="$out/Applications/WezTerm.app"
--      cp -r assets/macos/WezTerm.app "$OUT_APP"
--      rm $OUT_APP/*.dylib
--      cp -r assets/shell-integration/* "$OUT_APP"
--      ln -s $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
--    '';
--
--  passthru = {
--    # the headless variant is useful when deploying wezterm's mux server on remote severs
+diff --git a/pkgs/by-name/we/wezterm/headless.nix b/pkgs/by-name/we/wezterm/headless.nix
+new file mode 100644
+index 000000000000..dd2a4a0b8c03
+--- /dev/null
++++ b/pkgs/by-name/we/wezterm/headless.nix
+@@ -0,0 +1,36 @@
++{
++  openssl,
++  pkg-config,
++  rustPlatform,
++  wezterm,
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "wezterm-headless";
++  inherit (wezterm)
++    version
++    src
++    postPatch
++    cargoHash
++    useFetchCargoVendor
++    meta
++    ;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  cargoBuildFlags = [
++    "--package"
++    "wezterm"
++    "--package"
++    "wezterm-mux-server"
++  ];
++
++  doCheck = false;
++
++  postInstall = ''
++    install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
++    install -Dm644 ${wezterm.passthru.terminfo}/share/terminfo/w/wezterm -t $out/share/terminfo/w
++  '';
++}
+diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
+index 1fc18b150e0e..d4f3af0c5846 100644
+--- a/pkgs/by-name/we/wezterm/package.nix
++++ b/pkgs/by-name/we/wezterm/package.nix
+@@ -19,6 +19,7 @@
+   unstableGitUpdater,
+   vulkan-loader,
+   wayland,
++  wezterm,
+   xcbutil,
+   xcbutilimage,
+   xcbutilkeysyms,
+@@ -116,34 +117,13 @@ rustPlatform.buildRustPackage rec {
+ 
+   passthru = {
+     # the headless variant is useful when deploying wezterm's mux server on remote severs
 -    headless = rustPlatform.buildRustPackage {
 -      pname = "${pname}-headless";
--      inherit
++    headless = import ./headless.nix {
+       inherit
 -        version
 -        src
 -        postPatch
 -        cargoHash
 -        useFetchCargoVendor
 -        meta
--        ;
++        openssl
++        pkg-config
++        rustPlatform
++        wezterm
+         ;
 -
 -      nativeBuildInputs = [ pkg-config ];
 -
@@ -172,238 +109,6 @@ index 1fc18b150e0e..000000000000
 -        install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
 -        install -Dm644 ${passthru.terminfo}/share/terminfo/w/wezterm -t $out/share/terminfo/w
 -      '';
--    };
--
--    terminfo =
--      runCommand "wezterm-terminfo"
--        {
--          nativeBuildInputs = [ ncurses ];
--        }
--        ''
--          mkdir -p $out/share/terminfo $out/nix-support
--          tic -x -o $out/share/terminfo ${src}/termwiz/data/wezterm.terminfo
--        '';
--
--    tests = {
--      all-terminfo = nixosTests.allTerminfo;
--      # the test is commented out in nixos/tests/terminal-emulators.nix
--      #terminal-emulators = nixosTests.terminal-emulators.wezterm;
--    };
--
--    # upstream tags are composed with timestamp+commit, e.g.:
--    # 20240203-110809-5046fc22
--    # doesn't make much sense if we are following unstable
--    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
--  };
--
--  meta = with lib; {
--    description = "GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust";
--    homepage = "https://wezfurlong.org/wezterm";
--    license = licenses.mit;
--    mainProgram = "wezterm";
--    maintainers = with maintainers; [
--      SuperSandro2000
--      mimame
--    ];
--  };
--}
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-new file mode 100644
-index 000000000000..1fc18b150e0e
---- /dev/null
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -0,0 +1,181 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fontconfig,
-+  installShellFiles,
-+  libGL,
-+  libX11,
-+  libxcb,
-+  libxkbcommon,
-+  ncurses,
-+  nixosTests,
-+  openssl,
-+  perl,
-+  pkg-config,
-+  python3,
-+  runCommand,
-+  rustPlatform,
-+  unstableGitUpdater,
-+  vulkan-loader,
-+  wayland,
-+  xcbutil,
-+  xcbutilimage,
-+  xcbutilkeysyms,
-+  xcbutilwm,
-+  zlib,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "wezterm";
-+  version = "0-unstable-2025-01-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "wez";
-+    repo = "wezterm";
-+    rev = "8e9cf912e66f704f300fac6107206a75036de1e7";
-+    fetchSubmodules = true;
-+    hash = "sha256-JkAovAeoVrH2QlHzzcciraebfsSQPBQPsA3fUKEjRm8=";
-+  };
-+
-+  postPatch = ''
-+    echo ${version} > .tag
-+
-+    # tests are failing with: Unable to exchange encryption keys
-+    rm -r wezterm-ssh/tests
-+
-+    # hash does not work well with NixOS
-+    substituteInPlace assets/shell-integration/wezterm.sh \
-+      --replace-fail 'hash wezterm 2>/dev/null' 'command type -P wezterm &>/dev/null' \
-+      --replace-fail 'hash base64 2>/dev/null' 'command type -P base64 &>/dev/null' \
-+      --replace-fail 'hash hostname 2>/dev/null' 'command type -P hostname &>/dev/null' \
-+      --replace-fail 'hash hostnamectl 2>/dev/null' 'command type -P hostnamectl &>/dev/null'
-+  '';
-+
-+  cargoHash = "sha256-UagPKPH/PRXk3EFe+rDbkSTSnHdi/Apz0Qek8YlNMxo=";
-+  useFetchCargoVendor = true;
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    ncurses # tic for terminfo
-+    pkg-config
-+    python3
-+  ] ++ lib.optional stdenv.hostPlatform.isDarwin perl;
-+
-+  buildInputs =
-+    [
-+      fontconfig
-+      zlib
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      libX11
-+      libxcb
-+      libxkbcommon
-+      openssl
-+      wayland
-+      xcbutil
-+      xcbutilimage
-+      xcbutilkeysyms
-+      xcbutilwm # contains xcb-ewmh among others
-+    ];
-+
-+  buildFeatures = [ "distro-defaults" ];
-+
-+  postInstall = ''
-+    mkdir -p $out/nix-support
-+    echo "${passthru.terminfo}" >> $out/nix-support/propagated-user-env-packages
-+
-+    install -Dm644 assets/icon/terminal.png $out/share/icons/hicolor/128x128/apps/org.wezfurlong.wezterm.png
-+    install -Dm644 assets/wezterm.desktop $out/share/applications/org.wezfurlong.wezterm.desktop
-+    install -Dm644 assets/wezterm.appdata.xml $out/share/metainfo/org.wezfurlong.wezterm.appdata.xml
-+
-+    install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
-+    installShellCompletion --cmd wezterm \
-+      --bash assets/shell-completion/bash \
-+      --fish assets/shell-completion/fish \
-+      --zsh assets/shell-completion/zsh
-+
-+    install -Dm644 assets/wezterm-nautilus.py -t $out/share/nautilus-python/extensions
-+  '';
-+
-+  preFixup =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchelf \
-+        --add-needed "${libGL}/lib/libEGL.so.1" \
-+        --add-needed "${vulkan-loader}/lib/libvulkan.so.1" \
-+        $out/bin/wezterm-gui
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p "$out/Applications"
-+      OUT_APP="$out/Applications/WezTerm.app"
-+      cp -r assets/macos/WezTerm.app "$OUT_APP"
-+      rm $OUT_APP/*.dylib
-+      cp -r assets/shell-integration/* "$OUT_APP"
-+      ln -s $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
-+    '';
-+
-+  passthru = {
-+    # the headless variant is useful when deploying wezterm's mux server on remote severs
-+    headless = rustPlatform.buildRustPackage {
-+      pname = "${pname}-headless";
-+      inherit
-+        version
-+        src
-+        postPatch
-+        cargoHash
-+        useFetchCargoVendor
-+        meta
-+        ;
-+
-+      nativeBuildInputs = [ pkg-config ];
-+
-+      buildInputs = [ openssl ];
-+
-+      cargoBuildFlags = [
-+        "--package"
-+        "wezterm"
-+        "--package"
-+        "wezterm-mux-server"
-+      ];
-+
-+      doCheck = false;
-+
-+      postInstall = ''
-+        install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
-+        install -Dm644 ${passthru.terminfo}/share/terminfo/w/wezterm -t $out/share/terminfo/w
-+      '';
-+    };
-+
-+    terminfo =
-+      runCommand "wezterm-terminfo"
-+        {
-+          nativeBuildInputs = [ ncurses ];
-+        }
-+        ''
-+          mkdir -p $out/share/terminfo $out/nix-support
-+          tic -x -o $out/share/terminfo ${src}/termwiz/data/wezterm.terminfo
-+        '';
-+
-+    tests = {
-+      all-terminfo = nixosTests.allTerminfo;
-+      # the test is commented out in nixos/tests/terminal-emulators.nix
-+      #terminal-emulators = nixosTests.terminal-emulators.wezterm;
-+    };
-+
-+    # upstream tags are composed with timestamp+commit, e.g.:
-+    # 20240203-110809-5046fc22
-+    # doesn't make much sense if we are following unstable
-+    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-+  };
-+
-+  meta = with lib; {
-+    description = "GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust";
-+    homepage = "https://wezfurlong.org/wezterm";
-+    license = licenses.mit;
-+    mainProgram = "wezterm";
-+    maintainers = with maintainers; [
-+      SuperSandro2000
-+      mimame
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1246415e951..fb5c51965aea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1576,8 +1576,6 @@ with pkgs;
-   };
-   termite-unwrapped = callPackage ../applications/terminal-emulators/termite { };
+     };
  
--  wezterm = callPackage ../applications/terminal-emulators/wezterm { };
--
-   twine = with python3Packages; toPythonApplication twine;
- 
-   amazon-qldb-shell = callPackage ../development/tools/amazon-qldb-shell {
+     terminfo =

@@ -1,92 +1,91 @@
-From: "pcboy" <david.hagege@gmail.com>
+From: "RSWilli" <RSWilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harlequin: 1.25.2 -> 1.25.2-unstable-2024-12-30
-Date: Sat, 04 Jan 2025 11:14:58 +0000
-Message-ID: <370826.patch.733d57633a4e@nixpkgs.nixlore.dev>
-In-Reply-To: <370826@nixpkgs.nixlore.dev>
-References: <370826@nixpkgs.nixlore.dev>
+Subject: Build failure: fetch-nupkg SkiaSharp.NativeAssets.Linux 3.0.0-preview.4.1
+Date: Sat, 04 Jan 2025 11:15:37 +0000
+Message-ID: <370827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370826/commits/733d57633a4ebb5285ccb46ae41c3b529ddf8670
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370827
+X-GitHub-Login: RSWilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing runtime issue with Textual > 0.82
----
- pkgs/by-name/ha/harlequin/package.nix | 34 +++++++++++++++++----------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index da6c0c4c5875..5d1f79fd4144 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -1,28 +1,30 @@
- {
-   lib,
-+  stdenv,
-   python3Packages,
-   fetchFromGitHub,
--  harlequin,
--  testers,
-   nix-update-script,
--  versionCheckHook,
-   glibcLocales,
-   withPostgresAdapter ? true,
-   withBigQueryAdapter ? true,
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "harlequin";
--  version = "1.25.2";
-+  version = "1.25.2-unstable-2024-12-30";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tconbeer";
-     repo = "harlequin";
--    tag = "v${version}";
--    hash = "sha256-ov9pMvFzJAMfOM7JeSgnp6dZ424GiRaH7W5OCKin9Jk=";
-+    rev = "7ef5327157c7617c1032c9128b487b32d1c91fea";
-+    hash = "sha256-QoIjEfQgN6YWDDor4PxfeFkkFGAidUC0ZvHy+PqgnWs=";
-   };
- 
--  pythonRelaxDeps = [ "textual" ];
-+  pythonRelaxDeps = [
-+    "numpy"
-+    "pyarrow"
-+    "textual"
-+  ];
- 
-   build-system = with python3Packages; [ poetry-core ];
- 
-@@ -65,18 +67,24 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeCheckInputs =
-     [
--      versionCheckHook
-+      # FIX: restore on next release
-+      # versionCheckHook
-     ]
-     ++ (with python3Packages; [
-       pytest-asyncio
-       pytestCheckHook
-     ]);
- 
--  disabledTests = [
--    # Tests require network access
--    "test_connect_extensions"
--    "test_connect_prql"
--  ];
-+  disabledTests =
-+    [
-+      # Tests require network access
-+      "test_connect_extensions"
-+      "test_connect_prql"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
-+      # Test incorrectly tries to load a dylib compiled for x86_64
-+      "test_load_extension"
-+    ];
- 
-   disabledTestPaths = [
-     # Tests requires more setup
+Steps to reproduce the behavior:
+
+1. create a `buildDotnetModule` package depending on SkiaSharp
+2. add the following to the deps.json:
+```
+  {
+    "pname": "SkiaSharp.NativeAssets.Linux",
+    "version": "3.0.0-preview.4.1",
+    "hash": "sha256-rGT46uSMhP1J3dmeSN+NOZINrdG191wzFPkz+cZ/8vM="
+  },
+```
+e.g.: https://github.com/NixOS/nixpkgs/issues/336340#issuecomment-2569564375
+
+## Build log
+
+Build Log
+```
+       last 25 log lines:
+       > searching for dependencies of /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/net7.0/libSkiaSharp.so.116.0.0
+       >     libfontconfig.so.1 -> found: /nix/store/rbv8d3qlvfij22qiarxbfy4z8b4j9dr6-fontconfig-2.15.0-lib/lib
+       >     libc.musl-x86_64.so.1 -> not found!
+       > setting RPATH to: /nix/store/rbv8d3qlvfij22qiarxbfy4z8b4j9dr6-fontconfig-2.15.0-lib/lib
+       > searching for dependencies of /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/netstandard2.0/libSkiaSharp.so
+       >     libfontconfig.so.1 -> found: /nix/store/rbv8d3qlvfij22qiarxbfy4z8b4j9dr6-fontconfig-2.15.0-lib/lib
+       >     libc.musl-x86_64.so.1 -> not found!
+       > setting RPATH to: /nix/store/rbv8d3qlvfij22qiarxbfy4z8b4j9dr6-fontconfig-2.15.0-lib/lib
+       > searching for dependencies of /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/netstandard2.0/libSkiaSharp.so.116.0.0
+       >     libfontconfig.so.1 -> found: /nix/store/rbv8d3qlvfij22qiarxbfy4z8b4j9dr6-fontconfig-2.15.0-lib/lib
+       >     libc.musl-x86_64.so.1 -> not found!
+       > setting RPATH to: /nix/store/rbv8d3qlvfij22qiarxbfy4z8b4j9dr6-fontconfig-2.15.0-lib/lib
+       > auto-patchelf: 10 dependencies could not be satisfied
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/content/libSkiaSharp.so
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/content/libSkiaSharp.so.116.0.0
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/net462/libSkiaSharp.so
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/net462/libSkiaSharp.so.116.0.0
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/netstandard2.1/libSkiaSharp.so
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/netstandard2.1/libSkiaSharp.so.116.0.0
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/net7.0/libSkiaSharp.so
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/net7.0/libSkiaSharp.so.116.0.0
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/netstandard2.0/libSkiaSharp.so
+       > error: auto-patchelf could not satisfy dependency libc.musl-x86_64.so.1 wanted by /nix/store/sbqn3c4sbbmhxdx6ym0npljb8bd48zyq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1/share/nuget/packages/skiasharp.nativeassets.linux/3.0.0-preview.4.1/contentFiles/any/netstandard2.0/libSkiaSharp.so.116.0.0
+       > auto-patchelf failed to find all the required dependencies.
+       > Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
+       For full logs, run 'nix log /nix/store/1g8i3hqk2z1afqhm889wiskycsmjcyhq-SkiaSharp.NativeAssets.Linux-3.0.0-preview.4.1.drv'.
+```
+## Additional context
+
+It seems like the following is missing a dependency: https://github.com/NixOS/nixpkgs/blob/ae6f5e06bdf6a8d7ebd4020c8bf2b56dc91a91bf/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix#L66-L86
+
+Is it possible to supply these overrides from the attribute set passed to `buildDotnetModule`?
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.6, NixOS, 25.05 (Warbler), 25.05.20241227.634fd46`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/zgzjib5vbxl9l2ridhjfvs1ll6lil8s6-source`
+```
+## Notify maintainers
+
+@GGG-KILLER
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370827

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsarctl: 4.0.0.10 -> 4.0.1.1
-Date: Sat, 04 Jan 2025 14:03:06 +0000
-Message-ID: <369290.merged.1735999386@nixpkgs.nixlore.dev>
-In-Reply-To: <369290@nixpkgs.nixlore.dev>
-References: <369290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl: 0.10.10 -> 0.11.0
+Date: Sat, 04 Jan 2025 14:03:46 +0000
+Message-ID: <369280.r2530747177@nixpkgs.nixlore.dev>
+In-Reply-To: <369280@nixpkgs.nixlore.dev>
+References: <369280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369280#pullrequestreview-2530747177
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 777409c85ab2ca499d316ee206821870b8ac8a66.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

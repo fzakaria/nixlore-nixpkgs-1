@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radvd: 2.20_rc1 -> 2.20
-Date: Sat, 04 Jan 2025 07:18:24 +0000
-Message-ID: <370144.merged.1735975104@nixpkgs.nixlore.dev>
-In-Reply-To: <370144@nixpkgs.nixlore.dev>
-References: <370144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/eval: fix maintainer requests
+Date: Sat, 04 Jan 2025 07:18:39 +0000
+Message-ID: <370456.c2570475588@nixpkgs.nixlore.dev>
+In-Reply-To: <370456@nixpkgs.nixlore.dev>
+References: <370456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370144
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370456#issuecomment-2570475588
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e202d85c5c30f1417a501b8c54bc08645344890.
+Can we just reuse the logic Ofborg uses for this?

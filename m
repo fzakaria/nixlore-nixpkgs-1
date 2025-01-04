@@ -1,17 +1,15 @@
-From: "transgirllucy" <transgirllucy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: only include used optional dependencies in check
-Date: Sat, 04 Jan 2025 21:01:19 +0000
-Message-ID: <369859.r2530791357@nixpkgs.nixlore.dev>
-In-Reply-To: <369859@nixpkgs.nixlore.dev>
-References: <369859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: 1.1.13 -> 1.1.14
+Date: Sat, 04 Jan 2025 21:15:06 +0000
+Message-ID: <369981.closed.1736025306@nixpkgs.nixlore.dev>
+In-Reply-To: <369981@nixpkgs.nixlore.dev>
+References: <369981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369859#pullrequestreview-2530791357
-X-GitHub-Login: transgirllucy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369981
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: transgirllucy <transgirllucy@users.noreply.github.com>
+Closed without merging.

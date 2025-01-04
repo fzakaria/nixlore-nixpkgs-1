@@ -1,29 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mariadb: 1.1.10 -> 1.1.11
-Date: Sat, 04 Jan 2025 00:54:26 +0000
-Message-ID: <370721.c2569972883@nixpkgs.nixlore.dev>
-In-Reply-To: <370721@nixpkgs.nixlore.dev>
-References: <370721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: enable building on node 22
+Date: Sat, 04 Jan 2025 00:55:49 +0000
+Message-ID: <370752.rc1902256185@nixpkgs.nixlore.dev>
+In-Reply-To: <370752.rc1902253641@nixpkgs.nixlore.dev>
+References: <370752@nixpkgs.nixlore.dev> <370752.rc1902253641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370721#issuecomment-2569972883
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370752#discussion_r1902256185
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fi/firebase-tools/001-override-nan.patch b/pkgs/by-name/fi/firebase-tools/001-override-nan.patch
+> @@ -0,0 +1,54 @@
+> [...]
+> ++++ b/package.json
+> +@@ -98,6 +98,9 @@
+> +       "src/test/**/*"
+> +     ]
+> +   },
+> ++  "overrides" : {
+> ++    "nan": "^2.22.0"
+> ++  },
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370721`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mariadb
-- python312Packages.mariadb.dist
-- python313Packages.mariadb
-- python313Packages.mariadb.dist
+Reformulating, my main complaint is this: why add an override when you could have just only updated nan with `npm update nan`? Should be the same result and have no change in the package.json

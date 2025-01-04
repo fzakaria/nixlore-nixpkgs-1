@@ -1,15 +1,16 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sqlboiler: 4.17.1 -> 4.18.0
-Date: Sat, 04 Jan 2025 09:50:02 +0000
-Message-ID: <370788.c2571035209@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 09:50:08 +0000
+Message-ID: <370788.c2571035476@nixpkgs.nixlore.dev>
 In-Reply-To: <370788@nixpkgs.nixlore.dev>
 References: <370788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370788#issuecomment-2571035209
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370788#issuecomment-2571035476
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Scriptkiddi merge not permitted (#305350): 
+R-Ryantm Maintainer merge: Scriptkiddi is not a package maintainer, valid maintainers are: mrityunjaygr8

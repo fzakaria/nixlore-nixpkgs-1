@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stl-thumb: init at 0.5.0
-Date: Sat, 04 Jan 2025 22:28:21 +0000
-Message-ID: <370942.reopened.1736029701@nixpkgs.nixlore.dev>
-In-Reply-To: <370942@nixpkgs.nixlore.dev>
-References: <370942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove obsolete aligned allocation workarounds
+Date: Sat, 04 Jan 2025 22:28:46 +0000
+Message-ID: <370749.c2571427771@nixpkgs.nixlore.dev>
+In-Reply-To: <370749@nixpkgs.nixlore.dev>
+References: <370749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370749#issuecomment-2571427771
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> @wolfgangwalther This showed up quite noisily on my open tab, though refreshing seems to coalesce it:
+
+Yeah... doing it one by one will generate that way but then GitHub cleans it up later.

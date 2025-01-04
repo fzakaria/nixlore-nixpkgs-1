@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.15.8_=E2=86=92_0.15.9?=
-Date: Sat, 04 Jan 2025 20:51:13 +0000
-Message-ID: <370956.merged.1736023873@nixpkgs.nixlore.dev>
-In-Reply-To: <370956@nixpkgs.nixlore.dev>
-References: <370956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] legcord: 1.0.5 -> 1.0.6
+Date: Sat, 04 Jan 2025 20:51:27 +0000
+Message-ID: <370957.merged.1736023887@nixpkgs.nixlore.dev>
+In-Reply-To: <370957@nixpkgs.nixlore.dev>
+References: <370957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370956
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370957
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 345711daa0cb88bebb403898606f2910b7350148.
+Merged into release-24.11 as 8e419ad3b57bf12088a199cfb38edbd9a465a9c6.

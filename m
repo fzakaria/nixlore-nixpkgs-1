@@ -1,47 +1,65 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging] various: remove code for macOS < 11
-Date: Sat, 04 Jan 2025 22:54:03 +0000
-Message-ID: <370999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gnumake{,42}: remove code for macOS < 11
+Date: Sat, 04 Jan 2025 22:54:04 +0000
+Message-ID: <370999.patch.42522c0850be@nixpkgs.nixlore.dev>
+In-Reply-To: <370999@nixpkgs.nixlore.dev>
+References: <370999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370999/commits/42522c0850be7c5952e8fde23c7fd61503d92737
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`staging` counterpart to https://github.com/NixOS/nixpkgs/pull/370995.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gn/gnumake42/package.nix                | 12 +-----------
+ .../tools/build-managers/gnumake/default.nix         | 12 +-----------
+ 2 files changed, 2 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370999
-base-commit: f9115f9d607784db5ecdc4457cfc08cb9383ac1a
+diff --git a/pkgs/by-name/gn/gnumake42/package.nix b/pkgs/by-name/gn/gnumake42/package.nix
+index dc323447af9b..2d7b0394a004 100644
+--- a/pkgs/by-name/gn/gnumake42/package.nix
++++ b/pkgs/by-name/gn/gnumake42/package.nix
+@@ -33,17 +33,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = lib.optionals guileSupport [ pkg-config ];
+   buildInputs = lib.optionals guileSupport [ guile ];
+ 
+-  configureFlags =
+-    lib.optional guileSupport "--with-guile"
+-
+-    # Make uses this test to decide whether it should keep track of
+-    # subseconds. Apple made this possible with APFS and macOS 10.13.
+-    # However, we still support macOS 10.11 and 10.12. Binaries built
+-    # in Nixpkgs will be unable to use futimens to set mtime less than
+-    # a second. So, tell Make to ignore nanoseconds in mtime here by
+-    # overriding the autoconf test for the struct.
+-    # See https://github.com/NixOS/nixpkgs/issues/51221 for discussion.
+-    ++ lib.optional stdenv.hostPlatform.isDarwin "ac_cv_struct_st_mtim_nsec=no";
++  configureFlags = lib.optional guileSupport "--with-guile";
+ 
+   outputs = [
+     "out"
+diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
+index e5fc56c2249b..81cfedf6f604 100644
+--- a/pkgs/development/tools/build-managers/gnumake/default.nix
++++ b/pkgs/development/tools/build-managers/gnumake/default.nix
+@@ -43,17 +43,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = lib.optionals guileEnabled [ guile ];
+ 
+-  configureFlags =
+-    lib.optional guileEnabled "--with-guile"
+-
+-    # Make uses this test to decide whether it should keep track of
+-    # subseconds. Apple made this possible with APFS and macOS 10.13.
+-    # However, we still support macOS 10.11 and 10.12. Binaries built
+-    # in Nixpkgs will be unable to use futimens to set mtime less than
+-    # a second. So, tell Make to ignore nanoseconds in mtime here by
+-    # overriding the autoconf test for the struct.
+-    # See https://github.com/NixOS/nixpkgs/issues/51221 for discussion.
+-    ++ lib.optional stdenv.hostPlatform.isDarwin "ac_cv_struct_st_mtim_nsec=no";
++  configureFlags = lib.optional guileEnabled "--with-guile";
+ 
+   outputs = [
+     "out"

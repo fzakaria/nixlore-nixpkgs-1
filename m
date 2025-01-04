@@ -1,40 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/40] cargo-generate: replace `git` with `gitMinimal`
-Date: Sat, 04 Jan 2025 16:35:17 +0000
-Message-ID: <370895.patch.f7e55fbcd058@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/40] git-aggregator: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 16:35:18 +0000
+Message-ID: <370895.patch.31d810e933e3@nixpkgs.nixlore.dev>
 In-Reply-To: <370895@nixpkgs.nixlore.dev>
 References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/f7e55fbcd058384a5ce15db2e6ac29f78c624431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895/commits/31d810e933e3b10ef82a5928e6d9269cd87fc76e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-generate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/git-aggregator/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-generate/package.nix b/pkgs/by-name/ca/cargo-generate/package.nix
-index a3f0fd572946..ca5ed22f9580 100644
---- a/pkgs/by-name/ca/cargo-generate/package.nix
-+++ b/pkgs/by-name/ca/cargo-generate/package.nix
-@@ -7,7 +7,7 @@
-   openssl,
-   stdenv,
-   darwin,
+diff --git a/pkgs/by-name/gi/git-aggregator/package.nix b/pkgs/by-name/gi/git-aggregator/package.nix
+index c74d926bde18..bb0fcabe04da 100644
+--- a/pkgs/by-name/gi/git-aggregator/package.nix
++++ b/pkgs/by-name/gi/git-aggregator/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
 -  git,
 +  gitMinimal,
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage rec {
-       darwin.apple_sdk.frameworks.Security
-     ];
+ python3Packages.buildPythonApplication rec {
+@@ -23,13 +23,13 @@ python3Packages.buildPythonApplication rec {
+   propagatedBuildInputs = with python3Packages; [
+     argcomplete
+     colorama
+-    git
++    gitMinimal
+     kaptan
+     requests
+   ];
  
--  nativeCheckInputs = [ git ];
-+  nativeCheckInputs = [ gitMinimal ];
+   nativeCheckInputs = [
+-    git
++    gitMinimal
+   ];
  
-   # disable vendored libgit2 and openssl
-   buildNoDefaultFeatures = true;
+   preCheck = ''

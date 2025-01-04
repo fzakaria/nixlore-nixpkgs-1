@@ -1,38 +1,41 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] irssi: fix cross build
-Date: Sat, 04 Jan 2025 00:27:17 +0000
-Message-ID: <370761.patch.fb8b7c30c931@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python312Packages.archinfo: 9.2.134 -> 9.2.135
+Date: Sat, 04 Jan 2025 00:27:18 +0000
+Message-ID: <370761.patch.a6503eae6e47@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/fb8b7c30c9317ba2354449dbead6c246812bba47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/a6503eae6e473c931c6b6f1d72b73da0ea621816
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/angr/archinfo/compare/refs/tags/v9.2.134...v9.2.135
 ---
- pkgs/applications/networking/irc/irssi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
-index 1495b2daca70..4c4a1ccb04df 100644
---- a/pkgs/applications/networking/irc/irssi/default.nix
-+++ b/pkgs/applications/networking/irc/irssi/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     meson
-     ninja
-+    perl
-     pkg-config
-   ];
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 9eb5be283c87..b6bd3fbd9592 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -10,7 +10,7 @@
  
-@@ -38,7 +39,6 @@ stdenv.mkDerivation rec {
-     libotr
-     ncurses
-     openssl
--    perl
-   ];
+ buildPythonPackage rec {
+   pname = "archinfo";
+-  version = "9.2.134";
++  version = "9.2.135";
+   pyproject = true;
  
-   configureFlags = [
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "archinfo";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3NfiK75RyEFz2Pe+NPLMrbyvwgZxD7fKCGg4o8SpO40=";
++    hash = "sha256-eMRDuDsjUSWzlhHOG96MB1UxhAsdMpO4k1A1eFsiNEc=";
+   };
+ 
+   build-system = [ setuptools ];

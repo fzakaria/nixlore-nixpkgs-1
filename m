@@ -1,45 +1,169 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] wxSVG: move to pkgs/by-name, use new apple sdk pattern
-Date: Sat, 04 Jan 2025 18:39:25 +0000
-Message-ID: <370933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wxSVG: move to pkgs/by-name
+Date: Sat, 04 Jan 2025 18:39:26 +0000
+Message-ID: <370933.patch.d07d56d514a2@nixpkgs.nixlore.dev>
+In-Reply-To: <370933@nixpkgs.nixlore.dev>
+References: <370933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370933/commits/d07d56d514a2a7fbf000378d697594cd1b2ab5fa
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wx/wxSVG/package.nix            | 60 ++++++++++++++++++++
+ pkgs/development/libraries/wxSVG/default.nix | 60 --------------------
+ pkgs/top-level/all-packages.nix              |  4 --
+ 3 files changed, 60 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/wx/wxSVG/package.nix
+ delete mode 100644 pkgs/development/libraries/wxSVG/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370933
-base-commit: da320e5472f021b96a883f71fc525ca0e4815273
+diff --git a/pkgs/by-name/wx/wxSVG/package.nix b/pkgs/by-name/wx/wxSVG/package.nix
+new file mode 100644
+index 000000000000..5bb4c86f434c
+--- /dev/null
++++ b/pkgs/by-name/wx/wxSVG/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  cairo,
++  expat,
++  ffmpeg,
++  libexif,
++  pango,
++  pkg-config,
++  wxGTK32,
++  darwin,
++}:
++
++let
++  inherit (darwin.apple_sdk.frameworks) Cocoa;
++in
++stdenv.mkDerivation rec {
++  pname = "wxSVG";
++  version = "1.5.25";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/wxsvg-${version}.tar.bz2";
++    hash = "sha256-W/asaDG1S9Ga70jN6PoFctu2PzCu6dUyP2vms/MmU0s=";
++  };
++
++  postPatch = ''
++    # Apply upstream patch for gcc-13 support:
++    #   https://sourceforge.net/p/wxsvg/git/ci/7b17fe365fb522618fb3520d7c5c1109b138358f/
++    sed -i src/cairo/SVGCanvasCairo.cpp -e '1i #include <cstdint>'
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    cairo
++    expat
++    ffmpeg
++    libexif
++    pango
++    wxGTK32
++  ] ++ lib.optional stdenv.hostPlatform.isDarwin Cocoa;
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://wxsvg.sourceforge.net/";
++    description = "SVG manipulation library built with wxWidgets";
++    mainProgram = "svgview";
++    longDescription = ''
++      wxSVG is C++ library to create, manipulate and render Scalable Vector
++      Graphics (SVG) files with the wxWidgets toolkit.
++    '';
++    license = licenses.gpl2Plus;
++    maintainers = [ ];
++    inherit (wxGTK32.meta) platforms;
++  };
++}
+diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
+deleted file mode 100644
+index 6cccca05c793..000000000000
+--- a/pkgs/development/libraries/wxSVG/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  cairo,
+-  expat,
+-  ffmpeg,
+-  libexif,
+-  pango,
+-  pkg-config,
+-  wxGTK,
+-  darwin,
+-}:
+-
+-let
+-  inherit (darwin.apple_sdk.frameworks) Cocoa;
+-in
+-stdenv.mkDerivation rec {
+-  pname = "wxSVG";
+-  version = "1.5.25";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/wxsvg-${version}.tar.bz2";
+-    hash = "sha256-W/asaDG1S9Ga70jN6PoFctu2PzCu6dUyP2vms/MmU0s=";
+-  };
+-
+-  postPatch = ''
+-    # Apply upstream patch for gcc-13 support:
+-    #   https://sourceforge.net/p/wxsvg/git/ci/7b17fe365fb522618fb3520d7c5c1109b138358f/
+-    sed -i src/cairo/SVGCanvasCairo.cpp -e '1i #include <cstdint>'
+-  '';
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    cairo
+-    expat
+-    ffmpeg
+-    libexif
+-    pango
+-    wxGTK
+-  ] ++ lib.optional stdenv.hostPlatform.isDarwin Cocoa;
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://wxsvg.sourceforge.net/";
+-    description = "SVG manipulation library built with wxWidgets";
+-    mainProgram = "svgview";
+-    longDescription = ''
+-      wxSVG is C++ library to create, manipulate and render Scalable Vector
+-      Graphics (SVG) files with the wxWidgets toolkit.
+-    '';
+-    license = licenses.gpl2Plus;
+-    maintainers = [ ];
+-    inherit (wxGTK.meta) platforms;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2adaaccdbd2..610d24071f16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10915,10 +10915,6 @@ with pkgs;
+   inherit (libsForQt5.callPackage ../development/libraries/wt { })
+     wt4;
+ 
+-  wxSVG = callPackage ../development/libraries/wxSVG {
+-    wxGTK = wxGTK32;
+-  };
+-
+   inherit (callPackages ../development/libraries/xapian { })
+     xapian_1_4;
+   xapian = xapian_1_4;

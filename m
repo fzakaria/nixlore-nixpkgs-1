@@ -1,47 +1,69 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] various: remove code for macOS < 11
-Date: Sat, 04 Jan 2025 22:10:44 +0000
-Message-ID: <370995@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] webkitgtk_{4_0,4_1,6_0}: remove code for macOS < 11
+Date: Sat, 04 Jan 2025 22:10:45 +0000
+Message-ID: <370995.patch.d60afbe3b18d@nixpkgs.nixlore.dev>
+In-Reply-To: <370995@nixpkgs.nixlore.dev>
+References: <370995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370995/commits/d60afbe3b18d318c249f73386d876def42eb32e0
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The highly‐awaited sequel to https://github.com/NixOS/nixpkgs/pull/370693 and https://github.com/NixOS/nixpkgs/pull/370749. There’s still more to come…
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/webkitgtk/default.nix           | 20 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370995
-base-commit: 3d4bb1b301081a7232489beabf25d5fe3005bd40
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 536c3da317bb..38578bd65d2d 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -45,7 +45,6 @@
+   libidn,
+   libedit,
+   readline,
+-  apple_sdk,
+   libGL,
+   libGLU,
+   libgbm,
+@@ -175,25 +174,6 @@ clangStdenv.mkDerivation (finalAttrs: {
+       libedit
+       readline
+     ]
+-    ++
+-      lib.optional
+-        (
+-          clangStdenv.hostPlatform.isDarwin
+-          && lib.versionOlder clangStdenv.hostPlatform.darwinSdkVersion "11.0"
+-        )
+-        (
+-          # this can likely be removed as:
+-          # "libproc.h is included in the 10.12 SDK Libsystem and should be identical to this one."
+-          # but the package is marked broken on darwin so unable to test
+-
+-          # Pull a header that contains a definition of proc_pid_rusage().
+-          # (We pick just that one because using the other headers from `sdk` is not
+-          # compatible with our C++ standard library. This header is already in
+-          # the standard library on aarch64)
+-          runCommand "webkitgtk_headers" { } ''
+-            install -Dm444 "${lib.getDev apple_sdk.sdk}"/include/libproc.h "$out"/include/libproc.h
+-          ''
+-        )
+     ++ lib.optionals clangStdenv.hostPlatform.isLinux [
+       libseccomp
+       libmanette
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f5af7921c58..39ebc40b1fe0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10900,7 +10900,6 @@ with pkgs;
+     harfbuzz = harfbuzzFull;
+     libsoup = libsoup_2_4;
+     inherit (gst_all_1) gst-plugins-base gst-plugins-bad;
+-    inherit (darwin) apple_sdk;
+   };
+ 
+   webkitgtk_4_1 = webkitgtk_4_0.override {

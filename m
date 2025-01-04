@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.13.3 -> 0.14.0
-Date: Sat, 04 Jan 2025 14:40:49 +0000
-Message-ID: <370616.merged.1736001649@nixpkgs.nixlore.dev>
-In-Reply-To: <370616@nixpkgs.nixlore.dev>
-References: <370616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins.nvim-java: init at 2024-12-24
+Date: Sat, 04 Jan 2025 14:43:02 +0000
+Message-ID: <370865.c2571322994@nixpkgs.nixlore.dev>
+In-Reply-To: <370865@nixpkgs.nixlore.dev>
+References: <370865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370616
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370865#issuecomment-2571322994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c0ba285afc291c715e5d07d20f01d8da25035f7.
+```
+E5113: Error while calling lua chunk: ...mplugin-nvim-java-2024-12-24/lua/java/handlers/error.lua:1: module 'java-core.utils.notify' not found
+```

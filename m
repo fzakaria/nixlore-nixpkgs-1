@@ -1,15 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: immich
-Date: Sat, 04 Jan 2025 19:39:25 +0000
-Message-ID: <370622.c2571393030@nixpkgs.nixlore.dev>
-In-Reply-To: <370622@nixpkgs.nixlore.dev>
-References: <370622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] treewide: replace `git` with `gitMinimal`
+Date: Sat, 04 Jan 2025 19:39:43 +0000
+Message-ID: <370895.r2530783293@nixpkgs.nixlore.dev>
+In-Reply-To: <370895@nixpkgs.nixlore.dev>
+References: <370895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370622#issuecomment-2571393030
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895#pullrequestreview-2530783293
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so but THAT reported issue is fixed? if yes, we could close it.
+Approved.
+
+Reviewed-by: danc86 <danc86@users.noreply.github.com>

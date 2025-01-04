@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mastoca" <mastoca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mozart-api: 4.1.1.116.3 -> 4.1.1.116.4
-Date: Sat, 04 Jan 2025 13:57:23 +0000
-Message-ID: <368716.c2571311972@nixpkgs.nixlore.dev>
-In-Reply-To: <368716@nixpkgs.nixlore.dev>
-References: <368716@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.llvm.libc
+Date: Sat, 04 Jan 2025 14:42:54 +0000
+Message-ID: <368672.c2571322958@nixpkgs.nixlore.dev>
+In-Reply-To: <368672@nixpkgs.nixlore.dev>
+References: <368672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368716#issuecomment-2571311972
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672#issuecomment-2571322958
+X-GitHub-Login: mastoca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The next hass release is here.
+@collares  I see it's hit nixos-unstable-small I'm testing against that right now and the build has gotten further than before. Will report on success/fail after I complete a few tests.

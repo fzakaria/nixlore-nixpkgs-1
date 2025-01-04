@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-firewall-tool: fix cross-compilation
-Date: Sat, 04 Jan 2025 16:53:57 +0000
-Message-ID: <370712.merged.1736009637@nixpkgs.nixlore.dev>
-In-Reply-To: <370712@nixpkgs.nixlore.dev>
-References: <370712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] iterm2: 3.5.4 -> 3.5.11
+Date: Sat, 04 Jan 2025 16:54:21 +0000
+Message-ID: <370837.r2530766987@nixpkgs.nixlore.dev>
+In-Reply-To: <370837@nixpkgs.nixlore.dev>
+References: <370837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370712
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370837#pullrequestreview-2530766987
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aff0a22159959cc5e61e6f1ae2d7d2d21332f37b.
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

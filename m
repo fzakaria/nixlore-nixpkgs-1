@@ -1,55 +1,19 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.pkgs.service-identity: 24.1.0 -> 24.2.0
-Date: Sat, 04 Jan 2025 20:15:28 +0000
-Message-ID: <370959.patch.bcc221a47108@nixpkgs.nixlore.dev>
-In-Reply-To: <370959@nixpkgs.nixlore.dev>
-References: <370959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-lzlib: fix build with gcc14
+Date: Sat, 04 Jan 2025 20:15:40 +0000
+Message-ID: <370813.r2530787284@nixpkgs.nixlore.dev>
+In-Reply-To: <370813@nixpkgs.nixlore.dev>
+References: <370813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370959/commits/bcc221a471084e8e770093283148bdcc06e9bbe6
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370813#pullrequestreview-2530787284
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyca/service-identity/releases/tag/24.2.0
----
- .../python-modules/service-identity/default.nix            | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/service-identity/default.nix b/pkgs/development/python-modules/service-identity/default.nix
-index f620568e1fa1..565655c5678c 100644
---- a/pkgs/development/python-modules/service-identity/default.nix
-+++ b/pkgs/development/python-modules/service-identity/default.nix
-@@ -12,11 +12,12 @@
-   pyasn1-modules,
-   pytestCheckHook,
-   pythonOlder,
-+  pyopenssl,
- }:
- 
- buildPythonPackage rec {
-   pname = "service-identity";
--  version = "24.1.0";
-+  version = "24.2.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +26,7 @@ buildPythonPackage rec {
-     owner = "pyca";
-     repo = pname;
-     tag = version;
--    hash = "sha256-ibi9hls/VnVePv4fF2CyxI22P1RX6QpCwyeENWVPkx4=";
-+    hash = "sha256-onxCUWqGVeenLqB5lpUpj3jjxTM61ogXCQOGnDnClT4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +43,8 @@ buildPythonPackage rec {
-     pyasn1-modules
-   ];
- 
-+  checkInputs = [ pyopenssl ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "service_identity" ];
+guix works on my machine
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

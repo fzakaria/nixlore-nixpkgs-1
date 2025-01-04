@@ -1,27 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci/request-reviews: request reviewers 1-by-1
-Date: Sat, 04 Jan 2025 17:35:12 +0000
-Message-ID: <370857.rc1903130270@nixpkgs.nixlore.dev>
-In-Reply-To: <370857.rc1903105063@nixpkgs.nixlore.dev>
-References: <370857@nixpkgs.nixlore.dev> <370857.rc1903105063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakativ: init at 0.5.3
+Date: Sat, 04 Jan 2025 17:38:02 +0000
+Message-ID: <370914.rc1903130520@nixpkgs.nixlore.dev>
+In-Reply-To: <370914.patch.2d53678b816c@nixpkgs.nixlore.dev>
+References: <370914@nixpkgs.nixlore.dev> <370914.patch.2d53678b816c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370857#discussion_r1903130270
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370914#discussion_r1903130520
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/request-reviews/request-code-owner-reviews.sh b/ci/request-reviews/request-code-owner-reviews.sh
-> @@ -77,20 +77,6 @@ if ! "$SCRIPT_DIR"/verify-base-branch.sh "$tmp/nixpkgs.git" "$headRef" "$baseRep
+> diff --git a/pkgs/by-name/pl/plakativ/package.nix b/pkgs/by-name/pl/plakativ/package.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> 
-> -log "Getting code owners to request reviews from"
-> -"$SCRIPT_DIR"/get-reviewers.sh "$tmp/nixpkgs.git" "$ownersFile" "$baseBranch" "$headRef" | \
-> -    "$SCRIPT_DIR"/process-reviewers.sh "$baseRepo" "$prNumber" "$prAuthor" > "$tmp/reviewers.json"
-> -
-> -log "Requesting reviews from: $(<"$tmp/reviewers.json")"
-> -
-> -if ! response=$(effect gh api \
+> +    ]
+> +    ++ lib.optional guiSupport tkinter;
+> +
+> +  meta = {
+> +    description = "Convert a PDF into a large poster that can be printed on multiple smaller pages";
+> +    mainProgram = "plakativ";
+> +    homepage = "https://gitlab.mister-muffin.de/josch/plakativ";
+> +    license = lib.licenses.gpl3;
 
-Just squashed the commits for now, no other changes. Will add the DRY_MODE in a separate PR.
+The file header doesn't mention "or any later version".
+
+```suggestion
+    license = lib.licenses.gpl3Only;
+```

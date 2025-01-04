@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate fetchgit `rev = "refs/tags/..."` to `tag`
-Date: Sat, 04 Jan 2025 00:52:12 +0000
-Message-ID: <368177.c2569972037@nixpkgs.nixlore.dev>
-In-Reply-To: <368177@nixpkgs.nixlore.dev>
-References: <368177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ariadne: 0.23.0 -> 0.24
+Date: Sat, 04 Jan 2025 01:37:15 +0000
+Message-ID: <368287.c2569992235@nixpkgs.nixlore.dev>
+In-Reply-To: <368287@nixpkgs.nixlore.dev>
+References: <368287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368177#issuecomment-2569972037
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368287#issuecomment-2569992235
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you checked for any remaining instances of `refs/tags/` on staging/staging-next that weren't present on master?
-
-This also needs to be backported to 24.11 to make backports apply cleanly. As mentioned previously though, I think we should wait a few days~a week to see whether any potential issues crop up.
+Merge conflict, please open a new PR.

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nezha-theme-user: init at 1.12.1
-Date: Sat, 04 Jan 2025 08:51:38 +0000
-Message-ID: <364145.rc1902868773@nixpkgs.nixlore.dev>
-In-Reply-To: <364145.patch.5a902436c0da@nixpkgs.nixlore.dev>
-References: <364145@nixpkgs.nixlore.dev> <364145.patch.5a902436c0da@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 08:54:01 +0000
+Message-ID: <364145.rc1902872503@nixpkgs.nixlore.dev>
+In-Reply-To: <364145.rc1902868773@nixpkgs.nixlore.dev>
+References: <364145@nixpkgs.nixlore.dev> <364145.rc1902868773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364145#discussion_r1902868773
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364145#discussion_r1902872503
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-```suggestion
-  '';
+Because there is package-lock.json here, and nix-update only has the lockfile generation function for npm after 1.8.0.
 
-  passthru = {
-    updateScript = nix-update-script { };
-  };
-
-  meta = {
-```
-You can consider adding an update script so that the package can be updated by the bot.
+https://github.com/Mic92/nix-update/commit/e1170343f2a5cc5cde22d12fe5f78204b7c6f4bf

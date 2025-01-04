@@ -1,43 +1,39 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <greyrol@kiosc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] ci/request-reviews: Don't request reviews from non-repo-collaborators
-Date: Sat, 04 Jan 2025 00:27:45 +0000
-Message-ID: <370761.patch.077007a65827@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] symfony-cli: 5.10.5 -> 5.10.6
+Date: Sat, 04 Jan 2025 00:27:46 +0000
+Message-ID: <370761.patch.64b7779cf25c@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/077007a65827b7c8127458adf2c3661b91fc5545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/64b7779cf25c7b5960311f4508f9c2df798d7df9
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes this problem for maintainer-based reviews when the maintainer
-didn't yet accept or missed the automated invite:
-
-    gh: Reviews may only be requested from collaborators. One or more of the users or teams you specified is not a collaborator of the NixOS/nixpkgs repository. (HTTP 422)
 ---
- ci/request-reviews/process-reviewers.sh | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/sy/symfony-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/ci/request-reviews/process-reviewers.sh b/ci/request-reviews/process-reviewers.sh
-index ec929e25b900..52c0dca0b559 100755
---- a/ci/request-reviews/process-reviewers.sh
-+++ b/ci/request-reviews/process-reviewers.sh
-@@ -47,6 +47,16 @@ while read -r user; do
-     fi
- done < "$tmp/already-reviewed-by"
+diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
+index 50842e433ca2..3364aebb692e 100644
+--- a/pkgs/by-name/sy/symfony-cli/package.nix
++++ b/pkgs/by-name/sy/symfony-cli/package.nix
+@@ -11,14 +11,14 @@
  
-+for user in "${!users[@]}"; do
-+    if ! gh api \
-+        -H "Accept: application/vnd.github+json" \
-+        -H "X-GitHub-Api-Version: 2022-11-28" \
-+        "/repos/$baseRepo/collaborators/$user" >&2; then
-+        log "User $user is not a repository collaborator, probably missed the automated invite to the maintainers team (see <https://github.com/NixOS/nixpkgs/issues/234293>), ignoring"
-+        unset 'users[$user]'
-+    fi
-+done
-+
- # Turn it into a JSON for the GitHub API call to request PR reviewers
- jq -n \
-     --arg users "${!users[*]}" \
+ buildGoModule rec {
+   pname = "symfony-cli";
+-  version = "5.10.5";
++  version = "5.10.6";
+   vendorHash = "sha256-UqaRZPCgjiexeeylfP8p0rye6oc+rWac87p8KbVKrdc=";
+ 
+   src = fetchFromGitHub {
+     owner = "symfony-cli";
+     repo = "symfony-cli";
+     rev = "v${version}";
+-    hash = "sha256-0QYv7C3n1VtmR3OOVqIXI13MtPTJD4wBTX1NDoKP6f8=";
++    hash = "sha256-II8dPbvi8Ys+7JzzLDPipKHMJDxZOFib3Lv/9qLTjg0=";
+     leaveDotGit = true;
+     postFetch = ''
+       git --git-dir $out/.git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE

@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twentemilieu: 2.2.0 -> 2.2.1
-Date: Sat, 04 Jan 2025 19:05:02 +0000
-Message-ID: <370941.c2571384956@nixpkgs.nixlore.dev>
-In-Reply-To: <370941@nixpkgs.nixlore.dev>
-References: <370941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udev: substitute /usr/bin/cat in rules
+Date: Sat, 04 Jan 2025 19:06:00 +0000
+Message-ID: <370740.c2571385194@nixpkgs.nixlore.dev>
+In-Reply-To: <370740@nixpkgs.nixlore.dev>
+References: <370740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370941#issuecomment-2571384956
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370740#issuecomment-2571385194
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370941`
+Command: `nixpkgs-review pr 370740`
 
 ---
 ### `x86_64-linux`
 
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.twentemilieu
-- python312Packages.twentemilieu
-- python312Packages.twentemilieu.dist
-- python313Packages.twentemilieu
-- python313Packages.twentemilieu.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references

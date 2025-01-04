@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rbspy: 0.27.0 -> 0.28.0
-Date: Sat, 04 Jan 2025 20:56:58 +0000
-Message-ID: <370812.merged.1736024218@nixpkgs.nixlore.dev>
-In-Reply-To: <370812@nixpkgs.nixlore.dev>
-References: <370812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: drop myself (ma27) from maintainer list
+Date: Sat, 04 Jan 2025 21:07:20 +0000
+Message-ID: <370845.c2571411661@nixpkgs.nixlore.dev>
+In-Reply-To: <370845@nixpkgs.nixlore.dev>
+References: <370845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370812
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370845#issuecomment-2571411661
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad4fca9f2cb2b31a37eaf60b5272f6a415032521.
+@Ma27 sorry to see you go. I respect your decision. While I won't attempt to change your decision, there is missing context from the link you provided that I'd be happy to provide, should you wish to have it. All the best, and thank you for your tenure of the maintenance of this package.

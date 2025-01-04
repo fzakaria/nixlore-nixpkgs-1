@@ -1,15 +1,19 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tinytag: 1.10.4 -> 2.0.0
-Date: Fri, 03 Jan 2025 23:17:11 +0000
-Message-ID: <367456.merged.1735946231@nixpkgs.nixlore.dev>
-In-Reply-To: <367456@nixpkgs.nixlore.dev>
-References: <367456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkBinaryCache: fix FileHashes
+Date: Sat, 04 Jan 2025 01:39:06 +0000
+Message-ID: <367241.c2569992953@nixpkgs.nixlore.dev>
+In-Reply-To: <367241@nixpkgs.nixlore.dev>
+References: <367241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367456
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367241#issuecomment-2569992953
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0cb67536bc6dc0e6da7db43d1de100bbe08522e.
+Good news, I figured out how to fix the binary cache test in https://github.com/NixOS/nixpkgs/pull/370773. I'll add you both as reviewers.
+
+The test passes both without this change and with it. I'm a bit confused since the old behavior definitely looks wrong, but it seems not to affect the usage of the cache. I'd be curious how you noticed this problem @ryantrinkle, is there some scenario where it causes a problem?
+
+In any case this LGTM.

@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python312Packages.twitchapi: 4.3.1 -> 4.4.0
-Date: Sat, 04 Jan 2025 00:27:26 +0000
-Message-ID: <370761.patch.6fa672169e01@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] stanc: 2.35.0 -> 2.36.0
+Date: Sat, 04 Jan 2025 00:27:27 +0000
+Message-ID: <370761.patch.c29e08f7e4db@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/6fa672169e01779d9468c440abca943b6362b69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/c29e08f7e4db6a9efaabb66d06a29941d88351b6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Teekeks/pyTwitchAPI/compare/refs/tags/v4.3.1...v4.4.0
-
-Changelog: https://github.com/Teekeks/pyTwitchAPI/blob/refs/tags/v4.4.0/docs/changelog.rst
 ---
- pkgs/development/python-modules/twitchapi/default.nix | 4 ++--
+ pkgs/by-name/st/stanc/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twitchapi/default.nix b/pkgs/development/python-modules/twitchapi/default.nix
-index 7fa9b9d0f22c..6b0d6db6ceed 100644
---- a/pkgs/development/python-modules/twitchapi/default.nix
-+++ b/pkgs/development/python-modules/twitchapi/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/st/stanc/package.nix b/pkgs/by-name/st/stanc/package.nix
+index 9fd2e5af9b31..8ac7add6d2ae 100644
+--- a/pkgs/by-name/st/stanc/package.nix
++++ b/pkgs/by-name/st/stanc/package.nix
+@@ -6,7 +6,7 @@
  
- buildPythonPackage rec {
-   pname = "twitchapi";
--  version = "4.3.1";
-+  version = "4.4.0";
+ ocamlPackages.buildDunePackage rec {
+   pname = "stanc";
+-  version = "2.35.0";
++  version = "2.36.0";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Teekeks";
-     repo = "pyTwitchAPI";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pXbrI4WbId6nYbDSpF9cYnQBOkbNGvzW6/opCztZ1ck=";
-+    hash = "sha256-yN7KsiPnhGSm8wj44zn1TzGhRDIMflkKiRnBlVT5i2o=";
+   minimalOCamlVersion = "4.12";
+   duneVersion = "3";
+@@ -15,7 +15,7 @@ ocamlPackages.buildDunePackage rec {
+     owner = "stan-dev";
+     repo = "stanc3";
+     rev = "v${version}";
+-    hash = "sha256-QN/yY4tn0U5yOE0FKkOvvEFXDaj5GDBdeqI2UqjVN2c=";
++    hash = "sha256-IrpHV00Fn3Nxail4Xgv/8ezclKpyVuQa1F34kF07wwA=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = with ocamlPackages; [ menhir ];

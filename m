@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] symfony-cli: 5.10.5 -> 5.10.6 (#370532)
-Date: Sat, 04 Jan 2025 00:28:32 +0000
-Message-ID: <370761.patch.30c3d621f481@nixpkgs.nixlore.dev>
-In-Reply-To: <370761@nixpkgs.nixlore.dev>
-References: <370761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: enable building on node 22
+Date: Sat, 04 Jan 2025 00:28:46 +0000
+Message-ID: <370752.c2569962299@nixpkgs.nixlore.dev>
+In-Reply-To: <370752@nixpkgs.nixlore.dev>
+References: <370752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/30c3d621f48176058cb10b589ff2541b8627f2d2
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370752#issuecomment-2569962299
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 30c3d621f48176058cb10b589ff2541b8627f2d2 is a merge and has no patch of its own.]
+Yes, of course, and also `npm update nan` would need network anyways.
+I'm just wondering how you generated your patch file: I generated mine by doing `npm update nan` in the repo and then running `git diff`.
+
+Also, is shrinkwrap not the same as package-lock?

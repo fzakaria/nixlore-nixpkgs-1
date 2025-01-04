@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] subtitlecomposer: fix build
-Date: Sat, 04 Jan 2025 16:26:27 +0000
-Message-ID: <370892.merged.1736007987@nixpkgs.nixlore.dev>
-In-Reply-To: <370892@nixpkgs.nixlore.dev>
-References: <370892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Backport 24.11] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Date: Sat, 04 Jan 2025 16:28:28 +0000
+Message-ID: <370891.c2571348546@nixpkgs.nixlore.dev>
+In-Reply-To: <370891@nixpkgs.nixlore.dev>
+References: <370891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370892
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370891#issuecomment-2571348546
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 825862e3242f7885db6cbfa9e3a037d48d0776b0.
+Cherry-pick check failure is because #368177 wasn't backported.

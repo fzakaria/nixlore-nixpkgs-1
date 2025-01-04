@@ -1,49 +1,85 @@
-From: "SyntaxualSugar" <SyntaxualSugar@users.noreply.github.com>
+From: "Trenton Fox" <tcfox54@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Adding stl-thumb derivation
-Date: Sat, 04 Jan 2025 18:08:26 +0000
-Message-ID: <370924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Adding stl-thumb derivation
+Date: Sat, 04 Jan 2025 18:08:27 +0000
+Message-ID: <370924.patch.ab46c2b90ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <370924@nixpkgs.nixlore.dev>
+References: <370924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370924/commits/ab46c2b90cccfa111082fc8dbd84877849ede0ae
 X-GitHub-Login: SyntaxualSugar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stl-thumb is a thumbnail generator for STL and OBJ files (helpful for file managers). It is tested against Gnome and KDE (KDE with an extra plugin needed), and Windows, but any file manager should work.
-
-[stl-thumb](https://github.com/unlimitedbacon/stl-thumb)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stl-thumb | 60 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/st/stl-thumb
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370924
-base-commit: 05e366b6e6fc72a3323760a9a5031c9d4670958d
+diff --git a/pkgs/by-name/st/stl-thumb b/pkgs/by-name/st/stl-thumb
+new file mode 100644
+index 000000000000..0d3fad7e01d4
+--- /dev/null
++++ b/pkgs/by-name/st/stl-thumb
+@@ -0,0 +1,60 @@
++{
++  lib,
++  pkgs,
++  stdenv,
++  fetchFromGitHub,
++  libX11,
++  libXcursor,
++  libXrandr,
++  libXi
++}:
++pkgs.rustPlatform.buildRustPackage rec {
++  pname = "stl-thumb";
++  version = "v0.5.0-6bc9057";
++
++  src = fetchFromGitHub {
++    owner = "unlimitedbacon";
++    repo = pname;
++    rev = "6bc90573b2cddda3f8916b2716898298475406c0";
++    sha256 = "sha256-G5zk1FR18rhWdC1S1cGOcsAHRpq03A7+ivNs4sUpl54=";
++  };
++
++  doCheck = false;
++
++  cargoHash = "sha256-eSQsNX23fjFNZtVkmbWZmZgYOnbR0BsL+hwzQVEbBS4=";
++  postInstall = ''
++    mkdir $out/include
++    cp libstl_thumb.h $out/include
++    mkdir -p $out/thumbnailers
++    mkdir -p $out/mime/packages
++    cp stl-thumb.thumbnailer $out/thumbnailers/stl-thumb.thumbnailer
++    cp stl-thumb-mime.xml $out/mime/packages/stl-thumb-mime.xml
++  '';
++  # libs are loaded dynamically; make sure we'll find them
++  postFixup = with pkgs; ''
++    patchelf \
++    --add-needed ${xorg.libX11}/lib/libX11.so \
++    --add-needed ${wayland}/lib/libwayland-client.so \
++    --add-needed ${libGL}/lib/libEGL.so \
++    $out/bin/stl-thumb
++  '';
++  meta = with lib; {
++    description = "Thumbnail generator for STL files";
++    homepage = "https://github.com/unlimitedbacon/stl-thumb";
++    license = licenses.mit;
++    maintainers = [ SyntaxualSugar ];
++  };
++  buildInputs = with pkgs; [
++    fontconfig
++    libX11
++  ];
++  propagatedBuildInputs = [
++    libXcursor
++    libXrandr
++    libXi
++  ];
++  nativeBuildInputs = with pkgs; [
++    cmake
++    pkg-config
++  ];
++}

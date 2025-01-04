@@ -1,33 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nix-forecast: 0.1.0 -> 0.2.0
-Date: Sat, 04 Jan 2025 05:38:39 +0000
-Message-ID: <370794.c2570133352@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 05:47:20 +0000
+Message-ID: <370794.r2530013696@nixpkgs.nixlore.dev>
 In-Reply-To: <370794@nixpkgs.nixlore.dev>
 References: <370794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370794#issuecomment-2570133352
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370794#pullrequestreview-2530013696
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370794`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nix-forecast
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nix-forecast
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

@@ -1,17 +1,94 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.textual: 0.86.1 -> 1.0.0
-Date: Sat, 04 Jan 2025 08:35:38 +0000
-Message-ID: <370103.c2570760007@nixpkgs.nixlore.dev>
-In-Reply-To: <370103@nixpkgs.nixlore.dev>
-References: <370103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.databricks-sdk: 0.38.0 -> 0.40.0
+Date: Sat, 04 Jan 2025 08:38:57 +0000
+Message-ID: <370425.c2570773035@nixpkgs.nixlore.dev>
+In-Reply-To: <370425@nixpkgs.nixlore.dev>
+References: <370425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370103#issuecomment-2570760007
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370425#issuecomment-2570773035
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I'd like to note that `tree-sitter-languages` [is broken](https://github.com/NixOS/nixpkgs/blob/76b11b7eab7f310ca98fea0ae8ad06163d79631e/pkgs/development/python-modules/tree-sitter-languages/default.nix#L62) with newer `tree-sitter` versions, which is not being installed here and the highlighting tests fail.
+## `nixpkgs-review` result
 
-I don't know what the adverse effects on this are on the packages that depend on textual aside from possibly not having any code highlighting. The closest I got to finding a solution is [this discourse post](https://discourse.nixos.org/t/need-help-enabling-grammars-in-treesitter-python/39500/7?u=eljamm) which suggests to either package each language individually or re-create the bindings.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370425`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+
+  :white_check_mark: 14 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :white_check_mark: 10 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :white_check_mark: 10 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist

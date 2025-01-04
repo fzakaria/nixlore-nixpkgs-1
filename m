@@ -1,50 +1,52 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.service-identity: 24.1.0 -> 24.2.0
-Date: Sat, 04 Jan 2025 20:15:26 +0000
-Message-ID: <370959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "buildbot: python3Packages.service-identity: 24.1.0 -> 24.2.0"
+Date: Sat, 04 Jan 2025 20:15:27 +0000
+Message-ID: <370959.patch.298b99bc6ef4@nixpkgs.nixlore.dev>
+In-Reply-To: <370959@nixpkgs.nixlore.dev>
+References: <370959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370959/commits/298b99bc6ef4981827aced159820fe548d921e12
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyca/service-identity/releases/tag/24.2.0
+This reverts commit 7f9857f4bdb84f223cf97029dcfe33887e2f5b19.
 
-This one is required for pyopenssl to work e.g. in twisted/buildbot
-cc @zowoq
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We update the global version now instead.
 ---
+ .../continuous-integration/buildbot/default.nix | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370959
-base-commit: 9741dda7b66aa66fa6b111d1209d5eb1da0fd1fd
+diff --git a/pkgs/development/tools/continuous-integration/buildbot/default.nix b/pkgs/development/tools/continuous-integration/buildbot/default.nix
+index fc0ab09fd0a4..6a5da56092d8 100644
+--- a/pkgs/development/tools/continuous-integration/buildbot/default.nix
++++ b/pkgs/development/tools/continuous-integration/buildbot/default.nix
+@@ -3,25 +3,10 @@
+   newScope,
+   python3,
+   recurseIntoAttrs,
+-  fetchFromGitHub,
+ }:
+ # Take packages from self first, then python.pkgs (and secondarily pkgs)
+ lib.makeScope (self: newScope (self.python.pkgs // self)) (self: {
+-  python = python3.override {
+-    self = self.python;
+-    packageOverrides = self: super: {
+-      service-identity = super.service-identity.overridePythonAttrs (oldAttrs: {
+-        version = "24.2.0";
+-        src = fetchFromGitHub {
+-          owner = "pyca";
+-          repo = "service-identity";
+-          tag = "24.2.0";
+-          hash = "sha256-onxCUWqGVeenLqB5lpUpj3jjxTM61ogXCQOGnDnClT4=";
+-        };
+-        checkInputs = [ super.pyopenssl ];
+-      });
+-    };
+-  };
++  python = python3;
+ 
+   buildbot-pkg = self.callPackage ./pkg.nix { };
+ 

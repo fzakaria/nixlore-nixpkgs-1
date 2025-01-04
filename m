@@ -1,35 +1,40 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] uim: enableParallelBuilding = false
-Date: Sat, 04 Jan 2025 19:25:54 +0000
-Message-ID: <370949.patch.72a3f36080cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mlterm: use gcc13
+Date: Sat, 04 Jan 2025 19:25:55 +0000
+Message-ID: <370949.patch.f106f7099527@nixpkgs.nixlore.dev>
 In-Reply-To: <370949@nixpkgs.nixlore.dev>
 References: <370949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370949/commits/72a3f36080cc001c1454801492d4acb85f68a231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370949/commits/f106f7099527e16b9bb8221106340f012c2e6986
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the time is wasted in autohell scripts anyays and it doesn't work: the
-build fails to relink some objects.
-
-Explicitly disable parallel building.
+It fails to compile in a way that is probably only comprehensible to exactly one
+person on earth which is upstream.
 ---
- pkgs/tools/inputmethods/uim/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/terminal-emulators/mlterm/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
-index e8ebb749c097..c7d73bd0e266 100644
---- a/pkgs/tools/inputmethods/uim/default.nix
-+++ b/pkgs/tools/inputmethods/uim/default.nix
-@@ -181,6 +181,8 @@ stdenv.mkDerivation rec {
-     export XDG_DATA_DIRS="${shared-mime-info}/share"
-   '';
- 
-+  enableParallelBuilding = false;
-+
-   dontUseCmakeConfigure = true;
- 
-   meta = with lib; {
+diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+index 5413ee142692..95d63d772459 100644
+--- a/pkgs/applications/terminal-emulators/mlterm/default.nix
++++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
+@@ -1,5 +1,6 @@
+-{
++args@{
+   stdenv,
++  gcc13Stdenv,
+   lib,
+   fetchFromGitHub,
+   pkg-config,
+@@ -98,6 +99,7 @@ let
+       commaSepList = lib.concatStringsSep "," (builtins.attrNames (lib.filterAttrs (n: v: v) attrset));
+     in
+     lib.withFeatureAs (commaSepList != "") featureName commaSepList;
++  stdenv = if args.stdenv.cc.isGNU then args.gcc13Stdenv else args.stdenv;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mlterm";

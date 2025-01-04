@@ -1,61 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ci/request-reviews: request reviewers 1-by-1
-Date: Sat, 04 Jan 2025 13:51:54 +0000
-Message-ID: <370857.patch.034613f860fc@nixpkgs.nixlore.dev>
-In-Reply-To: <370857@nixpkgs.nixlore.dev>
-References: <370857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
+Date: Sat, 04 Jan 2025 13:52:19 +0000
+Message-ID: <370858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370857/commits/034613f860fcd339bd2c20c8f6bc259a2f9dc034
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to be able to ignore the odd failure for some users, who are
-listed as collaborators, but still fail to be requested properly.
----
- ci/request-reviews/request-reviewers.sh | 33 ++++++++++---------------
- 1 file changed, 13 insertions(+), 20 deletions(-)
+The fastjet package in pypi namespace is an "official" python package that vendors FastJet with its SWIG bindings. That vendoring is broken wrt macOS install_name, so this package implements unvendoring. The package is replaces the SWIG bindings, as it should provide a compatible API.
 
-diff --git a/ci/request-reviews/request-reviewers.sh b/ci/request-reviews/request-reviewers.sh
-index 1f6311e89c84..7bb4d110fe1b 100755
---- a/ci/request-reviews/request-reviewers.sh
-+++ b/ci/request-reviews/request-reviewers.sh
-@@ -68,23 +68,16 @@ for user in "${!users[@]}"; do
-     fi
- done
- 
--# Turn it into a JSON for the GitHub API call to request PR reviewers
--jq -n \
--    --arg users "${!users[*]}" \
--    '{
--      reviewers: $users | split(" "),
--    }' > "$tmp/reviewers.json"
--
--log "Requesting reviews from: $(<"$reviewersFile")"
--
--if ! response=$(effect gh api \
--    --method POST \
--    -H "Accept: application/vnd.github+json" \
--    -H "X-GitHub-Api-Version: 2022-11-28" \
--    "/repos/$baseRepo/pulls/$prNumber/requested_reviewers" \
--    --input "$tmp/reviewers.json"); then
--    log "Failed to request reviews: $response"
--    exit 1
--fi
--
--log "Successfully requested reviews"
-+for user in "${!users[@]}"; do
-+    log "Requesting review from: $user"
-+
-+    if ! response=$(jq -n --arg user "$user" '{ reviewers: [ $user ] }' | \
-+        effect gh api \
-+            --method POST \
-+            -H "Accept: application/vnd.github+json" \
-+            -H "X-GitHub-Api-Version: 2022-11-28" \
-+            "/repos/$baseRepo/pulls/$prNumber/requested_reviewers" \
-+            --input -); then
-+        log "Failed to request review from $user: $response"
-+    fi
-+done
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370858
+base-commit: 53ae2f054bfc06d82dcda03d921a94a675cc3ea2

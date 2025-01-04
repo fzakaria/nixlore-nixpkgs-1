@@ -1,24 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyliblo: Fix build
-Date: Sat, 04 Jan 2025 09:39:05 +0000
-Message-ID: <370735.rc1902940765@nixpkgs.nixlore.dev>
-In-Reply-To: <370735.patch.66cd762fedf8@nixpkgs.nixlore.dev>
-References: <370735@nixpkgs.nixlore.dev> <370735.patch.66cd762fedf8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mariadb: 1.1.10 -> 1.1.11
+Date: Sat, 04 Jan 2025 09:40:44 +0000
+Message-ID: <370721.merged.1735983644@nixpkgs.nixlore.dev>
+In-Reply-To: <370721@nixpkgs.nixlore.dev>
+References: <370721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370735#discussion_r1902940765
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370721
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyliblo/default.nix b/pkgs/development/python-modules/pyliblo/default.nix
-> @@ -23,6 +23,11 @@ buildPythonPackage rec {
->        url = "https://git.alpinelinux.org/aports/plain/community/py3-pyliblo/py3.11.patch?id=a7e1eca5533657ddd7e37c43e67e8126e3447258";
->        hash = "sha256-4yCWNQaE/9FHGTVuvNEimBNuViWZ9aSJMcpTOP0fnM0=";
->      })
-> +    # Fix compile error due to  incompatible pointer type 'lo_blob_dataptr'
-> +    (fetchurl {
-> +      url = "https://github.com/s0600204/pyliblo/commit/ebbb255d6a73384ec2560047eab236660d4589db.patch";
-
-Usually we don't fetch commits from forks, since they might disappear on force push. The patch is quite small so we can just vendor it.
+Merged into master as 7f916a7046ac2df5070b9389891fc54424d46c04.

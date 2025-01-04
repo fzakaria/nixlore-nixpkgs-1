@@ -1,46 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.whirlpool-sixth-sense: re-enable tests
-Date: Sat, 04 Jan 2025 22:52:46 +0000
-Message-ID: <370998.patch.e7e5edeefa93@nixpkgs.nixlore.dev>
-In-Reply-To: <370998@nixpkgs.nixlore.dev>
-References: <370998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mailchecker: 6.0.14 -> 6.0.15
+Date: Sat, 04 Jan 2025 22:53:33 +0000
+Message-ID: <370988.c2571432318@nixpkgs.nixlore.dev>
+In-Reply-To: <370988@nixpkgs.nixlore.dev>
+References: <370988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370998/commits/e7e5edeefa9376da0881e72e5c4ab83343590c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370988#issuecomment-2571432318
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/whirlpool-sixth-sense/default.nix         | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-index 5c5c0917f100..a9dbccf3140c 100644
---- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-+++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   aioconsole,
-   aiohttp,
-+  aioresponses,
-   async-timeout,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -37,14 +38,12 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    aioresponses
-     pytest-asyncio
-     pytest-mock
-     pytestCheckHook
-   ];
- 
--  # https://github.com/abmantis/whirlpool-sixth-sense/issues/15
--  doCheck = false;
--
-   pythonImportsCheck = [ "whirlpool" ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370988`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mailchecker
+- python312Packages.mailchecker.dist
+- python312Packages.python-benedict
+- python312Packages.python-benedict.dist
+- python313Packages.mailchecker
+- python313Packages.mailchecker.dist
+- python313Packages.python-benedict
+- python313Packages.python-benedict.dist

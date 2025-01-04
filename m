@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gitea: drop myself (ma27) from maintainer list
-Date: Sat, 04 Jan 2025 13:55:29 +0000
-Message-ID: <370853.merged.1735998929@nixpkgs.nixlore.dev>
-In-Reply-To: <370853@nixpkgs.nixlore.dev>
-References: <370853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
+Date: Sat, 04 Jan 2025 13:56:50 +0000
+Message-ID: <370838.c2571311859@nixpkgs.nixlore.dev>
+In-Reply-To: <370838@nixpkgs.nixlore.dev>
+References: <370838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370853
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370838#issuecomment-2571311859
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8d1a424c55fb89e19105a4826953fce97c5dea0a.
+We also need to decide what to do for 24.11.

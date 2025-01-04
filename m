@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/eval: fix maintainer requests
-Date: Sat, 04 Jan 2025 13:52:37 +0000
-Message-ID: <370456.c2571310926@nixpkgs.nixlore.dev>
-In-Reply-To: <370456@nixpkgs.nixlore.dev>
-References: <370456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: option to set the service name of a oci-ontainer
+Date: Sat, 04 Jan 2025 13:58:22 +0000
+Message-ID: <370089.r2530746506@nixpkgs.nixlore.dev>
+In-Reply-To: <370089@nixpkgs.nixlore.dev>
+References: <370089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370456#issuecomment-2571310926
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370089#pullrequestreview-2530746506
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or maybe not, seems like ofborg just requests reviews 1-by-1 and is OK with failing some of them?
+Approved.
 
-Created #370857 to do the 1-by-1 request.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

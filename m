@@ -1,52 +1,51 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] pocl: 0.6.0 -> 6.0-unstable-2025-01-02
-Date: Sat, 04 Jan 2025 00:28:10 +0000
-Message-ID: <370761.patch.f5ef950cfe12@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] hyprlandPlugins.hyprfocus: fix build
+Date: Sat, 04 Jan 2025 00:28:11 +0000
+Message-ID: <370761.patch.db3c2922ab7e@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/f5ef950cfe12ef5f85b10c5cb4ca2f2c3a7c2660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/db3c2922ab7e048b9983535e1acbe7200af07e81
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes build with LLVM 19. The needed commit in question is https://github.com/pocl/pocl/commit/2ec5e820a9b5d58fb770cf9a3dc1795ca1a418d4 but it couldn't be applied automatically due to merge conflict. So let's move to unstable (latest commit as of now).
-
-Additionally add johnrtitor as maintainer
-
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- pkgs/by-name/po/pocl/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../hyprwm/hyprland-plugins/hyprfocus.nix              | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
-index 795a3893d873..4f1d93a72eb8 100644
---- a/pkgs/by-name/po/pocl/package.nix
-+++ b/pkgs/by-name/po/pocl/package.nix
-@@ -36,13 +36,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pocl";
--  version = "6.0";
-+  version = "6.0-unstable-2025-01-02";
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix
+index a3f80eb83607..befba9e11a3d 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprfocus.nix
+@@ -3,12 +3,13 @@
+   mkHyprlandPlugin,
+   hyprland,
+   fetchFromGitHub,
++  fetchpatch2,
+   nix-update-script,
+ }:
+ 
+ mkHyprlandPlugin hyprland {
+   pluginName = "hyprfocus";
+-  version = "0-unstable-2024-10-09";
++  version = "0-unstable-2024-11-09";
  
    src = fetchFromGitHub {
-     owner = "pocl";
-     repo = "pocl";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-NHR9yrI6Odb/s/OBnEVifdcLEXvwqzAMZWpGViv2cJg=";
-+    rev = "acf4ea163b7346d20b3023d41c1141f094acc755";
-+    hash = "sha256-d/BD8YkdMYtu6yFlGNXrsz7PVIrzBvvYLU1JRv7ZJmc=";
+     owner = "pyt0xic";
+@@ -17,6 +18,13 @@ mkHyprlandPlugin hyprland {
+     hash = "sha256-qIl7opF7fA1ZmC91TGQ7D12tB7kHc6Sn9DrfUN6sbBY=";
    };
  
-   cmakeFlags = [
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       jansol
-+      johnrtitor
-       xddxdd
-     ];
-     platforms = lib.platforms.unix;
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/pyt0xic/hyprfocus/commit/e7d9ee3c470b194fe16179ff2f16fc4233e928ef.patch";
++      hash = "sha256-iETrtvoIZfcaD3TcKIIwFL8Rua0dFEqboml9AgQ/RZ0=";
++    })
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 

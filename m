@@ -1,52 +1,78 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "Ionut Nechita" <ionut_n2001@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yandex-browser: 24.7.1.1120-1 -> 24.12.1.712-1
-Date: Sat, 04 Jan 2025 13:08:45 +0000
-Message-ID: <370847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yandex-ffmpeg-codecs: init 0.90.0
+Date: Sat, 04 Jan 2025 13:08:46 +0000
+Message-ID: <370847.patch.7ed25caf2047@nixpkgs.nixlore.dev>
+In-Reply-To: <370847@nixpkgs.nixlore.dev>
+References: <370847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370847/commits/7ed25caf2047b08a3b836487ffdd8d30afb5d1d9
 X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Description:
- - yandex-browser{stable,beta,corporate} is updated to:
+ - yandex-ffmpeg-codecs is init to:
 
-    corporate = "24.10.4.817-1"
-    beta = "24.12.1.704-1"
-    stable = "24.12.1.712-1"
+    0.90.0
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: Idd26042b8905bbd23e30646e7b1b6660afc0d952
+Signed-off-by: Ionut Nechita <ionut_n2001@yahoo.com>
 ---
+ .../ya/yandex-ffmpeg-codecs/package.nix       | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yandex-ffmpeg-codecs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370847
-base-commit: b548ccd972e0e78a6f774eb1352ead4c1b14481c
+diff --git a/pkgs/by-name/ya/yandex-ffmpeg-codecs/package.nix b/pkgs/by-name/ya/yandex-ffmpeg-codecs/package.nix
+new file mode 100644
+index 000000000000..ca69b8e96964
+--- /dev/null
++++ b/pkgs/by-name/ya/yandex-ffmpeg-codecs/package.nix
+@@ -0,0 +1,46 @@
++{
++  unzip,
++  fetchurl,
++  lib,
++  stdenv,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "yandex-ffmpeg-codecs";
++  version = "0.90.0";
++
++  src = fetchurl {
++    url = "https://github.com/nwjs-ffmpeg-prebuilt/nwjs-ffmpeg-prebuilt/releases/download/${version}/${version}-linux-x64.zip";
++    hash = "sha256-AAKV896AuOm9dMV98tkEdHIpdUOSBx1QKyPR01VpqSw=";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  dontStrip = true;
++  stripDebugList = [ "." ];
++
++  unpackPhase = ''
++    mkdir $TMP/ffmpeg-codecs/ $out/lib/ -p
++    unzip -X -d $TMP/ffmpeg-codecs/ $src
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -vD $TMP/ffmpeg-codecs/libffmpeg.so $out/lib/libffmpeg.so
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Additional support for proprietary codecs for Yandex Browser";
++    homepage = "https://ffmpeg.org/";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = [
++      licenses.lgpl21
++      licenses.gpl2
++    ];
++    maintainers = with maintainers; [ ionutnechita ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

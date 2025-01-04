@@ -1,17 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mlterm: unbreak
-Date: Sat, 04 Jan 2025 23:03:28 +0000
-Message-ID: <370949.c2571434283@nixpkgs.nixlore.dev>
-In-Reply-To: <370949@nixpkgs.nixlore.dev>
-References: <370949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.guppy3: 3.1.4.post1 -> 3.1.5
+Date: Sat, 04 Jan 2025 23:04:10 +0000
+Message-ID: <370979.c2571434408@nixpkgs.nixlore.dev>
+In-Reply-To: <370979@nixpkgs.nixlore.dev>
+References: <370979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370949#issuecomment-2571434283
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370979#issuecomment-2571434408
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think one patch, an `autoreconfHook`, and a `NIX_CFLAGS_COMPILE` to silence a warning is too much to ask, over pinning a compiler version that experience suggests will most likely remain pinned for years.
+## `nixpkgs-review` result
 
-To be honest this attitude makes me want to not bother continuing to spend huge amounts of effort on Nixpkgs compiler upgrades. A Red Hat employee already did the work of writing patches for these issues and upstreaming them en masse for us to benefit from but in Nixpkgs we can’t even do code review to suggest something that takes a handful more lines without getting dismissed?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370979`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.profiler
+- python312Packages.guppy3
+- python312Packages.guppy3.dist
+- python313Packages.guppy3
+- python313Packages.guppy3.dist

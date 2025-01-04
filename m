@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-client-cli: 1.21.1 -> 1.21.2
-Date: Sat, 04 Jan 2025 13:43:51 +0000
-Message-ID: <370092.c2571308874@nixpkgs.nixlore.dev>
-In-Reply-To: <370092@nixpkgs.nixlore.dev>
-References: <370092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/eval: fix maintainer requests
+Date: Sat, 04 Jan 2025 13:52:37 +0000
+Message-ID: <370456.c2571310926@nixpkgs.nixlore.dev>
+In-Reply-To: <370456@nixpkgs.nixlore.dev>
+References: <370456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370092#issuecomment-2571308874
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370456#issuecomment-2571310926
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> Or maybe not, seems like ofborg just requests reviews 1-by-1 and is OK with failing some of them?
+
+Created #370857 to do the 1-by-1 request.

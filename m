@@ -1,23 +1,35 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-language-server: fix cross compiling
-Date: Sat, 04 Jan 2025 23:35:39 +0000
-Message-ID: <370992.r2530803351@nixpkgs.nixlore.dev>
-In-Reply-To: <370992@nixpkgs.nixlore.dev>
-References: <370992@nixpkgs.nixlore.dev>
+Subject: Build failure: linuxPackages_testing.ena
+Date: Sat, 04 Jan 2025 23:38:49 +0000
+Message-ID: <371004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370992#pullrequestreview-2530803351
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371004
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Steps To Reproduce
 
-Tested cross riscv64 and native compilation on x86_64- and aarch64-linux, thanks for the fix!
+`nix build github:nixos/nixpkgs/master#linuxPackages_testing.ena`
 
-I'm not that knowledgeable with cross compilation, no objection about the changes.
+## Additional context
 
-Checking native compilation on darwin wouldn't hurt.
+upstream kernel api change: https://github.com/torvalds/linux/commit/61bf000
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+upstream module change: https://github.com/amzn/amzn-drivers/commit/33c628c 
+
+nixpkgs bump: https://github.com/NixOS/nixpkgs/pull/371003
+
+## Notify maintainers
+
+@sielicki / @arianvp 
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371004

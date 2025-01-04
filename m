@@ -1,15 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron_31-bin: mark as insecure because it's EOL, electron-source.electron_31: remove as it's EOL
-Date: Sat, 04 Jan 2025 03:06:22 +0000
-Message-ID: <370758.c2570024670@nixpkgs.nixlore.dev>
-In-Reply-To: <370758@nixpkgs.nixlore.dev>
-References: <370758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove obsolete aligned allocation workarounds
+Date: Sat, 04 Jan 2025 03:06:28 +0000
+Message-ID: <370749.c2570024697@nixpkgs.nixlore.dev>
+In-Reply-To: <370749@nixpkgs.nixlore.dev>
+References: <370749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370758#issuecomment-2570024670
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370749#issuecomment-2570024697
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implemented option 2 for `heroic` in #370785.
+LGTM overall, are you still searching for more occurrences or anything before marking it ready?

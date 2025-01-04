@@ -1,19 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: 2.6.1 -> 3.0.0
-Date: Sat, 04 Jan 2025 11:08:42 +0000
-Message-ID: <370596.r2530722059@nixpkgs.nixlore.dev>
-In-Reply-To: <370596@nixpkgs.nixlore.dev>
-References: <370596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wiiuse: 0.15.5 -> 0.15.6
+Date: Sat, 04 Jan 2025 11:08:46 +0000
+Message-ID: <370819.c2571256379@nixpkgs.nixlore.dev>
+In-Reply-To: <370819@nixpkgs.nixlore.dev>
+References: <370819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370596#pullrequestreview-2530722059
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370819#issuecomment-2571256379
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 370819`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- superTuxKart
+- wiiuse
+- wiiuse.dev
+- wiiuse.doc
+- wiiuse.lib

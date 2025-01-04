@@ -1,38 +1,47 @@
-From: "Emily" <vcs@emily.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "inetutils: fix build on x86_64-darwin"
-Date: Sat, 04 Jan 2025 22:54:07 +0000
-Message-ID: <370999.patch.31b249af51eb@nixpkgs.nixlore.dev>
-In-Reply-To: <370999@nixpkgs.nixlore.dev>
-References: <370999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pandas-stubs: 2.2.2.240909 -> 2.2.3.241126
+Date: Sat, 04 Jan 2025 22:54:10 +0000
+Message-ID: <371000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370999/commits/31b249af51eb2a4f37e7e993e177334001c9d78e
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371000
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should no longer be necessary, per the comment.
+Diff: https://github.com/pandas-dev/pandas-stubs/compare/refs/tags/v2.2.2.240909...v2.2.3.241126
 
-This reverts commit 2feff8a9bf1e688ea70c1df724c9b4235b891ee0.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/in/inetutils/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/in/inetutils/package.nix b/pkgs/by-name/in/inetutils/package.nix
-index 53c8a2de9bc4..ddd96ffb3042 100644
---- a/pkgs/by-name/in/inetutils/package.nix
-+++ b/pkgs/by-name/in/inetutils/package.nix
-@@ -39,12 +39,6 @@ stdenv.mkDerivation rec {
-     libxcrypt
-   ];
- 
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    # This is a temporary workaround for missing headers in the 10.12 SDK to avoid a mass rebuild.
--    # A commit to revert this change will be included in the fix PR targeting staging.
--    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
--  };
--
-   # Don't use help2man if cross-compiling
-   # https://lists.gnu.org/archive/html/bug-sed/2017-01/msg00001.html
-   # https://git.congatec.com/yocto/meta-openembedded/blob/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3/meta-networking/recipes-connectivity/inetutils/inetutils_1.9.1.bb#L44
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371000
+base-commit: 06c2510b99e3afab48a4e1fd5a41b41b9b45ecd4

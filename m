@@ -1,15 +1,17 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] houdini: make houdini run again
-Date: Sat, 04 Jan 2025 01:39:12 +0000
-Message-ID: <370461.c2569992986@nixpkgs.nixlore.dev>
-In-Reply-To: <370461@nixpkgs.nixlore.dev>
-References: <370461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightburn: 1.6.04 -> 1.7.04
+Date: Sat, 04 Jan 2025 01:40:49 +0000
+Message-ID: <370314.c2569993491@nixpkgs.nixlore.dev>
+In-Reply-To: <370314@nixpkgs.nixlore.dev>
+References: <370314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370461#issuecomment-2569992986
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370314#issuecomment-2569993491
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how to add `versionCheckHook` to `buildFHSEnv`, can you give a rough example?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5042

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support: add new hooks
-Date: Sat, 04 Jan 2025 15:09:20 +0000
-Message-ID: <370869.c2571329617@nixpkgs.nixlore.dev>
-In-Reply-To: <370869@nixpkgs.nixlore.dev>
-References: <370869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
+Date: Sat, 04 Jan 2025 15:11:19 +0000
+Message-ID: <370838.c2571330047@nixpkgs.nixlore.dev>
+In-Reply-To: <370838@nixpkgs.nixlore.dev>
+References: <370838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869#issuecomment-2571329617
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370838#issuecomment-2571330047
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> We also need to decide what to do for 24.11.
 
-https://discourse.nixos.org/t/request-for-comments-adding-two-new-hooks/58282/1
+I would backport the update as is.

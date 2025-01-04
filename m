@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueransim: init at 3.2.6-unstable-2024-08-27
-Date: Fri, 03 Jan 2025 20:33:26 +0000
-Message-ID: <360619.r2529677193@nixpkgs.nixlore.dev>
-In-Reply-To: <360619@nixpkgs.nixlore.dev>
-References: <360619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
+Date: Sat, 04 Jan 2025 00:16:48 +0000
+Message-ID: <360844.merged.1735949808@nixpkgs.nixlore.dev>
+In-Reply-To: <360844@nixpkgs.nixlore.dev>
+References: <360844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360619#pullrequestreview-2529677193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise LGTM
+Merged into master as 6decfbae3fa69e5f6d69ce9b2aed898d4b903140.

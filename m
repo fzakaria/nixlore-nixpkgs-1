@@ -1,27 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
-Date: Sat, 04 Jan 2025 09:44:06 +0000
-Message-ID: <370184.c2571012814@nixpkgs.nixlore.dev>
-In-Reply-To: <370184@nixpkgs.nixlore.dev>
-References: <370184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: 3.5.10 -> 3.5.11
+Date: Sat, 04 Jan 2025 09:49:07 +0000
+Message-ID: <370402.r2530593658@nixpkgs.nixlore.dev>
+In-Reply-To: <370402@nixpkgs.nixlore.dev>
+References: <370402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184#issuecomment-2571012814
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370402#pullrequestreview-2530593658
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The change looks good, I do not have a macOS system to test it, it would be nice if a Darwin user could do a quick smoke test.
 
-Command: `nixpkgs-review pr 370184`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- breakpointHook
-- breakpointHookCntr
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bleak-esphome: 1.1.1 -> 2.0.0
-Date: Sat, 04 Jan 2025 19:33:37 +0000
-Message-ID: <370947.c2571391635@nixpkgs.nixlore.dev>
-In-Reply-To: <370947@nixpkgs.nixlore.dev>
-References: <370947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.aioacaia: 0.1.12 -> 0.1.13
+Date: Sat, 04 Jan 2025 19:33:48 +0000
+Message-ID: <370948.c2571391689@nixpkgs.nixlore.dev>
+In-Reply-To: <370948@nixpkgs.nixlore.dev>
+References: <370948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370947#issuecomment-2571391635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370948#issuecomment-2571391689
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,63 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370947`
+Command: `nixpkgs-review pr 370948`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.esphome
-
-  :white_check_mark: 49 packages built:
+  :white_check_mark: 5 packages built:
 
 - home-assistant-component-tests.acaia
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.eq3btsmart
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.gardena_bluetooth
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.husqvarna_automower_ble
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.idasen_desk
-- home-assistant-component-tests.improv_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.iron_os
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.lamarzocco
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.leaone
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.melnor
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.motionblinds_ble
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.private_ble_device
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- python312Packages.bleak-esphome
-- python312Packages.bleak-esphome.dist
-- python313Packages.bleak-esphome
-- python313Packages.bleak-esphome.dist
+- python312Packages.aioacaia
+- python312Packages.aioacaia.dist
+- python313Packages.aioacaia
+- python313Packages.aioacaia.dist

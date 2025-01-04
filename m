@@ -1,47 +1,117 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua-language-server: fix cross compiling
-Date: Sat, 04 Jan 2025 21:57:41 +0000
-Message-ID: <370992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua-language-server: fix cross compiling
+Date: Sat, 04 Jan 2025 21:57:42 +0000
+Message-ID: <370992.patch.1c88edbc9ea3@nixpkgs.nixlore.dev>
+In-Reply-To: <370992@nixpkgs.nixlore.dev>
+References: <370992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370992/commits/1c88edbc9ea341f953006722f9b4e3744542c178
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Makes `pkgsCross.riscv64.lua-language-server` work on `aarch64-linux`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lu/lua-language-server/package.nix        | 52 +++++++++----------
+ 1 file changed, 25 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/370992
-base-commit: 1944a966101bd15e055bf2d04378b96d0ed9f2bf
+diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
+index c861eb855584..5a073a476bec 100644
+--- a/pkgs/by-name/lu/lua-language-server/package.nix
++++ b/pkgs/by-name/lu/lua-language-server/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  buildPackages,
+ 
+   # nativeBuildInputs
+   ninja,
+@@ -14,7 +15,9 @@
+   versionCheckHook,
+   nix-update-script,
+ }:
+-
++let
++  target = if stdenv.hostPlatform.isDarwin then "macos" else "linux";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lua-language-server";
+   version = "3.13.4";
+@@ -32,15 +35,16 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+   ];
+ 
+-  buildInputs =
+-    [
+-      fmt
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      rsync
+-    ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    rsync
++  ];
++
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++    buildPackages.fmt
++  ];
+ 
+-  env.NIX_LDFLAGS = "-lfmt";
++  env.NIX_LDFLAGS_FOR_BUILD = "-lfmt";
+ 
+   postPatch =
+     ''
+@@ -64,38 +68,32 @@ stdenv.mkDerivation (finalAttrs: {
+         --replace-fail "require 'tclient.tests.load-relative-library'" ""
+ 
+       pushd 3rd/luamake
++
++      sed -i compile/ninja/${target}.ninja \
++        -e '/c++/s,$cc,${buildPackages.stdenv.cc.targetPrefix}cc,' \
++        -e '/test.lua/s,= .*,= true,' \
++        -e '/ldl/s,$cc,${buildPackages.stdenv.cc.targetPrefix}cc,' \
++        -e 's/cc = .*/cc = ${buildPackages.stdenv.cc.targetPrefix}cc/g'
++      sed -i scripts/compiler/gcc.lua \
++        -e '/cxx_/s,$cc,${buildPackages.stdenv.cc.targetPrefix}cc,'
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin (
+-      # This package uses the program clang for C and C++ files. The language
+-      # is selected via the command line argument -std, but this do not work
+-      # in combination with the nixpkgs clang wrapper. Therefor we have to
+-      # find all c++ compiler statements and replace $cc (which expands to
+-      # clang) with clang++.
+-      ''
+-        sed -i compile/ninja/macos.ninja \
+-          -e '/c++/s,$cc,clang++,' \
+-          -e '/test.lua/s,= .*,= true,' \
+-          -e '/ldl/s,$cc,clang++,'
+-        sed -i scripts/compiler/gcc.lua \
+-          -e '/cxx_/s,$cc,clang++,'
+-      ''
+       # Avoid relying on ditto (impure)
+-      + ''
++      ''
+         substituteInPlace compile/ninja/macos.ninja \
+           --replace-fail "ditto" "rsync -a"
+ 
+         substituteInPlace scripts/writer.lua \
+           --replace-fail "ditto" "rsync -a"
+-      ''
+-    );
++      '');
+ 
+   ninjaFlags = [
+-    "-fcompile/ninja/${if stdenv.hostPlatform.isDarwin then "macos" else "linux"}.ninja"
++    "-fcompile/ninja/${target}.ninja"
+   ];
+ 
+   postBuild = ''
+     popd
+-    ./3rd/luamake/luamake rebuild
++    ./3rd/luamake/luamake rebuild -cc ${stdenv.cc.targetPrefix}cc
+   '';
+ 
+   installPhase = ''

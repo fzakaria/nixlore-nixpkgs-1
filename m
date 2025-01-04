@@ -1,15 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: immich
+Subject: Re: [PATCH 0/2] stl-thumb: init at 0.5.0
 Date: Sat, 04 Jan 2025 21:43:48 +0000
-Message-ID: <370622.closed.1736027028@nixpkgs.nixlore.dev>
-In-Reply-To: <370622@nixpkgs.nixlore.dev>
-References: <370622@nixpkgs.nixlore.dev>
+Message-ID: <370942.rc1903157243@nixpkgs.nixlore.dev>
+In-Reply-To: <370942.patch.257eef70a245@nixpkgs.nixlore.dev>
+References: <370942@nixpkgs.nixlore.dev> <370942.patch.257eef70a245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370622
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942#discussion_r1903157243
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/st/stl-thumb/package.nix b/pkgs/by-name/st/stl-thumb/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +}:
+> +pkgs.rustPlatform.buildRustPackage rec {
+> +  pname = "stl-thumb";
+> +  version = "0.5.0-6bc9057";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "unlimitedbacon";
+> +    repo = pname;
+
+```suggestion
+    repo = "stl-thumb";
+```
+Avoid interpolating `pname`.

@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep-tree: 0.23.1 -> 0.23.3
-Date: Sat, 04 Jan 2025 15:41:49 +0000
-Message-ID: <370808.merged.1736005309@nixpkgs.nixlore.dev>
-In-Reply-To: <370808@nixpkgs.nixlore.dev>
-References: <370808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.taichi: init at 1.7.3
+Date: Sat, 04 Jan 2025 15:42:08 +0000
+Message-ID: <370780.rc1903116689@nixpkgs.nixlore.dev>
+In-Reply-To: <370780.patch.f6d0682f2fdf@nixpkgs.nixlore.dev>
+References: <370780@nixpkgs.nixlore.dev> <370780.patch.f6d0682f2fdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370808
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370780#discussion_r1903116689
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3b8ab5897e39c6c16a8ad390e2de20362b1f0af.
+> diff --git a/pkgs/development/python-modules/taichi/default.nix b/pkgs/development/python-modules/taichi/default.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +  doCheck = true;
+> +  nativeCheckInputs = [ pytest ];
+> +
+> +  pythonImportsCheck = [
+> +    "taichi"
+> +  ];
+> +
+> +  meta = with lib; {
+
+remove with lib

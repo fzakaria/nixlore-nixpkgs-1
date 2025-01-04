@@ -1,18 +1,33 @@
-From: "CodeDoctorDE" <CodeDoctorDE@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] butterfly: 2.2.2 -> 2.2.3
-Date: Sat, 04 Jan 2025 20:58:34 +0000
-Message-ID: <367867.c2571409817@nixpkgs.nixlore.dev>
-In-Reply-To: <367867@nixpkgs.nixlore.dev>
-References: <367867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
+Date: Sat, 04 Jan 2025 21:41:35 +0000
+Message-ID: <367650.c2571418960@nixpkgs.nixlore.dev>
+In-Reply-To: <367650@nixpkgs.nixlore.dev>
+References: <367650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367867#issuecomment-2571409817
-X-GitHub-Login: CodeDoctorDE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#issuecomment-2571418960
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-I just wanted to say thank you for packaging my app.
-If I could make something that helps maintaining this, feel free to contact me.
-I would put this as install method on the website if its okay?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367650`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- notion-app
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- notion-app

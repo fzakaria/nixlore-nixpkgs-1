@@ -1,43 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python312Packages.keba-kecontact: 4.0.2 -> 4.2.1
-Date: Sat, 04 Jan 2025 00:27:30 +0000
-Message-ID: <370761.patch.dab6fb969070@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.wat: 0.3.0 -> 0.4.3
+Date: Sat, 04 Jan 2025 00:27:31 +0000
+Message-ID: <370761.patch.33510a9252e7@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/dab6fb969070751a3b9efabf3d87a5f208774f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/33510a9252e717586abb2abec73ee3888fed32b6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dannerph/keba-kecontact/compare/refs/tags/4.0.2...4.2.1
-
-Changelog: https://github.com/dannerph/keba-kecontact/releases/tag/4.2.1
 ---
- pkgs/development/python-modules/keba-kecontact/default.nix | 4 ++--
+ pkgs/development/python-modules/wat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keba-kecontact/default.nix b/pkgs/development/python-modules/keba-kecontact/default.nix
-index 7768da48715d..8f95da8d2bb2 100644
---- a/pkgs/development/python-modules/keba-kecontact/default.nix
-+++ b/pkgs/development/python-modules/keba-kecontact/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/wat/default.nix b/pkgs/development/python-modules/wat/default.nix
+index 4231336c31ce..243f4aab3044 100644
+--- a/pkgs/development/python-modules/wat/default.nix
++++ b/pkgs/development/python-modules/wat/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "keba-kecontact";
--  version = "4.0.2";
-+  version = "4.2.1";
+   pname = "wat";
+-  version = "0.3.0";
++  version = "0.4.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "dannerph";
-     repo = "keba-kecontact";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HzfoWijsrtDNElqyxWB7f07OTMIoS/fEjmdX59G+Hw0=";
-+    hash = "sha256-2XWZt9H+1m4TX0C3cjEIlkrXp6BSArUsbLi+VKGDqhE=";
+   src = fetchFromGitHub {
+     owner = "igrek51";
+     repo = "wat";
+     rev = version;
+-    hash = "sha256-WCMMj4KtfWOp6LsS4XHD/M/iepstVasHknEvEUTMMM8=";
++    hash = "sha256-AiCu62Kemlziv7whFmXwsumJSAFxLWPkwm4gFh1IGko=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ setuptools ];

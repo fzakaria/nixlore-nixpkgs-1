@@ -1,52 +1,21 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: drop myself (ma27) from maintainer list
-Date: Sat, 04 Jan 2025 12:51:09 +0000
-Message-ID: <370845.patch.d1e24caf355d@nixpkgs.nixlore.dev>
-In-Reply-To: <370845@nixpkgs.nixlore.dev>
-References: <370845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.papis-nvim: init at 2024-10-30
+Date: Sat, 04 Jan 2025 12:51:30 +0000
+Message-ID: <370745.c2571279654@nixpkgs.nixlore.dev>
+In-Reply-To: <370745@nixpkgs.nixlore.dev>
+References: <370745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370845/commits/d1e24caf355d0d875f5fe1db76959ec35e6aedaa
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370745#issuecomment-2571279654
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently learned about the way, individuals from the Gitea community
-(and company apparently) treat the Forgejo people. Personally, I think
-this is entirely inappropriate. I hereby retract my maintainership
-since I don't want to support this project with packaging work any
-longer.
+> Is there an issue for fixing the script?
 
-Luckily, there's a viable alternative available.
+Not that I am aware of (which means there probably isn't, as I'm the one who added this feature to the vim plugins updater), there is only a todo comment
 
-[1] https://codeberg.org/forgejo/discussions/issues/251
----
- nixos/tests/gitea.nix             | 1 -
- pkgs/by-name/gi/gitea/package.nix | 1 -
- 2 files changed, 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/a8f36e39dcd9ac6f76c9ca5a9856401fd322d464/pkgs/by-name/lu/luarocks-packages-updater/updater.py#L148-L152
 
-diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-index 255ff3485e5a..eb16c4742993 100644
---- a/nixos/tests/gitea.nix
-+++ b/nixos/tests/gitea.nix
-@@ -36,7 +36,6 @@ let
-       meta.maintainers = with maintainers; [
-         aanderse
-         kolaente
--        ma27
-       ];
- 
-       nodes = {
-diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index fe7e7d28f413..ba555085083f 100644
---- a/pkgs/by-name/gi/gitea/package.nix
-+++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -112,7 +112,6 @@ buildGoModule rec {
-     homepage = "https://about.gitea.com";
-     license = licenses.mit;
-     maintainers = with maintainers; [
--      ma27
-       techknowlogick
-       SuperSandro2000
-     ];
+But before trying to fix the script, I recently completed a rewrite of pluginupdate.py - https://github.com/PerchunPak/nixpkgs-updaters-library/, so perhaps it is enough to just wait a bit longer until I catch some bugs and implement lua updater using my library.

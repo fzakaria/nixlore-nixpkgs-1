@@ -1,38 +1,15 @@
-From: "Patrick" <patrick@failmail.dev>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xarcan: add mesa to buildInputs
-Date: Sat, 04 Jan 2025 16:52:58 +0000
-Message-ID: <370901.patch.01415995170a@nixpkgs.nixlore.dev>
-In-Reply-To: <370901@nixpkgs.nixlore.dev>
-References: <370901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-firewall-tool: fix cross-compilation
+Date: Sat, 04 Jan 2025 16:53:57 +0000
+Message-ID: <370712.merged.1736009637@nixpkgs.nixlore.dev>
+In-Reply-To: <370712@nixpkgs.nixlore.dev>
+References: <370712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370901/commits/01415995170ae9b8ba3d3a23307c05cc5d5e25ae
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370712
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xarcan/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
-index f75a86e6707f..cabe1dffadae 100644
---- a/pkgs/by-name/xa/xarcan/package.nix
-+++ b/pkgs/by-name/xa/xarcan/package.nix
-@@ -21,6 +21,7 @@
-   libxkbfile,
-   libxshmfence,
-   libgbm,
-+  mesa,
-   meson,
-   nettle,
-   ninja,
-@@ -75,6 +76,7 @@ stdenv.mkDerivation (finalPackages: {
-     libxkbfile
-     libxshmfence
-     libgbm
-+    mesa
-     nettle
-     openssl
-     pixman
+Merged into master as aff0a22159959cc5e61e6f1ae2d7d2d21332f37b.

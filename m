@@ -1,25 +1,24 @@
-From: "permahorse" <permahorse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] houdini: make houdini run again
-Date: Sat, 04 Jan 2025 13:13:47 +0000
-Message-ID: <370461.rc1903097558@nixpkgs.nixlore.dev>
-In-Reply-To: <370461.patch.d5ab5f922e9a@nixpkgs.nixlore.dev>
-References: <370461@nixpkgs.nixlore.dev> <370461.patch.d5ab5f922e9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: use passthru instead of // to expose rev and friends; fetchgit: support adding extra passthru values
+Date: Sat, 04 Jan 2025 13:21:20 +0000
+Message-ID: <370432.c2571286825@nixpkgs.nixlore.dev>
+In-Reply-To: <370432@nixpkgs.nixlore.dev>
+References: <370432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370461#discussion_r1903097558
-X-GitHub-Login: permahorse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370432#issuecomment-2571286825
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/houdini/package.nix b/pkgs/by-name/ho/houdini/package.nix
-> @@ -76,7 +77,8 @@ buildFHSEnv rec {
->        "houdini/sbin/sesinetd"
->      ];
->    in ''
-> -    WRAPPER=$out/bin/houdini
-> +    WRAPPER=$(readlink -f $out/bin/houdini)
+> One property I'd like for this PR to achieve is for `src.passthru` to be the same for both `forceFetchGit=false;` and `forceFetchGit=true;`
 
-this feels a bit cheaty on the first glance... 
-we don't want to change `pname` to something like `houdini-wrapper` , similar to how it was before with the name-version ?
-or maybe we can move the `$out/bin/houdini` into more appropriately named `$out/wrapper/houdini` ?
+We could do that, though I'm not 100% it's for the best. `passthru` is only used here to expose variables through `drv.*` and not through `drv.passthru.*`.
+
+---
+
+What's interesting too is the fact that we *could* use `.overrideAttrs { rev = "new-rev"; }` on `fetchgit`-based stuff and it would work, since `rev` is only used as a bash variable.
+However, if we also passed `passthru.rev` it would still allow the above behaviour, but when getting `.rev` of the derivation, it would get the `passthru.rev` value, which is still the old value.
+
+(I'm not sure if you'd ever want to `.overrideAttrs` the rev value since there's a better `.override` interface, but still good to keep in mind)

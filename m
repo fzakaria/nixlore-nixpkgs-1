@@ -1,19 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ast-grep: rename command sg to ast-grep
-Date: Sat, 04 Jan 2025 11:10:48 +0000
-Message-ID: <369666.r2530722302@nixpkgs.nixlore.dev>
-In-Reply-To: <369666@nixpkgs.nixlore.dev>
-References: <369666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.70 -> 0.2.71
+Date: Sat, 04 Jan 2025 11:49:13 +0000
+Message-ID: <369989.c2571264834@nixpkgs.nixlore.dev>
+In-Reply-To: <369989@nixpkgs.nixlore.dev>
+References: <369989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369666#pullrequestreview-2530722302
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369989#issuecomment-2571264834
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 369989`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- act

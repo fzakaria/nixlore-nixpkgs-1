@@ -1,19 +1,62 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piston-cli: 1.4.3 -> 1.5.0
-Date: Sat, 04 Jan 2025 17:03:58 +0000
-Message-ID: <370707.c2571356745@nixpkgs.nixlore.dev>
-In-Reply-To: <370707@nixpkgs.nixlore.dev>
-References: <370707@nixpkgs.nixlore.dev>
+Subject: Build failure: ax25-apps
+Date: Sat, 04 Jan 2025 17:04:07 +0000
+Message-ID: <370906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370707#issuecomment-2571356745
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370906
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the conclusion here is that I suck at packaging Python apps.
+## Steps To Reproduce
 
-Everyone here sucked at it in some point.
+Steps to reproduce the behavior:
 
-Nix is much more strict and rigorous in the details. All other methods are much more flexible and this makes stuff a little harder. It happens. I am using Nix and contributing to nixpkgs for about 4 years and I still often discover new cool things!
+1. build ax25-apps
+
+## Build log
+
+Build Log
+```
+gcc -DHAVE_CONFIG_H -I. -I..  -DAX25_SYSCONFDIR=\""/etc/ax25"\" -DAX25_LOCALSTATEDIR=\""/var/lib/ax25"\"   -g -O2 -Wall -c -o routing.o routing.c
+routing.c: In function 'route_add':
+routing.c:83:13: error: implicit declaration of function 'malloc' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+   83 |             malloc(sizeof(struct route_table_entry));
+      |             ^~~~~~
+routing.c:17:1: note: include '<stdlib.h>' or provide a declaration of 'malloc'
+   16 | #include "ax25ipd.h"
+  +++ |+#include <stdlib.h>
+```
+## Additional context
+
+Might be another gcc 14 one
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.7, NixOS, 25.05 (Warbler), 25.05beta732261.6df24922a140`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+## Notify maintainers
+
+@sarcasticadmin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370906

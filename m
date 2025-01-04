@@ -1,15 +1,17 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "kivikakk" <kivikakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlboiler: 4.17.1 -> 4.18.0
-Date: Sat, 04 Jan 2025 09:43:10 +0000
-Message-ID: <370788.c2571008977@nixpkgs.nixlore.dev>
-In-Reply-To: <370788@nixpkgs.nixlore.dev>
-References: <370788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.32.0 -> 0.33.0
+Date: Sat, 04 Jan 2025 09:47:46 +0000
+Message-ID: <370803.r2530591127@nixpkgs.nixlore.dev>
+In-Reply-To: <370803@nixpkgs.nixlore.dev>
+References: <370803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370788#issuecomment-2571008977
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370803#pullrequestreview-2530591127
+X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: kivikakk <kivikakk@users.noreply.github.com>

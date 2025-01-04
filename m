@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] dtbloader: init at 1.2.2
-Date: Sat, 04 Jan 2025 22:46:21 +0000
-Message-ID: <370624.merged.1736030781@nixpkgs.nixlore.dev>
-In-Reply-To: <370624@nixpkgs.nixlore.dev>
-References: <370624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-crfsuite: 0.9.10 -> 0.9.11
+Date: Sat, 04 Jan 2025 22:48:21 +0000
+Message-ID: <370982.merged.1736030901@nixpkgs.nixlore.dev>
+In-Reply-To: <370982@nixpkgs.nixlore.dev>
+References: <370982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370624
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370982
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0196543012b02f50f4f76a00e7b105254b718ff3.
+Merged into master as 4c63f56e6db82f25fda3552f3769a423d5fef070.

@@ -1,39 +1,49 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frigate: Also listen on port 5000
-Date: Sat, 04 Jan 2025 17:34:44 +0000
-Message-ID: <370762.c2571363698@nixpkgs.nixlore.dev>
-In-Reply-To: <370762@nixpkgs.nixlore.dev>
-References: <370762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1294 -> 3.0.1295
+Date: Sat, 04 Jan 2025 17:34:54 +0000
+Message-ID: <370917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370762#issuecomment-2571363698
-X-GitHub-Login: VTimofeenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370917
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The really weird part is that you get a 403 Forbidden and not a 401 Authorization Required, which I'm not even sure is coming from frigate...
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1294...3.0.1295
 
-Right on the money. I had a `deny` nginx directive that lived in my frigate config before built-in auth was a thing. I needed to prepend `allow 127.0.0.1` and it works now.
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1295/CHANGELOG.md
 
-Working config.
+## Things done
 
-```
-{ lib, ... }:
-let
-  srvName = "frigate";
-in
-{
-  # Allow access from self
-  services.nginx.virtualHosts.${lib.homelab.getServiceFqdn srvName}.extraConfig =
-    "allow 127.0.0.1;";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  disabledModules = [
-    "services/video/frigate.nix"
-  ];
+---
 
-  imports = [
-    ./frigate-370762.nix # Full code of the module from the PR
-  ];
-}
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370917
+base-commit: 899a023ca4f045e1b76ca8598c91b0fe94fc36b6

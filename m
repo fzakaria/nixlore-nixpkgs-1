@@ -1,40 +1,53 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.80.3 -> 1.81
-Date: Sat, 04 Jan 2025 23:40:29 +0000
-Message-ID: <371005.patch.55b977f4832b@nixpkgs.nixlore.dev>
-In-Reply-To: <371005@nixpkgs.nixlore.dev>
-References: <371005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.service-identity: 24.1.0 -> 24.2.0
+Date: Sat, 04 Jan 2025 23:41:43 +0000
+Message-ID: <370959.c2571441088@nixpkgs.nixlore.dev>
+In-Reply-To: <370959@nixpkgs.nixlore.dev>
+References: <370959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371005/commits/55b977f4832ba7354ab66060f4c6e9f07d9be3a2
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370959#issuecomment-2571441088
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.81
-Diff: https://github.com/LostRuins/koboldcpp/compare/v1.80.3...v1.81
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This one is required for pyopenssl to work e.g. in twisted/buildbot
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 46a36948f254..ea222830aa45 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -40,13 +40,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.80.3";
-+  version = "1.81";
+I don't understand?
+___
+
+Is this what you want?
+
+```diff
+diff --git a/pkgs/development/tools/continuous-integration/buildbot/default.nix b/pkgs/development/tools/continuous-integration/buildbot/default.nix
+index 6a5da56092d8..fc0ab09fd0a4 100644
+--- a/pkgs/development/tools/continuous-integration/buildbot/default.nix
++++ b/pkgs/development/tools/continuous-integration/buildbot/default.nix
+@@ -3,10 +3,25 @@
+   newScope,
+   python3,
+   recurseIntoAttrs,
++  fetchFromGitHub,
+ }:
+ # Take packages from self first, then python.pkgs (and secondarily pkgs)
+ lib.makeScope (self: newScope (self.python.pkgs // self)) (self: {
+-  python = python3;
++  python = python3.override {
++    self = self.python;
++    packageOverrides = self: super: {
++      service-identity = super.service-identity.overridePythonAttrs (oldAttrs: {
++        version = "24.2.0";
++        src = fetchFromGitHub {
++          owner = "pyca";
++          repo = "service-identity";
++          tag = "24.2.0";
++          hash = "sha256-onxCUWqGVeenLqB5lpUpj3jjxTM61ogXCQOGnDnClT4=";
++        };
++        checkInputs = [ super.pyopenssl ];
++      });
++    };
++  };
  
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uxqn4t2dDaVSkVilJOflNbG2Q3fH3Yid8qdEaDGfIcw=";
-+    hash = "sha256-VRT/8rlLI3J/w8hPJ+g7UYSczbRwemz6R8bO+HLAiMM=";
-   };
- 
-   enableParallelBuilding = true;
+   buildbot-pkg = self.callPackage ./pkg.nix { };
+```

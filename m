@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "srd424" <srd424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nchat: enable whatsapp module
-Date: Sat, 04 Jan 2025 18:50:29 +0000
-Message-ID: <370927.rc1903138773@nixpkgs.nixlore.dev>
-In-Reply-To: <370927.patch.9308a1c1deb0@nixpkgs.nixlore.dev>
-References: <370927@nixpkgs.nixlore.dev> <370927.patch.9308a1c1deb0@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 18:52:33 +0000
+Message-ID: <370927.rc1903138873@nixpkgs.nixlore.dev>
+In-Reply-To: <370927.rc1903138773@nixpkgs.nixlore.dev>
+References: <370927@nixpkgs.nixlore.dev> <370927.rc1903138773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370927#discussion_r1903138773
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370927#discussion_r1903138873
+X-GitHub-Login: srd424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace lib/wmchat/CMakeLists.txt \
 > +      --replace-fail "add_dependencies(wmchat ref-cgowm)" "#add_dependencies(wmchat ref-cgowm)"
 
-What about using a patch instead of substitutes? It's easier to maintain in this case.
+Yeah, I wasn't sure what was preferred, and tbh I'm sufficiently nix-inexperienced that I was c&p from places. I can definitely have a go at reworking it, but can't promise a timescale :(

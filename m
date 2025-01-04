@@ -1,17 +1,23 @@
-From: "boralg" <boralg@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repomix: 0.2.6 -> 0.2.15
-Date: Sat, 04 Jan 2025 18:28:34 +0000
-Message-ID: <370867.r2530776647@nixpkgs.nixlore.dev>
-In-Reply-To: <370867@nixpkgs.nixlore.dev>
-References: <370867@nixpkgs.nixlore.dev>
+Subject: Package request: Omnissa Horizon Client
+Date: Sat, 04 Jan 2025 18:29:18 +0000
+Message-ID: <370931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370867#pullrequestreview-2530776647
-X-GitHub-Login: boralg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370931
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`VMware Horizon` is now `Omnissa Horizon`.
 
-Reviewed-by: boralg <boralg@users.noreply.github.com>
+Please add `Omnissa Horizon Client 2412` :
+https://customerconnect.omnissa.com/downloads/info/slug/desktop_end_user_computing/omnissa_horizon_clients/8
+
+**Currently we only have the old VMware Horizon Clients:**
+- `Version: 2312.1` => https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/applications/networking/remote/vmware-horizon-client/
+- `Version: 2406` => https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/networking/remote/vmware-horizon-client/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/370931

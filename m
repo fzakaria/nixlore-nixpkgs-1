@@ -1,40 +1,64 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] home-assistant: support jvc_projector component
-Date: Sat, 04 Jan 2025 00:28:05 +0000
-Message-ID: <370761.patch.c9589e4a754a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] virtualbox: fix X11 shared clipboard
+Date: Sat, 04 Jan 2025 00:28:06 +0000
+Message-ID: <370761.patch.d584a8bb0d54@nixpkgs.nixlore.dev>
 In-Reply-To: <370761@nixpkgs.nixlore.dev>
 References: <370761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/c9589e4a754adba70906779f1685ccce613ac2d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370761/commits/d584a8bb0d54fa041654481bd264ac934b4b5e49
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Since the update to version 7.1.4,
+clipboard sharing is broken if the host runs in X11.
+The exact preconditions to trigger the bug are still unclear to me:
+It can reliably be reproduced if the host
+runs within a plasma5 desktop environemnt,
+while the bug does not occur in an Xfce environment.
+The guest OS doesn't seem to matter
+(tested with Windows 11 and NixOS).
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 11305c417806..74b572451d7a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2740,7 +2740,8 @@
-       ];
-     "jvc_projector" =
-       ps: with ps; [
--      ]; # missing inputs: pyjvcprojector
-+        pyjvcprojector
-+      ];
-     "kaiterra" =
-       ps: with ps; [
-       ]; # missing inputs: kaiterra-async-client
-@@ -6802,6 +6803,7 @@
-     "jewish_calendar"
-     "juicenet"
-     "justnimbus"
-+    "jvc_projector"
-     "kaleidescape"
-     "keenetic_ndms2"
-     "kegtron"
+Corresponding log messages (virtualbox machine log) are:
+
+> Shared Clipboard: Initializing X11 clipboard (regular mode)
+> Shared Clipboard: libxFixes.so.* not found!
+> Shared Clipboard: Failed to load the XFIXES extension
+> Shared Clipboard: Initialisation failed: VERR_NOT_SUPPORTED
+> Shared Clipboard: X11 event thread reported an error while starting
+
+The underlying problem here is that virtualbox
+dlopens `libXfixes.so.*` which is not in the RPATH:
+https://github.com/mirror/vbox/blob/74117a1cb257c00e2a92cf522e8e930bd1c4d64b/src/VBox/GuestHost/SharedClipboard/clipboard-x11.cpp#L961
+
+To fix the issue, the commit at hand does what has already been
+done for other libraries (like `libpulse` or `libasound`):
+The full path to the library is patched into the dlopen call.
+---
+ pkgs/applications/virtualization/virtualbox/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index e734319a7a19..be348027945a 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -14,6 +14,7 @@
+   xorgproto,
+   libXext,
+   libXcursor,
++  libXfixes,
+   libXmu,
+   libIDL,
+   SDL2,
+@@ -204,6 +205,9 @@ stdenv.mkDerivation (finalAttrs: {
+     grep 'libdbus-1\.so\.3'     src include -rI --files-with-match | xargs sed -i -e '
+       s@"libdbus-1\.so\.3"@"${dbus.lib}/lib/libdbus-1.so.3"@g'
+ 
++    grep 'libXfixes\.so\.3'     src include -rI --files-with-match | xargs sed -i -e '
++      s@"libXfixes\.so\.3"@"${libXfixes.out}/lib/libXfixes.so.3"@g'
++
+     grep 'libasound\.so\.2'     src include -rI --files-with-match | xargs sed -i -e '
+       s@"libasound\.so\.2"@"${alsa-lib.out}/lib/libasound.so.2"@g'
+ 

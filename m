@@ -1,43 +1,49 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mdx: disable test for darwin sandbox
-Date: Sat, 04 Jan 2025 21:40:03 +0000
-Message-ID: <370976.patch.eb983b06834a@nixpkgs.nixlore.dev>
-In-Reply-To: <370976@nixpkgs.nixlore.dev>
-References: <370976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.lacuscore: 1.12.6 -> 1.12.7
+Date: Sat, 04 Jan 2025 21:40:21 +0000
+Message-ID: <370977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370976/commits/eb983b06834a3835469278ca2eab7bd78b3cd524
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370977
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice(0) returns EPERM in the darwin sandbox. Remove the call to
-`Unix.nice` on darwin to just return 0
----
- pkgs/development/ocaml-modules/mdx/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Diff: https://github.com/ail-project/LacusCore/compare/refs/tags/v1.12.6...v1.12.7
 
-diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
-index aa9f43a7e4aa..2fbc33e6cde2 100644
---- a/pkgs/development/ocaml-modules/mdx/default.nix
-+++ b/pkgs/development/ocaml-modules/mdx/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, buildDunePackage, ocaml, findlib
-+{ stdenv, lib, fetchurl, buildDunePackage, ocaml, findlib
- , alcotest
- , astring, cppo, fmt, logs, ocaml-version, camlp-streams, lwt, re, csexp
- , gitUpdater
-@@ -15,6 +15,12 @@ buildDunePackage rec {
-     hash = "sha256-wtpY19UYLxXARvsyC7AsFmAtLufLmfNJ4/SEHCY2UCk=";
-   };
- 
-+  # nice fails in darwin sandbox with EPERM
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace test/bin/mdx-test/expect/os_type/test-case.md \
-+      --replace-fail Unix.nice ""
-+  '';
-+
-   nativeBuildInputs = [ cppo ];
-   propagatedBuildInputs = [
-     astring fmt logs csexp ocaml-version camlp-streams re findlib
+Changelog: https://github.com/ail-project/LacusCore/releases/tag/v1.12.7
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/370977
+base-commit: 3667e0b7e47a2fad4d802c76440bc01b6bc78ab7

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.google-api-core: 2.20.0 -> 2.24.0
-Date: Sat, 04 Jan 2025 22:27:00 +0000
-Message-ID: <370975.r2530798358@nixpkgs.nixlore.dev>
-In-Reply-To: <370975@nixpkgs.nixlore.dev>
-References: <370975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stl-thumb: init at 0.5.0
+Date: Sat, 04 Jan 2025 22:28:21 +0000
+Message-ID: <370942.c2571427692@nixpkgs.nixlore.dev>
+In-Reply-To: <370942@nixpkgs.nixlore.dev>
+References: <370942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370975#pullrequestreview-2530798358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370942#issuecomment-2571427692
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`async_rest` is missing from `optional-dependencies`.
+There's... really no need. Just force-push this one. It's best if we don't lose the review history.

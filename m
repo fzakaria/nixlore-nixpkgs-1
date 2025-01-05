@@ -1,71 +1,99 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "elratt0r" <elratt0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: prefix nixpkgs-specific env var with NIXPKGS_
-Date: Sun, 05 Jan 2025 20:32:22 +0000
-Message-ID: <371244.patch.8dbad80e6b73@nixpkgs.nixlore.dev>
-In-Reply-To: <371244@nixpkgs.nixlore.dev>
-References: <371244@nixpkgs.nixlore.dev>
+Subject: Cockpit parameter services.cockpit.port is not honored anymore
+Date: Sun, 05 Jan 2025 20:32:38 +0000
+Message-ID: <371245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371244/commits/8dbad80e6b73bde72cdd9c096b327946bf02f97f
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371245
+X-GitHub-Login: elratt0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought HOMEPAGE_CACHE_DIR was an upstream env var, and it confused me
-a lot. Let's prefix it with NIXPKGS_ to make it clear that it's nixpkgs
-specific.
----
- nixos/modules/services/misc/homepage-dashboard.nix         | 2 +-
- pkgs/servers/homepage-dashboard/default.nix                | 4 ++--
- pkgs/servers/homepage-dashboard/prerender_cache_path.patch | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+## Describe the bug
 
-diff --git a/nixos/modules/services/misc/homepage-dashboard.nix b/nixos/modules/services/misc/homepage-dashboard.nix
-index 612a88ed48b5..a4e5b8d2fc8c 100644
---- a/nixos/modules/services/misc/homepage-dashboard.nix
-+++ b/nixos/modules/services/misc/homepage-dashboard.nix
-@@ -240,7 +240,7 @@ in
- 
-         environment = {
-           HOMEPAGE_CONFIG_DIR = configDir;
--          HOMEPAGE_CACHE_DIR = "/var/cache/homepage-dashboard";
-+          NIXPKGS_HOMEPAGE_CACHE_DIR = "/var/cache/homepage-dashboard";
-           PORT = toString cfg.listenPort;
-           LOG_TARGETS = lib.mkIf managedConfig "stdout";
-         };
-diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-index 00308fa2d8c4..3b636a9d8d9d 100644
---- a/pkgs/servers/homepage-dashboard/default.nix
-+++ b/pkgs/servers/homepage-dashboard/default.nix
-@@ -76,7 +76,7 @@ buildNpmPackage rec {
-     # write its prerender cache.
-     #
-     # This patch ensures that the cache implementation respects the env
--    # variable `HOMEPAGE_CACHE_DIR`, which is set by default in the
-+    # variable `NIXPKGS_HOMEPAGE_CACHE_DIR`, which is set by default in the
-     # wrapper below.
-     pushd $out
-     git apply ${./prerender_cache_path.patch}
-@@ -85,7 +85,7 @@ buildNpmPackage rec {
-     makeWrapper $out/share/homepage/server.js $out/bin/homepage \
-       --set-default PORT 3000 \
-       --set-default HOMEPAGE_CONFIG_DIR /var/lib/homepage-dashboard \
--      --set-default HOMEPAGE_CACHE_DIR /var/cache/homepage-dashboard
-+      --set-default NIXPKGS_HOMEPAGE_CACHE_DIR /var/cache/homepage-dashboard
- 
-     ${if enableLocalIcons then installLocalIcons else ""}
- 
-diff --git a/pkgs/servers/homepage-dashboard/prerender_cache_path.patch b/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
-index 05746b5601c4..1d8c3b34384a 100644
---- a/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
-+++ b/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
-@@ -12,7 +12,7 @@ index b1b74d8..a46c80b 100644
-          this.fs = ctx.fs;
-          this.flushToDisk = ctx.flushToDisk;
- -        this.serverDistDir = ctx.serverDistDir;
--+        this.serverDistDir = path.join(process.env.HOMEPAGE_CACHE_DIR, "homepage");
-++        this.serverDistDir = path.join(process.env.NIXPKGS_HOMEPAGE_CACHE_DIR, "homepage");
-          this.appDir = !!ctx._appDir;
-          if (ctx.maxMemoryCacheSize) {
-              this.memoryCache = new _lruCache.default({
+When setting a port with [services.cockpit.port](https://search.nixos.org/options?channel=24.11&show=services.cockpit.port&from=0&size=50&sort=relevance&type=packages&query=cockpit), the port stays on the default tcp/9090.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Enable cockpit package and set a different port
+```
+{ pkgs, ... }:
+{
+  environment.systemPackages = with pkgs; [
+    cockpit
+  ];
+  services.cockpit = {
+    enable = true;
+    port = 80;
+  };
+}
+```
+2. switch to config
+
+3. Observe "Listen" in systemd status
+```
+[root@nixos:~]# systemctl status cockpit.socket
+● cockpit.socket - Cockpit Web Service Socket
+     Loaded: loaded (/etc/systemd/system/cockpit.socket; enabled; preset: ignored)
+    Drop-In: /nix/store/zagkwj3h5aa5795qi46xjx64bkmwgqd1-system-units/cockpit.socket.d
+             └─overrides.conf
+     Active: active (listening) since Sun 2025-01-05 21:03:14 CET; 26min ago
+ Invocation: 55263513ec454452b811c5d9ace07735
+   Triggers: ● cockpit.service
+       Docs: man:cockpit-ws(8)
+     Listen: [::]:9090 (Stream)
+         IP: 0B in, 0B out
+         IO: 0B read, 0B written
+      Tasks: 0 (limit: 9425)
+     Memory: 8K (peak: 1.8M)
+        CPU: 33ms
+     CGroup: /system.slice/cockpit.socket
+```
+## Expected behavior
+
+Cockpit socket should listen on the port assigned in the configuration.
+
+## Additional context
+
+Changes in PR [369266](https://github.com/NixOS/nixpkgs/pull/369266) removed some generators, see also [here](https://github.com/NixOS/nixpkgs/pull/369266#discussion_r1903323103) in detail.
+
+Workaround:
+```
+  systemd.sockets."cockpit" = {
+    socketConfig = {
+      ListenStream = 80;
+    };
+  };
+```
+Does not overwrite the listen on 9090 but at least adds another extra listening socket.
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.8, NixOS, 24.11 (Vicuna), 24.11.712431.cbd8ec4de446`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+## Notify maintainers
+
+@lucasew
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371245

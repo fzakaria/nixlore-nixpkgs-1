@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Frida-tools update + frida-python update
-Date: Sun, 05 Jan 2025 12:56:04 +0000
-Message-ID: <362462.c2571617527@nixpkgs.nixlore.dev>
-In-Reply-To: <362462@nixpkgs.nixlore.dev>
-References: <362462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: fix for Lean >= 4.16.0
+Date: Sun, 05 Jan 2025 15:53:04 +0000
+Message-ID: <362062.c2571670359@nixpkgs.nixlore.dev>
+In-Reply-To: <362062@nixpkgs.nixlore.dev>
+References: <362062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362462#issuecomment-2571617527
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362062#issuecomment-2571670359
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther thanks for your help getting this merged, and reviewing all the oversights I made! Highly appreciated :)
+The strategy makes sense, and I tested with v4.15.0 and v4.16.0-rc1.

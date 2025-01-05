@@ -1,60 +1,133 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] uim: switch to finalAttrs pattern
-Date: Sun, 05 Jan 2025 14:15:05 +0000
-Message-ID: <371141.patch.7746c557e021@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] uim: 1.8.9 -> 1.8.9-unstable-2024-12-09
+Date: Sun, 05 Jan 2025 14:15:06 +0000
+Message-ID: <371141.patch.d391ef6798fd@nixpkgs.nixlore.dev>
 In-Reply-To: <371141@nixpkgs.nixlore.dev>
 References: <371141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371141/commits/7746c557e021f62a5a2534a5898697b2562a6a40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371141/commits/d391ef6798fd4383ef22602a33df4c0b4efd1b92
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Emily <vcs@emily.moe>
 ---
- pkgs/tools/inputmethods/uim/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/tools/inputmethods/uim/data-hook.patch | 70 +++++++++++----------
+ pkgs/tools/inputmethods/uim/default.nix     | 10 +--
+ 2 files changed, 42 insertions(+), 38 deletions(-)
 
+diff --git a/pkgs/tools/inputmethods/uim/data-hook.patch b/pkgs/tools/inputmethods/uim/data-hook.patch
+index be80962527ba..9ae83b4f291b 100644
+--- a/pkgs/tools/inputmethods/uim/data-hook.patch
++++ b/pkgs/tools/inputmethods/uim/data-hook.patch
+@@ -1,38 +1,40 @@
+---- a/gtk2/immodule/Makefile.in	2015-11-24 16:21:08.967087208 +0900
+-+++ b/gtk2/immodule/Makefile.in	2015-11-24 16:22:53.316095150 +0900
+-@@ -928,7 +928,6 @@
++diff --git a/gtk2/immodule/Makefile.am b/gtk2/immodule/Makefile.am
++index d219a5a4b0..331e127122 100644
++--- a/gtk2/immodule/Makefile.am
+++++ b/gtk2/immodule/Makefile.am
++@@ -37,6 +37,7 @@
++ GTK_RC_GET_IMMODULE_FILE = $(top_builddir)/gtk2/immodule/gtk-rc-get-immodule-file
++ QUERY_COMMAND = gtk-query-immodules-2.0
+  
+- install-data-am: install-moduleLTLIBRARIES
+- 	@$(NORMAL_INSTALL)
+--	$(MAKE) $(AM_MAKEFLAGS) install-data-hook
+- install-dvi: install-dvi-am
+++if FALSE
++ install-data-hook: gtk-rc-get-immodule-file
++ 	if test -z $(DESTDIR); then \
++ 	  if test $(libdir) = $(GTK_LIBDIR); then \
++@@ -82,6 +83,7 @@
++ 	    fi \
++ 	  fi \
++ 	fi
+++endif
++ else
++ install-data-hook:
+  
+- install-dvi-am:
+-@@ -993,7 +992,7 @@
+- 	distclean-compile distclean-generic distclean-libtool \
+- 	distclean-tags distdir dvi dvi-am html html-am info info-am \
+- 	install install-am install-data install-data-am \
+--	install-data-hook install-dvi install-dvi-am install-exec \
+-+	install-dvi install-dvi-am install-exec \
+- 	install-exec-am install-html install-html-am install-info \
+- 	install-info-am install-man install-moduleLTLIBRARIES \
+- 	install-pdf install-pdf-am install-ps install-ps-am \
+---- a/gtk3/immodule/Makefile.in	2015-11-24 16:21:08.971087209 +0900
+-+++ b/gtk3/immodule/Makefile.in	2015-11-24 16:23:28.251097832 +0900
+-@@ -896,7 +896,6 @@
++diff --git a/gtk3/immodule/Makefile.am b/gtk3/immodule/Makefile.am
++index de58b88916..d519b03b1d 100644
++--- a/gtk3/immodule/Makefile.am
+++++ b/gtk3/immodule/Makefile.am
++@@ -39,6 +39,7 @@
+  
+- install-data-am: install-moduleLTLIBRARIES
+- 	@$(NORMAL_INSTALL)
+--	$(MAKE) $(AM_MAKEFLAGS) install-data-hook
+- install-dvi: install-dvi-am
++ QUERY_COMMAND = gtk-query-immodules-3.0
++ 
+++if FALSE
++ install-data-hook:
++ 	if test -z $(DESTDIR); then \
++ 	  if test $(libdir) = $(GTK3_LIBDIR); then \
++@@ -74,6 +75,7 @@
++ 	    fi \
++ 	  fi \
++ 	fi
+++endif
++ else
++ install-data-hook:
+  
+- install-dvi-am:
+-@@ -959,7 +958,7 @@
+- 	cscopelist-am ctags ctags-am distclean distclean-compile \
+- 	distclean-generic distclean-libtool distclean-tags distdir dvi \
+- 	dvi-am html html-am info info-am install install-am \
+--	install-data install-data-am install-data-hook install-dvi \
+-+	install-data install-data-am install-dvi \
+- 	install-dvi-am install-exec install-exec-am install-html \
+- 	install-html-am install-info install-info-am install-man \
+- 	install-moduleLTLIBRARIES install-pdf install-pdf-am \
 diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
-index 8bf61a3f41b7..0dafc37ab4e5 100644
+index 0dafc37ab4e5..7f7c6e596c98 100644
 --- a/pkgs/tools/inputmethods/uim/default.nix
 +++ b/pkgs/tools/inputmethods/uim/default.nix
-@@ -52,14 +52,14 @@ assert withNetworking -> curl != null && openssl != null;
- assert withFFI -> libffi != null;
+@@ -53,15 +53,17 @@ assert withFFI -> libffi != null;
  assert withMisc -> libeb != null;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "1.8.9";
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.8.9";
++  # Includes multiple GCC 14 related fixes, and other bugs. Last 1.8.9 release
++  # was in August 2022 - too long ago.
++  version = "1.8.9-unstable-2024-12-09";
    pname = "uim";
  
    src = fetchFromGitHub {
      owner = "uim";
      repo = "uim";
--    rev = version;
-+    rev = finalAttrs.version;
+-    rev = finalAttrs.version;
++    rev = "b6803aa7ea433f92855284ec832aeff957c63904";
      fetchSubmodules = true;
-     hash = "sha256-OqbtuoV9xPg51BhboP4EtTZA2psd8sUk3l3RfvYtv3w=";
+-    hash = "sha256-OqbtuoV9xPg51BhboP4EtTZA2psd8sUk3l3RfvYtv3w=";
++    hash = "sha256-7Ng9IPF6xN1Zb9uEacq7SUhpJc1jWzneVSbbjyqL6g4=";
    };
-@@ -165,14 +165,14 @@ stdenv.mkDerivation rec {
  
-   dontUseCmakeConfigure = true;
+   nativeBuildInputs =
+@@ -103,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional withFFI libffi
+     ++ lib.optional withMisc libeb;
  
--  meta = with lib; {
--    homepage = src.meta.homepage;
-+  meta = {
-+    inherit (finalAttrs.src.meta) homepage;
-     description = "Multilingual input method framework";
--    license = licenses.bsd3;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-       ericsagnes
-       oxij
-     ];
-   };
--}
-+})
+-  prePatch = ''
++  postPatch = ''
+     patchShebangs *.sh */*.sh */*/*.sh
+ 
+     # configure sigscheme in maintainer mode or else some function tables won't get autogenerated

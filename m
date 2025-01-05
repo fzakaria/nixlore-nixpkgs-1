@@ -1,17 +1,19 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "hashelq" <hashelq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: 2.1.0 -> 2.2.3
-Date: Sun, 05 Jan 2025 02:55:37 +0000
-Message-ID: <371028.r2530817453@nixpkgs.nixlore.dev>
-In-Reply-To: <371028@nixpkgs.nixlore.dev>
-References: <371028@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.pyliblo and carla
+Date: Sun, 05 Jan 2025 02:56:49 +0000
+Message-ID: <371025.c2571480757@nixpkgs.nixlore.dev>
+In-Reply-To: <371025@nixpkgs.nixlore.dev>
+References: <371025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371028#pullrequestreview-2530817453
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371025#issuecomment-2571480757
+X-GitHub-Login: hashelq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This issue is a duplicate of this previous report:
+> 
+>     * [Build failure: python3.12-pyliblo-0.10.0 #370715](https://github.com/NixOS/nixpkgs/issues/370715)
 
-Reviewed-by: camillemndn <camillemndn@users.noreply.github.com>
+Thank for a reply, I will close this one, since its a duplicate.

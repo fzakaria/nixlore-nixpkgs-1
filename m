@@ -1,29 +1,49 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gupnp-igd_1.2.0_=E2=86=92_1.6.0_(or_provide?= =?utf-8?q?_separated_package),_and_make_libnice_use_it?=
-Date: Sun, 05 Jan 2025 23:50:46 +0000
-Message-ID: <371265.c2571794971@nixpkgs.nixlore.dev>
-In-Reply-To: <371265@nixpkgs.nixlore.dev>
-References: <371265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] netexec: 1.1.0-unstable-2024-01-15 -> 1.3.0
+Date: Sun, 05 Jan 2025 23:54:38 +0000
+Message-ID: <371296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371265#issuecomment-2571794971
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371296
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However from a research it seems like updating this package is not simple, as commit [e11af6c](https://github.com/NixOS/nixpkgs/commit/e11af6c7563f9cb8b892d16d86e1474dd186c6c4) ("gupnp-igd: freeze updates") says that "1.6.0 has a different API version".
+Diff: https://github.com/Pennyw0rth/NetExec/compare/refs/tags/v1.1.0...v1.3.0
 
-It does not make sense to update the package as, from the point of dependents, it is basically a different library – projects do not depend on `gupnp` but rather either on `gupnp-1.2`, or on `gupnp-1.6` (names of the pkg-config files).
+Changelog: https://github.com/Pennyw0rth/NetExec/releases/tag/v1.3.0
 
-So, splitting hairs, what you would be doing is removing the old package and putting a new one in its place.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-There is some more context in #360897.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Telepathy is pretty much dead so I would not block on it. The only remaining clients in Nixpkgs is Polari, which only uses `telepathy-idle` and `telepathy-glib` and some desktop integration in KDE and Lomiri. So it should be safe to remove `telepathy-gabble` and most of the other ecosystem at will.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-There are [no real changes](https://gitlab.gnome.org/GNOME/gupnp-igd/-/compare/1.2.0...1.6.0) to gupnp-igd other than the libsoup ABI bump so it should be fine to patch consumers to use the newer version as long as they do not pull in `gupnp` 1.2 or `libsoup_2_4`.
-
-We should also remove `gupnp` 1.2 API libraries from Nixpkgs. They have not been maintained upstream for a while now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371296
+base-commit: e1677fa3aad36605c0c1bec0983b942443378b27

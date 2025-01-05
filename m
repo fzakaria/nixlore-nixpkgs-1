@@ -1,17 +1,17 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.44.3 -> 1.44.4
-Date: Sun, 05 Jan 2025 19:54:40 +0000
-Message-ID: <369992.c2571734075@nixpkgs.nixlore.dev>
-In-Reply-To: <369992@nixpkgs.nixlore.dev>
-References: <369992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CryptDES: fix build
+Date: Sun, 05 Jan 2025 20:00:04 +0000
+Message-ID: <369877.c2571735266@nixpkgs.nixlore.dev>
+In-Reply-To: <369877@nixpkgs.nixlore.dev>
+References: <369877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369992#issuecomment-2571734075
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369877#issuecomment-2571735266
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DimitarNestorov For Info to keep in mind for the next update: 1.44.5 should make `oniguruma` unneccessary
-https://github.com/Canop/broot/issues/956
-https://github.com/Canop/broot/issues/967
+- "EditorConfig v2 / editorconfig-check" complains about a trailing whitespace char https://github.com/NixOS/nixpkgs/actions/runs/12584856041/job/35075376225?pr=369877
+
+Apart from this, looks good

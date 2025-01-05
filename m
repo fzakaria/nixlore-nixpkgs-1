@@ -1,137 +1,267 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] workflows/periodic-merge: support merge bases in re-usable workflow
-Date: Sun, 05 Jan 2025 18:45:08 +0000
-Message-ID: <371216.patch.ba09688dc88a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] workflows: rename baseSha to targetSha
+Date: Sun, 05 Jan 2025 18:45:09 +0000
+Message-ID: <371216.patch.3e9f5c05eaca@nixpkgs.nixlore.dev>
 In-Reply-To: <371216@nixpkgs.nixlore.dev>
 References: <371216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371216/commits/ba09688dc88ac88a46a75412a1b72affcca16471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371216/commits/3e9f5c05eacaa83dab454c97b55c852f5337225e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/periodic-merge-24h.yml      |  2 +
- .../periodic-merge-haskell-updates.yml        | 58 -------------------
- .github/workflows/periodic-merge.yml          | 17 +++++-
- 3 files changed, 17 insertions(+), 60 deletions(-)
- delete mode 100644 .github/workflows/periodic-merge-haskell-updates.yml
+We currently use two different "base" commits, but the same name. One of
+them is the commit in which context the pull_request_target runs. The
+other is the parent of the merge commit. Those are **not** necessarily
+the same - see README introduced in the next commit for details.
 
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index dc45642c1478..83d95e0b8bff 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -32,6 +32,8 @@ jobs:
-             into: staging-next-24.11
-           - from: staging-next-24.11
-             into: staging-24.11
-+          - from: master staging
-+            into: haskell-updates
-     uses: ./.github/workflows/periodic-merge.yml
-     with:
-       from: ${{ matrix.pairs.from }}
-diff --git a/.github/workflows/periodic-merge-haskell-updates.yml b/.github/workflows/periodic-merge-haskell-updates.yml
-deleted file mode 100644
-index cae2c12f2ae3..000000000000
---- a/.github/workflows/periodic-merge-haskell-updates.yml
-+++ /dev/null
-@@ -1,58 +0,0 @@
--# This action periodically merges a merge base of master and staging into haskell-updates.
--#
--# haskell-updates is based on master (so there are little unrelated failures and the cache
--# is already prepopulated), but needs to target staging due to the high amount of rebuilds
--# it typically causes. To prevent unrelated commits clattering the GitHub UI, we need to
--# take care to only merge the merge-base of master and staging into haskell-updates.
--#
--# See also https://github.com/NixOS/nixpkgs/issues/361143.
--
--name: "Periodic Merges (haskell-updates)"
--
--on:
--  schedule:
--    # * is a special character in YAML so you have to quote this string
--    # Merge every 24 hours
--    - cron:  '0 0 * * *'
--  workflow_dispatch:
--
--permissions:
--  contents: read
--
--jobs:
--  periodic-merge:
--    permissions:
--      contents: write  # for devmasx/merge-branch to merge branches
--      pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
--    if: github.repository_owner == 'NixOS'
--    runs-on: ubuntu-24.04
--    name: git merge-base master staging → haskell-updates
--    steps:
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
--        with:
--          fetch-depth: 0
--
--      # Note: If we want to do something similar for more branches, we can move this into a
--      # separate job, so we can use the matrix strategy again.
--      - name: Find merge base of master and staging
--        id: find_merge_base_step
--        run: |
--          merge_base="$(git merge-base refs/remotes/origin/master refs/remotes/origin/staging)"
--          echo "Found merge base: $merge_base" >&2
--          echo "merge_base=$merge_base" >> "$GITHUB_OUTPUT"
--
--      - name: git merge-base master staging → haskell-updates
--        uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
--        with:
--          type: now
--          head_to_merge: ${{ steps.find_merge_base_step.outputs.merge_base }}
--          target_branch: haskell-updates
--          github_token: ${{ secrets.GITHUB_TOKEN }}
--
--      - name: Comment on failure
--        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
--        if: ${{ failure() }}
--        with:
--          issue-number: 367709
--          body: |
--            Periodic merge from `${{ steps.find_merge_base_step.outputs.merge_base }}` into `haskell-updates` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index fd65547002ac..cd674fd582d6 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -4,7 +4,7 @@ on:
-   workflow_call:
-     inputs:
-       from:
--        description: Branch to merge into target branch.
-+        description: Branch to merge into target branch. Can also be two branches separated by space to find the merge base between them.
-         required: true
-         type: string
-       into:
-@@ -20,11 +20,24 @@ jobs:
+Renaming one of them for clarity. Since the pull_request_target related
+base commit is also called like that in GitHub Actions terminology, we
+rename the other. The best I could come up with is "target".
+---
+ .github/workflows/check-nix-format.yml | 18 +++++-----
+ .github/workflows/check-nixf-tidy.yml  | 18 +++++-----
+ .github/workflows/eval.yml             | 50 +++++++++++++-------------
+ .github/workflows/nixpkgs-vet.yml      | 10 +++---
+ 4 files changed, 48 insertions(+), 48 deletions(-)
+
+diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+index 57eb03a911c4..b276b3575eed 100644
+--- a/.github/workflows/check-nix-format.yml
++++ b/.github/workflows/check-nix-format.yml
+@@ -31,13 +31,13 @@ jobs:
+           # Fetches the merge commit and its parents
+           fetch-depth: 2
+ 
+-      - name: Checking out base branch
++      - name: Checking out target branch
+         run: |
+-          base=$(mktemp -d)
+-          baseRev=$(git rev-parse HEAD^1)
+-          git worktree add "$base" "$baseRev"
+-          echo "baseRev=$baseRev" >> "$GITHUB_ENV"
+-          echo "base=$base" >> "$GITHUB_ENV"
++          target=$(mktemp -d)
++          targetRev=$(git rev-parse HEAD^1)
++          git worktree add "$target" "$targetRev"
++          echo "targetRev=$targetRev" >> "$GITHUB_ENV"
++          echo "target=$target" >> "$GITHUB_ENV"
+ 
+       - name: Get Nixpkgs revision for nixfmt
+         run: |
+@@ -85,12 +85,12 @@ jobs:
+             esac
+ 
+             # Ignore files that weren't already formatted
+-            if [[ -n "$source" ]] && ! nixfmt --check ${{ env.base }}/"$source" 2>/dev/null; then
+-              echo "Ignoring file $file because it's not formatted in the base commit"
++            if [[ -n "$source" ]] && ! nixfmt --check ${{ env.target }}/"$source" 2>/dev/null; then
++              echo "Ignoring file $file because it's not formatted in the target commit"
+             elif ! nixfmt --check "$dest"; then
+               unformattedFiles+=("$dest")
+             fi
+-          done < <(git diff -z --name-status ${{ env.baseRev }} -- '*.nix')
++          done < <(git diff -z --name-status ${{ env.targetRev }} -- '*.nix')
+ 
+           if (( "${#unformattedFiles[@]}" > 0 )); then
+             echo "Some new/changed Nix files are not properly formatted"
+diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+index c2082c2fae8f..8907e003852f 100644
+--- a/.github/workflows/check-nixf-tidy.yml
++++ b/.github/workflows/check-nixf-tidy.yml
+@@ -20,13 +20,13 @@ jobs:
+           # Fetches the merge commit and its parents
+           fetch-depth: 2
+ 
+-      - name: Checking out base branch
++      - name: Checking out target branch
+         run: |
+-          base=$(mktemp -d)
+-          baseRev=$(git rev-parse HEAD^1)
+-          git worktree add "$base" "$baseRev"
+-          echo "baseRev=$baseRev" >> "$GITHUB_ENV"
+-          echo "base=$base" >> "$GITHUB_ENV"
++          target=$(mktemp -d)
++          targetRev=$(git rev-parse HEAD^1)
++          git worktree add "$target" "$targetRev"
++          echo "targetRev=$targetRev" >> "$GITHUB_ENV"
++          echo "target=$target" >> "$GITHUB_ENV"
+ 
+       - name: Get Nixpkgs revision for nixf
+         run: |
+@@ -91,8 +91,8 @@ jobs:
+                 continue
+             esac
+ 
+-            if [[ -n "$source" ]] && [[ "$(nixf_wrapper ${{ env.base }}/"$source")" != '[]' ]] 2>/dev/null; then
+-              echo "Ignoring file $file because it doesn't pass nixf-tidy in the base commit"
++            if [[ -n "$source" ]] && [[ "$(nixf_wrapper ${{ env.target }}/"$source")" != '[]' ]] 2>/dev/null; then
++              echo "Ignoring file $file because it doesn't pass nixf-tidy in the target commit"
+               echo # insert blank line
+             else
+               nixf_report="$(nixf_wrapper "$dest")"
+@@ -119,7 +119,7 @@ jobs:
+                 failedFiles+=("$dest")
+               fi
+             fi
+-          done < <(git diff -z --name-status ${{ env.baseRev }} -- '*.nix')
++          done < <(git diff -z --name-status ${{ env.targetRev }} -- '*.nix')
+ 
+           if [[ -n "$DONT_REPORT_ERROR" ]]; then
+             echo "Edited the PR but didn't change the base branch, only the description/title."
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 38024c448712..2fe51f449d68 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -26,7 +26,7 @@ jobs:
+     # Skip this and dependent steps if the PR can't be merged
+     if: needs.get-merge-commit.outputs.mergedSha
+     outputs:
+-      baseSha: ${{ steps.baseSha.outputs.baseSha }}
++      targetSha: ${{ steps.targetSha.outputs.targetSha }}
+       systems: ${{ steps.systems.outputs.systems }}
      steps:
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+       - name: Check out the PR at the test merge commit
+@@ -36,12 +36,12 @@ jobs:
+           fetch-depth: 2
+           path: nixpkgs
  
-+      - name: Find merge base between two branches
-+        if: contains(inputs.from, ' ')
-+        id: merge_base
-+        env:
-+          branches: ${{ inputs.from }}
-+        run: |
-+          # turn into bash array, split on space
-+          read -ra branches <<< "$branches"
-+          git fetch --shallow-since="1 month ago" origin "${branches[@]}"
-+          merge_base="$(git merge-base "refs/remotes/origin/${branches[0]}" "refs/remotes/origin/${branches[1]}")"
-+          echo "Found merge base: $merge_base" >&2
-+          echo "merge_base=$merge_base" >> "$GITHUB_OUTPUT"
-+
-       - name: ${{ inputs.from }} → ${{ inputs.into }}
-         uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
+-      - name: Determine base commit
++      - name: Determine target commit
+         if: github.event_name == 'pull_request_target'
+-        id: baseSha
++        id: targetSha
+         run: |
+-          baseSha=$(git -C nixpkgs rev-parse HEAD^1)
+-          echo "baseSha=$baseSha" >> "$GITHUB_OUTPUT"
++          targetSha=$(git -C nixpkgs rev-parse HEAD^1)
++          echo "targetSha=$targetSha" >> "$GITHUB_OUTPUT"
+ 
+       - name: Install Nix
+         uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
+@@ -128,7 +128,7 @@ jobs:
+     runs-on: ubuntu-24.04
+     needs: [ outpaths, attrs, get-merge-commit ]
+     outputs:
+-      baseRunId: ${{ steps.baseRunId.outputs.baseRunId }}
++      targetRunId: ${{ steps.targetRunId.outputs.targetRunId }}
+     steps:
+       - name: Download output paths and eval stats for all systems
+         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+@@ -158,11 +158,11 @@ jobs:
+           name: result
+           path: prResult/*
+ 
+-      - name: Get base run id
+-        if: needs.attrs.outputs.baseSha
+-        id: baseRunId
++      - name: Get target run id
++        if: needs.attrs.outputs.targetSha
++        id: targetRunId
+         run: |
+-          # Get the latest eval.yml workflow run for the PR's base commit
++          # Get the latest eval.yml workflow run for the PR's target commit
+           if ! run=$(gh api --method GET /repos/"$REPOSITORY"/actions/workflows/eval.yml/runs \
+             -f head_sha="$BASE_SHA" -f event=push \
+             --jq '.workflow_runs | sort_by(.run_started_at) | .[-1]') \
+@@ -185,30 +185,30 @@ jobs:
+             exit 0
+           fi
+ 
+-          echo "baseRunId=$runId" >> "$GITHUB_OUTPUT"
++          echo "targetRunId=$runId" >> "$GITHUB_OUTPUT"
+         env:
+           REPOSITORY: ${{ github.repository }}
+-          BASE_SHA: ${{ needs.attrs.outputs.baseSha }}
++          BASE_SHA: ${{ needs.attrs.outputs.targetSha }}
+           GH_TOKEN: ${{ github.token }}
+ 
+       - uses: actions/download-artifact@v4
+-        if: steps.baseRunId.outputs.baseRunId
++        if: steps.targetRunId.outputs.targetRunId
          with:
-           type: now
--          from_branch: ${{ inputs.from }}
-+          from_branch: ${{ steps.merge_base.outputs.merge_base || inputs.from }}
-           target_branch: ${{ inputs.into }}
-           github_token: ${{ secrets.GITHUB_TOKEN }}
+           name: result
+-          path: baseResult
++          path: targetResult
+           github-token: ${{ github.token }}
+-          run-id: ${{ steps.baseRunId.outputs.baseRunId }}
++          run-id: ${{ steps.targetRunId.outputs.targetRunId }}
  
+-      - name: Compare against the base branch
+-        if: steps.baseRunId.outputs.baseRunId
++      - name: Compare against the target branch
++        if: steps.targetRunId.outputs.targetRunId
+         run: |
+-          git -C nixpkgs worktree add ../base ${{ needs.attrs.outputs.baseSha }}
+-          git -C nixpkgs diff --name-only ${{ needs.attrs.outputs.baseSha }} \
++          git -C nixpkgs worktree add ../target ${{ needs.attrs.outputs.targetSha }}
++          git -C nixpkgs diff --name-only ${{ needs.attrs.outputs.targetSha }} \
+             | jq --raw-input --slurp 'split("\n")[:-1]' > touched-files.json
+ 
+-          # Use the base branch to get accurate maintainer info
+-          nix-build base/ci -A eval.compare \
+-            --arg beforeResultDir ./baseResult \
++          # Use the target branch to get accurate maintainer info
++          nix-build target/ci -A eval.compare \
++            --arg beforeResultDir ./targetResult \
+             --arg afterResultDir ./prResult \
+             --arg touchedFilesJson ./touched-files.json \
+             -o comparison
+@@ -216,7 +216,7 @@ jobs:
+           cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
+ 
+       - name: Upload the combined results
+-        if: steps.baseRunId.outputs.baseRunId
++        if: steps.targetRunId.outputs.targetRunId
+         uses: actions/upload-artifact@6f51ac03b9356f520e9adb1b1b7802705f340c2b # v4.5.0
+         with:
+           name: comparison
+@@ -227,7 +227,7 @@ jobs:
+     name: Tag
+     runs-on: ubuntu-24.04
+     needs: [ attrs, process ]
+-    if: needs.process.outputs.baseRunId
++    if: needs.process.outputs.targetRunId
+     permissions:
+       pull-requests: write
+       statuses: write
+@@ -254,7 +254,7 @@ jobs:
+       - name: Check out Nixpkgs at the base commit
+         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+         with:
+-          ref: ${{ needs.attrs.outputs.baseSha }}
++          ref: ${{ needs.attrs.outputs.targetSha }}
+           path: base
+           sparse-checkout: ci
+ 
+diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+index 7638f7da9a5f..70ab6da49a48 100644
+--- a/.github/workflows/nixpkgs-vet.yml
++++ b/.github/workflows/nixpkgs-vet.yml
+@@ -39,11 +39,11 @@ jobs:
+           # Fetches the merge commit and its parents
+           fetch-depth: 2
+ 
+-      - name: Checking out base branch
++      - name: Checking out target branch
+         run: |
+-          base=$(mktemp -d)
+-          git worktree add "$base" "$(git rev-parse HEAD^1)"
+-          echo "base=$base" >> "$GITHUB_ENV"
++          target=$(mktemp -d)
++          git worktree add "$target" "$(git rev-parse HEAD^1)"
++          echo "target=$target" >> "$GITHUB_ENV"
+ 
+       - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
+ 
+@@ -65,7 +65,7 @@ jobs:
+           # Force terminal colors to be enabled. The library that `nixpkgs-vet` uses respects https://bixense.com/clicolors/
+           CLICOLOR_FORCE: 1
+         run: |
+-          if result/bin/nixpkgs-vet --base "$base" .; then
++          if result/bin/nixpkgs-vet --base "$target" .; then
+             exit 0
+           else
+             exitCode=$?

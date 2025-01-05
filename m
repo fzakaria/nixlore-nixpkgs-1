@@ -1,15 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11]: nixos/jupyter: migrate service to jupyter 7 setup
-Date: Sun, 05 Jan 2025 18:57:46 +0000
-Message-ID: <371199.merged.1736103466@nixpkgs.nixlore.dev>
-In-Reply-To: <371199@nixpkgs.nixlore.dev>
-References: <371199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flex-launcher: init at 2.2
+Date: Sun, 05 Jan 2025 18:58:48 +0000
+Message-ID: <371212.rc1903322792@nixpkgs.nixlore.dev>
+In-Reply-To: <371212.patch.5ecf371f8dad@nixpkgs.nixlore.dev>
+References: <371212@nixpkgs.nixlore.dev> <371212.patch.5ecf371f8dad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371199
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212#discussion_r1903322792
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f71f6c63804a01631ef1c888e15cdcf67079dc39.
+> diff --git a/pkgs/by-name/fl/flex-launcher/package.nix b/pkgs/by-name/fl/flex-launcher/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  validatePkgConfig,
+> +  inih,
+> +  lib,
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "flex-launcher";
+> +  version = "v2.2";
+
+```suggestion
+  version = "2.2";
+```

@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] protols: 0.8.0 -> 0.9.0
-Date: Sun, 05 Jan 2025 14:47:44 +0000
-Message-ID: <371146.patch.3225aa20b924@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] harsh: 0.10.6 -> 0.10.7
+Date: Sun, 05 Jan 2025 14:47:45 +0000
+Message-ID: <371146.patch.94a906aa9ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/3225aa20b924081496c7fbfcc818da2cbe84ffc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/94a906aa9ab60653cbb14bf170266ef1f12eaa52
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/protols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ha/harsh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/protols/package.nix b/pkgs/by-name/pr/protols/package.nix
-index 889c576d3acf..b81ee3878352 100644
---- a/pkgs/by-name/pr/protols/package.nix
-+++ b/pkgs/by-name/pr/protols/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ha/harsh/package.nix b/pkgs/by-name/ha/harsh/package.nix
+index d9f1cd0d83f3..b38bfcafd9bc 100644
+--- a/pkgs/by-name/ha/harsh/package.nix
++++ b/pkgs/by-name/ha/harsh/package.nix
+@@ -6,13 +6,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "protols";
--  version = "0.8.0";
-+  version = "0.9.0";
+ buildGoModule rec {
+   pname = "harsh";
+-  version = "0.10.6";
++  version = "0.10.7";
  
    src = fetchFromGitHub {
-     owner = "coder3101";
-     repo = "protols";
-     tag = version;
--    hash = "sha256-Y2gmOlQO6yP/sP2z4NJGbJimlSC5Q7B9Lw8BinzOwHA=";
-+    hash = "sha256-MsQFGbUWymGYXLABWsDlSXAWBwxw0P9de/txrxdf/Lw=";
+     owner = "wakatara";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-yOF+SZaUOkZnU0uYrsvClpPvKO64cFFB9qmOPoh6ZcA=";
++    hash = "sha256-M19JX+a1dFq05UZmPJyhkhxDwNBRQTPE8mdKbCER+4M=";
    };
  
--  cargoHash = "sha256-xi1nJ0/rIDYUGJkxtjAysR77+FtmpD97OuuFX0oLuc0=";
-+  cargoHash = "sha256-BTCcAv7JlyDDG90rKwr2lmEHyxxLFEvZzUGS2DVxqmc=";
- 
-   meta = {
-     description = "Protocol Buffers language server written in Rust";
+   vendorHash = "sha256-hdPkiF1HHuIl6KbilPre6tAqSnYPhYhrxBEj3Ayy2AY=";

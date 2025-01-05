@@ -1,39 +1,38 @@
 From: "Charlie B" <charlie@charliebatten.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] prusa-slicer: Set opencascade version
-Date: Sun, 05 Jan 2025 14:48:17 +0000
-Message-ID: <371146.patch.3e7dd599a354@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] prusa-slicer: Update dependency with version
+Date: Sun, 05 Jan 2025 14:48:18 +0000
+Message-ID: <371146.patch.63ac00818a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/3e7dd599a354dfcc15334b0a9e5132e2d3607268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/63ac00818a9a5a460f056189f4418b521bf53228
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/prusa-slicer/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/prusa-slicer/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index bf1734a363f8..8fd37dc934a1 100644
+index 8fd37dc934a1..9c9eb35f1037 100644
 --- a/pkgs/applications/misc/prusa-slicer/default.nix
 +++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -39,7 +39,15 @@
+@@ -35,6 +35,7 @@
+ , libbgcode
+ , heatshrink
+ , catch2
++, webkitgtk_4_0
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
  , wxGTK-override ? null
  }:
- let
--  opencascade-occt = opencascade-occt_7_6;
-+  opencascade-occt = opencascade-occt_7_6.overrideAttrs (old: {
-+    version = "7.6.1";
-+    src = fetchFromGitHub {
-+      owner = "Open-Cascade-SAS";
-+      repo = "OCCT";
-+      rev = "V7_6_1";
-+      sha256 = "sha256-C02P3D363UwF0NM6R4D4c6yE5ZZxCcu5CpUaoTOxh7E=";
-+    };
-+  });
-   wxGTK-prusa = wxGTK32.overrideAttrs (old: rec {
-     pname = "wxwidgets-prusa3d-patched";
-     version = "3.2.0";
+@@ -144,6 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libbgcode
+     heatshrink
+     catch2
++    webkitgtk_4_0
+   ] ++ lib.optionals withSystemd [
+     systemd
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [

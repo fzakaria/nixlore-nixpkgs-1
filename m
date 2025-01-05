@@ -1,20 +1,15 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yandex-browser: URL field does not display the address when entered
-Date: Sun, 05 Jan 2025 19:19:56 +0000
-Message-ID: <371225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastecdsa: 2.3.2 -> 3.0.0
+Date: Sun, 05 Jan 2025 19:20:00 +0000
+Message-ID: <371080.merged.1736104800@nixpkgs.nixlore.dev>
+In-Reply-To: <371080@nixpkgs.nixlore.dev>
+References: <371080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371225
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371080
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yandex-browser: URL field does not display the address when entered
-
-I created this ticket to track this issue where when a URL is entered into search bars it is not visible when typed.
-
-Maybe there are some people who can help me understand where this rendering graphics issue would come from. Browser works perfectly on other Linux distributions (Ubuntu, OpenSUSE, Debian), URL when entered in the search bar appears, but in NixOS it does not.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371225
+Merged into master as 1b041784d362e3a7b2be0ea3cafdfb0ed6eb7b04.

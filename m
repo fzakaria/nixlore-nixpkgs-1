@@ -1,19 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild-ng: implement build-image
-Date: Sun, 05 Jan 2025 18:54:09 +0000
-Message-ID: <371142.r2530948748@nixpkgs.nixlore.dev>
-In-Reply-To: <371142@nixpkgs.nixlore.dev>
-References: <371142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
+Date: Sun, 05 Jan 2025 18:55:30 +0000
+Message-ID: <371189.c2571719109@nixpkgs.nixlore.dev>
+In-Reply-To: <371189@nixpkgs.nixlore.dev>
+References: <371189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371142#pullrequestreview-2530948748
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2571719109
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice! Was planning to implement this next week and there it is - with tests and all, thank you! :tada: 
-
-Code LGTM - but i haven't run anything yet, but can do so tomorrow or on Tuesday.  
-
-(build-image will become much more useful once https://github.com/NixOS/nixpkgs/pull/359345 is merged in case you or other readers have time for a review)
+LGTM - thank you for tackling this. @yu-re-ka @emilylange Could you take a look if this looks good with your chromium experience?

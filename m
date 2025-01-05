@@ -1,41 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] Reapply "libportal: 0.8.1 -> 0.9.0"
-Date: Sun, 05 Jan 2025 14:48:30 +0000
-Message-ID: <371146.patch.fcfd4aea8473@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] gnomeExtensions: auto-update
+Date: Sun, 05 Jan 2025 14:48:31 +0000
+Message-ID: <371146.patch.90bbb3791bc3@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/fcfd4aea8473aeeb4462df574501e6663473f80c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/90bbb3791bc37bcefcaee154c7e5f2dea33b1082
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1f23900df0c9cca61c1b2270df340d6afffce81f.
 ---
- pkgs/by-name/li/libportal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../desktops/gnome/extensions/collisions.json |   4 +
+ .../gnome/extensions/extensionRenames.nix     |   3 +
+ .../desktops/gnome/extensions/extensions.json | 567 +++++++++++-------
+ 3 files changed, 345 insertions(+), 229 deletions(-)
 
-diff --git a/pkgs/by-name/li/libportal/package.nix b/pkgs/by-name/li/libportal/package.nix
-index 832146707d16..5b76dc8ccdcd 100644
---- a/pkgs/by-name/li/libportal/package.nix
-+++ b/pkgs/by-name/li/libportal/package.nix
-@@ -21,7 +21,7 @@ assert
- 
- stdenv.mkDerivation rec {
-   pname = "libportal" + lib.optionalString (variant != null) "-${variant}";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     owner = "flatpak";
-     repo = "libportal";
-     rev = version;
--    sha256 = "sha256-NAkD5pAQpmAtVxsFZt74PwURv+RbGBfqENIwyxEEUSc=";
-+    sha256 = "sha256-uKblVaJB3s01En/T3ofT8uZHHarPKAO1qyLidLZ/b/g=";
-   };
- 
-   depsBuildBuild = [
+[nixlore: this patch is 770511 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/90bbb3791bc37bcefcaee154c7e5f2dea33b1082.patch

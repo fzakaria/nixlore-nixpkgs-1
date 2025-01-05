@@ -1,82 +1,39 @@
-From: "Sebastian Ullrich" <sebasti@nullri.ch>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] elan: fix for Lean >= 4.16.0
-Date: Sun, 05 Jan 2025 14:47:50 +0000
-Message-ID: <371146.patch.896db9a06ad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] qt6Packages.qxlsx: 1.4.8 -> 1.5.0
+Date: Sun, 05 Jan 2025 14:47:51 +0000
+Message-ID: <371146.patch.59ac4777e456@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/896db9a06ad0883d25b26a98af0c047a9f2f88fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/59ac4777e4565934acf3b795ddf396494af2a2db
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/QtExcel/QXlsx/compare/v1.4.8...v1.5.0
 ---
- .../0001-dynamically-patchelf-binaries.patch  | 37 +++++++++++++------
- 1 file changed, 26 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/qxlsx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/el/elan/0001-dynamically-patchelf-binaries.patch b/pkgs/by-name/el/elan/0001-dynamically-patchelf-binaries.patch
-index 0b33d4242eb7..f4af07b492ac 100644
---- a/pkgs/by-name/el/elan/0001-dynamically-patchelf-binaries.patch
-+++ b/pkgs/by-name/el/elan/0001-dynamically-patchelf-binaries.patch
-@@ -2,7 +2,7 @@ diff --git a/src/elan-dist/src/component/package.rs b/src/elan-dist/src/componen
- index c51e76d..ae8159e 100644
- --- a/src/elan-dist/src/component/package.rs
- +++ b/src/elan-dist/src/component/package.rs
--@@ -56,6 +56,37 @@ fn unpack_without_first_dir<R: Read>(archive: &mut tar::Archive<R>, path: &Path)
-+@@ -56,6 +56,52 @@ fn unpack_without_first_dir<R: Read>(archive: &mut tar::Archive<R>, path: &Path)
-          entry
-              .unpack(&full_path)
-              .chain_err(|| ErrorKind::ExtractingPackage)?;
-@@ -14,13 +14,12 @@ index c51e76d..ae8159e 100644
- +
- +fn nix_patch_if_needed(dest_path: &Path) -> Result<()> {
- +    let is_bin = matches!(dest_path.parent(), Some(p) if p.ends_with("bin"));
--+    if is_bin {
--+        let _ = ::std::process::Command::new("@patchelf@/bin/patchelf")
--+            .arg("--set-interpreter")
--+            .arg("@dynamicLinker@")
--+            .arg(dest_path)
--+            .output();
--+    }
-++    if !is_bin { return Ok(()) }
-++    let _ = ::std::process::Command::new("@patchelf@/bin/patchelf")
-++        .arg("--set-interpreter")
-++        .arg("@dynamicLinker@")
-++        .arg(dest_path)
-++        .output();
- +
- +    if dest_path.file_name() == Some(::std::ffi::OsStr::new("leanc")) {
- +        use std::os::unix::fs::PermissionsExt;
-@@ -32,11 +31,27 @@ index c51e76d..ae8159e 100644
- +LEAN_CC="${LEAN_CC:-@cc@}" exec -a "$0" "$dir/leanc.orig" "$@" -L"$dir/../lib"
- +"#)?;
- +        ::std::fs::set_permissions(dest_path, ::std::fs::Permissions::from_mode(0o755))?;
--+    }
-++    } else if dest_path.file_name() == Some(::std::ffi::OsStr::new("lake")) {
-++        // since Lean 4.16.0, `lake` calls `LEAN_CC` directly instead of through `leanc`
-++        use std::os::unix::fs::PermissionsExt;
-++        ::std::fs::write(dest_path.with_file_name("cc"), r#"#! @shell@
-++dir="$(dirname "${BASH_SOURCE[0]}")"
-++# use bundled libraries, but not bundled compiler that doesn't know about NIX_LDFLAGS
-++exec "@cc@" "$@" -L"$dir/../lib"
-++"#)?;
-++        ::std::fs::set_permissions(dest_path.with_file_name("cc"), ::std::fs::Permissions::from_mode(0o755))?;
- +
--+    if dest_path.file_name() == Some(::std::ffi::OsStr::new("llvm-ar")) {
-++        let new_path = dest_path.with_extension("orig");
-++        ::std::fs::rename(dest_path, &new_path)?;
-++        ::std::fs::write(dest_path, r#"#! @shell@
-++dir="$(dirname "${BASH_SOURCE[0]}")"
-++# use custom `cc`
-++LEAN_CC="${LEAN_CC:-"$dir/cc"}" exec -a "$0" "$dir/lake.orig" "$@"
-++"#)?;
-++        ::std::fs::set_permissions(dest_path, ::std::fs::Permissions::from_mode(0o755))?;
-++    } else if dest_path.file_name() == Some(::std::ffi::OsStr::new("llvm-ar")) {
- +        ::std::fs::remove_file(dest_path)?;
- +        ::std::os::unix::fs::symlink("@ar@", dest_path)?;
-      }
-- 
-+
-      Ok(())
+diff --git a/pkgs/development/libraries/qxlsx/default.nix b/pkgs/development/libraries/qxlsx/default.nix
+index fa9d291a6759..a9280ae76f47 100644
+--- a/pkgs/development/libraries/qxlsx/default.nix
++++ b/pkgs/development/libraries/qxlsx/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qxlsx";
+-  version = "1.4.8";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "QtExcel";
+     repo = "QXlsx";
+     rev = "v${version}";
+-    hash = "sha256-mMhe4yztU9I/zJFbj/0GNiIoSy7U4rQ1Y3mDvvHNKXk=";
++    hash = "sha256-twOlAiLE0v7+9nWo/Gd+oiKT1umL3UnG1Xa0zDG7u7s=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

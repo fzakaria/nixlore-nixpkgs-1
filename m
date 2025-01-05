@@ -1,49 +1,57 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apparency: 2.0 -> 2.2
-Date: Sun, 05 Jan 2025 23:16:07 +0000
-Message-ID: <371288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apparency: 2.0 -> 2.2
+Date: Sun, 05 Jan 2025 23:16:08 +0000
+Message-ID: <371288.patch.c716e43cf4f7@nixpkgs.nixlore.dev>
+In-Reply-To: <371288@nixpkgs.nixlore.dev>
+References: <371288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371288/commits/c716e43cf4f737357a08ba7661fabe81b0c24c95
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Apparency from 2.0 to 2.2.
-
-In addition, I added myself as maintainer (because there was no other maintainers) and changed the description to be more informative.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In addition, added andre4ik3 as maintainer and changed description to be more informative.
 ---
+ pkgs/by-name/ap/apparency/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371288
-base-commit: 3654cda7fdba4ed3396f61aaf749893078175e66
+diff --git a/pkgs/by-name/ap/apparency/package.nix b/pkgs/by-name/ap/apparency/package.nix
+index 7eacc1aa7da6..216ea055a97b 100644
+--- a/pkgs/by-name/ap/apparency/package.nix
++++ b/pkgs/by-name/ap/apparency/package.nix
+@@ -6,17 +6,17 @@
+ }:
+ 
+ let
+-  snapshot = "20240601172844";
++  snapshot = "20250105225747";
+ in
+ stdenv.mkDerivation {
+   pname = "apparency";
+-  version = "2.0";
++  version = "2.2";
+ 
+   src = fetchurl {
+     # Use externally archived download URL because
+     # upstream does not provide stable URLs for versioned releases
+     url = "https://web.archive.org/web/${snapshot}/https://www.mothersruin.com/software/downloads/Apparency.dmg";
+-    hash = "sha256-XKxWxqfxy9AQneILLrN9XqLt4/k2N8yumZ5mrSvczFk=";
++    hash = "sha256-nktNbyJOXDydQPwb43Uq3nQv65XcwrqZTKu5OCcLyfU=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];
+@@ -34,10 +34,10 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
+-    description = "App That Opens Apps";
++    description = "Toolkit for analysing macOS applications";
+     homepage = "https://www.mothersruin.com/software/Apparency/";
+     license = lib.licenses.unfreeRedistributable;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ andre4ik3 ];
+     mainProgram = "appy";
+     platforms = lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];

@@ -1,26 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptDES: fix build
-Date: Sun, 05 Jan 2025 21:54:06 +0000
-Message-ID: <369877.rc1903346420@nixpkgs.nixlore.dev>
-In-Reply-To: <369877.patch.66abdfbfc468@nixpkgs.nixlore.dev>
-References: <369877@nixpkgs.nixlore.dev> <369877.patch.66abdfbfc468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider-2: 2.5.0 -> 2.6.0
+Date: Sun, 05 Jan 2025 21:56:51 +0000
+Message-ID: <369720.r2530971003@nixpkgs.nixlore.dev>
+In-Reply-To: <369720@nixpkgs.nixlore.dev>
+References: <369720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369877#discussion_r1903346420
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369720#pullrequestreview-2530971003
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -5018,6 +5018,10 @@ with self; {
->        url = "mirror://cpan/authors/id/D/DP/DPARIS/Crypt-DES-2.07.tar.gz";
->        hash = "sha256-LbHrtYN7TLIAUcDuW3M7RFPjE33wqSMGA0yGdiHt1+c=";
->      };
-> +    patches = [
+Approved.
 
-```suggestion
-    patches = [
-```
-
-Trailing whitespace, breaks EditorConfig test
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

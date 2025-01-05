@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] vcmi: 1.6.1 -> 1.6.2
-Date: Sun, 05 Jan 2025 14:47:52 +0000
-Message-ID: <371146.patch.9f489247af06@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] radare2: 5.9.6 -> 5.9.8
+Date: Sun, 05 Jan 2025 14:47:53 +0000
+Message-ID: <371146.patch.fcfd1078e71c@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/9f489247af0616785def2ac82a3adcefc00e1c45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/fcfd1078e71c559f46b36e32d2ba260022e07330
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes CVE-2024-11858.
+
+Changes:
+https://github.com/radareorg/radare2/releases/tag/5.9.8
 ---
- pkgs/games/vcmi/default.nix | 4 ++--
+ pkgs/development/tools/analysis/radare2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/vcmi/default.nix b/pkgs/games/vcmi/default.nix
-index 18a81c7ece2b..fb80aa1d67ea 100644
---- a/pkgs/games/vcmi/default.nix
-+++ b/pkgs/games/vcmi/default.nix
-@@ -29,14 +29,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vcmi";
--  version = "1.6.1";
-+  version = "1.6.2";
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index de036be79393..2fff31fed31d 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -47,13 +47,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "radare2";
+-  version = "5.9.6";
++  version = "5.9.8";
  
    src = fetchFromGitHub {
-     owner = "vcmi";
-     repo = "vcmi";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-+fgtAjjDlR6CeV0kO1sgvZc09gTYHVaisLKnqQlyRFI=";
-+    hash = "sha256-IUE/19tknfvca84Jiybbq0zb00WxOgP9N+BMTbUfPzA=";
+     owner = "radare";
+     repo = "radare2";
+     tag = finalAttrs.version;
+-    hash = "sha256-t/BMsYqNLMAlBBYm6JCDkFYL5YwJBwmEaaIY4KFYxY4=";
++    hash = "sha256-XSnv0yWEPlXHUPjf1Qu50AN3Gvgr0o6Q4e0dOyRdO9A=";
    };
  
-   nativeBuildInputs = [
+   preBuild = ''

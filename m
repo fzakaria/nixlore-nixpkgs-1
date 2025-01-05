@@ -1,22 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sun, 05 Jan 2025 22:34:13 +0000
-Message-ID: <369283.rc1903352316@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] satdump: init at 1.2.2
+Date: Sun, 05 Jan 2025 23:04:06 +0000
+Message-ID: <369540.c2571781145@nixpkgs.nixlore.dev>
+In-Reply-To: <369540@nixpkgs.nixlore.dev>
+References: <369540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903352316
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369540#issuecomment-2571781145
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/typst-packages.nix b/pkgs/top-level/typst-packages.nix
-> @@ -0,0 +1,9 @@
-> +{ callPackage }:
-> +
-> +{
-> +  polylux = callPackage ../development/typst-packages/polylux.nix { };
+## `nixpkgs-review` result
 
-Maybe we should sort this alphabetically?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369540`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nng
+- satdump

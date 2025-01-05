@@ -1,39 +1,45 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] nodejs_18: fix test-os failure
-Date: Sun, 05 Jan 2025 15:21:40 +0000
-Message-ID: <371149.patch.20b148aae78d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] nodejs_22: 22.11.0 -> 22.12.0 (#361565)
+Date: Sun, 05 Jan 2025 15:21:41 +0000
+Message-ID: <371149.patch.598874d4e2db@nixpkgs.nixlore.dev>
 In-Reply-To: <371149@nixpkgs.nixlore.dev>
 References: <371149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371149/commits/20b148aae78d1f9cabe843665fb9ba7f1cbae021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371149/commits/598874d4e2db5965fbeac1316f35f6fccc853b7a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc353483c70ddb56bd06f4616f4bc41f59fbefe0)
+(cherry picked from commit e4f44407a7a9a5561cd6b589a6d27e7a8f91a720)
 ---
- pkgs/development/web/nodejs/v18.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/web/nodejs/v22.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 56e54d6fba9e..a67a1538f83e 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -65,5 +65,15 @@ buildNodejs {
-       stripLen = 1;
-       hash = "sha256-6y3aEqxNC4iTQEv1oewodJrhOHxjp5xZMq1P1QL94Rg=";
-     })
-+    # Fix for https://github.com/NixOS/nixpkgs/issues/355919
-+    # FIXME: remove after a minor point release
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815.patch?full_index=1";
-+      hash = "sha256-5FZfozYWRa1ZI/f+e+xpdn974Jg2DbiHbua13XUQP5E=";
-+    })
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/f270462c09ddfd770291a7c8a2cd204b2c63d730.patch?full_index=1";
-+      hash = "sha256-Err0i5g7WtXcnhykKgrS3ocX7/3oV9UrT0SNeRtMZNU=";
-+    })
-   ] ++ gypPatches;
- }
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 8f57d42057c7..2e4645af5590 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -8,8 +8,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "22.11.0";
+-  sha256 = "bbf0297761d53aefda9d7855c57c7d2c272b83a7b5bad4fea9cb29006d8e1d35";
++  version = "22.12.0";
++  sha256 = "fe1bc4be004dc12721ea2cb671b08a21de01c6976960ef8a1248798589679e16";
+   patches = [
+     ./configure-emulator.patch
+     ./configure-armv6-vfpv2.patch
+@@ -21,10 +21,6 @@ buildNodejs {
+ 
+     # Fix for https://github.com/NixOS/nixpkgs/issues/355919
+     # FIXME: remove after a minor point release
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815.patch?full_index=1";
+-      hash = "sha256-5FZfozYWRa1ZI/f+e+xpdn974Jg2DbiHbua13XUQP5E=";
+-    })
+     (fetchpatch2 {
+       url = "https://github.com/nodejs/node/commit/f270462c09ddfd770291a7c8a2cd204b2c63d730.patch?full_index=1";
+       hash = "sha256-Err0i5g7WtXcnhykKgrS3ocX7/3oV9UrT0SNeRtMZNU=";

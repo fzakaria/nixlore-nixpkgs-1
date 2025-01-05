@@ -1,17 +1,21 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Nvidia X11
-Date: Sun, 05 Jan 2025 21:48:19 +0000
-Message-ID: <371259.c2571761259@nixpkgs.nixlore.dev>
-In-Reply-To: <371259@nixpkgs.nixlore.dev>
-References: <371259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] poetry: 1.8.5 -> 2.0.0
+Date: Sun, 05 Jan 2025 21:49:06 +0000
+Message-ID: <371138.rc1903345775@nixpkgs.nixlore.dev>
+In-Reply-To: <371138.rc1903289555@nixpkgs.nixlore.dev>
+References: <371138@nixpkgs.nixlore.dev> <371138.rc1903289555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371259#issuecomment-2571761259
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138#discussion_r1903345775
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You making the derivatiation was a little mistake I fixed in this pr 
-https://github.com/NixOS/nixpkgs/pull/365711
-Basically there where the wrong drivers used when using stable should work properly by now I hope
+> diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
+> @@ -17,14 +17,27 @@ let
+>        # We keep the override around even when the versions match, as
+>        # it's likely to become relevant again after the next Poetry update.
+>        poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+
+Ooooh got it, thanks for the enlightenment !

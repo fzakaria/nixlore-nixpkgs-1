@@ -1,15 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: add darwin support and do minor refactor
-Date: Sat, 04 Jan 2025 14:56:51 +0000
-Message-ID: <369559.c2571325967@nixpkgs.nixlore.dev>
-In-Reply-To: <369559@nixpkgs.nixlore.dev>
-References: <369559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nettle: 3.10.0 -> 3.10.1
+Date: Sun, 05 Jan 2025 18:46:03 +0000
+Message-ID: <369579.r2530947706@nixpkgs.nixlore.dev>
+In-Reply-To: <369579@nixpkgs.nixlore.dev>
+References: <369579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369559#issuecomment-2571325967
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369579#pullrequestreview-2530947706
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first glance, this looks pretty good—thanks! Will get to full review and testing soon-ish.
+Approved.
+
+Built on `aarch64-darwin`.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

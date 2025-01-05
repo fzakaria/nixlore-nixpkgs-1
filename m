@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "someone-stole-my-name" <someone-stole-my-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phosh: enable services.graphical-desktop
-Date: Wed, 25 Dec 2024 11:31:07 +0000
-Message-ID: <354465.c2561849521@nixpkgs.nixlore.dev>
-In-Reply-To: <354465@nixpkgs.nixlore.dev>
-References: <354465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/amuled: add systemd hardening options
+Date: Sun, 05 Jan 2025 11:12:27 +0000
+Message-ID: <354517.c2571588689@nixpkgs.nixlore.dev>
+In-Reply-To: <354517@nixpkgs.nixlore.dev>
+References: <354517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354465#issuecomment-2561849521
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354517#issuecomment-2571588689
+X-GitHub-Login: someone-stole-my-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is out of scope of this PR but if you happen to implement it, please ping me.
+Thanks for the review @xanderio, I just squashed and edited the commit message, please take a look again.

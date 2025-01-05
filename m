@@ -1,33 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] changedetection-io: 0.47.06 -> 0.48.05
-Date: Sun, 05 Jan 2025 21:34:12 +0000
-Message-ID: <370831.r2530967852@nixpkgs.nixlore.dev>
-In-Reply-To: <370831@nixpkgs.nixlore.dev>
-References: <370831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {licenses, check-meta}: add support for faircode licenses and specific license acceptance
+Date: Sun, 05 Jan 2025 21:51:07 +0000
+Message-ID: <370685.rc1903346029@nixpkgs.nixlore.dev>
+In-Reply-To: <370685.patch.b31a9261f23d@nixpkgs.nixlore.dev>
+References: <370685@nixpkgs.nixlore.dev> <370685.patch.b31a9261f23d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370831#pullrequestreview-2530967852
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685#discussion_r1903346029
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -2,25 +2,41 @@
+> [...]
+> +      # Most of our licenses are Free, explicitly declare unfree additions as such!
+> +      free ? true,
+> +      deprecated ? false,
+> +      spdxId ? null,
+> +      url ? null,
+> +      fullName ? null,
+> +      redistributable ? free,
+> +      faircode ? false,
 
-App starts, changelogs look acceptable for a backport.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370831`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- changedetection-io
-- changedetection-io.dist
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Are Faircode licenses not a superset of free licenses? Why wouldn't we have `faircode ? free`, and assert that `free -> faircode` instead of asserting `!(free && faircode)`?

@@ -1,27 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] smap: init at 0.1.12
-Date: Sun, 05 Jan 2025 15:36:20 +0000
-Message-ID: <371146.rc1903294442@nixpkgs.nixlore.dev>
-In-Reply-To: <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
-References: <371146@nixpkgs.nixlore.dev> <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harsh: 0.10.6 -> 0.10.7
+Date: Sun, 05 Jan 2025 15:37:03 +0000
+Message-ID: <371119.r2530922273@nixpkgs.nixlore.dev>
+In-Reply-To: <371119@nixpkgs.nixlore.dev>
+References: <371119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146#discussion_r1903294442
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371119#pullrequestreview-2530922273
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smap/package.nix b/pkgs/by-name/sm/smap/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    "-w"
-> +  ];
-> +
-> +  meta = {
-> +    description = "A drop-in replacement for Nmap powered by shodan.io";
-> +    homepage = "https://github.com/s0md3v/Smap";
-> +    license = lib.licenses.agpl3Only;
-> +    maintainers = with lib.maintainers; [ ];
+Approved.
 
-No maintainers?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

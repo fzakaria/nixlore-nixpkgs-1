@@ -1,31 +1,31 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] torque: update homepage
-Date: Sun, 05 Jan 2025 18:12:18 +0000
-Message-ID: <371209.patch.3e7bfaf54581@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] procodile: update homepage
+Date: Sun, 05 Jan 2025 18:12:19 +0000
+Message-ID: <371209.patch.87c0ae4fc723@nixpkgs.nixlore.dev>
 In-Reply-To: <371209@nixpkgs.nixlore.dev>
 References: <371209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209/commits/3e7bfaf54581c0861631da686cb291015945e325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209/commits/87c0ae4fc723813f3f86b67d447acc279e4bc4dc
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/computing/torque/default.nix | 2 +-
+ pkgs/tools/system/procodile/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
-index 74b5fa8dd043..49210ab7179a 100644
---- a/pkgs/servers/computing/torque/default.nix
-+++ b/pkgs/servers/computing/torque/default.nix
-@@ -91,7 +91,7 @@ stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/tools/system/procodile/default.nix b/pkgs/tools/system/procodile/default.nix
+index 43faa0af6e59..45a17384e6db 100644
+--- a/pkgs/tools/system/procodile/default.nix
++++ b/pkgs/tools/system/procodile/default.nix
+@@ -13,7 +13,7 @@ bundlerApp {
  
    meta = with lib; {
--    homepage = "http://www.adaptivecomputing.com/products/open-source/torque";
-+    homepage = "https://github.com/adaptivecomputing/torque";
-     description = "Resource management system for submitting and controlling jobs on supercomputers, clusters, and grids";
-     platforms = platforms.linux;
-     license = "TORQUEv1.1";
+     description = "Run processes in the background (and foreground) on Mac & Linux from a Procfile (for production and/or development environments)";
+-    homepage = "https://adam.ac/procodile";
++    homepage = "https://github.com/adamcooke/procodile";
+     license = with licenses; mit;
+     maintainers = with maintainers; [
+       manveru

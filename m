@@ -1,13 +1,13 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] various: fix cross / strictDeps build
-Date: Sun, 05 Jan 2025 23:15:02 +0000
-Message-ID: <370256.rc1903358543@nixpkgs.nixlore.dev>
-In-Reply-To: <370256.patch.f01beefa3d3d@nixpkgs.nixlore.dev>
-References: <370256@nixpkgs.nixlore.dev> <370256.patch.f01beefa3d3d@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 23:24:47 +0000
+Message-ID: <370256.rc1903359999@nixpkgs.nixlore.dev>
+In-Reply-To: <370256.rc1903358543@nixpkgs.nixlore.dev>
+References: <370256@nixpkgs.nixlore.dev> <370256.rc1903358543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256#discussion_r1903358543
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256#discussion_r1903359999
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,10 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    fastjet # fastjet-config
 > +  ];
 
-```suggestion
-  configureFlags = [
-    "--fastjet-config=${lib.getExe' (lib.getDev fastjet) "fastjet-config"}"
-  ];
-```
+Is there an advantage to this? We usually just include `pkg-config` rather than passing the full path to the build.
 
-i would hope similar options exist for `fltk-config` users too
+Though it does seem like it should probably be its own output or separate package.

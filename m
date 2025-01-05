@@ -1,15 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev: substitute /usr/bin/cat in rules
-Date: Sun, 05 Jan 2025 22:35:03 +0000
-Message-ID: <370740.merged.1736116503@nixpkgs.nixlore.dev>
-In-Reply-To: <370740@nixpkgs.nixlore.dev>
-References: <370740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {licenses, check-meta}: add support for faircode licenses and specific license acceptance
+Date: Sun, 05 Jan 2025 22:42:14 +0000
+Message-ID: <370685.rc1903353576@nixpkgs.nixlore.dev>
+In-Reply-To: <370685.rc1903346029@nixpkgs.nixlore.dev>
+References: <370685@nixpkgs.nixlore.dev> <370685.rc1903346029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370740
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685#discussion_r1903353576
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5abdde9f601a35c4ec069473ae5c10f78b32cee2.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -2,25 +2,41 @@
+> [...]
+> +      # Most of our licenses are Free, explicitly declare unfree additions as such!
+> +      free ? true,
+> +      deprecated ? false,
+> +      spdxId ? null,
+> +      url ? null,
+> +      fullName ? null,
+> +      redistributable ? free,
+> +      faircode ? false,
+
+That sounds like a reasonable take to me; consider my feedback above entirely conditional on adding this metadata at all, which you rightly identify as the larger question.

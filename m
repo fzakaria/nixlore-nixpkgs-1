@@ -1,59 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] faust2: fix cross / strictDeps build
-Date: Sun, 05 Jan 2025 17:43:42 +0000
-Message-ID: <370582.c2571700760@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 17:45:09 +0000
+Message-ID: <370582.c2571701106@nixpkgs.nixlore.dev>
 In-Reply-To: <370582@nixpkgs.nixlore.dev>
 References: <370582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370582#issuecomment-2571700760
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370582#issuecomment-2571701106
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370582`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- magnetophonDSP.ConstantDetuneChorus
-
-  :x: 2 packages failed to build:
-
-- faust2csound
-- magnetophonDSP.VoiceOfFaust
-
-  :white_check_mark: 25 packages built:
-
-- faust (faust2)
-- faust2alqt
-- faust2alsa
-- faust2firefox
-- faust2jack
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faust2sc
-- faustPhysicalModeling
-- faustlive
-- guitarix
-- kapitonov-plugins-pack
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mooSpace
-- open-music-kontrollers.mephisto
-- tambura
+For the second failure: #370993

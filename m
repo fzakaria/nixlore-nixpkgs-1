@@ -1,59 +1,26 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alsa-ucm-conf: switch to `finalAttrs` pattern
-Date: Sun, 05 Jan 2025 12:07:55 +0000
-Message-ID: <371108.patch.c18ebb216645@nixpkgs.nixlore.dev>
-In-Reply-To: <371108@nixpkgs.nixlore.dev>
-References: <371108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n98-magerun2: use tag; add versionCheckHook
+Date: Sun, 05 Jan 2025 12:13:47 +0000
+Message-ID: <371107.c2571605062@nixpkgs.nixlore.dev>
+In-Reply-To: <371107@nixpkgs.nixlore.dev>
+References: <371107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371108/commits/c18ebb2166459345caeaeeac3610fe5953f7b885
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371107#issuecomment-2571605062
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alsa-ucm-conf/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alsa-ucm-conf/package.nix b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-index 6cefe06a8e4d..9d727e8d21ab 100644
---- a/pkgs/by-name/al/alsa-ucm-conf/package.nix
-+++ b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-@@ -7,12 +7,12 @@
-   kmod,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "alsa-ucm-conf";
-   version = "1.2.12";
- 
-   src = fetchurl {
--    url = "mirror://alsa/lib/alsa-ucm-conf-${version}.tar.bz2";
-+    url = "mirror://alsa/lib/alsa-ucm-conf-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-Fo58BUm3v4mRCS+iv7kDYx33edxMQ+6PQnf8t3LYwDU=";
-   };
- 
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-     url = "https://www.alsa-project.org/files/pub/lib/";
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://www.alsa-project.org/";
-     description = "ALSA Use Case Manager configuration";
- 
-@@ -57,8 +57,8 @@ stdenv.mkDerivation rec {
-       MIDI functionality to the Linux-based operating system.
-     '';
- 
--    license = licenses.bsd3;
--    maintainers = [ maintainers.roastiek ];
--    platforms = platforms.linux;
-+    license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.roastiek ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371107`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n98-magerun2

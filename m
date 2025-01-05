@@ -1,31 +1,52 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] perlPackages.Hailo: update homepage
-Date: Sun, 05 Jan 2025 18:12:14 +0000
-Message-ID: <371209.patch.4e88251557fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] python312Packages.pyparser: update homepage and src
+Date: Sun, 05 Jan 2025 18:12:15 +0000
+Message-ID: <371209.patch.660282640d3f@nixpkgs.nixlore.dev>
 In-Reply-To: <371209@nixpkgs.nixlore.dev>
 References: <371209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209/commits/4e88251557fb3a7d7942dcaed6e70890606e1b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209/commits/660282640d3f816bee07637e523c4646d5709e0f
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pyparser/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4403115a5edd..919f2603dfb1 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11451,7 +11451,7 @@ with self; {
-     '';
-     meta = {
-       description = "Pluggable Markov engine analogous to MegaHAL";
--      homepage = "https://hailo.org";
-+      homepage = "https://github.com/hailo/hailo";
-       license = with lib.licenses; [ artistic1 gpl1Plus ];
-       mainProgram = "hailo";
-     };
+diff --git a/pkgs/development/python-modules/pyparser/default.nix b/pkgs/development/python-modules/pyparser/default.nix
+index 7b78bf6f27f0..57ce2f2f9d9b 100644
+--- a/pkgs/development/python-modules/pyparser/default.nix
++++ b/pkgs/development/python-modules/pyparser/default.nix
+@@ -1,7 +1,7 @@
+ {
+   buildPythonPackage,
+   lib,
+-  fetchFromBitbucket,
++  fetchhg,
+   parse,
+ }:
+ 
+@@ -11,9 +11,8 @@ buildPythonPackage rec {
+   format = "setuptools";
+ 
+   # Missing tests on Pypi
+-  src = fetchFromBitbucket {
+-    owner = "rw_grim";
+-    repo = pname;
++  src = fetchhg {
++    url = "https://keep.imfreedom.org/grim/pyparser";
+     rev = "v${version}";
+     sha256 = "0aplb4zdpgbpmaw9qj0vr7qip9q5w7sl1m1lp1nc9jmjfij9i0hf";
+   };
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Simple library that makes it easier to parse files";
+-    homepage = "https://bitbucket.org/rw_grim/pyparser";
++    homepage = "https://keep.imfreedom.org/grim/pyparser";
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.nico202 ];
+   };

@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsa-ucm-conf: fix hardcoded FHS paths
-Date: Sun, 05 Jan 2025 21:43:19 +0000
-Message-ID: <371108.merged.1736113399@nixpkgs.nixlore.dev>
-In-Reply-To: <371108@nixpkgs.nixlore.dev>
-References: <371108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] poetry: 1.8.5 -> 2.0.0
+Date: Sun, 05 Jan 2025 21:43:41 +0000
+Message-ID: <371138.rc1903344992@nixpkgs.nixlore.dev>
+In-Reply-To: <371138.rc1903289555@nixpkgs.nixlore.dev>
+References: <371138@nixpkgs.nixlore.dev> <371138.rc1903289555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371108
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138#discussion_r1903344992
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f58a39c8cf78c5f5d93ca0186594f6a34e33296b.
+> diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
+> @@ -17,14 +17,27 @@ let
+>        # We keep the override around even when the versions match, as
+>        # it's likely to become relevant again after the next Poetry update.
+>        poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+
+No, we're overriding `version`.

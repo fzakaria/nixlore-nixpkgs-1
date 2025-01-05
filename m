@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove obsolete aligned allocation workarounds
-Date: Sun, 05 Jan 2025 20:29:18 +0000
-Message-ID: <370749.c2571742342@nixpkgs.nixlore.dev>
-In-Reply-To: <370749@nixpkgs.nixlore.dev>
-References: <370749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lomiri.lomiri-schemas: 0.1.5 -> 0.1.6
+Date: Sun, 05 Jan 2025 20:30:15 +0000
+Message-ID: <370966.c2571742549@nixpkgs.nixlore.dev>
+In-Reply-To: <370966@nixpkgs.nixlore.dev>
+References: <370966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370749#issuecomment-2571742342
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370966#issuecomment-2571742549
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,89 +16,65 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370749`
+Command: `nixpkgs-review pr 370966`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 38 packages built:
 
-- cinny
-- cinny-desktop
-- cinny-unwrapped
-- sortmerna
+- ayatana-indicator-bluetooth
+- ayatana-indicator-datetime
+- ayatana-indicator-display
+- ayatana-indicator-power
+- ayatana-indicator-session
+- ayatana-indicator-sound
+- libayatana-common
+- lomiri.lomiri
+- lomiri.lomiri-app-launch
+- lomiri.lomiri-app-launch.dev
+- lomiri.lomiri-app-launch.doc
+- lomiri.lomiri-camera-app
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-content-hub
+- lomiri.lomiri-content-hub.dev
+- lomiri.lomiri-content-hub.doc
+- lomiri.lomiri-content-hub.examples
+- lomiri.lomiri-docviewer-app
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-gallery-app
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-indicator-network.dev
+- lomiri.lomiri-indicator-network.doc
+- lomiri.lomiri-mediaplayer-app
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-schemas
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-url-dispatcher
+- lomiri.lomiri-url-dispatcher.dev
+- lomiri.lomiri-url-dispatcher.lib
+- lomiri.morph-browser
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lomiri.telephony-service
+- lomiri.teleports
 
-  :x: 20 packages failed to build:
+---
 
-- hepmc3
-- herwig
-- ligo
-- mailpit
-- matrix-authentication-service
-- ns-3
-- p2pool
-- python312Packages.halide
-- python312Packages.hepmc3
-- rivet (python312Packages.rivet)
-- python313Packages.halide
-- python313Packages.hepmc3
-- python313Packages.rivet
-- root
-- sherpa
-- spades
-- thepeg
-- xfitter
-- yoda-with-root
-- zeek
+Successfully ran the following VM tests as well:
+- ayatana-indicators
+- lomiri
+- lomiri-camera-app
+- lomiri-clock-app
+- lomiri-docviewer-app
+- lomiri-filemanager-app
+- lomiri-gallery-app
+- lomiri-mediaplayer-app
+- lomiri-system-settings
+- morph-browser
+- teleports
 
-  :white_check_mark: 47 packages built:
-
-- blockbook
-- blockstream-electrs
-- caf
-- chickenPackages_5.chickenEggs.rocksdb
-- conduwuit
-- electrs
-- fulcrum
-- grafana
-- halide
-- haskellPackages.rocksdb-haskell
-- haskellPackages.rocksdb-haskell-jprupp
-- haskellPackages.rocksdb-haskell-jprupp.doc
-- haskellPackages.rocksdb-haskell.doc
-- haskellPackages.rocksdb-query
-- haskellPackages.rocksdb-query.doc
-- lief
-- lief.py (python312Packages.lief ,python312Packages.lief.py)
-- luaformatter
-- matrix-conduit
-- mold
-- mold-wrapped
-- naja
-- naja.dev
-- naja.lib
-- polkadot
-- python312Packages.zeek (python312Packages.zeek.py)
-- python313Packages.lief (python313Packages.lief.py)
-- python313Packages.zeek (python313Packages.zeek.py)
-- qdrant
-- rocksdb
-- rocksdb.tools
-- rocksdb_6_23
-- rocksdb_6_23.tools
-- rocksdb_7_10
-- rocksdb_7_10.tools
-- rocksdb_8_11
-- rocksdb_8_11.tools
-- rocksdb_8_3
-- rocksdb_8_3.tools
-- solana-cli
-- sonic-server
-- stalwart-mail
-- surrealdb
-- trueseeing
-- trueseeing.dist
-- ueberzugpp
-- ytfzf
-
-According to `hydra-check`, all of the failures are already present on `master` except for `mailpit`, which the community builder fails to build in the same way even on `master`, even with the sandbox off. Go figure.
+With the patch to LAL, this should be good to go now.

@@ -1,22 +1,59 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/strongswan: improve testing of both swanctl and base strongswan module
-Date: Sun, 05 Jan 2025 17:38:32 +0000
-Message-ID: <370840.rc1903312395@nixpkgs.nixlore.dev>
-In-Reply-To: <370840.patch.25ecc0ed58ca@nixpkgs.nixlore.dev>
-References: <370840@nixpkgs.nixlore.dev> <370840.patch.25ecc0ed58ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] faust2: fix cross / strictDeps build
+Date: Sun, 05 Jan 2025 17:43:42 +0000
+Message-ID: <370582.c2571700760@nixpkgs.nixlore.dev>
+In-Reply-To: <370582@nixpkgs.nixlore.dev>
+References: <370582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370840#discussion_r1903312395
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370582#issuecomment-2571700760
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/strongswan.nix b/nixos/modules/services/networking/strongswan.nix
-> @@ -81,6 +82,8 @@ in
->    options.services.strongswan = {
->      enable = mkEnableOption "strongSwan";
->  
-> +    package = mkPackageOption pkgs "strongswan" { };
+## `nixpkgs-review` result
 
-Where is the package option used?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370582`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- magnetophonDSP.ConstantDetuneChorus
+
+  :x: 2 packages failed to build:
+
+- faust2csound
+- magnetophonDSP.VoiceOfFaust
+
+  :white_check_mark: 25 packages built:
+
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- guitarix
+- kapitonov-plugins-pack
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- open-music-kontrollers.mephisto
+- tambura

@@ -1,91 +1,55 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: llvmPackages_17.clang
-Date: Sun, 05 Jan 2025 08:07:32 +0000
-Message-ID: <371077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] celestegame: init at 1.4.0.0{,+everest.5806}
+Date: Sun, 05 Jan 2025 08:10:05 +0000
+Message-ID: <371078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371077
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371078
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Celeste, a 2D platformer game about climing a mountain.
 
-Steps to reproduce the behavior:
+One needs to obtain the source by purchasing and downloading from itch.io, which is a zip file that contains the installation dir structure at top level. Alternatively, you can use `overrideSrc` to override it, in case the source you got is different from that from itch.io in terms of hash but can just work fine anyway (e.g. ripped from CD, removing DRM from the Steam version, pirated copy, etc).
 
-1. build blender on a aarch64-linux system, which depends on clang 17 due to ispc
+Install with Everest (the mod loader) by overriding `everest`, which is expected to be a derivation. You can use `celestegame.passthru.everest` or `celestegame.passthru.everest-bin`. The bin package is there because I failed to package from source at first. It will be deleted if there is no good reason to keep it. ~~Currently the source of the bin package is from the Azure pipeline build of my PR to the upstream, which is only kept for 10 days.~~ I can use the build of the main branch now because EverestAPI/Everest#871 was merged.
 
-## Build log
+Installing mods requires putting them (zip files) in the `Mods` dir in the game installation dir, which is read-only. To work around this, one needs to override the `writableDir` argument to provide a writable path. All things in the game installation dir that needs writability are symlinked to the path provided by `writableDir`.
 
-Build Log
-```
-error: builder for '/nix/store/9nx6b13kxjw969226n51bmxb51izf4hc-clang-17.0.6.drv' failed with exit code 1;
-       last 25 log lines:
-       >   756 | #define KEYWORD_ATTRIBUTE(X) KEYWORD(X, KEYALL)
-       >       |                              ^~~~~~~
-       > /build/clang-src-17.0.6/clang/build/include/clang/Basic/AttrTokenKinds.inc:9:1: note: in expansion of macro 'KEYWORD_ATTRIBUTE'
-       >     9 | KEYWORD_ATTRIBUTE(__arm_streaming)
-       >       | ^~~~~~~~~~~~~~~~~
-       > /build/clang-src-17.0.6/clang/build/include/clang/Basic/AttrTokenKinds.inc:9:19: warning: 'streaming' attribute only applies to function types [-Wattributes]
-       >     9 | KEYWORD_ATTRIBUTE(__arm_streaming)
-       >       |                   ^~~~~~~~~~~~~~~
-       > /build/clang-src-17.0.6/clang/include/clang/Basic/TokenKinds.h:26:16: note: in definition of macro 'TOK'
-       >    26 | #define TOK(X) X,
-       >       |                ^
-       > /build/clang-src-17.0.6/clang/include/clang/Basic/TokenKinds.def:756:30: note: in expansion of macro 'KEYWORD'
-       >   756 | #define KEYWORD_ATTRIBUTE(X) KEYWORD(X, KEYALL)
-       >       |                              ^~~~~~~
-       > /build/clang-src-17.0.6/clang/build/include/clang/Basic/AttrTokenKinds.inc:9:1: note: in expansion of macro 'KEYWORD_ATTRIBUTE'
-       >     9 | KEYWORD_ATTRIBUTE(__arm_streaming)
-       >       | ^~~~~~~~~~~~~~~~~
-       > /build/clang-src-17.0.6/clang/build/include/clang/Basic/AttrTokenKinds.inc: In function 'constexpr bool clang::tok::isRegularKeywordAttribute(TokenKind)':
-       > /build/clang-src-17.0.6/clang/include/clang/Basic/TokenKinds.h:112:44: error: 'kw___arm_streaming' is not a member of 'clang::tok'
-       >   112 | #define KEYWORD_ATTRIBUTE(X) || (K == tok::kw_##X)
-       >       |                                            ^~~
-       > /build/clang-src-17.0.6/clang/build/include/clang/Basic/AttrTokenKinds.inc:9:1: note: in expansion of macro 'KEYWORD_ATTRIBUTE'
-       >     9 | KEYWORD_ATTRIBUTE(__arm_streaming)
-       >       | ^~~~~~~~~~~~~~~~~
-       > ninja: build stopped: subcommand failed.
-       For full logs, run 'nix log /nix/store/9nx6b13kxjw969226n51bmxb51izf4hc-clang-17.0.6.drv'.
-error: 1 dependencies of derivation '/nix/store/59p6d6p595d7s891vm0kkc8midbd1bnp-ispc-1.25.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/w2g6yqclds96iq6hj73gj8ahgs2q1zj9-embree-4.3.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/pqy4icgf95767i092mnspg0b171qzn1z-python3.11-openusd-24.08.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ycaf063fw2hxnh103jzididg3fzwhsdl-blender-4.3.2.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/2n01x52swaz60zxhc2k385pywlmy98z1-user-environment.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/i2l27rgy0jcli041jilzyr3zy8vw9hfl-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/fwnc83s4bpbzw67r4g9xx41chq5v4619-nixos-system-nixos-25.05.20250105.8bc4f19.drv' failed to build
-```
-## Additional context
+One can manage mods using Olympus by adding the game installation path as a game installation in Olympus. If Olympus is installed by using the one packaged in #309327, it can launch manage mods just fine with this installation. However, because the install path is in nix store and subject to frequent change, one has to often update the path in Olympus. For convenience, one can override the `gameDir` argument to make it automatically symlinked to the new installation when the new one launches.
 
-Related patch and issue: https://github.com/llvm/llvm-project/issues/106521#issuecomment-2337175680
+## Things done
 
-Alternatively maybe llvm could be updated in the ispc package but not sure if that is possible.
-
-## Metadata
-```
- - system: `"aarch64-linux"`
- - host os: `Linux 6.6.69, NixOS, 24.11 (Vicuna), 24.11.712329.d29ab98cd4a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos-24.11.712329.d29ab98cd4a7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-## Notify maintainers
-
-@RossComputerGuy
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371077
+GitHub: https://github.com/NixOS/nixpkgs/pull/371078
+base-commit: d07d03d0bbe235eb05a30ecbe95ce8ca994cb1aa

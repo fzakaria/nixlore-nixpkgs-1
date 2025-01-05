@@ -1,47 +1,145 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] river: 0.3.6 -> 0.3.7
-Date: Sun, 05 Jan 2025 15:22:07 +0000
-Message-ID: <371150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] river: fix updateScript
+Date: Sun, 05 Jan 2025 15:22:08 +0000
+Message-ID: <371150.patch.2003ac153ac2@nixpkgs.nixlore.dev>
+In-Reply-To: <371150@nixpkgs.nixlore.dev>
+References: <371150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371150/commits/2003ac153ac22051340966fffb3a99f95c1fd122
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/river/river/releases/tag/v0.3.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ri/river/package.nix | 59 ++++++++++++++++---------------
+ pkgs/by-name/ri/river/update.nu   |  9 -----
+ pkgs/by-name/ri/river/update.sh   | 14 ++++++++
+ 3 files changed, 45 insertions(+), 37 deletions(-)
+ delete mode 100755 pkgs/by-name/ri/river/update.nu
+ create mode 100755 pkgs/by-name/ri/river/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371150
-base-commit: 0490c3c5e7b04058097853766258eaf5bf57cd85
+diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
+index 7cb285fb0cf8..b3ebddac7522 100644
+--- a/pkgs/by-name/ri/river/package.nix
++++ b/pkgs/by-name/ri/river/package.nix
+@@ -1,24 +1,25 @@
+-{ lib
+-, stdenv
+-, callPackage
+-, fetchFromGitea
+-, libGL
+-, libX11
+-, libevdev
+-, libinput
+-, libxkbcommon
+-, pixman
+-, pkg-config
+-, scdoc
+-, udev
+-, wayland
+-, wayland-protocols
+-, wayland-scanner
+-, wlroots_0_18
+-, xwayland
+-, zig_0_13
+-, withManpages ? true
+-, xwaylandSupport ? true
++{
++  lib,
++  stdenv,
++  callPackage,
++  fetchFromGitea,
++  libGL,
++  libX11,
++  libevdev,
++  libinput,
++  libxkbcommon,
++  pixman,
++  pkg-config,
++  scdoc,
++  udev,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++  wlroots_0_18,
++  xwayland,
++  zig_0_13,
++  withManpages ? true,
++  xwaylandSupport ? true,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,8 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland-scanner
+     xwayland
+     zig_0_13.hook
+-  ]
+-  ++ lib.optional withManpages scdoc;
++  ] ++ lib.optional withManpages scdoc;
+ 
+   buildInputs = [
+     libGL
+@@ -60,10 +60,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontConfigure = true;
+ 
+-  zigBuildFlags = [
+-    "--system"
+-    "${finalAttrs.deps}"
+-  ] ++ lib.optional withManpages "-Dman-pages" ++ lib.optional xwaylandSupport "-Dxwayland";
++  zigBuildFlags =
++    [
++      "--system"
++      "${finalAttrs.deps}"
++    ]
++    ++ lib.optional withManpages "-Dman-pages"
++    ++ lib.optional xwaylandSupport "-Dxwayland";
+ 
+   postInstall = ''
+     install contrib/river.desktop -Dt $out/share/wayland-sessions
+@@ -71,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     providedSessions = [ "river" ];
+-    updateScript = ./update.nu;
++    updateScript = ./update.sh;
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/ri/river/update.nu b/pkgs/by-name/ri/river/update.nu
+deleted file mode 100755
+index a14e241e0bcf..000000000000
+--- a/pkgs/by-name/ri/river/update.nu
++++ /dev/null
+@@ -1,9 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i nu -p nushell common-updater-scripts zon2nix
+-
+-let latest_tag = list-git-tags --url=https://codeberg.org/river/river | lines | sort --natural | str replace v '' | last
+-update-source-version river $latest_tag
+-
+-http get $"https://codeberg.org/river/river/raw/tag/v($latest_tag)/build.zig.zon" | save build.zig.zon
+-zon2nix | save -f pkgs/by-name/ri/river/build.zig.zon.nix
+-rm build.zig.zon
+diff --git a/pkgs/by-name/ri/river/update.sh b/pkgs/by-name/ri/river/update.sh
+new file mode 100755
+index 000000000000..1cca378b3daf
+--- /dev/null
++++ b/pkgs/by-name/ri/river/update.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style
++
++latest_tag=$(list-git-tags --url=https://codeberg.org/river/river | sed 's/^v//' | tail -n 1)
++
++update-source-version river "$latest_tag"
++
++wget "https://codeberg.org/river/river/raw/tag/v${latest_tag}/build.zig.zon"
++nix --extra-experimental-features 'nix-command flakes' run github:Cloudef/zig2nix#zon2nix -- build.zig.zon >pkgs/by-name/ri/river/build.zig.zon.nix
++# strip file protocol
++sed -i '\|file = unpackZigArtifact { inherit name; artifact = /. + path; };|d' pkgs/by-name/ri/river/build.zig.zon.nix
++nixfmt pkgs/by-name/ri/river/build.zig.zon.nix
++
++rm -f build.zig.zon build.zig.zon2json-lock

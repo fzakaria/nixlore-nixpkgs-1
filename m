@@ -1,80 +1,30 @@
 From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] textualeffects: init at 0.1.3
-Date: Sun, 05 Jan 2025 22:02:53 +0000
-Message-ID: <371271.patch.6a641f9dacfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] oterm: fix runtime error: missing textualeffects (#366021)
+Date: Sun, 05 Jan 2025 22:02:54 +0000
+Message-ID: <371271.patch.238a1ba63821@nixpkgs.nixlore.dev>
 In-Reply-To: <371271@nixpkgs.nixlore.dev>
 References: <371271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371271/commits/6a641f9dacfabae4772076eb9ff35a9f356aff4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371271/commits/238a1ba63821e93de8c02febd8fa045fbb5bd256
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-textualeffects: integrate code-review comments
-
-textualeffects: integrate code-review comments
 ---
- .../python-modules/textualeffects/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/textualeffects/default.nix
+ pkgs/by-name/ot/oterm/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/textualeffects/default.nix b/pkgs/development/python-modules/textualeffects/default.nix
-new file mode 100644
-index 000000000000..889c7314859d
---- /dev/null
-+++ b/pkgs/development/python-modules/textualeffects/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
-+  hatchling,
-+  terminaltexteffects,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "textualeffects";
-+  version = "0.1.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-s6LrsCJu/ubDIXQqxQlY2HVbzDc9+FtUE9oBSulUsm8=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ terminaltexteffects ];
-+
-+  pythonImportsCheck = [ "textualeffects" ];
-+
-+  # no tests implemented
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Visual effects for Textual, a TerminalTextEffects wrapper";
-+    homepage = "https://github.com/ggozad/textualeffects";
-+    changelog = "https://github.com/ggozad/textualeffects/blob/v${version}/CHANGES.txt";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gaelj ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2dcf414795ba..ec3c6fc9c337 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16138,6 +16138,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
+index c9cae817ef92..fa2d2a68036c 100644
+--- a/pkgs/by-name/ot/oterm/package.nix
++++ b/pkgs/by-name/ot/oterm/package.nix
+@@ -40,6 +40,7 @@ python3Packages.buildPythonApplication rec {
+     python-dotenv
+     rich-pixels
+     textual
++    textualeffects
+     typer
+   ];
  
-   textual-universal-directorytree = callPackage ../development/python-modules/textual-universal-directorytree { };
- 
-+  textualeffects = callPackage ../development/python-modules/textualeffects { };
-+
-   textual-textarea = callPackage ../development/python-modules/textual-textarea { };
- 
-   testbook = callPackage ../development/python-modules/testbook { };

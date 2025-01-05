@@ -1,28 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] Influxdb{2}: fix build with Rust1.83 compat
-Date: Sun, 05 Jan 2025 10:58:19 +0000
-Message-ID: <370387.c2571585099@nixpkgs.nixlore.dev>
-In-Reply-To: <370387@nixpkgs.nixlore.dev>
-References: <370387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kmonad: add new option enableHardening
+Date: Sun, 05 Jan 2025 11:01:13 +0000
+Message-ID: <370437.r2530871889@nixpkgs.nixlore.dev>
+In-Reply-To: <370437@nixpkgs.nixlore.dev>
+References: <370437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370387#issuecomment-2571585099
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370437#pullrequestreview-2530871889
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on my system, seems to work well!
 
-Command: `nixpkgs-review pr 370387`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- influxdb
-- influxdb2
-- influxdb2-server
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

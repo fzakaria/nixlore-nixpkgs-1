@@ -1,22 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "belamu" <belamu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/galene: add turnAddress option and fix httpAddress
-Date: Fri, 03 Jan 2025 11:02:30 +0000
-Message-ID: <353421.rc1901678977@nixpkgs.nixlore.dev>
-In-Reply-To: <353421.patch.0512de251218@nixpkgs.nixlore.dev>
-References: <353421@nixpkgs.nixlore.dev> <353421.patch.0512de251218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
+Date: Sun, 05 Jan 2025 11:04:24 +0000
+Message-ID: <353086.rc1903246918@nixpkgs.nixlore.dev>
+In-Reply-To: <353086.rc1832644539@nixpkgs.nixlore.dev>
+References: <353086@nixpkgs.nixlore.dev> <353086.rc1832644539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353421#discussion_r1901678977
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#discussion_r1903246918
+X-GitHub-Login: belamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
-> @@ -145,6 +152,8 @@ in
->            WorkingDirectory = cfg.stateDir;
->            ExecStart = ''${cfg.package}/bin/galene \
->            ${optionalString (cfg.insecure) "-insecure"} \
-> +          -http ${cfg.httpAddress}:${cfg.httpPort} \
+> diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-4w/1jWTdQ+Gezt3RARahonrR2YiMxCRcdfK9qbA4Tnc=";
+> +  };
+> +
+> +  nativeBuildInputs = [
 
-Was this ever tested? Hint: no it fucking wasn't, `httpPort` is an int.
+I've incorporated this suggested change in 1bae375e38b8f6a0a0da953d2b48ecf2bc629b20 . Therefore I hope, it's merge-ready(er).

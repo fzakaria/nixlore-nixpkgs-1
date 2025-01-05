@@ -1,22 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.wandb: skip failing tests
-Date: Sun, 05 Jan 2025 21:40:24 +0000
-Message-ID: <371094.rc1903344541@nixpkgs.nixlore.dev>
-In-Reply-To: <371094.rc1903290503@nixpkgs.nixlore.dev>
-References: <371094@nixpkgs.nixlore.dev> <371094.rc1903290503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] poetry: 1.8.5 -> 2.0.0
+Date: Sun, 05 Jan 2025 21:40:52 +0000
+Message-ID: <371138.rc1903344653@nixpkgs.nixlore.dev>
+In-Reply-To: <371138.rc1903289555@nixpkgs.nixlore.dev>
+References: <371138@nixpkgs.nixlore.dev> <371138.rc1903289555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371094#discussion_r1903344541
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138#discussion_r1903344653
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-> @@ -46,6 +46,12 @@ buildPythonPackage rec {
->      hash = "sha256-Szfr0lraQFmw3J4Ik+cN3l34NIUymgaO8EWA5wiSpl0=";
->    };
->  
-> +  postPatch = ''
+> diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
+> @@ -17,14 +17,27 @@ let
+>        # We keep the override around even when the versions match, as
+>        # it's likely to become relevant again after the next Poetry update.
+>        poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
 
-No, it's in build-system.
+Fair enough... but can't we use `old.version` ?

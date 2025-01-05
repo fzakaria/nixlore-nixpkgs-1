@@ -1,17 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
-Date: Sun, 05 Jan 2025 18:17:06 +0000
-Message-ID: <370858.c2571709632@nixpkgs.nixlore.dev>
-In-Reply-To: <370858@nixpkgs.nixlore.dev>
-References: <370858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/strongswan: improve testing of both swanctl and base strongswan module
+Date: Sun, 05 Jan 2025 18:20:06 +0000
+Message-ID: <370840.rc1903317874@nixpkgs.nixlore.dev>
+In-Reply-To: <370840.rc1903312395@nixpkgs.nixlore.dev>
+References: <370840@nixpkgs.nixlore.dev> <370840.rc1903312395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858#issuecomment-2571709632
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370840#discussion_r1903317874
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage I'd like to stop testing with JAX. I personally don't have interest in supporting this feature, and it's a large dependency.
+> diff --git a/nixos/modules/services/networking/strongswan.nix b/nixos/modules/services/networking/strongswan.nix
+> @@ -81,6 +82,8 @@ in
+>    options.services.strongswan = {
+>      enable = mkEnableOption "strongSwan";
+>  
+> +    package = mkPackageOption pkgs "strongswan" { };
 
-Fine by me. You can disable the affected tests ?
+Indeed, thanks :) I just failed at `git add -p`

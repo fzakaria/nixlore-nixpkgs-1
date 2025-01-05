@@ -1,57 +1,76 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "neilg" <neilg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flashmq: modernize
-Date: Sun, 05 Jan 2025 13:14:13 +0000
-Message-ID: <371128.patch.61ff8b71095a@nixpkgs.nixlore.dev>
-In-Reply-To: <371128@nixpkgs.nixlore.dev>
-References: <371128@nixpkgs.nixlore.dev>
+Subject: Firewalld fails to start: ImportError: cannot import name GLib, introspection typelib not found
+Date: Sun, 05 Jan 2025 13:16:12 +0000
+Message-ID: <371129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371128/commits/61ff8b71095a94c58c3a6fb0041a61a4d9818c49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371129
+X-GitHub-Login: neilg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flashmq/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Firewalld fails to start: ImportError: cannot import name GLib, introspection typelib not found
 
-diff --git a/pkgs/by-name/fl/flashmq/package.nix b/pkgs/by-name/fl/flashmq/package.nix
-index ae94aabfe618..e5f63b20defd 100644
---- a/pkgs/by-name/fl/flashmq/package.nix
-+++ b/pkgs/by-name/fl/flashmq/package.nix
-@@ -7,14 +7,14 @@
-   openssl,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "flashmq";
-   version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "halfgaar";
-     repo = "FlashMQ";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-sMpXDriH/uko0zvrliK+knAcw2unBbDHQfYHG7brhTk=";
-   };
- 
-@@ -34,12 +34,12 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Fast light-weight MQTT broker/server";
-     mainProgram = "flashmq";
-     homepage = "https://www.flashmq.org/";
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ sikmir ];
--    platforms = platforms.linux;
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ sikmir ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+firewalld is installed on Nixos 24.11. `sudo firewalld --nofork` results in an error, and firewalld fails to start.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Install firewalld on 24.11
+```
+    environment.systemPackages = [
+      firewalld
+    ];
+```
+2. Run firewalld from the command line: `sudo firewalld --nofork`
+3. See the error:
+```
+Traceback (most recent call last):
+  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/bin/.firewalld-wrapped", line 294, in <module>
+    main()
+  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/bin/.firewalld-wrapped", line 288, in main
+    startup(args)
+  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/bin/.firewalld-wrapped", line 238, in startup
+    from firewall.server import server
+  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/lib/python3.12/site-packages/firewall/server/server.py", line 17, in <module>
+    from gi.repository import GLib
+  File "/nix/store/piwr3v0gpa5cyssj2m013np1w5njbcww-python3-3.12.7-env/lib/python3.12/site-packages/gi/importer.py", line 133, in create_module
+    raise ImportError('cannot import name %s, '
+ImportError: cannot import name GLib, introspection typelib not found
+```
+## Expected behavior
+Firewalld starts.
+
+## Screenshots
+n/a
+
+## Additional context
+n/a
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.8, NixOS, 24.11 (Vicuna), 24.11.20250103.d29ab98`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/etc/nixpkgs`
+```
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371129

@@ -1,13 +1,13 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tuist: init at 4.38.2
-Date: Sun, 05 Jan 2025 09:31:36 +0000
-Message-ID: <369050.rc1903231680@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 09:32:35 +0000
+Message-ID: <369050.rc1903231962@nixpkgs.nixlore.dev>
 In-Reply-To: <369050.rc1903229535@nixpkgs.nixlore.dev>
 References: <369050@nixpkgs.nixlore.dev> <369050.rc1903229535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369050#discussion_r1903231680
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369050#discussion_r1903231962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru = {
 
-Same
-https://github.com/user-attachments/assets/7c11b58a-8563-4c99-b21f-c70d7d990174
+Ok never mind, just remove it entirely then.
+Thanks for trying.

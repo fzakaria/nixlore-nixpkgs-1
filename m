@@ -1,82 +1,56 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] enpass-mac: init at 6.11.8.1861
-Date: Sun, 05 Jan 2025 12:23:08 +0000
-Message-ID: <371111.patch.585e0d8f9808@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] enpass-mac: add update script
+Date: Sun, 05 Jan 2025 12:23:09 +0000
+Message-ID: <371111.patch.7ab2818d8955@nixpkgs.nixlore.dev>
 In-Reply-To: <371111@nixpkgs.nixlore.dev>
 References: <371111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371111/commits/585e0d8f9808993ab37472825d94ab1aa0e2484b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371111/commits/7ab2818d8955ed5643e00846889305cd85ce996e
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/enpass-mac/package.nix | 57 ++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/en/enpass-mac/package.nix
+ pkgs/by-name/en/enpass-mac/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/by-name/en/enpass-mac/package.nix b/pkgs/by-name/en/enpass-mac/package.nix
-new file mode 100644
-index 000000000000..f06f8e790670
---- /dev/null
+index f06f8e790670..d09d086a97c9 100644
+--- a/pkgs/by-name/en/enpass-mac/package.nix
 +++ b/pkgs/by-name/en/enpass-mac/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  gzip,
-+  xar,
-+  cpio,
-+}:
+@@ -5,6 +5,11 @@
+   gzip,
+   xar,
+   cpio,
++  writeShellApplication,
++  curl,
++  cacert,
++  gawk,
++  common-updater-scripts,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -45,6 +50,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "enpass-mac-update-script";
++    runtimeInputs = [
++      curl
++      cacert
++      gawk
++      common-updater-scripts
++    ];
++    text = ''
++      url="https://www.enpass.io/download/macos/website/stable"
++      version=$(curl -Ls -o /dev/null -w "%{url_effective}" "$url" | awk -F'/' '{print $7}')
++      update-source-version enpass-mac "$version"
++    '';
++  });
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "enpass-mac";
-+  version = "6.11.8.1861";
-+
-+  src = fetchurl {
-+    url = "https://dl.enpass.io/stable/mac/package/${finalAttrs.version}/Enpass.pkg";
-+    hash = "sha256-n0ClsyGTS52ms161CJihIzBI5GjiMIF6HEJ59+jciq8=";
-+  };
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  nativeBuildInputs = [
-+    gzip
-+    xar
-+    cpio
-+  ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    xar -xf $src
-+    gunzip -dc Enpass_temp.pkg/Payload | cpio -i
-+
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    mv Enpass.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Choose your own safest place to store passwords";
-+    homepage = "https://www.enpass.io";
-+    changelog = "https://www.enpass.io/release-notes/macos-website-ver/";
-+    license = [ lib.licenses.unfree ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ DimitarNestorov ];
-+    platforms = lib.platforms.darwin;
-+  };
-+})
+   meta = {
+     description = "Choose your own safest place to store passwords";
+     homepage = "https://www.enpass.io";

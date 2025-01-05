@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/periodic-merge: merge merge-base into haskell-updates
-Date: Sun, 05 Jan 2025 00:18:05 +0000
-Message-ID: <367709.c2571449253@nixpkgs.nixlore.dev>
-In-Reply-To: <367709@nixpkgs.nixlore.dev>
-References: <367709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.prl-tools: 20.1.2-55742 -> 20.1.3-55743
+Date: Sun, 05 Jan 2025 00:18:28 +0000
+Message-ID: <367558.merged.1736036308@nixpkgs.nixlore.dev>
+In-Reply-To: <367558@nixpkgs.nixlore.dev>
+References: <367558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367709#issuecomment-2571449253
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367558
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `8f3e1f807051e32d8c95cd12b9b421623850a34d` into `haskell-updates` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/12614802416).
+Merged into master as 481f863907dd23ac2644806cff0279594921f9c1.

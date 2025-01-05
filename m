@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] cunicu: 0.6.5 -> 0.10.0
-Date: Sun, 05 Jan 2025 14:47:58 +0000
-Message-ID: <371146.patch.a1a00cf593f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] m4ri: 20200125 -> 20240729
+Date: Sun, 05 Jan 2025 14:47:59 +0000
+Message-ID: <371146.patch.bf1a2ab71101@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/a1a00cf593f75adf29aa29ae61389166ed03e711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/bf1a2ab71101157e9688a1a450c3a07fa7c776a4
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cunicu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/m4/m4ri/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cunicu/package.nix b/pkgs/by-name/cu/cunicu/package.nix
-index f69486a2bbf0..618d908ae9db 100644
---- a/pkgs/by-name/cu/cunicu/package.nix
-+++ b/pkgs/by-name/cu/cunicu/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/by-name/m4/m4ri/package.nix b/pkgs/by-name/m4/m4ri/package.nix
+index f870aaf2e2c5..c5cc261704a4 100644
+--- a/pkgs/by-name/m4/m4ri/package.nix
++++ b/pkgs/by-name/m4/m4ri/package.nix
+@@ -1,19 +1,22 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromBitbucket,
++  fetchFromGitHub,
+   autoreconfHook,
  }:
- buildGoModule rec {
-   pname = "cunicu";
--  version = "0.6.5";
-+  version = "0.10.0";
  
-   src = fetchFromGitHub {
-     owner = "cunicu";
-     repo = "cunicu";
-     rev = "v${version}";
--    hash = "sha256-bDXZ0a9yQZMHmNrwKRQzLoPtwkthDIDRhBxDAeXN064=";
-+    hash = "sha256-rUUJMvT3JkIehoWLOtruUSU8YbKd6mS7Wp2TXwn9aVE=";
+ stdenv.mkDerivation rec {
+-  version = "20200125";
++  version = "20240729";
+   pname = "m4ri";
+ 
+-  src = fetchFromBitbucket {
++  src = fetchFromGitHub {
+     owner = "malb";
+     repo = "m4ri";
+-    rev = "release-${version}";
+-    sha256 = "1dxgbv6zdyki3h61qlv7003wzhy6x14zmcaz9x19md1i7ng07w1k";
++    # 20240729 has a broken m4ri.pc file, fixed in the next commit.
++    # TODO: remove if on update
++    rev =
++      if version == "20240729" then "775189bfea96ffaeab460513413fcf4fbcd64392" else "release-${version}";
++    hash = "sha256-untwo0go8O8zNO0EyZ4n/n7mngSXLr3Z/FSkXA8ptnU=";
    };
  
--  vendorHash = "sha256-g2FA5b/80yRwIbAf3Sot74Eftj/Q/bTBj8lK+tQ2UNg=";
-+  vendorHash = "sha256-yFpkYI6ue5LXwRCj4EqWDBaO3TYzZ3Ov/39PRQWMWzk=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   doCheck = true;

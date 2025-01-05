@@ -1,227 +1,51 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: fastcap
-Date: Sun, 05 Jan 2025 18:25:54 +0000
-Message-ID: <371211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flex-launcher: init at 2.2
+Date: Sun, 05 Jan 2025 18:26:00 +0000
+Message-ID: <371212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371211
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.fastcap.x86_64-linux
+Added new package for flex-launcher, which I think might really be appreciated by everybody who is trying to build a HTPC with NixOS as their base.
 
-## Steps To Reproduce
+> Flex Launcher is a customizable application launcher and front end designed with a TV-friendly [10 foot user interface](https://en.wikipedia.org/wiki/10-foot_user_interface), intending to mimic the look and feel of a streaming box or game console. Flex Launcher allows you to launch applications on your HTPC or couch gaming PC entirely by use of a TV remote or a gamepad. No keyboard or mouse required!
 
-Steps to reproduce the behavior:
+https://github.com/complexlogic/flex-launcher?tab=readme-ov-file
 
-1. `nix build github:nixos/nixpkgs/nixos-unstable#fastcap`
+## Things done
 
-## Build log
-
-Build Log
-```
-mulGlobal.h:128:23: warning: incompatible implicit declaration of built-in function 'exit' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wbuiltin-declaration-mismatch-Wbuiltin-declaration-mismatch8;;]
-  128 |        if(FLAG == ON) exit(0);                                              \
-      |                       ^~~~
-mulSetup.c:827:17: note: in expansion of macro 'CALLOC'
-  827 |                 CALLOC(nc->multi, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:128:23: note: include '<stdlib.h>' or provide a declaration of 'exit'
-  128 |        if(FLAG == ON) exit(0);                                              \
-      |                       ^~~~
-mulSetup.c:827:17: note: in expansion of macro 'CALLOC'
-  827 |                 CALLOC(nc->multi, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:144:10: warning: incompatible implicit declaration of built-in function 'exit' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wbuiltin-declaration-mismatch-Wbuiltin-declaration-mismatch8;;]
-  144 |          exit(0);                                                           \
-      |          ^~~~
-mulSetup.c:827:17: note: in expansion of macro 'CALLOC'
-  827 |                 CALLOC(nc->multi, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:144:10: note: include '<stdlib.h>' or provide a declaration of 'exit'
-  144 |          exit(0);                                                           \
-      |          ^~~~
-mulSetup.c:827:17: note: in expansion of macro 'CALLOC'
-  827 |                 CALLOC(nc->multi, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:118:22: warning: cast to pointer from integer of different size [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-to-pointer-cast-Wint-to-pointer-cast8;;]
-  118 |      else if(((PNTR)=(TYPE*)CALCORE(NUM, TYPE))==NULL) {                    \
-      |                      ^
-mulSetup.c:839:17: note: in expansion of macro 'CALLOC'
-  839 |                 CALLOC(nc->local, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:122:30: warning: format '%d' expects argument of type 'int', but argument 3 has type 'long unsigned int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wformat-Wformat=8;;]
-  122 |        (void)fprintf(stderr, " (NULL pointer on %d byte request)\n",        \
-      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  123 |                      (NUM)*sizeof(TYPE));                                   \
-      |                      ~~~~~~~~~~~~~~~~~~
-      |                           |
-      |                           long unsigned int
-mulSetup.c:839:17: note: in expansion of macro 'CALLOC'
-  839 |                 CALLOC(nc->local, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:122:50: note: format string is defined here
-  122 |        (void)fprintf(stderr, " (NULL pointer on %d byte request)\n",        \
-      |                                                 ~^
-      |                                                  |
-      |                                                  int
-      |                                                 %ld
-mulGlobal.h:108:17: warning: format '%d' expects argument of type 'int', but argument 3 has type 'long int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wformat-Wformat=8;;]
-  108 |                 "Total Memory Allocated: %d kilobytes (brk = 0x%x)\n", \
-      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  109 |                 memcount/1024, sbrk(0));                               \
-      |                 ~~~~~~~~~~~~~
-      |                         |
-      |                         long int
-mulGlobal.h:124:8: note: in expansion of macro 'DUMPALLOCSIZ'
-  124 |        DUMPALLOCSIZ;                                                        \
-      |        ^~~~~~~~~~~~
-mulSetup.c:839:17: note: in expansion of macro 'CALLOC'
-  839 |                 CALLOC(nc->local, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:108:43: note: format string is defined here
-  108 |                 "Total Memory Allocated: %d kilobytes (brk = 0x%x)\n", \
-      |                                          ~^
-      |                                           |
-      |                                           int
-      |                                          %ld
-mulGlobal.h:128:23: warning: incompatible implicit declaration of built-in function 'exit' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wbuiltin-declaration-mismatch-Wbuiltin-declaration-mismatch8;;]
-  128 |        if(FLAG == ON) exit(0);                                              \
-      |                       ^~~~
-mulSetup.c:839:17: note: in expansion of macro 'CALLOC'
-  839 |                 CALLOC(nc->local, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:128:23: note: include '<stdlib.h>' or provide a declaration of 'exit'
-  128 |        if(FLAG == ON) exit(0);                                              \
-      |                       ^~~~
-mulSetup.c:839:17: note: in expansion of macro 'CALLOC'
-  839 |                 CALLOC(nc->local, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:144:10: warning: incompatible implicit declaration of built-in function 'exit' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wbuiltin-declaration-mismatch-Wbuiltin-declaration-mismatch8;;]
-  144 |          exit(0);                                                           \
-      |          ^~~~
-mulSetup.c:839:17: note: in expansion of macro 'CALLOC'
-  839 |                 CALLOC(nc->local, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:144:10: note: include '<stdlib.h>' or provide a declaration of 'exit'
-  144 |          exit(0);                                                           \
-      |          ^~~~
-mulSetup.c:839:17: note: in expansion of macro 'CALLOC'
-  839 |                 CALLOC(nc->local, numterms, double, ON, AMSC);
-      |                 ^~~~~~
-mulSetup.c: At top level:
-mulSetup.c:859:8: error: return type defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-  859 | static setMaxq(sys)
-      |        ^~~~~~~
-mulSetup.c:952:8: error: return type defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-  952 | static markUp(child, flag)
-      |        ^~~~~~
-mulSetup.c:970:8: error: return type defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-  970 | static getInter(child)
-      |        ^~~~~~~~
-mulSetup.c: In function 'getInter':
-mulGlobal.h:118:22: warning: cast to pointer from integer of different size [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wint-to-pointer-cast-Wint-to-pointer-cast8;;]
-  118 |      else if(((PNTR)=(TYPE*)CALCORE(NUM, TYPE))==NULL) {                    \
-      |                      ^
-mulSetup.c:1031:17: note: in expansion of macro 'CALLOC'
- 1031 |   if(vects > 0) CALLOC(child->interList, vects, cube*, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:122:30: warning: format '%d' expects argument of type 'int', but argument 3 has type 'long unsigned int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wformat-Wformat=8;;]
-  122 |        (void)fprintf(stderr, " (NULL pointer on %d byte request)\n",        \
-      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  123 |                      (NUM)*sizeof(TYPE));                                   \
-      |                      ~~~~~~~~~~~~~~~~~~
-      |                           |
-      |                           long unsigned int
-mulSetup.c:1031:17: note: in expansion of macro 'CALLOC'
- 1031 |   if(vects > 0) CALLOC(child->interList, vects, cube*, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:122:50: note: format string is defined here
-  122 |        (void)fprintf(stderr, " (NULL pointer on %d byte request)\n",        \
-      |                                                 ~^
-      |                                                  |
-      |                                                  int
-      |                                                 %ld
-mulGlobal.h:108:17: warning: format '%d' expects argument of type 'int', but argument 3 has type 'long int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wformat-Wformat=8;;]
-  108 |                 "Total Memory Allocated: %d kilobytes (brk = 0x%x)\n", \
-      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  109 |                 memcount/1024, sbrk(0));                               \
-      |                 ~~~~~~~~~~~~~
-      |                         |
-      |                         long int
-mulGlobal.h:124:8: note: in expansion of macro 'DUMPALLOCSIZ'
-  124 |        DUMPALLOCSIZ;                                                        \
-      |        ^~~~~~~~~~~~
-mulSetup.c:1031:17: note: in expansion of macro 'CALLOC'
- 1031 |   if(vects > 0) CALLOC(child->interList, vects, cube*, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:108:43: note: format string is defined here
-  108 |                 "Total Memory Allocated: %d kilobytes (brk = 0x%x)\n", \
-      |                                          ~^
-      |                                           |
-      |                                           int
-      |                                          %ld
-mulGlobal.h:128:23: warning: incompatible implicit declaration of built-in function 'exit' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wbuiltin-declaration-mismatch-Wbuiltin-declaration-mismatch8;;]
-  128 |        if(FLAG == ON) exit(0);                                              \
-      |                       ^~~~
-mulSetup.c:1031:17: note: in expansion of macro 'CALLOC'
- 1031 |   if(vects > 0) CALLOC(child->interList, vects, cube*, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:128:23: note: include '<stdlib.h>' or provide a declaration of 'exit'
-  128 |        if(FLAG == ON) exit(0);                                              \
-      |                       ^~~~
-mulSetup.c:1031:17: note: in expansion of macro 'CALLOC'
- 1031 |   if(vects > 0) CALLOC(child->interList, vects, cube*, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:144:10: warning: incompatible implicit declaration of built-in function 'exit' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wbuiltin-declaration-mismatch-Wbuiltin-declaration-mismatch8;;]
-  144 |          exit(0);                                                           \
-      |          ^~~~
-mulSetup.c:1031:17: note: in expansion of macro 'CALLOC'
- 1031 |   if(vects > 0) CALLOC(child->interList, vects, cube*, ON, AMSC);
-      |                 ^~~~~~
-mulGlobal.h:144:10: note: include '<stdlib.h>' or provide a declaration of 'exit'
-  144 |          exit(0);                                                           \
-      |          ^~~~
-mulSetup.c:1031:17: note: in expansion of macro 'CALLOC'
- 1031 |   if(vects > 0) CALLOC(child->interList, vects, cube*, ON, AMSC);
-      |                 ^~~~~~
-mulSetup.c: At top level:
-mulSetup.c:1040:8: error: return type defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
- 1040 | static getAllInter(sys)
-      |        ^~~~~~~~~~~
-mulSetup.c:1062:8: error: return type defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
- 1062 | static set_vector_masks(sys)
-      |        ^~~~~~~~~~~~~~~~
-make[1]: *** [<builtin>: mulSetup.o] Error 1
-make[1]: Leaving directory '/build/source/src'
-make: *** [Makefile:28: fastcap] Error 2
-
-```
-## Metadata
-```
- nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.11, NixOS, 25.05 (Warbler), 25.05`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.1
-```
-## Notify maintainers
-
-@fedeinthemix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371211
+GitHub: https://github.com/NixOS/nixpkgs/pull/371212
+base-commit: 2c5e137d50e6a4e89eb9b255db4c978cb955b13b

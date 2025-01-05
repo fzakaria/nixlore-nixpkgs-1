@@ -1,15 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.adb-shell: skip tests on 3.13 for now
-Date: Sun, 05 Jan 2025 18:40:15 +0000
-Message-ID: <371204.merged.1736102415@nixpkgs.nixlore.dev>
-In-Reply-To: <371204@nixpkgs.nixlore.dev>
-References: <371204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.midea_ac_lan: use maintained fork
+Date: Sun, 05 Jan 2025 18:41:14 +0000
+Message-ID: <371213.rc1903320644@nixpkgs.nixlore.dev>
+In-Reply-To: <371213.patch.12672f38a154@nixpkgs.nixlore.dev>
+References: <371213@nixpkgs.nixlore.dev> <371213.patch.12672f38a154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371213#discussion_r1903320644
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dfa6152545dfa782459fdadf4a87e9fbe53a0b7.
+> diff --git a/pkgs/development/python-modules/commonregex/default.nix b/pkgs/development/python-modules/commonregex/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  buildPythonPackage,
+> +  fetchPypi,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "commonregex";
+> +  version = "1.5.4";
+> +  format = "setuptools";
+
+pls

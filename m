@@ -1,28 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: enable whatsapp module
-Date: Sun, 05 Jan 2025 08:42:16 +0000
-Message-ID: <370927.c2571548648@nixpkgs.nixlore.dev>
-In-Reply-To: <370927@nixpkgs.nixlore.dev>
-References: <370927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 1.28.11 -> 1.28.12
+Date: Sun, 05 Jan 2025 08:42:39 +0000
+Message-ID: <370965.merged.1736066559@nixpkgs.nixlore.dev>
+In-Reply-To: <370965@nixpkgs.nixlore.dev>
+References: <370965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370927#issuecomment-2571548648
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370927`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nchat
-
-Tested, works for me on darwin.
+Merged into master as 8a36010652b4571ee6dc9125cec2eaebc30e9400.

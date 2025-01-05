@@ -1,21 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "syedmoizurrehman" <syedmoizurrehman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pyfa: Add desktop file
-Date: Sun, 05 Jan 2025 16:59:42 +0000
-Message-ID: <371185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simple-term-menu: 1.6.4 -> 1.6.6
+Date: Sun, 05 Jan 2025 17:03:28 +0000
+Message-ID: <371182.c2571690113@nixpkgs.nixlore.dev>
+In-Reply-To: <371182@nixpkgs.nixlore.dev>
+References: <371182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371185
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371182#issuecomment-2571690113
+X-GitHub-Login: syedmoizurrehman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is issue is just to make sure im not tripping and discuss whats the best solution and who should execute on this.
-
-I noticed that pyfa has no desktop file, meaning the only way to run it is via the terminal. Im using KDE, and at least on here it doesnt show up when i search for a program with "pyfa", i get the option to run the terminal command "pyfa", but thats it.
-Is this something we overlooked, or am i missing something? What DE are you using and do you have the same experience?
-
-@Daholli @paschoal
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371185
+I have replaced `fetchPypi` with `fetchFromGitHub` as former was unable to come up with a correct URL to download the source distribution which resulted in a 404 from Pypi. See more at https://github.com/NixOS/nixpkgs/issues/369009

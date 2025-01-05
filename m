@@ -1,32 +1,29 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fontsdir: fix cross
-Date: Sun, 05 Jan 2025 03:32:42 +0000
-Message-ID: <371049.patch.dc2bbf1cf1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <371049@nixpkgs.nixlore.dev>
-References: <371049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-adventure: init at 1.20
+Date: Sun, 05 Jan 2025 03:34:11 +0000
+Message-ID: <370955.rc1903189900@nixpkgs.nixlore.dev>
+In-Reply-To: <370955.patch.1bd30bda6670@nixpkgs.nixlore.dev>
+References: <370955@nixpkgs.nixlore.dev> <370955.patch.1bd30bda6670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371049/commits/dc2bbf1cf1fc968253ff07b25b56eaee1c7a36a3
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370955#discussion_r1903189900
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/fonts/fontdir.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/op/open-adventure/package.nix b/pkgs/by-name/op/open-adventure/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  ];
+> +
+> +  preCheck = ''
+> +    # Fix the lack of the = symbol in the cli of cppcheck
+> +    substituteInPlace Makefile --replace-fail "--template " "--template="
+> +
+> +    # Replace /bin/echo with the actual path in the nix store
+> +    substituteInPlace tests/tapview --replace-fail "/bin/echo" ${coreutils}/bin/echo
 
-diff --git a/nixos/modules/config/fonts/fontdir.nix b/nixos/modules/config/fonts/fontdir.nix
-index c0ca9d1b537a..ba4a32fd5919 100644
---- a/nixos/modules/config/fonts/fontdir.nix
-+++ b/nixos/modules/config/fonts/fontdir.nix
-@@ -8,7 +8,8 @@ let
- 
-   cfg = config.fonts.fontDir;
- 
--  x11Fonts = pkgs.callPackage (
-+  needsNative = pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform;
-+  x11Fonts = (if needsNative then pkgs else pkgs.pkgsBuildBuild).callPackage (
-     {
-       runCommand,
-       gzip,
+```suggestion
+    substituteInPlace tests/tapview --replace-fail "/bin/echo" ${lib.getExe' coreutils "echo"}
+```

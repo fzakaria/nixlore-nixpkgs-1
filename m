@@ -1,47 +1,58 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flood-for-transmission: add floodSettings parameter
-Date: Sun, 05 Jan 2025 20:28:53 +0000
-Message-ID: <371241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flood-for-transmission: add floodSettings parameter
+Date: Sun, 05 Jan 2025 20:28:54 +0000
+Message-ID: <371241.patch.a44c86abe985@nixpkgs.nixlore.dev>
+In-Reply-To: <371241@nixpkgs.nixlore.dev>
+References: <371241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371241/commits/a44c86abe985789f27fcad51c1283ad38b3a0168
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/johman10/flood-for-transmission/pull/540 added support for setting default values for the UI config options in config.json. Add a `floodSettings` parameter to the derivation to support generation of config.json in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/johman10/flood-for-transmission/pull/540 added
+support for setting default values for the UI config options in
+config.json. Add a `floodSettings` parameter to the derivation to
+support generation of config.json in nixpkgs.
 ---
+ pkgs/by-name/fl/flood-for-transmission/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371241
-base-commit: a10c89f4340282dee1f2225bfe7fc181d7de828a
+diff --git a/pkgs/by-name/fl/flood-for-transmission/package.nix b/pkgs/by-name/fl/flood-for-transmission/package.nix
+index a58982ca8f5d..dd30758f306c 100644
+--- a/pkgs/by-name/fl/flood-for-transmission/package.nix
++++ b/pkgs/by-name/fl/flood-for-transmission/package.nix
+@@ -1,9 +1,15 @@
+ # To use this package, use: `services.transmission.webHome = pkgs.flood-for-transmission;`
++# The configuration [1] can be modified by overriding floodSettings:
++# pkgs.flood-for-transmission.override {
++#   floodSettings.SWITCH_COLORS = true;
++# };
++# [1]: https://github.com/johman10/flood-for-transmission?tab=readme-ov-file#beta-customization
+ {
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
+   nix-update-script,
++  floodSettings ? null,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+@@ -25,10 +31,15 @@ buildNpmPackage (finalAttrs: {
+     runHook preInstall
+ 
+     cp -r public $out
++    rm $out/config.json.defaults
+ 
+     runHook postInstall
+   '';
+ 
++  postInstall = lib.optionalString (floodSettings != null) ''
++    echo '${builtins.toJSON floodSettings}' > $out/config.json
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

@@ -1,43 +1,45 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doh-server: init
-Date: Sun, 05 Jan 2025 17:47:04 +0000
-Message-ID: <371075.rc1903313604@nixpkgs.nixlore.dev>
-In-Reply-To: <371075.patch.ac6178baa2b7@nixpkgs.nixlore.dev>
-References: <371075@nixpkgs.nixlore.dev> <371075.patch.ac6178baa2b7@nixpkgs.nixlore.dev>
+Subject: Build failure: qes (source gone)
+Date: Sun, 05 Jan 2025 17:48:24 +0000
+Message-ID: <371202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#discussion_r1903313604
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371202
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/doh-server.nix b/nixos/modules/services/networking/doh-server.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +      };
-> +      default = { };
-> +      description = "Configuration of doh-server in toml. See example in https://github.com/m13253/dns-over-https/blob/master/doh-server/doh-server.conf";
-> +    };
-> +
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
+## Steps To Reproduce
 
-There's should be a way to specify a path to a config bypassing the settings option:
-```suggestion
-    configFile = lib.mkOption {
-      type = lib.types.path;
-      description = ''
-        The config file for the doh-server.
+1. build `qes` without FOD cache
 
-        Setting this option will override any configuration applied by the `settings` option.
-      '';
-    };
-  };
+Observe https://github.com/koekeishiya/qes is gone.
 
-  config = lib.mkIf cfg.enable {
-    services.doh-server.configFile = lib.mkDefault (
-      toml.generate "doh-server.conf" cfg.settings
-    );
-```
+## Build log
+
+N/A
+
+## Additional context
+
+No archived copy to be found.
+
+## Metadata
+
+## Notify maintainers
+
+@LnL7
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371202

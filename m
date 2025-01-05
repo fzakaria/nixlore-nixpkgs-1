@@ -1,19 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "captainepoch" <captainepoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from PCRE to PCRE2
-Date: Sun, 05 Jan 2025 04:14:09 +0000
-Message-ID: <356387.c2571494636@nixpkgs.nixlore.dev>
-In-Reply-To: <356387@nixpkgs.nixlore.dev>
-References: <356387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2024.2.1.9 -> 2024.2.1.11
+Date: Sun, 05 Jan 2025 07:11:14 +0000
+Message-ID: <356454.c2571527617@nixpkgs.nixlore.dev>
+In-Reply-To: <356454@nixpkgs.nixlore.dev>
+References: <356454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-2571494636
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356454#issuecomment-2571527617
+X-GitHub-Login: captainepoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev I tried to gather a more complete list of the packages. Here the command I have used:
-```nix
-grep -Pr "(,|\s)pcre($|\s|,)" $(find . -name "*.nix") | nix run nixpkgs\#filterpath | uniq
-```
-It reports a total of 235 path: https://gist.github.com/Sigmanificient/ddeb121b250c6d8ac79ec604a3c54640
+> stable was updated in #363548, please rebase
+
+Happy new year!
+
+Sorry for the delay, I updated this PR with the latest master as today.
+
+Thank you for your time!

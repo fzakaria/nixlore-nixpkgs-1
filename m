@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.peblar: 0.3.3 -> 0.4.0
-Date: Sun, 05 Jan 2025 19:32:17 +0000
-Message-ID: <371229.patch.cc2a40aea166@nixpkgs.nixlore.dev>
-In-Reply-To: <371229@nixpkgs.nixlore.dev>
-References: <371229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flex-launcher: init at 2.2
+Date: Sun, 05 Jan 2025 19:33:54 +0000
+Message-ID: <371212.c2571728844@nixpkgs.nixlore.dev>
+In-Reply-To: <371212@nixpkgs.nixlore.dev>
+References: <371212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371229/commits/cc2a40aea166e70ceb53cf8b183d9fd2f08fe23e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212#issuecomment-2571728844
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-peblar/compare/refs/tags/v0.3.3...v0.4.0
+Thanks for the speedy review @Defelo! I've implemented the changes you've requested.
 
-Changelog: https://github.com/frenck/python-peblar/releases/tag/v0.4.0
----
- pkgs/development/python-modules/peblar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/peblar/default.nix b/pkgs/development/python-modules/peblar/default.nix
-index 4da178a76c50..c763b51bc68f 100644
---- a/pkgs/development/python-modules/peblar/default.nix
-+++ b/pkgs/development/python-modules/peblar/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "peblar";
--  version = "0.3.3";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-peblar";
-     tag = "v${version}";
--    hash = "sha256-Shusro3KspiMg44DaFW8sOoiRB0mvEZXh4x6/AmJXgQ=";
-+    hash = "sha256-cHb/VTaa7tkePqV7eLpDSxrnY8hAnjshwtwyWmJnt/4=";
-   };
- 
-   postPatch = ''
+One questions regarding the changelog: is it common to point to the releases even though there exists a dedicated `CHANGELOG.md` file? To me it seems like this would be the more obvious place to link to.

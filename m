@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.onigurumacffi: 1.3.0 -> 1.4.1
-Date: Sun, 05 Jan 2025 15:30:31 +0000
-Message-ID: <371070.merged.1736091031@nixpkgs.nixlore.dev>
-In-Reply-To: <371070@nixpkgs.nixlore.dev>
-References: <371070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Always disable PIE hardening
+Date: Sun, 05 Jan 2025 15:30:33 +0000
+Message-ID: <371134.r2530921127@nixpkgs.nixlore.dev>
+In-Reply-To: <371134@nixpkgs.nixlore.dev>
+References: <371134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371070
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371134#pullrequestreview-2530921127
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c73dc6ec88d50c63a7b3f566d6d4ea440ddad09.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

@@ -1,52 +1,49 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gupnp-igd_1.2.0_=E2=86=92_1.6.0_(or_provide_sep?= =?utf-8?q?arated_package),_and_make_libnice_use_it?=
-Date: Sun, 05 Jan 2025 21:35:08 +0000
-Message-ID: <371265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] xmlformat: switch to someth2say's fork
+Date: Sun, 05 Jan 2025 21:36:24 +0000
+Message-ID: <371266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371265
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371266
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I'm developing an application which uses gst-plugins-bad's `webrtcbin`, which in turn uses libnice, which in turn uses gupnp-igd. Now, the thing is gupnp-igd 1.2.0 ultimately pulls in libsoup2.4 into the process, while pretty much the rest of GStreamer has migrated to libsoup3. This, of course, is broken.
+The download link no longer works: http://www.kitebird.com/software/xmlformat/xmlformat-1.04.tar.gz.
+And http://www.kitebird.com/ redirects to a site that's unrelated to the software: https://wynsep.com/
+There was also no activity on the package since it was added in 2018 and it has no maintainers.
 
-However from a research it seems like updating this package is not simple, as commit e11af6c7563f ("gupnp-igd: freeze updates") says that "1.6.0 has a different API version". So maybe we have to provide 2 packages. Except that 1.6.0 is already 2 years by this point, so it's probably a better idea to move on anyway.
+## Things done
 
-From a quick search, gupnp-igd is used by 3 packages, 2 of which are libraries. And of course one of which is libnice which is used by gst-plugins-bad and in turn a significant number of package. A scary part of it is that there might be transitive dependencies which still use libsoup2.4 and could break from this change.
-
-(As luck would have it, just before I submit the issue, I've found a package which explicitly require libsoup_2_4 in addition to libnice.) https://github.com/NixOS/nixpkgs/blob/b70d8b20e7b1b8f4ca95e8c5630eb1e9b62d90ed/pkgs/by-name/te/telepathy-gabble/package.nix#L13-L14
-
-I which Nix has a way to detect when 2 libraries are not supposed to be in the same closure or something. Or such thing already exists and I've not stumbled upon it yet.
-
-## Package Information
-
-- Package name: gupnp-igd
-- Latest released version: 1.6.0
-- Current version on the unstable channel: 1.2.0
-- Current version on the stable/release channel: 1.2.0
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-  - https://github.com/NixOS/nixpkgs/pull/248622 seems to be an attempt at this. However, for some reason it has been closed without merging.
-
-## Notify maintainers
-
-- @jtojnar (last person who touched the package and put the version freeze in place)
-- @fabianhjr (the author of the closed PR mentioned above)
-
----
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371265
+GitHub: https://github.com/NixOS/nixpkgs/pull/371266
+base-commit: 2832ea42013e888a9b453b0390a40780c9b5b260

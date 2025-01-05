@@ -1,15 +1,26 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clisp: disable PIE hardening
-Date: Sun, 05 Jan 2025 19:59:57 +0000
-Message-ID: <371118.c2571735227@nixpkgs.nixlore.dev>
-In-Reply-To: <371118@nixpkgs.nixlore.dev>
-References: <371118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python312Packages.nia{aml,arm,class,net,py}: fix Numpy 2 upgrade
+Date: Sun, 05 Jan 2025 20:00:35 +0000
+Message-ID: <371234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371118#issuecomment-2571735227
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371234
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I have to admit to being unfamiliar with clisp. I didn't realize clisp-link was also available at runtime. That makes sense.
+https://github.com/NiaOrg/NiaPy/issues/535#issuecomment-2445736267
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371234
+base-commit: 8c9fd3e564728e90829ee7dbac6edc972971cd0f

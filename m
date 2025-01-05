@@ -1,15 +1,21 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doh-server: init
-Date: Sun, 05 Jan 2025 17:55:04 +0000
-Message-ID: <371075.c2571703632@nixpkgs.nixlore.dev>
-In-Reply-To: <371075@nixpkgs.nixlore.dev>
-References: <371075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: add swapfile to tackle recent borderline OOM
+Date: Sun, 05 Jan 2025 17:56:43 +0000
+Message-ID: <371203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#issuecomment-2571703632
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371203
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit title should be `nixos/doh-server: init`, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions and https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
+Removed in https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1844961453.
+
+After some discussion on Matrix with @infinisil, we think its best to just add swapfile back.
+
+Due to recent issues where eval failing due to out of memory https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2566688172 https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2559907806 https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2543915995
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371203
+base-commit: 8075165de7a2c09293d40703bdd72930dc629e47

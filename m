@@ -1,66 +1,50 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mono5
-Date: Sun, 05 Jan 2025 16:25:26 +0000
-Message-ID: <371175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] basedpyright: 1.23.1 -> 1.26.0; add misilelab to maintainers
+Date: Sun, 05 Jan 2025 16:30:35 +0000
+Message-ID: <371176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371175
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371176
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+https://github.com/DetachHead/basedpyright/releases/tag/v1.23.2
+https://github.com/DetachHead/basedpyright/releases/tag/v1.24.0
+https://github.com/DetachHead/basedpyright/releases/tag/v1.25.0
+https://github.com/DetachHead/basedpyright/releases/tag/v1.26.0
 
-Steps to reproduce the behavior:
+## Things done
 
-1. build *mono5*
-
-## Build log
-
-Build Log
-```
-gcj_mlc.c: In function 'GC_init_gcj_malloc':
-gcj_mlc.c:56:18: warning: unused variable 'i' [-Wunused-variable]
-   56 |     register int i;
-      |                  ^
-gcj_mlc.c: In function 'GC_debug_gcj_malloc':
-gcj_mlc.c:210:9: error: implicit declaration of function 'GC_start_debugging'; did you mean 'GC_store_debug_info'? [-Wimplicit-function-declaration]
-  210 |         GC_start_debugging();
-      |         ^~~~~~~~~~~~~~~~~~
-      |         GC_store_debug_info
-make[3]: *** [Makefile:710: gcj_mlc.lo] Error 1
-```
-[zhc9zir4qmyvy6dsjz02pssc2v636zf1-mono-5.20.1.34.log](https://github.com/user-attachments/files/18310833/zhc9zir4qmyvy6dsjz02pssc2v636zf1-mono-5.20.1.34.log)
-
-## Additional context
-
-Related: https://github.com/NixOS/nixpkgs/issues/371172
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
-
-## Notify maintainers
-
-@thoughtpolice, @obadz
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371175
+GitHub: https://github.com/NixOS/nixpkgs/pull/371176
+base-commit: fa35a3c8e17a3de613240fea68f876e5b4896aec

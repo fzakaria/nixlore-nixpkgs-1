@@ -1,33 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.safety-schemas: unpin pydantic
-Date: Sun, 05 Jan 2025 14:11:54 +0000
-Message-ID: <371138.patch.0a29203c5687@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] poetryPlugins.poetry-audit-plugin: unpin poetry
+Date: Sun, 05 Jan 2025 14:11:55 +0000
+Message-ID: <371138.patch.da16b33bc91e@nixpkgs.nixlore.dev>
 In-Reply-To: <371138@nixpkgs.nixlore.dev>
 References: <371138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138/commits/0a29203c56873eb959d40e067b1ec502cab3e6a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138/commits/da16b33bc91e5f6766df936326ad56d34162ea70
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/safety-schemas/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/po/poetry/plugins/poetry-audit-plugin.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/safety-schemas/default.nix b/pkgs/development/python-modules/safety-schemas/default.nix
-index 6c1c42086b02..8fb9813726d3 100644
---- a/pkgs/development/python-modules/safety-schemas/default.nix
-+++ b/pkgs/development/python-modules/safety-schemas/default.nix
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/po/poetry/plugins/poetry-audit-plugin.nix b/pkgs/by-name/po/poetry/plugins/poetry-audit-plugin.nix
+index ec9289738349..fd9c56acfea7 100644
+--- a/pkgs/by-name/po/poetry/plugins/poetry-audit-plugin.nix
++++ b/pkgs/by-name/po/poetry/plugins/poetry-audit-plugin.nix
+@@ -23,15 +23,19 @@ buildPythonPackage rec {
+     hash = "sha256-kiNtzEup2ygCTk0zk8YV2jxAj6ZzOhP8v0U4FbV15hI=";
+   };
  
-   build-system = [ hatchling ];
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
  
 +  pythonRelaxDeps = [
-+    "pydantic"
++    "poetry"
 +  ];
 +
-   dependencies = [
-     dparse
-     packaging
+   buildInputs = [
+     poetry
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     safety
+   ];
+ 

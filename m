@@ -1,55 +1,61 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] workflows: small refactors
-Date: Sun, 05 Jan 2025 18:44:58 +0000
-Message-ID: <371216@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] workflows/basic-eval: remove
+Date: Sun, 05 Jan 2025 18:44:59 +0000
+Message-ID: <371216.patch.aa7335ca5f80@nixpkgs.nixlore.dev>
+In-Reply-To: <371216@nixpkgs.nixlore.dev>
+References: <371216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371216/commits/aa7335ca5f80f7d249bd7870d3d4cfd8ed79bb88
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While looking at and learning about the CI workflows, I ended up with some changes. Commit messages tell the story. Best reviewed by disabling whitespace changes in UI!
+This seems to be unused. It can be triggered manually, but is this
+really done?
 
-Relevant changes in behavior:
-- Dropping workflows/basic-eval - is this needed at all? I don't see a single run in https://github.com/NixOS/nixpkgs/actions/workflows/basic-eval.yml, thus it seems nobody is using it?
-- periodic-merge-haskell-updates takes much less time, because it doesn't checkout the full repo anymore, but uses `git fetch --shallow-since`. Not sure about the exact value, 1 month is probably still a lot more than needed. But it runs in less than a minute instead of 6-7 minutes now.
-
-Other than that, cleanups, formatting, stuff like that.
-
-More to come, but not in this PR.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Is this superseded by the new eval checks or should we instead run this
+regularly?
 ---
+ .github/workflows/basic-eval.yml | 31 -------------------------------
+ 1 file changed, 31 deletions(-)
+ delete mode 100644 .github/workflows/basic-eval.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371216
-base-commit: 220ab9c0d7055a665e49e0e50c222e275b89aade
+diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
+deleted file mode 100644
+index 8698d5fff392..000000000000
+--- a/.github/workflows/basic-eval.yml
++++ /dev/null
+@@ -1,31 +0,0 @@
+-name: Basic evaluation checks
+-
+-on:
+-  workflow_dispatch
+-  # pull_request:
+-  #   branches:
+-  #    - master
+-  #    - release-**
+-  # push:
+-  #   branches:
+-  #    - master
+-  #    - release-**
+-permissions:
+-  contents: read
+-
+-jobs:
+-  tests:
+-    name: basic-eval-checks
+-    runs-on: ubuntu-24.04
+-    # we don't limit this action to only NixOS repo since the checks are cheap and useful developer feedback
+-    steps:
+-    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+-    - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
+-    - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
+-      with:
+-        # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+-        name: nixpkgs-ci
+-        signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
+-    - run: nix --experimental-features 'nix-command flakes' flake check --all-systems --no-build
+-    # explicit list of supportedSystems is needed until aarch64-darwin becomes part of the trunk jobset
+-    - run: nix-build pkgs/top-level/release.nix -A release-checks --arg supportedSystems '[ "aarch64-darwin" "aarch64-linux" "x86_64-linux" "x86_64-darwin"  ]'

@@ -1,47 +1,88 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinxext-rediraffe: init at 0.2.7
-Date: Sun, 05 Jan 2025 06:07:33 +0000
-Message-ID: <371065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinxext-rediraffe: init at 0.2.7
+Date: Sun, 05 Jan 2025 06:07:34 +0000
+Message-ID: <371065.patch.fae52c1c1274@nixpkgs.nixlore.dev>
+In-Reply-To: <371065@nixpkgs.nixlore.dev>
+References: <371065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371065/commits/fae52c1c1274700df879a7d9cfebf02ed2a41bca
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [sphinxext-rediraffe](https://github.com/wpilibsuite/sphinxext-rediraffe), a Sphinx extension to redirect moved files.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sphinxext-rediraffe/default.nix           | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxext-rediraffe/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371065
-base-commit: 389fee6233abd18bf63acb07017a912b7d86e59d
+diff --git a/pkgs/development/python-modules/sphinxext-rediraffe/default.nix b/pkgs/development/python-modules/sphinxext-rediraffe/default.nix
+new file mode 100644
+index 000000000000..9e80cea5e725
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxext-rediraffe/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  sphinx,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxext-rediraffe";
++  version = "0.2.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "wpilibsuite";
++    repo = "sphinxext-rediraffe";
++    tag = "v${version}";
++    hash = "sha256-g+GD1ApD26g6PwPOH/ir7aaEgH+n1QQYSr9QizYrmug=";
++  };
++
++  postPatch = ''
++    # Fixes "packaging.version.InvalidVersion: Invalid version: 'main'"
++    substituteInPlace setup.py \
++      --replace-fail 'version = "main"' 'version = "${version}"'
++  '';
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    sphinx
++  ];
++
++  # tests require seleniumbase which is not currently in nixpkgs
++  doCheck = false;
++
++  pythonImportsCheck = [ "sphinxext.rediraffe" ];
++
++  pythonNamespaces = [ "sphinxext" ];
++
++  meta = {
++    description = "Sphinx extension to redirect files";
++    homepage = "https://github.com/wpilibsuite/sphinxext-rediraffe";
++    changelog = "https://github.com/wpilibsuite/sphinxext-rediraffe/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.newam ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ada9268c90d1..084cd2693488 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15766,6 +15766,8 @@ self: super: with self; {
+ 
+   sphinxext-opengraph = callPackage ../development/python-modules/sphinxext-opengraph { };
+ 
++  sphinxext-rediraffe = callPackage ../development/python-modules/sphinxext-rediraffe { };
++
+   spidev = callPackage ../development/python-modules/spidev { };
+ 
+   splinter = callPackage ../development/python-modules/splinter { };

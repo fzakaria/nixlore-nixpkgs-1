@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] gopeed: 1.6.5 -> 1.6.6
-Date: Sun, 05 Jan 2025 14:47:42 +0000
-Message-ID: <371146.patch.6a41728bdfdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] vimPlugins.blink-cmp: 0.8.2 -> 0.9.2
+Date: Sun, 05 Jan 2025 14:47:43 +0000
+Message-ID: <371146.patch.a3855c82eff7@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/6a41728bdfdf56632624f8ec0c50601b15bdd896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/a3855c82eff7955e2c86698c31658a7b6c54d850
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gopeed/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../editors/vim/plugins/non-generated/blink-cmp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
-index 9839dd47892b..c21588bd29fd 100644
---- a/pkgs/by-name/go/gopeed/package.nix
-+++ b/pkgs/by-name/go/gopeed/package.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+index fe4243cef6a3..7f9ed4fe4bc4 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+@@ -9,12 +9,12 @@
+   replaceVars,
  }:
- stdenv.mkDerivation rec {
-   pname = "gopeed";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   src = fetchurl {
-     url = "https://github.com/GopeedLab/gopeed/releases/download/v${version}/Gopeed-v${version}-linux-amd64.deb";
--    hash = "sha256-pFxFw8ZNV8u0Wbeh5/j/EpuH9GiyjFVyLl2M7jUr7tc=";
-+    hash = "sha256-Q2eCOah5Pz5kOiHjvB0CzC0iL8m4XAjAJzYxQ+YyBoY=";
+ let
+-  version = "0.8.2";
++  version = "0.9.2";
+   src = fetchFromGitHub {
+     owner = "Saghen";
+     repo = "blink.cmp";
+     tag = "v${version}";
+-    hash = "sha256-b+7be0ShxFhkUfQo0QTnYaaEE62HQKF5g+xCuTrPRXE=";
++    hash = "sha256-uvMB3oU6uxERfkXiweeFS0cCIOgO/ogy7GoYAlXUPDs=";
    };
+   libExt = if stdenv.hostPlatform.isDarwin then "dylib" else "so";
+   blink-fuzzy-lib = rustPlatform.buildRustPackage {
+@@ -22,7 +22,7 @@ let
+     pname = "blink-fuzzy-lib";
  
-   nativeBuildInputs = [
+     useFetchCargoVendor = true;
+-    cargoHash = "sha256-t84hokb2loZ6FPPt4eN8HzgNQJrQUdiG5//ZbmlasWY=";
++    cargoHash = "sha256-ISCrUaIWNn+SfNzrAXKqeBbQyEnuqs3F8GAEl90kK7I=";
+ 
+     nativeBuildInputs = [ git ];
+ 

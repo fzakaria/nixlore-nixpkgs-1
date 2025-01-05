@@ -1,47 +1,42 @@
-From: "alyaeanyx" <alyaeanyx@mailbox.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/wstunnel: improve assertions
-Date: Sun, 05 Jan 2025 14:47:57 +0000
-Message-ID: <371146.patch.ee9300933dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] cunicu: 0.6.5 -> 0.10.0
+Date: Sun, 05 Jan 2025 14:47:58 +0000
+Message-ID: <371146.patch.a1a00cf593f7@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/ee9300933dd18bb4e05909d6f2e483eb769aaa46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/a1a00cf593f75adf29aa29ae61389166ed03e711
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/wstunnel: run nixfmt on module file
 ---
- nixos/modules/services/networking/wstunnel.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/cu/cunicu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/wstunnel.nix b/nixos/modules/services/networking/wstunnel.nix
-index bf56858a190f..64e4da527f90 100644
---- a/nixos/modules/services/networking/wstunnel.nix
-+++ b/nixos/modules/services/networking/wstunnel.nix
-@@ -168,7 +168,7 @@ let
-         };
+diff --git a/pkgs/by-name/cu/cunicu/package.nix b/pkgs/by-name/cu/cunicu/package.nix
+index f69486a2bbf0..618d908ae9db 100644
+--- a/pkgs/by-name/cu/cunicu/package.nix
++++ b/pkgs/by-name/cu/cunicu/package.nix
+@@ -12,16 +12,16 @@
+ }:
+ buildGoModule rec {
+   pname = "cunicu";
+-  version = "0.6.5";
++  version = "0.10.0";
  
-         localToRemote = lib.mkOption {
--          description = ''Listen on local and forwards traffic from remote.'';
-+          description = "Listen on local and forwards traffic from remote.";
-           type = lib.types.listOf (lib.types.str);
-           default = [ ];
-           example = [
-@@ -468,10 +468,11 @@ in
+   src = fetchFromGitHub {
+     owner = "cunicu";
+     repo = "cunicu";
+     rev = "v${version}";
+-    hash = "sha256-bDXZ0a9yQZMHmNrwKRQzLoPtwkthDIDRhBxDAeXN064=";
++    hash = "sha256-rUUJMvT3JkIehoWLOtruUSU8YbKd6mS7Wp2TXwn9aVE=";
+   };
  
-         (lib.mapAttrsToList (name: serverCfg: {
-           assertion =
--            (serverCfg.tlsCertificate == null && serverCfg.tlsKey == null)
--            || (serverCfg.tlsCertificate != null && serverCfg.tlsKey != null);
-+            serverCfg.enableHTTPS
-+            ->
-+              (serverCfg.useACMEHost != null) || (serverCfg.tlsCertificate != null && serverCfg.tlsKey != null);
-           message = ''
--            services.wstunnel.servers."${name}".tlsCertificate and services.wstunnel.servers."${name}".tlsKey need to be set together.
-+            If services.wstunnel.servers."${name}".enableHTTPS is set to true, either services.wstunnel.servers."${name}".useACMEHost or both services.wstunnel.servers."${name}".tlsKey and services.wstunnel.servers."${name}".tlsCertificate need to be set.
-           '';
-         }) cfg.servers)
-       ++
+-  vendorHash = "sha256-g2FA5b/80yRwIbAf3Sot74Eftj/Q/bTBj8lK+tQ2UNg=";
++  vendorHash = "sha256-yFpkYI6ue5LXwRCj4EqWDBaO3TYzZ3Ov/39PRQWMWzk=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

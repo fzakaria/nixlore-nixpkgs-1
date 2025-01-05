@@ -1,31 +1,15 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] oterm: assign gaelj as maintainer
-Date: Sun, 05 Jan 2025 22:02:56 +0000
-Message-ID: <371271.patch.bfded65a33e8@nixpkgs.nixlore.dev>
-In-Reply-To: <371271@nixpkgs.nixlore.dev>
-References: <371271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: fix cross for riscv64-linux
+Date: Sun, 05 Jan 2025 22:04:50 +0000
+Message-ID: <371240.c2571765448@nixpkgs.nixlore.dev>
+In-Reply-To: <371240@nixpkgs.nixlore.dev>
+References: <371240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371271/commits/bfded65a33e8aa6c2ba21778b47bf4680b758860
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371240#issuecomment-2571765448
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/oterm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index fa2d2a68036c..bb998fba57ce 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -54,7 +54,7 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/ggozad/oterm";
-     changelog = "https://github.com/ggozad/oterm/releases/tag/${version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ suhr ];
-+    maintainers = with lib.maintainers; [ gaelj ];
-     mainProgram = "oterm";
-   };
- }
+That’s unfortunate. I don’t mind merging this patch for now, but I’m worried about being stuck with something upstream has decided against forever, especially if it might be something about our environment that’s causing the issue. Do you feel up to replying to one of the threads upstream to point out that it doesn’t fix things for you? We could at least track discussion there to hopefully eventually be able to drop it.

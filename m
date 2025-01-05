@@ -1,15 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manta: fix build
-Date: Wed, 01 Jan 2025 22:37:22 +0000
-Message-ID: <355360.merged.1735771042@nixpkgs.nixlore.dev>
-In-Reply-To: <355360@nixpkgs.nixlore.dev>
-References: <355360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: add backward compat dir for libstdcxxClang
+Date: Sun, 05 Jan 2025 21:28:20 +0000
+Message-ID: <355276.r2530967141@nixpkgs.nixlore.dev>
+In-Reply-To: <355276@nixpkgs.nixlore.dev>
+References: <355276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355360
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355276#pullrequestreview-2530967141
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5b914711f7a1a8c8fc2430643deb9bbacd7e602.
+Approved.
+
+More reasons I’d like to get rid of `-nostdlibinc` :) But this looks good, thanks!
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

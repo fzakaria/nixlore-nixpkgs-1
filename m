@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] treewide: remove obsolete aligned allocation workarounds
-Date: Sun, 05 Jan 2025 15:56:48 +0000
-Message-ID: <371054.merged.1736092608@nixpkgs.nixlore.dev>
-In-Reply-To: <371054@nixpkgs.nixlore.dev>
-References: <371054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qxlsx: 1.4.8 -> 1.5.0
+Date: Sun, 05 Jan 2025 15:59:32 +0000
+Message-ID: <370882.merged.1736092772@nixpkgs.nixlore.dev>
+In-Reply-To: <370882@nixpkgs.nixlore.dev>
+References: <370882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370882
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 39b8894921c5c24695585835449b28b5c5a7e5a9.
+Merged into master as ebba83e117ebeace3d0b4bbbd1542b041b1ff8ae.

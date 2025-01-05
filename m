@@ -1,40 +1,135 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Gautier DI FOLCO" <gautier.difolco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] epson-escpr2: 1.2.21 -> 1.2.24
-Date: Sun, 05 Jan 2025 14:47:31 +0000
-Message-ID: <371146.patch.be6cccbf16f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] gerbera: 1.12.1 -> 2.3.0 (#343086)
+Date: Sun, 05 Jan 2025 14:47:32 +0000
+Message-ID: <371146.patch.1511efcafeed@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/be6cccbf16f91743dfd2afbdc6d22178eaebd638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/1511efcafeed11adf1de31d629c8bb4d86ee9957
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ pkgs/by-name/ge/gerbera/package.nix           | 44 ++++++++++---------
+ 2 files changed, 26 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index 91db9ed6f5be..88dffb9df345 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 36da1cce2346..7044d6315f89 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -358,6 +358,8 @@
  
+ - `programs.fzf.keybindings` now supports the fish shell.
+ 
++- `gerbera` now has wavpack support.
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ```{=include=} sections
+diff --git a/pkgs/by-name/ge/gerbera/package.nix b/pkgs/by-name/ge/gerbera/package.nix
+index 6f8a3686801b..0df7921246d3 100644
+--- a/pkgs/by-name/ge/gerbera/package.nix
++++ b/pkgs/by-name/ge/gerbera/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   nixosTests,
+@@ -14,6 +13,7 @@
+   spdlog,
+   sqlite,
+   zlib,
++  fmt_11,
+   # options
+   enableMysql ? false,
+   libmysqlclient,
+@@ -38,6 +38,8 @@
+   ffmpegthumbnailer,
+   enableInotifyTools ? true,
+   inotify-tools,
++  wavpack,
++  enableWavPack ? false,
+ }:
+ 
+ let
+@@ -107,37 +109,38 @@ let
+       enable = enableTaglib;
+       packages = [ taglib ];
+     }
++    {
++      name = "WAVPACK";
++      enable = enableWavPack;
++      packages = [ wavpack ];
++    }
+   ];
+ 
+-  inherit (lib) flatten optionals;
++  inherit (lib) flatten;
+ 
+ in
  stdenv.mkDerivation rec {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.21";
-+  version = "1.2.24";
+   pname = "gerbera";
+-  version = "1.12.1";
++  version = "2.3.0";
  
-   src = fetchurl {
-     # To find the most recent version go to
-     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
-     # and retreive the download link for source package for x86 CPU
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/37/15/74a363ac972fde613c55618c2518f67e2a295cc8/epson-inkjet-printer-escpr2-1.2.21-1.src.rpm";
--    sha256 = "sha256-GwGR+K4VoLffAnI6wuJKOUCLnTrKEBK9j6rAzqKbX7U=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/58/53/436aba09336f96ed31378f90848be6588a177439/epson-inkjet-printer-escpr2-1.2.24-1.src.rpm";
-+    sha256 = "sha256-SI5vXdpxRu6/QdAMdgNpqgcTqyHntiS0zo38XPd4Xtg=";
+   src = fetchFromGitHub {
+     repo = "gerbera";
+     owner = "gerbera";
+     rev = "v${version}";
+-    sha256 = "sha256-j5J0u0zIjHY2kP5P8IzN2h+QQSCwsel/iTspad6V48s=";
++    sha256 = "sha256-SUMXnVCmrxoEbKKuzh+b7uvIanxilvpDDiH5ihjAm38=";
    };
  
-   unpackPhase = ''
+-  patches = [
+-    # Can be removed on the next bump, see:
+-    # https://github.com/gerbera/gerbera/pull/2840.
+-    (fetchpatch {
+-      name = "gerbera-fmt10.patch";
+-      url = "https://github.com/gerbera/gerbera/commit/37957aac0aea776e6f843af2358916f81056a405.patch";
+-      hash = "sha256-U7dyFGEbelVZeHYX/4fLOC0k+9pUKZ8qP/LIVXWCMcU=";
+-    })
+-  ];
+-
+-  postPatch = lib.optionalString enableMysql ''
+-    substituteInPlace cmake/FindMySQL.cmake \
+-      --replace /usr/include/mysql ${lib.getDev libmysqlclient}/include/mariadb \
+-      --replace /usr/lib/mysql     ${lib.getLib libmysqlclient}/lib/mariadb
+-  '';
++  postPatch =
++    let
++      mysqlPatch = lib.optionalString enableMysql ''
++        substituteInPlace cmake/FindMySQL.cmake \
++          --replace /usr/include/mysql ${lib.getDev libmysqlclient}/include/mariadb \
++          --replace /usr/lib/mysql     ${lib.getLib libmysqlclient}/lib/mariadb
++      '';
++    in
++    ''
++      ${mysqlPatch}
++    '';
+ 
+   cmakeFlags = [
+     # systemd service will be generated alongside the service
+@@ -157,6 +160,7 @@ stdenv.mkDerivation rec {
+     spdlog
+     sqlite
+     zlib
++    fmt_11
+   ] ++ flatten (builtins.catAttrs "packages" (builtins.filter (e: e.enable) options));
+ 
+   passthru.tests = { inherit (nixosTests) mediatomb; };
+@@ -164,7 +168,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://docs.gerbera.io/";
+     changelog = "https://github.com/gerbera/gerbera/releases/tag/v${version}";
+-    description = "UPnP Media Server for 2020";
++    description = "UPnP Media Server for 2024";
+     longDescription = ''
+       Gerbera is a Mediatomb fork.
+       It allows to stream your digital media through your home network and consume it on all kinds

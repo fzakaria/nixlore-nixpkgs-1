@@ -1,38 +1,55 @@
-From: "Schweber" <64630479+Schweber@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdrop: 0.6.0 -> 0.7.2
-Date: Sun, 05 Jan 2025 08:38:31 +0000
-Message-ID: <371081.patch.95e1340aedca@nixpkgs.nixlore.dev>
-In-Reply-To: <371081@nixpkgs.nixlore.dev>
-References: <371081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkBinaryCache: improve performance by processing items in parallel
+Date: Sun, 05 Jan 2025 08:39:29 +0000
+Message-ID: <371082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371081/commits/95e1340aedca3bbab30cf0448b4314ba49a214f5
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371082
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdrop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`mkBinaryCache` can become very slow while building a non-trivial cache, because it processes each item sequentially and because the `xz` compression it uses is somewhat slow.
 
-diff --git a/pkgs/by-name/hd/hdrop/package.nix b/pkgs/by-name/hd/hdrop/package.nix
-index 74f9f0e03e57..57287dd46093 100644
---- a/pkgs/by-name/hd/hdrop/package.nix
-+++ b/pkgs/by-name/hd/hdrop/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "hdrop";
--  version = "0.6.0";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "Schweber";
-     repo = "hdrop";
-     rev = "v${version}";
--    hash = "sha256-0GkZBqpORJqhhC19bsJHvkbHKOno1ZyBBA7nhzfqLZw=";
-+    hash = "sha256-XpC/LLqB5EwvI2MwnR2x142UtG5WEt5Wwbhx6gdNJ68=";
-   };
- 
-   nativeBuildInputs = [
+This PR solves the first problem by using Python's `multiprocessing` library to do the processing in parallel. It gets the number of workers from the `NIX_BUILD_CORES` environment variable.
+
+This results in a substantial performance improvement: in my testing, the expression `mkBinaryCache { rootPaths = [hello curl emacs htop]; }` goes from **117.4s** to **22.6s** (a **5.2x** speedup).
+
+I also verified that it works on macOS, where using `multiprocessing` can be a little trickier.
+
+The tests pass for me if you rebase this on https://github.com/NixOS/nixpkgs/pull/370773; it might be good to land that one first.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371082
+base-commit: d0bb4699177f691c8e558b32b3bdc38bc112f76f

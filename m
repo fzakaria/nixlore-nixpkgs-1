@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.aioacaia: 0.1.12 -> 0.1.13
-Date: Sun, 05 Jan 2025 08:44:46 +0000
-Message-ID: <370948.closed.1736066686@nixpkgs.nixlore.dev>
-In-Reply-To: <370948@nixpkgs.nixlore.dev>
-References: <370948@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixosTests.cryptpad
+Date: Sun, 05 Jan 2025 08:46:49 +0000
+Message-ID: <370717.c2571549641@nixpkgs.nixlore.dev>
+In-Reply-To: <370717@nixpkgs.nixlore.dev>
+References: <370717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370948
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370717#issuecomment-2571549641
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Indeed, nodejs 20.x -> 22.x broke the seccomp filters of the service.
+"fixed" in https://github.com/NixOS/nixpkgs/pull/371085 ; to wait for tests to run.

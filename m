@@ -1,13 +1,13 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emmy-lua-code-style: init at 1.5.7
-Date: Sun, 05 Jan 2025 15:43:04 +0000
-Message-ID: <323401.rc1903295645@nixpkgs.nixlore.dev>
-In-Reply-To: <323401.patch.6154b41419f3@nixpkgs.nixlore.dev>
-References: <323401@nixpkgs.nixlore.dev> <323401.patch.6154b41419f3@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 15:46:36 +0000
+Message-ID: <323401.rc1903296139@nixpkgs.nixlore.dev>
+In-Reply-To: <323401.rc1903295645@nixpkgs.nixlore.dev>
+References: <323401@nixpkgs.nixlore.dev> <323401.rc1903295645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323401#discussion_r1903295645
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323401#discussion_r1903296139
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "CodeFormat";
 > +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-question: Can this only be built on linux and darwin, or can we enable it for all unix platforms?
-
-```suggestion
-    platforms = lib.platforms.unix;
+I would imagine it was only ever tested on Linux and Darwin, but might work elsewhere too.

@@ -1,15 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
-Date: Sun, 05 Jan 2025 17:36:04 +0000
-Message-ID: <359755.c2571698729@nixpkgs.nixlore.dev>
-In-Reply-To: <359755@nixpkgs.nixlore.dev>
-References: <359755@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Foundry
+Date: Sun, 05 Jan 2025 17:56:45 +0000
+Message-ID: <359701.c2571704044@nixpkgs.nixlore.dev>
+In-Reply-To: <359701@nixpkgs.nixlore.dev>
+References: <359701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#issuecomment-2571698729
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359701#issuecomment-2571704044
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wrong about the `fixupPhase` hang, the phase finally finished, just slow.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/239614

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpdocumentor: format with nixfmt-rfc-style; switch to buildComposerProject2
-Date: Wed, 25 Dec 2024 21:49:04 +0000
-Message-ID: <336145.c2562006714@nixpkgs.nixlore.dev>
-In-Reply-To: <336145@nixpkgs.nixlore.dev>
-References: <336145@nixpkgs.nixlore.dev>
+Subject: Re: Wezterm rendering is broken in master
+Date: Sun, 05 Jan 2025 05:05:27 +0000
+Message-ID: <336069.c2571503317@nixpkgs.nixlore.dev>
+In-Reply-To: <336069@nixpkgs.nixlore.dev>
+References: <336069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336145#issuecomment-2562006714
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336069#issuecomment-2571503317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough :)
+Since this is an upstream issue and we updated to master i am going to close this

@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.incomfort-client: 0.6.4 -> 0.6.5
-Date: Sun, 05 Jan 2025 08:39:34 +0000
-Message-ID: <370987.merged.1736066374@nixpkgs.nixlore.dev>
-In-Reply-To: <370987@nixpkgs.nixlore.dev>
-References: <370987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mailchecker: 6.0.14 -> 6.0.15
+Date: Sun, 05 Jan 2025 08:39:52 +0000
+Message-ID: <370988.merged.1736066392@nixpkgs.nixlore.dev>
+In-Reply-To: <370988@nixpkgs.nixlore.dev>
+References: <370988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370988
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f6626b837f36b9f2ffa939088a5290e30be8823.
+Merged into master as 31c3b20b845476adb5db47d3d78ea53ecd5eda54.

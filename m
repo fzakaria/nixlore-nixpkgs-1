@@ -1,29 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.edk2-pytool-library: 0.22.3 -> 0.22.4
-Date: Sun, 05 Jan 2025 00:08:57 +0000
-Message-ID: <370886.c2571446746@nixpkgs.nixlore.dev>
-In-Reply-To: <370886@nixpkgs.nixlore.dev>
-References: <370886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krabby: 0.2.1 -> 0.2.2
+Date: Sun, 05 Jan 2025 00:12:53 +0000
+Message-ID: <371007.r2530806338@nixpkgs.nixlore.dev>
+In-Reply-To: <371007@nixpkgs.nixlore.dev>
+References: <371007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370886#issuecomment-2571446746
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371007#pullrequestreview-2530806338
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+works for me on x86_64-linux
 
-Command: `nixpkgs-review pr 370886`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.edk2-pytool-library
-- python312Packages.edk2-pytool-library.dist
-- python313Packages.edk2-pytool-library
-- python313Packages.edk2-pytool-library.dist
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

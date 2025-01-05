@@ -1,89 +1,108 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] haskellPackages.Cabal_3_14_*: 3.14.1.0 -> 3.14.1.1
-Date: Sun, 05 Jan 2025 17:20:10 +0000
-Message-ID: <371195.patch.15f454e8ee95@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] pandoc_3_6: remove at 3.6
+Date: Sun, 05 Jan 2025 17:20:11 +0000
+Message-ID: <371195.patch.9aa055262ef5@nixpkgs.nixlore.dev>
 In-Reply-To: <371195@nixpkgs.nixlore.dev>
 References: <371195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371195/commits/15f454e8ee95b7d984dee3a826cfe3eba1203b5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371195/commits/9aa055262ef511789c3eff606e23af584d362119
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/haskell.section.md               | 2 +-
- pkgs/development/haskell-modules/configuration-common.nix | 6 +++---
- pkgs/development/tools/haskell/hadrian/make-hadrian.nix   | 2 +-
- pkgs/top-level/release-haskell.nix                        | 2 +-
- 4 files changed, 6 insertions(+), 6 deletions(-)
+Stackage LTS 23 ships 3.6 as the default version. Note that adding this
+attribute probably was not a great idea since it was never going to stay
+around consistently.
 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index 9ad32a3d20fb..75a23b6aee2f 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -764,7 +764,7 @@ that depend on that library, you may want to use:
- 
- ```nix
- haskellPackages.haskell-ci.overrideScope (self: super: {
--  Cabal = self.Cabal_3_14_1_0;
-+  Cabal = self.Cabal_3_14_1_1;
- })
- ```
- 
+Rather than repeating this situation, we should implement
+https://github.com/NixOS/nixpkgs/issues/190542 for pandoc, ideally
+getting help from e.g. the quarto maintainers. Ideally pkgs.pandoc would
+be the latest pandoc.
+
+WARNING: Build is completely untested, this change is mostly guesswork
+so that pkgs.pandoc evals again to a point where we can generate the
+package map for hackage2nix.
+---
+ .../haskell-modules/configuration-common.nix  | 31 -------------------
+ pkgs/development/libraries/quarto/default.nix |  4 +--
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 2 insertions(+), 35 deletions(-)
+
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 35d86edb7297..3e0710ce5e67 100644
+index 3e0710ce5e67..1c2072be2544 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -29,14 +29,14 @@ self: super: {
-   Cabal_3_12_1_0 = doDistribute (super.Cabal_3_12_1_0.override {
-     Cabal-syntax = self.Cabal-syntax_3_12_1_0;
-   });
--  Cabal_3_14_1_0 = doDistribute (super.Cabal_3_14_1_0.override {
-+  Cabal_3_14_1_1 = doDistribute (super.Cabal_3_14_1_1.override {
-     Cabal-syntax = self.Cabal-syntax_3_14_1_0;
-   });
+@@ -1962,37 +1962,6 @@ self: super: {
+   # compatible with Cabal 3. No upstream repository found so far
+   readline = appendPatch ./patches/readline-fix-for-cabal-3.patch super.readline;
  
-   # hackage-security == 0.6.2.6 has a wider support range in theory, but it only
-   # makes sense to use the non Stackage version if we want to use Cabal* >= 3.14
-   hackage-security_0_6_2_6 = super.hackage-security_0_6_2_6.override {
--    Cabal = self.Cabal_3_14_1_0;
-+    Cabal = self.Cabal_3_14_1_1;
-     Cabal-syntax = self.Cabal-syntax_3_14_1_0;
-   };
+-  # https://github.com/jgm/pandoc/issues/9589
+-  pandoc = assert super.pandoc.version == "3.1.11.1"; lib.pipe super.pandoc
+-    [
+-      dontCheck
+-      (appendPatch
+-        (pkgs.fetchpatch {
+-          name = "drop-usage-known-bad-actor-cdn.patch";
+-          url = "https://github.com/jgm/pandoc/commit/5877ec546df29115163b36de32837f5e08506092.patch";
+-          hash = "sha256-2ffdL2dS/hHWBjJcIHbae5OdL/VKlHNKUMDHRy3hqvc=";
+-        })
+-      )
+-    ];
+-
+-  # Pandoc 3.5 improves the quality of PDF rendering in Quarto >=1.6.30.
+-  # https://github.com/NixOS/nixpkgs/pull/349683
+-  pandoc-cli_3_6 = super.pandoc-cli_3_6.overrideScope (
+-    self: super: {
+-      doclayout = self.doclayout_0_5;
+-      hslua-module-doclayout = self.hslua-module-doclayout_1_2_0;
+-      lpeg = self.lpeg_1_1_0;
+-      pandoc = self.pandoc_3_6;
+-      pandoc-lua-engine = self.pandoc-lua-engine_0_4;
+-      pandoc-server = self.pandoc-server_0_1_0_10;
+-      texmath = self.texmath_0_12_8_12;
+-      tls = self.tls_2_0_6;
+-      toml-parser = self.toml-parser_2_0_1_0;
+-      typst = self.typst_0_6_1;
+-      typst-symbols = self.typst-symbols_0_1_6;
+-    }
+-  );
+-
+   # 2020-12-06: Restrictive upper bounds w.r.t. pandoc-types (https://github.com/owickstrom/pandoc-include-code/issues/27)
+   pandoc-include-code = doJailbreak super.pandoc-include-code;
  
-@@ -49,7 +49,7 @@ self: super: {
-         {
-           hackage-security = self.hackage-security_0_6_2_6;
-         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.12") {
--          Cabal = cself.Cabal_3_14_1_0;
-+          Cabal = cself.Cabal_3_14_1_1;
-           Cabal-syntax = cself.Cabal-syntax_3_14_1_0;
-         };
-     in
-diff --git a/pkgs/development/tools/haskell/hadrian/make-hadrian.nix b/pkgs/development/tools/haskell/hadrian/make-hadrian.nix
-index 242ca5c914f9..6e668e9a6914 100644
---- a/pkgs/development/tools/haskell/hadrian/make-hadrian.nix
-+++ b/pkgs/development/tools/haskell/hadrian/make-hadrian.nix
-@@ -64,6 +64,6 @@ callPackage' ./hadrian.nix (
-   }
-   // lib.optionalAttrs (lib.versionAtLeast ghcVersion "9.11") {
-     # See https://gitlab.haskell.org/ghc/ghc/-/commit/145a6477854d4003a07573d5e7ffa0c9a64ae29c
--    Cabal = bootPkgs.Cabal_3_14_1_0;
-+    Cabal = bootPkgs.Cabal_3_14_1_1;
-   }
- )
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 919e9061a518..9b32c403ca41 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -563,7 +563,7 @@ let
-       ] released;
-       Cabal_3_10_3_0 = released;
-       Cabal_3_12_1_0 = released;
--      Cabal_3_14_1_0 = released;
-+      Cabal_3_14_1_1 = released;
-       cabal2nix = released;
-       cabal2nix-unstable = released;
-       funcmp = released;
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index 9acf84229207..9539ec8fff31 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , lib
+-, pandoc_3_6
++, pandoc
+ , typst
+ , esbuild
+ , deno
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (final: {
+   preFixup = ''
+     wrapProgram $out/bin/quarto \
+       --prefix QUARTO_DENO : ${lib.getExe deno} \
+-      --prefix QUARTO_PANDOC : ${lib.getExe pandoc_3_6} \
++      --prefix QUARTO_PANDOC : ${lib.getExe pandoc} \
+       --prefix QUARTO_ESBUILD : ${lib.getExe esbuild} \
+       --prefix QUARTO_DART_SASS : ${lib.getExe dart-sass} \
+       --prefix QUARTO_TYPST : ${lib.getExe typst} \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08536a2d790d..8c916412797d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4654,8 +4654,6 @@ with pkgs;
+ 
+   pakcs = callPackage ../development/compilers/pakcs { };
+ 
+-  pandoc_3_6 = callPackage ../by-name/pa/pandoc/package.nix { selectPandocCLI = (p: p.pandoc-cli_3_6); };
+-
+   paperwork = callPackage ../applications/office/paperwork/paperwork-gtk.nix { };
+ 
+   parallel = callPackage ../tools/misc/parallel { };

@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] heroic: update pinned electron version
-Date: Sun, 05 Jan 2025 12:55:53 +0000
-Message-ID: <370997.merged.1736081753@nixpkgs.nixlore.dev>
-In-Reply-To: <370997@nixpkgs.nixlore.dev>
-References: <370997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanillatd: init vanillatd and vanillara
+Date: Sun, 05 Jan 2025 13:03:43 +0000
+Message-ID: <370873.rc1903267198@nixpkgs.nixlore.dev>
+In-Reply-To: <370873.patch.88dfa61caa91@nixpkgs.nixlore.dev>
+References: <370873@nixpkgs.nixlore.dev> <370873.patch.88dfa61caa91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370997
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370873#discussion_r1903267198
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as c271ba12305cf5f0ee0236c3092f40c59d2869b1.
+> diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
+> @@ -0,0 +1,264 @@
+> [...]
+> +  ];
+> +
+> +  # TODO: Fix this from the upstream
+> +  # remove the old FindSDL2.cmake logic, use cmake's built-in SDL2 support
+> +  # replace ${SDL2_LIBRARY} to SDL2::SDL2 in CMakeLists.txt
+> +  preConfigure = ''
+> +    rm cmake/FindSDL2.cmake
+> +    sed -i 's/..SDL2_LIBRARY./SDL2::SDL2/g' CMakeLists.txt
+
+Would `substituteInPlace` work here ?

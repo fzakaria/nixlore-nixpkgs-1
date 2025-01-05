@@ -1,22 +1,36 @@
-From: "manuelbb-upb" <manuelbb-upb@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
-Date: Sun, 05 Jan 2025 16:08:34 +0000
-Message-ID: <369729.c2571674817@nixpkgs.nixlore.dev>
-In-Reply-To: <369729@nixpkgs.nixlore.dev>
-References: <369729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf: Fix eBPF skeletons for perf trace 6.11+
+Date: Sun, 05 Jan 2025 16:58:59 +0000
+Message-ID: <369739.rc1903306893@nixpkgs.nixlore.dev>
+In-Reply-To: <369739.patch.95474ed28f6a@nixpkgs.nixlore.dev>
+References: <369739@nixpkgs.nixlore.dev> <369739.patch.95474ed28f6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2571674817
-X-GitHub-Login: manuelbb-upb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369739#discussion_r1903306893
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed my flake input to most recent commit, 
-```inputs.nixpkgs.url = "github:NixOS/nixpkgs/a6fcd60c8abca2b35abac3c4f4c36e2350d5d693";```
-and get a build failure because of hash mismatch:
+> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+> @@ -119,7 +123,10 @@ stdenv.mkDerivation {
+>      ++ lib.optional (!withZstd) "NO_LIBZSTD=1"
+>      ++ lib.optional (!withLibcap) "NO_LIBCAP=1";
+>  
+> -  hardeningDisable = [ "format" ];
+> +  hardeningDisable = [
+> +    "format"
+> +    "zerocallusedregs"
+
+I'm not comfortable with softening all of the package when it is only needed as a workaround for `clang --target bpf`. Let's add an extra wrapper and add `"CLANG=${clang-bpf}"` to `makeFlags` instead.
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/dsnvjrp345jwy8d8yfb78s4wrbczyx14-source.drv':
-         specified: sha256-2JHGNVKLJ5aJlcS0KCdegrTmj80utT5sfKO6XlG9blg=
-            got:    sha256-h+cHWhrp894KEbb3ic2N4fNTn13WlOSYoMsaof0RvRI=
+  # The cc-wrapper adds `-fzero-call-used-regs` as part of the default
+  # hardening to the compiler command line, but clang aborts with an error when
+  # that is used together with a target arch that is not x86 or x86_64.
+  # This wrapper works around that issue by instructing the machinery to not
+  # add that flag for those particular invocations.
+  clang-bpf = writeShellScript "clang-bpf" ''
+    NIX_HARDENING_ENABLE=''${NIX_HARDENING_ENABLE/zerocallusedregs/}
+    exec ${lib.getExe buildPackages.clang} "$@"
+  '';
 ```

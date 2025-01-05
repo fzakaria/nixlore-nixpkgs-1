@@ -1,17 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rabbitmq-server: Fix building on Darwin
-Date: Sun, 05 Jan 2025 19:04:38 +0000
-Message-ID: <371045.c2571721427@nixpkgs.nixlore.dev>
-In-Reply-To: <371045@nixpkgs.nixlore.dev>
-References: <371045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
+Date: Sun, 05 Jan 2025 19:22:39 +0000
+Message-ID: <370858.c2571725936@nixpkgs.nixlore.dev>
+In-Reply-To: <370858@nixpkgs.nixlore.dev>
+References: <370858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371045#issuecomment-2571721427
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858#issuecomment-2571725936
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @samueltardieu I made the change you requested
-
-Thanks. Can you build the package with sandbox enabled?
+Yes, it's just one test file, the one that we disable for darwin.

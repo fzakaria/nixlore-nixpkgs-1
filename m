@@ -1,35 +1,54 @@
-From: "Yechiel" <41305372+yechielw@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add yechielw
-Date: Sun, 05 Jan 2025 19:36:24 +0000
-Message-ID: <371230.patch.eaf2ddc23632@nixpkgs.nixlore.dev>
-In-Reply-To: <371230@nixpkgs.nixlore.dev>
-References: <371230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chatterino2: generalize expression; chatterino7: init at 7.5.2; chatterino2: 2.5.1 -> 2.5.2
+Date: Sun, 05 Jan 2025 19:36:40 +0000
+Message-ID: <371181.c2571729636@nixpkgs.nixlore.dev>
+In-Reply-To: <371181@nixpkgs.nixlore.dev>
+References: <371181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371230/commits/eaf2ddc2363208e2ad53db873e6c0fe4859429cf
-X-GitHub-Login: yechielw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371181#issuecomment-2571729636
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Probably something like this could work?
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 77493c7f1090..4955bb1803e8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25016,6 +25016,12 @@
-     githubId = 58453832;
-     keys = [ { fingerprint = "FD0A C425 9EF5 4084 F99F 9B47 2ACC 9749 7C68 FAD4"; } ];
-   };
-+  yechielw = {
-+    name = "yechielw";
-+    email = "yechielworen@gmail.com";
-+    github = "yechiel";
-+    githubId = 41305372;
-+  };
-   yelite = {
-     name = "Lite Ye";
-     email = "yelite958@gmail.com";
+```patch
+diff --git a/pkgs/by-name/ch/chatterino2/package.nix b/pkgs/by-name/ch/chatterino2/package.nix
+index a5537c0baa79..47465f8e93cb 100644
+--- a/pkgs/by-name/ch/chatterino2/package.nix
++++ b/pkgs/by-name/ch/chatterino2/package.nix
+@@ -18,7 +18,10 @@ let
+       fetchSubmodules = true;
+     };
+ 
+-    passthru.updateScript = nix-update-script { };
++    passthru = {
++      common = args: callPackage ./common.nix args;
++      updateScript = nix-update-script { };
++    };
+ 
+     meta = {
+       description = "Chat client for Twitch chat";
+diff --git a/pkgs/by-name/ch/chatterino7/package.nix b/pkgs/by-name/ch/chatterino7/package.nix
+index 09060a72a90f..66573f4b4852 100644
+--- a/pkgs/by-name/ch/chatterino7/package.nix
++++ b/pkgs/by-name/ch/chatterino7/package.nix
+@@ -1,13 +1,13 @@
+ {
+   lib,
+-  callPackage,
++  chatterino2,
+   fetchFromGitHub,
+   nix-update-script,
+ }:
+ 
+ let
+   package =
+-    (callPackage ../chatterino2/common.nix {
++    (chatterino2.common {
+       enableAvifSupport = true;
+     }).overrideAttrs
+       {
+```

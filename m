@@ -1,24 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.powerfox: init at 1.1.0
-Date: Sun, 05 Jan 2025 19:14:40 +0000
-Message-ID: <371207.rc1903324820@nixpkgs.nixlore.dev>
-In-Reply-To: <371207.patch.2b7caa4b3b1d@nixpkgs.nixlore.dev>
-References: <371207@nixpkgs.nixlore.dev> <371207.patch.2b7caa4b3b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttl2c: init at 1.0.1
+Date: Sun, 05 Jan 2025 19:14:42 +0000
+Message-ID: <371222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371207#discussion_r1903324820
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371222
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -1720,8 +1720,7 @@
->        ];
->      "flick_electric" =
->        ps: with ps; [
-> -        pyflick
-> -      ];
-> +      ]; # missing inputs: PyFlick
+## Things done
 
-You are regressing this again. Please rebase and rerun.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371222
+base-commit: 8d911b276b8f4d65fb7ced3b0e45d15b5160ad4f

@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: drop use of `sed -i`
-Date: Sun, 05 Jan 2025 21:25:25 +0000
-Message-ID: <356585.rc1903342363@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 21:44:15 +0000
+Message-ID: <356585.rc1903345030@nixpkgs.nixlore.dev>
 In-Reply-To: <356585.rc1846004083@nixpkgs.nixlore.dev>
 References: <356585@nixpkgs.nixlore.dev> <356585.rc1846004083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356585#discussion_r1903342363
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356585#discussion_r1903345030
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                chmod --reference="$f" "$tmpPath"
 > +                mv "$tmpPath" "$f"
 
-I think putting it in a Bash string seems bad because it will behave wrongly in the presence of NUL bytes and so on. So this seems good enough.
+> I think that the temporary directory probably doesn’t get cleaned up in `nix develop` contexts, but that could be solved in future work.
 
-I think that the temporary directory probably doesn’t get cleaned up in `nix develop` contexts, but that could be solved in future work.
+that seems like it would be a bug in `nix develop` then. `nix-shell` sets TMPDIR and then cleans up when it exits.

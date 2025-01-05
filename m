@@ -1,27 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 4.2.1 -> 4.3.0.6
-Date: Sun, 05 Jan 2025 17:06:18 +0000
-Message-ID: <369699.c2571690861@nixpkgs.nixlore.dev>
-In-Reply-To: <369699@nixpkgs.nixlore.dev>
-References: <369699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] PyKMS maintenance: unstable-2021-01-25 -> 0-unstable-2024-07-06
+Date: Sun, 05 Jan 2025 17:09:29 +0000
+Message-ID: <369724.c2571691798@nixpkgs.nixlore.dev>
+In-Reply-To: <369724@nixpkgs.nixlore.dev>
+References: <369724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369699#issuecomment-2571690861
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369724#issuecomment-2571691798
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369699`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- glances
-- glances.dist
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-369724-to-release-24.11 origin/release-24.11
+cd .worktree/backport-369724-to-release-24.11
+git switch --create backport-369724-to-release-24.11
+git cherry-pick -x e162494ac40ce637fd5cdcb87a83038255ed6abc 0826de34a5452a77edb56aadbed7f0574af55009 92242097202b12f1224481f5d71ec6348eb34843
+```

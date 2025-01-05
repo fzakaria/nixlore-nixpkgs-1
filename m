@@ -1,28 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxsqlite3: 4.9.12 -> 4.10.0
-Date: Sun, 05 Jan 2025 18:37:52 +0000
-Message-ID: <369985.c2571714915@nixpkgs.nixlore.dev>
-In-Reply-To: <369985@nixpkgs.nixlore.dev>
-References: <369985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.re-assert: refactor
+Date: Sun, 05 Jan 2025 18:46:55 +0000
+Message-ID: <369879.r2530947823@nixpkgs.nixlore.dev>
+In-Reply-To: <369879@nixpkgs.nixlore.dev>
+References: <369879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369985#issuecomment-2571714915
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369879#pullrequestreview-2530947823
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369985`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lenmus
-- wxsqlite3
-- wxsqliteplus
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

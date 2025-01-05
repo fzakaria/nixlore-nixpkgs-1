@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] termshot: 0.3.0 -> 0.4.0 and add versionCheckHook
-Date: Sun, 05 Jan 2025 06:39:36 +0000
-Message-ID: <371044.merged.1736059176@nixpkgs.nixlore.dev>
-In-Reply-To: <371044@nixpkgs.nixlore.dev>
-References: <371044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/klipper: preserve SAVE_CONFIG for nixos-managed config
+Date: Sun, 05 Jan 2025 06:50:59 +0000
+Message-ID: <370704.c2571523416@nixpkgs.nixlore.dev>
+In-Reply-To: <370704@nixpkgs.nixlore.dev>
+References: <370704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371044
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370704#issuecomment-2571523416
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e981f5e670be174dd58f711549c7f6319d7a5bf1.
+I do support the «deprecate immutable config» part. However, I do want to retain the ability to change the rest of the config without changing nixos configuration.

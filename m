@@ -1,47 +1,81 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cffi: remove unnecessary Darwin patch
-Date: Sun, 05 Jan 2025 23:34:55 +0000
-Message-ID: <371293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cffi: remove unnecessary Darwin patch
+Date: Sun, 05 Jan 2025 23:34:56 +0000
+Message-ID: <371293.patch.eff89e3bd808@nixpkgs.nixlore.dev>
+In-Reply-To: <371293@nixpkgs.nixlore.dev>
+References: <371293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371293/commits/eff89e3bd808ba8949356d0f4a4a61ac93cba81c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is no longer required now that we use Apple’s `libffi`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cffi/darwin-use-libffi-closures.diff      | 29 -------------------
+ .../python-modules/cffi/default.nix           | 14 ---------
+ 2 files changed, 43 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371293
-base-commit: 05c29e5040aa8dc3a83de4a2e08e5fe5144151ae
+diff --git a/pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff b/pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff
+deleted file mode 100644
+index 4ef51274aa28..000000000000
+--- a/pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff
++++ /dev/null
+@@ -1,29 +0,0 @@
+-diff --git a/src/c/_cffi_backend.c b/src/c/_cffi_backend.c
+-index 537271f..9c3bf94 100644
+---- a/src/c/_cffi_backend.c
+-+++ b/src/c/_cffi_backend.c
+-@@ -103,11 +103,11 @@
+- # define CFFI_CHECK_FFI_PREP_CIF_VAR 0
+- # define CFFI_CHECK_FFI_PREP_CIF_VAR_MAYBE 0
+- 
+--#elif defined(__APPLE__) && defined(FFI_AVAILABLE_APPLE)
+-+#elif defined(__APPLE__)
+- 
+--# define CFFI_CHECK_FFI_CLOSURE_ALLOC __builtin_available(macos 10.15, ios 13, watchos 6, tvos 13, *)
+-+# define CFFI_CHECK_FFI_CLOSURE_ALLOC 1
+- # define CFFI_CHECK_FFI_CLOSURE_ALLOC_MAYBE 1
+--# define CFFI_CHECK_FFI_PREP_CLOSURE_LOC __builtin_available(macos 10.15, ios 13, watchos 6, tvos 13, *)
+-+# define CFFI_CHECK_FFI_PREP_CLOSURE_LOC 1
+- # define CFFI_CHECK_FFI_PREP_CLOSURE_LOC_MAYBE 1
+--# define CFFI_CHECK_FFI_PREP_CIF_VAR __builtin_available(macos 10.15, ios 13, watchos 6, tvos 13, *)
+-+# define CFFI_CHECK_FFI_PREP_CIF_VAR 1
+- # define CFFI_CHECK_FFI_PREP_CIF_VAR_MAYBE 1
+-@@ -6422,7 +6422,7 @@ static PyObject *b_callback(PyObject *self, PyObject *args)
+-     else
+- #endif
+-     {
+--#if defined(__APPLE__) && defined(FFI_AVAILABLE_APPLE) && !FFI_LEGACY_CLOSURE_API
+-+#if defined(__APPLE__) && !FFI_LEGACY_CLOSURE_API
+-         PyErr_Format(PyExc_SystemError, "ffi_prep_closure_loc() is missing");
+-         goto error;
+- #else
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index 6597dd4749d0..7ce279008bdb 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -24,20 +24,6 @@ else
+       hash = "sha256-HDnGAWwyvEjdVFYZUOvWg24WcPKuRhKPZ89J54nFKCQ=";
+     };
+ 
+-    patches = [
+-      #
+-      # Trusts the libffi library inside of nixpkgs on Apple devices.
+-      #
+-      # Based on some analysis I did:
+-      #
+-      #   https://groups.google.com/g/python-cffi/c/xU0Usa8dvhk
+-      #
+-      # I believe that libffi already contains the code from Apple's fork that is
+-      # deemed safe to trust in cffi.
+-      #
+-      ./darwin-use-libffi-closures.diff
+-    ];
+-
+     nativeBuildInputs = [ pkg-config ];
+ 
+     build-system = [ setuptools ];

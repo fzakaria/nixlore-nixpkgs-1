@@ -1,51 +1,64 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zbg: init at 0.2.0
-Date: Sun, 05 Jan 2025 11:59:03 +0000
-Message-ID: <371106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zbg: init at 0-unstable-2024-01-04
+Date: Sun, 05 Jan 2025 11:59:04 +0000
+Message-ID: <371106.patch.5b2b7cfb0228@nixpkgs.nixlore.dev>
+In-Reply-To: <371106@nixpkgs.nixlore.dev>
+References: <371106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371106/commits/5b2b7cfb02288c53a50c60b3fe7d7fdaae1efc17
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a package for zbg, the efficient and "zero bullshit" Git wrapper. A bit of
-confusion around upstream tagging, but the project seems stable so I have set
-the version to 0.2.0 instead of an unstable infix.
-
-The changes have been committed by zbg itself.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zb/zbg/package.nix | 39 +++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/zb/zbg/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371106
-base-commit: 736cea88d1e192d39c1802303a5a184cad525dda
+diff --git a/pkgs/by-name/zb/zbg/package.nix b/pkgs/by-name/zb/zbg/package.nix
+new file mode 100644
+index 000000000000..38b417f6af86
+--- /dev/null
++++ b/pkgs/by-name/zb/zbg/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  ocamlPackages,
++  versionCheckHook,
++  unstableGitUpdater,
++}:
++ocamlPackages.buildDunePackage {
++  pname = "zbg";
++  version = "0-unstable-2024-01-04";
++
++  src = fetchFromGitHub {
++    owner = "chshersh";
++    repo = "zbg";
++    rev = "9fa381bd0301027e5ac25ef157b6c0075c00f6f2";
++    hash = "sha256-oWxUaxWSF46uMcPAnR6PWI8Xf4cQkoYyeRdWN7GOcE0=";
++  };
++
++  minimalOCamlVersion = "3.7";
++
++  buildInputs = with ocamlPackages; [
++    ansiterminal
++    core
++    core_unix
++    ppx_assert
++    ppx_deriving
++    ppx_inline_test
++    ppx_jane
++  ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Zero Bullshit Git";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ NotAShelf ];
++    mainProgram = "zbg";
++  };
++}

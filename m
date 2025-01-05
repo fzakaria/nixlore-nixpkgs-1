@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-mutants: 24.11.2 -> 25.0.0
-Date: Sun, 05 Jan 2025 15:24:15 +0000
-Message-ID: <371033.merged.1736090655@nixpkgs.nixlore.dev>
-In-Reply-To: <371033@nixpkgs.nixlore.dev>
-References: <371033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapper: 4.9.1 -> 4.9.2
+Date: Sun, 05 Jan 2025 15:24:35 +0000
+Message-ID: <371031.r2530920144@nixpkgs.nixlore.dev>
+In-Reply-To: <371031@nixpkgs.nixlore.dev>
+References: <371031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371031#pullrequestreview-2530920144
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2617134b30eb04c8880bccb311967d9a994e885.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

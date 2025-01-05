@@ -1,17 +1,30 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flex-launcher: init at 2.2
-Date: Sun, 05 Jan 2025 20:09:23 +0000
-Message-ID: <371212.r2530957804@nixpkgs.nixlore.dev>
-In-Reply-To: <371212@nixpkgs.nixlore.dev>
-References: <371212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aranet4: 2.4.0 -> 2.5.0
+Date: Sun, 05 Jan 2025 20:10:15 +0000
+Message-ID: <371235.c2571737957@nixpkgs.nixlore.dev>
+In-Reply-To: <371235@nixpkgs.nixlore.dev>
+References: <371235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212#pullrequestreview-2530957804
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371235#issuecomment-2571737957
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371235`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.aranet
+- python312Packages.aranet4
+- python312Packages.aranet4.dist
+- python313Packages.aranet4
+- python313Packages.aranet4.dist

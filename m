@@ -1,40 +1,53 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pykms: unstable-2021-01-25 -> 0-unstable-2024-07-06
-Date: Sun, 05 Jan 2025 17:17:15 +0000
-Message-ID: <371194.patch.b1b42faf4409@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/pykms: allow overriding default package
+Date: Sun, 05 Jan 2025 17:17:16 +0000
+Message-ID: <371194.patch.2b67e03a80e3@nixpkgs.nixlore.dev>
 In-Reply-To: <371194@nixpkgs.nixlore.dev>
 References: <371194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371194/commits/b1b42faf44090ca0ea210159a8e16691a311886b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371194/commits/2b67e03a80e384df15cafbfe8bd49e0b8b5f8617
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e162494ac40ce637fd5cdcb87a83038255ed6abc)
+(cherry picked from commit 0826de34a5452a77edb56aadbed7f0574af55009)
 ---
- pkgs/by-name/py/pykms/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/pykms.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/py/pykms/package.nix b/pkgs/by-name/py/pykms/package.nix
-index ba8710caeba3..a00cdbe4b45c 100644
---- a/pkgs/by-name/py/pykms/package.nix
-+++ b/pkgs/by-name/py/pykms/package.nix
-@@ -36,13 +36,13 @@ let
- in
- pypkgs.buildPythonApplication rec {
-   pname = "pykms";
--  version = "unstable-2021-01-25";
-+  version = "0-unstable-2024-07-06";
+diff --git a/nixos/modules/services/misc/pykms.nix b/nixos/modules/services/misc/pykms.nix
+index fe649570bafb..79db94ae037c 100644
+--- a/nixos/modules/services/misc/pykms.nix
++++ b/nixos/modules/services/misc/pykms.nix
+@@ -26,8 +26,10 @@ in
+         description = "Whether to enable the PyKMS service.";
+       };
  
-   src = fetchFromGitHub {
-     owner = "Py-KMS-Organization";
-     repo = "py-kms";
--    rev = "1435c86fe4f11aa7fd42d77fa61715ca3015eeab";
--    hash = "sha256-9KiMbS0uKTbWSZVIv5ziIeR9c8+EKfKd20yPmjCX7GQ=";
-+    rev = "465f4d14c728819d4eb00e3419bd1cb98af7f81c";
-+    hash = "sha256-/XbMbcBcZPO7joHyaprJ29Cq4gNpuuzTzj2x1XDIyj8=";
-   };
- 
-   sourceRoot = "${src.name}/py-kms";
+-      listenAddress = mkOption {
+-        type = types.str;
++      package = lib.mkPackageOption pkgs "pykms" { };
++
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "0.0.0.0";
+         description = "The IP address on which to listen.";
+       };
+@@ -80,13 +82,13 @@ in
+       wantedBy = [ "multi-user.target" ];
+       # python programs with DynamicUser = true require HOME to be set
+       environment.HOME = libDir;
+-      serviceConfig = with pkgs; {
++      serviceConfig = {
+         DynamicUser = true;
+         StateDirectory = baseNameOf libDir;
+-        ExecStartPre = "${getBin pykms}/libexec/create_pykms_db.sh ${libDir}/clients.db";
++        ExecStartPre = "${lib.getBin cfg.package}/libexec/create_pykms_db.sh ${libDir}/clients.db";
+         ExecStart = lib.concatStringsSep " " (
+           [
+-            "${getBin pykms}/bin/server"
++            "${lib.getBin cfg.package}/bin/server"
+             "--logfile=STDOUT"
+             "--loglevel=${cfg.logLevel}"
+             "--sqlite=${libDir}/clients.db"

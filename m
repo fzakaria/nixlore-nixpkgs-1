@@ -1,21 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] poetry: 1.8.5 -> 2.0.0
-Date: Sun, 05 Jan 2025 21:38:48 +0000
-Message-ID: <371138.rc1903344215@nixpkgs.nixlore.dev>
-In-Reply-To: <371138.rc1903289555@nixpkgs.nixlore.dev>
-References: <371138@nixpkgs.nixlore.dev> <371138.rc1903289555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trippy: 0.12.1 -> 0.12.2
+Date: Sun, 05 Jan 2025 21:39:44 +0000
+Message-ID: <371255.r2530968638@nixpkgs.nixlore.dev>
+In-Reply-To: <371255@nixpkgs.nixlore.dev>
+References: <371255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138#discussion_r1903344215
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371255#pullrequestreview-2530968638
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
-> @@ -17,14 +17,27 @@ let
->        # We keep the override around even when the versions match, as
->        # it's likely to become relevant again after the next Poetry update.
->        poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+Approved.
 
-It is, for `version`.
+works for me on x86_64-linux
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,32 +1,35 @@
-From: "Gavin Zhao" <git@gzgz.dev>
+From: "arminius-smh" <armin@sprejz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] ats2: suppress -Wimplicit-function-declaration by default
-Date: Sun, 05 Jan 2025 14:47:23 +0000
-Message-ID: <371146.patch.997b2b4b2f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nwg-dock-hyprland: 0.4.0 -> 0.4.2
+Date: Sun, 05 Jan 2025 14:47:24 +0000
+Message-ID: <371146.patch.704d703f19ac@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/997b2b4b2f5607e4d73ebd5d9555c11550e1fb1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/704d703f19ac21d4f8acb1c38f3cbbc5cbafe011
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
- pkgs/by-name/at/ats2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/at/ats2/package.nix b/pkgs/by-name/at/ats2/package.nix
-index 339d9e6b7e31..dfe6fe406525 100644
---- a/pkgs/by-name/at/ats2/package.nix
-+++ b/pkgs/by-name/at/ats2/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-     "CCOMP=${stdenv.cc.targetPrefix}cc"
-   ];
+diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+index ea7337d10d50..7a4a72c5794a 100644
+--- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
++++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+@@ -16,10 +16,10 @@ buildGoModule rec {
+     owner = "nwg-piotr";
+     repo = "nwg-dock-hyprland";
+     tag = "v${version}";
+-    hash = "sha256-IKdXH2UK2CBZTHY8c9eN6JSbqsF4OpIHYH14XEKyrM0=";
++    hash = "sha256-MujQMrqyxKl32cIzy7JHDeUIDEqDzFp6mr7pM3y9xng=";
+   };
  
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+-  vendorHash = "sha256-ZUk3Pust9+Ei7s4ArNtTqBIWhxlzFjXcmDePBUYCaEU=";
++  vendorHash = "sha256-cAfKmcBf2hu3eP6a4ELEeNyPOYXi3chLkbHKFks14I0=";
  
-   setupHook =
-     let
+   ldflags = [
+     "-s"

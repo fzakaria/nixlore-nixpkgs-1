@@ -1,41 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] gitsign: 0.11.0 -> 0.12.0
-Date: Sun, 05 Jan 2025 14:47:36 +0000
-Message-ID: <371146.patch.28bf1267ecc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] doas-sudo-shim: 0.1.1 -> 0.1.2
+Date: Sun, 05 Jan 2025 14:47:37 +0000
+Message-ID: <371146.patch.3211d65fc161@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/28bf1267ecc845d0db79a1180f0dd13476a42ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/3211d65fc161ed5e5c120eb4b2e7f5cfc2971fbc
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitsign/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/do/doas-sudo-shim/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitsign/package.nix b/pkgs/by-name/gi/gitsign/package.nix
-index 9bf36e61a665..3fc0d48b32d7 100644
---- a/pkgs/by-name/gi/gitsign/package.nix
-+++ b/pkgs/by-name/gi/gitsign/package.nix
-@@ -10,15 +10,15 @@
+diff --git a/pkgs/by-name/do/doas-sudo-shim/package.nix b/pkgs/by-name/do/doas-sudo-shim/package.nix
+index cf780eaa3e45..22536ae6d0b0 100644
+--- a/pkgs/by-name/do/doas-sudo-shim/package.nix
++++ b/pkgs/by-name/do/doas-sudo-shim/package.nix
+@@ -15,13 +15,13 @@
  
- buildGoModule rec {
-   pname = "gitsign";
--  version = "0.11.0";
-+  version = "0.12.0";
+ stdenv.mkDerivation rec {
+   pname = "doas-sudo-shim";
+-  version = "0.1.1";
++  version = "0.1.2";
  
    src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = pname;
+     owner = "jirutka";
+     repo = "doas-sudo-shim";
      rev = "v${version}";
--    hash = "sha256-103sW7X5Bddvqat9oHfkpG2BReu7g24xGH2ia0JLAjQ=";
-+    hash = "sha256-MOj3bpVgeZlsvJqPD5mAud7jSHsRPCKvYAe2aQ4rWcw=";
+-    sha256 = "QYVqGxeWC7Tiz8aNY/LukwG4EW0km/RunGEfkzY/A38=";
++    sha256 = "sha256-jgakKxglJi4LcxXsSE4mEdY/44kPxVb/jF7CgX7dllA=";
    };
--  vendorHash = "sha256-XzKpzEYAKQUkGT+/XQJPzEp/qYuBOnE7jWHXtmitZDI=";
-+  vendorHash = "sha256-POB8mSGyW45RSbNq9Vp/LW3jEtnHi7zufihXFTnWEfw=";
  
-   subPackages = [
-     "."
+   nativeBuildInputs = [

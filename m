@@ -1,88 +1,47 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.websockets: disable failing test, cleanup
-Date: Sun, 05 Jan 2025 13:03:08 +0000
-Message-ID: <371123.patch.f5097a67ea81@nixpkgs.nixlore.dev>
-In-Reply-To: <371123@nixpkgs.nixlore.dev>
-References: <371123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libfreefare: fix build
+Date: Sun, 05 Jan 2025 13:04:01 +0000
+Message-ID: <371124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371123/commits/f5097a67ea816f6ecde3cd4ed621ee4c2647b6e3
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371124
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/websockets/default.nix     | 41 +++++++++----------
- 1 file changed, 20 insertions(+), 21 deletions(-)
+Only doesn't include stdlib.h. Won't cause any problem.
 
-diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
-index d2ba63827282..0cd8813f694e 100644
---- a/pkgs/development/python-modules/websockets/default.nix
-+++ b/pkgs/development/python-modules/websockets/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   unittestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   setuptools,
- }:
-@@ -24,38 +25,36 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  patchPhase =
--    ''
--      # Disable all tests that need to terminate within a predetermined amount of
--      # time. This is nondeterministic.
--      sed -i 's/with self.assertCompletesWithin.*:/if True:/' \
--        tests/legacy/test_protocol.py
--
-+  disabledTests =
-+    [
-       # Disables tests relying on tight timeouts to avoid failures like:
-       #   File "/build/source/tests/legacy/test_protocol.py", line 1270, in test_keepalive_ping_with_no_ping_timeout
-       #     ping_1_again, ping_2 = tuple(self.protocol.pings)
-       #   ValueError: too many values to unpack (expected 2)
--      for t in \
--               test_keepalive_ping_stops_when_connection_closing \
--               test_keepalive_ping_does_not_crash_when_connection_lost \
--               test_keepalive_ping \
--               test_keepalive_ping_not_acknowledged_closes_connection \
--               test_keepalive_ping_with_no_ping_timeout \
--        ; do
--        sed -i "s/def $t(/def skip_$t(/" tests/legacy/test_protocol.py
--      done
--    ''
--    + lib.optionalString (pythonOlder "3.11") ''
-+      "test_keepalive_ping_stops_when_connection_closing"
-+      "test_keepalive_ping_does_not_crash_when_connection_lost"
-+      "test_keepalive_ping"
-+      "test_keepalive_ping_not_acknowledged_closes_connection"
-+      "test_keepalive_ping_with_no_ping_timeout"
-+    ]
-+    ++ lib.optionals (pythonAtLeast "3.13") [
-+      # https://github.com/python-websockets/websockets/issues/1569
-+      "test_writing_in_send_context_fails"
-+    ]
-+    ++ lib.optionals (pythonOlder "3.11") [
-       # Our Python 3.10 and older raise SSLError instead of SSLCertVerificationError
--      sed -i "s/def test_reject_invalid_server_certificate(/def skip_test_reject_invalid_server_certificate(/" tests/sync/test_client.py
--      sed -i "s/def test_reject_invalid_server_certificate(/def skip_test_reject_invalid_server_certificate(/" tests/asyncio/test_client.py
--    '';
-+      "test_reject_invalid_server_certificate"
-+    ];
- 
-   nativeCheckInputs = [ unittestCheckHook ];
- 
-   preCheck = ''
-     # https://github.com/python-websockets/websockets/issues/1509
-     export WEBSOCKETS_TESTS_TIMEOUT_FACTOR=100
-+    # Disable all tests that need to terminate within a predetermined amount of
-+    # time. This is nondeterministic.
-+    sed -i 's/with self.assertCompletesWithin.*:/if True:/' \
-+      tests/legacy/test_protocol.py
-   '';
- 
-   # Tests fail on Darwin with `OSError: AF_UNIX path too long`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371124
+base-commit: aec3457418b2176287e71b7b740996227d3979ce

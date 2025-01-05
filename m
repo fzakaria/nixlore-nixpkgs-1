@@ -1,30 +1,17 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Sun, 05 Jan 2025 13:18:28 +0000
-Message-ID: <367695.c2571624336@nixpkgs.nixlore.dev>
-In-Reply-To: <367695@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/periodic-merge: merge merge-base into haskell-updates
+Date: Sun, 05 Jan 2025 14:02:13 +0000
+Message-ID: <367709.c2571637202@nixpkgs.nixlore.dev>
+In-Reply-To: <367709@nixpkgs.nixlore.dev>
+References: <367709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2571624336
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367709#issuecomment-2571637202
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finished building, I think. Ollama now recognizes my GPU, but produces nonsensical output compared to CPU generation. Something is still broken.
+Seems like my fear were warranted. The workflow [merged](https://github.com/NixOS/nixpkgs/commit/92e802b6a97d535570efc47bd4300862b2611b5b) e554bf17658bd1bfe393dcaca8b8eee6014ddfa1 into haskell-updates which is an ancestor of `staging` at the time of the merge (eb439c03f4bd6332f3126c8a6e7f6d1cec086381). Despite that, the GitHub UI adds a ton of commits to the PR view (#371032, edit: I've since reset the UI so it may no longer be visible, but will surely happen again).
 
-Broken LLM weirdness
-Used my quantization of Mythalion-13b, a character role-playing model, to test, because that produces the weirdest results. System prompt instructs the model to role-play a character named Abigail. Prompt:
-
-> Hi, Abby. How are you?
-
-CPU:
-
->  Hey there! I'm doing pretty well, actually. Just got back from a jog by the park and feeling great about it. Thanks for asking! How about yourself?
->
-> P.S: Oh, and you can call me Abigail if that feels more natural to you :)
-
-GPU:
-
-> heA348,~sO6t..o,0x:
+I know that you can fix this by opening the base branch dropdown menu and selecting the same target branch again. I must say I don't really understand why this is a problem in this situation, but wasn't a problem when we'd target master and merge the current HEAD of master into haskell-updates. Why does GitHub update the head of the base branch for the comparison in one case, but not in the other?

@@ -1,15 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-pass-search-provider: init at 1.4.0
-Date: Sat, 04 Jan 2025 15:44:44 +0000
-Message-ID: <323291.merged.1736005484@nixpkgs.nixlore.dev>
-In-Reply-To: <323291@nixpkgs.nixlore.dev>
-References: <323291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmy-lua-code-style: init at 1.5.7
+Date: Sun, 05 Jan 2025 15:43:04 +0000
+Message-ID: <323401.rc1903295645@nixpkgs.nixlore.dev>
+In-Reply-To: <323401.patch.6154b41419f3@nixpkgs.nixlore.dev>
+References: <323401@nixpkgs.nixlore.dev> <323401.patch.6154b41419f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323291
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323401#discussion_r1903295645
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9d472d6ee3db0bb48ef5bc760e0bcb1dcc778c1.
+> diff --git a/pkgs/by-name/em/emmy-lua-code-style/package.nix b/pkgs/by-name/em/emmy-lua-code-style/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  passthru.updateScript = nix-update-script {};
+> +
+> +  meta = {
+> +    homepage = "https://github.com/CppCXY/EmmyLuaCodeStyle";
+> +    changelog = "https://github.com/CppCXY/EmmyLuaCodeStyle/releases/tag/${self.version}";
+> +    description = "fast, powerful, and feature-rich Lua formatting and checking tool.";
+> +    mainProgram = "CodeFormat";
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+
+question: Can this only be built on linux and darwin, or can we enable it for all unix platforms?
+
+```suggestion
+    platforms = lib.platforms.unix;

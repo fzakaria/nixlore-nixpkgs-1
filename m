@@ -1,23 +1,31 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] various: update homepages, vcprompt: move to maintained fork
-Date: Sun, 05 Jan 2025 18:12:03 +0000
-Message-ID: <371209@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] paulstretch: update homepage
+Date: Sun, 05 Jan 2025 18:12:04 +0000
+Message-ID: <371209.patch.cec9f3032be7@nixpkgs.nixlore.dev>
+In-Reply-To: <371209@nixpkgs.nixlore.dev>
+References: <371209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209/commits/cec9f3032be7547b18ea43fd16882691ffb6782f
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous URLs were either 404s, timeouts or otherwise outdated.
-
-vcprompt switched to a fork.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/371209
-base-commit: aeb8e0f79bb31f006621ee72b8e06751c8d92b66
+ pkgs/by-name/pa/paulstretch/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pa/paulstretch/package.nix b/pkgs/by-name/pa/paulstretch/package.nix
+index 18648c5e5f30..756b2e99d73a 100644
+--- a/pkgs/by-name/pa/paulstretch/package.nix
++++ b/pkgs/by-name/pa/paulstretch/package.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation {
+       special effects by "spectral smoothing" the sounds.
+       It can transform any sound/music to a texture.
+     '';
+-    homepage = "https://hypermammut.sourceforge.net/paulstretch/";
++    homepage = "https://github.com/paulnasca/paulstretch_cpp/";
+     platforms = platforms.linux;
+     license = licenses.gpl2;
+     mainProgram = "paulstretch";

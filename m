@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] twilight-kde: init at 0-unstable-2023-03-10
-Date: Sat, 04 Jan 2025 16:14:04 +0000
-Message-ID: <340903.merged.1736007244@nixpkgs.nixlore.dev>
-In-Reply-To: <340903@nixpkgs.nixlore.dev>
-References: <340903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/overlayfs: add a switch to disable prefixing with `/sysroot` for initrd mounts
+Date: Sun, 05 Jan 2025 22:56:41 +0000
+Message-ID: <340763.merged.1736117801@nixpkgs.nixlore.dev>
+In-Reply-To: <340763@nixpkgs.nixlore.dev>
+References: <340763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340903
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340763
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7870cd10d7d9223a3e4dd015fd0dabed0d89a05c.
+Merged into master as b7ea795937aa418c844ea82742116008a87b3253.

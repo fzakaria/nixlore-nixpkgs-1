@@ -1,15 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pynitrokey: 0.6.0 -> 0.7.1
-Date: Sun, 05 Jan 2025 19:01:11 +0000
-Message-ID: <362285.merged.1736103671@nixpkgs.nixlore.dev>
-In-Reply-To: <362285@nixpkgs.nixlore.dev>
-References: <362285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached: 1.6.31 -> 1.6.34
+Date: Sun, 05 Jan 2025 20:15:32 +0000
+Message-ID: <362219.r2530958463@nixpkgs.nixlore.dev>
+In-Reply-To: <362219@nixpkgs.nixlore.dev>
+References: <362219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362285
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362219#pullrequestreview-2530958463
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96167bdb4d358563ae224bed5edb33681928b74c.
+Approved.
+
+Release notes look benign; r-ryantm built the NixOS test.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

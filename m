@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: Remove "http://" prefix from default log file definition
-Date: Sun, 05 Jan 2025 18:24:37 +0000
-Message-ID: <309908.c2571711479@nixpkgs.nixlore.dev>
-In-Reply-To: <309908@nixpkgs.nixlore.dev>
-References: <309908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.dtc: fix build
+Date: Sun, 05 Jan 2025 23:04:48 +0000
+Message-ID: <309929.c2571781372@nixpkgs.nixlore.dev>
+In-Reply-To: <309929@nixpkgs.nixlore.dev>
+References: <309929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309908#issuecomment-2571711479
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309929#issuecomment-2571781372
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still relevant. The default log file format made several NixOS tests using Caddy fail :(
+Package builds without issues on aarch64 and amd64

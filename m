@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.63.10 -> 2.63.11
-Date: Sun, 05 Jan 2025 15:35:43 +0000
-Message-ID: <371159.patch.f2031a5d5271@nixpkgs.nixlore.dev>
-In-Reply-To: <371159@nixpkgs.nixlore.dev>
-References: <371159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] smap: init at 0.1.12
+Date: Sun, 05 Jan 2025 15:36:20 +0000
+Message-ID: <371146.rc1903294442@nixpkgs.nixlore.dev>
+In-Reply-To: <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
+References: <371146@nixpkgs.nixlore.dev> <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371159/commits/f2031a5d5271c6c834ec87f300927c5b669dec27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146#discussion_r1903294442
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sm/smap/package.nix b/pkgs/by-name/sm/smap/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    "-w"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A drop-in replacement for Nmap powered by shodan.io";
+> +    homepage = "https://github.com/s0md3v/Smap";
+> +    license = lib.licenses.agpl3Only;
+> +    maintainers = with lib.maintainers; [ ];
 
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index c0c823371cc7..d6f6b85e4361 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.63.10";
-+  version = "2.63.11";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LGikCupqzUZ2CG63c8aEeJHX+8nNMUaaYzAGQC+YHqM=";
-+    hash = "sha256-3Z8LML2BTHAaNEg65YqYg0HyLNG1HwHpztGfSY1VGyw=";
-   };
- 
-   postPatch = ''
+No maintainers?

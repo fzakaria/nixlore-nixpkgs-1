@@ -1,38 +1,43 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] libmamba: 2.0.4 -> 2.0.5
-Date: Sun, 05 Jan 2025 17:42:55 +0000
-Message-ID: <371125.c2571700560@nixpkgs.nixlore.dev>
-In-Reply-To: <371125@nixpkgs.nixlore.dev>
-References: <371125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doh-server: init
+Date: Sun, 05 Jan 2025 17:47:04 +0000
+Message-ID: <371075.rc1903313604@nixpkgs.nixlore.dev>
+In-Reply-To: <371075.patch.ac6178baa2b7@nixpkgs.nixlore.dev>
+References: <371075@nixpkgs.nixlore.dev> <371075.patch.ac6178baa2b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371125#issuecomment-2571700560
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#discussion_r1903313604
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/doh-server.nix b/nixos/modules/services/networking/doh-server.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +      };
+> +      default = { };
+> +      description = "Configuration of doh-server in toml. See example in https://github.com/m13253/dns-over-https/blob/master/doh-server/doh-server.conf";
+> +    };
+> +
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+There's should be a way to specify a path to a config bypassing the settings option:
+```suggestion
+    configFile = lib.mkOption {
+      type = lib.types.path;
+      description = ''
+        The config file for the doh-server.
 
-Command: `nixpkgs-review pr 371125`
+        Setting this option will override any configuration applied by the `settings` option.
+      '';
+    };
+  };
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- libmamba
-- python311Packages.conda
-- python311Packages.conda-libmamba-solver
-- python311Packages.conda-libmamba-solver.dist
-- python311Packages.conda.dist
-- python311Packages.libmambapy
-- python311Packages.libmambapy.dist
-- python312Packages.conda
-- python312Packages.conda-libmamba-solver
-- python312Packages.conda-libmamba-solver.dist
-- python312Packages.conda.dist
-- python312Packages.libmambapy
-- python312Packages.libmambapy.dist
+  config = lib.mkIf cfg.enable {
+    services.doh-server.configFile = lib.mkDefault (
+      toml.generate "doh-server.conf" cfg.settings
+    );
+```

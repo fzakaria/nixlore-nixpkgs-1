@@ -1,15 +1,18 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: fix cross for riscv64-linux
-Date: Sun, 05 Jan 2025 20:27:32 +0000
-Message-ID: <371240.c2571741919@nixpkgs.nixlore.dev>
-In-Reply-To: <371240@nixpkgs.nixlore.dev>
-References: <371240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
+Date: Sun, 05 Jan 2025 20:28:13 +0000
+Message-ID: <371189.c2571742089@nixpkgs.nixlore.dev>
+In-Reply-To: <371189@nixpkgs.nixlore.dev>
+References: <371189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371240#issuecomment-2571741919
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2571742089
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like upstream prefers https://lore.kernel.org/linux-riscv/20240927131355.350918-1-bjorn@kernel.org/ and https://lore.kernel.org/linux-riscv/20241106193208.290067-1-bjorn@kernel.org/ per the discussion in https://patchwork.kernel.org/project/linux-riscv/patch/mvm5xq44bqh.fsf@suse.de/; should we apply those instead?
+btw I'm not 100% sure `electron:node_headers` gets build by `electron:electron_dist_zip` but I saw the header file location mentioned in the ninja build file, so I'm hoping it does.
+Though it wouldn't hurt us if we explicitly added `electron:node_headers` to the buildTargets list.
+
+Edit: the number of build jobs didn't change when adding the other jobs, so I'm assuming it's not required.

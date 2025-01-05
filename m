@@ -1,19 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: drop unneeded dependency on git
-Date: Sun, 05 Jan 2025 21:18:09 +0000
-Message-ID: <371248.r2530965898@nixpkgs.nixlore.dev>
-In-Reply-To: <371248@nixpkgs.nixlore.dev>
-References: <371248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Crypt-DES: don't error on implicit declaration
+Date: Sun, 05 Jan 2025 21:20:08 +0000
+Message-ID: <371258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371248#pullrequestreview-2530965898
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371258
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+this fixes the smokeping package for me
 
-LGTM
-
-Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371258
+base-commit: b70d8b20e7b1b8f4ca95e8c5630eb1e9b62d90ed

@@ -1,17 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] various: update homepages, vcprompt: move to maintained fork
-Date: Sun, 05 Jan 2025 19:21:45 +0000
-Message-ID: <371209.rc1903325745@nixpkgs.nixlore.dev>
-In-Reply-To: <371209.patch.bb5d69bba9f6@nixpkgs.nixlore.dev>
-References: <371209@nixpkgs.nixlore.dev> <371209.patch.bb5d69bba9f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chatterino2: generalize expression; chatterino7: init at 7.5.2; chatterino2: 2.5.1 -> 2.5.2
+Date: Sun, 05 Jan 2025 19:24:30 +0000
+Message-ID: <371181.c2571726365@nixpkgs.nixlore.dev>
+In-Reply-To: <371181@nixpkgs.nixlore.dev>
+References: <371181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209#discussion_r1903325745
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371181#issuecomment-2571726365
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/aragorn/package.nix b/pkgs/by-name/ar/aragorn/package.nix
+> Probably `override` / `overrideAttrs` directly on chatterino2 would help to circumvent the nixpkgs-vet failure?
 
-Old urls still works, but I think it should be updated to the new ones too.
+hmm, i would prefer to keep a common.nix file, rather than basing chatterino7 completely on chatterino2

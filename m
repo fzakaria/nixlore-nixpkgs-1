@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] various: fix cross / strictDeps build
-Date: Sun, 05 Jan 2025 19:23:45 +0000
-Message-ID: <370256.r2530952449@nixpkgs.nixlore.dev>
-In-Reply-To: <370256@nixpkgs.nixlore.dev>
-References: <370256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmsquic: init at 2.4.7
+Date: Sun, 05 Jan 2025 19:27:54 +0000
+Message-ID: <370390.c2571727196@nixpkgs.nixlore.dev>
+In-Reply-To: <370390@nixpkgs.nixlore.dev>
+References: <370390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256#pullrequestreview-2530952449
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390#issuecomment-2571727196
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+@ofborg build libmsquic

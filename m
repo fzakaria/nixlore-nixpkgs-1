@@ -1,39 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] amber-secret: add changelog to meta
-Date: Sun, 05 Jan 2025 20:58:38 +0000
-Message-ID: <371251.patch.717b4bf39598@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] amber-secret: remove with lib;
+Date: Sun, 05 Jan 2025 20:58:39 +0000
+Message-ID: <371251.patch.c543543901b0@nixpkgs.nixlore.dev>
 In-Reply-To: <371251@nixpkgs.nixlore.dev>
 References: <371251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371251/commits/717b4bf39598032d69bf95ff619238e5621bcd63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371251/commits/c543543901b06ef3317f2925322993d791c2966e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/amber/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/security/amber/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/security/amber/default.nix b/pkgs/tools/security/amber/default.nix
-index d95e21c954df..ef0fc819f75e 100644
+index ef0fc819f75e..be6267925ecf 100644
 --- a/pkgs/tools/security/amber/default.nix
 +++ b/pkgs/tools/security/amber/default.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "fpco";
-     repo = "amber";
-     rev = "v${version}";
--    sha256 = "sha256-nduSnDhLvHpZD7Y1zeZC4nNL7P1qfLWc0yMpsdqrKHM=";
-+    hash = "sha256-nduSnDhLvHpZD7Y1zeZC4nNL7P1qfLWc0yMpsdqrKHM=";
-   };
+@@ -22,12 +22,12 @@ rustPlatform.buildRustPackage rec {
  
-   cargoHash = "sha256-DxTsbJ51TUMvc/NvsUYhRG9OxxEGrWfEPYCOYaG9PXo=";
-@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
+ 
+-  meta = with lib; {
++  meta = {
      description = "Manage secret values in-repo via public key cryptography";
      homepage = "https://github.com/fpco/amber";
-+    changelog = "https://github.com/fpco/amber/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ psibi ];
+     changelog = "https://github.com/fpco/amber/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ psibi ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ psibi ];
      mainProgram = "amber";
+   };
+ }

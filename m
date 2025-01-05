@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 24.07 -> 25.01
-Date: Sun, 05 Jan 2025 16:09:44 +0000
-Message-ID: <370713.c2571675148@nixpkgs.nixlore.dev>
-In-Reply-To: <370713@nixpkgs.nixlore.dev>
-References: <370713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] various: remove code for macOS < 11
+Date: Sun, 05 Jan 2025 16:14:02 +0000
+Message-ID: <370999.merged.1736093642@nixpkgs.nixlore.dev>
+In-Reply-To: <370999@nixpkgs.nixlore.dev>
+References: <370999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713#issuecomment-2571675148
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370999
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-get-notified-when-a-package-is-updated/58333/3
+Merged into staging as 59d3f18a44eef5a02aebc303c7649da28b2e2404.

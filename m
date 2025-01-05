@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sun, 05 Jan 2025 12:11:18 +0000
-Message-ID: <369283.rc1903258068@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.rc1902068363@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.rc1902068363@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 12:11:43 +0000
+Message-ID: <369283.rc1903258147@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.rc1903194316@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.rc1903194316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903258068
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903258147
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typst/with-packages.nix b/pkgs/by-name/ty/typst/with-packages.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +          for path in $(find $out -type l); do
-> +            mv $path $TYPST_LIB
-> +          done
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15553,6 +15553,12 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  buildTypstPackage = callPackage ../build-support/build-typst-package.nix {};
 > +
-> +          cp -r ${typst}/share $out/share
-> +          mkdir -p $out/bin
-> +
-> +          makeWrapper "${typst}/bin/typst" "$out/bin/typst" --set XDG_CACHE_HOME $_XDG_CACHE_HOME
+> +  typstPackages = callPackage ./typst-packages.nix {
+> +    callPackage = lib.callPackageWith (pkgs // { inherit buildTypstPackage; });
+> +  };
 
-That seems to be a better option indeed. Thanks for looking at it!
+Have never used it before and happy to hear comments regarding it from other people

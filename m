@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libassuan: 2.5.7 -> 3.0.2
-Date: Sun, 05 Jan 2025 19:48:28 +0000
-Message-ID: <364132.c2571732555@nixpkgs.nixlore.dev>
-In-Reply-To: <364132@nixpkgs.nixlore.dev>
-References: <364132@nixpkgs.nixlore.dev>
+Subject: Re: Package request: statping-ng
+Date: Sun, 05 Jan 2025 20:01:54 +0000
+Message-ID: <364364.c2571735749@nixpkgs.nixlore.dev>
+In-Reply-To: <364364@nixpkgs.nixlore.dev>
+References: <364364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364132#issuecomment-2571732555
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364364#issuecomment-2571735749
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this ready to go?
+quick update, I have some draft version kind of ready, although Im currently stuck on the builder not being able to produce the output path for the yarn offlineCache, I'll keep investigating more tomorrow

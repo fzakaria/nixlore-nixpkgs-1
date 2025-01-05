@@ -1,28 +1,19 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "EmanuelM153" <EmanuelM153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.taichi: init at 1.7.3
-Date: Sun, 05 Jan 2025 02:30:14 +0000
-Message-ID: <370780.rc1903183966@nixpkgs.nixlore.dev>
-In-Reply-To: <370780.rc1903116746@nixpkgs.nixlore.dev>
-References: <370780@nixpkgs.nixlore.dev> <370780.rc1903116746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-adventure: init at 1.20
+Date: Sun, 05 Jan 2025 02:33:54 +0000
+Message-ID: <370955.c2571476707@nixpkgs.nixlore.dev>
+In-Reply-To: <370955@nixpkgs.nixlore.dev>
+References: <370955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370780#discussion_r1903183966
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370955#issuecomment-2571476707
+X-GitHub-Login: EmanuelM153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/taichi/default.nix b/pkgs/development/python-modules/taichi/default.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +  rocmSupport ? config.rocmSupport,
-> +  stdenv,
-> +  enableMetal ? stdenv.isDarwin,
-> +  enableOpenGL ? stdenv.isLinux,
-> +  enableVulkan ? stdenv.isLinux,
-> +}:
-> +
-> +let
+@SigmaSquadron Thank you for your corrections! I've followed your suggestions and added the upstream tests.
+Please let me know if there are any other things to improve 😉.
 
-This is the only point I am not sure how to do.
-Most attributes are needed both in the taichi cmake build phase (compiling the c-api) and the taichi python packaging in `buildPythonPackage`. If I used `rec`, I would have to maintain everything twice 🤔
+Btw, I am not quite sure if the commands I added under the `preCheck` attribute are the best solution.
+Maybe the problem with cppcheck is solved using an older version, and I don't know if using the `substituteInPlace` command, to replace /bin/echo, is the best approach.

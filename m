@@ -1,27 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capypdf: init at 0.14.0
-Date: Sun, 05 Jan 2025 17:22:27 +0000
-Message-ID: <368446.c2571695148@nixpkgs.nixlore.dev>
-In-Reply-To: <368446@nixpkgs.nixlore.dev>
-References: <368446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg24: add freepg patches
+Date: Sun, 05 Jan 2025 17:52:40 +0000
+Message-ID: <368275.rc1903314379@nixpkgs.nixlore.dev>
+In-Reply-To: <368275.patch.0d7cdd823a3e@nixpkgs.nixlore.dev>
+References: <368275@nixpkgs.nixlore.dev> <368275.patch.0d7cdd823a3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368446#issuecomment-2571695148
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368275#discussion_r1903314379
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
+> @@ -68,15 +69,30 @@ stdenv.mkDerivation rec {
+> [...]
+> -    # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
+> -    ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
+> -  ];
+> +  freepgPatches = fetchFromGitLab {
+> +    domain = "gitlab.com";
+> +    owner = "freepg";
+> +    repo = "gnupg";
+> +    rev = "541772915dc4ec832c37f85bc629a22051f0e8f7";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368446`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- capypdf
-- capypdf.dev
+Upstream have tags corresponding to GnuPG releases; it would be nice if we could convince them to also tag the branch with the patch files in them in future. Or we could just source directly from their patched tags.

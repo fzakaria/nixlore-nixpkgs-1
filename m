@@ -1,41 +1,59 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] also-core-ucm: replace hardcoded paths to `/bin/rm` and `/bin/mkdir`
-Date: Sun, 05 Jan 2025 11:22:47 +0000
-Message-ID: <371100.patch.b886c712ebbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] alsa-ucm-conf: switch to `finalAttrs` pattern
+Date: Sun, 05 Jan 2025 11:22:48 +0000
+Message-ID: <371100.patch.9613a914bed3@nixpkgs.nixlore.dev>
 In-Reply-To: <371100@nixpkgs.nixlore.dev>
 References: <371100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371100/commits/b886c712ebbda550501ab45c02bbb3c6ec65bc81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371100/commits/9613a914bed334ec415338c3bbf8ccb42186b1d2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alsa-ucm-conf/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/al/alsa-ucm-conf/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/al/alsa-ucm-conf/package.nix b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-index 462f9d3eea16..9e06320e6a4b 100644
+index 9e06320e6a4b..bd1907a367d2 100644
 --- a/pkgs/by-name/al/alsa-ucm-conf/package.nix
 +++ b/pkgs/by-name/al/alsa-ucm-conf/package.nix
-@@ -3,6 +3,7 @@
-   fetchurl,
-   lib,
-   stdenv,
-+  coreutils,
+@@ -6,12 +6,12 @@
+   coreutils,
  }:
  
- stdenv.mkDerivation rec {
-@@ -19,6 +20,10 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "alsa-ucm-conf";
+   version = "1.2.12";
  
-+    substituteInPlace ucm2/lib/card-init.conf \
-+      --replace-fail "/bin/rm" "${coreutils}/bin/rm" \
-+      --replace-fail "/bin/mkdir" "${coreutils}/bin/mkdir"
-+
-     mkdir -p $out/share/alsa
-     cp -r ucm ucm2 $out/share/alsa
+   src = fetchurl {
+-    url = "mirror://alsa/lib/alsa-ucm-conf-${version}.tar.bz2";
++    url = "mirror://alsa/lib/alsa-ucm-conf-${finalAttrs.version}.tar.bz2";
+     hash = "sha256-Fo58BUm3v4mRCS+iv7kDYx33edxMQ+6PQnf8t3LYwDU=";
+   };
  
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     url = "https://www.alsa-project.org/files/pub/lib/";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.alsa-project.org/";
+     description = "ALSA Use Case Manager configuration";
+ 
+@@ -43,8 +43,8 @@ stdenv.mkDerivation rec {
+       MIDI functionality to the Linux-based operating system.
+     '';
+ 
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.roastiek ];
+-    platforms = platforms.linux;
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.roastiek ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

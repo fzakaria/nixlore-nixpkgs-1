@@ -1,47 +1,115 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] python312Packages.spacy: 3.8.2 -> 3.8.3
-Date: Sun, 05 Jan 2025 12:39:16 +0000
-Message-ID: <371116@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] python312Packages.spacy: 3.8.2 -> 3.8.3
+Date: Sun, 05 Jan 2025 12:39:17 +0000
+Message-ID: <371116.patch.846644b25b75@nixpkgs.nixlore.dev>
+In-Reply-To: <371116@nixpkgs.nixlore.dev>
+References: <371116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371116/commits/846644b25b75b0bd3c2cc8291ff5b168f6b783ba
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/explosion/spaCy/releases/tag/release-v3.8.3
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/spacy/default.nix          | 30 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371116
-base-commit: 5387b817da0a08ef4c13f43a0676da5d9bc893a5
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 9f6dd8f79a59..990d8996d1b6 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -7,11 +7,14 @@
+   cymem,
+   cython_0,
+   fetchPypi,
++  git,
+   hypothesis,
+   jinja2,
+   langcodes,
+   mock,
+   murmurhash,
++  nix-update,
++  nix,
+   numpy,
+   packaging,
+   preshed,
+@@ -22,6 +25,8 @@
+   setuptools,
+   spacy-legacy,
+   spacy-loggers,
++  spacy-lookups-data,
++  spacy-transformers,
+   srsly,
+   thinc,
+   tqdm,
+@@ -29,34 +34,34 @@
+   wasabi,
+   weasel,
+   writeScript,
+-  nix,
+-  git,
+-  nix-update,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "spacy";
+-  version = "3.8.2";
++  version = "3.8.3";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Szfr0lraQFmw3J4Ik+cN3l34NIUymgaO8EWA5wiSpl0=";
++    hash = "sha256-galn3D1qWgqaslBVlIP+IJIwZYKpGS+Yvnpjvc4nl/c=";
+   };
+ 
++  postPatch = ''
++    sed -i "/numpy/d" pyproject.toml
++  '';
++
+   build-system = [
+     cymem
+     cython_0
+     murmurhash
+     numpy
++    preshed
+     thinc
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "thinc"
+-  ];
++  pythonRelaxDeps = [ "thinc" ];
+ 
+   dependencies = [
+     catalogue
+@@ -86,6 +91,11 @@ buildPythonPackage rec {
+     mock
+   ];
+ 
++  optional-dependencies = {
++    transformers = [ spacy-transformers ];
++    lookups = [ spacy-lookups-data ];
++  };
++
+   # Fixes ModuleNotFoundError when running tests on Cythonized code. See #255262
+   preCheck = ''
+     cd $out
+@@ -124,10 +134,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Industrial-strength Natural Language Processing (NLP)";
+-    mainProgram = "spacy";
+     homepage = "https://github.com/explosion/spaCy";
+     changelog = "https://github.com/explosion/spaCy/releases/tag/release-v${version}";
+     license = licenses.mit;
+     maintainers = [ ];
++    mainProgram = "spacy";
+   };
+ }

@@ -1,13 +1,13 @@
-From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sun, 05 Jan 2025 12:11:43 +0000
-Message-ID: <369283.rc1903258147@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 12:13:44 +0000
+Message-ID: <369283.rc1903258433@nixpkgs.nixlore.dev>
 In-Reply-To: <369283.rc1903194316@nixpkgs.nixlore.dev>
 References: <369283@nixpkgs.nixlore.dev> <369283.rc1903194316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903258147
-X-GitHub-Login: cherrypiejam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903258433
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +    callPackage = lib.callPackageWith (pkgs // { inherit buildTypstPackage; });
 > +  };
 
-Have never used it before and happy to hear comments regarding it from other people
+> but I haven't seen packagesFromDirectoryRecursive in Nixpkgs before.
+
+This is the mechanism in place for automatically discovering packages in `pkgs/by-name`.

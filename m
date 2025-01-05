@@ -1,26 +1,45 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sea-orm-cli: 1.1.1 -> 1.1.3
-Date: Sun, 05 Jan 2025 17:15:50 +0000
-Message-ID: <369355.c2571693456@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 17:16:18 +0000
+Message-ID: <369355.c2571693583@nixpkgs.nixlore.dev>
 In-Reply-To: <369355@nixpkgs.nixlore.dev>
 References: <369355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369355#issuecomment-2571693456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369355#issuecomment-2571693583
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369355`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- sea-orm-cli
+```
+error: builder for '/nix/store/ygwiyblyg07zfz6wssw385c2c2acddsv-sea-orm-cli-1.1.3.drv' failed with exit code 101;
+       last 25 log lines:
+       > running 7 tests
+       > test commands::migrate::tests::test_create_new_migration ... ok
+       > test commands::migrate::tests::test_update_migrator ... ok
+       > test commands::generate::tests::test_generate_entity_no_protocol - should panic ... ok
+       > test commands::generate::tests::test_generate_entity_no_database_section - should panic ... ok
+       > test commands::generate::tests::test_generate_entity_no_host - should panic ... ok
+       > test commands::generate::tests::test_generate_entity_no_database_path - should panic ... ok
+       > test commands::generate::tests::test_generate_entity_no_password - should panic ... FAILED
+       >
+       > failures:
+       >
+       > ---- commands::generate::tests::test_generate_entity_no_password stdout ----
+       > Connecting to MySQL ...
+       > thread 'commands::generate::tests::test_generate_entity_no_password' panicked at src/commands/generate.rs:341:76:
+       > called `Result::unwrap()` on an `Err` value: Io(Custom { kind: Uncategorized, error: VerboseError { source: Custom { kind: Uncategorized, error: "failed to lookup address information: nodename nor servname provided, or not known" }, message: "could not resolve address `(\"localhost\", 3306)`" } })
+       > note: panic did not contain expected string
+       >       panic message: `"called `Result::unwrap()` on an `Err` value: Io(Custom { kind: Uncategorized, error: VerboseError { source: Custom { kind: Uncategorized, error: \"failed to lookup address information: nodename nor servname provided, or not known\" }, message: \"could not resolve address `(\\\"localhost\\\", 3306)`\" } })"`,
+       >  expected substring: `"called `Result::unwrap()` on an `Err` value: PoolTimedOut"`
+       >
+       > failures:
+       >     commands::generate::tests::test_generate_entity_no_password
+       >
+       > test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+       >
+       > error: test failed, to rerun pass `--lib`
+       For full logs, run 'nix log /nix/store/ygwiyblyg07zfz6wssw385c2c2acddsv-sea-orm-cli-1.1.3.drv'.
+error: 1 dependencies of derivation '/nix/store/wpz19wiysxqh7anssl49hy40fzxrdn1z-review-shell.drv' failed to build
+```

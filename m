@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gavin Zhao" <git@gzgz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python312Packages.sqids: 0.5.0 -> 0.5.1
-Date: Sun, 05 Jan 2025 14:47:22 +0000
-Message-ID: <371146.patch.6d7c3b16f8de@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] ats2: suppress -Wimplicit-function-declaration by default
+Date: Sun, 05 Jan 2025 14:47:23 +0000
+Message-ID: <371146.patch.997b2b4b2f56@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/6d7c3b16f8de37f89ec31036b0477564f4c3e731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/997b2b4b2f5607e4d73ebd5d9555c11550e1fb1b
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
- pkgs/development/python-modules/sqids/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/at/ats2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sqids/default.nix b/pkgs/development/python-modules/sqids/default.nix
-index 11ab9463a812..c398c844dc5f 100644
---- a/pkgs/development/python-modules/sqids/default.nix
-+++ b/pkgs/development/python-modules/sqids/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/at/ats2/package.nix b/pkgs/by-name/at/ats2/package.nix
+index 339d9e6b7e31..dfe6fe406525 100644
+--- a/pkgs/by-name/at/ats2/package.nix
++++ b/pkgs/by-name/at/ats2/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     "CCOMP=${stdenv.cc.targetPrefix}cc"
+   ];
  
- buildPythonPackage rec {
-   pname = "sqids";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZHeY59W/6yNuesRwnP1M2AhjCmxQ+AIF3xe0yT5WAUA=";
-+    hash = "sha256-1p0GtQTlvm/pUjyLtWEEzdBxw56pYAgxLz2xA4sfCL4=";
-   };
- 
-   build-system = [ setuptools-scm ];
+   setupHook =
+     let

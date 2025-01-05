@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: improve language coverage of passthru.tests for dotnet sdks
-Date: Sun, 05 Jan 2025 22:56:21 +0000
-Message-ID: <370789.c2571778915@nixpkgs.nixlore.dev>
-In-Reply-To: <370789@nixpkgs.nixlore.dev>
-References: <370789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vorta: 0.9.1 -> 0.10.3
+Date: Sun, 05 Jan 2025 22:58:25 +0000
+Message-ID: <370650.c2571779411@nixpkgs.nixlore.dev>
+In-Reply-To: <370650@nixpkgs.nixlore.dev>
+References: <370650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370789#issuecomment-2571778915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370650#issuecomment-2571779411
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,4 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 370789`
+Command: `nixpkgs-review pr 370650`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vorta
+- vorta.dist

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-hdr-layer-kwin6: 0-unstable-2024-10-19 -> 0-unstable-2024-12-27
-Date: Sun, 05 Jan 2025 17:04:33 +0000
-Message-ID: <371178.c2571690389@nixpkgs.nixlore.dev>
-In-Reply-To: <371178@nixpkgs.nixlore.dev>
-References: <371178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging-next-24.11] Node.js backports
+Date: Sun, 05 Jan 2025 17:06:08 +0000
+Message-ID: <371149.c2571690828@nixpkgs.nixlore.dev>
+In-Reply-To: <371149@nixpkgs.nixlore.dev>
+References: <371149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371178#issuecomment-2571690389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371149#issuecomment-2571690828
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5046
+LGTM, although I suppose nodejs_22 will need the same libuv-related reverts as Node.js 23.x

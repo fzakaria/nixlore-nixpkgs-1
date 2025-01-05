@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.papis-nvim: init at 2024-10-30
-Date: Sun, 05 Jan 2025 22:17:14 +0000
-Message-ID: <370745.c2571768696@nixpkgs.nixlore.dev>
-In-Reply-To: <370745@nixpkgs.nixlore.dev>
-References: <370745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anbox: drop
+Date: Sun, 05 Jan 2025 22:19:09 +0000
+Message-ID: <370821.merged.1736115549@nixpkgs.nixlore.dev>
+In-Reply-To: <370821@nixpkgs.nixlore.dev>
+References: <370821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370745#issuecomment-2571768696
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370821
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak would you mind giving a try at adding those plugins to `luaPackages` ?
-Last time I tried I struggled for real.
+Merged into master as 310cc429402200d0f240f3f7c262f17c88f19d41.

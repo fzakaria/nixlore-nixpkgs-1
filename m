@@ -1,44 +1,67 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fontforge: fix dejavu_fonts compilation on darwin, enable Python 3.13 support
-Date: Sun, 05 Jan 2025 01:22:28 +0000
-Message-ID: <371027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fontforge: use the upstream distutils removal patch
+Date: Sun, 05 Jan 2025 01:22:29 +0000
+Message-ID: <371027.patch.05bced1cf20f@nixpkgs.nixlore.dev>
+In-Reply-To: <371027@nixpkgs.nixlore.dev>
+References: <371027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371027/commits/05bced1cf20fb76dcb371c80f337690797f5d0a9
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As reported in https://github.com/NixOS/nixpkgs/pull/367807#issuecomment-2565152508 by @niklaskorz (thanks) there's a bad build break on staging for aarch64-darwin where dejavu_fonts fails to build. The root cause is the `wrapProgram` around fontforge triggering some build scripts to fail.
-
-Rather than fixing the Python load path using `wrapProgram`, we can fix it with a short patch during program initialization.
-
-This involves cherry-picking a few fixes from upstream (see commits for details).
-
-We also true up the commits that are cherry-picked to _just_ things committed to the main repository (no closed PRs, etc.)
-
-Previously:
-
-- https://github.com/NixOS/nixpkgs/pull/355789
-- https://github.com/NixOS/nixpkgs/pull/367807
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/371027
-base-commit: f9115f9d607784db5ecdc4457cfc08cb9383ac1a
+ pkgs/by-name/fo/fontforge/package.nix             | 11 +++++++++--
+ pkgs/by-name/fo/fontforge/replace-distutils.patch | 13 -------------
+ 2 files changed, 9 insertions(+), 15 deletions(-)
+ delete mode 100644 pkgs/by-name/fo/fontforge/replace-distutils.patch
+
+diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
+index e52b1ec8c9c1..7cd013033fc5 100644
+--- a/pkgs/by-name/fo/fontforge/package.nix
++++ b/pkgs/by-name/fo/fontforge/package.nix
+@@ -52,14 +52,21 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/fontforge/fontforge/commit/216eb14b558df344b206bf82e2bdaf03a1f2f429.patch";
+       hash = "sha256-aRnir09FSQMT50keoB7z6AyhWAVBxjSQsTRvBzeBuHU=";
+     })
++
++    # Replace distutils use in the build script
++    (fetchpatch {
++      name = "replace-distutils.patch";
++      url = "https://github.com/fontforge/fontforge/commit/8c75293e924602ed09a9481b0eeb67ba6c623a81.patch";
++      includes = [ "pyhook/CMakeLists.txt" ];
++      hash = "sha256-3CEwC8vygmCztKRmeD45aZIqyoj8yk5CLwxX2SGP7z4=";
++    })
++
+     # Fixes translation compatibility with gettext 0.22
+     (fetchpatch {
+       url = "https://github.com/fontforge/fontforge/commit/55d58f87ab1440f628f2071a6f6cc7ef9626c641.patch";
+       hash = "sha256-rkYnKPXA8Ztvh9g0zjG2yTUCPd3lE1uqwvBuEd8+Oyw=";
+     })
+ 
+-    # https://github.com/fontforge/fontforge/pull/5423
+-    ./replace-distutils.patch
+   ];
+ 
+   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
+diff --git a/pkgs/by-name/fo/fontforge/replace-distutils.patch b/pkgs/by-name/fo/fontforge/replace-distutils.patch
+deleted file mode 100644
+index 99087c649021..000000000000
+--- a/pkgs/by-name/fo/fontforge/replace-distutils.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/pyhook/CMakeLists.txt b/pyhook/CMakeLists.txt
+-index dd48054aa..710728f26 100644
+---- a/pyhook/CMakeLists.txt
+-+++ b/pyhook/CMakeLists.txt
+-@@ -21,7 +21,7 @@ target_link_libraries(psMat_pyhook PRIVATE Python3::Module)
+- # So do it ourselves, getting the prefix-relative path instead
+- if(NOT DEFINED PYHOOK_INSTALL_DIR)
+-   execute_process(
+--    COMMAND "${Python3_EXECUTABLE}" -c "import distutils.sysconfig as sc; print(sc.get_python_lib(prefix='', plat_specific=True,standard_lib=False))"
+-+    COMMAND "${Python3_EXECUTABLE}" -c "import sysconfig; print(sysconfig.get_path('platlib', sysconfig.get_preferred_scheme('user'), vars={'userbase': '.'}))"
+-     RESULT_VARIABLE _pyhook_install_dir_result
+-     OUTPUT_VARIABLE PYHOOK_INSTALL_DIR
+-     OUTPUT_STRIP_TRAILING_WHITESPACE)

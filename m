@@ -1,27 +1,31 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-aggregator: 2.1.0 -> 4.0.2
-Date: Sun, 05 Jan 2025 17:31:59 +0000
-Message-ID: <371198.rc1903311514@nixpkgs.nixlore.dev>
-In-Reply-To: <371198.patch.08e3fd17ac87@nixpkgs.nixlore.dev>
-References: <371198@nixpkgs.nixlore.dev> <371198.patch.08e3fd17ac87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: add an extraPackages option
+Date: Sun, 05 Jan 2025 17:32:33 +0000
+Message-ID: <371084.c2571697780@nixpkgs.nixlore.dev>
+In-Reply-To: <371084@nixpkgs.nixlore.dev>
+References: <371084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371198#discussion_r1903311514
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371084#issuecomment-2571697780
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-aggregator/package.nix b/pkgs/by-name/gi/git-aggregator/package.nix
-> @@ -1,17 +1,19 @@
-> [...]
->    pname = "git-aggregator";
-> -  version = "2.1.0";
-> +  version = "4.0.2";
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-79xNPzYP1j71sU5wZM5e2xTqQExqQEdxXPxbk4T/Scw=";
-> +  src = fetchFromGitHub {
+```
+       … from call site
+         at /home/runner/work/nixpkgs/nixpkgs/nixos/modules/services/web-apps/nextcloud.nix:326:21:
+          325|
+          326|     extraPackages = mkOption {
+             |                     ^
+          327|       type = types.listOf types.package;
 
-fetchPypi fails for the new version due to #369009
+       error: function 'mkOption' called with unexpected argument 'exampleText'
+       at /home/runner/work/nixpkgs/nixpkgs/lib/options.nix:67:5:
+           66|   mkOption =
+           67|     {
+             |     ^
+           68|     # Default value used when no definition is given in the configuration.
+```
+
+This looks very much like it's related to this PR.

@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: build with meson
-Date: Sun, 05 Jan 2025 10:10:00 +0000
-Message-ID: <370200.merged.1736071800@nixpkgs.nixlore.dev>
-In-Reply-To: <370200@nixpkgs.nixlore.dev>
-References: <370200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libx86emu: fix aarch64 build
+Date: Sun, 05 Jan 2025 10:13:56 +0000
+Message-ID: <370181.c2571573785@nixpkgs.nixlore.dev>
+In-Reply-To: <370181@nixpkgs.nixlore.dev>
+References: <370181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370200
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370181#issuecomment-2571573785
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c04b8749591753f60e0e2a27dedf6a9f9daffde6.
+> is this working? over for libspf2 I had to use `-Wno-error=implicit-function-declaration`
+
+It demotes it to a warning instead of an error.

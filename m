@@ -1,41 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python312Packages.python-linkplay: 0.0.17 -> 0.0.20
-Date: Sun, 05 Jan 2025 16:53:02 +0000
-Message-ID: <371183.patch.a0fddb1aae61@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python312Packages.python-smarttub: modernize
+Date: Sun, 05 Jan 2025 16:53:03 +0000
+Message-ID: <371183.patch.a302805128fc@nixpkgs.nixlore.dev>
 In-Reply-To: <371183@nixpkgs.nixlore.dev>
 References: <371183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371183/commits/a0fddb1aae616dd6ded666ab606550e9daabc462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371183/commits/a302805128fceec451b5d3dad00429cdce03947a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Velleman/python-linkplay/releases/tag/v0.0.20
-(cherry picked from commit aea2b6e78b90aa211a81334f33b93c3546ce4981)
+(cherry picked from commit 7ca2b22e0304ac97b4f17a4ad096d71ac268ae3a)
 ---
- pkgs/development/python-modules/python-linkplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-smarttub/default.nix  | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
-index 37ccb0932569..28dea568850e 100644
---- a/pkgs/development/python-modules/python-linkplay/default.nix
-+++ b/pkgs/development/python-modules/python-linkplay/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/python-smarttub/default.nix b/pkgs/development/python-modules/python-smarttub/default.nix
+index 928dd5f4a2a2..92f7474feabd 100644
+--- a/pkgs/development/python-modules/python-smarttub/default.nix
++++ b/pkgs/development/python-modules/python-smarttub/default.nix
+@@ -10,23 +10,26 @@
+   pytestCheckHook,
+   python-dateutil,
+   pythonOlder,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-linkplay";
--  version = "0.0.17";
-+  version = "0.0.20";
-   pyproject = true;
+   pname = "python-smarttub";
+-  version = "0.0.37";
+-  format = "setuptools";
++  version = "0.0.38";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "Velleman";
-     repo = "python-linkplay";
+     owner = "mdz";
+-    repo = pname;
++    repo = "python-smarttub";
      rev = "refs/tags/v${version}";
--    hash = "sha256-TJ5QWt5bCDy9L4EShf1rW1TDIrF0LfeThEv9PiCPEp8=";
-+    hash = "sha256-UIWubFLHtf43co/aYXh3rxkjLJ77E+Sgkx25UFC5vcg=";
+     hash = "sha256-Dy7Nsq3qhVWb9W6ledD+Gq3fMQ/qLsxGmTBB+AQ5IZc=";
    };
  
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     aiohttp
+     inflection
+     pyjwt
+@@ -39,14 +42,10 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "pyjwt~=2.1.0" "pyjwt>=2.1.0"
+-  '';
+-
+   pythonImportsCheck = [ "smarttub" ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/mdz/python-smarttub/releases/tag/v${version}";
+     description = "Python API for SmartTub enabled hot tubs";
+     homepage = "https://github.com/mdz/python-smarttub";
+     license = with licenses; [ mit ];

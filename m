@@ -1,13 +1,13 @@
-From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sun, 05 Jan 2025 12:25:48 +0000
-Message-ID: <369283.rc1903260538@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 12:29:14 +0000
+Message-ID: <369283.rc1903261071@nixpkgs.nixlore.dev>
 In-Reply-To: <369283.rc1903194316@nixpkgs.nixlore.dev>
 References: <369283@nixpkgs.nixlore.dev> <369283.rc1903194316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903260538
-X-GitHub-Login: cherrypiejam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903261071
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +    callPackage = lib.callPackageWith (pkgs // { inherit buildTypstPackage; });
 > +  };
 
-Then I suppose we don't need it? `typst-packages.nix` is an expression defined in the top-level and itself is not a discoverable "package" (as it does not follow the naming convention <package-name/package.nix>). Alternatively we could rename it to a different path but I leave it here because all other *-packages.nix are defined in the same directory.
+> Then I suppose we don't need it?
 
-Also I was previously wondering how `pkgs/by-name` is discovered and joined to the `pkgs` set, and I guess this is it
+It's up to you to decide how you want this to work. To be honest, I still don't understand everything in your PR so, I let you do some progress and then I'll test it out.
+
+FYI: You can see an example of external use of `packagesFromDirectoryRecursive` in https://github.com/drupol/pkgs-by-name-for-flake-parts/

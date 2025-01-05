@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
-Date: Sun, 05 Jan 2025 15:49:23 +0000
-Message-ID: <370858.c2571669191@nixpkgs.nixlore.dev>
-In-Reply-To: <370858@nixpkgs.nixlore.dev>
-References: <370858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] treewide: remove obsolete aligned allocation workarounds
+Date: Sun, 05 Jan 2025 15:56:40 +0000
+Message-ID: <371054.r2530925502@nixpkgs.nixlore.dev>
+In-Reply-To: <371054@nixpkgs.nixlore.dev>
+References: <371054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858#issuecomment-2571669191
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371054#pullrequestreview-2530925502
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I'd like to stop testing with JAX. I personally don't have interest in supporting this feature, and it's a large dependency.
+Approved.
+
+Diff LGTM!
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

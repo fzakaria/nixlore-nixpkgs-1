@@ -1,11 +1,11 @@
-From: "tuftman-0" <tuftman-0@users.noreply.github.com>
+From: "dvalnn" <dvalnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: kak-tree-sitter
-Date: Sun, 05 Jan 2025 15:25:19 +0000
-Message-ID: <371152@nixpkgs.nixlore.dev>
+Subject: Build failure: unclutter
+Date: Sun, 05 Jan 2025 15:27:23 +0000
+Message-ID: <371153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371152
-X-GitHub-Login: tuftman-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371153
+X-GitHub-Login: dvalnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,75 +14,108 @@ Content-Transfer-Encoding: 8bit
 
 Steps to reproduce the behavior:
 
-1. Run latest nixOS unstable
-2. have kak-tree-sitter in  environment.systemPackages section of configuration.nix
-3. dependancy tinycc fails to build
-4. kak-tree-sitter fails to build
+1. build unclutter
 
 ## Build log
-```nix
-building the system configuration...
-[2/0/16 built] building tcc-0.9.27-unstable-2022-07-15 (buildPhase): gcc -o riscv64-tcc.o -c tcc.c -DTCC_TARGET_RISCV64 -DTCC_LIBTCC1="\"riscv64-libtcc1.a\""       -Wall -O2 -Wdeclaration-after-statement -fno-strict-aliasing -Wno-pointer-sign -Wno-sign-compare[2/0/16 built] building tcc-0.9.27-unstable-2022-07-15 (buildPhase): gcc -o riscv64-tcc.o -c tcc.c -DTCC_TARGET_RISCV64 -DTCC_LIBTCC1="\"riscv64-libtcc1.a\""       -Wall -O2 -Wdeclaration-after-statement -fno-strict-aliasing -Wno-pointer-sign -Wno-sign-compareerror: builder for '/nix/store/p3g94ylpq5ipx6s8zjwccm9w0vyqnz98-tcc-0.9.27-unstable-2022-07-15.drv' failed with exit code 2;
-       last 25 log lines:
-       >       |      ^~
-       > tcctest.c: At top level:
-       > tcctest.c:1479:1: error: return type defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-       >  1479 | kr_func1(a, b)
-       >       | ^~~~~~~~
-       > tcctest.c: In function 'kr_func1':
-       > tcctest.c:1479:1: error: type of 'a' defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-       > tcctest.c:1479:1: error: type of 'b' defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-       > tcctest.c: In function 'kr_func2':
-       > tcctest.c:1484:5: error: type of 'a' defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-       >  1484 | int kr_func2(a, b)
-       >       |     ^~~~~~~~
-       > tcctest.c:1484:5: error: type of 'b' defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-       > tcctest.c: At top level:
-       > tcctest.c:1489:1: error: return type defaults to 'int' [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-       >  1489 | kr_test()
-       >       | ^~~~~~~
-       > tcctest.c: In function 'c99_bool_test':
-       > tcctest.c:2024:12: error: type defaults to 'int' in type name [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-       >  2024 |            sizeof((volatile)a ? b : b2));
-       >       |            ^~~~~~
-       > make[2]: *** [Makefile:109: test.ref] Error 1
-       > make[1]: *** [Makefile:83: all] Error 2
-       > make[1]: Leaving directory '/build/source/tests'
-       > make: *** [Makefile:429: test] Error 2
-       For full logs, run 'nix log /nix/store/p3g94ylpq5ipx6s8zjwccm9w0vyqnz98-tcc-0.9.27-unstable-2022-07-15.drv'.
-error: 1 dependencies of derivation '/nix/store/kin8i2zqvhwpy35kdhxbmw6k28m6snlm-kak-tree-sitter-1.1.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/wav48glz1v59m9jwa3z0rp7i04bd135g-system-path.drv' failed to build
-[1/0/13 built (1 failed)] building idea-community-2024.3.1.tar.gz (buildPhase): resolve project dependencierror (ignored): error: cannot unlink '"/tmp/nix-build-idea-community-2024.3.1.tar.gz.drv-5/build"': Directory not empty
-error: 1 dependencies of derivation '/nix/store/vf3pa0a5vx41wr2z67x4gfwyp9cy5z4h-nixos-system-nixos-25.05.20250102.6df2492.drv' failed to build
-```
-Build Log
 
+Build Log
+```
+Running phase: unpackPhase
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/zidhf3k80g2d5i0nkgw6ybq6g74gx9d5-unclutter-8.tar.gz
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/zidhf3k80g2d5i0nkgw6ybq6g74gx9d5-unclutter-8.tar.gz
+source root is unclutter
+setting SOURCE_DATE_EPOCH to timestamp 766078849 of file unclutter/patchlevel.h
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+build flags: SHELL=/nix/store/5mh7kaj2fyv8mk4sfq1brwxgc02884wi-bash-5.2p37/bin/bash CC=cc
+cc -O   -I/usr/include         -c -o unclutter.o unclutter.c
+In file included from unclutter.c:27:
+vroot.h: In function 'VirtualRootWindow':
+vroot.h:41:1: error: type of 'screen' defaults to 'int' [-Wimplicit-int]
+   41 | VirtualRootWindow(dpy, screen)
+      | ^~~~~~~~~~~~~~~~~
+unclutter.c: At top level:
+unclutter.c:30:1: error: return type defaults to 'int' [-Wimplicit-int]
+   30 | pexit(str)char *str;{
+      | ^~~~~
+unclutter.c: In function 'pexit':
+unclutter.c:32:5: error: implicit declaration of function 'exit' [-Wimplicit-function-declaration]
+   32 |     exit(1);
+      |     ^~~~
+unclutter.c:28:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   27 | #include "vroot.h"
+  +++ |+#include <stdlib.h>
+   28 |
+unclutter.c:32:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+   32 |     exit(1);
+      |     ^~~~
+unclutter.c:32:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+unclutter.c: At top level:
+unclutter.c:34:1: error: return type defaults to 'int' [-Wimplicit-int]
+   34 | usage(){
+      | ^~~~~
+unclutter.c:75:1: error: return type defaults to 'int' [-Wimplicit-int]
+   75 | nameinlist(display,window)
+      | ^~~~~~~~~~
+unclutter.c:96:1: error: return type defaults to 'int' [-Wimplicit-int]
+   96 | createnullcursor(display,root)
+      | ^~~~~~~~~~~~~~~~
+unclutter.c:120:1: error: return type defaults to 'int' [-Wimplicit-int]
+  120 | main(argc,argv)char **argv;{
+      | ^~~~
+unclutter.c: In function 'main':
+unclutter.c:120:1: error: type of 'argc' defaults to 'int' [-Wimplicit-int]
+unclutter.c:136:24: error: implicit declaration of function 'atoi' [-Wimplicit-function-declaration]
+  136 |             idletime = atoi(*argv);
+      |                        ^~~~
+unclutter.c:169:24: error: implicit declaration of function 'malloc' [-Wimplicit-function-declaration]
+  169 |     cursor = (Cursor*) malloc(numscreens*sizeof(Cursor));
+      |                        ^~~~~~
+unclutter.c:169:24: note: include '<stdlib.h>' or provide a declaration of 'malloc'
+unclutter.c:169:24: warning: incompatible implicit declaration of built-in function 'malloc' [-Wbuiltin-declaration-mismatch]
+unclutter.c:169:24: note: include '<stdlib.h>' or provide a declaration of 'malloc'
+unclutter.c:51:27: error: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+   51 | #define ALMOSTEQUAL(a,b) (abs(a-b)<=jitter)
+      |                           ^~~
+unclutter.c:229:24: note: in expansion of macro 'ALMOSTEQUAL'
+  229 |                      !(ALMOSTEQUAL(rootx,oldx) && ALMOSTEQUAL(rooty,oldy))){
+      |                        ^~~~~~~~~~~
+unclutter.c:51:27: note: include '<stdlib.h>' or provide a declaration of 'abs'
+   51 | #define ALMOSTEQUAL(a,b) (abs(a-b)<=jitter)
+      |                           ^~~
+unclutter.c:229:24: note: in expansion of macro 'ALMOSTEQUAL'
+  229 |                      !(ALMOSTEQUAL(rootx,oldx) && ALMOSTEQUAL(rooty,oldy))){
+      |                        ^~~~~~~~~~~
+make: *** [<builtin>: unclutter.o] Error 1
+```
 ## Additional context
 
-I've tried installing kak-tree-sitter using `nix-shell -p kak-tree-sitter` and that works and I think it's the same version
-I've tried installing tinycc using `nix-shell -p tinycc` and that works
-It seems to fail when compiling for some other architectures that aren't my system architecture, but most of them are fine.
-
-sorry I'm fairly new to nix stuff
-
-here are some observations of the process that stood out to me
-1. it seems weird that it's compiling for other architectures at all.
-2. it seems weird that it's having to compile at all since tinycc of the same version exists and can be installed and run in a nix-shell on my system.
-I'm looking into whether there are issues with my config
+Failing as part of NixOS-rebuild switch on my system.
+Persistent problem for about a week now.
 
 ## Metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.3, NixOS, 25.05 (Warbler), 25.05.20241207.22c3f2c`
+ - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos, nixpkgs"`
- - nixpkgs: `/nix/store/avxvalb7xf8x4avmrbcvn1vr5yy46kxs-source`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
 
 ## Notify maintainers
 
-@lelgenio
+@domenkozar
 
 ---
 
@@ -96,4 +129,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371152
+GitHub: https://github.com/NixOS/nixpkgs/issues/371153

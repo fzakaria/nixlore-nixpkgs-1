@@ -1,51 +1,35 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "Giannin" <contact@giannin.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flex-launcher: init at 2.2
-Date: Sun, 05 Jan 2025 18:26:00 +0000
-Message-ID: <371212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add MasterEvarior
+Date: Sun, 05 Jan 2025 18:26:01 +0000
+Message-ID: <371212.patch.289d2ed27603@nixpkgs.nixlore.dev>
+In-Reply-To: <371212@nixpkgs.nixlore.dev>
+References: <371212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212/commits/289d2ed27603ce3ff42718994fea2c7a8a166661
 X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added new package for flex-launcher, which I think might really be appreciated by everybody who is trying to build a HTPC with NixOS as their base.
-
-> Flex Launcher is a customizable application launcher and front end designed with a TV-friendly [10 foot user interface](https://en.wikipedia.org/wiki/10-foot_user_interface), intending to mimic the look and feel of a streaming box or game console. Flex Launcher allows you to launch applications on your HTPC or couch gaming PC entirely by use of a TV remote or a gamepad. No keyboard or mouse required!
-
-https://github.com/complexlogic/flex-launcher?tab=readme-ov-file
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371212
-base-commit: 2c5e137d50e6a4e89eb9b255db4c978cb955b13b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 77493c7f1090..3b473b8b91da 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14075,6 +14075,12 @@
+     githubId = 585424;
+     name = "Massimo Gengarelli";
+   };
++  MasterEvarior = {
++    email = "nix-maintainer@giannin.ch";
++    github = "MasterEvarior";
++    githubId = 36074738;
++    name = "MasterEvarior";
++  };
+   matdibu = {
+     email = "contact@mateidibu.dev";
+     github = "matdibu";

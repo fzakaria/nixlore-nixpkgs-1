@@ -1,47 +1,46 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.homepage-dashboard: check declarative settings
-Date: Sun, 05 Jan 2025 13:01:22 +0000
-Message-ID: <371122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.homepage-dashboard: check declarative settings
+Date: Sun, 05 Jan 2025 13:01:23 +0000
+Message-ID: <371122.patch.d40f56d98bce@nixpkgs.nixlore.dev>
+In-Reply-To: <371122@nixpkgs.nixlore.dev>
+References: <371122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371122/commits/d40f56d98bcebdda01dcade0f837bdf59279e1a1
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Check that the custom title is used.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Check that the custom title is used, or else we don't know that our
+settings get applied.
 ---
+ nixos/tests/homepage-dashboard.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371122
-base-commit: aec3457418b2176287e71b7b740996227d3979ce
+diff --git a/nixos/tests/homepage-dashboard.nix b/nixos/tests/homepage-dashboard.nix
+index 622c5a6e0d1a..7fb30d473e00 100644
+--- a/nixos/tests/homepage-dashboard.nix
++++ b/nixos/tests/homepage-dashboard.nix
+@@ -15,7 +15,7 @@ import ./make-test-python.nix (
+       {
+         services.homepage-dashboard = {
+           enable = true;
+-          settings.title = "custom";
++          settings.title = "test title rodUsEagid"; # something random/unique
+         };
+       };
+ 
+@@ -38,6 +38,12 @@ import ./make-test-python.nix (
+       # Ensure /etc/homepage-dashboard is created and unmanaged conf location isn't.
+       managed_conf.succeed("test -d /etc/homepage-dashboard")
+       managed_conf.fail("test -f /var/lib/private/homepage-dashboard/settings.yaml")
++
++      # Ensure that we see the custom title *only in the managed config*
++      page = managed_conf.succeed("curl --fail http://localhost:8082/")
++      assert "test title rodUsEagid" in page, "Custom title not found"
++      page = unmanaged_conf.succeed("curl --fail http://localhost:8082/")
++      assert "test title rodUsEagid" not in page, "Custom title found where it shouldn't be"
+     '';
+   }
+ )

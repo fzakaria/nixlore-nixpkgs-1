@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: enable whatsapp module
-Date: Sun, 05 Jan 2025 08:52:23 +0000
-Message-ID: <370927.r2530850695@nixpkgs.nixlore.dev>
-In-Reply-To: <370927@nixpkgs.nixlore.dev>
-References: <370927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unbound: pull changes to master
+Date: Sun, 05 Jan 2025 09:05:29 +0000
+Message-ID: <370866.merged.1736067929@nixpkgs.nixlore.dev>
+In-Reply-To: <370866@nixpkgs.nixlore.dev>
+References: <370866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370927#pullrequestreview-2530850695
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370866
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as 844f2a5fff58126d783a5c5aca6c3896eb17f19a.

@@ -1,38 +1,20 @@
-From: "Emily" <vcs@emily.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtModule: remove code for macOS < 11
-Date: Sun, 05 Jan 2025 04:29:14 +0000
-Message-ID: <371059.patch.dbd5129dd3fb@nixpkgs.nixlore.dev>
-In-Reply-To: <371059@nixpkgs.nixlore.dev>
-References: <371059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/hardware.pcmcia: Fix passthru.function usage
+Date: Sun, 05 Jan 2025 04:57:11 +0000
+Message-ID: <371060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371059/commits/dbd5129dd3fb641556752cbaef49bd89243580d3
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/qtModule.nix | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #370929.
 
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-index 44974bd228c8..7925983f0446 100644
---- a/pkgs/development/libraries/qt-5/qtModule.nix
-+++ b/pkgs/development/libraries/qt-5/qtModule.nix
-@@ -4,7 +4,6 @@
-   buildPackages,
-   mkDerivation,
-   apple-sdk_13,
--  darwinMinVersionHook,
-   perl,
-   qmake,
-   patches,
-@@ -35,7 +34,6 @@ mkDerivation (
-       # Per https://doc.qt.io/qt-5/macos.html#supported-versions
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-         apple-sdk_13
--        (darwinMinVersionHook "10.13")
-       ];
- 
-     nativeBuildInputs =
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371060
+base-commit: ed61393d8be30e6c00978ae638e739a30aa29f8e

@@ -1,15 +1,15 @@
-From: "schradert" <schradert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gauntlet
-Date: Sat, 04 Jan 2025 09:55:39 +0000
-Message-ID: <364534.c2571057146@nixpkgs.nixlore.dev>
-In-Reply-To: <364534@nixpkgs.nixlore.dev>
-References: <364534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: 2.4.11 -> 2.5.1
+Date: Sun, 05 Jan 2025 01:04:09 +0000
+Message-ID: <364121.c2571458994@nixpkgs.nixlore.dev>
+In-Reply-To: <364121@nixpkgs.nixlore.dev>
+References: <364121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364534#issuecomment-2571057146
-X-GitHub-Login: schradert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364121#issuecomment-2571458994
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad it worked! It seemed quite bulky to me as well, but I have hardware that makes it take not even close to that long to build, so I brushed it off. I didn't notice much difference in speed between my original buildRustPackage implementation and the current one with crane when building with no cache. Maybe when I start the PR someone else will have suggestions on how to speed the build up.
+Fewer failures than before on my machine, anyway...

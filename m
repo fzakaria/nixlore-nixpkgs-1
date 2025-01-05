@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] {licenses, check-meta}: add support for faircode licenses and specific license acceptance
-Date: Sun, 05 Jan 2025 21:58:51 +0000
-Message-ID: <370685.rc1903347069@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 22:06:02 +0000
+Message-ID: <370685.rc1903348082@nixpkgs.nixlore.dev>
 In-Reply-To: <370685.rc1903346029@nixpkgs.nixlore.dev>
 References: <370685@nixpkgs.nixlore.dev> <370685.rc1903346029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685#discussion_r1903347069
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370685#discussion_r1903348082
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +      redistributable ? free,
 > +      faircode ? false,
 
-No, [“fair‐code”](https://faircode.io) is basically FOSSwashing; it’s a brand for a group of non‐FOSS shared source licences that allow modifications but come with various use restrictions. (Your question implies the branding worked!)
+(Heh, the branding worked at some level or I wouldn't have thinkoed the concept in the first place!)
 
-I don’t think we’d ever have a reason to consider these differently to any other `unfreeRedistributable` licence for NixOS packaging and infrastructure, so I’m personally against encoding this vague marketing distinction in our schema; deciding which licences count as FOSS is already difficult enough in many cases. However, the more general mechanism to allow unfree packages based on their licence seems like a good idea.
+Okay, so there's no overlap with free licenses? If that's the case, then I have a different suggestion: make `free` default to `!faircode`, so that the API for using this becomes choosing one of:
 
-Edit: Ah, this reply was based on your comment before you edited it. I think no, because the site specifically lists “is commercially restricted by its authors” as one of its vague criteria.
+* `{ }` -> free, not fair-code
+* `{ free = false; }` -> neither free nor fair-code
+* `{ faircode = true; }` -> fair-code, not free
+
+instead of requiring `{ free = false; faircode = true; }` for the third case.

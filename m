@@ -1,53 +1,82 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
-Date: Sun, 05 Jan 2025 17:08:57 +0000
-Message-ID: <371189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-source: copy node_headers.tar to new 'header' output
+Date: Sun, 05 Jan 2025 17:08:58 +0000
+Message-ID: <371189.patch.e045b360f351@nixpkgs.nixlore.dev>
+In-Reply-To: <371189@nixpkgs.nixlore.dev>
+References: <371189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189/commits/e045b360f3515cea97092d9fbdba10da0f953dc0
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/363349
-
 ---
+ pkgs/development/tools/electron/common.nix | 32 ++++++++++------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
 
-To test, disable the `electron:electron_dist_zip` job, disable copying to libExecPath and set `postFixup` to a dummy value
-
-The only difference between this and `electron-bin.headers` was some CRLF vs LF stuff in two files, but the files were identical otherwise.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371189
-base-commit: 1d9c9c97c16cbbcde6571bdf1cb836936f2fa45f
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 24b5bfa0f0e8..854055bbed09 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   chromium,
+   nodejs,
+-  python3,
+   fetchpatch,
+   fetchYarnDeps,
+   fetchNpmDeps,
+@@ -35,7 +34,15 @@ in
+ ((chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   packageName = "electron";
+   inherit (info) version;
+-  buildTargets = [ "electron:electron_dist_zip" ];
++  buildTargets = [
++    "electron:copy_node_headers"
++    "electron:electron_dist_zip"
++  ];
++
++  outputs = [
++    "out"
++    "headers"
++  ];
+ 
+   nativeBuildInputs = base.nativeBuildInputs ++ [
+     nodejs
+@@ -247,6 +254,12 @@ in
+     mkdir -p $libExecPath
+     unzip -d $libExecPath out/Release/dist.zip
+ 
++    # Create reproducible tarball, per instructions at https://reproducible-builds.org/docs/archives/
++    tar --sort=name \
++      --mtime="@$SOURCE_DATE_EPOCH" \
++      --owner=0 --group=0 --numeric-owner \
++      -czf $headers -C out/Release/gen node_headers
++
+     runHook postInstall
+   '';
+ 
+@@ -272,21 +285,6 @@ in
+ 
+   passthru = {
+     inherit info fetchedDeps;
+-    headers = stdenv.mkDerivation rec {
+-      name = "node-v${info.node}-headers.tar.gz";
+-      nativeBuildInputs = [ python3 ];
+-      src = fetchedDeps."src/third_party/electron_node";
+-      buildPhase = ''
+-        runHook preBuild
+-        make tar-headers
+-        runHook postBuild
+-      '';
+-      installPhase = ''
+-        runHook preInstall
+-        mv ${name} $out
+-        runHook postInstall
+-      '';
+-    };
+   };
+ 
+   meta = with lib; {

@@ -1,19 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: fix postInstall substitutions
-Date: Sun, 05 Jan 2025 12:48:27 +0000
-Message-ID: <371051.r2530890536@nixpkgs.nixlore.dev>
-In-Reply-To: <371051@nixpkgs.nixlore.dev>
-References: <371051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins.nvim-java: init at 2024-12-24
+Date: Sun, 05 Jan 2025 12:53:22 +0000
+Message-ID: <370865.rc1903265133@nixpkgs.nixlore.dev>
+In-Reply-To: <370865.rc1903192571@nixpkgs.nixlore.dev>
+References: <370865@nixpkgs.nixlore.dev> <370865.rc1903192571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371051#pullrequestreview-2530890536
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370865#discussion_r1903265133
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2129,6 +2129,40 @@ in
+> [...]
+> +  nvim-java-dap = super.nvim-java-dap.overrideAttrs {
+> +    dependencies = [ self.nvim-java-core ];
+> +  };
+> +
+> +  nvim-java-refactor = super.nvim-java-refactor.overrideAttrs {
+> +    dependencies = [ self.nvim-java-core ];
+> +    nvimSkipModule = [
+> +      # Requires some mysterious `java.utils.ui` module
 
-Can you explain the behavior you're trying to fix? 
-
-I think you're actually reversing the correct order of operations, and changing fail to warn is obscuring this reversal.
+I rephrased the comment.

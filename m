@@ -1,17 +1,22 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev: substitute /usr/bin/cat in rules
-Date: Sun, 05 Jan 2025 17:36:21 +0000
-Message-ID: <370740.r2530939336@nixpkgs.nixlore.dev>
-In-Reply-To: <370740@nixpkgs.nixlore.dev>
-References: <370740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/strongswan: improve testing of both swanctl and base strongswan module
+Date: Sun, 05 Jan 2025 17:38:32 +0000
+Message-ID: <370840.rc1903312395@nixpkgs.nixlore.dev>
+In-Reply-To: <370840.patch.25ecc0ed58ca@nixpkgs.nixlore.dev>
+References: <370840@nixpkgs.nixlore.dev> <370840.patch.25ecc0ed58ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370740#pullrequestreview-2530939336
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370840#discussion_r1903312395
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/strongswan.nix b/nixos/modules/services/networking/strongswan.nix
+> @@ -81,6 +82,8 @@ in
+>    options.services.strongswan = {
+>      enable = mkEnableOption "strongSwan";
+>  
+> +    package = mkPackageOption pkgs "strongswan" { };
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Where is the package option used?

@@ -1,31 +1,44 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radare2: use system zlib; fix darwin
-Date: Sun, 05 Jan 2025 16:53:21 +0000
-Message-ID: <371184.patch.c0767577ff8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] radare2: 5.9.6 -> 5.9.8
+Date: Sun, 05 Jan 2025 16:53:22 +0000
+Message-ID: <371184.patch.85f22ac1be49@nixpkgs.nixlore.dev>
 In-Reply-To: <371184@nixpkgs.nixlore.dev>
 References: <371184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371184/commits/c0767577ff8adda973a7cb4b7407e2e4fe1244ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371184/commits/85f22ac1be498fb295e5e40e8e5c0fd8a1a24d2b
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35276f7b352b6f159a2ee4406aea71aae315fa73)
+Fixes CVE-2024-11858.
+
+Changes:
+https://github.com/radareorg/radare2/releases/tag/5.9.8
+(cherry picked from commit 34941b1eff457091198dfd921989a64e1b4f33ae)
 ---
- pkgs/development/tools/analysis/radare2/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/analysis/radare2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 65389f284515..558b0dcf85ce 100644
+index 558b0dcf85ce..2fff31fed31d 100644
 --- a/pkgs/development/tools/analysis/radare2/default.nix
 +++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -78,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Duse_sys_openssl=true"
-     "-Duse_sys_xxhash=true"
-     "-Duse_sys_zip=true"
-+    "-Duse_sys_zlib=true"
-   ];
+@@ -47,13 +47,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "radare2";
+-  version = "5.9.6";
++  version = "5.9.8";
  
-   enableParallelBuilding = true;
+   src = fetchFromGitHub {
+     owner = "radare";
+     repo = "radare2";
+-    rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-t/BMsYqNLMAlBBYm6JCDkFYL5YwJBwmEaaIY4KFYxY4=";
++    tag = finalAttrs.version;
++    hash = "sha256-XSnv0yWEPlXHUPjf1Qu50AN3Gvgr0o6Q4e0dOyRdO9A=";
+   };
+ 
+   preBuild = ''

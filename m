@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontsdir: fix cross
-Date: Sun, 05 Jan 2025 18:31:49 +0000
-Message-ID: <371049.c2571713362@nixpkgs.nixlore.dev>
-In-Reply-To: <371049@nixpkgs.nixlore.dev>
-References: <371049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanillatd: init vanillatd and vanillara
+Date: Sun, 05 Jan 2025 18:36:42 +0000
+Message-ID: <370873.rc1903319978@nixpkgs.nixlore.dev>
+In-Reply-To: <370873.rc1903267198@nixpkgs.nixlore.dev>
+References: <370873@nixpkgs.nixlore.dev> <370873.rc1903267198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371049#issuecomment-2571713362
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370873#discussion_r1903319978
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Artturin and I chased where this was going wrong, the problem is #366959 didn't get into 24.11.
+> diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
+> @@ -0,0 +1,264 @@
+> [...]
+> +  ];
+> +
+> +  # TODO: Fix this from the upstream
+> +  # remove the old FindSDL2.cmake logic, use cmake's built-in SDL2 support
+> +  # replace ${SDL2_LIBRARY} to SDL2::SDL2 in CMakeLists.txt
+> +  preConfigure = ''
+> +    rm cmake/FindSDL2.cmake
+> +    sed -i 's/..SDL2_LIBRARY./SDL2::SDL2/g' CMakeLists.txt
+
+I think that you can escape `$` with 3 `'` (`'''`).

@@ -1,36 +1,34 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf: Fix eBPF skeletons for perf trace 6.11+
-Date: Sun, 05 Jan 2025 16:58:59 +0000
-Message-ID: <369739.rc1903306893@nixpkgs.nixlore.dev>
-In-Reply-To: <369739.patch.95474ed28f6a@nixpkgs.nixlore.dev>
-References: <369739@nixpkgs.nixlore.dev> <369739.patch.95474ed28f6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamale: 5.2.1 -> 5.3.0
+Date: Sun, 05 Jan 2025 17:04:20 +0000
+Message-ID: <369823.c2571690329@nixpkgs.nixlore.dev>
+In-Reply-To: <369823@nixpkgs.nixlore.dev>
+References: <369823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369739#discussion_r1903306893
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369823#issuecomment-2571690329
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-> @@ -119,7 +123,10 @@ stdenv.mkDerivation {
->      ++ lib.optional (!withZstd) "NO_LIBZSTD=1"
->      ++ lib.optional (!withLibcap) "NO_LIBCAP=1";
->  
-> -  hardeningDisable = [ "format" ];
-> +  hardeningDisable = [
-> +    "format"
-> +    "zerocallusedregs"
+## `nixpkgs-review` result
 
-I'm not comfortable with softening all of the package when it is only needed as a workaround for `clang --target bpf`. Let's add an extra wrapper and add `"CLANG=${clang-bpf}"` to `makeFlags` instead.
-```
-  # The cc-wrapper adds `-fzero-call-used-regs` as part of the default
-  # hardening to the compiler command line, but clang aborts with an error when
-  # that is used together with a target arch that is not x86 or x86_64.
-  # This wrapper works around that issue by instructing the machinery to not
-  # add that flag for those particular invocations.
-  clang-bpf = writeShellScript "clang-bpf" ''
-    NIX_HARDENING_ENABLE=''${NIX_HARDENING_ENABLE/zerocallusedregs/}
-    exec ${lib.getExe buildPackages.clang} "$@"
-  '';
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369823`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- chart-testing
+- python312Packages.python-fx
+- python312Packages.python-fx.dist
+- python312Packages.qiling
+- python312Packages.qiling.dist
+- yamale (python312Packages.yamale)
+- yamale.dist (python312Packages.yamale.dist)
+- python313Packages.yamale
+- python313Packages.yamale.dist

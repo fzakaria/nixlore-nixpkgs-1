@@ -1,48 +1,163 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] workflows/{editorconfig,nix-parse}: run against release branches
-Date: Sun, 05 Jan 2025 18:45:06 +0000
-Message-ID: <371216.patch.58f8c536c66e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] workflows/periodic-merge: create re-usable workflow
+Date: Sun, 05 Jan 2025 18:45:07 +0000
+Message-ID: <371216.patch.51b8ad219198@nixpkgs.nixlore.dev>
 In-Reply-To: <371216@nixpkgs.nixlore.dev>
 References: <371216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371216/commits/58f8c536c66e6e6d62978885caf61d276df872d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371216/commits/51b8ad219198913429c793511dff71c99e7979a0
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems odd to exclude PRs against release branches for those checks -
-especially when not excluding PRs against staging-** variants at the
-same time.
+Less repetition, more consistency.
 ---
- .github/workflows/editorconfig-v2.yml | 2 --
- .github/workflows/nix-parse-v2.yml    | 2 --
- 2 files changed, 4 deletions(-)
+ .github/workflows/periodic-merge-24h.yml | 31 ++++----------------
+ .github/workflows/periodic-merge-6h.yml  | 31 ++++----------------
+ .github/workflows/periodic-merge.yml     | 37 ++++++++++++++++++++++++
+ 3 files changed, 49 insertions(+), 50 deletions(-)
+ create mode 100644 .github/workflows/periodic-merge.yml
 
-diff --git a/.github/workflows/editorconfig-v2.yml b/.github/workflows/editorconfig-v2.yml
-index 180fd9fbb2c5..ecf0a075430e 100644
---- a/.github/workflows/editorconfig-v2.yml
-+++ b/.github/workflows/editorconfig-v2.yml
-@@ -3,8 +3,6 @@ name: "Checking EditorConfig v2"
- on:
-   # avoids approving first time contributors
-   pull_request_target:
--    branches-ignore:
--      - 'release-**'
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index d4b9f889f3f1..dc45642c1478 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -15,15 +15,11 @@ on:
+   workflow_dispatch:
  
  permissions:
-   pull-requests: read
-diff --git a/.github/workflows/nix-parse-v2.yml b/.github/workflows/nix-parse-v2.yml
-index f3e5590a9efa..71d5a29af776 100644
---- a/.github/workflows/nix-parse-v2.yml
-+++ b/.github/workflows/nix-parse-v2.yml
-@@ -3,8 +3,6 @@ name: "Check whether nix files are parseable v2"
- on:
-   # avoids approving first time contributors
-   pull_request_target:
--    branches-ignore:
--      - 'release-**'
+-  contents: read
++  contents: write  # for devmasx/merge-branch to merge branches
++  pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
+ 
+ jobs:
+   periodic-merge:
+-    permissions:
+-      contents: write  # for devmasx/merge-branch to merge branches
+-      pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
+-    if: github.repository_owner == 'NixOS'
+-    runs-on: ubuntu-24.04
+     strategy:
+       # don't fail fast, so that all pairs are tried
+       fail-fast: false
+@@ -36,22 +32,7 @@ jobs:
+             into: staging-next-24.11
+           - from: staging-next-24.11
+             into: staging-24.11
+-    name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+-    steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+-
+-      - name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+-        uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
+-        with:
+-          type: now
+-          from_branch: ${{ matrix.pairs.from }}
+-          target_branch: ${{ matrix.pairs.into }}
+-          github_token: ${{ secrets.GITHUB_TOKEN }}
+-
+-      - name: Comment on failure
+-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
+-        if: ${{ failure() }}
+-        with:
+-          issue-number: 105153
+-          body: |
+-            Periodic merge from `${{ matrix.pairs.from }}` into `${{ matrix.pairs.into }}` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).
++    uses: ./.github/workflows/periodic-merge.yml
++    with:
++      from: ${{ matrix.pairs.from }}
++      into: ${{ matrix.pairs.into }}
+diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+index ba70a274adfb..c540840c0a13 100644
+--- a/.github/workflows/periodic-merge-6h.yml
++++ b/.github/workflows/periodic-merge-6h.yml
+@@ -15,15 +15,11 @@ on:
+   workflow_dispatch:
  
  permissions:
-   pull-requests: read
+-  contents: read
++  contents: write  # for devmasx/merge-branch to merge branches
++  pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
+ 
+ jobs:
+   periodic-merge:
+-    permissions:
+-      contents: write  # for devmasx/merge-branch to merge branches
+-      pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
+-    if: github.repository_owner == 'NixOS'
+-    runs-on: ubuntu-24.04
+     strategy:
+       # don't fail fast, so that all pairs are tried
+       fail-fast: false
+@@ -36,22 +32,7 @@ jobs:
+             into: staging-next
+           - from: staging-next
+             into: staging
+-    name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+-    steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+-
+-      - name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+-        uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
+-        with:
+-          type: now
+-          from_branch: ${{ matrix.pairs.from }}
+-          target_branch: ${{ matrix.pairs.into }}
+-          github_token: ${{ secrets.GITHUB_TOKEN }}
+-
+-      - name: Comment on failure
+-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
+-        if: ${{ failure() }}
+-        with:
+-          issue-number: 105153
+-          body: |
+-            Periodic merge from `${{ matrix.pairs.from }}` into `${{ matrix.pairs.into }}` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).
++    uses: ./.github/workflows/periodic-merge.yml
++    with:
++      from: ${{ matrix.pairs.from }}
++      into: ${{ matrix.pairs.into }}
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+new file mode 100644
+index 000000000000..fd65547002ac
+--- /dev/null
++++ b/.github/workflows/periodic-merge.yml
+@@ -0,0 +1,37 @@
++name: "Merge"
++
++on:
++  workflow_call:
++    inputs:
++      from:
++        description: Branch to merge into target branch.
++        required: true
++        type: string
++      into:
++        description: Target branch to merge into.
++        required: true
++        type: string
++
++jobs:
++  merge:
++    if: github.repository_owner == 'NixOS'
++    runs-on: ubuntu-24.04
++    name: ${{ inputs.from }} → ${{ inputs.into }}
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++
++      - name: ${{ inputs.from }} → ${{ inputs.into }}
++        uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
++        with:
++          type: now
++          from_branch: ${{ inputs.from }}
++          target_branch: ${{ inputs.into }}
++          github_token: ${{ secrets.GITHUB_TOKEN }}
++
++      - name: Comment on failure
++        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
++        if: ${{ failure() }}
++        with:
++          issue-number: 105153
++          body: |
++            Periodic merge from `${{ inputs.from }}` into `${{ inputs.into }}` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).

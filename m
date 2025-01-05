@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-speech: 2.29.0 -> 2.30.0
-Date: Sun, 05 Jan 2025 19:15:25 +0000
-Message-ID: <371180.merged.1736104525@nixpkgs.nixlore.dev>
-In-Reply-To: <371180@nixpkgs.nixlore.dev>
-References: <371180@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?GitHub_Actions_eval_doesn=E2=80=99t_fail_on_evaluation_warnings?=
+Date: Sun, 05 Jan 2025 19:16:24 +0000
+Message-ID: <371223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371180
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371223
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45a95bef5e2155fd8b53f4e4336c8f3d56184173.
+As reported in https://github.com/NixOS/nixpkgs/pull/370661#issuecomment-2570011805, ofborg-eval would fail when evaluation of the Nixpkgs jobset produced warnings, but the GitHub Actions eval doesn’t. This can lead to the channel being unexpectedly blocked by the `release-checks` job.
+
+cc @infinisil @Mic92 @JohnRTitor @wolfgangwalther (not sure exactly who to ping for this)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371223

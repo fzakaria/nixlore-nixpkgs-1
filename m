@@ -1,38 +1,40 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gromit-mpx: remove unneeded pcre
-Date: Sun, 05 Jan 2025 09:01:12 +0000
-Message-ID: <371087.patch.4aca1de283fe@nixpkgs.nixlore.dev>
-In-Reply-To: <371087@nixpkgs.nixlore.dev>
-References: <371087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-whiskermenu-plugin: 2.8.3 -> 2.8.4
+Date: Sun, 05 Jan 2025 09:08:41 +0000
+Message-ID: <371088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371087/commits/4aca1de283fe9749f9c24929c446416a401737b7
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371088
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gromit-mpx/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+https://gitlab.xfce.org/panel-plugins/xfce4-whiskermenu-plugin/-/compare/v2.8.3...v2.8.4
 
-diff --git a/pkgs/by-name/gr/gromit-mpx/package.nix b/pkgs/by-name/gr/gromit-mpx/package.nix
-index 8058d7e92880..26ffbe98473e 100644
---- a/pkgs/by-name/gr/gromit-mpx/package.nix
-+++ b/pkgs/by-name/gr/gromit-mpx/package.nix
-@@ -6,7 +6,6 @@
-   pkg-config,
-   gtk3,
-   glib,
--  pcre,
-   libappindicator-gtk3,
-   libpthreadstubs,
-   xorg,
-@@ -40,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gtk3
-     glib
--    pcre
-     libappindicator-gtk3
-     libpthreadstubs
-     xorg.libXdmcp
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371088
+base-commit: 844f2a5fff58126d783a5c5aca6c3896eb17f19a

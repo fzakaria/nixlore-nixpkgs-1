@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.chainstream: 1.0.1 -> 1.0.2
-Date: Sun, 05 Jan 2025 15:32:12 +0000
-Message-ID: <371062.merged.1736091132@nixpkgs.nixlore.dev>
-In-Reply-To: <371062@nixpkgs.nixlore.dev>
-References: <371062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] smap: init at 0.1.12
+Date: Sun, 05 Jan 2025 15:34:01 +0000
+Message-ID: <371146.rc1903294087@nixpkgs.nixlore.dev>
+In-Reply-To: <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
+References: <371146@nixpkgs.nixlore.dev> <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371062
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146#discussion_r1903294087
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27f93bf4672f709c07451fc6f103799eb29e6504.
+> diff --git a/pkgs/by-name/sm/smap/package.nix b/pkgs/by-name/sm/smap/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "smap";
+> +  version = "0.1.12";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "s0md3v";
+> +    repo = "Smap";
+> +    rev = version;
+
+```suggestion
+    tag = version;
+```

@@ -1,45 +1,78 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uiua{,-unstable}: add windowSupport option and refactor
-Date: Sun, 05 Jan 2025 02:18:52 +0000
-Message-ID: <371040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uiua{,-unstable}: refactor
+Date: Sun, 05 Jan 2025 02:18:53 +0000
+Message-ID: <371040.patch.0d95bdb72cae@nixpkgs.nixlore.dev>
+In-Reply-To: <371040@nixpkgs.nixlore.dev>
+References: <371040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371040/commits/0d95bdb72cae59d8e77bbf83f5118913ce1e3b0f
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- use `tag` instead of `rev` in `fetchFromGitHub`
+- add `versionCheckHook`
 ---
+ pkgs/by-name/ui/uiua/package.nix  | 7 ++++++-
+ pkgs/by-name/ui/uiua/stable.nix   | 2 +-
+ pkgs/by-name/ui/uiua/unstable.nix | 2 +-
+ 3 files changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371040
-base-commit: 1ce00b16473356ac51cbc242b480c6908bb0f405
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index b0a59ab2cab7..267b6dd35c68 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -6,6 +6,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
++  versionCheckHook,
+ 
+   libffi,
+   audioSupport ? true,
+@@ -34,7 +35,7 @@ lib.fix (
+     src = fetchFromGitHub {
+       owner = "uiua-lang";
+       repo = "uiua";
+-      inherit (versionInfo) rev hash;
++      inherit (versionInfo) tag hash;
+     };
+ 
+     nativeBuildInputs =
+@@ -50,6 +51,10 @@ lib.fix (
+       ++ lib.optional audioSupport "audio"
+       ++ lib.optional webcamSupport "webcam";
+ 
++    nativeInstallCheckInputs = [ versionCheckHook ];
++    versionCheckProgramArg = "--version";
++    doInstallCheck = true;
++
+     passthru.updateScript = versionInfo.updateScript;
+     passthru.tests.run = runCommand "uiua-test-run" { nativeBuildInputs = [ uiua ]; } ''
+       uiua init
+diff --git a/pkgs/by-name/ui/uiua/stable.nix b/pkgs/by-name/ui/uiua/stable.nix
+index 8c777a7cac6c..54fa065f5a1e 100644
+--- a/pkgs/by-name/ui/uiua/stable.nix
++++ b/pkgs/by-name/ui/uiua/stable.nix
+@@ -1,6 +1,6 @@
+ rec {
+   version = "0.14.1";
+-  rev = version;
++  tag = version;
+   hash = "sha256-+FiJYxB2Lb1B7l9QEuB/XzdEYgJZmYAQpKimRIhWwhc=";
+   cargoHash = "sha256-0ZK87aX3akEPEXIsFrbOvTfhW24TZCuCcSVp+j8ylyg=";
+   updateScript = ./update-stable.sh;
+diff --git a/pkgs/by-name/ui/uiua/unstable.nix b/pkgs/by-name/ui/uiua/unstable.nix
+index 847c99ef207e..0f9b6f39cbc1 100644
+--- a/pkgs/by-name/ui/uiua/unstable.nix
++++ b/pkgs/by-name/ui/uiua/unstable.nix
+@@ -1,6 +1,6 @@
+ rec {
+   version = "0.14.1";
+-  rev = version;
++  tag = version;
+   hash = "sha256-+FiJYxB2Lb1B7l9QEuB/XzdEYgJZmYAQpKimRIhWwhc=";
+   cargoHash = "sha256-0ZK87aX3akEPEXIsFrbOvTfhW24TZCuCcSVp+j8ylyg=";
+   updateScript = ./update-unstable.sh;

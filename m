@@ -1,15 +1,22 @@
-From: "imrejonk" <imrejonk@users.noreply.github.com>
+From: "manuelbb-upb" <manuelbb-upb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.msgspec
-Date: Sun, 05 Jan 2025 16:03:04 +0000
-Message-ID: <369958.c2571673115@nixpkgs.nixlore.dev>
-In-Reply-To: <369958@nixpkgs.nixlore.dev>
-References: <369958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Sun, 05 Jan 2025 16:08:34 +0000
+Message-ID: <369729.c2571674817@nixpkgs.nixlore.dev>
+In-Reply-To: <369729@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369958#issuecomment-2571673115
-X-GitHub-Login: imrejonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2571674817
+X-GitHub-Login: manuelbb-upb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda thanks for the hint. Here are the fixes you're referring to: [pikepdf](https://github.com/NixOS/nixpkgs/pull/141590/files#diff-caabc552dac902d18e40e5d61bb95ef8e9eed70af9672751c8cc3d6109b7a0a3) and [ccache](https://github.com/NixOS/nixpkgs/pull/316558/files).
+I changed my flake input to most recent commit, 
+```inputs.nixpkgs.url = "github:NixOS/nixpkgs/a6fcd60c8abca2b35abac3c4f4c36e2350d5d693";```
+and get a build failure because of hash mismatch:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/dsnvjrp345jwy8d8yfb78s4wrbczyx14-source.drv':
+         specified: sha256-2JHGNVKLJ5aJlcS0KCdegrTmj80utT5sfKO6XlG9blg=
+            got:    sha256-h+cHWhrp894KEbb3ic2N4fNTn13WlOSYoMsaof0RvRI=
+```

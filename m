@@ -1,12 +1,12 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Sun, 05 Jan 2025 00:44:17 +0000
-Message-ID: <367695.c2571455410@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 05:17:03 +0000
+Message-ID: <367695.c2571505382@nixpkgs.nixlore.dev>
 In-Reply-To: <367695@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2571455410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2571505382
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Command: `nixpkgs-review pr 367695`
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 30 packages marked as broken and skipped:
+  :fast_forward: 34 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
@@ -53,15 +53,13 @@ Command: `nixpkgs-review pr 367695`
 - rocmPackages.mivisionx
 - rocmPackages.mivisionx-cpu
 - rocmPackages.mivisionx-hip
+- rocmPackages_6.migraphx
+- rocmPackages_6.mivisionx
+- rocmPackages_6.mivisionx-cpu
+- rocmPackages_6.mivisionx-hip
 
-  :x: 202 packages failed to build:
+  :x: 191 packages failed to build:
 
-- alpaca
-- backgroundremover
-- backgroundremover.dist
-- chatd
-- ollama
-- ollama-rocm
 - private-gpt
 - private-gpt.dist
 - python312Packages.array-api-compat
@@ -70,8 +68,6 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.arviz.dist
 - python312Packages.asteroid-filterbanks
 - python312Packages.asteroid-filterbanks.dist
-- python312Packages.attacut
-- python312Packages.attacut.dist
 - python312Packages.bambi
 - python312Packages.bambi.dist
 - python312Packages.cleanlab
@@ -80,6 +76,8 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.coffea.dist
 - python312Packages.corner
 - python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
 - python312Packages.dask-awkward
 - python312Packages.dask-awkward.dist
 - python312Packages.dctorch
@@ -90,14 +88,14 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.docling-ibm-models.dist
 - python312Packages.ezyrb
 - python312Packages.ezyrb.dist
-- python312Packages.fairseq
-- python312Packages.fairseq.dist
 - python312Packages.fastai
 - python312Packages.fastai.dist
 - python312Packages.flammkuchen
 - python312Packages.flammkuchen.dist
 - python312Packages.flowmc
 - python312Packages.flowmc.dist
+- python312Packages.flyingsquid
+- python312Packages.flyingsquid.dist
 - python312Packages.gradio
 - python312Packages.gradio.dist
 - python312Packages.guidance
@@ -176,8 +174,6 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.mayavi.dist
 - python312Packages.mdtraj
 - python312Packages.mdtraj.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
 - python312Packages.monai
 - python312Packages.monai.dist
 - python312Packages.mplhep
@@ -192,6 +188,8 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.oryx.dist
 - python312Packages.outlines
 - python312Packages.outlines.dist
+- python312Packages.pgmpy
+- python312Packages.pgmpy.dist
 - python312Packages.private-gpt
 - python312Packages.private-gpt.dist
 - python312Packages.pyannote-audio
@@ -200,8 +198,6 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.pydmd.dist
 - python312Packages.pylance
 - python312Packages.pylance.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
 - python312Packages.pymc
 - python312Packages.pymc.dist
 - python312Packages.pytensor
@@ -212,7 +208,11 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.rlax.dist
 - python312Packages.sfepy
 - python312Packages.sfepy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
 - python312Packages.spacy
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
 - python312Packages.spacy-lookups-data
 - python312Packages.spacy-lookups-data.dist
 - python312Packages.spacy-transformers
@@ -236,22 +236,15 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.torchWithRocm.lib
 - python312Packages.vector
 - python312Packages.vector.dist
-- rocmPackages.aotriton
-- rocmPackages.hipblas
-- rocmPackages.hipblaslt
-- rocmPackages.hipfft
-- rocmPackages.hipsolver
-- rocmPackages.hsa-amd-aqlprofile-bin
-- rocmPackages.miopen
-- rocmPackages.rdc
-- rocmPackages.rdc.doc
-- rocmPackages.rocalution
-- rocmPackages.rocblas
-- rocmPackages.rocfft
-- rocmPackages.rocgdb
-- rocmPackages.rocmPath
-- rocmPackages.rocsolver
-- rocmPackages.rpp-opencl
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- rocmPackages.hipfft (rocmPackages_6.hipfft)
+- rocmPackages.hsa-amd-aqlprofile-bin (rocmPackages_6.hsa-amd-aqlprofile-bin)
+- rocmPackages.rdc (rocmPackages_6.rdc)
+- rocmPackages.rdc.doc (rocmPackages_6.rdc.doc)
+- rocmPackages.rocfft (rocmPackages_6.rocfft)
+- rocmPackages.rocgdb (rocmPackages_6.rocgdb)
+- rocmPackages.rpp-opencl (rocmPackages_6.rpp-opencl)
 - rocmPackages_5.mivisionx (rocmPackages_5.mivisionx-hip)
 - rocmPackages_5.mivisionx-cpu
 - rocmPackages_5.mivisionx-opencl
@@ -259,18 +252,22 @@ Command: `nixpkgs-review pr 367695`
 - whisper-ctranslate2.dist
 - zluda
 
-  :white_check_mark: 451 packages built:
+  :white_check_mark: 460 packages built:
 
-- beets
-- beets-unstable
-- beets-unstable.dist
-- beets-unstable.doc
-- beets-unstable.man
-- beets.dist
-- beets.doc
-- beets.man
+- alpaca
+- backgroundremover
+- backgroundremover.dist
+- beets (beetsPackages.beets ,beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist ,beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc ,beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man ,beetsPackages.beets.man)
 - blender-hip
 - btop-rocm
+- chatd
 - easyocr (python312Packages.easyocr)
 - easyocr.dist (python312Packages.easyocr.dist)
 - exo
@@ -285,7 +282,9 @@ Command: `nixpkgs-review pr 367695`
 - minari.dist (python312Packages.minari.dist)
 - mokuro
 - mokuro.dist
+- ollama
 - ollama-cuda
+- ollama-rocm
 - open-webui
 - open-webui.dist
 - openai-whisper (python312Packages.openai-whisper)
@@ -311,6 +310,8 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.argostranslate.dist
 - python312Packages.atomman
 - python312Packages.atomman.dist
+- python312Packages.attacut
+- python312Packages.attacut.dist
 - python312Packages.ax-platform
 - python312Packages.ax-platform.dist
 - python312Packages.bitsandbytes
@@ -337,8 +338,6 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.compressai.dist
 - python312Packages.ctranslate2
 - python312Packages.ctranslate2.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
 - python312Packages.dask-histogram
 - python312Packages.dask-histogram.dist
 - python312Packages.deepdish
@@ -373,8 +372,6 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.finetuning-scheduler.dist
 - python312Packages.flax
 - python312Packages.flax.dist
-- python312Packages.flyingsquid
-- python312Packages.flyingsquid.dist
 - python312Packages.funsor
 - python312Packages.funsor.dist
 - python312Packages.fvcore
@@ -439,6 +436,8 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.meshtastic.dist
 - python312Packages.mhcflurry
 - python312Packages.mhcflurry.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
 - python312Packages.mmengine
 - python312Packages.mmengine.dist
 - python312Packages.monotonic-alignment-search
@@ -463,8 +462,6 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.pdfplumber.dist
 - python312Packages.peft
 - python312Packages.peft.dist
-- python312Packages.pgmpy
-- python312Packages.pgmpy.dist
 - python312Packages.phonopy
 - python312Packages.phonopy.dist
 - python312Packages.piano-transcription-inference
@@ -473,6 +470,8 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.pyannote-pipeline.dist
 - python312Packages.pymanopt
 - python312Packages.pymanopt.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
 - python312Packages.pyopencl
 - python312Packages.pyopencl.dist
 - python312Packages.pyro-ppl
@@ -511,16 +510,12 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.shap.dist
 - python312Packages.skorch
 - python312Packages.skorch.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
 - python312Packages.slicer
 - python312Packages.slicer.dist
 - python312Packages.snorkel
 - python312Packages.snorkel.dist
 - python312Packages.soxr
 - python312Packages.soxr.dist
-- python312Packages.spacy-loggers
-- python312Packages.spacy-loggers.dist
 - python312Packages.speechbrain
 - python312Packages.speechbrain.dist
 - python312Packages.speechrecognition
@@ -615,8 +610,6 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.unstructured-inference.dist
 - python312Packages.vqgan-jax
 - python312Packages.vqgan-jax.dist
-- python312Packages.wandb
-- python312Packages.wandb.dist
 - python312Packages.webdataset
 - python312Packages.webdataset.dist
 - python312Packages.x-transformers
@@ -625,82 +618,91 @@ Command: `nixpkgs-review pr 367695`
 - python312Packages.xformers.dist
 - rclip
 - rclip.dist
-- rocmPackages.amdsmi
-- rocmPackages.ck4inductor
-- rocmPackages.ck4inductor.dist
-- rocmPackages.clang
-- rocmPackages.clr
-- rocmPackages.clr.icd
-- rocmPackages.composable_kernel
-- rocmPackages.composable_kernel_build
-- rocmPackages.half
-- rocmPackages.hip-common
-- rocmPackages.hipblas-common
-- rocmPackages.hipcc
-- rocmPackages.hipcub
-- rocmPackages.hipfort
-- rocmPackages.hipify
-- rocmPackages.hiprand
-- rocmPackages.hipsparse
-- rocmPackages.hsakmt
-- rocmPackages.llvm.bintools
-- rocmPackages.llvm.clang-tools
-- rocmPackages.llvm.clang-unwrapped
-- rocmPackages.llvm.clang-unwrapped.dev
-- rocmPackages.llvm.clang-unwrapped.lib
-- rocmPackages.llvm.clang-unwrapped.python
-- rocmPackages.llvm.compiler-rt
-- rocmPackages.llvm.compiler-rt.dev
-- rocmPackages.llvm.libcxx
-- rocmPackages.llvm.libcxx.dev
-- rocmPackages.llvm.libunwind
-- rocmPackages.llvm.libunwind.dev
-- rocmPackages.llvm.lld
-- rocmPackages.llvm.lld.dev
-- rocmPackages.llvm.lld.lib
-- rocmPackages.llvm.llvm
-- rocmPackages.llvm.llvm.dev
-- rocmPackages.llvm.llvm.lib
-- rocmPackages.llvm.llvm.python
-- rocmPackages.llvm.openmp
-- rocmPackages.llvm.openmp.dev
-- rocmPackages.llvm.rocm-merged-llvm
-- rocmPackages.llvm.rocmClangStdenv
-- rocmPackages.mpi
-- rocmPackages.mpi.dev
-- rocmPackages.mpi.man
-- rocmPackages.mscclpp
-- rocmPackages.rccl
-- rocmPackages.rccl-tests
-- rocmPackages.rccl-tests.test
-- rocmPackages.rocdbgapi
-- rocmPackages.rocdbgapi.doc
-- rocmPackages.rocm-cmake
-- rocmPackages.rocm-comgr
-- rocmPackages.rocm-core
-- rocmPackages.rocm-device-libs
-- rocmPackages.rocm-smi
-- rocmPackages.rocm-tests
-- rocmPackages.rocminfo
-- rocmPackages.rocmlir
-- rocmPackages.rocprim
-- rocmPackages.rocprofiler
-- rocmPackages.rocprofiler-register
-- rocmPackages.rocr-debug-agent
-- rocmPackages.rocrand
-- rocmPackages.rocsparse
-- rocmPackages.rocthrust
-- rocmPackages.roctracer
-- rocmPackages.rocwmma
-- rocmPackages.rpp (rocmPackages.rpp-hip)
-- rocmPackages.rpp-cpu
-- rocmPackages.tensile
-- rocmPackages.tensile.dist
-- rocmPackages.triton
-- rocmPackages.triton-llvm
-- rocmPackages.triton-llvm.doc
-- rocmPackages.triton-llvm.man
-- rocmPackages.triton.dist
+- rocmPackages.amdsmi (rocmPackages_6.amdsmi)
+- rocmPackages.aotriton (rocmPackages_6.aotriton)
+- rocmPackages.ck4inductor (rocmPackages_6.ck4inductor)
+- rocmPackages.ck4inductor.dist (rocmPackages_6.ck4inductor.dist)
+- rocmPackages.clang (rocmPackages.llvm.clang ,rocmPackages.llvm.rocmcxx ,rocmPackages_6.clang ,rocmPackages_6.llvm.clang ,rocmPackages_6.llvm.rocmcxx)
+- rocmPackages.clr (rocmPackages_6.clr)
+- rocmPackages.clr.icd (rocmPackages_6.clr.icd)
+- rocmPackages.composable_kernel (rocmPackages_6.composable_kernel)
+- rocmPackages.composable_kernel_build (rocmPackages_6.composable_kernel_build)
+- rocmPackages.half (rocmPackages_6.half)
+- rocmPackages.hip-common (rocmPackages_6.hip-common)
+- rocmPackages.hipblas (rocmPackages_6.hipblas)
+- rocmPackages.hipblas-common (rocmPackages_6.hipblas-common)
+- rocmPackages.hipblaslt (rocmPackages_6.hipblaslt)
+- rocmPackages.hipcc (rocmPackages_6.hipcc)
+- rocmPackages.hipcub (rocmPackages_6.hipcub)
+- rocmPackages.hipfort (rocmPackages_6.hipfort)
+- rocmPackages.hipify (rocmPackages_6.hipify)
+- rocmPackages.hiprand (rocmPackages_6.hiprand)
+- rocmPackages.hipsolver (rocmPackages_6.hipsolver)
+- rocmPackages.hipsparse (rocmPackages_6.hipsparse)
+- rocmPackages.hsakmt (rocmPackages.rocm-runtime ,rocmPackages_6.hsakmt ,rocmPackages_6.rocm-runtime)
+- rocmPackages.llvm.bintools (rocmPackages_6.llvm.bintools)
+- rocmPackages.llvm.clang-tools (rocmPackages_6.llvm.clang-tools)
+- rocmPackages.llvm.clang-unwrapped (rocmPackages_6.llvm.clang-unwrapped)
+- rocmPackages.llvm.clang-unwrapped.dev (rocmPackages_6.llvm.clang-unwrapped.dev)
+- rocmPackages.llvm.clang-unwrapped.lib (rocmPackages_6.llvm.clang-unwrapped.lib)
+- rocmPackages.llvm.clang-unwrapped.python (rocmPackages_6.llvm.clang-unwrapped.python)
+- rocmPackages.llvm.compiler-rt (rocmPackages.llvm.compiler-rt-libc ,rocmPackages_6.llvm.compiler-rt ,rocmPackages_6.llvm.compiler-rt-libc)
+- rocmPackages.llvm.compiler-rt.dev (rocmPackages.llvm.compiler-rt-libc.dev ,rocmPackages_6.llvm.compiler-rt-libc.dev ,rocmPackages_6.llvm.compiler-rt.dev)
+- rocmPackages.llvm.libcxx (rocmPackages_6.llvm.libcxx)
+- rocmPackages.llvm.libcxx.dev (rocmPackages_6.llvm.libcxx.dev)
+- rocmPackages.llvm.libunwind (rocmPackages_6.llvm.libunwind)
+- rocmPackages.llvm.libunwind.dev (rocmPackages_6.llvm.libunwind.dev)
+- rocmPackages.llvm.lld (rocmPackages_6.llvm.lld)
+- rocmPackages.llvm.lld.dev (rocmPackages_6.llvm.lld.dev)
+- rocmPackages.llvm.lld.lib (rocmPackages_6.llvm.lld.lib)
+- rocmPackages.llvm.llvm (rocmPackages_6.llvm.llvm)
+- rocmPackages.llvm.llvm.dev (rocmPackages_6.llvm.llvm.dev)
+- rocmPackages.llvm.llvm.lib (rocmPackages_6.llvm.llvm.lib)
+- rocmPackages.llvm.llvm.python (rocmPackages_6.llvm.llvm.python)
+- rocmPackages.openmp (rocmPackages.llvm.openmp ,rocmPackages_6.llvm.openmp ,rocmPackages_6.openmp)
+- rocmPackages.openmp.dev (rocmPackages.llvm.openmp.dev ,rocmPackages_6.llvm.openmp.dev ,rocmPackages_6.openmp.dev)
+- rocmPackages.rocm-merged-llvm (rocmPackages.llvm.rocm-merged-llvm ,rocmPackages_6.llvm.rocm-merged-llvm ,rocmPackages_6.rocm-merged-llvm)
+- rocmPackages.stdenv (rocmPackages.llvm.rocmClangStdenv ,rocmPackages_6.llvm.rocmClangStdenv ,rocmPackages_6.stdenv)
+- rocmPackages.miopen (rocmPackages.miopen-hip ,rocmPackages_6.miopen ,rocmPackages_6.miopen-hip)
+- rocmPackages.mpi (rocmPackages.openmpi ,rocmPackages_6.mpi ,rocmPackages_6.openmpi)
+- rocmPackages.mpi.dev (rocmPackages.openmpi.dev ,rocmPackages_6.mpi.dev ,rocmPackages_6.openmpi.dev)
+- rocmPackages.mpi.man (rocmPackages.openmpi.man ,rocmPackages_6.mpi.man ,rocmPackages_6.openmpi.man)
+- rocmPackages.mscclpp (rocmPackages_6.mscclpp)
+- rocmPackages.rccl (rocmPackages_6.rccl)
+- rocmPackages.rccl-tests (rocmPackages_6.rccl-tests)
+- rocmPackages.rccl-tests.test (rocmPackages_6.rccl-tests.test)
+- rocmPackages.rocalution (rocmPackages_6.rocalution)
+- rocmPackages.rocblas (rocmPackages_6.rocblas)
+- rocmPackages.rocdbgapi (rocmPackages_6.rocdbgapi)
+- rocmPackages.rocdbgapi.doc (rocmPackages_6.rocdbgapi.doc)
+- rocmPackages.rocm-cmake (rocmPackages_6.rocm-cmake)
+- rocmPackages.rocm-comgr (rocmPackages_6.rocm-comgr)
+- rocmPackages.rocm-core (rocmPackages_6.rocm-core)
+- rocmPackages.rocm-device-libs (rocmPackages_6.rocm-device-libs)
+- rocmPackages.rocm-smi (rocmPackages_6.rocm-smi)
+- rocmPackages.rocm-tests (rocmPackages_6.rocm-tests)
+- rocmPackages.rocmPath (rocmPackages_6.rocmPath)
+- rocmPackages.rocminfo (rocmPackages_6.rocminfo)
+- rocmPackages.rocmlir (rocmPackages_6.rocmlir)
+- rocmPackages.rocprim (rocmPackages_6.rocprim)
+- rocmPackages.rocprofiler (rocmPackages_6.rocprofiler)
+- rocmPackages.rocprofiler-register (rocmPackages_6.rocprofiler-register)
+- rocmPackages.rocr-debug-agent (rocmPackages_6.rocr-debug-agent)
+- rocmPackages.rocrand (rocmPackages_6.rocrand)
+- rocmPackages.rocsolver (rocmPackages_6.rocsolver)
+- rocmPackages.rocsparse (rocmPackages_6.rocsparse)
+- rocmPackages.rocthrust (rocmPackages_6.rocthrust)
+- rocmPackages.roctracer (rocmPackages_6.roctracer)
+- rocmPackages.rocwmma (rocmPackages_6.rocwmma)
+- rocmPackages.rpp (rocmPackages.rpp-hip ,rocmPackages_6.rpp ,rocmPackages_6.rpp-hip)
+- rocmPackages.rpp-cpu (rocmPackages_6.rpp-cpu)
+- rocmPackages.tensile (rocmPackages_6.tensile)
+- rocmPackages.tensile.dist (rocmPackages_6.tensile.dist)
+- rocmPackages.triton (rocmPackages_6.triton)
+- rocmPackages.triton-llvm (rocmPackages_6.triton-llvm)
+- rocmPackages.triton-llvm.doc (rocmPackages_6.triton-llvm.doc)
+- rocmPackages.triton-llvm.man (rocmPackages_6.triton-llvm.man)
+- rocmPackages.triton.dist (rocmPackages_6.triton.dist)
 - supergee
 - tocpdf
 - tocpdf.dist

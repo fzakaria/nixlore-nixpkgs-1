@@ -1,30 +1,24 @@
-From: "Ryan Seipp" <rseipp@ryanseipp.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: enable netkit
-Date: Sun, 05 Jan 2025 21:01:19 +0000
-Message-ID: <371252.patch.67c5fd18e8e9@nixpkgs.nixlore.dev>
-In-Reply-To: <371252@nixpkgs.nixlore.dev>
-References: <371252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-history-to-fish: fix runtime error via patch
+Date: Sun, 05 Jan 2025 21:03:19 +0000
+Message-ID: <371249.c2571750157@nixpkgs.nixlore.dev>
+In-Reply-To: <371249@nixpkgs.nixlore.dev>
+References: <371249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371252/commits/67c5fd18e8e957b48b3b62b081544f001d62fd8e
-X-GitHub-Login: ryanseipp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371249#issuecomment-2571750157
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+Ah, just re-read the relevant part of CONTRIBUTING.MD and noticed this: 
+```
+In the following cases, a .patch file should be added to Nixpkgs repository, instead of retrieved:
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 302325018eac..50ffaafc7e89 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -309,6 +309,7 @@ let
-         NET_L3_MASTER_DEV = option yes;
-         NET_FOU_IP_TUNNELS = option yes;
-         IP_NF_TARGET_REDIRECT = module;
-+        NETKIT = whenAtLeast "6.7" yes;
- 
-         PPP_MULTILINK = yes; # PPP multilink support
-         PPP_FILTER = yes;
+    solves problems unique to packaging in Nixpkgs
+    is already proposed upstream but not merged yet
+    cannot be fetched easily
+    has a high chance to disappear in the future due to unstable or unreliable URLs
+```
+I'll make a quick change to add the `.patch` file instead of using `fetchpatch`.

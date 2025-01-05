@@ -1,61 +1,88 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] modules/netboot: add system.build.image for new kexecTarball
-Date: Sun, 05 Jan 2025 14:48:49 +0000
-Message-ID: <371146.patch.df4cdc8dc6b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] virtualisation/disk-image: init
+Date: Sun, 05 Jan 2025 14:48:50 +0000
+Message-ID: <371146.patch.96f02d3cd8d7@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/df4cdc8dc6b386a3ef52ec26775db8e0a1c3e610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/96f02d3cd8d75d648566a380c93349577eff2842
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+New module to support qemu, qemu-efi, raw, raw-efi outputs as known
+from nixos-generators in system.build.images.
 ---
- nixos/modules/installer/netboot/netboot.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/disk-image.nix | 61 +++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/disk-image.nix
 
-diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-index ae8655f407e6..856ecb3f94ad 100644
---- a/nixos/modules/installer/netboot/netboot.nix
-+++ b/nixos/modules/installer/netboot/netboot.nix
-@@ -1,11 +1,15 @@
- # This module creates netboot media containing the given NixOS
- # configuration.
- 
--{ config, lib, pkgs, ... }:
-+{ config, lib, pkgs, modulesPath, ... }:
- 
- with lib;
- 
- {
+diff --git a/nixos/modules/virtualisation/disk-image.nix b/nixos/modules/virtualisation/disk-image.nix
+new file mode 100644
+index 000000000000..c524b6627113
+--- /dev/null
++++ b/nixos/modules/virtualisation/disk-image.nix
+@@ -0,0 +1,61 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.image;
++in
++{
 +  imports = [
-+    ../../image/file-options.nix
++    ./disk-size-option.nix
++    ../image/file-options.nix
 +  ];
 +
-   options = {
- 
-     netboot.squashfsCompression = mkOption {
-@@ -129,6 +133,21 @@ with lib;
-       }
-     ];
- 
-+    image.extension = "tar.xz";
-+    image.filePath = "tarball/${config.image.fileName}";
-+    system.nixos.tags = [ "kexec" ];
-+    system.build.image = config.system.build.kexecTarball;
-+    system.build.kexecTarball = pkgs.callPackage "${toString modulesPath}/../lib/make-system-tarball.nix" {
-+      fileName = config.image.baseName;
-+      storeContents = [
-+        {
-+          object = config.system.build.kexecScript;
-+          symlink = "/kexec_nixos";
-+        }
++  options.image = {
++    format = lib.mkOption {
++      description = "Format of the disk image to generate: raw or qcow2";
++      type = lib.types.enum [
++        "raw"
++        "qcow2"
 +      ];
-+      contents = [];
++      default = "qcow2";
++    };
++    efiSupport = lib.mkOption {
++      description = "Whether the disk image should support EFI boot or legacy boot";
++      type = lib.types.bool;
++      default = true;
++    };
++  };
++
++  config = {
++    boot.loader.grub = lib.mkIf (!cfg.efiSupport) {
++      enable = lib.mkOptionDefault true;
++      devices = lib.mkDefault [ "/dev/vda" ];
++    };
++    boot.loader.systemd-boot.enable = lib.mkDefault cfg.efiSupport;
++    boot.growPartition = lib.mkDefault true;
++
++    fileSystems = {
++      "/" = {
++        device = "/dev/disk/by-label/nixos";
++        autoResize = true;
++        fsType = "ext4";
++      };
++      "/boot" = lib.mkIf (cfg.efiSupport) {
++        device = "/dev/disk/by-label/ESP";
++        fsType = "vfat";
++      };
 +    };
 +
-     boot.loader.timeout = 10;
- 
-     boot.postBootCommands = ''
++    system.nixos.tags = [ cfg.format ] ++ lib.optionals cfg.efiSupport [ "efi" ];
++    image.extension = cfg.format;
++    system.build.image = import ../../lib/make-disk-image.nix {
++      inherit lib config pkgs;
++      inherit (config.virtualisation) diskSize;
++      inherit (cfg) baseName format;
++      partitionTableType = if cfg.efiSupport then "efi" else "legacy";
++    };
++  };
++}

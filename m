@@ -1,62 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] poetryPlugins.poetry-plugin-export: run tests
-Date: Sun, 05 Jan 2025 14:11:56 +0000
-Message-ID: <371138.patch.4a6768d4f9cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] poetryPlugins.poetry-plugin-up: mark broken
+Date: Sun, 05 Jan 2025 14:11:57 +0000
+Message-ID: <371138.patch.40397fbf15f5@nixpkgs.nixlore.dev>
 In-Reply-To: <371138@nixpkgs.nixlore.dev>
 References: <371138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138/commits/4a6768d4f9cb49cce78dca5f73ddfff04969d982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138/commits/40397fbf15f502b36aa1e57d193fda0b55a30e07
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../poetry/plugins/poetry-plugin-export.nix   | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-index e9539ccfaf53..d523af4b4808 100644
---- a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-+++ b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-@@ -2,7 +2,11 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  poetry,
-   poetry-core,
-+  pytest-mock,
-+  pytest-xdist,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -17,17 +21,19 @@ buildPythonPackage rec {
-     hash = "sha256-ZXhj9FwCCNFMzyoAtQTD8bddOvVM4KzNtd+3sBn9i+w=";
+diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix
+index 90feed499dc2..dfc2de383b6a 100644
+--- a/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix
++++ b/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix
+@@ -20,14 +20,17 @@ buildPythonPackage rec {
+     hash = "sha256-PWHbMDGL9CGLRmvFWLOztUW0f/TJioPjQtAgpyCbAqw=";
    };
  
--  postPatch = ''
--    sed -i '/poetry =/d' pyproject.toml
--  '';
--
 -  nativeBuildInputs = [
 +  build-system = [
      poetry-core
    ];
  
--  # infinite recursion with poetry
--  doCheck = false;
--  pythonImportsCheck = [ ];
 +  buildInputs = [
 +    poetry
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-mock
-+    pytest-xdist
-+    pytestCheckHook
-+  ];
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mock
+-    poetry
+   ];
  
-   meta = with lib; {
-     changelog = "https://github.com/python-poetry/poetry-plugin-export/blob/${src.rev}/CHANGELOG.md";
+   preCheck = ''
+@@ -40,5 +43,7 @@ buildPythonPackage rec {
+     changelog = "https://github.com/MousaZeidBaker/poetry-plugin-up/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = [ maintainers.k900 ];
++    # https://github.com/MousaZeidBaker/poetry-plugin-up/pull/70
++    broken = lib.versionAtLeast poetry.version "2";
+   };
+ }

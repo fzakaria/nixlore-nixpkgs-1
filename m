@@ -1,27 +1,31 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.taichi: init at 1.7.3
-Date: Sun, 05 Jan 2025 02:26:50 +0000
-Message-ID: <370780.rc1903183755@nixpkgs.nixlore.dev>
-In-Reply-To: <370780.rc1903116855@nixpkgs.nixlore.dev>
-References: <370780@nixpkgs.nixlore.dev> <370780.rc1903116855@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule: Cannot build ILAsm projects: Package runtime.linux-x64.microsoft.netcore.ilasm\x.x.x was not restored
+Date: Sun, 05 Jan 2025 02:29:30 +0000
+Message-ID: <370754.c2571475814@nixpkgs.nixlore.dev>
+In-Reply-To: <370754@nixpkgs.nixlore.dev>
+References: <370754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370780#discussion_r1903183755
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370754#issuecomment-2571475814
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/taichi/default.nix b/pkgs/development/python-modules/taichi/default.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ arunoruto ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "x86_64-darwin"
-> +      "aarch64-darwin"
-> +    ];
-> +    mainProgram = "ti";
+To fix the restore error I had to set `linkNugetPackages = true` in the derivation attributes.  This is because the IL SDK does:
+```
+      <_IlasmPackageReference NativePath="$(NuGetPackageRoot)\%(Identity)\%(Version)\runtimes\$(MicrosoftNetCoreIlasmPackageRuntimeId)\native" />
+```
+which isn't compatible with package fallback paths.  I tried `Microsoft.NET.Sdk.IL/8.0.0` and it's still a problem there.  Nothing should assume packages live in `NuGetPackageRoot`.  It should instead be using the nuget generated properties to find it.  We have a couple of other things with similar problems in nixpkgs, which you can see if you search for `linkNugetPackages`.
 
-Thanks for the tip! Didn't know about this :)
+Then to make publish work I had to add:
+```
+<DebugType>None</DebugType>
+```
+to the project file, so it doesn't try to copy the non-existent .pdb.  Maybe there's a way to make it generate a .pdb instead?
+
+It also appears that this is no longer needed with version 8 of the SDK:
+```
+<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+```
+Hopefully that works for you.

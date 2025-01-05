@@ -1,17 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add openssl as explicit buildInput
-Date: Sun, 05 Jan 2025 02:12:43 +0000
-Message-ID: <370076.c2571472874@nixpkgs.nixlore.dev>
-In-Reply-To: <370076@nixpkgs.nixlore.dev>
-References: <370076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] survex: 1.4.14 -> 1.4.15
+Date: Sun, 05 Jan 2025 03:47:29 +0000
+Message-ID: <370466.merged.1736048849@nixpkgs.nixlore.dev>
+In-Reply-To: <370466@nixpkgs.nixlore.dev>
+References: <370466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370076#issuecomment-2571472874
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370466
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm pretty sure `systemdMinimal` needs to set `withOpenssl = false;` and `withGcrypt = false;`, right?
-
-seems absolutely reasonable. amended that into the commit.
+Merged into master as b00f0047f0c691d17e515004c03f7ea8fc4c2096.

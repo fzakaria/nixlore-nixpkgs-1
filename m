@@ -1,37 +1,40 @@
 From: "Charlie B" <charlie@charliebatten.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] prusa-slicer: Remove existing patches
-Date: Sun, 05 Jan 2025 14:48:19 +0000
-Message-ID: <371146.patch.58e2e6ccbee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Add override for occt 7.6.1
+Date: Sun, 05 Jan 2025 14:48:20 +0000
+Message-ID: <371146.patch.409d81978042@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/58e2e6ccbee9a4a79cfffbe0c150fce7b7fc5237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/409d81978042665e97f3ba00cd99c6fdd14bce46
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/prusa-slicer/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/top-level/all-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index 9c9eb35f1037..2ac668050318 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -77,14 +77,6 @@ let
-   wxGTK-override' = if wxGTK-override == null then wxGTK-prusa else wxGTK-override;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0455a2e6c269..753cd1580d6d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10231,6 +10231,17 @@ with pkgs;
+     ];
+   };
  
-   patches = [
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/gentoo/gentoo/master/media-gfx/prusaslicer/files/prusaslicer-2.8.0-missing-includes.patch";
--      hash = "sha256-/R9jv9zSP1lDW6IltZ8V06xyLdxfaYrk3zD6JRFUxHg=";
--    })
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/gentoo/gentoo/master/media-gfx/prusaslicer/files/prusaslicer-2.8.0-fixed-linking.patch";
--      hash = "sha256-G1JNdVH+goBelag9aX0NctHFVqtoYFnqjwK/43FVgvM=";
--    })
-   ];
- in
- stdenv.mkDerivation (finalAttrs: {
++  opencascade-occt_7_6_1 = opencascade-occt.overrideAttrs {
++    pname = "opencascade-occt";
++    version = "7.6.1";
++    src = fetchFromGitHub {
++      owner = "Open-Cascade-SAS";
++      repo = "OCCT";
++      rev = "V7_6_1";
++      sha256 = "sha256-C02P3D363UwF0NM6R4D4c6yE5ZZxCcu5CpUaoTOxh7E=";
++    };
++  };
++
+   opencsg = callPackage ../development/libraries/opencsg {
+     inherit (qt5) qmake;
+     inherit (darwin.apple_sdk.frameworks) GLUT;

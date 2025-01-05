@@ -1,20 +1,50 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: --sudo --ask-sudo-password fails with sudo-rs
-Date: Sun, 05 Jan 2025 15:59:32 +0000
-Message-ID: <371156.c2571672033@nixpkgs.nixlore.dev>
-In-Reply-To: <371156@nixpkgs.nixlore.dev>
-References: <371156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] poetry: 1.8.5 -> 2.0.0
+Date: Sun, 05 Jan 2025 16:00:49 +0000
+Message-ID: <371138.c2571672421@nixpkgs.nixlore.dev>
+In-Reply-To: <371138@nixpkgs.nixlore.dev>
+References: <371138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371156#issuecomment-2571672033
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371138#issuecomment-2571672421
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To give more context:
+## `nixpkgs-review` result
 
-- https://github.com/trifectatechfoundation/sudo-rs/issues/842#issuecomment-2068868355
-- https://github.com/trifectatechfoundation/sudo-rs/issues/842#issuecomment-2068984678
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It seems upstream thinks this is a security misfeature. I don't think they're correct even if the implementation by sudo is dubious (I concur that doing a regex for the PAM and replacing it is not the best way to do so, but not sure if there is a better solution here), because there are valid use cases where replacing the prompt is necessary like the one used in `nixos-rebuild-ng`, and also I don't think there is any way that a program is in a position to manipulate a sudo prompt and they couldn't already do other malicious things.
+Command: `nixpkgs-review pr 371138`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+
+  :white_check_mark: 18 packages built:
+
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-export.dist
+- poetryPlugins.poetry-plugin-poeblix
+- poetryPlugins.poetry-plugin-poeblix.dist
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-shell.dist
+- safety-cli (python312Packages.safety)
+- python312Packages.safety-schemas
+- python312Packages.safety-schemas.dist
+- safety-cli.dist (python312Packages.safety.dist)
+- python313Packages.safety
+- python313Packages.safety-schemas
+- python313Packages.safety-schemas.dist
+- python313Packages.safety.dist
+- sherlock
+- sherlock.dist

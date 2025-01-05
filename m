@@ -1,28 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Sun, 05 Jan 2025 05:16:17 +0000
-Message-ID: <369283.rc1903198356@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.rc1902068363@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.rc1902068363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixel: 4.1.0 -> 5.1.1 + Add Update Script
+Date: Sun, 05 Jan 2025 05:37:29 +0000
+Message-ID: <369124.rc1903200249@nixpkgs.nixlore.dev>
+In-Reply-To: <369124.patch.bdd148d1207c@nixpkgs.nixlore.dev>
+References: <369124@nixpkgs.nixlore.dev> <369124.patch.bdd148d1207c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1903198356
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369124#discussion_r1903200249
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typst/with-packages.nix b/pkgs/by-name/ty/typst/with-packages.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/ni/nixel/package.nix b/pkgs/by-name/ni/nixel/package.nix
+> @@ -2,22 +2,33 @@
 > [...]
-> +          for path in $(find $out -type l); do
-> +            mv $path $TYPST_LIB
-> +          done
+> +    sha256 = "sha256-wIXZd8iujLqbgbV+abWmIfjDgQ8i6nyE5jTAs3OczXM=";
+>    };
+>  
+> -  cargoHash = "sha256-1OsHs0W3ji9Kgpv7nGY9XyGxJ4c0faN2VuFLsdwkgKY=";
+> +  cargoHash = "sha256-GJ2UO8MvujRxFjzdt2Tfrlfzv1jot9XCrmfBqTFVngI=";
 > +
-> +          cp -r ${typst}/share $out/share
-> +          mkdir -p $out/bin
-> +
-> +          makeWrapper "${typst}/bin/typst" "$out/bin/typst" --set XDG_CACHE_HOME $_XDG_CACHE_HOME
+> +  nativeBuildInputs = [
+> +    rustPlatform'.bindgenHook # .override { clang = clang_16; }
 
-The flag is already available in 0.12.0, I use it everyday :)
-e.g., https://github.com/drupol/cv/blob/51d5e9a119780062a91bad370c7e0ca0efe00fc0/flake.nix#L67
+```suggestion
+    rustPlatform'.bindgenHook
+```
+This might be intended to indicate what exactly `rustPlatform'` _is_, but it also looks like a commented out alternative idea.

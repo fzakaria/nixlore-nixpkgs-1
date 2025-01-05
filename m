@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-24.11] atf: 0.21-unstable-2021-09-01 -> 0.22"
-Date: Sun, 05 Jan 2025 03:55:58 +0000
-Message-ID: <371055.c2571491129@nixpkgs.nixlore.dev>
-In-Reply-To: <371055@nixpkgs.nixlore.dev>
-References: <371055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins.nvim-java: init at 2024-12-24
+Date: Sun, 05 Jan 2025 04:07:42 +0000
+Message-ID: <370865.rc1903192571@nixpkgs.nixlore.dev>
+In-Reply-To: <370865.patch.7e1e0345a393@nixpkgs.nixlore.dev>
+References: <370865@nixpkgs.nixlore.dev> <370865.patch.7e1e0345a393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371055#issuecomment-2571491129
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370865#discussion_r1903192571
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reapplied on staging-24.11 956dd6cd9a115eac6bbc694421589738577072b8
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2129,6 +2129,40 @@ in
+> [...]
+> +  nvim-java-dap = super.nvim-java-dap.overrideAttrs {
+> +    dependencies = [ self.nvim-java-core ];
+> +  };
+> +
+> +  nvim-java-refactor = super.nvim-java-refactor.overrideAttrs {
+> +    dependencies = [ self.nvim-java-core ];
+> +    nvimSkipModule = [
+> +      # Requires some mysterious `java.utils.ui` module
+
+Hmm interesting.. can't find anything easily on it.

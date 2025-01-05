@@ -1,55 +1,145 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] ejabberd: unpin erlang
-Date: Sun, 05 Jan 2025 14:48:06 +0000
-Message-ID: <371146.patch.93ae24abf758@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] river: fix updateScript
+Date: Sun, 05 Jan 2025 14:48:07 +0000
+Message-ID: <371146.patch.2902658d17a5@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/93ae24abf7585d55e5365b77a40cc34cead44622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/2902658d17a5fd0ee8d06f3a4b85c77591708911
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ej/ejabberd/package.nix | 3 +--
- pkgs/top-level/all-packages.nix      | 4 ----
- 2 files changed, 1 insertion(+), 6 deletions(-)
+ pkgs/by-name/ri/river/package.nix | 59 ++++++++++++++++---------------
+ pkgs/by-name/ri/river/update.nu   |  9 -----
+ pkgs/by-name/ri/river/update.sh   | 14 ++++++++
+ 3 files changed, 45 insertions(+), 37 deletions(-)
+ delete mode 100755 pkgs/by-name/ri/river/update.nu
+ create mode 100755 pkgs/by-name/ri/river/update.sh
 
-diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
-index 2ca3efb02ebd..1ea6e18fb3b8 100644
---- a/pkgs/by-name/ej/ejabberd/package.nix
-+++ b/pkgs/by-name/ej/ejabberd/package.nix
-@@ -5,7 +5,6 @@
-   libpng,
-   libjpeg,
-   libwebp,
--  erlang,
-   openssl,
-   expat,
-   libyaml,
-@@ -155,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
+index 7cb285fb0cf8..b3ebddac7522 100644
+--- a/pkgs/by-name/ri/river/package.nix
++++ b/pkgs/by-name/ri/river/package.nix
+@@ -1,24 +1,25 @@
+-{ lib
+-, stdenv
+-, callPackage
+-, fetchFromGitea
+-, libGL
+-, libX11
+-, libevdev
+-, libinput
+-, libxkbcommon
+-, pixman
+-, pkg-config
+-, scdoc
+-, udev
+-, wayland
+-, wayland-protocols
+-, wayland-scanner
+-, wlroots_0_18
+-, xwayland
+-, zig_0_13
+-, withManpages ? true
+-, xwaylandSupport ? true
++{
++  lib,
++  stdenv,
++  callPackage,
++  fetchFromGitea,
++  libGL,
++  libX11,
++  libevdev,
++  libinput,
++  libxkbcommon,
++  pixman,
++  pkg-config,
++  scdoc,
++  udev,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++  wlroots_0_18,
++  xwayland,
++  zig_0_13,
++  withManpages ? true,
++  xwaylandSupport ? true,
+ }:
  
-   buildInputs =
--    [ erlang ]
-+    [ beamPackages.erlang ]
-     ++ builtins.attrValues beamDeps
-     ++ lib.optional withMysql allBeamDeps.p1_mysql
-     ++ lib.optional withPgsql allBeamDeps.p1_pgsql
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70ef2c82c1c6..e00b572d113d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18522,10 +18522,6 @@ with pkgs;
-     libsoup = libsoup_3;
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,8 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland-scanner
+     xwayland
+     zig_0_13.hook
+-  ]
+-  ++ lib.optional withManpages scdoc;
++  ] ++ lib.optional withManpages scdoc;
+ 
+   buildInputs = [
+     libGL
+@@ -60,10 +60,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontConfigure = true;
+ 
+-  zigBuildFlags = [
+-    "--system"
+-    "${finalAttrs.deps}"
+-  ] ++ lib.optional withManpages "-Dman-pages" ++ lib.optional xwaylandSupport "-Dxwayland";
++  zigBuildFlags =
++    [
++      "--system"
++      "${finalAttrs.deps}"
++    ]
++    ++ lib.optional withManpages "-Dman-pages"
++    ++ lib.optional xwaylandSupport "-Dxwayland";
+ 
+   postInstall = ''
+     install contrib/river.desktop -Dt $out/share/wayland-sessions
+@@ -71,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     providedSessions = [ "river" ];
+-    updateScript = ./update.nu;
++    updateScript = ./update.sh;
    };
  
--  ejabberd = callPackage ../by-name/ej/ejabberd/package.nix {
--    erlang = erlang_26;
--  };
+   meta = {
+diff --git a/pkgs/by-name/ri/river/update.nu b/pkgs/by-name/ri/river/update.nu
+deleted file mode 100755
+index a14e241e0bcf..000000000000
+--- a/pkgs/by-name/ri/river/update.nu
++++ /dev/null
+@@ -1,9 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i nu -p nushell common-updater-scripts zon2nix
 -
-   wings = callPackage ../by-name/wi/wings/package.nix {
-     erlang = erlang_25;
-   };
+-let latest_tag = list-git-tags --url=https://codeberg.org/river/river | lines | sort --natural | str replace v '' | last
+-update-source-version river $latest_tag
+-
+-http get $"https://codeberg.org/river/river/raw/tag/v($latest_tag)/build.zig.zon" | save build.zig.zon
+-zon2nix | save -f pkgs/by-name/ri/river/build.zig.zon.nix
+-rm build.zig.zon
+diff --git a/pkgs/by-name/ri/river/update.sh b/pkgs/by-name/ri/river/update.sh
+new file mode 100755
+index 000000000000..1cca378b3daf
+--- /dev/null
++++ b/pkgs/by-name/ri/river/update.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style
++
++latest_tag=$(list-git-tags --url=https://codeberg.org/river/river | sed 's/^v//' | tail -n 1)
++
++update-source-version river "$latest_tag"
++
++wget "https://codeberg.org/river/river/raw/tag/v${latest_tag}/build.zig.zon"
++nix --extra-experimental-features 'nix-command flakes' run github:Cloudef/zig2nix#zon2nix -- build.zig.zon >pkgs/by-name/ri/river/build.zig.zon.nix
++# strip file protocol
++sed -i '\|file = unpackZigArtifact { inherit name; artifact = /. + path; };|d' pkgs/by-name/ri/river/build.zig.zon.nix
++nixfmt pkgs/by-name/ri/river/build.zig.zon.nix
++
++rm -f build.zig.zon build.zig.zon2json-lock

@@ -1,34 +1,55 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] nodejs_22: 22.10.0 -> 22.11.0
-Date: Sun, 05 Jan 2025 15:21:34 +0000
-Message-ID: <371149.patch.564103c78faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nodejs_{18,20}: fix build with clang 18 on Darwin
+Date: Sun, 05 Jan 2025 15:21:35 +0000
+Message-ID: <371149.patch.9056aaa27ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <371149@nixpkgs.nixlore.dev>
 References: <371149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371149/commits/564103c78faf97de89ad65daa6a133082e29c2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371149/commits/9056aaa27ac05aece0d0c8b529fa8cc933576c66
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e99bcac6f2b2bb2caee862c34976474280ea924)
+(cherry picked from commit 94d28175ff761adc44d6f680b0070d36ba89b628)
 ---
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/v18.nix | 7 +++++++
+ pkgs/development/web/nodejs/v20.nix | 8 ++++++++
+ 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 6a71b0056bf7..03d23ba9983a 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.10.0";
--  sha256 = "3180710d3130ad9df01466abf010e408d41b374be54301d1480d10eca73558e0";
-+  version = "22.11.0";
-+  sha256 = "bbf0297761d53aefda9d7855c57c7d2c272b83a7b5bad4fea9cb29006d8e1d35";
-   patches = [
-     ./configure-emulator.patch
-     ./configure-armv6-vfpv2.patch
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index f470f32aac7e..568359796f2a 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -63,5 +63,12 @@ buildNodejs {
+       url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
+       hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
+     })
++    # Remove unused `fdopen` in vendored zlib, which causes compilation failures with clang 18 on Darwin.
++    (fetchpatch2 {
++      url = "https://github.com/madler/zlib/commit/4bd9a71f3539b5ce47f0c67ab5e01f3196dc8ef9.patch?full_index=1";
++      extraPrefix = "deps/v8/third_party/zlib/";
++      stripLen = 1;
++      hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
++    })
+   ] ++ gypPatches;
+ }
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index 6fa35c0ac447..4d86a2df9fe9 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -27,5 +27,13 @@ buildNodejs {
+     ./bypass-darwin-xcrun-node16.patch
+     ./node-npm-build-npm-package-logic.patch
+     ./use-correct-env-in-tests.patch
++
++    # Remove unused `fdopen` in vendored zlib, which causes compilation failures with clang 18 on Darwin.
++    (fetchpatch2 {
++      url = "https://github.com/madler/zlib/commit/4bd9a71f3539b5ce47f0c67ab5e01f3196dc8ef9.patch?full_index=1";
++      extraPrefix = "deps/v8/third_party/zlib/";
++      stripLen = 1;
++      hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
++    })
+   ] ++ gypPatches;
+ }

@@ -1,49 +1,199 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc: Always disable PIE hardening
-Date: Sun, 05 Jan 2025 13:30:52 +0000
-Message-ID: <371134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc: Always disable PIE hardening
+Date: Sun, 05 Jan 2025 13:30:53 +0000
+Message-ID: <371134.patch.cb84cdad8092@nixpkgs.nixlore.dev>
+In-Reply-To: <371134@nixpkgs.nixlore.dev>
+References: <371134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371134/commits/cb84cdad8092a89d90a291f5f91f547eec432f28
 X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Always disable PIE for GHC in preperation to global PIE in nixpkgs (#205031) .
+Always disable PIE for GHC in preperation to global PIE in nixpkgs.
 
-Currently, only musl-based stdenv enables PIE and it is explicitly disabled by ghc derivations.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Currently, only musl-based stdenv enables PIE and it is explicitly
+disabled by ghc derivations.
 ---
+ .../compilers/ghc/8.10.7-binary.nix           |  6 ++----
+ pkgs/development/compilers/ghc/8.10.7.nix     | 19 +++++++++----------
+ .../compilers/ghc/8.6.5-binary.nix            |  6 ++----
+ .../compilers/ghc/9.2.4-binary.nix            |  6 ++----
+ .../compilers/ghc/9.6.3-binary.nix            |  6 ++----
+ .../compilers/ghc/common-hadrian.nix          | 16 ++++++----------
+ .../ghc/common-make-native-bignum.nix         | 19 +++++++++----------
+ 7 files changed, 32 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371134
-base-commit: 21831dc93977684789e80ddf44817f44575333ab
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index 5d680574ad23..c4a20e7af4bc 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -471,14 +471,12 @@ stdenv.mkDerivation rec {
+       # They're in $out/share/{doc,man}.
+     '';
+ 
+-  # In nixpkgs, musl based builds currently enable `pie` hardening by default
+-  # (see `defaultHardeningFlags` in `make-derivation.nix`).
+-  # But GHC cannot currently produce outputs that are ready for `-pie` linking.
++  # GHC cannot currently produce outputs that are ready for `-pie` linking.
+   # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
+   # See:
+   # * https://github.com/NixOS/nixpkgs/issues/129247
+   # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+-  hardeningDisable = lib.optional stdenv.targetPlatform.isMusl "pie";
++  hardeningDisable = [ "pie" ];
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index f6a4337d8622..c0d9e2b371f7 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -557,16 +557,15 @@ stdenv.mkDerivation (
+ 
+     checkTarget = "test";
+ 
+-    hardeningDisable =
+-      [ "format" ]
+-      # In nixpkgs, musl based builds currently enable `pie` hardening by default
+-      # (see `defaultHardeningFlags` in `make-derivation.nix`).
+-      # But GHC cannot currently produce outputs that are ready for `-pie` linking.
+-      # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
+-      # See:
+-      # * https://github.com/NixOS/nixpkgs/issues/129247
+-      # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+-      ++ lib.optional stdenv.targetPlatform.isMusl "pie";
++    # GHC cannot currently produce outputs that are ready for `-pie` linking.
++    # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
++    # See:
++    # * https://github.com/NixOS/nixpkgs/issues/129247
++    # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
++    hardeningDisable = [
++      "format"
++      "pie"
++    ];
+ 
+     # big-parallel allows us to build with more than 2 cores on
+     # Hydra which already warrants a significant speedup
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index 9e205aa0796d..dc425f885805 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -211,14 +211,12 @@ stdenv.mkDerivation rec {
+       done
+     '';
+ 
+-  # In nixpkgs, musl based builds currently enable `pie` hardening by default
+-  # (see `defaultHardeningFlags` in `make-derivation.nix`).
+-  # But GHC cannot currently produce outputs that are ready for `-pie` linking.
++  # GHC cannot currently produce outputs that are ready for `-pie` linking.
+   # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
+   # See:
+   # * https://github.com/NixOS/nixpkgs/issues/129247
+   # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+-  hardeningDisable = lib.optional stdenv.targetPlatform.isMusl "pie";
++  hardeningDisable = [ "pie" ];
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+index 73873ec823a0..c5a704e8ad86 100644
+--- a/pkgs/development/compilers/ghc/9.2.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+@@ -437,14 +437,12 @@ stdenv.mkDerivation rec {
+       "$out/bin/ghc-pkg" --package-db="$package_db" recache
+     '';
+ 
+-  # In nixpkgs, musl based builds currently enable `pie` hardening by default
+-  # (see `defaultHardeningFlags` in `make-derivation.nix`).
+-  # But GHC cannot currently produce outputs that are ready for `-pie` linking.
++  # GHC cannot currently produce outputs that are ready for `-pie` linking.
+   # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
+   # See:
+   # * https://github.com/NixOS/nixpkgs/issues/129247
+   # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+-  hardeningDisable = lib.optional stdenv.targetPlatform.isMusl "pie";
++  hardeningDisable = [ "pie" ];
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+diff --git a/pkgs/development/compilers/ghc/9.6.3-binary.nix b/pkgs/development/compilers/ghc/9.6.3-binary.nix
+index 96bf217884b6..ef4828814854 100644
+--- a/pkgs/development/compilers/ghc/9.6.3-binary.nix
++++ b/pkgs/development/compilers/ghc/9.6.3-binary.nix
+@@ -416,14 +416,12 @@ stdenv.mkDerivation rec {
+       "$out/bin/ghc-pkg" --package-db="$package_db" recache
+     '';
+ 
+-  # In nixpkgs, musl based builds currently enable `pie` hardening by default
+-  # (see `defaultHardeningFlags` in `make-derivation.nix`).
+-  # But GHC cannot currently produce outputs that are ready for `-pie` linking.
++  # GHC cannot currently produce outputs that are ready for `-pie` linking.
+   # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
+   # See:
+   # * https://github.com/NixOS/nixpkgs/issues/129247
+   # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+-  hardeningDisable = lib.optional stdenv.targetPlatform.isMusl "pie";
++  hardeningDisable = [ "pie" ];
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 3ea73b14653a..4b2f4337b0d1 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -620,16 +620,12 @@ stdenv.mkDerivation ({
+ 
+   checkTarget = "test";
+ 
+-  hardeningDisable =
+-    [ "format" ]
+-    # In nixpkgs, musl based builds currently enable `pie` hardening by default
+-    # (see `defaultHardeningFlags` in `make-derivation.nix`).
+-    # But GHC cannot currently produce outputs that are ready for `-pie` linking.
+-    # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
+-    # See:
+-    # * https://github.com/NixOS/nixpkgs/issues/129247
+-    # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+-    ++ lib.optional stdenv.targetPlatform.isMusl "pie";
++  # GHC cannot currently produce outputs that are ready for `-pie` linking.
++  # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
++  # See:
++  # * https://github.com/NixOS/nixpkgs/issues/129247
++  # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
++  hardeningDisable = [ "format" "pie" ];
+ 
+   # big-parallel allows us to build with more than 2 cores on
+   # Hydra which already warrants a significant speedup
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index d4cb0f706572..29d60dc24455 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -569,16 +569,15 @@ stdenv.mkDerivation (
+ 
+     checkTarget = "test";
+ 
+-    hardeningDisable =
+-      [ "format" ]
+-      # In nixpkgs, musl based builds currently enable `pie` hardening by default
+-      # (see `defaultHardeningFlags` in `make-derivation.nix`).
+-      # But GHC cannot currently produce outputs that are ready for `-pie` linking.
+-      # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
+-      # See:
+-      # * https://github.com/NixOS/nixpkgs/issues/129247
+-      # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+-      ++ lib.optional stdenv.targetPlatform.isMusl "pie";
++    # GHC cannot currently produce outputs that are ready for `-pie` linking.
++    # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
++    # See:
++    # * https://github.com/NixOS/nixpkgs/issues/129247
++    # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
++    hardeningDisable = [
++      "format"
++      "pie"
++    ];
+ 
+     # big-parallel allows us to build with more than 2 cores on
+     # Hydra which already warrants a significant speedup

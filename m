@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppp: 2.5.1 -> 2.5.2
-Date: Sun, 05 Jan 2025 14:57:21 +0000
-Message-ID: <370145.merged.1736089041@nixpkgs.nixlore.dev>
-In-Reply-To: <370145@nixpkgs.nixlore.dev>
-References: <370145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byacc: 20240109 -> 20241231
+Date: Sun, 05 Jan 2025 15:09:57 +0000
+Message-ID: <370077.c2571657792@nixpkgs.nixlore.dev>
+In-Reply-To: <370077@nixpkgs.nixlore.dev>
+References: <370077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370145
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370077#issuecomment-2571657792
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 73647936dfba35a7e74b0c549e39d233b66e58f6.
+@NixOS/nixpkgs-merge-bot merge

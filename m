@@ -1,27 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
-Date: Sun, 05 Jan 2025 10:32:03 +0000
-Message-ID: <363992.rc1903242029@nixpkgs.nixlore.dev>
-In-Reply-To: <363992.rc1903168302@nixpkgs.nixlore.dev>
-References: <363992@nixpkgs.nixlore.dev> <363992.rc1903168302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update openstack clis to python 3.12
+Date: Sun, 05 Jan 2025 21:20:20 +0000
+Message-ID: <363661.merged.1736112020@nixpkgs.nixlore.dev>
+In-Reply-To: <363661@nixpkgs.nixlore.dev>
+References: <363661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#discussion_r1903242029
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363661
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
-> @@ -0,0 +1,440 @@
-> [...]
-> +      echo "ac_add_options --with-libclang-path=/usr/lib64" >> ./configs/linux/mozconfig
-> +
-> +      # linux mozconfig
-> +      sed -i 's/x86-\(64\|64-v3\)/native/g' ./configs/linux/mozconfig
-> +      sed -i 's/x86_64-pc-linux/aarch64-linux-gnu/g' ./configs/linux/mozconfig
-> +
-> +      # eme/widevine must be disabled on arm64 (thx google)
-> +      sed -i '/--enable-eme/s/^/# /' ./configs/common/mozconfig
-
-This is going to be migrated soon to `buildMozillaMach` as [discussed with @emilazy in this comment](https://github.com/NixOS/nixpkgs/pull/363992#pullrequestreview-2523997020) and surfer is no longer going to be used.
+Merged into staging as ffbb3ad3b501d2da25bc90b43b4f107b8e70d81d.

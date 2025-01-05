@@ -1,37 +1,64 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] installer/sd-image: use system.build.image...
-Date: Sun, 05 Jan 2025 14:48:44 +0000
-Message-ID: <371146.patch.1ff6cc983826@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] installer/iso-image: use system.build.image
+Date: Sun, 05 Jan 2025 14:48:45 +0000
+Message-ID: <371146.patch.31618bf5c89d@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/1ff6cc9838266fe13c401ae412c01c7c3ccdca2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/31618bf5c89d2605f786ca35571b0ba0fdc5d507
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 and rename:
-- sdImage.imageBaseName -> image.BaseName
-- sdImage.imageName -> image.fileName
+- isoImage.isoBaseName -> image.baseName
+- isoImage.isoName -> image.fileName
 ---
- nixos/modules/installer/sd-card/sd-image.nix | 48 +++++++++++++-------
- 1 file changed, 31 insertions(+), 17 deletions(-)
+ .../installer/cd-dvd/installation-cd-base.nix |  3 --
+ nixos/modules/installer/cd-dvd/iso-image.nix  | 48 ++++++++++++-------
+ nixos/release.nix                             |  2 +-
+ pkgs/desktops/gnome/installer.nix             |  2 +-
+ 4 files changed, 33 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-index 3cf2b98ec9d7..617f10edddf6 100644
---- a/nixos/modules/installer/sd-card/sd-image.nix
-+++ b/nixos/modules/installer/sd-card/sd-image.nix
-@@ -29,23 +29,33 @@ in
-   imports = [
-     (mkRemovedOptionModule [ "sdImage" "bootPartitionID" ] "The FAT partition for SD image now only holds the Raspberry Pi firmware files. Use firmwarePartitionID to configure that partition's ID.")
-     (mkRemovedOptionModule [ "sdImage" "bootSize" ] "The boot files for SD image have been moved to the main ext4 partition. The FAT partition now only holds the Raspberry Pi firmware files. Changing its size may not be required.")
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+index 90d49255b501..dde6cca9eb8f 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+@@ -15,9 +15,6 @@
+   # Adds terminus_font for people with HiDPI displays
+   console.packages = options.console.packages.default ++ [ pkgs.terminus_font ];
+ 
+-  # ISO naming.
+-  isoImage.isoName = "${config.isoImage.isoBaseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
+-
+   # EFI booting
+   isoImage.makeEfiBootable = true;
+ 
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index cf2cdb8eecef..6a320b8cc4a3 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -476,23 +476,33 @@ let
+ in
+ 
+ {
+-  options = {
+-
+-    isoImage.isoName = lib.mkOption {
+-      default = "${config.isoImage.isoBaseName}.iso";
+-      type = lib.types.str;
+-      description = ''
+-        Name of the generated ISO image file.
+-      '';
+-    };
++  imports = [
 +    (lib.mkRenamedOptionModuleWith {
 +      sinceRelease = 2505;
 +      from = [
-+        "sdImage"
-+        "imageBaseName"
++        "isoImage"
++        "isoBaseName"
 +      ];
 +      to = [
 +        "image"
@@ -41,59 +68,65 @@ index 3cf2b98ec9d7..617f10edddf6 100644
 +    (lib.mkRenamedOptionModuleWith {
 +      sinceRelease = 2505;
 +      from = [
-+        "sdImage"
-+        "imageName"
++        "isoImage"
++        "isoName"
 +      ];
 +      to = [
 +        "image"
 +        "fileName"
 +      ];
 +    })
-+    ../../profiles/all-hardware.nix
 +    ../../image/file-options.nix
-   ];
++  ];
  
-   options.sdImage = {
--    imageName = mkOption {
--      default = "${config.sdImage.imageBaseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.img";
+-    isoImage.isoBaseName = lib.mkOption {
+-      default = config.system.nixos.distroId;
+-      type = lib.types.str;
 -      description = ''
--        Name of the generated image file.
+-        Prefix of the name of the generated ISO image file.
 -      '';
 -    };
--
--    imageBaseName = mkOption {
--      default = "nixos-sd-image";
--      description = ''
--        Prefix of the name of the generated image file.
--      '';
--    };
--
-     storePaths = mkOption {
-       type = with types; listOf package;
-       example = literalExpression "[ pkgs.stdenv ]";
-@@ -180,18 +190,22 @@ in
++  options = {
  
-     sdImage.storePaths = [ config.system.build.toplevel ];
+     isoImage.compressImage = lib.mkOption {
+       default = false;
+@@ -858,8 +868,12 @@ in
+     boot.loader.timeout = 10;
  
-+    image.extension = if config.sdImage.compressImage then "img.zst" else "img";
-+    image.filePath = "sd-card/${config.image.fileName}";
-+    system.nixos.tags = [ "sd-card" ];
-+    system.build.image = config.system.build.sdImage;
-     system.build.sdImage = pkgs.callPackage ({ stdenv, dosfstools, e2fsprogs,
-     mtools, libfaketime, util-linux, zstd }: stdenv.mkDerivation {
--      name = config.sdImage.imageName;
-+      name = config.image.fileName;
+     # Create the ISO image.
++    image.extension = if config.isoImage.compressImage then "iso.zst" else "iso";
++    image.filePath = "iso/${config.image.fileName}";
++    system.build.image = config.system.build.isoImage;
+     system.build.isoImage = pkgs.callPackage ../../../lib/make-iso9660-image.nix ({
+-      inherit (config.isoImage) isoName compressImage volumeID contents;
++      inherit (config.isoImage) compressImage volumeID contents;
++      isoName = "${config.image.baseName}.iso";
+       bootable = config.isoImage.makeBiosBootable;
+       bootImage = "/isolinux/isolinux.bin";
+       syslinux = if config.isoImage.makeBiosBootable then pkgs.syslinux else null;
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 7845ff5d180e..69abef4b982d 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -62,7 +62,7 @@ let
+     hydraJob ((import lib/eval-config.nix {
+       inherit system;
+       modules = makeModules module {
+-        isoImage.isoBaseName = "nixos-${type}";
++        image.baseName = "nixos-${type}";
+       };
+     }).config.system.build.isoImage);
  
-       nativeBuildInputs = [ dosfstools e2fsprogs libfaketime mtools util-linux ]
-       ++ lib.optional config.sdImage.compressImage zstd;
+diff --git a/pkgs/desktops/gnome/installer.nix b/pkgs/desktops/gnome/installer.nix
+index 4999e1f3343c..f3399a6e7819 100644
+--- a/pkgs/desktops/gnome/installer.nix
++++ b/pkgs/desktops/gnome/installer.nix
+@@ -7,7 +7,7 @@ let
  
--      inherit (config.sdImage) imageName compressImage;
-+      inherit (config.sdImage) compressImage;
+   config = (import ../../../../nixos/lib/eval-config.nix {
+     inherit system;
+-    modules = [ module { isoImage.isoBaseName = isoBaseName; } ] ++ extraModules;
++    modules = [ module { image.baseName = isoBaseName; } ] ++ extraModules;
+   }).config;
  
-       buildCommand = ''
-         mkdir -p $out/nix-support $out/sd-image
--        export img=$out/sd-image/${config.sdImage.imageName}
-+        export img=$out/sd-image/${config.image.baseName}.img
- 
-         echo "${pkgs.stdenv.buildPlatform.system}" > $out/nix-support/system
-         if test -n "$compressImage"; then
+ in

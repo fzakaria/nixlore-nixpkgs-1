@@ -1,19 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-dotnettools: update C# and C# DevKit extensions
-Date: Sat, 04 Jan 2025 19:45:28 +0000
-Message-ID: <363156.c2571394379@nixpkgs.nixlore.dev>
-In-Reply-To: <363156@nixpkgs.nixlore.dev>
-References: <363156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.30.5 -> 3.31.3
+Date: Sun, 05 Jan 2025 18:14:59 +0000
+Message-ID: <363395.merged.1736100899@nixpkgs.nixlore.dev>
+In-Reply-To: <363395@nixpkgs.nixlore.dev>
+References: <363395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363156#issuecomment-2571394379
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363395
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> I'm no longer a committer. I suggest you add someone else [since I won't be able to commit this].
-
-Understandable, sorry for bothering you.
-I'll see if I can find someone else.
+Merged into staging as 67881987197e6bb2226ea0f807146173711c9553.

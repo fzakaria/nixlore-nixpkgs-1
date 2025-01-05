@@ -1,176 +1,123 @@
 From: "sanana" <umutinanerdogan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] mlibc: init at 7.0.0
-Date: Sun, 05 Jan 2025 09:47:46 +0000
-Message-ID: <371092.patch.7c77bfcb2229@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] lib.systems: add mlibc as a libc option
+Date: Sun, 05 Jan 2025 09:47:47 +0000
+Message-ID: <371092.patch.817bb9b09291@nixpkgs.nixlore.dev>
 In-Reply-To: <371092@nixpkgs.nixlore.dev>
 References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092/commits/7c77bfcb2229a715ed71e03b45adf174bdff026a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092/commits/817bb9b092916d4a04c82bf827b0a0da3aa8335d
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also sets preLibcHeaders to mlibc-headers.
 ---
- pkgs/by-name/ml/mlibc/package.nix | 137 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |   2 +
- 2 files changed, 139 insertions(+)
- create mode 100644 pkgs/by-name/ml/mlibc/package.nix
+ lib/systems/default.nix         |  5 ++++-
+ lib/systems/examples.nix        | 11 +++++++++++
+ lib/systems/inspect.nix         |  3 +++
+ lib/systems/parse.nix           |  1 +
+ pkgs/top-level/all-packages.nix |  4 ++++
+ 5 files changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ml/mlibc/package.nix b/pkgs/by-name/ml/mlibc/package.nix
-new file mode 100644
-index 000000000000..59e07c6f8622
---- /dev/null
-+++ b/pkgs/by-name/ml/mlibc/package.nix
-@@ -0,0 +1,137 @@
-+{
-+  lib,
-+  buildPackages,
-+  stdenvNoCC,
-+  stdenvNoLibc,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  frigg,
-+  libsmarter,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  linuxHeaders,
-+  headersOnly ? false,
-+}:
-+let
-+  stdenv = if headersOnly then stdenvNoCC else stdenvNoLibc;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mlibc${lib.optionalString headersOnly "-headers"}";
-+  version = "7.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "managarm";
-+    repo = "mlibc";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-e4YjosGDI2CWkGeih0HG69yPJa+sKAReTQ87lgzBTzg=";
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 5b37eb20a874..0511c712a701 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -185,6 +185,8 @@ let
+             "relibc"
+           else if final.isMusl then
+             "musl"
++          else if final.isMlibc then
++            "mlibc"
+           else if final.isPicolibc then
+             "picolibc"
+           else if final.isUClibc then
+@@ -296,7 +298,8 @@ let
+           (
+             isAndroid
+             || isGnu
+-            || isMusl # Linux (allows multiple libcs)
++            || isMusl
++            || (isMlibc && isLinux) # Linux (allows multiple libcs)
+             || isDarwin
+             || isSunOS
+             || isOpenBSD
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 88207cb845c1..9bebf0dca895 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -145,6 +145,10 @@ rec {
+     config = "aarch64-unknown-linux-musl";
+   };
+ 
++  aarch64-linux-mlibc = {
++    config = "aarch64-unknown-linux-mlibc";
 +  };
 +
-+  patches = [
-+    # Merged upstream, drop in 7.1.0
-+    (fetchpatch {
-+      url = "https://github.com/managarm/mlibc/pull/1861.patch";
-+      sha256 = "sha256-G0yPLYSkhq1sPAwIek3+tuqd/eJ12jmfkLin0f9asjE=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/managarm/mlibc/commit/eb4334a748b2f87f5bdc9405a959ab7ee1c16c0b.patch";
-+      sha256 = "sha256-gQqQGFB5HGx7t4c5/V5T3/ZR0wYTffIZmCWRGQ16Aew=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/managarm/mlibc/commit/ace4a3531a2a0c061de1cbdd83da690b5435251c.patch";
-+      sha256 = "sha256-8irpEFgU9gsQpOO/Two4g0zUmcOFcdcVyuThbhaisX0=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/managarm/mlibc/commit/68fb6901069533e90489283ac4490dc80a402780.patch";
-+      sha256 = "sha256-qw0bjEZtu6ufhdBGEY93GuogO1MeLsggxTKgWPNBCP0=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/managarm/mlibc/pull/1897.patch";
-+      sha256 = "sha256-7J6SQRyggEnhVx8WWFcfD9Wja3JpI9Kz2bKIUa4N0kE=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/managarm/mlibc/pull/1914.patch";
-+      sha256 = "sha256-qDAkjjbxeafFEVJg2NmPrSSE9P/3LK8/ycWVrj7P/L8=";
-+    })
-+  ];
-+
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+    # Meson needs to be in depsBuildBuild so that it doesn't cause a infinite
-+    # recursion through python3.
-+    meson
-+  ];
-+
-+  nativeBuildInputs = [
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals (!headersOnly) [
-+    frigg
-+    libsmarter
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # patchelf adds entries it shouldn't to ld.so
-+  dontPatchELF = true;
-+
-+  mesonBuildType = "release";
-+  mesonFlags = [
-+    "-Ddefault_library=both"
-+    "-Dlinux_kernel_headers=${linuxHeaders}/include"
-+    "-Dbuild_tests=false"
-+    "-Duse_freestnd_hdrs=disabled"
-+  ]
-+  ++ lib.optional headersOnly "-Dheaders_only=true";
-+
-+  postInstall =
-+    lib.optionalString (!headersOnly) ''
-+      # This mlibc-gcc uses a specs file to wrap the host's one. It's a hack,
-+      # we don't use it.
-+      rm $out/bin/mlibc-gcc $out/lib/mlibc-gcc.specs
-+    ''
-+    + ''
-+      # some mlibc headers depend on linux headers
-+      # scsi/* is provided by mlibc
-+      find ${linuxHeaders}/include -mindepth 1 -maxdepth 1 ! -name 'scsi' -exec ln -s {} $dev/include \;
-+
-+      # make sure $out exists
-+      mkdir -p $out
-+    '';
-+
-+  postFixup = lib.optionalString (!headersOnly) ''
-+    # The dynamic loader should never have a RPATH entry, let's remove it.
-+    # Normally NIX_DONT_SET_RPATH would be used but it breaks meson's sanity
-+    # checks, so we're doing it manually.
-+    if [ -f $out/lib/ld.so ]; then
-+      patchelf --remove-rpath $out/lib/ld.so
-+    fi
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  meta = {
-+    description = "Portable C standard library";
-+    homepage = "https://github.com/managarm/mlibc";
-+    platforms = [
-+      # These are the only platforms supported by both mlibc and nixpkgs
-+      "aarch64-linux"
-+      "i686-linux"
-+      "loongarch64-linux"
-+      "m68k-linux"
-+      "riscv64-linux"
-+      "x86_64-linux"
-+    ];
-+    broken = !stdenv.hostPlatform.isMlibc;
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [
-+      lzcunt
-+    ];
+   gnu64 = {
+     config = "x86_64-unknown-linux-gnu";
+   };
+@@ -159,6 +163,13 @@ rec {
+     config = "i686-unknown-linux-musl";
+   };
+ 
++  x86_64-linux-mlibc = {
++    config = "x86_64-unknown-linux-mlibc";
 +  };
-+})
++  i686-linux-mlibc = {
++    config = "i686-unknown-linux-mlibc";
++  };
++
+   riscv64 = riscv "64";
+   riscv32 = riscv "32";
+ 
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 9455828b2f9f..38689029c1f9 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -435,6 +435,9 @@ rec {
+         muslabin32
+         muslabi64
+       ];
++    isMlibc = {
++      abi = abis.mlibc;
++    };
+     isPicolibc = {
+       abi = abis.picolibc;
+     };
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 39539142cb8c..e038f7fbb91c 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -743,6 +743,7 @@ rec {
+     };
+     musl = { };
+ 
++    mlibc = { };
+     picolibc = { };
+ 
+     uclibceabi = {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6823acab098..077c238a6511 100644
+index 077c238a6511..5d790ae768f6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6101,6 +6101,8 @@ with pkgs;
-     mbedtls_4
-     ;
+@@ -5610,6 +5610,8 @@ with pkgs;
+       netbsd.headers
+     else if libc == "cygwin" then
+       cygwin.newlib-cygwin-headers
++    else if libc == "mlibc" then
++      mlibc-headers
+     else
+       null;
  
-+  mlibc-headers = callPackage ../by-name/ml/mlibc/package.nix { headersOnly = true; };
-+
-   simple-dftd3 = callPackage ../development/libraries/science/chemistry/simple-dftd3 { };
- 
-   tblite = callPackage ../development/libraries/science/chemistry/tblite { };
+@@ -5642,6 +5644,8 @@ with pkgs;
+       newlib-nano
+     else if libc == "musl" then
+       musl
++    else if libc == "mlibc" then
++      mlibc
+     else if libc == "msvcrt" then
+       if stdenv.hostPlatform.isMinGW then windows.mingw_w64 else windows.sdk
+     else if libc == "ucrt" then

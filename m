@@ -1,16 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "otisdog8" <otisdog8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/security/ca: add support for hashed certificates
-Date: Wed, 01 Jan 2025 19:31:01 +0000
-Message-ID: <303265.c2567120802@nixpkgs.nixlore.dev>
-In-Reply-To: <303265@nixpkgs.nixlore.dev>
-References: <303265@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg > 6.0 should have oneVPL enabled
+Date: Sun, 05 Jan 2025 05:39:42 +0000
+Message-ID: <303074.c2571509943@nixpkgs.nixlore.dev>
+In-Reply-To: <303074@nixpkgs.nixlore.dev>
+References: <303074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303265#issuecomment-2567120802
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303074#issuecomment-2571509943
+X-GitHub-Login: otisdog8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure
-https://github.com/NixOS/nixpkgs/pull/370023
+For what it's worth, I had to apply the workaround from https://github.com/NixOS/nixpkgs/issues/303074#issuecomment-2048868966 because otherwise jellyfin would silently fallback to software encoding for av1 (on an Arc A380). Once I enabled vpl it worked flawlessly.

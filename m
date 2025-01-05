@@ -1,32 +1,47 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doh-server: init
-Date: Sun, 05 Jan 2025 10:50:27 +0000
-Message-ID: <371075.r2530870281@nixpkgs.nixlore.dev>
-In-Reply-To: <371075@nixpkgs.nixlore.dev>
-References: <371075@nixpkgs.nixlore.dev>
+Subject: kdePackages.itinerary: Remove dependency on libquotient
+Date: Sun, 05 Jan 2025 11:04:31 +0000
+Message-ID: <371097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#pullrequestreview-2530870281
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371097
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Problem
 
-##### Reviewed points
+In NixOS unstable, `kdePackages.itinerary` does not build, because it [depends on libquotient](https://github.com/NixOS/nixpkgs/blob/f33c45a113b5e5e9fcd4db4253ecce96d258a15a/pkgs/applications/kde/itinerary.nix#L59), which depends on olm, which is marked insecure, cf. https://github.com/NixOS/nixpkgs/pull/334638#issuecomment-2289025802.
 
-- [X] module path fits the guidelines
-- [x] module has the RFC-42 style `settings` and `configFile` options instead of an ad-hoc solution (see the [crab-hole module](https://github.com/NixOS/nixpkgs/blob/6df24922a1400241dae323af55f30e4318a6ca65/nixos/modules/services/networking/crab-hole.nix) for inspiration)
-- [X] unprivileged user is used to run the service
-- [x] options have appropriate types
-- [X] options have defaults
-- [x] options have examples
-- [X] options have descriptions
-- [X] no unneeded package is added to `environment.systemPackages`
-- [X] `meta.maintainers` is set
-- [x] a [release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) entry for a module is present
-- [x] module documentation is declared in `meta.doc`
-- [x] examples from the module documentation are working
-- [ ] module has a NixOS test (optional, but recommended)
-- [ ] module NixOS tests succeed on ARCHITECTURE (if exists)
+## Request
+
+It would be nice if KDE Itinerary could still be used without the Matrix dependency.
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/8fwsiv0hd7nw1brkvka0jf1frk3m7qkr-source`
+```
+## Notify maintainers
+
+@ilya-fedin, @K900, @LunNova, @mjm, @NickCao, @SuperSandro2000, @ttuegel
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371097

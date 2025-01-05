@@ -1,19 +1,26 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "httpdev" <httpdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontsdir: fix cross
-Date: Sun, 05 Jan 2025 17:56:27 +0000
-Message-ID: <371049.c2571703976@nixpkgs.nixlore.dev>
-In-Reply-To: <371049@nixpkgs.nixlore.dev>
-References: <371049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] davinci-resolve and davinci-resolve-studio: fix panel support and add missing applications
+Date: Sun, 05 Jan 2025 17:59:01 +0000
+Message-ID: <370719.rc1903315236@nixpkgs.nixlore.dev>
+In-Reply-To: <370719.rc1903283467@nixpkgs.nixlore.dev>
+References: <370719@nixpkgs.nixlore.dev> <370719.rc1903283467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371049#issuecomment-2571703976
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370719#discussion_r1903315236
+X-GitHub-Login: httpdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's strange, I'm just using the local and cross system config under the `nixpkgs` option in NixOS but I don't know how that could cause this.
+> diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
+> @@ -32,9 +34,10 @@
+>  }:
+>  
+>  let
+> +
+>    davinci = (
+>      stdenv.mkDerivation rec {
+> -      pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+> +      pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}-base";
 
-Can you paste a minimal reproducer here?
-
-callPackage is supposed to choose the package-set for us, so I wouldn't expect this extra fix to be needed.
+This is mostly to be able to identify the derivations for the raw extracted package (-base) and the main (user-facing) package, which would otherwise both be called "<hash>-davinci-resolve-studio" with completely different directory structure. I'm not sure what the convention here is, but buildFHSEnv does a similar thing.

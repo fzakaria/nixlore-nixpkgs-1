@@ -1,132 +1,130 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] installer/iso-image: use system.build.image
-Date: Sun, 05 Jan 2025 14:48:45 +0000
-Message-ID: <371146.patch.31618bf5c89d@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] ec2/amazon-image: use system.build.image
+Date: Sun, 05 Jan 2025 14:48:46 +0000
+Message-ID: <371146.patch.d1a75b874641@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/31618bf5c89d2605f786ca35571b0ba0fdc5d507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/d1a75b874641498e61cbb023282361dd306b61eb
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 and rename:
-- isoImage.isoBaseName -> image.baseName
-- isoImage.isoName -> image.fileName
+- amazonImage.name -> image.baseName
 ---
- .../installer/cd-dvd/installation-cd-base.nix |  3 --
- nixos/modules/installer/cd-dvd/iso-image.nix  | 48 ++++++++++++-------
- nixos/release.nix                             |  2 +-
- pkgs/desktops/gnome/installer.nix             |  2 +-
- 4 files changed, 33 insertions(+), 22 deletions(-)
+ .../maintainers/scripts/ec2/amazon-image.nix  | 36 +++++++++++--------
+ nixos/tests/ec2.nix                           |  2 +-
+ 2 files changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-index 90d49255b501..dde6cca9eb8f 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-@@ -15,9 +15,6 @@
-   # Adds terminus_font for people with HiDPI displays
-   console.packages = options.console.packages.default ++ [ pkgs.terminus_font ];
- 
--  # ISO naming.
--  isoImage.isoName = "${config.isoImage.isoBaseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
--
-   # EFI booting
-   isoImage.makeEfiBootable = true;
- 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index cf2cdb8eecef..6a320b8cc4a3 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -476,23 +476,33 @@ let
- in
- 
- {
--  options = {
--
--    isoImage.isoName = lib.mkOption {
--      default = "${config.isoImage.isoBaseName}.iso";
--      type = lib.types.str;
--      description = ''
--        Name of the generated ISO image file.
--      '';
--    };
-+  imports = [
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index e08cf572f7f9..d5b23d8a65f6 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -20,6 +20,7 @@ in
+   imports = [
+     ../../../modules/virtualisation/amazon-image.nix
+     ../../../modules/virtualisation/disk-size-option.nix
++    ../../../modules/image/file-options.nix
+     (lib.mkRenamedOptionModuleWith {
+       sinceRelease = 2411;
+       from = [
+@@ -31,6 +32,17 @@ in
+         "diskSize"
+       ];
+     })
 +    (lib.mkRenamedOptionModuleWith {
 +      sinceRelease = 2505;
 +      from = [
-+        "isoImage"
-+        "isoBaseName"
++        "amazonImage"
++        "name"
 +      ];
 +      to = [
 +        "image"
 +        "baseName"
 +      ];
 +    })
-+    (lib.mkRenamedOptionModuleWith {
-+      sinceRelease = 2505;
-+      from = [
-+        "isoImage"
-+        "isoName"
-+      ];
-+      to = [
-+        "image"
-+        "fileName"
-+      ];
-+    })
-+    ../../image/file-options.nix
-+  ];
+   ];
  
--    isoImage.isoBaseName = lib.mkOption {
--      default = config.system.nixos.distroId;
--      type = lib.types.str;
--      description = ''
--        Prefix of the name of the generated ISO image file.
--      '';
+   # Amazon recommends setting this to the highest possible value for a good EBS
+@@ -44,12 +56,6 @@ in
+     [ "nvme_core.io_timeout=${timeout}" ];
+ 
+   options.amazonImage = {
+-    name = mkOption {
+-      type = types.str;
+-      description = "The name of the generated derivation";
+-      default = "nixos-amazon-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}";
 -    };
-+  options = {
+-
+     contents = mkOption {
+       example = literalExpression ''
+         [ { source = pkgs.memtest86 + "/memtest.bin";
+@@ -80,6 +86,10 @@ in
+   config.virtualisation.diskSize = lib.mkOverride 1490 (3 * 1024);
+   config.virtualisation.diskSizeAutoSupported = !config.ec2.zfs.enable;
  
-     isoImage.compressImage = lib.mkOption {
-       default = false;
-@@ -858,8 +868,12 @@ in
-     boot.loader.timeout = 10;
++  config.system.nixos.tags = [ "amazon" ];
++  config.system.build.image = config.system.build.amazonImage;
++  config.image.extension = cfg.format;
++
+   config.system.build.amazonImage =
+     let
+       configFile = pkgs.writeText "configuration.nix" ''
+@@ -102,7 +112,8 @@ in
+           configFile
+           pkgs
+           ;
+-        inherit (cfg) contents format name;
++        inherit (cfg) contents format;
++        name = config.image.baseName;
  
-     # Create the ISO image.
-+    image.extension = if config.isoImage.compressImage then "iso.zst" else "iso";
-+    image.filePath = "iso/${config.image.fileName}";
-+    system.build.image = config.system.build.isoImage;
-     system.build.isoImage = pkgs.callPackage ../../../lib/make-iso9660-image.nix ({
--      inherit (config.isoImage) isoName compressImage volumeID contents;
-+      inherit (config.isoImage) compressImage volumeID contents;
-+      isoName = "${config.image.baseName}.iso";
-       bootable = config.isoImage.makeBiosBootable;
-       bootImage = "/isolinux/isolinux.bin";
-       syslinux = if config.isoImage.makeBiosBootable then pkgs.syslinux else null;
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 7845ff5d180e..69abef4b982d 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -62,7 +62,7 @@ let
-     hydraJob ((import lib/eval-config.nix {
-       inherit system;
-       modules = makeModules module {
--        isoImage.isoBaseName = "nixos-${type}";
-+        image.baseName = "nixos-${type}";
-       };
-     }).config.system.build.isoImage);
+         includeChannel = true;
  
-diff --git a/pkgs/desktops/gnome/installer.nix b/pkgs/desktops/gnome/installer.nix
-index 4999e1f3343c..f3399a6e7819 100644
---- a/pkgs/desktops/gnome/installer.nix
-+++ b/pkgs/desktops/gnome/installer.nix
-@@ -7,7 +7,7 @@ let
+@@ -118,7 +129,7 @@ in
  
-   config = (import ../../../../nixos/lib/eval-config.nix {
-     inherit system;
--    modules = [ module { isoImage.isoBaseName = isoBaseName; } ] ++ extraModules;
-+    modules = [ module { image.baseName = isoBaseName; } ] ++ extraModules;
+         postVM = ''
+            extension=''${rootDiskImage##*.}
+-           friendlyName=$out/${cfg.name}
++           friendlyName=$out/${config.image.baseName}
+            rootDisk="$friendlyName.root.$extension"
+            bootDisk="$friendlyName.boot.$extension"
+            mv "$rootDiskImage" "$rootDisk"
+@@ -156,7 +167,9 @@ in
+           pkgs
+           ;
+ 
+-        inherit (cfg) contents format name;
++        inherit (cfg) contents format;
++        inherit (config.image) baseName;
++        name = config.image.baseName;
+ 
+         fsType = "ext4";
+         partitionTableType = if config.ec2.efi then "efi" else "legacy+gpt";
+@@ -164,11 +177,6 @@ in
+         inherit (config.virtualisation) diskSize;
+ 
+         postVM = ''
+-           extension=''${diskImage##*.}
+-           friendlyName=$out/${cfg.name}.$extension
+-           mv "$diskImage" "$friendlyName"
+-           diskImage=$friendlyName
+-
+            mkdir -p $out/nix-support
+            echo "file ${cfg.format} $diskImage" >> $out/nix-support/hydra-build-products
+ 
+diff --git a/nixos/tests/ec2.nix b/nixos/tests/ec2.nix
+index 4511a37854ea..2381d773a470 100644
+--- a/nixos/tests/ec2.nix
++++ b/nixos/tests/ec2.nix
+@@ -55,7 +55,7 @@ let
+       }
+     ];
    }).config;
+-  image = "${imageCfg.system.build.amazonImage}/${imageCfg.amazonImage.name}.qcow2";
++  image = "${imageCfg.system.build.amazonImage}/${imageCfg.image.imageFile}";
  
- in
+   sshKeys = import ./ssh-keys.nix pkgs;
+   snakeOilPrivateKey = sshKeys.snakeOilPrivateKey.text;

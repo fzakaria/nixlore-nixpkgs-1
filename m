@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byacc: 20240109 -> 20241231
-Date: Sun, 05 Jan 2025 15:10:12 +0000
-Message-ID: <370077.c2571657879@nixpkgs.nixlore.dev>
-In-Reply-To: <370077@nixpkgs.nixlore.dev>
-References: <370077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: re-implement using nsenter
+Date: Sun, 05 Jan 2025 15:18:53 +0000
+Message-ID: <370184.merged.1736090333@nixpkgs.nixlore.dev>
+In-Reply-To: <370184@nixpkgs.nixlore.dev>
+References: <370184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370077#issuecomment-2571657879
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370184
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 9c9f0970ac82d33c8deaf36ffcaf87d19a3bf6ea.

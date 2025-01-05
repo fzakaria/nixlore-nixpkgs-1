@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion-app: init at 4.2.0
-Date: Sun, 05 Jan 2025 18:19:28 +0000
-Message-ID: <367650.r2530944486@nixpkgs.nixlore.dev>
-In-Reply-To: <367650@nixpkgs.nixlore.dev>
-References: <367650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: 1.38 -> 1.39
+Date: Sun, 05 Jan 2025 19:41:00 +0000
+Message-ID: <367589.r2530954648@nixpkgs.nixlore.dev>
+In-Reply-To: <367589@nixpkgs.nixlore.dev>
+References: <367589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367650#pullrequestreview-2530944486
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367589#pullrequestreview-2530954648
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

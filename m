@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/eval-config: Add warning when masking pkgs
-Date: Thu, 02 Jan 2025 16:41:30 +0000
-Message-ID: <349453.c2568059306@nixpkgs.nixlore.dev>
-In-Reply-To: <349453@nixpkgs.nixlore.dev>
-References: <349453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/eval-config: Deprecate NIXOS_EXTRA_MODULE_PATH
+Date: Sun, 05 Jan 2025 16:02:42 +0000
+Message-ID: <349549.r2530926461@nixpkgs.nixlore.dev>
+In-Reply-To: <349549@nixpkgs.nixlore.dev>
+References: <349549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349453#issuecomment-2568059306
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349549#pullrequestreview-2530926461
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Pandapip1!
+Approved.
+
+LGTM
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>

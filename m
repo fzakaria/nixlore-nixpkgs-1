@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ariadne: 0.23.0 -> 0.24
-Date: Sun, 05 Jan 2025 09:13:19 +0000
-Message-ID: <371089.patch.79e28315704a@nixpkgs.nixlore.dev>
-In-Reply-To: <371089@nixpkgs.nixlore.dev>
-References: <371089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gromit-mpx: remove pcre
+Date: Sun, 05 Jan 2025 09:21:35 +0000
+Message-ID: <371087.c2571559033@nixpkgs.nixlore.dev>
+In-Reply-To: <371087@nixpkgs.nixlore.dev>
+References: <371087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371089/commits/79e28315704abf0251a1ec6bdcdbb097bdbf692e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371087#issuecomment-2571559033
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ariadne/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ariadne/default.nix b/pkgs/development/python-modules/ariadne/default.nix
-index e03495a446dd..7ce0904f9c09 100644
---- a/pkgs/development/python-modules/ariadne/default.nix
-+++ b/pkgs/development/python-modules/ariadne/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "ariadne";
--  version = "0.23.0";
-+  version = "0.24";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "mirumee";
-     repo = "ariadne";
-     tag = version;
--    hash = "sha256-zdM6LKtrD6m3hWn90yAgsinCvaa86BaTdhgf/VzGDLA=";
-+    hash = "sha256-QLMPmep/mtw/ZDto3kK1y/9N+7aZwAke8ZHC6dzwUuM=";
-   };
- 
-   patches = [ ./remove-opentracing.patch ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371087`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gromit-mpx

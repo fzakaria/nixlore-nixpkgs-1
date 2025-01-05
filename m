@@ -1,17 +1,60 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flex-launcher: init at 2.2
-Date: Sun, 05 Jan 2025 19:33:54 +0000
-Message-ID: <371212.c2571728844@nixpkgs.nixlore.dev>
-In-Reply-To: <371212@nixpkgs.nixlore.dev>
-References: <371212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clisp: disable PIE hardening
+Date: Sun, 05 Jan 2025 19:36:07 +0000
+Message-ID: <371118.c2571729503@nixpkgs.nixlore.dev>
+In-Reply-To: <371118@nixpkgs.nixlore.dev>
+References: <371118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212#issuecomment-2571728844
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371118#issuecomment-2571729503
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the speedy review @Defelo! I've implemented the changes you've requested.
+## `nixpkgs-review` result
 
-One questions regarding the changelog: is it common to point to the releases even though there exists a dedicated `CHANGELOG.md` file? To me it seems like this would be the more obvious place to link to.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371118`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- fastcap
+- fastcap.doc
+- xyce-parallel
+- xyce-parallel.doc
+
+  :white_check_mark: 28 packages built:
+
+- advi
+- apostrophe
+- avrdude
+- avrdudess
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- clisp
+- klipper-firmware
+- klipper-flash
+- ne
+- nuweb
+- opentx
+- qmk
+- qmk.dist
+- ravedude
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- tinygo
+- xyce
+- xyce.doc
+- yosys-bluespec
+- zettlr

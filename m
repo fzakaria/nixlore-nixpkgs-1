@@ -1,42 +1,31 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] vengi-tools: update homepage
-Date: Sun, 05 Jan 2025 18:12:07 +0000
-Message-ID: <371209.patch.f2e6d6ab9cd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] iwona: update homepage
+Date: Sun, 05 Jan 2025 18:12:08 +0000
+Message-ID: <371209.patch.3e071e122ab1@nixpkgs.nixlore.dev>
 In-Reply-To: <371209@nixpkgs.nixlore.dev>
 References: <371209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209/commits/f2e6d6ab9cd59898adbdbf3e61bd4728813a6267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371209/commits/3e071e122ab13da7c3b33e949fec2288b1c35b97
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/vengi-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/iw/iwona/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
-index b4a99396fb97..47be62abfe35 100644
---- a/pkgs/applications/graphics/vengi-tools/default.nix
-+++ b/pkgs/applications/graphics/vengi-tools/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "0.0.34";
+diff --git a/pkgs/by-name/iw/iwona/package.nix b/pkgs/by-name/iw/iwona/package.nix
+index 49f6ffc13441..c6bb9fec58d7 100644
+--- a/pkgs/by-name/iw/iwona/package.nix
++++ b/pkgs/by-name/iw/iwona/package.nix
+@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation rec {
  
-   src = fetchFromGitHub {
--    owner = "mgerhardy";
-+    owner = "vengi-voxel";
-     repo = "vengi";
-     rev = "v${finalAttrs.version}";
-     hash = "sha256-a78Oiwln3vyzCyjNewbK1/05bnGcSixxzKIgz4oiDmA=";
-@@ -114,8 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
-       filemanager and a command line tool to convert between several voxel
-       formats.
-     '';
--    homepage = "https://mgerhardy.github.io/vengi/";
--    downloadPage = "https://github.com/mgerhardy/vengi/releases";
-+    homepage = "https://vengi-voxel.github.io/vengi/";
-+    downloadPage = "https://github.com/vengi-voxel/vengi/releases";
-     license = [
-       licenses.mit
-       licenses.cc-by-sa-30
+   meta = with lib; {
+     description = "Two-element sans-serif typeface, created by Małgorzata Budyta";
+-    homepage = "https://jmn.pl/en/kurier-i-iwona/";
++    homepage = "https://jmn.pl/en/kurier/";
+     # "[...] GUST Font License (GFL), which is a free license, legally
+     # equivalent to the LaTeX Project Public # License (LPPL), version 1.3c or
+     # later." - GUST website

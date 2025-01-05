@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] harsh: 0.10.6 -> 0.10.7
-Date: Sun, 05 Jan 2025 14:47:45 +0000
-Message-ID: <371146.patch.94a906aa9ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python312Packages.ipympl: 0.9.5 -> 0.9.6
+Date: Sun, 05 Jan 2025 14:47:46 +0000
+Message-ID: <371146.patch.ad14a6df0972@nixpkgs.nixlore.dev>
 In-Reply-To: <371146@nixpkgs.nixlore.dev>
 References: <371146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/94a906aa9ab60653cbb14bf170266ef1f12eaa52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146/commits/ad14a6df0972d1be11758a9253f52fd3edfc4804
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/harsh/package.nix | 4 ++--
+ pkgs/development/python-modules/ipympl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ha/harsh/package.nix b/pkgs/by-name/ha/harsh/package.nix
-index d9f1cd0d83f3..b38bfcafd9bc 100644
---- a/pkgs/by-name/ha/harsh/package.nix
-+++ b/pkgs/by-name/ha/harsh/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
+index aff2fe112b47..3315c9af98f1 100644
+--- a/pkgs/development/python-modules/ipympl/default.nix
++++ b/pkgs/development/python-modules/ipympl/default.nix
+@@ -14,14 +14,14 @@
  
- buildGoModule rec {
-   pname = "harsh";
--  version = "0.10.6";
-+  version = "0.10.7";
+ buildPythonPackage rec {
+   pname = "ipympl";
+-  version = "0.9.5";
++  version = "0.9.6";
+   format = "wheel";
  
-   src = fetchFromGitHub {
-     owner = "wakatara";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yOF+SZaUOkZnU0uYrsvClpPvKO64cFFB9qmOPoh6ZcA=";
-+    hash = "sha256-M19JX+a1dFq05UZmPJyhkhxDwNBRQTPE8mdKbCER+4M=";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version format;
+-    hash = "sha256-/xSjV/Q1UuySWC64svdrhEtGmqL6doM/FerX+lhMGfw=";
++    hash = "sha256-xK/flerCRNBnVQk0V0Bhuv0URr8xr0K26fZ1DLl/JEY=";
+     dist = "py3";
+     python = "py3";
    };
- 
-   vendorHash = "sha256-hdPkiF1HHuIl6KbilPre6tAqSnYPhYhrxBEj3Ayy2AY=";

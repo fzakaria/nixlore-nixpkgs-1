@@ -1,35 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] python312Packages.pyemd: disable failing tests
-Date: Sun, 05 Jan 2025 12:39:19 +0000
-Message-ID: <371116.patch.b37bab40e59e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] python313Packages.dctorch: refactor
+Date: Sun, 05 Jan 2025 12:39:20 +0000
+Message-ID: <371116.patch.e29f7ee71832@nixpkgs.nixlore.dev>
 In-Reply-To: <371116@nixpkgs.nixlore.dev>
 References: <371116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371116/commits/b37bab40e59ee2baa41f5d37689d4f13c2b1237d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371116/commits/e29f7ee718329a1d14e11d852daced39794b7394
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyemd/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/dctorch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyemd/default.nix b/pkgs/development/python-modules/pyemd/default.nix
-index 583f51d1d37b..4cff9a018ffc 100644
---- a/pkgs/development/python-modules/pyemd/default.nix
-+++ b/pkgs/development/python-modules/pyemd/default.nix
-@@ -40,6 +40,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/dctorch/default.nix b/pkgs/development/python-modules/dctorch/default.nix
+index 90bfbceae4c2..ac443764d29b 100644
+--- a/pkgs/development/python-modules/dctorch/default.nix
++++ b/pkgs/development/python-modules/dctorch/default.nix
+@@ -18,9 +18,9 @@ buildPythonPackage rec {
+     hash = "sha256-TmfLAkiofrQNWYBhIlY4zafbZPgFftISCGloO/rlEG4=";
+   };
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
-+  disabledTests = [
-+    # Broken with Numpy 2.x, https://github.com/wmayner/pyemd/issues/68
-+    "test_emd_samples_2"
-+    "test_emd_samples_3"
-+  ];
-+
-   meta = with lib; {
-     description = "Python wrapper for Ofir Pele and Michael Werman's implementation of the Earth Mover's Distance";
-     homepage = "https://github.com/wmayner/pyemd";
+-  propagatedBuildInputs = [
++  dependencies = [
+     numpy
+     scipy
+     torch

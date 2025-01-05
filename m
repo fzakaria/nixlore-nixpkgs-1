@@ -1,45 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: qes (source gone)
-Date: Sun, 05 Jan 2025 17:48:24 +0000
-Message-ID: <371202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging-next-24.11] Node.js backports
+Date: Sun, 05 Jan 2025 17:48:36 +0000
+Message-ID: <371149.c2571702074@nixpkgs.nixlore.dev>
+In-Reply-To: <371149@nixpkgs.nixlore.dev>
+References: <371149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371202
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371149#issuecomment-2571702074
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+If that helps, I've opened https://github.com/NixOS/nixpkgs/pull/371201
 
-1. build `qes` without FOD cache
+> (We could potentially just upgrade `libuv` next cycle on 24.11, I don’t know if it’s breaking or not?)
 
-Observe https://github.com/koekeishiya/qes is gone.
-
-## Build log
-
-N/A
-
-## Additional context
-
-No archived copy to be found.
-
-## Metadata
-
-## Notify maintainers
-
-@LnL7
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371202
+I didn't follow that closely but I don't think it created any breakage when it was updated on `master`/`staging`, so I'd expect it to not be too breaking – I tried to do that in https://github.com/NixOS/nixpkgs/pull/368368 but didn't find the time to investigate the ofborg failures

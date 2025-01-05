@@ -1,47 +1,43 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] haskell.packages.ghc9121.jailbreak-cabal: 1.4 -> 1.4.1
-Date: Sun, 05 Jan 2025 15:35:41 +0000
-Message-ID: <371158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghc9121.jailbreak-cabal: 1.4 -> 1.4.1
+Date: Sun, 05 Jan 2025 15:35:42 +0000
+Message-ID: <371158.patch.263f0a1f6557@nixpkgs.nixlore.dev>
+In-Reply-To: <371158@nixpkgs.nixlore.dev>
+References: <371158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371158/commits/263f0a1f6557b6849a4ae83e8f391efe9b289ab3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to build packages that set `jailbreak = true` with GHC 9.12. For other versions, this update doesn't change anything, so we can avoid the rebuild (making this change potentially cherry-pickable onto e.g. master or staging-next). The update will otherwise happen with a normal bump of the hackage tarball, rendering this override obsolete.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows us to build packages that set `jailbreak = true` with GHC
+9.12. For other versions, this update doesn't change anything, so we can
+avoid the rebuild (making this change potentially cherry-pickable onto
+e.g. master or staging-next). The update will otherwise happen with a
+normal bump of the hackage tarball, rendering this override obsolete.
 ---
+ .../haskell-modules/configuration-ghc-9.12.x.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371158
-base-commit: 04c8ea9682b7e42c8b9badf686c88826e2cf253e
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+index 8fea913cb2c9..582f46aa2425 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+@@ -58,6 +58,15 @@ self: super: {
+   xhtml = null;
+ 
+   # Version upgrades
++  jailbreak-cabal = overrideCabal {
++    # Manually update jailbreak-cabal to 1.4.1 (which supports Cabal >= 3.14)
++    # since Hackage bump containing it is tied up in the update to Stackage LTS 23.
++    version = "1.4.1";
++    sha256 = "0q6l608m965s6932xabm7v2kav5cxrihb5qcbrwz0c4xiwrz4l5x";
++
++    revision = null;
++    editedCabalFile = null;
++  } super.jailbreak-cabal;
+   htree = doDistribute self.htree_0_2_0_0;
+   primitive = doDistribute self.primitive_0_9_0_0;
+   splitmix = doDistribute self.splitmix_0_1_1;

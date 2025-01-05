@@ -1,15 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejabberd: unpin erlang
-Date: Sun, 05 Jan 2025 18:49:33 +0000
-Message-ID: <371148.merged.1736102973@nixpkgs.nixlore.dev>
-In-Reply-To: <371148@nixpkgs.nixlore.dev>
-References: <371148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: 0.3.6 -> 0.3.7
+Date: Sun, 05 Jan 2025 18:49:54 +0000
+Message-ID: <371150.merged.1736102994@nixpkgs.nixlore.dev>
+In-Reply-To: <371150@nixpkgs.nixlore.dev>
+References: <371150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371150
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 271da36939f6c8295ed9175b4d61ef34fc7cce49.
+Merged into master as e405ec79515252000cf827646d5de358b1aad692.

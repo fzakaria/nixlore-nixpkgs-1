@@ -1,76 +1,45 @@
-From: "neilg" <neilg@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firewalld fails to start: ImportError: cannot import name GLib, introspection typelib not found
-Date: Sun, 05 Jan 2025 13:16:12 +0000
-Message-ID: <371129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libplctag: fix build
+Date: Sun, 05 Jan 2025 13:16:29 +0000
+Message-ID: <371130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371129
-X-GitHub-Login: neilg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371130
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Firewalld fails to start: ImportError: cannot import name GLib, introspection typelib not found
+## Things done
 
-firewalld is installed on Nixos 24.11. `sudo firewalld --nofork` results in an error, and firewalld fails to start.
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Install firewalld on 24.11
-```
-    environment.systemPackages = [
-      firewalld
-    ];
-```
-2. Run firewalld from the command line: `sudo firewalld --nofork`
-3. See the error:
-```
-Traceback (most recent call last):
-  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/bin/.firewalld-wrapped", line 294, in <module>
-    main()
-  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/bin/.firewalld-wrapped", line 288, in main
-    startup(args)
-  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/bin/.firewalld-wrapped", line 238, in startup
-    from firewall.server import server
-  File "/nix/store/bmil871xjs1hkj8ayk41h3jd4mqai5r6-firewalld-2.2.3/lib/python3.12/site-packages/firewall/server/server.py", line 17, in <module>
-    from gi.repository import GLib
-  File "/nix/store/piwr3v0gpa5cyssj2m013np1w5njbcww-python3-3.12.7-env/lib/python3.12/site-packages/gi/importer.py", line 133, in create_module
-    raise ImportError('cannot import name %s, '
-ImportError: cannot import name GLib, introspection typelib not found
-```
-## Expected behavior
-Firewalld starts.
-
-## Screenshots
-n/a
-
-## Additional context
-n/a
-
-## Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.8, NixOS, 24.11 (Vicuna), 24.11.20250103.d29ab98`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/etc/nixpkgs`
-```
-## Notify maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371129
+GitHub: https://github.com/NixOS/nixpkgs/pull/371130
+base-commit: aec3457418b2176287e71b7b740996227d3979ce

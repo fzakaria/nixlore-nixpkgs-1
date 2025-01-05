@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: mention possible integration with pulseaudio
-Date: Sat, 04 Jan 2025 15:55:54 +0000
-Message-ID: <353789.c2571340709@nixpkgs.nixlore.dev>
-In-Reply-To: <353789@nixpkgs.nixlore.dev>
-References: <353789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.1.15 -> 1.3.0
+Date: Sun, 05 Jan 2025 09:37:11 +0000
+Message-ID: <353610.c2571563670@nixpkgs.nixlore.dev>
+In-Reply-To: <353610@nixpkgs.nixlore.dev>
+References: <353610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353789#issuecomment-2571340709
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353610#issuecomment-2571563670
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+In the test VM the path `/nix/store` is mounted twice. It is a rw overlay in first place and afterwards a read-only re-mounted (see option `boot.readOnlyNixStore`).
 
-https://discourse.nixos.org/t/how-can-i-disable-pipewire/58274/4
+Runc on the other hand tries to re-mount the "double" mounted `/nix/store`, which fails.
+
+I do not see a issue on runc side, so I would pass ro to the volumes as shown in my last comment.

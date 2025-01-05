@@ -1,27 +1,19 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vimPlugins.nvim-java: init at 2024-12-24
-Date: Sun, 05 Jan 2025 04:07:42 +0000
-Message-ID: <370865.rc1903192571@nixpkgs.nixlore.dev>
-In-Reply-To: <370865.patch.7e1e0345a393@nixpkgs.nixlore.dev>
-References: <370865@nixpkgs.nixlore.dev> <370865.patch.7e1e0345a393@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 04:07:55 +0000
+Message-ID: <370865.r2530822279@nixpkgs.nixlore.dev>
+In-Reply-To: <370865@nixpkgs.nixlore.dev>
+References: <370865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370865#discussion_r1903192571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370865#pullrequestreview-2530822279
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -2129,6 +2129,40 @@ in
-> [...]
-> +  nvim-java-dap = super.nvim-java-dap.overrideAttrs {
-> +    dependencies = [ self.nvim-java-core ];
-> +  };
-> +
-> +  nvim-java-refactor = super.nvim-java-refactor.overrideAttrs {
-> +    dependencies = [ self.nvim-java-core ];
-> +    nvimSkipModule = [
-> +      # Requires some mysterious `java.utils.ui` module
+Approved.
 
-Hmm interesting.. can't find anything easily on it.
+LGTM overall, thanks for adding the dependencies
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

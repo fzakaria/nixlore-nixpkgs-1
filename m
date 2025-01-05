@@ -1,28 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtommath: fix cross build
-Date: Sun, 05 Jan 2025 21:12:40 +0000
-Message-ID: <370328.rc1903340724@nixpkgs.nixlore.dev>
-In-Reply-To: <370328.rc1903247824@nixpkgs.nixlore.dev>
-References: <370328@nixpkgs.nixlore.dev> <370328.rc1903247824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf: fix protoc used when cross-compiling
+Date: Sun, 05 Jan 2025 21:23:24 +0000
+Message-ID: <370155.rc1903342069@nixpkgs.nixlore.dev>
+In-Reply-To: <370155.patch.a9d5785365b8@nixpkgs.nixlore.dev>
+References: <370155@nixpkgs.nixlore.dev> <370155.patch.a9d5785365b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370328#discussion_r1903340724
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370155#discussion_r1903342069
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libtommath/package.nix b/pkgs/by-name/li/libtommath/package.nix
-> @@ -14,21 +14,24 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+> @@ -36,10 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      CC=${stdenv.cc.targetPrefix}cc \
->        INSTALL_GROUP=$(id -g) \
->        INSTALL_USER=$(id -u))
->    '';
->  
->    makefile = "makefile.shared";
->  
-> +  env.CC = "${stdenv.cc.targetPrefix}cc";
+> -  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -    substituteInPlace src/google/protobuf/testing/googletest.cc \
+> -      --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
+> -  '';
+> +  postPatch =
+> +    lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      substituteInPlace src/google/protobuf/testing/googletest.cc \
+> +        --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
 
-I am building on x64 Linux for aarch64 Linux. I think setting env.CC had no effect on libtool, but I will check again.
-For my original patch I didn't check clangStdenv.
+```suggestion
+        --replace-fail 'tmpnam(b)' '"'$TMPDIR'/foo"'
+```
+Maybe ?

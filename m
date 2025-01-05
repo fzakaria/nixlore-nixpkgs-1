@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] various: fix cross / strictDeps build
-Date: Sun, 05 Jan 2025 19:57:44 +0000
-Message-ID: <370256.r2530956556@nixpkgs.nixlore.dev>
-In-Reply-To: <370256@nixpkgs.nixlore.dev>
-References: <370256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: fix missing strptime build error
+Date: Sun, 05 Jan 2025 20:21:41 +0000
+Message-ID: <370448.r2530959212@nixpkgs.nixlore.dev>
+In-Reply-To: <370448@nixpkgs.nixlore.dev>
+References: <370448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256#pullrequestreview-2530956556
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370448#pullrequestreview-2530959212
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Commit message of 77fb8f4a0b8920ef2843bd90cb899639ab331f62 is now inaccurate but not a blocker.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+Reviewed-by: andir <andir@users.noreply.github.com>

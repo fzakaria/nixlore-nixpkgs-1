@@ -1,21 +1,21 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] davinci-resolve and davinci-resolve-studio: fix panel support and add missing applications
-Date: Sun, 05 Jan 2025 14:37:52 +0000
-Message-ID: <370719.r2530911005@nixpkgs.nixlore.dev>
-In-Reply-To: <370719@nixpkgs.nixlore.dev>
-References: <370719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: fix cross compiling
+Date: Sun, 05 Jan 2025 14:47:48 +0000
+Message-ID: <370992.c2571651072@nixpkgs.nixlore.dev>
+In-Reply-To: <370992@nixpkgs.nixlore.dev>
+References: <370992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370719#pullrequestreview-2530911005
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370992#issuecomment-2571651072
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> There were issues with darwin compilation related to `fmt`: #367960 (maybe make it darwin only?)
 
-Thanks for your contribution. Please read the [contributing guide](https://github.com/NixOS/nixpkgs/blob/d86ae899d2909c0899e4d3b29d90d5309771e77c/CONTRIBUTING.md), in particular the section on commit conventions. The commits here need to be renamed to match convention, as well as be atomic and semantic. The PR is a bit difficult to review as-is, as there are a lot of redundant commits, and not all commits are explained by their commit message, so it’s challenging to understand why some things are being changed.
+Isn't Darwin only, I had libfmt errors as well.
 
-I added some inline comments but stopped quickly as it was, as above, challenging to follow along.
+> this doesn't seem to work for me. it breaks clang and it doesn't seem do what it set out to do, which is build for riscv64. it just uses the build system compiler to build the package and produce binaries for the build system, it seems.
 
-TL;DR: Please reorganize so commits are smaller, discrete changes that are independently useful, rather than having commits make many unrelated changes. Also avoid having commits that only fix issues with earlier ones—instead amend-in the changes. There’s a lot of detail in the PR description—instead much of that should be in the discrete commit messages so it’s easy to follow and link the why to the what.
+Will investigate further, we might need to do a more advanced substitution. I wasn't aware that it wasn't producing riscv64 binaries. Just looked like it was succeeding.

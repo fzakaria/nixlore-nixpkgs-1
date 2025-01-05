@@ -1,31 +1,24 @@
-From: "Emily" <vcs@emily.moe>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qt6.qtquick3dphysics: remove obsolete aligned allocation workaround
-Date: Sun, 05 Jan 2025 03:48:36 +0000
-Message-ID: <371054.patch.1114f4f7d6aa@nixpkgs.nixlore.dev>
-In-Reply-To: <371054@nixpkgs.nixlore.dev>
-References: <371054@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fetch-nupkg SkiaSharp.NativeAssets.Linux 3.0.0-preview.4.1
+Date: Sun, 05 Jan 2025 03:53:06 +0000
+Message-ID: <370827.c2571490787@nixpkgs.nixlore.dev>
+In-Reply-To: <370827@nixpkgs.nixlore.dev>
+References: <370827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371054/commits/1114f4f7d6aa523158a9253c9a6adde3268e38f1
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370827#issuecomment-2571490787
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> Wouldn't this just break at runtime?
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix b/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix
-index 6c74677b337c..b49c286f9df0 100644
---- a/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix
-@@ -12,8 +12,5 @@ qtModule {
-     qtbase
-     qtquick3d
-   ];
--  env.NIX_CFLAGS_COMPILE = lib.optionalString (
--    stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
--  ) "-faligned-allocation";
-   meta.mainProgram = "cooker";
- }
+Doesn't seem to in my testing.
+ 
+> Why is this thing even using musl libc? Shouldn't there be variant for glibc?
+
+Probably because the current override for SkiaSharp removes the `linux-x64` runtime directory that *could* have the glibc version, however I'm not sure.
+
+Update:
+It seems like there's multiple `libSkiaSharp.so` files [in the package](https://nuget.info/packages/SkiaSharp.NativeAssets.Linux/3.0.0-preview.4.1), the ones outside of `runtimes/` are all linked to musl libc, the others seem to be linked to normal gcc.

@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] addwater: 1.1.6 -> 1.2.2
-Date: Sun, 05 Jan 2025 05:03:22 +0000
-Message-ID: <370846.merged.1736053402@nixpkgs.nixlore.dev>
-In-Reply-To: <370846@nixpkgs.nixlore.dev>
-References: <370846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
+Date: Sun, 05 Jan 2025 05:04:03 +0000
+Message-ID: <370838.rc1903197329@nixpkgs.nixlore.dev>
+In-Reply-To: <370838.patch.c9e86768c1ea@nixpkgs.nixlore.dev>
+References: <370838@nixpkgs.nixlore.dev> <370838.patch.c9e86768c1ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370846
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370838#discussion_r1903197329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a4f84cc7fcd0a620b43e236b3ad6b8fd035a88e.
+> diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
+> @@ -189,8 +154,9 @@ rustPlatform.buildRustPackage rec {
+>      license = licenses.mit;
+>      mainProgram = "wezterm";
+>      maintainers = with maintainers; [
+> -      SuperSandro2000
+>        mimame
+> +      SuperSandro2000
+
+Why was the ordering changed here? mimame was added IIRC to support with Darwin because I don't own any supported hardware.

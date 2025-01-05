@@ -1,47 +1,55 @@
-From: "d4rk" <d4rk@users.noreply.github.com>
+From: "d4rk" <d4rk@blackvoltage.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulkan-hdr-layer-kwin6: 0-unstable-2024-10-19 -> 0-unstable-2024-12-27
-Date: Sun, 05 Jan 2025 16:33:34 +0000
-Message-ID: <371178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulkan-hdr-layer-kwin6: 0-unstable-2024-10-19 -> 0-unstable-2024-12-27
+Date: Sun, 05 Jan 2025 16:33:35 +0000
+Message-ID: <371178.patch.4a70752e53d6@nixpkgs.nixlore.dev>
+In-Reply-To: <371178@nixpkgs.nixlore.dev>
+References: <371178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371178/commits/4a70752e53d6f9ff3d4a3c952969290186696909
 X-GitHub-Login: d4rk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `VK_HDR_Layer` to HEAD.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vu/vulkan-hdr-layer-kwin6/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371178
-base-commit: 24a8c64c2b167c40116fc7b98192710d5ccd2c2d
+diff --git a/pkgs/by-name/vu/vulkan-hdr-layer-kwin6/package.nix b/pkgs/by-name/vu/vulkan-hdr-layer-kwin6/package.nix
+index d698760dbf22..387b8d43d221 100644
+--- a/pkgs/by-name/vu/vulkan-hdr-layer-kwin6/package.nix
++++ b/pkgs/by-name/vu/vulkan-hdr-layer-kwin6/package.nix
+@@ -7,6 +7,7 @@
+   meson,
+   ninja,
+   pkg-config,
++  unstableGitUpdater,
+   vulkan-headers,
+   vulkan-loader,
+   wayland-scanner,
+@@ -15,7 +16,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vulkan-hdr-layer-kwin6";
+-  version = "0-unstable-2024-10-19";
++  version = "0-unstable-2024-12-27";
+ 
+   depsBuildBuild = [ pkg-config ];
+ 
+@@ -39,11 +40,13 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Zamundaaa";
+     repo = "VK_hdr_layer";
+-    rev = "e173f2617262664901039e3c821929afce05d2c1";
+-    hash = "sha256-hBxRwbn29zFeHcRpfMF6I4piSASpN2AvZY0ci5Utj4U=";
++    rev = "1534ef826bfecf525a6c3154f2e3b52d640a79cf";
++    hash = "sha256-LaI7axY+O6MQ/7xdGlTO3ljydFAvqqdZpUI7A+B2Ilo=";
+     fetchSubmodules = true;
+   };
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = {
+     description = "Vulkan Wayland HDR WSI Layer (Xaver Hugl's fork for KWin 6)";
+     homepage = "https://github.com/Zamundaaa/VK_hdr_layer";

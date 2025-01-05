@@ -1,19 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: improve language coverage of passthru.tests for dotnet sdks
-Date: Sun, 05 Jan 2025 04:13:25 +0000
-Message-ID: <370789.r2530822573@nixpkgs.nixlore.dev>
-In-Reply-To: <370789@nixpkgs.nixlore.dev>
-References: <370789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: 1.20.0 -> 1.20.1
+Date: Sun, 05 Jan 2025 04:17:09 +0000
+Message-ID: <370605.merged.1736050629@nixpkgs.nixlore.dev>
+In-Reply-To: <370605@nixpkgs.nixlore.dev>
+References: <370605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370789#pullrequestreview-2530822573
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370605
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-All tests pass now, thanks for this work on extra testing!
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Merged into master as ae41a828e2e613877afe99b5ee9c8925276a7f26.

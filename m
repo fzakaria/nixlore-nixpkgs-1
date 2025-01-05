@@ -1,17 +1,22 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot3: fix PIE hardening
-Date: Sun, 05 Jan 2025 17:54:04 +0000
-Message-ID: <370627.c2571703415@nixpkgs.nixlore.dev>
-In-Reply-To: <370627@nixpkgs.nixlore.dev>
-References: <370627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: drop `darwinMinVersionHook` for macOS < 11
+Date: Sun, 05 Jan 2025 17:54:41 +0000
+Message-ID: <370693.c2571703564@nixpkgs.nixlore.dev>
+In-Reply-To: <370693@nixpkgs.nixlore.dev>
+References: <370693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370627#issuecomment-2571703415
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370693#issuecomment-2571703564
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing github check was it trying to tag owners for review:
+> I’m not sure why you ran `nixpkgs-review` on this PR twice when I already commented here that I’ve been trying to `nixpkgs-review` these PRs myself so I can check for regressions and look at the logs to fix any that arise but it’s been impossible to get any builds through on the community builder because the CPUs have been overloaded by builds you’re running for days.
+> 
+> Please don’t use the community builders as a replacement ofborg to `nixpkgs-review` PRs en masse, they really don’t have the resources for it. The parallel jobs at least really must go down for anyone else to be able to use them for anything. We just had to reboot the builder because it was almost non‐responsive and I couldn’t test #371149 to unblock a `staging-next-24.11` cycle that’s due to merge today.
+> 
+> Anyway I’ll get back to these PRs once that’s done.
 
-`[{"id":731734101,"node_id":"MDU6TGFiZWw3MzE3MzQxMDE=","url":"https://api.github.com/repos/NixOS/nixpkgs/labels/10.rebuild-linux:%2011-100","name":"10.rebuild-linux: 11-100","color":"fbca04","default":false,"description":null},{"id":737642262,"node_id":"MDU6TGFiZWw3Mzc2NDIyNjI=","url":"https://api.github.com/repos/NixOS/nixpkgs/labels/10.rebuild-darwin:%200","name":"10.rebuild-darwin: 0","color":"eeffee","default":false,"description":"This PR does not cause any packages to rebuild on Darwin"}]{"message":"Reviews may only be requested from collaborators. One or more of the users or teams you specified is not a collaborator of the NixOS/nixpkgs repository.","documentation_url":"https://docs.github.com/rest/pulls/review-requests#request-reviewers-for-a-pull-request","status":"422"}`
+You are right. Sorry... Even lowering `--max-jobs` it was not good.
+I won't do that again.

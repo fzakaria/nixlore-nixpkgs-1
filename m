@@ -1,15 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anbox: drop
-Date: Sun, 05 Jan 2025 22:19:09 +0000
-Message-ID: <370821.merged.1736115549@nixpkgs.nixlore.dev>
-In-Reply-To: <370821@nixpkgs.nixlore.dev>
-References: <370821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/strongswan: improve testing of both swanctl and base strongswan module
+Date: Sun, 05 Jan 2025 22:27:33 +0000
+Message-ID: <370840.c2571771293@nixpkgs.nixlore.dev>
+In-Reply-To: <370840@nixpkgs.nixlore.dev>
+References: <370840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370821
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370840#issuecomment-2571771293
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 310cc429402200d0f240f3f7c262f17c88f19d41.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370840`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.strongswan.strongswan-strongswan
+- nixosTests.strongswan.strongswan-swanctl

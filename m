@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ntc-templates: 6.0.0 -> 7.5.0
-Date: Thu, 02 Jan 2025 17:54:04 +0000
-Message-ID: <342956.merged.1735840444@nixpkgs.nixlore.dev>
-In-Reply-To: <342956@nixpkgs.nixlore.dev>
-References: <342956@nixpkgs.nixlore.dev>
+Subject: Re: Package: go-neb: it's been discontinued
+Date: Sun, 05 Jan 2025 02:20:45 +0000
+Message-ID: <342663.c2571474309@nixpkgs.nixlore.dev>
+In-Reply-To: <342663@nixpkgs.nixlore.dev>
+References: <342663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342956
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342663#issuecomment-2571474309
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4d74e69dd18c41313e662305aeb2627a072be8b.
+Just noticed that matrix-hookshot utiziles the [Matrix Application Services](https://element-hq.github.io/synapse/latest/application_services.html).
+And that is something which you apparently have to configure in your homeserver config. So to run such a hookshot bot you basically need a matrix homeserver under your administrative control and can't just use some random matrix User account on some third party homeserver. Might make sense from a feature perspective. But that's quite a barrier. :/

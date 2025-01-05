@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.service-identity: 24.1.0 -> 24.2.0
-Date: Sun, 05 Jan 2025 11:14:56 +0000
-Message-ID: <370959.r2530874036@nixpkgs.nixlore.dev>
-In-Reply-To: <370959@nixpkgs.nixlore.dev>
-References: <370959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 0.10.0 -> 1.0.0
+Date: Sun, 05 Jan 2025 11:53:54 +0000
+Message-ID: <370807.r2530880661@nixpkgs.nixlore.dev>
+In-Reply-To: <370807@nixpkgs.nixlore.dev>
+References: <370807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370959#pullrequestreview-2530874036
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370807#pullrequestreview-2530880661
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+Compiled and tested on NixOS, LGMT!
+
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>

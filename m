@@ -1,30 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] smap: init at 0.1.12
-Date: Sun, 05 Jan 2025 15:39:01 +0000
-Message-ID: <371146.rc1903294871@nixpkgs.nixlore.dev>
-In-Reply-To: <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
-References: <371146@nixpkgs.nixlore.dev> <371146.patch.dfd39d53fd26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipympl: 0.9.5 -> 0.9.6
+Date: Sun, 05 Jan 2025 15:39:04 +0000
+Message-ID: <371105.merged.1736091544@nixpkgs.nixlore.dev>
+In-Reply-To: <371105@nixpkgs.nixlore.dev>
+References: <371105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146#discussion_r1903294871
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371105
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smap/package.nix b/pkgs/by-name/sm/smap/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  meta = {
-> +    description = "A drop-in replacement for Nmap powered by shodan.io";
-> +    homepage = "https://github.com/s0md3v/Smap";
-
-```suggestion
-    homepage = "https://github.com/s0md3v/Smap";
-    changelog = "https://github.com/s0md3v/Smap/releases/tag/${version}";
-```
+Merged into master as cc1d0e5c9c32eb483e7c1fa47993a1ae1a222569.

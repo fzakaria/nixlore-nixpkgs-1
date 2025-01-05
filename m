@@ -1,19 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-ga: fix missing 'passwd' executable
-Date: Sun, 05 Jan 2025 06:18:27 +0000
-Message-ID: <370546.r2530831533@nixpkgs.nixlore.dev>
-In-Reply-To: <370546@nixpkgs.nixlore.dev>
-References: <370546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add openssl as explicit buildInput
+Date: Sun, 05 Jan 2025 07:44:34 +0000
+Message-ID: <370076.r2530840536@nixpkgs.nixlore.dev>
+In-Reply-To: <370076@nixpkgs.nixlore.dev>
+References: <370076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370546#pullrequestreview-2530831533
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370076#pullrequestreview-2530840536
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Oh. Indeed, that was my bad. I seemed to be checking an older revision.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

@@ -1,29 +1,31 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.taichi: init at 1.7.3
-Date: Sun, 05 Jan 2025 02:34:11 +0000
-Message-ID: <370780.c2571476740@nixpkgs.nixlore.dev>
-In-Reply-To: <370780@nixpkgs.nixlore.dev>
-References: <370780@nixpkgs.nixlore.dev>
+Subject: Package request: AirDC++
+Date: Sun, 05 Jan 2025 02:38:10 +0000
+Message-ID: <371043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370780#issuecomment-2571476740
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371043
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+AirDC++ Web Client is a locally installed application, which is designed for flexible sharing of files or directories within groups of people in a local network or over internet. 
 
-Command: `nixpkgs-review pr 370780`
+## Metadata
+
+* homepage URL: https://airdcpp.net/
+* source URL: https://github.com/airdcpp-web/airdcpp-webui - https://github.com/airdcpp-web/airdcpp-webclient
+* license: MIT
+* platforms: Linux, Windows
+* prebuilt binaries available at https://web-builds.airdcpp.net/stable/
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.taichi
-- python312Packages.taichi.dist
-- python313Packages.taichi
-- python313Packages.taichi.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/371043

@@ -1,31 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] STC: init at 4.2
-Date: Sat, 04 Jan 2025 17:24:20 +0000
-Message-ID: <323686.rc1903128887@nixpkgs.nixlore.dev>
-In-Reply-To: <323686.patch.b741cbd05bb9@nixpkgs.nixlore.dev>
-References: <323686@nixpkgs.nixlore.dev> <323686.patch.b741cbd05bb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: warn if clang's `--target` option is used on a wrapped compiler
+Date: Sun, 05 Jan 2025 21:50:42 +0000
+Message-ID: <323869.r2530970173@nixpkgs.nixlore.dev>
+In-Reply-To: <323869@nixpkgs.nixlore.dev>
+References: <323869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323686#discussion_r1903128887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323869#pullrequestreview-2530970173
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/STC/package.nix b/pkgs/by-name/st/STC/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "stc";
-> +  version = "4.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "stclib";
-> +    repo = "STC";
-> +    rev = "refs/tags/v${finalAttrs.version}";
+Approved.
 
-New style:
+This caused a bunch of Rust‐related headaches recently and I believe it’s still broken there, so yeah I approve of this as a general warning. Even if we want this to work properly, it currently doesn’t.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

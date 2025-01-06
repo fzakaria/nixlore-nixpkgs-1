@@ -1,45 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aionut: migrate to pytest-cov-stub
-Date: Mon, 06 Jan 2025 17:20:03 +0000
-Message-ID: <371504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aionut: migrate to pytest-cov-stub
+Date: Mon, 06 Jan 2025 17:20:04 +0000
+Message-ID: <371504.patch.7b4b6d998341@nixpkgs.nixlore.dev>
+In-Reply-To: <371504@nixpkgs.nixlore.dev>
+References: <371504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371504/commits/7b4b6d99834129b9d952c5878540c38a6ed75c59
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/aionut/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371504
-base-commit: 55c0a30825a1ddeb1beb61b110459eac043df3d6
+diff --git a/pkgs/development/python-modules/aionut/default.nix b/pkgs/development/python-modules/aionut/default.nix
+index 42eccd0b8181..d20e73abf85d 100644
+--- a/pkgs/development/python-modules/aionut/default.nix
++++ b/pkgs/development/python-modules/aionut/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   poetry-core,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+ }:
+@@ -22,15 +23,11 @@ buildPythonPackage rec {
+     hash = "sha256-DCWfa5YfrB7MTf78AeSHDgiZzLNXoiNLnty9a+Sr9tQ=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail " --cov=aionut --cov-report=term-missing:skip-covered" ""
+-  '';
+-
+   build-system = [ poetry-core ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 

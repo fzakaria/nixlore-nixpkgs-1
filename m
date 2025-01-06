@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_walker_0.9.0_=E2=86=92_0.11.16?=
-Date: Mon, 06 Jan 2025 10:42:57 +0000
-Message-ID: <371113.closed.1736160177@nixpkgs.nixlore.dev>
-In-Reply-To: <371113@nixpkgs.nixlore.dev>
-References: <371113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stanza: 1.9.2 -> 1.10.1
+Date: Mon, 06 Jan 2025 10:44:57 +0000
+Message-ID: <371285.c2572846140@nixpkgs.nixlore.dev>
+In-Reply-To: <371285@nixpkgs.nixlore.dev>
+References: <371285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371113
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371285#issuecomment-2572846140
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hm, it does not build anything… I'll check on that.

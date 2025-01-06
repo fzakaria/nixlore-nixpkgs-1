@@ -1,15 +1,47 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glog: 0.6.0 -> 0.7.1
-Date: Sun, 05 Jan 2025 20:13:44 +0000
-Message-ID: <364543.merged.1736108024@nixpkgs.nixlore.dev>
-In-Reply-To: <364543@nixpkgs.nixlore.dev>
-References: <364543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebeat8: init at 8.16.1
+Date: Mon, 06 Jan 2025 07:56:12 +0000
+Message-ID: <364263.c2572500321@nixpkgs.nixlore.dev>
+In-Reply-To: <364263@nixpkgs.nixlore.dev>
+References: <364263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364543
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364263#issuecomment-2572500321
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dcc38ced2588d2909dc60fb2e35c7408bee2651d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364263`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filebeat8
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filebeat8
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- filebeat8
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- filebeat8

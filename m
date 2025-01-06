@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `jemalloc` (`jemallocator`) C toolchain / compilation issues
-Date: Mon, 06 Jan 2025 09:52:30 +0000
-Message-ID: <370494.c2572754839@nixpkgs.nixlore.dev>
-In-Reply-To: <370494@nixpkgs.nixlore.dev>
-References: <370494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-01-02
+Date: Mon, 06 Jan 2025 09:56:48 +0000
+Message-ID: <370318.merged.1736157408@nixpkgs.nixlore.dev>
+In-Reply-To: <370318@nixpkgs.nixlore.dev>
+References: <370318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370494#issuecomment-2572754839
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370318
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/370498 this looks related.
+Merged into master as a1ad5919e453255ea17fb2368113fd528ee4b29f.

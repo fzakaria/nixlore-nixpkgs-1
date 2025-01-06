@@ -1,27 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zigbee2mqtt_2: init at 2.1.1
-Date: Mon, 06 Jan 2025 13:00:53 +0000
-Message-ID: <371053.rc1904124537@nixpkgs.nixlore.dev>
-In-Reply-To: <371053.rc1903517396@nixpkgs.nixlore.dev>
-References: <371053@nixpkgs.nixlore.dev> <371053.rc1903517396@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 13:04:33 +0000
+Message-ID: <371053.c2573071400@nixpkgs.nixlore.dev>
+In-Reply-To: <371053@nixpkgs.nixlore.dev>
+References: <371053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371053#discussion_r1904124537
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371053#issuecomment-2573071400
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
-> @@ -1,38 +1,60 @@
-> [...]
-> +  '';
-> +
-> +  dontNpmPrune = true;
->  
->    passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
->    passthru.updateScript = nix-update-script { };
->  
->    meta = with lib; {
+> Not quite sure yet, if we should make the jump at 2.0.0 or wait a few versions.
 
-Ok
+what do you think of proposing both until before release ? I am tempted to test this this week but even then other people might want to remain at 1.42 for a while

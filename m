@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddccontrol-db: 20240920 -> 20250106
-Date: Mon, 06 Jan 2025 15:27:28 +0000
-Message-ID: <371389.merged.1736177248@nixpkgs.nixlore.dev>
-In-Reply-To: <371389@nixpkgs.nixlore.dev>
-References: <371389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lubelogger: init
+Date: Mon, 06 Jan 2025 15:27:47 +0000
+Message-ID: <371458.c2573345286@nixpkgs.nixlore.dev>
+In-Reply-To: <371458@nixpkgs.nixlore.dev>
+References: <371458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371389
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371458#issuecomment-2573345286
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a0b2de5139abb661f009a0a98c1c7ff8b96428f.
+:+1: Only changed the maintainer because I wasn't sure you were still up for it.
+
+Unfortunately I pulled at a thread and discovered that this module is not working correctly. Configuration changes get lost when the service is restarted - it's loading `userConfig` from the ContentRoot in the /nix/store, not from `/var/lib/lubelogger`. 
+
+I've put up a PR for this issue here: https://github.com/hargata/lubelog/pull/781

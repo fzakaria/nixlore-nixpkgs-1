@@ -1,29 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chameleonultragui: init at 1.1.1
-Date: Mon, 06 Jan 2025 18:07:01 +0000
-Message-ID: <368979.rc1904473973@nixpkgs.nixlore.dev>
-In-Reply-To: <368979.rc1903122436@nixpkgs.nixlore.dev>
-References: <368979@nixpkgs.nixlore.dev> <368979.rc1903122436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfm: fix build
+Date: Mon, 06 Jan 2025 18:33:37 +0000
+Message-ID: <368590.c2573683581@nixpkgs.nixlore.dev>
+In-Reply-To: <368590@nixpkgs.nixlore.dev>
+References: <368590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368979#discussion_r1904473973
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368590#issuecomment-2573683581
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chameleonultragui/package.nix b/pkgs/by-name/ch/chameleonultragui/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  fetchFromGitHub,
-> +  gtk3,
-> +  zenity,
-> +}:
-> +
-> +flutter327.buildFlutterApplication rec {
-> +  pname = "chameleonultragui";
-> +  version = "1.1.1";
-
-Since there isn't a fixed tag, we can't really say *this* is the version's commit. How would you reference to the commit before that? Probably "1.1.1" as well.
-
-Common convention is to add the `-unstable-xx` suffix to it. This also allows the update scripts / r-ryantm to do the right thing and update this to a new revision eventually.
+We generally [prefer fetching](https://github.com/NixOS/nixpkgs/blob/c9e2c2014ce2f2c2fd12ef0b57bfd576ebcba9c1/pkgs/README.md#fetching-patches) external patches. Though, in this case, IMO, it would be cleaner to just use `env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types"` than patches from another downstream. Also there is already a single patch upstream: https://github.com/lxde/libfm/commit/fbcd183335729fa3e8dd6a837c13a23ff3271000

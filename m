@@ -1,24 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: services.speechd configuration options
-Date: Mon, 06 Jan 2025 23:21:55 +0000
-Message-ID: <371533.c2574097816@nixpkgs.nixlore.dev>
-In-Reply-To: <371533@nixpkgs.nixlore.dev>
-References: <371533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.webdavclient3: refactor
+Date: Mon, 06 Jan 2025 23:29:04 +0000
+Message-ID: <371524.c2574104646@nixpkgs.nixlore.dev>
+In-Reply-To: <371524@nixpkgs.nixlore.dev>
+References: <371524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371533#issuecomment-2574097816
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371524#issuecomment-2574104646
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the proposal. Unfortunately, I do not think it is tenable or even worthwhile to implement this at this point.
+## `nixpkgs-review` result
 
-- I am afraid we do not have the capacity to maintain all the configuration keys.
-  - For that reason, we are moving towards generic settings options as per https://github.com/NixOS/rfcs/pull/42
-    - But the speechd configuration do not map well onto Nix attribute sets
-- speechd might become obsolete with https://project-spiel.org/
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Your best bet for now is probably adding `--sysconfigdir=/etc` to `configureFlags` in `speechd`,  `sysconfigdir=${placeholder "out"}/etc` to `installFlags` and then set `environment.etc."speech-dispatcher/speechd.conf"` NixOS option to whatever config you want.
+Command: `nixpkgs-review pr 371524`
 
-If you want to get this into Nixpkgs, you will probably also want add to the `speechd.nix` NixOS module, `mkDefault` pointing the `environment.etc` to the corresponding file in the `speechd` package so that it works out of the box too. This will not be needed if `speechd` works without the config file installed to `/etc`. Alternately, you could ask upstream to make it work without a config in `/etc`.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- datalad-gooey (python312Packages.datalad-gooey)
+- datalad-gooey.dist (python312Packages.datalad-gooey.dist)
+- python312Packages.datalad-next
+- python312Packages.datalad-next.dist
+- python312Packages.webdavclient3
+- python312Packages.webdavclient3.dist
+- python313Packages.datalad-gooey
+- python313Packages.datalad-gooey.dist
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
+- python313Packages.webdavclient3
+- python313Packages.webdavclient3.dist
+- tandoor-recipes

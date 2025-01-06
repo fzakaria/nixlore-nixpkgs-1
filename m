@@ -1,23 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Jegp" <Jegp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.11] arpack: add ISO C binding and top arpack-mpi attribute
-Date: Mon, 06 Jan 2025 09:55:35 +0000
-Message-ID: <367463.c2572760071@nixpkgs.nixlore.dev>
-In-Reply-To: <367463@nixpkgs.nixlore.dev>
-References: <367463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 3.5.9 -> 3.6.6
+Date: Mon, 06 Jan 2025 11:11:46 +0000
+Message-ID: <367347.c2572891716@nixpkgs.nixlore.dev>
+In-Reply-To: <367347@nixpkgs.nixlore.dev>
+References: <367347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367463#issuecomment-2572760071
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367347#issuecomment-2572891716
+X-GitHub-Login: Jegp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > oh -- this is only the `arpack-mpi` build that breaks -- that is broken already. there just wasn't an attribute for it. that shouldn't stop this from back porting. it doesn't break anything new and it fixes bugs with `Accelerate`.
-> 
-> Ah, mh. Maybe that package should be renamed then, because I got the error as something like this:
-> 
-> ```
-> For full logs, run 'nix log /nix/store/43ardz2a2xhlz2f3zknainqvq2wx3bz2-arpack-3.9.1.drv'.
-> ```
+No worries about a late reply. This is volunteer work. I must admit the process here is confusing to me, but I am just trying to be helpful.
 
-k. will fix the linker error too and send the PR to master. [edit] tho tests seem to be failing so maybe not.
+I did test it locally. That's the version I'm running now.
+
+I believe the trailing whitespace was fixed after I addressed the comment from @felbinger

@@ -1,26 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
-Date: Mon, 06 Jan 2025 10:23:15 +0000
-Message-ID: <371337.rc1903974003@nixpkgs.nixlore.dev>
-In-Reply-To: <371337.rc1903889018@nixpkgs.nixlore.dev>
-References: <371337@nixpkgs.nixlore.dev> <371337.rc1903889018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] nixos/alsa: rebirth from the ashes
+Date: Mon, 06 Jan 2025 10:28:21 +0000
+Message-ID: <371385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1903974003
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
-> @@ -24,7 +24,10 @@
->    testBuildFailure = drv: drv.overrideAttrs (orig: {
->      builder = buildPackages.bash;
->      args = [
-> -      (replaceVars ./expect-failure.sh { coreutils = buildPackages.coreutils; })
-> +      (replaceVars ./expect-failure.sh {
-> +        coreutils = buildPackages.coreutils;
-> +        structuredAttrs = orig.__structuredAttrs or false;
-> +      })
+Bot-based backport to `release-24.11`, triggered by a label in #337345.
 
-I found the relevant impl in `setup.sh`, so I've managed to simplify this PR by adapting that: https://github.com/NixOS/nixpkgs/blob/a1ad5919e453255ea17fb2368113fd528ee4b29f/pkgs/stdenv/generic/setup.sh#L28-L57
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371385
+base-commit: 08d50bdd3757fc50f05130a85ff91a901a5e5205

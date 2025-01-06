@@ -1,30 +1,20 @@
-From: "Tristan Schrader" <t0rdos@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gauntlet: init at 12 [wip]
-Date: Mon, 06 Jan 2025 21:30:35 +0000
-Message-ID: <371558.patch.f3f43c0dfd4f@nixpkgs.nixlore.dev>
-In-Reply-To: <371558@nixpkgs.nixlore.dev>
-References: <371558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] homepage-dashboard: prefix nixpkgs-specific env var with NIXPKGS_
+Date: Mon, 06 Jan 2025 21:37:28 +0000
+Message-ID: <371559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371558/commits/f3f43c0dfd4f1e49b9e9e4a7ea21dab89cbe9494
-X-GitHub-Login: schradert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-24.11`, triggered by a label in #371244.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/ga/gauntlet/Cargo.lock       | 12938 ++++++++++++++++++++
- pkgs/by-name/ga/gauntlet/duplicates.patch |   100 +
- pkgs/by-name/ga/gauntlet/package.nix      |   137 +
- 3 files changed, 13175 insertions(+)
- create mode 100644 pkgs/by-name/ga/gauntlet/Cargo.lock
- create mode 100644 pkgs/by-name/ga/gauntlet/duplicates.patch
- create mode 100644 pkgs/by-name/ga/gauntlet/package.nix
-
-[nixlore: this patch is 329296 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/ga/gauntlet/Cargo.lock b/pkgs/by-name/ga/gauntlet/Cargo.lock
-diff --git a/pkgs/by-name/ga/gauntlet/duplicates.patch b/pkgs/by-name/ga/gauntlet/duplicates.patch
-diff --git a/pkgs/by-name/ga/gauntlet/package.nix b/pkgs/by-name/ga/gauntlet/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f3f43c0dfd4f1e49b9e9e4a7ea21dab89cbe9494.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/371559
+base-commit: 923a17ed1c99ecf3b1360c550463ee83a2c9cb87

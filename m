@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] manaplus: fix build, disable internalsdlgfx, move to by-name
-Date: Mon, 06 Jan 2025 18:25:37 +0000
-Message-ID: <366351.c2573670557@nixpkgs.nixlore.dev>
-In-Reply-To: <366351@nixpkgs.nixlore.dev>
-References: <366351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [Backport release-24.11] nextcloud: add recognize app
+Date: Mon, 06 Jan 2025 20:57:31 +0000
+Message-ID: <366241.c2573912516@nixpkgs.nixlore.dev>
+In-Reply-To: <366241@nixpkgs.nixlore.dev>
+References: <366241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366351#issuecomment-2573670557
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366241#issuecomment-2573912516
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #371516
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nextcloud-with-declarative-apps-memories-recognize-unable-to-download-models-for-recognize-app/41726/22

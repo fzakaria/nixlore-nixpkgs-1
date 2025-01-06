@@ -1,13 +1,13 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/ejabberd: support rfc42 style options
-Date: Sun, 05 Jan 2025 14:38:35 +0000
-Message-ID: <312316.rc1903283915@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 03:15:03 +0000
+Message-ID: <312316.rc1903608399@nixpkgs.nixlore.dev>
 In-Reply-To: <312316.rc1903263839@nixpkgs.nixlore.dev>
 References: <312316@nixpkgs.nixlore.dev> <312316.rc1903263839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312316#discussion_r1903283915
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312316#discussion_r1903608399
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        default = null;
 > +        description = ''
 
-Should still be possible using `include_config_file` https://docs.ejabberd.im/admin/configuration/file-format/#include-additional-files
+There are quite a few gotchas in there. I have been using Nickel for my _main_ config (for static typing since Nix is dynamic, whose static types have caught some if my configuration errors _before_ the server starts) & inside Nix overlaying just the parts that need overriding. But it looks like `include_config_file` doesn’t allow overriding… to which my setup would prefer including in the _opposite_ direction.

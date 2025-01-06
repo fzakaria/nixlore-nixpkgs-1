@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.19.0 -> 0.20.0
-Date: Mon, 06 Jan 2025 12:56:33 +0000
-Message-ID: <371431.patch.b5fe94c6c406@nixpkgs.nixlore.dev>
-In-Reply-To: <371431@nixpkgs.nixlore.dev>
-References: <371431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.subarulink: refactor
+Date: Mon, 06 Jan 2025 12:57:29 +0000
+Message-ID: <371429.c2573059560@nixpkgs.nixlore.dev>
+In-Reply-To: <371429@nixpkgs.nixlore.dev>
+References: <371429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371431/commits/b5fe94c6c4062428205c658c71fa251c50365433
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371429#issuecomment-2573059560
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clipcat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index a9960dfc02b1..f2023b27d469 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "clipcat";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "xrelkd";
-     repo = "clipcat";
-     tag = "v${version}";
--    hash = "sha256-94xw/E1Jp+bctVNzRZDdVaxxSMF/R87DNlRAzRT3Uvg=";
-+    hash = "sha256-MqA/ELIX16H7dDPZkg9OmNO/df7Bui3an1CSj5kGWwM=";
-   };
- 
--  cargoHash = "sha256-qDcUEJSBd8c/ept/Y+GQCrp5b7xkSdX6ktdO9/c3k8o=";
-+  cargoHash = "sha256-3KcXa4c4X9L9AeK64vD0DJY/kMS4qzWN+s6YEOF1xrQ=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Cocoa
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371429`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.subaru
+- python312Packages.subarulink
+- python312Packages.subarulink.dist
+- python313Packages.subarulink
+- python313Packages.subarulink.dist

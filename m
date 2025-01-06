@@ -1,15 +1,36 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 12.5.0 -> 13.6.0
-Date: Sun, 05 Jan 2025 11:31:03 +0000
-Message-ID: <365056.c2571593172@nixpkgs.nixlore.dev>
-In-Reply-To: <365056@nixpkgs.nixlore.dev>
-References: <365056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frr: 10.1 -> 10.2.1, libyang: 2.1.148 -> 3.4.2
+Date: Mon, 06 Jan 2025 09:36:47 +0000
+Message-ID: <365164.c2572728393@nixpkgs.nixlore.dev>
+In-Reply-To: <365164@nixpkgs.nixlore.dev>
+References: <365164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365056#issuecomment-2571593172
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365164#issuecomment-2572728393
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther keep in mind frida-tools is broken, and this just updated it to a newer broken version :D If you have the time, it would be appreciated if you could look at #362462 , and merge that. :)
+The frr test is no longer working. After you fixed it with something like:
+
+```diff
+diff --git a/nixos/tests/frr.nix b/nixos/tests/frr.nix
+index f4cd68c9d315..21e61bd768aa 100644
+--- a/nixos/tests/frr.nix
++++ b/nixos/tests/frr.nix
+@@ -12,6 +12,10 @@ import ./make-test-python.nix (
+     ifAddr = node: iface: (pkgs.lib.head node.networking.interfaces.${iface}.ipv4.addresses).address;
+ 
+     ospfConf1 = ''
++      interface eth2
++        ip ospf hello-interval 1
++        ip ospf dead-interval 5
++      !
+       router ospf
+         network 192.168.0.0/16 area 0
+     '';
+
+```
+
+LGTM.

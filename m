@@ -1,17 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dbeaver-bin: 24.3.0 -> 24.3.2
-Date: Mon, 06 Jan 2025 14:07:19 +0000
-Message-ID: <370248.r2532214311@nixpkgs.nixlore.dev>
-In-Reply-To: <370248@nixpkgs.nixlore.dev>
-References: <370248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.libtmux: 0.39.0 -> 0.40.1
+Date: Mon, 06 Jan 2025 14:11:36 +0000
+Message-ID: <370413.closed.1736172696@nixpkgs.nixlore.dev>
+In-Reply-To: <370413@nixpkgs.nixlore.dev>
+References: <370413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370248#pullrequestreview-2532214311
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+Closed without merging.

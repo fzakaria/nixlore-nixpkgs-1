@@ -1,19 +1,26 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapraid: run tests on `x86_64-darwin`
-Date: Mon, 06 Jan 2025 13:33:56 +0000
-Message-ID: <371331.r2532152034@nixpkgs.nixlore.dev>
-In-Reply-To: <371331@nixpkgs.nixlore.dev>
-References: <371331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport relase-24.11] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
+Date: Mon, 06 Jan 2025 13:34:29 +0000
+Message-ID: <371391.c2573123279@nixpkgs.nixlore.dev>
+In-Reply-To: <371391@nixpkgs.nixlore.dev>
+References: <371391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371331#pullrequestreview-2532152034
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371391#issuecomment-2573123279
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-tests built
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+Command: `nixpkgs-review pr 371391`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm

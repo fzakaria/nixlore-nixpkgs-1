@@ -1,45 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernelshark: 2.3.1 -> 2.3.2
-Date: Mon, 06 Jan 2025 12:40:48 +0000
-Message-ID: <371427.patch.434892f80704@nixpkgs.nixlore.dev>
-In-Reply-To: <371427@nixpkgs.nixlore.dev>
-References: <371427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] descent3-unwrapped: 1.5.0-beta-unstable-2024-12-20 -> 1.5.0-beta-unstable-2025-01-01
+Date: Mon, 06 Jan 2025 12:40:56 +0000
+Message-ID: <371386.r2532061516@nixpkgs.nixlore.dev>
+In-Reply-To: <371386@nixpkgs.nixlore.dev>
+References: <371386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371427/commits/434892f80704d4891866eb09daaa2d630050967e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371386#pullrequestreview-2532061516
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/trace-cmd/kernelshark.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-index f9e00616f0b1..0f2c1f462051 100644
---- a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-+++ b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-@@ -22,20 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kernelshark";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/snapshot/kernelshark-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-KV8ahV2koX7OL1C42H5If14e7m54jv0DlZ1dNsVRUWE=";
-+    hash = "sha256-+Vi1Tj42bAxJKgGqVXbCYywqQAdz5y+Zv2hQH8iaJkM=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/patch/?id=9e33324644fff49b7aa15d34f836e72af8b32c78";
--      hash = "sha256-2XtEQ4WscLlUiEQYG2HiHuysMzVzlG05PVreLRVM8Lc=";
--    })
--  ];
--
-   outputs = [ "out" ];
- 
-   nativeBuildInputs = [
+Things checked:
+
+- I was able to start a single player game on the Training Mission.
+- I was able to beat Descent 3: Retribution level 4 in single player.
+- I was able to beat Descent 3: Mercenary level 3 in single player.
+- I was able to start a single player game on the Tri-pod mission.
+- I was able to host a dedicated anarchy server with the B-side Levels mission, and I was able to connect to that server with a single client.
+
+Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>

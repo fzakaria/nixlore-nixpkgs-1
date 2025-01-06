@@ -1,29 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
-Date: Mon, 06 Jan 2025 00:37:56 +0000
-Message-ID: <371260.rc1903383981@nixpkgs.nixlore.dev>
-In-Reply-To: <371260.patch.aaa1625d3ce3@nixpkgs.nixlore.dev>
-References: <371260@nixpkgs.nixlore.dev> <371260.patch.aaa1625d3ce3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: add passthru.updateScript
+Date: Mon, 06 Jan 2025 00:38:23 +0000
+Message-ID: <371304.c2571820605@nixpkgs.nixlore.dev>
+In-Reply-To: <371304@nixpkgs.nixlore.dev>
+References: <371304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#discussion_r1903383981
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371304#issuecomment-2571820605
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -5,68 +5,114 @@
-> [...]
-> +      update-source-version code-cursor "$version"
-> +    else
-> +      echo "code-cursor is already up to date at version $version"
->      fi
->    '';
-> 
-> -  meta = {
-> +  meta = with lib; {
+## `nixpkgs-review` result
 
-`with lib` is deprecated, please remove and refer to lib inline (as per the original file).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Background: https://discourse.nixos.org/t/why-are-there-so-many-ways-to-reference-lib-and-do-they-matter/2920
+Command: `nixpkgs-review pr 371304`

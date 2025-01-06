@@ -1,18 +1,15 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
-Date: Mon, 06 Jan 2025 02:06:30 +0000
-Message-ID: <371260.c2572031154@nixpkgs.nixlore.dev>
-In-Reply-To: <371260@nixpkgs.nixlore.dev>
-References: <371260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_9: 9.15.2 -> 9.15.3
+Date: Mon, 06 Jan 2025 02:07:07 +0000
+Message-ID: <371303.c2572032906@nixpkgs.nixlore.dev>
+In-Reply-To: <371303@nixpkgs.nixlore.dev>
+References: <371303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#issuecomment-2572031154
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371303#issuecomment-2572032906
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. can you tell me what `nixfmt --version` returns
-
-nixfmt --version
-nixfmt nixpkgs-unstable-2024-12-04
+I added it to my nixpkgs-review queue to run overnight

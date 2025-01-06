@@ -1,19 +1,25 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.plugins: extend update script for source builds
-Date: Sun, 05 Jan 2025 20:27:21 +0000
-Message-ID: <366290.c2571741867@nixpkgs.nixlore.dev>
-In-Reply-To: <366290@nixpkgs.nixlore.dev>
-References: <366290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stop-words: init at 2018.7.23
+Date: Mon, 06 Jan 2025 07:38:37 +0000
+Message-ID: <366134.rc1903780487@nixpkgs.nixlore.dev>
+In-Reply-To: <366134.patch.beb04c41e11a@nixpkgs.nixlore.dev>
+References: <366134@nixpkgs.nixlore.dev> <366134.patch.beb04c41e11a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366290#issuecomment-2571741867
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366134#discussion_r1903780487
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @theCapypara @leona-ya any chance to move this forward? I currently can't update my system because the idea package is broken on unstable and 24.11.
+> diff --git a/pkgs/development/python-modules/stop-words/default.nix b/pkgs/development/python-modules/stop-words/default.nix
+> @@ -0,0 +1,26 @@
+> +{
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchPypi,
+> +
 
-Did you try updating to the `-bin` package? It seems that this worked for me.
-
-https://github.com/NixOS/nixpkgs/issues/366062#issuecomment-2551016008
+```suggestion
+  setuptools,
+```

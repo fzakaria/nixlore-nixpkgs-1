@@ -1,13 +1,13 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/ejabberd: support rfc42 style options
-Date: Mon, 06 Jan 2025 05:04:45 +0000
-Message-ID: <312316.rc1903655699@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 08:31:01 +0000
+Message-ID: <312316.rc1903830748@nixpkgs.nixlore.dev>
 In-Reply-To: <312316.rc1903263839@nixpkgs.nixlore.dev>
 References: <312316@nixpkgs.nixlore.dev> <312316.rc1903263839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312316#discussion_r1903655699
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312316#discussion_r1903830748
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -        default = null;
 > +        description = ''
 
-Tho it looks like the new [macros](https://www.process-one.net/blog/ejabberd-24-12/#macro) throw a wrench in the types since everything can now be a macro.
+@toastal Thanks for the info that macros can now be set using environment variables
+
+@Sohalt Maybe add this to the documentation

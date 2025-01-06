@@ -1,20 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `nixos-render-docs`: Support explicit anchors in markdown for optional compatibility with the HTML renderer
-Date: Mon, 06 Jan 2025 07:13:01 +0000
-Message-ID: <370352.c2572439808@nixpkgs.nixlore.dev>
-In-Reply-To: <370352@nixpkgs.nixlore.dev>
-References: <370352@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 07:24:11 +0000
+Message-ID: <370352.rc1903765336@nixpkgs.nixlore.dev>
+In-Reply-To: <370352.rc1901254774@nixpkgs.nixlore.dev>
+References: <370352@nixpkgs.nixlore.dev> <370352.rc1901254774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370352#issuecomment-2572439808
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370352#discussion_r1903765336
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
+> @@ -490,9 +505,30 @@ def _build_cli_manpage(p: argparse.ArgumentParser) -> None:
+> [...]
+> +        choices = [style.value for style in AnchorStyle],
+> +        help = "(default: %(default)s) Anchor style to use for links to options. \nOnly none is standard CommonMark."
+> +    )
+> +    p.add_argument('--anchor-prefix',
+> +        required=False,
+> +        default="",
+> +        help="(default: no prefix) String to prepend to anchor ids. Not used when anchor style is none."
+> +    )
 
-------
-
-Should I wait for any other reviews?
-If not, I'd like to merge it this week.
+Sounds to me like it fits the direction @hsjobeji wants the thing to take. I'm not opposed.

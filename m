@@ -1,15 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.2.1
-Date: Mon, 06 Jan 2025 18:26:58 +0000
-Message-ID: <369751.c2573672640@nixpkgs.nixlore.dev>
-In-Reply-To: <369751@nixpkgs.nixlore.dev>
-References: <369751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uuu: fix passthru.updateScript version's regex to proper match the version
+Date: Mon, 06 Jan 2025 18:58:21 +0000
+Message-ID: <369752.r2532777066@nixpkgs.nixlore.dev>
+In-Reply-To: <369752@nixpkgs.nixlore.dev>
+References: <369752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369751#issuecomment-2573672640
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369752#pullrequestreview-2532777066
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada mind to merge?
+Approved.
+
+Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>

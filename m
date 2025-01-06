@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init airwin2rack-juce 2.13.0
-Date: Mon, 06 Jan 2025 04:37:04 +0000
-Message-ID: <370835.c2572260346@nixpkgs.nixlore.dev>
-In-Reply-To: <370835@nixpkgs.nixlore.dev>
-References: <370835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua{,-unstable}: add windowSupport option and refactor
+Date: Mon, 06 Jan 2025 04:38:03 +0000
+Message-ID: <371040.r2531310463@nixpkgs.nixlore.dev>
+In-Reply-To: <371040@nixpkgs.nixlore.dev>
+References: <371040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370835#issuecomment-2572260346
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371040#pullrequestreview-2531310463
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5048
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

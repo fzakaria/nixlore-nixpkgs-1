@@ -1,34 +1,25 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4: fix darwin build
-Date: Mon, 06 Jan 2025 18:42:38 +0000
-Message-ID: <371520.c2573697970@nixpkgs.nixlore.dev>
-In-Reply-To: <371520@nixpkgs.nixlore.dev>
-References: <371520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
+Date: Mon, 06 Jan 2025 18:42:57 +0000
+Message-ID: <371337.rc1904508281@nixpkgs.nixlore.dev>
+In-Reply-To: <371337.rc1904505321@nixpkgs.nixlore.dev>
+References: <371337@nixpkgs.nixlore.dev> <371337.rc1904505321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371520#issuecomment-2573697970
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1904508281
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/testers/expect-failure.sh b/pkgs/build-support/testers/expect-failure.sh
+> @@ -35,7 +35,28 @@ echo "testBuildFailure: Original builder produced exit code: $r"
+>  # -----------------------------------------
+>  # Write the build log to the default output
+>  #
+> -# # from stdenv setup.sh
+> +# # based on stdenv setup.sh
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Do not export any variables.
 
-Command: `nixpkgs-review pr 371520`
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371520`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- p4
-- p4.bin
-- p4.dev
+My current impl is definitely violating this. It is at least happening _after_ invoking the original builder.

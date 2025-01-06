@@ -1,17 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: build with meson
-Date: Mon, 06 Jan 2025 10:12:32 +0000
-Message-ID: <370200.c2572790151@nixpkgs.nixlore.dev>
-In-Reply-To: <370200@nixpkgs.nixlore.dev>
-References: <370200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] various: fix cross / strictDeps build
+Date: Mon, 06 Jan 2025 10:12:39 +0000
+Message-ID: <370256.r2531820048@nixpkgs.nixlore.dev>
+In-Reply-To: <370256@nixpkgs.nixlore.dev>
+References: <370256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370200#issuecomment-2572790151
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370256#pullrequestreview-2531820048
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to break cross-compilation and disables tests. Seems like it could be done just with `installShellCompletion`?
+Approved.
 
-`cargoCheckHook` can solve this problem, but the code looks more messy. I will use `installShellCompletion` in next pull request
+LGTM. Now lvtk is called with <lvtk/lvtk.h>.
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

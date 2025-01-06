@@ -1,27 +1,21 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "georgthegreat" <georgthegreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smap: init at 0.1.12
-Date: Mon, 06 Jan 2025 15:03:57 +0000
-Message-ID: <371402.rc1904263626@nixpkgs.nixlore.dev>
-In-Reply-To: <371402.patch.c518e58752d5@nixpkgs.nixlore.dev>
-References: <371402@nixpkgs.nixlore.dev> <371402.patch.c518e58752d5@nixpkgs.nixlore.dev>
+Subject: 24.11 git tag is missing
+Date: Mon, 06 Jan 2025 15:04:24 +0000
+Message-ID: <371467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371402#discussion_r1904263626
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371467
+X-GitHub-Login: georgthegreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -25019,6 +25019,12 @@
->      githubId = 58453832;
->      keys = [ { fingerprint = "FD0A C425 9EF5 4084 F99F 9B47 2ACC 9749 7C68 FAD4"; } ];
->    };
-> +  yechielw = {
-> +    name = "yechielw";
-> +    email = "yechielworen@gmail.com";
-> +    github = "yechiel";
+## Describe the bug
 
-```suggestion
-    github = "yechielw";
-```
+While #339153 is closed, there is not 24.11 release tagged.
+Is there any chance to fix that release revision willbe fixed?
+How can I track the progress of this?
+As I see, release-24.11 branch changes everyday.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371467

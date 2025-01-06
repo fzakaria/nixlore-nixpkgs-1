@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildDotnetModule: add `finalAttrs` support
-Date: Mon, 06 Jan 2025 00:11:54 +0000
-Message-ID: <331398.rc1903378702@nixpkgs.nixlore.dev>
-In-Reply-To: <331398.patch.79d26048de8e@nixpkgs.nixlore.dev>
-References: <331398@nixpkgs.nixlore.dev> <331398.patch.79d26048de8e@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 00:46:11 +0000
+Message-ID: <331398.rc1903385781@nixpkgs.nixlore.dev>
+In-Reply-To: <331398.rc1903378702@nixpkgs.nixlore.dev>
+References: <331398@nixpkgs.nixlore.dev> <331398.rc1903378702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331398#discussion_r1903378702
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331398#discussion_r1903385781
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  let
 > +    args = if lib.isFunction fnOrAttrs then fnOrAttrs (args // finalAttrs) else fnOrAttrs;
 
-Only just got word of the fact that buildDotnetModule has finalAttrs support at wanted to share my thoughts.
-(I know this line has been updated since, but it's a bit more obvious what's happening here)
 
-Keep in mind that in the current version, the non-prefixed names (e.g executables) are filtered out of the args after transformation.
+For added context, at the time of this PR `args` was much closer to the finalAttrs, with only `nugetDeps` being removed. Now there's a few more differences: https://github.com/NixOS/nixpkgs/blob/5a58822a184375fbca4df768705fd5349916a5f5/pkgs/build-support/dotnet/build-dotnet-module/default.nix#L214-L229
 
-
-
-AFAICT `args //` is there so that you can access the non-prefixed values that have been passed to the builder.
-This means since they are not passed to the builder, they are not *actually* part of finalAttrs so you cannot override them.
-However you *can* override the prefixed names.
-BUT if you used the non-prefixed name instead of the prefixed name when getting the value from ""finalAttrs"" (aka. args // finalAttrs), you will not get the overridden value.
-
-Do we really need `args //`? Couldn't the users just do `lib.fix` or `rec` if they wanted to access those values? I know it would incur extra noise, but at least they wont have false expectations.
+As per https://github.com/NixOS/nixpkgs/pull/331398#discussion_r1699277302, the "correct" approach would probably be to add a `overrideDotnetAttrs` function, similar to python's `overridePythonAttrs`.

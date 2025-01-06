@@ -1,15 +1,18 @@
-From: "Kernald" <Kernald@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: paperless-ngx
-Date: Mon, 06 Jan 2025 21:10:59 +0000
-Message-ID: <361006.c2573933766@nixpkgs.nixlore.dev>
-In-Reply-To: <361006@nixpkgs.nixlore.dev>
-References: <361006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
+Date: Mon, 06 Jan 2025 21:13:02 +0000
+Message-ID: <360835.c2573936620@nixpkgs.nixlore.dev>
+In-Reply-To: <360835@nixpkgs.nixlore.dev>
+References: <360835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2573933766
-X-GitHub-Login: Kernald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#issuecomment-2573936620
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a different issue than the too many open files, which started earlier than this PR was merged, and fails 100% of the time on machines where it fails.
+┃        > Checking runtime dependencies for huawei_solar-2.3.0-py3-none-any.whl
+┃        >   - pymodbus<3.7,>=3.6.8 not satisfied by version 3.8.1
+
+Looks like we're on a newer pymodbus version now. :face_with_peeking_eye:

@@ -1,52 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TooDistractedToFocus" <TooDistractedToFocus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: raylib
-Date: Mon, 06 Jan 2025 09:08:47 +0000
-Message-ID: <371367@nixpkgs.nixlore.dev>
+Subject: Package request: STM32CubeCLT
+Date: Mon, 06 Jan 2025 09:11:21 +0000
+Message-ID: <371368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371367
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371368
+X-GitHub-Login: TooDistractedToFocus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+## Project description
 
-Steps to reproduce the behavior:
-
-1. Use wayland (In my case, Hyprland)
-2. Build raylib
-
-## Build log
-
-Build Log
-CMake Error at src/external/glfw/src/CMakeLists.txt:186 (message):
-  RandR headers not found; install libxrandr development package
-
-## Additional context
-
-Adding these packages to `propagatedBuildInputs` fixes all build issues.
-xorg.libXi
-xorg.libXrandr
- xorg.libXcursor
-xorg.libXinerama
+STM32CubeCLT is an all-in-one multi-OS command-line toolset, which is part of the STM32Cube ecosystem.
+STM32CubeCLT is a toolset for third-party integrated development environment (IDE) providers, allowing the use of STMicroelectronics proprietary tools within their own IDE frameworks.
 
 ## Metadata
 
-## Notify maintainers
-
-@diniamo
-
----
-
-Note for maintainers: Please tag this issue in your PR.
+* homepage URL:https://www.st.com/en/development-tools/stm32cubeclt.html
+* source URL: https://www.st.com/en/development-tools/stm32cubeclt.html
+* license: unfree
+* platforms: linux, darwin
 
 ---
 
 Add a :+1: [reaction] to [issues you find important].
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371367
+GitHub: https://github.com/NixOS/nixpkgs/issues/371368

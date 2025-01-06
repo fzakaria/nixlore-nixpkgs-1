@@ -1,26 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
-Date: Mon, 06 Jan 2025 09:22:25 +0000
-Message-ID: <371337.rc1903895572@nixpkgs.nixlore.dev>
-In-Reply-To: <371337.rc1903889018@nixpkgs.nixlore.dev>
-References: <371337@nixpkgs.nixlore.dev> <371337.rc1903889018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py2bit: 0.3.0 -> 0.3.3
+Date: Mon, 06 Jan 2025 09:22:55 +0000
+Message-ID: <371196.rc1903896163@nixpkgs.nixlore.dev>
+In-Reply-To: <371196.rc1903591808@nixpkgs.nixlore.dev>
+References: <371196@nixpkgs.nixlore.dev> <371196.rc1903591808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1903895572
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371196#discussion_r1903896163
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
-> @@ -24,7 +24,10 @@
->    testBuildFailure = drv: drv.overrideAttrs (orig: {
->      builder = buildPackages.bash;
->      args = [
-> -      (replaceVars ./expect-failure.sh { coreutils = buildPackages.coreutils; })
-> +      (replaceVars ./expect-failure.sh {
-> +        coreutils = buildPackages.coreutils;
-> +        structuredAttrs = orig.__structuredAttrs or false;
-> +      })
+> diff --git a/pkgs/development/python-modules/py2bit/default.nix b/pkgs/development/python-modules/py2bit/default.nix
+> @@ -1,29 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [ "py2bitTest/test.py" ];
+> +
 
-Agreed, but it isn't set by `NIX_ATTRS_SH_FILE`, so I needed this workaround. Maybe someone more familiar with stdenv has a better suggestion?
+I think I'd rather ask upstream to keep publishing on PyPI.

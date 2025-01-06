@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yoto-api: 1.24.2 -> 1.24.3
-Date: Sun, 05 Jan 2025 18:15:47 +0000
-Message-ID: <370575.merged.1736100947@nixpkgs.nixlore.dev>
-In-Reply-To: <370575@nixpkgs.nixlore.dev>
-References: <370575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginac: 1.8.7 -> 1.8.8
+Date: Mon, 06 Jan 2025 15:26:35 +0000
+Message-ID: <370579.merged.1736177195@nixpkgs.nixlore.dev>
+In-Reply-To: <370579@nixpkgs.nixlore.dev>
+References: <370579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370575
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370579
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f54b8b381f61a0caa689757fc8db96beb8eacb.
+Merged into master as d7f2f1a3e33633da14ee88602b5ab127b6c868b6.

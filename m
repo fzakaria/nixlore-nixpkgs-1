@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.stop-words: init at 2018.7.23
-Date: Mon, 06 Jan 2025 07:50:47 +0000
-Message-ID: <366134.r2531528709@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 08:45:59 +0000
+Message-ID: <366134.c2572595051@nixpkgs.nixlore.dev>
 In-Reply-To: <366134@nixpkgs.nixlore.dev>
 References: <366134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366134#pullrequestreview-2531528709
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366134#issuecomment-2572595051
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the review!

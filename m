@@ -1,75 +1,74 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tests.testers.testBuildFailure: assert hooks have no side-effects
-Date: Mon, 06 Jan 2025 03:52:43 +0000
-Message-ID: <371337.patch.fea17445f048@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tests.testers.testBuildFailure: test with `structuredAttrs`
+Date: Mon, 06 Jan 2025 03:52:44 +0000
+Message-ID: <371337.patch.68be5bbbde1f@nixpkgs.nixlore.dev>
 In-Reply-To: <371337@nixpkgs.nixlore.dev>
 References: <371337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337/commits/fea17445f048d04ae79df49aa4787b4a749e446b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337/commits/68be5bbbde1f79543d0d4d3a8128b673b07865c3
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `$stdenv/setup` is sourced by `expect-failure.sh`, then the original
-builder's hooks could be re-run, potentially leading to unintended
-side-effects.
 ---
- pkgs/build-support/testers/test/default.nix | 36 +++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ pkgs/build-support/testers/test/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
-index a198cc6774ec..2a7c6a1d6b41 100644
+index 2a7c6a1d6b41..b0f2b4c1d391 100644
 --- a/pkgs/build-support/testers/test/default.nix
 +++ b/pkgs/build-support/testers/test/default.nix
-@@ -6,6 +6,7 @@
-   runCommand,
-   emptyFile,
-   emptyDirectory,
-+  stdenvNoCC,
-   ...
- }:
- let
-@@ -167,6 +168,41 @@ lib.recurseIntoAttrs {
-           echo 'All good.'
+@@ -22,6 +22,15 @@ let
+     label = "test";
+   };
+ 
++  overrideStructuredAttrs =
++    enable: drv:
++    drv.overrideAttrs (old: {
++      failed = old.failed.overrideAttrs (oldFailed: {
++        name = oldFailed.name + "${lib.optionalString (!enable) "-no"}-structuredAttrs";
++        __structuredAttrs = enable;
++      });
++    });
++
+ in
+ lib.recurseIntoAttrs {
+   lycheeLinkCheck = lib.recurseIntoAttrs pkgs.lychee.tests;
+@@ -93,7 +102,7 @@ lib.recurseIntoAttrs {
+     }
+   );
+ 
+-  testBuildFailure = lib.recurseIntoAttrs {
++  testBuildFailure = lib.recurseIntoAttrs rec {
+     happy =
+       runCommand "testBuildFailure-happy"
+         {
+@@ -123,6 +132,8 @@ lib.recurseIntoAttrs {
+           touch $out
+         '';
+ 
++    happyStructuredAttrs = overrideStructuredAttrs true happy;
++
+     helloDoesNotFail =
+       runCommand "testBuildFailure-helloDoesNotFail"
+         {
+@@ -169,6 +180,8 @@ lib.recurseIntoAttrs {
+           touch $out
+         '';
+ 
++    multiOutputStructuredAttrs = overrideStructuredAttrs true multiOutput;
++
+     sideEffects =
+       runCommand "testBuildFailure-sideEffects"
+         {
+@@ -203,6 +216,8 @@ lib.recurseIntoAttrs {
+ 
            touch $out
          '';
 +
-+    sideEffects =
-+      runCommand "testBuildFailure-sideEffects"
-+        {
-+          failed = testers.testBuildFailure (
-+            stdenvNoCC.mkDerivation {
-+              name = "fail-with-side-effects";
-+              src = emptyDirectory;
-+
-+              postHook = ''
-+                echo touching side-effect...
-+                # Assert that the side-effect doesn't exist yet...
-+                # We're checking that this hook isn't run by expect-failure.sh
-+                if [[ -e side-effect ]]; then
-+                  echo "side-effect already exists"
-+                  exit 1
-+                fi
-+                touch side-effect
-+              '';
-+
-+              buildPhase = ''
-+                echo i am failing
-+                exit 1
-+              '';
-+            }
-+          );
-+        }
-+        ''
-+          grep -F 'touching side-effect...' $failed/testBuildFailure.log >/dev/null
-+          grep -F 'i am failing' $failed/testBuildFailure.log >/dev/null
-+          [[ 1 = $(cat $failed/testBuildFailure.exit) ]]
-+          [[ ! -e side-effect ]]
-+
-+          touch $out
-+        '';
++    sideEffectStructuredAttrs = overrideStructuredAttrs true sideEffects;
    };
  
    testEqualContents = lib.recurseIntoAttrs {

@@ -1,48 +1,59 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] josm: 19265 -> 19277
-Date: Mon, 06 Jan 2025 00:05:07 +0000
-Message-ID: <371299.patch.fa3ad81df3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <371299@nixpkgs.nixlore.dev>
-References: <371299@nixpkgs.nixlore.dev>
+Subject: ihaskell: Haskell kernel does not start.
+Date: Mon, 06 Jan 2025 00:08:53 +0000
+Message-ID: <371300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371299/commits/fa3ad81df3c80ce07d1908dba9335680c55d595e
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371300
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/josm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/jo/josm/package.nix b/pkgs/by-name/jo/josm/package.nix
-index e25f097693bc..b44109aa1df8 100644
---- a/pkgs/by-name/jo/josm/package.nix
-+++ b/pkgs/by-name/jo/josm/package.nix
-@@ -3,21 +3,21 @@
- }:
- let
-   pname = "josm";
--  version = "19265";
-+  version = "19277";
-   srcs = {
-     jar = fetchurl {
-       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--      hash = "sha256-6HoJoWH9Tsg5LkALla8NHGffWymr02VgZG3ZG5BBuFc=";
-+      hash = "sha256-NXf95ANB5Ezgf1CKEbefrIxoyqHgYC/WKNf7+p3D/pY=";
-     };
-     macosx = fetchurl {
-       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java21.zip";
--      hash = "sha256-ir+KQsREfqj1ifxt1IE3ocLzGhNQiWLX8b/0lIxg7q8=";
-+      hash = "sha256-vP7s6kneOOpLUYZ1Un7Zdo8wMZ/fErLaJFxtR/vCvD8=";
-     };
-     pkg = fetchFromGitHub {
-       owner = "JOSM";
-       repo = "josm";
-       tag = "${version}-tested";
--      hash = "sha256-p2D/zZEk2R269zkg8O/R32VXkF0fbHV6bkOAVA08hG8=";
-+      hash = "sha256-3aVMZFYz7J8fkCR4TVmkvsAu2cX7swxiNt12is42nKE=";
-     };
-   };
- 
+ihaskell-notebook of ihaskell can not start Haskell kernel, because the path of the package dataset is wrong.
+```
+[nix-shell:~/git/nixpkgs]$ ihaskell-notebook
+...
+[I 2025-01-06 08:51:32.825 ServerApp] Creating new notebook in
+[I 2025-01-06 08:51:37.841 ServerApp] Kernel started: 3babcd1c-2ba8-4826-aaf3-53f0a3328cf7
+ihaskell: can't find a package database at /nix/store/5ajlcg7s7r56i1sinskis01bl5d05qr1-ghc-9.6.6-with-packages/lib/*/package.conf.d
+[I 2025-01-06 08:51:40.824 ServerApp] AsyncIOLoopKernelRestarter: restarting kernel (1/5), new random ports
+ihaskell: can't find a package database at /nix/store/5ajlcg7s7r56i1sinskis01bl5d05qr1-ghc-9.6.6-with-packages/lib/*/package.conf.d
+[I 2025-01-06 08:51:43.851 ServerApp] AsyncIOLoopKernelRestarter: restarting kernel (2/5), new random ports
+ihaskell: can't find a package database at /nix/store/5ajlcg7s7r56i1sinskis01bl5d05qr1-ghc-9.6.6-with-packages/lib/*/package.conf.d
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Run `nix-shell -p ihaskell`
+2. Run `ihaskell-notebook`
+3. Open a notebook of haskell.
+
+## Expected behavior
+
+Be able to start Haskell kernel.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371300

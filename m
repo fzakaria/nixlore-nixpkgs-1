@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: 2.3.0 -> 3.0.0
-Date: Mon, 06 Jan 2025 02:13:50 +0000
-Message-ID: <370703.rc1903471494@nixpkgs.nixlore.dev>
-In-Reply-To: <370703.patch.17035a6ec562@nixpkgs.nixlore.dev>
-References: <370703@nixpkgs.nixlore.dev> <370703.patch.17035a6ec562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wxSVG: move to pkgs/by-name, use new apple sdk pattern
+Date: Mon, 06 Jan 2025 02:14:24 +0000
+Message-ID: <370933.rc1903472424@nixpkgs.nixlore.dev>
+In-Reply-To: <370933.patch.8870a8b22ae5@nixpkgs.nixlore.dev>
+References: <370933@nixpkgs.nixlore.dev> <370933.patch.8870a8b22ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370703#discussion_r1903471494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370933#discussion_r1903472424
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -197,12 +197,12 @@ in rec {
+> diff --git a/pkgs/by-name/wx/wxSVG/package.nix b/pkgs/by-name/wx/wxSVG/package.nix
+> @@ -8,15 +8,11 @@
 > [...]
-> -    version = "2.3.0";
-> +    version = "3.0.0";
->      src = fetchFromGitHub {
->        owner = "dracula";
->        repo = "tmux";
->        rev = "v${version}";
-> -      sha256 = "IrNDBRopg9lgN5AfeXbhhh+uXiWQD2bjS1sNOgOJsu4=";
-> +      sha256 = "VY4PyaQRwTc6LWhPJg4inrQf5K8+bp0+eqRhR7+Iexk=";
+> -  darwin,
+> +  wxGTK32,
+>  }:
+>  
+> -let
+> -  inherit (darwin.apple_sdk.frameworks) Cocoa;
+> -in
+>  stdenv.mkDerivation rec {
 
-The sri hash should not be crippled and keep it's prefix and we should use the hash argument
+finalAttrs

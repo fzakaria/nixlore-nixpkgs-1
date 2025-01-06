@@ -1,17 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimalloc: 2.1.7 -> 2.1.8
-Date: Mon, 06 Jan 2025 17:51:07 +0000
-Message-ID: <370856.r2532667965@nixpkgs.nixlore.dev>
-In-Reply-To: <370856@nixpkgs.nixlore.dev>
-References: <370856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppp: Enable support for systemd(sdnotify)
+Date: Mon, 06 Jan 2025 18:00:12 +0000
+Message-ID: <371022.r2532682910@nixpkgs.nixlore.dev>
+In-Reply-To: <371022@nixpkgs.nixlore.dev>
+References: <371022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370856#pullrequestreview-2532667965
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371022#pullrequestreview-2532682910
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+The 2nd commit should be prefixed `nixos/pppd: ...`

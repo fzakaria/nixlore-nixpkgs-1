@@ -1,49 +1,102 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-stage-1: Fix FIDO2 udev rules
-Date: Mon, 06 Jan 2025 10:21:23 +0000
-Message-ID: <371384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-stage-1: Fix FIDO2 udev rules
+Date: Mon, 06 Jan 2025 10:21:24 +0000
+Message-ID: <371384.patch.fd8696a17835@nixpkgs.nixlore.dev>
+In-Reply-To: <371384@nixpkgs.nixlore.dev>
+References: <371384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371384/commits/fd8696a17835a0150029765c25b9dd35e89868a5
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #368856
-
-## Things done
-
-I have only tested this via the `systemd-initrd-luks-fido2` NixOS test, not with real hardware.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/system/boot/systemd/fido2.nix  | 32 ++++++++++++++++++++
+ nixos/modules/system/boot/systemd/initrd.nix |  5 ---
+ pkgs/os-specific/linux/systemd/default.nix   |  2 +-
+ 4 files changed, 34 insertions(+), 6 deletions(-)
+ create mode 100644 nixos/modules/system/boot/systemd/fido2.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371384
-base-commit: a8f637ac992b99261a2245b83b360d29527f2aee
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 16d4908d6b25..3e6174cfc79c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1690,6 +1690,7 @@
+   ./system/boot/systemd.nix
+   ./system/boot/systemd/coredump.nix
+   ./system/boot/systemd/dm-verity.nix
++  ./system/boot/systemd/fido2.nix
+   ./system/boot/systemd/initrd-secrets.nix
+   ./system/boot/systemd/initrd.nix
+   ./system/boot/systemd/journald.nix
+diff --git a/nixos/modules/system/boot/systemd/fido2.nix b/nixos/modules/system/boot/systemd/fido2.nix
+new file mode 100644
+index 000000000000..c43089f4d7c3
+--- /dev/null
++++ b/nixos/modules/system/boot/systemd/fido2.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  config,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.boot.initrd.systemd;
++in
++{
++  options = {
++    boot.initrd.systemd.fido2.enable = lib.mkEnableOption "systemd FIDO2 support" // {
++      default = cfg.package.withFido2;
++      defaultText = lib.literalExpression "config.boot.initrd.systemd.package.withFido2";
++    };
++  };
++
++  config = lib.mkIf cfg.fido2.enable {
++    boot.initrd.services.udev.packages = [
++      # TODO: Add a better way to include upstream rules files.
++      (pkgs.runCommand "udev-fido2" { } ''
++        mkdir -p $out/lib/udev/rules.d/
++        cp ${cfg.package}/lib/udev/rules.d/60-fido-id.rules $out/lib/udev/rules.d/60-fido-id.rules
++      '')
++    ];
++    boot.initrd.systemd.storePaths = [
++      "${pkgs.systemd}/lib/udev/fido_id"
++      "${cfg.package}/lib/cryptsetup/libcryptsetup-token-systemd-fido2.so"
++      "${pkgs.libfido2}/lib/libfido2.so.1"
++    ];
++  };
++}
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 4a38e7ed1db6..3b07f2222ffa 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -547,11 +547,6 @@ in
+           # Resolving sysroot symlinks without code exec
+           "${pkgs.chroot-realpath}/bin/chroot-realpath"
+         ]
+-        ++ optionals cfg.package.withCryptsetup [
+-          # fido2 support
+-          "${cfg.package}/lib/cryptsetup/libcryptsetup-token-systemd-fido2.so"
+-          "${pkgs.libfido2}/lib/libfido2.so.1"
+-        ]
+         ++ jobScripts
+         ++ map (c: builtins.removeAttrs c [ "text" ]) (builtins.attrValues cfg.contents);
+ 
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 425775e9dd16..184616844021 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -778,7 +778,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # needed - and therefore `interfaceVersion` should be incremented.
+     interfaceVersion = 2;
+ 
+-    inherit withBootloader withCryptsetup withEfi withHostnamed withImportd withKmod
++    inherit withBootloader withCryptsetup withEfi withFido2 withHostnamed withImportd withKmod
+       withLocaled withMachined withPortabled withTimedated withTpm2Tss withUtmp
+       util-linux kmod kbd;
+ 

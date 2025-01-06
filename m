@@ -1,19 +1,27 @@
-From: "permahorse" <permahorse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] houdini: 20.5.370 -> 20.5.445
-Date: Sat, 04 Jan 2025 12:20:07 +0000
-Message-ID: <361799.c2571272098@nixpkgs.nixlore.dev>
-In-Reply-To: <361799@nixpkgs.nixlore.dev>
-References: <361799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grav: init at 1.7.48 (also add service module)
+Date: Mon, 06 Jan 2025 12:42:37 +0000
+Message-ID: <361808.rc1904106850@nixpkgs.nixlore.dev>
+In-Reply-To: <361808.rc1900111973@nixpkgs.nixlore.dev>
+References: <361808@nixpkgs.nixlore.dev> <361808.rc1900111973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361799#issuecomment-2571272098
-X-GitHub-Login: permahorse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361808#discussion_r1904106850
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh my, that's no good.
-how come i was not notified about that PR, even though i'm set as maintainer on houdini package??
+> diff --git a/nixos/modules/services/web-apps/grav.nix b/nixos/modules/services/web-apps/grav.nix
+> @@ -0,0 +1,330 @@
+> [...]
+> +            fi
+> +            setPermits $systemConfigDir
+> +          '';
+> +        };
+> +      };
+> +    };
+> +
+> +    users.users.grav = {
 
-also for older versions - I'm maintaining this flake, it makes things very easy: https://github.com/pedohorse/houdini-nix
-I myself am using only that, so I didn't notice the breakage in nixpkgs
+Fair enough, thank you for doing the investigation!

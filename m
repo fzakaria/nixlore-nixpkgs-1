@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: perlPackages.CryptDES
-Date: Mon, 06 Jan 2025 10:13:39 +0000
-Message-ID: <369726.closed.1736158419@nixpkgs.nixlore.dev>
-In-Reply-To: <369726@nixpkgs.nixlore.dev>
-References: <369726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: move the plugin patch from `plugins` to `withPlugins`
+Date: Mon, 06 Jan 2025 10:13:41 +0000
+Message-ID: <369770.c2572792213@nixpkgs.nixlore.dev>
+In-Reply-To: <369770@nixpkgs.nixlore.dev>
+References: <369770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369726
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369770#issuecomment-2572792213
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please format the file to fix the nixfmt check.

@@ -1,47 +1,64 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkKdeDerivation: do not use stdenv from `qt6Packages`
-Date: Mon, 06 Jan 2025 14:56:34 +0000
-Message-ID: <371466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkKdeDerivation: do not use stdenv from `qt6Packages`
+Date: Mon, 06 Jan 2025 14:56:35 +0000
+Message-ID: <371466.patch.fee4f9b2be4e@nixpkgs.nixlore.dev>
+In-Reply-To: <371466@nixpkgs.nixlore.dev>
+References: <371466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371466/commits/fee4f9b2be4e5a8c0847350a530f38c947492968
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/371444#issuecomment-2573275745
+Previously, mkKdeDerivation used stdenv from `qt6Packages`, but now it
+is deprecated and raises an eval warning. This fix removes `stdenv` from
+`qt6Packages` before calling `mkKdeDerivation`.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I also created similar PR #371444, but it exposed `kdePackages.stdenv`
+which is not good. And this commit is not a breaking change, because
+`kdePackages.stdenv` was provided for only a few hours in master.
 ---
+ pkgs/kde/default.nix            | 9 ++++-----
+ pkgs/top-level/qt6-packages.nix | 1 +
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371466
-base-commit: 58f12ee8a64f3ec9c7982d1d8ed2ac322d845253
+diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+index 518efd7c7b64..f6d88446c682 100644
+--- a/pkgs/kde/default.nix
++++ b/pkgs/kde/default.nix
+@@ -41,7 +41,10 @@ let
+       ) allUrls;
+     in
+     (
+-      qt6Packages
++      # This removes reference to deprecated `qt6Packages.stdenv`
++      # so when a KDE package asks for a stdenv, it won't trigger
++      # an eval warning
++      (lib.removeAttrs qt6Packages [ "stdenv" ])
+       // frameworks
+       // gear
+       // plasma
+@@ -66,10 +69,6 @@ let
+         # Alias because it's just data
+         plasma-wayland-protocols = libsForQt5.plasma-wayland-protocols;
+ 
+-        # Alias because `self.callPackage` would give deprecated
+-        # `qt6Packages.stdenv` when asked for `stdenv`
+-        inherit stdenv;
+-
+         selenium-webdriver-at-spi = null; # Used for integration tests that we don't run, stub
+ 
+         alpaka = self.callPackage ./misc/alpaka { };
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index 0834419e13bd..9e02fbbb1121 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -126,5 +126,6 @@ makeScopeWithSplicing' {
+   xwaylandvideobridge = kdePackages.callPackage ../tools/wayland/xwaylandvideobridge { };
+   });
+ } // lib.optionalAttrs config.allowAliases {
++  # when removing, don't forget to remove a workaround in `pkgs/kde/default.nix`
+   stdenv = lib.warn "qt6Packages.stdenv is deprecated. Use stdenv instead." stdenv; # Added for 25.05
+ }

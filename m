@@ -1,30 +1,47 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: --sudo --ask-sudo-password fails with sudo-rs
-Date: Mon, 06 Jan 2025 17:01:33 +0000
-Message-ID: <371156.c2573525821@nixpkgs.nixlore.dev>
-In-Reply-To: <371156@nixpkgs.nixlore.dev>
-References: <371156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inori: init at 0.2.1
+Date: Mon, 06 Jan 2025 17:01:57 +0000
+Message-ID: <371494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371156#issuecomment-2573525821
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371494
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the reason that `nixos-rebuild-ng` needs to disable the password prompt? (I.e., if we simply accept `--prompt=` in sudo-rs but ignore it, will that fix this problem?)
+https://github.com/eshrh/inori/blob/master/README.md
 
-The reason we need to disable the prompt is because we are injecting the password via stdin. If we don't disable the prompt, it basically shows a very confusing (for the user) message:
-```
-[sudo] password for <user>:
-[sudo] password for <user>:
-```
-Possible multiple times since we call each command in a separate SSH session, and in this case there is no `sudo` cache.
+## Things done
 
-> there might be other authentication modules than passwords, and a PAM module may be more chatty so `--prompt=` doesn't completely silence all PAM prompts anyway, e.g. `pam_pkcs11` will send messages like "Smartcard authentication starting" that are not part of the prompt
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I don't think this is what `--prompt` promises and it is a non-issue. `--prompt` is about, AFAIK, the password prompt. We can still show other `sudo` messages without issue.
+---
 
-> Note that with original sudo, modifying the sudo prompt doesn't require any particular privileges.
+Add a :+1: [reaction] to [pull requests you find important].
 
-I am not sure why this is an issue. There are multiple ways that if you have the power to run commands for the user that could cause security issues already, e.g.: you can just simulate a sudo prompt and capture the user password (this is what `nixos-rebuild-ng` does, but with a non-nefarious use case). Having the flag `--prompt` is not a security issue at all.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371494
+base-commit: 57892028874ab3c48d1d20272afcc19a1b568503

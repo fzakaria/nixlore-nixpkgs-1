@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: work around build failure with go 1.23
-Date: Mon, 06 Jan 2025 16:55:10 +0000
-Message-ID: <370417.merged.1736182510@nixpkgs.nixlore.dev>
-In-Reply-To: <370417@nixpkgs.nixlore.dev>
-References: <370417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmsquic: init at 2.4.7
+Date: Mon, 06 Jan 2025 17:05:32 +0000
+Message-ID: <370390.rc1904410852@nixpkgs.nixlore.dev>
+In-Reply-To: <370390.rc1904359730@nixpkgs.nixlore.dev>
+References: <370390@nixpkgs.nixlore.dev> <370390.rc1904359730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370417
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390#discussion_r1904410852
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dd85fe299629dc36a855a601124994bac062e03.
+> diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +      if test -f $g; then
+> +        sed -i "s|/usr/bin/env|${coreutils}/bin/env|g" $g
+> +      fi
+> +    done
+> +  '';
+> +
+> +  meta = {
+> +    description = "Cross-platform, C implementation of the IETF QUIC protocol, exposed to C, C++, C# and Rust. ";
+
+Done

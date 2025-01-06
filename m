@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-warp: 1.0.6 -> 1.0.7
-Date: Mon, 06 Jan 2025 12:44:00 +0000
-Message-ID: <371404.c2573038304@nixpkgs.nixlore.dev>
-In-Reply-To: <371404@nixpkgs.nixlore.dev>
-References: <371404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smap: init at 0.1.12
+Date: Mon, 06 Jan 2025 12:44:16 +0000
+Message-ID: <371402.c2573038746@nixpkgs.nixlore.dev>
+In-Reply-To: <371402@nixpkgs.nixlore.dev>
+References: <371402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371404#issuecomment-2573038304
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371402#issuecomment-2573038746
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Diff LGTM, running nixpkgs-review to build it.

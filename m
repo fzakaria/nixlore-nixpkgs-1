@@ -1,41 +1,29 @@
-From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] candy-icons: add passthru.updateScript
-Date: Mon, 06 Jan 2025 00:37:39 +0000
-Message-ID: <371304.patch.db3a3f7c1ba4@nixpkgs.nixlore.dev>
-In-Reply-To: <371304@nixpkgs.nixlore.dev>
-References: <371304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
+Date: Mon, 06 Jan 2025 00:37:56 +0000
+Message-ID: <371260.rc1903383981@nixpkgs.nixlore.dev>
+In-Reply-To: <371260.patch.aaa1625d3ce3@nixpkgs.nixlore.dev>
+References: <371260@nixpkgs.nixlore.dev> <371260.patch.aaa1625d3ce3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371304/commits/db3a3f7c1ba4ed53aa1944912d4b609dd3cd24e0
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#discussion_r1903383981
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add nix-update-script to passthru.updateScript to keep the icons up to
-date
----
- pkgs/by-name/ca/candy-icons/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -5,68 +5,114 @@
+> [...]
+> +      update-source-version code-cursor "$version"
+> +    else
+> +      echo "code-cursor is already up to date at version $version"
+>      fi
+>    '';
+> 
+> -  meta = {
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
-index ab9bbd8a9244..e90787803f9c 100644
---- a/pkgs/by-name/ca/candy-icons/package.nix
-+++ b/pkgs/by-name/ca/candy-icons/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  unstableGitUpdater,
-   gtk3,
- }:
- 
-@@ -30,6 +31,8 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = with lib; {
-     homepage = "https://github.com/EliverLara/candy-icons";
-     description = "Icon theme colored with sweet gradients";
+`with lib` is deprecated, please remove and refer to lib inline (as per the original file).
+
+Background: https://discourse.nixos.org/t/why-are-there-so-many-ways-to-reference-lib-and-do-they-matter/2920

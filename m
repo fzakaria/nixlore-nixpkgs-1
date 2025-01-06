@@ -1,26 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: 9.0.2 -> 10.0.1
-Date: Mon, 06 Jan 2025 16:20:32 +0000
-Message-ID: <370934.c2573448396@nixpkgs.nixlore.dev>
-In-Reply-To: <370934@nixpkgs.nixlore.dev>
-References: <370934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiddify-app: fix incorrect license
+Date: Mon, 06 Jan 2025 16:27:47 +0000
+Message-ID: <370943.c2573461725@nixpkgs.nixlore.dev>
+In-Reply-To: <370943@nixpkgs.nixlore.dev>
+References: <370943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370934#issuecomment-2573448396
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370943#issuecomment-2573461725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370934`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- taterclient-ddnet
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5050

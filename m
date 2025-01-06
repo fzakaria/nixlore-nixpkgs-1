@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
-Date: Sun, 05 Jan 2025 02:47:43 +0000
-Message-ID: <331580.rc1903185715@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 19:14:54 +0000
+Message-ID: <331580.rc1904539091@nixpkgs.nixlore.dev>
 In-Reply-To: <331580.rc1903101812@nixpkgs.nixlore.dev>
 References: <331580@nixpkgs.nixlore.dev> <331580.rc1903101812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1903185715
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1904539091
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "-g"
 > +        "--prefer '(^|/)(java|chromium)$'"
 
-@msfjarvis Thanks, finally was looking into why my earlyoom service hasn't worked for a few days and saw this PR.
+@oxalica this needs a release note and the example fixed

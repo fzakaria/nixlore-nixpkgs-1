@@ -1,32 +1,20 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebird_4: fix strictDeps build
-Date: Mon, 06 Jan 2025 14:43:28 +0000
-Message-ID: <371462.patch.120a97ab2e98@nixpkgs.nixlore.dev>
-In-Reply-To: <371462@nixpkgs.nixlore.dev>
-References: <371462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] consul: 1.20.1 -> 1.20.2
+Date: Mon, 06 Jan 2025 14:45:26 +0000
+Message-ID: <371454.c2573260340@nixpkgs.nixlore.dev>
+In-Reply-To: <371454@nixpkgs.nixlore.dev>
+References: <371454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371462/commits/120a97ab2e98f16dca9eca4dfa827d9b91af06ac
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371454#issuecomment-2573260340
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/firebird/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+x86_64-linux
+/nix/store/jzwxpqs9g2x61lnq58j7z0dykzl542q5-vm-test-run-consul
+aarch64-linux
+/nix/store/l19zn1n6j0h2kv9df8w6iqra241jqk0j-vm-test-run-consul
 
-diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index 7e7387819ab0..101f0ff6f20a 100644
---- a/pkgs/servers/firebird/default.nix
-+++ b/pkgs/servers/firebird/default.nix
-@@ -79,7 +79,8 @@ let base = {
-       sha256 = "sha256-hddW/cozboGw693q4k5f4+x9ccQFWFytXPUaBVkFnL4=";
-     };
- 
--    buildInputs = base.buildInputs ++ [ zlib unzip libtommath libtomcrypt ];
-+    nativeBuildInputs = base.nativeBuildInputs ++ [ unzip ];
-+    buildInputs = base.buildInputs ++ [ zlib libtommath libtomcrypt ];
-   });
- 
-   firebird = firebird_4;
+cherry-pick failure is known since I had to manually resolve.

@@ -1,46 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] swt: 4.33 -> 4.34
-Date: Mon, 06 Jan 2025 17:08:53 +0000
-Message-ID: <371498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] swt: 4.33 -> 4.34
+Date: Mon, 06 Jan 2025 17:08:54 +0000
+Message-ID: <371498.patch.a774bc36805e@nixpkgs.nixlore.dev>
+In-Reply-To: <371498@nixpkgs.nixlore.dev>
+References: <371498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371498/commits/a774bc36805e3701161f64a51c1917de76468ead
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unfortunately it seems
+https://github.com/eclipse-platform/eclipse.platform.swt/pull/1482 is
+still not part of this release.
 ---
+ pkgs/by-name/sw/swt/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371498
-base-commit: cc5645c6e01a1d9b54ffe6c17a828b5b9d60a0e8
+diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
+index b06eaa9ab08c..8c43aea736f0 100644
+--- a/pkgs/by-name/sw/swt/package.nix
++++ b/pkgs/by-name/sw/swt/package.nix
+@@ -11,16 +11,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "swt";
+-  version = "4.33";
+-  fullVersion = "${finalAttrs.version}-202409030240";
++  version = "4.34";
++  fullVersion = "${finalAttrs.version}-202411201800";
+ 
+   hardeningDisable = [ "format" ];
+ 
+   passthru.srcMetadataByPlatform = {
+     x86_64-linux.platform = "gtk-linux-x86_64";
+-    x86_64-linux.hash = "sha256-0OUr+jpwTx5/eoA6Uo2E9/SBAtf+IMMiSVRhOfaWFhE=";
++    x86_64-linux.hash = "sha256-lKAB2aCI3dZdt3pE7uSvSfxc8vc3oMSTCx5R+71Aqdk=";
+     x86_64-darwin.platform = "cocoa-macosx-x86_64";
+-    x86_64-darwin.hash = "sha256-n948C/YPF55WPYvub3re/wARLP1Wk+XhJiIuI0YQH5c=";
++    x86_64-darwin.hash = "sha256-Uns3fMoetbZAIrL/N0eVd42/3uygXakDdxpaxf5SWDI=";
+   };
+   passthru.srcMetadata =
+     finalAttrs.passthru.srcMetadataByPlatform.${stdenv.hostPlatform.system} or null;

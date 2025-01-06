@@ -1,15 +1,26 @@
-From: "ken-matsui" <ken-matsui@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cabinpkg: 0.10.1 -> 0.11.0, renamed from poac
-Date: Mon, 06 Jan 2025 03:36:17 +0000
-Message-ID: <371042.c2572214893@nixpkgs.nixlore.dev>
-In-Reply-To: <371042@nixpkgs.nixlore.dev>
-References: <371042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 0.10.0 -> 1.0.0
+Date: Mon, 06 Jan 2025 03:50:06 +0000
+Message-ID: <370807.c2572225056@nixpkgs.nixlore.dev>
+In-Reply-To: <370807@nixpkgs.nixlore.dev>
+References: <370807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371042#issuecomment-2572214893
-X-GitHub-Login: ken-matsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370807#issuecomment-2572225056
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uncenter Would you be able to backport a085732b625e91f3420c32e423dc4d57d3aaf88b to existing releases? The font Cabin is a bit confusing to my users: https://docs.cabinpkg.com/installation/.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370807`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zizmor

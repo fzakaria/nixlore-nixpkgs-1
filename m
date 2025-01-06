@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] emacs30.pkgs.aio: Fix build
-Date: Mon, 06 Jan 2025 05:08:48 +0000
-Message-ID: <371346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs30.pkgs.aio: Fix build
+Date: Mon, 06 Jan 2025 05:08:49 +0000
+Message-ID: <371346.patch.706e9cbfd392@nixpkgs.nixlore.dev>
+In-Reply-To: <371346@nixpkgs.nixlore.dev>
+References: <371346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371346/commits/706e9cbfd392317485a63f6e1d974ae8b167b2e7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #370021.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c309e66419ee30d9b9d07773ed4e3f14e4ef42ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/371346
-base-commit: 667cf6d2056e0e75391c1f7d20b29918c221f594
+ .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 42e2340d7238..06d0ec052c7f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -754,6 +754,9 @@ let
+         # Optimizer error: too much on the stack
+         ack-menu = ignoreCompilationError super.ack-menu;
+ 
++        # https://github.com/skeeto/emacs-aio/issues/31
++        aio = ignoreCompilationError super.aio;
++
+         # https://github.com/gongo/airplay-el/issues/2
+         airplay = addPackageRequires super.airplay [ self.request-deferred ];
+ 

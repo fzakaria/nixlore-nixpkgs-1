@@ -1,37 +1,17 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: NeoHtop
-Date: Mon, 06 Jan 2025 15:05:41 +0000
-Message-ID: <371468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
+Date: Mon, 06 Jan 2025 15:06:21 +0000
+Message-ID: <371189.c2573302968@nixpkgs.nixlore.dev>
+In-Reply-To: <371189@nixpkgs.nixlore.dev>
+References: <371189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371468
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2573302968
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+I think the reason why the number of jobs was the same was because the `chromium/common.nix` builder runs the ninja targets sequentially, and I only saw the main target's job count (because that was the first in the list).
 
-Monitor Your System With Style.
-A beautiful, lightning-fast cross-platform system monitor.
-
-## Metadata
-
-* homepage URL: https://abdenasser.github.io/neohtop/
-* source URL: https://github.com/abdenasser/neohtop
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371468
+Now that I changed the ordering, the `node_headers.tar.gz` file gets generated before the main `electron:electron_dist_zip` begins

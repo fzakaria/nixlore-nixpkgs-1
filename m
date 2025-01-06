@@ -1,17 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] [Backport release-24.11] deepin desktop environment: 2024.12 update
-Date: Mon, 06 Jan 2025 09:35:28 +0000
-Message-ID: <371369.c2572726204@nixpkgs.nixlore.dev>
-In-Reply-To: <371369@nixpkgs.nixlore.dev>
-References: <371369@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql on darwin with tests enabled
+Date: Mon, 06 Jan 2025 09:45:18 +0000
+Message-ID: <371242.c2572742348@nixpkgs.nixlore.dev>
+In-Reply-To: <371242@nixpkgs.nixlore.dev>
+References: <371242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371369#issuecomment-2572726204
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371242#issuecomment-2572742348
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`deepin.dtk6core` build [got broken](https://hydra.nixos.org/build/283916989/nixlog/4/tail), most likely after update of qt6 in PR #363695.  Picking the update in fe7eff0b925b seems to have fixed all deepin builds, but... I expect it's up to @wineee whether more of these updates are better to pick as well to 24.11.
-
-The whole thing is in PR https://github.com/NixOS/nixpkgs/pull/369690 now, but that will most likely get into `nixos-24.11` within days.
+Correct me if I'm wrong, but isn't x86_64-darwin dying out anyways? Does upstream run their tests on that platform, so that we may be able to steal potential fixes?
+Asking because I'd be fine with ignoring tests on x86_64-darwin given that I don't know how worth it is to invest time into fixing issues associated with this platform. Not going to stop anybody, but if it were up to me, I'd pick the easy route here.

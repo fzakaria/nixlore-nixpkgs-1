@@ -1,49 +1,63 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/eval: add eval summary before requesting reviewers
-Date: Mon, 06 Jan 2025 19:18:49 +0000
-Message-ID: <371528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/eval: add eval summary before requesting reviewers
+Date: Mon, 06 Jan 2025 19:18:50 +0000
+Message-ID: <371528.patch.3c9794d06eb6@nixpkgs.nixlore.dev>
+In-Reply-To: <371528@nixpkgs.nixlore.dev>
+References: <371528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371528/commits/3c9794d06eb60a17dd63b932f6f4e9fced72a793
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to ensure that the eval summary is still set as commit status, even when the review requests fail due to too many reviewers.
-
-Noticed by @emilazy in https://github.com/NixOS/nixpkgs/pull/370995#issuecomment-2571753979.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is to ensure that the eval summary is still set as commit status,
+even when the review requests fail due to too many reviewers.
 ---
+ .github/workflows/eval.yml | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371528
-base-commit: 5dec6c3523f61a1299065e42c81dcf9552747bae
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 372cb78f7665..64969dc2b426 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -295,20 +295,6 @@ jobs:
+           REPOSITORY: ${{ github.repository }}
+           NUMBER: ${{ github.event.number }}
+ 
+-      - name: Requesting maintainer reviews
+-        run: |
+-          # maintainers.json contains GitHub IDs. Look up handles to request reviews from.
+-          # There appears to be no API to request reviews based on GitHub IDs
+-          jq -r 'keys[]' comparison/maintainers.json \
+-            | while read -r id; do gh api /user/"$id" --jq .login; done \
+-            | GH_TOKEN=${{ steps.app-token.outputs.token }} result/bin/request-reviewers.sh "$REPOSITORY" "$NUMBER" "$AUTHOR"
+-
+-        env:
+-          GH_TOKEN: ${{ github.token }}
+-          REPOSITORY: ${{ github.repository }}
+-          NUMBER: ${{ github.event.number }}
+-          AUTHOR: ${{ github.event.pull_request.user.login }}
+-
+       - name: Add eval summary to commit statuses
+         if: ${{ github.event_name == 'pull_request_target' }}
+         run: |
+@@ -328,3 +314,17 @@ jobs:
+           GH_TOKEN: ${{ github.token }}
+           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+           NUMBER: ${{ github.event.number }}
++
++      - name: Requesting maintainer reviews
++        run: |
++          # maintainers.json contains GitHub IDs. Look up handles to request reviews from.
++          # There appears to be no API to request reviews based on GitHub IDs
++          jq -r 'keys[]' comparison/maintainers.json \
++            | while read -r id; do gh api /user/"$id" --jq .login; done \
++            | GH_TOKEN=${{ steps.app-token.outputs.token }} result/bin/request-reviewers.sh "$REPOSITORY" "$NUMBER" "$AUTHOR"
++
++        env:
++          GH_TOKEN: ${{ github.token }}
++          REPOSITORY: ${{ github.repository }}
++          NUMBER: ${{ github.event.number }}
++          AUTHOR: ${{ github.event.pull_request.user.login }}

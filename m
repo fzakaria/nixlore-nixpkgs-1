@@ -1,15 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: boost186 -> boost187
-Date: Mon, 06 Jan 2025 13:59:40 +0000
-Message-ID: <369118.c2573169919@nixpkgs.nixlore.dev>
-In-Reply-To: <369118@nixpkgs.nixlore.dev>
-References: <369118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.craft-application: 4.6.0 -> 4.7.0
+Date: Mon, 06 Jan 2025 15:17:32 +0000
+Message-ID: <369246.rc1904280125@nixpkgs.nixlore.dev>
+In-Reply-To: <369246.patch.05fdade30155@nixpkgs.nixlore.dev>
+References: <369246@nixpkgs.nixlore.dev> <369246.patch.05fdade30155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369118#issuecomment-2573169919
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369246#discussion_r1904280125
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I can’t find any upstream fix or distro patches (we’re tracking ahead of other distros for once), so it’ll probably need pinning for now unless the fix is super simple. I’ll try to look at it in the next couple of days (but feel free to ping me if I forget, or just pin it to `boost186`).
+> diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
+> @@ -103,6 +103,10 @@ buildPythonPackage rec {
+>        "test_to_yaml_file"
+>        # Tests expecting pytest-time
+>        "test_monitor_builds_success"
+> +      # Temporary fix until new release to support Python 3.13
+
+Shouldn't we mark it broken on 3.13 instead?

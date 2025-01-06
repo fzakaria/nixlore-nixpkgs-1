@@ -1,31 +1,30 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pcem
-Date: Mon, 06 Jan 2025 16:59:09 +0000
-Message-ID: <371493@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: --sudo --ask-sudo-password fails with sudo-rs
+Date: Mon, 06 Jan 2025 17:01:33 +0000
+Message-ID: <371156.c2573525821@nixpkgs.nixlore.dev>
+In-Reply-To: <371156@nixpkgs.nixlore.dev>
+References: <371156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371493
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371156#issuecomment-2573525821
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pcem` fails to build on master:
+> What is the reason that `nixos-rebuild-ng` needs to disable the password prompt? (I.e., if we simply accept `--prompt=` in sudo-rs but ignore it, will that fix this problem?)
 
+The reason we need to disable the prompt is because we are injecting the password via stdin. If we don't disable the prompt, it basically shows a very confusing (for the user) message:
 ```
-       > In file included from slirp/debug.c:9:
-       > slirp/debug.c: In function 'purgesocks':
-       > slirp/slirp.h:70:25: error: implicit declaration of function 'close'; did you mean 'pclose'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
-       >    70 | # define closesocket(s) close(s)
-       >       |                         ^~~~~
-       > slirp/debug.c:388:9: note: in expansion of macro 'closesocket'
-       >   388 |         closesocket(so->s);     //close the socket
-       >       |         ^~~~~~~~~~~
-       > make[1]: *** [Makefile:5825: slirp/pcem-debug.o] Error 1
-       > make[1]: Leaving directory '/build/source/src'
-       > make: *** [Makefile:367: all-recursive] Error 1
-       For full logs, run 'nix log /nix/store/v6gnszsxlq1j16hsdlwbsrkpxgn0ha0m-pcem-17.drv'.
+[sudo] password for <user>:
+[sudo] password for <user>:
 ```
+Possible multiple times since we call each command in a separate SSH session, and in this case there is no `sudo` cache.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371493
+> there might be other authentication modules than passwords, and a PAM module may be more chatty so `--prompt=` doesn't completely silence all PAM prompts anyway, e.g. `pam_pkcs11` will send messages like "Smartcard authentication starting" that are not part of the prompt
+
+I don't think this is what `--prompt` promises and it is a non-issue. `--prompt` is about, AFAIK, the password prompt. We can still show other `sudo` messages without issue.
+
+> Note that with original sudo, modifying the sudo prompt doesn't require any particular privileges.
+
+I am not sure why this is an issue. There are multiple ways that if you have the power to run commands for the user that could cause security issues already, e.g.: you can just simulate a sudo prompt and capture the user password (this is what `nixos-rebuild-ng` does, but with a non-nefarious use case). Having the flag `--prompt` is not a security issue at all.

@@ -1,15 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcap: fix GCC 14 build
-Date: Mon, 06 Jan 2025 14:16:59 +0000
-Message-ID: <371233.c2573204206@nixpkgs.nixlore.dev>
-In-Reply-To: <371233@nixpkgs.nixlore.dev>
-References: <371233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.rebulk: fix test inputs, cleanup
+Date: Mon, 06 Jan 2025 14:17:11 +0000
+Message-ID: <371457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371233#issuecomment-2573204206
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371457
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fedeinthemix: FYI: since this package is in `pkgs/by-name`, you're one of its maintainers, and this PR was authored by a Nixpkgs committer, you can merge it with the @NixOS/nixpkgs-merge-bot.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371457
+base-commit: 48b49cab9a597c4aac5aada45c12db34eab3b305

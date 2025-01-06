@@ -1,25 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: fix and enable strictDeps
-Date: Sun, 05 Jan 2025 23:15:10 +0000
-Message-ID: <366755.rc1903358559@nixpkgs.nixlore.dev>
-In-Reply-To: <366755.rc1903352354@nixpkgs.nixlore.dev>
-References: <366755@nixpkgs.nixlore.dev> <366755.rc1903352354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ashell: init at 0.3.1
+Date: Mon, 06 Jan 2025 01:20:57 +0000
+Message-ID: <366601.r2531030562@nixpkgs.nixlore.dev>
+In-Reply-To: <366601@nixpkgs.nixlore.dev>
+References: <366601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366755#discussion_r1903358559
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366601#pullrequestreview-2531030562
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -28,12 +28,21 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    dontUseImakeConfigure = true;
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [
-> +    bison
-> +    curl
+Approved.
 
-The only reference to curl is in `/nix/store/*-R-4.4.2/lib/R/etc/Makeconf`. Not entirely sure why no library links against curl.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

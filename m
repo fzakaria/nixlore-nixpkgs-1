@@ -1,19 +1,26 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [haskell-updates] haskellPackages: LTS 22.43 -> LTS 23.3; ghc: 9.6.6 -> 9.8.3
-Date: Mon, 06 Jan 2025 14:49:50 +0000
-Message-ID: <371195.r2532305368@nixpkgs.nixlore.dev>
-In-Reply-To: <371195@nixpkgs.nixlore.dev>
-References: <371195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.altair: 5.4.1 -> 5.5.0, disable flaky tests
+Date: Mon, 06 Jan 2025 14:50:25 +0000
+Message-ID: <371464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371195#pullrequestreview-2532305368
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371464
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Simple update
 
-i support this :+1:
+## Things done
 
-Reviewed-by: MangoIV <MangoIV@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371464
+base-commit: 852ff1d9e153d8875a83602e03fdef8a63f0ecf8

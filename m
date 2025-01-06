@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 24.3.25 -> 24.12.23
-Date: Sun, 05 Jan 2025 20:34:53 +0000
-Message-ID: <367789.merged.1736109293@nixpkgs.nixlore.dev>
-In-Reply-To: <367789@nixpkgs.nixlore.dev>
-References: <367789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyroute2: 0.7.12 -> 0.8.1
+Date: Mon, 06 Jan 2025 00:23:06 +0000
+Message-ID: <367578.r2531008659@nixpkgs.nixlore.dev>
+In-Reply-To: <367578@nixpkgs.nixlore.dev>
+References: <367578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367789
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367578#pullrequestreview-2531008659
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ee88d6f6aa827703ccdcc7903f635dbab1f37cd0.
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

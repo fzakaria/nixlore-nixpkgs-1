@@ -1,16 +1,26 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-homewizard-energy: 7.0.0 -> 7.0.1
-Date: Mon, 06 Jan 2025 01:55:26 +0000
-Message-ID: <371237.c2571986112@nixpkgs.nixlore.dev>
-In-Reply-To: <371237@nixpkgs.nixlore.dev>
-References: <371237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homepage-dashboard: drop unneeded dependency on git
+Date: Mon, 06 Jan 2025 01:56:06 +0000
+Message-ID: <371248.c2571989719@nixpkgs.nixlore.dev>
+In-Reply-To: <371248@nixpkgs.nixlore.dev>
+References: <371248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371237#issuecomment-2571986112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371248#issuecomment-2571989719
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove with lib
-add updateScript gitUpdater
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371248`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- homepage-dashboard

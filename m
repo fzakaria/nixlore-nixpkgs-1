@@ -1,70 +1,41 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_12/16]_fb303:_add_patch_for_glog_=E2=89=A5_0.7.0?=
-Date: Mon, 06 Jan 2025 23:59:06 +0000
-Message-ID: <371610.patch.6070282af388@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] edencommon: 2024.12.09.00 -> 2025.01.06.00
+Date: Mon, 06 Jan 2025 23:59:07 +0000
+Message-ID: <371610.patch.40bc7c2bd5e1@nixpkgs.nixlore.dev>
 In-Reply-To: <371610@nixpkgs.nixlore.dev>
 References: <371610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/6070282af3886cb0a382e1d758b25b4f41540c6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/40bc7c2bd5e13b10c4aa4e9c2a6f73b6ef690dc4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/facebookexperimental/edencommon/compare/refs/tags/v2024.12.09.00...v2025.01.06.00
 ---
- pkgs/by-name/fb/fb303/glog-0.7.patch | 29 ++++++++++++++++++++++++++++
- pkgs/by-name/fb/fb303/package.nix    |  4 ++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/fb/fb303/glog-0.7.patch
+ pkgs/by-name/ed/edencommon/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fb/fb303/glog-0.7.patch b/pkgs/by-name/fb/fb303/glog-0.7.patch
-new file mode 100644
-index 000000000000..ef95f550f121
---- /dev/null
-+++ b/pkgs/by-name/fb/fb303/glog-0.7.patch
-@@ -0,0 +1,29 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 477b8d6a55..cfeae9ab3f 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -56,7 +56,7 @@
-+ 
-+ find_package(Gflags REQUIRED)
-+ 
-+-find_package(Glog MODULE REQUIRED)
-++find_package(Glog CONFIG REQUIRED)
-+ 
-+ find_package(folly CONFIG REQUIRED)
-+ 
-+@@ -88,7 +88,6 @@
-+ 
-+ target_include_directories(fb303 PUBLIC
-+   ${GFLAGS_INCLUDE_DIR}
-+-  ${GLOG_INCLUDE_DIR}
-+   ${DOUBLE_CONVERSION_INCLUDE_DIR}
-+   $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}>
-+   $<INSTALL_INTERFACE:${INCLUDE_INSTALL_DIR}>
-+@@ -98,6 +97,7 @@
-+   fb303_thrift_cpp
-+   Folly::folly
-+   FBThrift::thrift
-++  glog::glog
-+ )
-+ 
-+ install(
-diff --git a/pkgs/by-name/fb/fb303/package.nix b/pkgs/by-name/fb/fb303/package.nix
-index 26bfa007e637..c8f621acd987 100644
---- a/pkgs/by-name/fb/fb303/package.nix
-+++ b/pkgs/by-name/fb/fb303/package.nix
-@@ -33,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SW1dRo1Wr14eHzYPg7Wm4QypFpNGXeaFlreEVWWyWgs=";
+diff --git a/pkgs/by-name/ed/edencommon/package.nix b/pkgs/by-name/ed/edencommon/package.nix
+index 4d95c10cf202..6b857df4fd3c 100644
+--- a/pkgs/by-name/ed/edencommon/package.nix
++++ b/pkgs/by-name/ed/edencommon/package.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edencommon";
+-  version = "2024.12.09.00";
++  version = "2025.01.06.00";
+ 
+   outputs = [
+     "out"
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebookexperimental";
+     repo = "edencommon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2kn7RCFNpsfyXFWhV7ikXiCCLMND185JRyxAnNq/1ro=";
++    hash = "sha256-9JCyXFWglnIuDw5jSSqcnuMfQ2JXMdNwFVyyBccjoag=";
    };
  
-+  patches = [
-+    ./glog-0.7.patch
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
+   patches = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [

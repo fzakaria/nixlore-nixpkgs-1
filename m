@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin `stdenvNoCC` pulls in full compiler
-Date: Mon, 06 Jan 2025 16:41:22 +0000
-Message-ID: <371465.c2573487143@nixpkgs.nixlore.dev>
-In-Reply-To: <371465@nixpkgs.nixlore.dev>
-References: <371465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-stage-1: Fix FIDO2 udev rules
+Date: Mon, 06 Jan 2025 16:43:39 +0000
+Message-ID: <371384.merged.1736181819@nixpkgs.nixlore.dev>
+In-Reply-To: <371384@nixpkgs.nixlore.dev>
+References: <371384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371465#issuecomment-2573487143
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371384
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @NixOS/darwin-core @NixOS/llvm
+Merged into master as ece718c464191ded82551c430f22ad568d6a8adb.

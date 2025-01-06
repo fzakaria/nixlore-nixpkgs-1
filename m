@@ -1,53 +1,31 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] arpack-mpi: workaround darwin link error / append '-mpi' to pname
-Date: Mon, 06 Jan 2025 12:32:42 +0000
-Message-ID: <371421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] arpack-mpi: append `-mpi` to pname
+Date: Mon, 06 Jan 2025 12:32:43 +0000
+Message-ID: <371421.patch.5bcdf4a78119@nixpkgs.nixlore.dev>
+In-Reply-To: <371421@nixpkgs.nixlore.dev>
+References: <371421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371421/commits/5bcdf4a78119e1ebbf485a964f965daf0ce00bea
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- arpack-mpi: workaround `ld: file not found: @rpath/libquadmath.0.dylib`
-
-work around for `ld: file not found: @rpath/libquadmath.0.dylib` which occurs due to an mpi test linking with `-flat_namespace` can remove once `-flat_namespace` is removed or https://github.com/NixOS/nixpkgs/pull/370526 is merged.
-
-note: the required `mpi` package on release-24-11 is missing eeffd96dbd1fa95190b1e48022ff46fd3faf94cd which provides `mpirun / mpiexec` which is required to run tests.
-
-testing: built `arpack-mpi` on aarch64-darwin with `openblas` (default) and with `Accelerate` and both passed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/arpack/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371421
-base-commit: 3cdbf0a9ec6dcb0db3f2987759ce42057d788c24
+diff --git a/pkgs/by-name/ar/arpack/package.nix b/pkgs/by-name/ar/arpack/package.nix
+index 4e059b3ea95c..492d5fea1b21 100644
+--- a/pkgs/by-name/ar/arpack/package.nix
++++ b/pkgs/by-name/ar/arpack/package.nix
+@@ -13,7 +13,7 @@ assert useMpi -> !blas.isILP64;
+ assert useAccel -> stdenv.hostPlatform.isDarwin;
+ 
+ stdenv.mkDerivation rec {
+-  pname = "arpack";
++  pname = "arpack${lib.optionalString useMpi "-mpi"}";
+   version = "3.9.1";
+ 
+   src = fetchFromGitHub {

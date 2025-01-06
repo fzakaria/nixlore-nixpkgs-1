@@ -1,84 +1,97 @@
 From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python313Packages.petl: init at 1.7.15
-Date: Mon, 06 Jan 2025 20:10:21 +0000
-Message-ID: <371541.patch.936dce88cbd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python313Package.beangulp: init at 0.2.0
+Date: Mon, 06 Jan 2025 20:10:22 +0000
+Message-ID: <371541.patch.ec096a0f4190@nixpkgs.nixlore.dev>
 In-Reply-To: <371541@nixpkgs.nixlore.dev>
 References: <371541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541/commits/936dce88cbd8d5234d94d0804f3983d6c81f4d92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541/commits/ec096a0f4190353749011a8036d2a30d9371d36a
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/petl/default.nix           | 45 +++++++++++++++++++
+ .../python-modules/beangulp/default.nix       | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/petl/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beangulp/default.nix
 
-diff --git a/pkgs/development/python-modules/petl/default.nix b/pkgs/development/python-modules/petl/default.nix
+diff --git a/pkgs/development/python-modules/beangulp/default.nix b/pkgs/development/python-modules/beangulp/default.nix
 new file mode 100644
-index 000000000000..a881bf260a35
+index 000000000000..6299ca35159a
 --- /dev/null
-+++ b/pkgs/development/python-modules/petl/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/beangulp/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
++  beancount,
++  beautifulsoup4,
 +  buildPythonPackage,
++  chardet,
++  click,
 +  fetchFromGitHub,
++  lxml,
++  petl,
++  python-magic,
 +  pytestCheckHook,
 +  setuptools,
-+  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "petl";
-+  version = "1.7.15";
++  pname = "beangulp";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "petl-developers";
-+    repo = "petl";
++    owner = "beancount";
++    repo = "beangulp";
 +    tag = "v${version}";
-+    hash = "sha256-zTE6s19/xcu7noT+qQXYrJ8ldrSQVi3AunDKoOMB2Qs=";
++    hash = "sha256-h7xLHwEyS+tOI7v6Erp12VfVnxOf4930++zghhC3in4=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++  build-system = [ setuptools ];
++
++  dependencies = [
++    beancount
++    beautifulsoup4
++    chardet
++    click
++    lxml
++    python-magic
 +  ];
 +
 +  nativeCheckInputs = [
++    petl
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "petl"
++    "beangulp"
 +  ];
 +
 +  meta = {
-+    homepage = "https://github.com/petl-developers/petl";
-+    changelog = "https://github.com/petl-developers/petl/releases/tag/${src.tag}";
-+    description = "Python package for extracting, transforming and loading tables of data";
-+    license = lib.licenses.mit;
-+    mainProgram = "petl";
-+    maintainers = with lib.maintainers; [
-+      alapshin
-+    ];
++    homepage = "https://github.com/beancount/beangulp";
++    description = "Importers framework for Beancount";
++    longDescription = ''
++      Beangulp provides a framework for importing transactions into a Beancoount
++      ledger from account statements and other documents and for managing documents.
++    '';
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ alapshin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75eb7acec0bf..7522087f2c5f 100644
+index 7522087f2c5f..dddc5a4f5e0a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9570,6 +9570,8 @@ self: super: with self; {
+@@ -1597,6 +1597,8 @@ self: super: with self; {
  
-   nyt-games = callPackage ../development/python-modules/nyt-games { };
+   beancount-plugin-utils = callPackage ../development/python-modules/beancount-plugin-utils { };
  
-+  petl = callPackage ../development/python-modules/petl { };
++  beangulp = callPackage ../development/python-modules/beangulp { };
 +
-   plugp100 = callPackage ../development/python-modules/plugp100 {};
+   beanhub-cli = callPackage ../development/python-modules/beanhub-cli { };
  
-   python-bugzilla = callPackage ../development/python-modules/python-bugzilla { };
+   beanhub-extract = callPackage ../development/python-modules/beanhub-extract { };

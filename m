@@ -1,33 +1,35 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] mynewt-newt: remove obsolete `TARGET_OS_*` workaround
-Date: Mon, 06 Jan 2025 00:50:49 +0000
-Message-ID: <371310.patch.7d9c19c00d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] cdo: remove obsolete `TARGET_OS_*` workaround
+Date: Mon, 06 Jan 2025 00:50:50 +0000
+Message-ID: <371310.patch.2dfb2974314c@nixpkgs.nixlore.dev>
 In-Reply-To: <371310@nixpkgs.nixlore.dev>
 References: <371310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/7d9c19c00d5f0a36dfd8b97baaf5d98c31114c08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/2dfb2974314c1150b3de806a871f9bad7c7e0b6d
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/my/mynewt-newt/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/cd/cdo/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/my/mynewt-newt/package.nix b/pkgs/by-name/my/mynewt-newt/package.nix
-index 524c27ad29e0..fcaf7d410fc4 100644
---- a/pkgs/by-name/my/mynewt-newt/package.nix
-+++ b/pkgs/by-name/my/mynewt-newt/package.nix
-@@ -19,10 +19,6 @@ buildGoModule rec {
+diff --git a/pkgs/by-name/cd/cdo/package.nix b/pkgs/by-name/cd/cdo/package.nix
+index 886aa98be83d..6fb2fb68abe7 100644
+--- a/pkgs/by-name/cd/cdo/package.nix
++++ b/pkgs/by-name/cd/cdo/package.nix
+@@ -42,12 +42,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optional enable_all_static "--enable-all-static"
+     ++ lib.optional enable_cxx "--enable-cxx";
  
-   doCheck = false;
- 
--  # CGO_ENABLED=0 required for mac - "error: 'TARGET_OS_MAC' is not defined, evaluates to 0"
--  # https://github.com/shirou/gopsutil/issues/976
--  env.CGO_ENABLED = if stdenv.hostPlatform.isLinux then 1 else 0;
+-  # address error: 'TARGET_OS_MACCATALYST' is not defined,
+-  # evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
+-  # we don't want to appear to be a catalyst build;
+-  # we are a TARGET_OS_MAC
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-DTARGET_OS_MACCATALYST=0";
 -
    meta = with lib; {
-     homepage = "https://mynewt.apache.org/";
-     description = "Build and package management tool for embedded development";
+     description = "Collection of command line Operators to manipulate and analyse Climate and NWP model Data";
+     mainProgram = "cdo";

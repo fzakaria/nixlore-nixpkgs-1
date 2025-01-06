@@ -1,35 +1,34 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p4: fix darwin build
-Date: Mon, 06 Jan 2025 18:41:56 +0000
-Message-ID: <371520.patch.64646c982c9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4: fix darwin build
+Date: Mon, 06 Jan 2025 18:42:38 +0000
+Message-ID: <371520.c2573697970@nixpkgs.nixlore.dev>
 In-Reply-To: <371520@nixpkgs.nixlore.dev>
 References: <371520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371520/commits/64646c982c9cc5fbbfc9991cb182b5b0ff779bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371520#issuecomment-2573697970
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/p4/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
-index 9bca47e60892..3dd91492e904 100644
---- a/pkgs/applications/version-management/p4/default.nix
-+++ b/pkgs/applications/version-management/p4/default.nix
-@@ -45,6 +45,12 @@ stdenv.mkDerivation (finalAttrs: rec {
-     sha256 = "sha256-6+DOJPeVzP4x0UsN9MlZRAyusapBTICX0BuyvVBQBC8=";
-   };
- 
-+  postPatch = lib.optionals stdenv.hostPlatform.isDarwin ''
-+    # same error as https://github.com/pocoproject/poco/issues/4586
-+    substituteInPlace zlib/zutil.h \
-+      --replace-fail '#if defined(MACOS) || defined(TARGET_OS_MAC)' '#if defined(MACOS)'
-+  '';
-+
-   nativeBuildInputs = [ jam ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371520`
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371520`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- p4
+- p4.bin
+- p4.dev

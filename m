@@ -1,43 +1,21 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inshellisense: 0.0.1-rc.18 -> 0.0.1-rc.20
-Date: Mon, 06 Jan 2025 18:48:24 +0000
-Message-ID: <371521.patch.3e81bbdb25c0@nixpkgs.nixlore.dev>
-In-Reply-To: <371521@nixpkgs.nixlore.dev>
-References: <371521@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql on darwin with tests enabled
+Date: Mon, 06 Jan 2025 18:49:57 +0000
+Message-ID: <371242.c2573709919@nixpkgs.nixlore.dev>
+In-Reply-To: <371242@nixpkgs.nixlore.dev>
+References: <371242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371521/commits/3e81bbdb25c03c35a75c7e526e659f04912388a8
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371242#issuecomment-2573709919
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/inshellisense/compare/refs/tags/0.0.1-rc.18...0.0.1-rc.20
----
- pkgs/by-name/in/inshellisense/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I don’t suppose you can ask the tests to create a smaller shared memory segment?
 
-diff --git a/pkgs/by-name/in/inshellisense/package.nix b/pkgs/by-name/in/inshellisense/package.nix
-index 0f73a0938621..3b811d34c79b 100644
---- a/pkgs/by-name/in/inshellisense/package.nix
-+++ b/pkgs/by-name/in/inshellisense/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "inshellisense";
--  version = "0.0.1-rc.18";
-+  version = "0.0.1-rc.20";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = pname;
-     tag = version;
--    hash = "sha256-9cSygGQar2rD3lorehlNmUzd0ZnABNJSJwmoNH3MTmk=";
-+    hash = "sha256-UGF7tARMnRaeIEKUhYa63hBpEoMb6qV209ECPirkgyg=";
-   };
- 
--  npmDepsHash = "sha256-/FSzeHPgVb5OB6mjP5GYAYBdTmk93xyWJI+NH7L61Do=";
-+  npmDepsHash = "sha256-ycU0vEMgiKBaGKWMBPzQfIvBx6Q7jIHxgzZyi9VGBhw=";
- 
-   # Needed for dependency `@homebridge/node-pty-prebuilt-multiarch`
-   # On Darwin systems the build fails with,
+I tried and failed. The tests, too.
+
+> My guess is Rosetta 2 weirdness (Hydra emulates `x86_64-darwin` on `aarch64-darwin`).
+
+I'll probably just disable the tests for x86_64-darwin again. It's not that we had them enabled for long anyway, until recently the tests for darwin were not enabled at all for a long time. Seems like we only tested aarch64-darwin in #358248.

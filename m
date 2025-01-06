@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librenms: generate i18n files
-Date: Mon, 06 Jan 2025 15:09:31 +0000
-Message-ID: <367646.merged.1736176171@nixpkgs.nixlore.dev>
-In-Reply-To: <367646@nixpkgs.nixlore.dev>
-References: <367646@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskell.compiler.ghc{8107,902,92*,94*} on *-darwin
+Date: Mon, 06 Jan 2025 15:13:55 +0000
+Message-ID: <367686.c2573318037@nixpkgs.nixlore.dev>
+In-Reply-To: <367686@nixpkgs.nixlore.dev>
+References: <367686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367646
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367686#issuecomment-2573318037
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ee7506a03a9e8151a64aecde71e370c6d436aa.
+Don't touch `useLLVM`, `llvmPackages` nor `buildTargetLlvmPackages`, they concern GHC's LLVM backend for Haskell code gen. You need to override the `stdenv` the derivation uses. This may not be enough, though, as GHC also pulls in `buildPackages.stdenv.cc` which can not be overridden as easily (you'll have to try it, it may not matter during native compilation).

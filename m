@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ganga Ram" <Ganga.Ram@tii.ae>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tetragon: 0.1.1 -> 1.2.0
-Date: Mon, 06 Jan 2025 19:13:19 +0000
-Message-ID: <371525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tetragon: 0.1.1 -> 1.2.0
+Date: Mon, 06 Jan 2025 19:13:20 +0000
+Message-ID: <371525.patch.cc6fdab04059@nixpkgs.nixlore.dev>
+In-Reply-To: <371525@nixpkgs.nixlore.dev>
+References: <371525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371525/commits/cc6fdab04059919ac95c502cfc21706bcb67cef8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356642.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Ganga Ram <Ganga.Ram@tii.ae>
+(cherry picked from commit 927bf0fee446a8c0574e013368fc6659ba7fc0e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/371525
-base-commit: f66851c67166a45c77bb2503363115a526c13df8
+ pkgs/by-name/te/tetragon/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
+index 3806e5e56163..018c8c4f3fcd 100644
+--- a/pkgs/by-name/te/tetragon/package.nix
++++ b/pkgs/by-name/te/tetragon/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tetragon";
+-  version = "0.11.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cilium";
+@@ -41,6 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  # For BPF compilation
++  hardeningDisable = [
++    "zerocallusedregs"
++  ];
++
+   postPatch = ''
+     substituteInPlace bpf/Makefile --replace '/bin/bash' '${lib.getExe bash}'
+     substituteInPlace pkg/defaults/defaults.go --replace '/var/lib/tetragon/' $out/lib/tetragon/bpf/

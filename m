@@ -1,26 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webdav: 5.7.0 -> 5.7.1
-Date: Mon, 06 Jan 2025 00:27:28 +0000
-Message-ID: <370950.c2571814123@nixpkgs.nixlore.dev>
-In-Reply-To: <370950@nixpkgs.nixlore.dev>
-References: <370950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raze: fix build with gcc14
+Date: Mon, 06 Jan 2025 00:28:48 +0000
+Message-ID: <370738.merged.1736123328@nixpkgs.nixlore.dev>
+In-Reply-To: <370738@nixpkgs.nixlore.dev>
+References: <370738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370950#issuecomment-2571814123
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370738
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370950`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- webdav
+Merged into master as 5fb9d8863b617ad9ae1e54ec1abcda8d1c70aeee.

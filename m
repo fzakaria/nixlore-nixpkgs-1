@@ -1,52 +1,209 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] isa-l: 2.31.0-unstable-2024-04-25 -> 2.31.1
-Date: Mon, 06 Jan 2025 16:21:46 +0000
-Message-ID: <371486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] isa-l: move to by-name
+Date: Mon, 06 Jan 2025 16:21:47 +0000
+Message-ID: <371486.patch.d9d1e233da51@nixpkgs.nixlore.dev>
+In-Reply-To: <371486@nixpkgs.nixlore.dev>
+References: <371486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371486/commits/d9d1e233da515db87f9afae8785cbdc227629f2c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/intel/isa-l/releases/tag/v2.31.1
-
-- **isa-l: move to by-name**
-- **isa-l: 2.31.0-unstable-2024-04-25 -> 2.31.1**
-
-cc @jbedo
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/is/isa-l/package.nix            | 81 ++++++++++++++++++++
+ pkgs/development/libraries/isa-l/default.nix | 81 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 81 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/by-name/is/isa-l/package.nix
+ delete mode 100644 pkgs/development/libraries/isa-l/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371486
-base-commit: 53ae2f054bfc06d82dcda03d921a94a675cc3ea2
+diff --git a/pkgs/by-name/is/isa-l/package.nix b/pkgs/by-name/is/isa-l/package.nix
+new file mode 100644
+index 000000000000..ea4a682f05f6
+--- /dev/null
++++ b/pkgs/by-name/is/isa-l/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  runCommand,
++  autoreconfHook,
++  nix,
++  nasm,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "isa-l";
++  version = "2.31.0-unstable-2024-04-25";
++
++  src = fetchFromGitHub {
++    owner = "intel";
++    repo = "isa-l";
++    rev = "dbaf284e112bea1b90983772a3164e794b923aaf";
++    sha256 = "sha256-eM1K3uObb4eZq0nSfafltp5DuZIDwknUYj9CdLn14lY=";
++  };
++
++  nativeBuildInputs = [
++    nasm
++    autoreconfHook
++  ];
++
++  preConfigure = ''
++    export AS=nasm
++  '';
++
++  passthru = {
++    tests = {
++      igzip =
++        runCommand "test-isa-l-igzip"
++          {
++            nativeBuildInputs = [
++              finalAttrs.finalPackage
++            ];
++            sample =
++              runCommand "nixpkgs-lib.nar"
++                {
++                  nativeBuildInputs = [ nix ];
++                }
++                ''
++                  nix nar --extra-experimental-features nix-command pack ${../../../../lib} > "$out"
++                '';
++            meta = {
++              description = "Cross validation of igzip provided by isa-l with gzip";
++            };
++          }
++          ''
++            HASH_ORIGINAL="$(cat "$sample" | sha256sum | cut -d" " -f1)"
++            HASH_COMPRESSION_TEST="$(igzip -c "$sample" | gzip -d -c | sha256sum | cut -d" " -f1)"
++            HASH_DECOMPRESSION_TEST="$(gzip -c "$sample" | igzip -d -c | sha256sum | cut -d" " -f1)"
++            if [[ "$HASH_COMPRESSION_TEST" != "$HASH_ORIGINAL" ]] || [[ "$HASH_DECOMPRESSION_TEST" != "$HASH_ORIGINAL" ]]; then
++              if [[ "HASH_COMPRESSION_TEST" != "$HASH_ORIGINAL" ]]; then
++                echo "The igzip-compressed file does not decompress to the original file." 1>&2
++              fi
++              if [[ "HASH_DECOMPRESSION_TEST" != "$HASH_ORIGINAL" ]]; then
++                echo "igzip does not decompress the gzip-compressed archive to the original file." 1>&2
++              fi
++              echo "SHA256 checksums:" 1>&2
++              printf '  original file:\t%s\n' "$HASH_ORIGINAL" 1>&2
++              printf '  compression test:\t%s\n' "$HASH_COMPRESSION_TEST" 1>&2
++              printf '  decompression test:\t%s\n' "$HASH_DECOMPRESSION_TEST" 1>&2
++              exit 1
++            fi
++            touch "$out"
++          '';
++    };
++  };
++
++  meta = {
++    description = "Collection of optimised low-level functions targeting storage applications";
++    mainProgram = "igzip";
++    license = lib.licenses.bsd3;
++    homepage = "https://github.com/intel/isa-l";
++    maintainers = with lib.maintainers; [ jbedo ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/development/libraries/isa-l/default.nix b/pkgs/development/libraries/isa-l/default.nix
+deleted file mode 100644
+index ea4a682f05f6..000000000000
+--- a/pkgs/development/libraries/isa-l/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  runCommand,
+-  autoreconfHook,
+-  nix,
+-  nasm,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "isa-l";
+-  version = "2.31.0-unstable-2024-04-25";
+-
+-  src = fetchFromGitHub {
+-    owner = "intel";
+-    repo = "isa-l";
+-    rev = "dbaf284e112bea1b90983772a3164e794b923aaf";
+-    sha256 = "sha256-eM1K3uObb4eZq0nSfafltp5DuZIDwknUYj9CdLn14lY=";
+-  };
+-
+-  nativeBuildInputs = [
+-    nasm
+-    autoreconfHook
+-  ];
+-
+-  preConfigure = ''
+-    export AS=nasm
+-  '';
+-
+-  passthru = {
+-    tests = {
+-      igzip =
+-        runCommand "test-isa-l-igzip"
+-          {
+-            nativeBuildInputs = [
+-              finalAttrs.finalPackage
+-            ];
+-            sample =
+-              runCommand "nixpkgs-lib.nar"
+-                {
+-                  nativeBuildInputs = [ nix ];
+-                }
+-                ''
+-                  nix nar --extra-experimental-features nix-command pack ${../../../../lib} > "$out"
+-                '';
+-            meta = {
+-              description = "Cross validation of igzip provided by isa-l with gzip";
+-            };
+-          }
+-          ''
+-            HASH_ORIGINAL="$(cat "$sample" | sha256sum | cut -d" " -f1)"
+-            HASH_COMPRESSION_TEST="$(igzip -c "$sample" | gzip -d -c | sha256sum | cut -d" " -f1)"
+-            HASH_DECOMPRESSION_TEST="$(gzip -c "$sample" | igzip -d -c | sha256sum | cut -d" " -f1)"
+-            if [[ "$HASH_COMPRESSION_TEST" != "$HASH_ORIGINAL" ]] || [[ "$HASH_DECOMPRESSION_TEST" != "$HASH_ORIGINAL" ]]; then
+-              if [[ "HASH_COMPRESSION_TEST" != "$HASH_ORIGINAL" ]]; then
+-                echo "The igzip-compressed file does not decompress to the original file." 1>&2
+-              fi
+-              if [[ "HASH_DECOMPRESSION_TEST" != "$HASH_ORIGINAL" ]]; then
+-                echo "igzip does not decompress the gzip-compressed archive to the original file." 1>&2
+-              fi
+-              echo "SHA256 checksums:" 1>&2
+-              printf '  original file:\t%s\n' "$HASH_ORIGINAL" 1>&2
+-              printf '  compression test:\t%s\n' "$HASH_COMPRESSION_TEST" 1>&2
+-              printf '  decompression test:\t%s\n' "$HASH_DECOMPRESSION_TEST" 1>&2
+-              exit 1
+-            fi
+-            touch "$out"
+-          '';
+-    };
+-  };
+-
+-  meta = {
+-    description = "Collection of optimised low-level functions targeting storage applications";
+-    mainProgram = "igzip";
+-    license = lib.licenses.bsd3;
+-    homepage = "https://github.com/intel/isa-l";
+-    maintainers = with lib.maintainers; [ jbedo ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd1a3db79f56..83f47ba2fc8f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8679,8 +8679,6 @@ with pkgs;
+ 
+   hci = callPackage ../development/tools/continuous-integration/hci { };
+ 
+-  isa-l = callPackage ../development/libraries/isa-l { };
+-
+   niv = lib.getBin (haskell.lib.compose.justStaticExecutables haskellPackages.niv);
+ 
+   ormolu = lib.getBin (haskell.lib.compose.justStaticExecutables haskellPackages.ormolu);

@@ -1,51 +1,35 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "Yechiel Worenklein" <41305372+yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smap: init at 0.1.12
-Date: Mon, 06 Jan 2025 11:32:14 +0000
-Message-ID: <371402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yechielw
+Date: Mon, 06 Jan 2025 11:32:15 +0000
+Message-ID: <371402.patch.c518e58752d5@nixpkgs.nixlore.dev>
+In-Reply-To: <371402@nixpkgs.nixlore.dev>
+References: <371402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371402/commits/c518e58752d508ca28bc660cba85bc720f1d2cdf
 X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Smap, passive Nmap like scanner built with shodan.io
-written in go
-New PR after messing up https://github.com/NixOS/nixpkgs/pull/371146/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371402
-base-commit: 860e5bd860252a2226f0ab6688ced1072a45b34b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index edb71c74ff8d..e10c365091b8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25019,6 +25019,12 @@
+     githubId = 58453832;
+     keys = [ { fingerprint = "FD0A C425 9EF5 4084 F99F 9B47 2ACC 9749 7C68 FAD4"; } ];
+   };
++  yechielw = {
++    name = "yechielw";
++    email = "yechielworen@gmail.com";
++    github = "yechielw";
++    githubId = 41305372;
++  };
+   yelite = {
+     name = "Lite Ye";
+     email = "yelite958@gmail.com";

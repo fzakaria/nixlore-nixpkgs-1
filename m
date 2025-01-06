@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build-bazel-package: added rm of extra local folders for toolchain configuration in latest bazel versions.
-Date: Mon, 06 Jan 2025 02:19:25 +0000
-Message-ID: <370242.merged.1736129965@nixpkgs.nixlore.dev>
-In-Reply-To: <370242@nixpkgs.nixlore.dev>
-References: <370242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-01-02
+Date: Mon, 06 Jan 2025 07:04:29 +0000
+Message-ID: <370318.r2531478519@nixpkgs.nixlore.dev>
+In-Reply-To: <370318@nixpkgs.nixlore.dev>
+References: <370318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370242
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370318#pullrequestreview-2531478519
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1944a966101bd15e055bf2d04378b96d0ed9f2bf.
+Approved.
+
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

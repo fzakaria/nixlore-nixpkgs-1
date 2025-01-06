@@ -1,17 +1,15 @@
-From: "biodranik" <biodranik@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replaceStdenv ignores all stdenvAdapters and stdenv overrides
-Date: Wed, 01 Jan 2025 17:43:29 +0000
-Message-ID: <300579.c2567091482@nixpkgs.nixlore.dev>
-In-Reply-To: <300579@nixpkgs.nixlore.dev>
-References: <300579@nixpkgs.nixlore.dev>
+Subject: Re: Improve the default Firefox installation in Gnome ISO to ease nixos new users.
+Date: Mon, 06 Jan 2025 04:44:48 +0000
+Message-ID: <300577.c2572266396@nixpkgs.nixlore.dev>
+In-Reply-To: <300577@nixpkgs.nixlore.dev>
+References: <300577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300579#issuecomment-2567091482
-X-GitHub-Login: biodranik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300577#issuecomment-2572266396
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben did you find a way to use mold or gold linkers globally for all dependencies?
-
-@silvanshade The issue looks important, keeping it open would be more beneficial.
+Is there still an issue here?

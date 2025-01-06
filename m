@@ -1,74 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylutron-caseta: 0.22.0 -> 0.23.0
-Date: Mon, 06 Jan 2025 21:54:52 +0000
-Message-ID: <371567.patch.ff3b20975609@nixpkgs.nixlore.dev>
-In-Reply-To: <371567@nixpkgs.nixlore.dev>
-References: <371567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.aiolifx-themes: 0.5.8 -> 0.6.0
+Date: Mon, 06 Jan 2025 21:59:27 +0000
+Message-ID: <371568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371567/commits/ff3b209756096a2befcaa83b3058cb4900a4a0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371568
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gurumitts/pylutron-caseta/compare/refs/tags/v0.22.0...v0.23.0
+Diff: https://github.com/Djelibeybi/aiolifx-themes/compare/refs/tags/v0.5.8...v0.6.0
 
-Changelog: https://github.com/gurumitts/pylutron-caseta/blob/v0.23.0/CHANGELOG.md
+Changelog: https://github.com/Djelibeybi/aiolifx-themes/releases/tag/v0.6.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pylutron-caseta/default.nix   | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylutron-caseta/default.nix b/pkgs/development/python-modules/pylutron-caseta/default.nix
-index 3d2f1f2e8658..4a0a2105d172 100644
---- a/pkgs/development/python-modules/pylutron-caseta/default.nix
-+++ b/pkgs/development/python-modules/pylutron-caseta/default.nix
-@@ -6,6 +6,7 @@
-   cryptography,
-   fetchFromGitHub,
-   hatchling,
-+  orjson,
-   pytest-asyncio,
-   pytest-timeout,
-   pytestCheckHook,
-@@ -16,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pylutron-caseta";
--  version = "0.22.0";
-+  version = "0.23.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,12 +26,15 @@ buildPythonPackage rec {
-     owner = "gurumitts";
-     repo = "pylutron-caseta";
-     tag = "v${version}";
--    hash = "sha256-8NO1IAm16b5jxjVPSQqOSx5hJjAOAXyOknqwkgPT5Zo=";
-+    hash = "sha256-p8c+WY+x5KcF7r6FXeF89JNtAwogRZELqXWgDc2iJek=";
-   };
- 
--  nativeBuildInputs = [ hatchling ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [ cryptography ] ++ lib.optionals (pythonOlder "3.11") [ async-timeout ];
-+  dependencies = [
-+    cryptography
-+    orjson
-+  ] ++ lib.optionals (pythonOlder "3.11") [ async-timeout ];
- 
-   optional-dependencies = {
-     cli = [
-@@ -51,10 +55,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "pylutron_caseta" ];
- 
-   meta = with lib; {
--    description = "Python module o control Lutron Caseta devices";
-+    description = "Python module to control Lutron Caseta devices";
-     homepage = "https://github.com/gurumitts/pylutron-caseta";
-     changelog = "https://github.com/gurumitts/pylutron-caseta/blob/v${version}/CHANGELOG.md";
--    license = with licenses; [ asl20 ];
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371568
+base-commit: 58f12ee8a64f3ec9c7982d1d8ed2ac322d845253

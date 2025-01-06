@@ -1,23 +1,17 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptDES: fix build
-Date: Mon, 06 Jan 2025 07:57:49 +0000
-Message-ID: <369877.rc1903795339@nixpkgs.nixlore.dev>
-In-Reply-To: <369877.rc1903346420@nixpkgs.nixlore.dev>
-References: <369877@nixpkgs.nixlore.dev> <369877.rc1903346420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2024.1224.1 -> 2025.101.0
+Date: Mon, 06 Jan 2025 08:40:14 +0000
+Message-ID: <369925.c2572575428@nixpkgs.nixlore.dev>
+In-Reply-To: <369925@nixpkgs.nixlore.dev>
+References: <369925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369877#discussion_r1903795339
-X-GitHub-Login: dibenzepin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369925#issuecomment-2572575428
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -5018,6 +5018,10 @@ with self; {
->        url = "mirror://cpan/authors/id/D/DP/DPARIS/Crypt-DES-2.07.tar.gz";
->        hash = "sha256-LbHrtYN7TLIAUcDuW3M7RFPjE33wqSMGA0yGdiHt1+c=";
->      };
-> +    patches = [
+apologies, looks to be an nvidia config issue. Seems like `eglinfo` also returns the same error with `libEGL warning: egl: failed to create dri2 screen`, I'll have to look into this in my own time haha.
 
-oop, missed that, sorry
-should really get around to setting up editorconfig in helix...
+###### (I originally assumed it was an issue with this package seeing as I don't see that error on games through steam and other native linux games.)

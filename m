@@ -1,39 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.35.92 -> 1.35.93, python312Packages.botocore-stubs: 1.35.92 -> 1.35.93
-Date: Mon, 06 Jan 2025 22:44:40 +0000
-Message-ID: <371587.c2574056375@nixpkgs.nixlore.dev>
-In-Reply-To: <371587@nixpkgs.nixlore.dev>
-References: <371587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohomeconnect: 0.7.2 -> 0.7.5
+Date: Mon, 06 Jan 2025 22:47:05 +0000
+Message-ID: <371589.merged.1736203625@nixpkgs.nixlore.dev>
+In-Reply-To: <371589@nixpkgs.nixlore.dev>
+References: <371589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371587#issuecomment-2574056375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371589
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371587`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+Merged into master as ce16c0fdec208eec0f84bffc2bc78c8159ae361c.

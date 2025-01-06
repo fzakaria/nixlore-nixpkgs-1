@@ -1,23 +1,26 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sly: 0.4.0 -> 1.0.0
-Date: Mon, 06 Jan 2025 03:08:55 +0000
-Message-ID: <371177.rc1903606284@nixpkgs.nixlore.dev>
-In-Reply-To: <371177@nixpkgs.nixlore.dev>
-References: <371177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.44.4 -> 1.44.5
+Date: Mon, 06 Jan 2025 03:09:00 +0000
+Message-ID: <371301.c2572195449@nixpkgs.nixlore.dev>
+In-Reply-To: <371301@nixpkgs.nixlore.dev>
+References: <371301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371177#discussion_r1903606284
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371301#issuecomment-2572195449
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/sly/update.sh b/pkgs/by-name/sl/sly/update.sh
-> @@ -0,0 +1,20 @@
-> +#!/usr/bin/env nix-shell
+## `nixpkgs-review` result
 
-you can copy the update logic of flet-client-flutter
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-this is the last bump try: https://r.ryantm.com/log/flet-client-flutter/2024-12-30.log
+Command: `nixpkgs-review pr 371301`
 
-unfortunately the dependency thing breaks often on minors and I have to do manual intervention but it bumps fine with lockfile and stuff
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- broot

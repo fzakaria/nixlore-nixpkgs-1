@@ -1,38 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bratorange" <bratorange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymodbus: migrate to pytest-cov-stub
-Date: Mon, 06 Jan 2025 12:03:05 +0000
-Message-ID: <371409.c2572972072@nixpkgs.nixlore.dev>
-In-Reply-To: <371409@nixpkgs.nixlore.dev>
-References: <371409@nixpkgs.nixlore.dev>
+Subject: conduwuit is missing config option
+Date: Mon, 06 Jan 2025 12:03:11 +0000
+Message-ID: <371410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371409#issuecomment-2572972072
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371410
+X-GitHub-Login: bratorange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The registration_token_file option is not implemented despite being mentioned in the docu of the project. This is an upstream problem which was already fixed girlbossceo/conduwuit#615 , although no release withe fix was made. Only a prerelease. Can we update to a prerelease like this?
+https://github.com/girlbossceo/conduwuit/releases/tag/v0.5.0-rc2
 
-Command: `nixpkgs-review pr 371409`
+@niklaskorz 
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- expliot
-- expliot.dist
-- home-assistant-component-tests.iskra
-- home-assistant-component-tests.modbus
-- home-assistant-custom-components.solax_modbus
-- python312Packages.pyiskra
-- python312Packages.pyiskra.dist
-- python312Packages.pymodbus
-- python312Packages.pymodbus.dist
-- python313Packages.pyiskra
-- python313Packages.pyiskra.dist
-- python313Packages.pymodbus
-- python313Packages.pymodbus.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/371410

@@ -1,29 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.astroid-filterbanks: 0.4.0 -> 0.4.0-unstable-2024-12-02
-Date: Mon, 06 Jan 2025 02:38:03 +0000
-Message-ID: <371013.rc1903534839@nixpkgs.nixlore.dev>
-In-Reply-To: <371013.patch.62168d3ae622@nixpkgs.nixlore.dev>
-References: <371013@nixpkgs.nixlore.dev> <371013.patch.62168d3ae622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigbee2mqtt_2: init at 2.1.1
+Date: Mon, 06 Jan 2025 02:47:35 +0000
+Message-ID: <371053.rc1903556910@nixpkgs.nixlore.dev>
+In-Reply-To: <371053.rc1903517396@nixpkgs.nixlore.dev>
+References: <371053@nixpkgs.nixlore.dev> <371053.rc1903517396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371013#discussion_r1903534839
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371053#discussion_r1903556910
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-> @@ -17,23 +18,26 @@
+> diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+> @@ -1,38 +1,60 @@
 > [...]
->    };
+> +  '';
+> +
+> +  dontNpmPrune = true;
 >  
-> -  # np.float is deprecated
-> -  postPatch = ''
-> -    substituteInPlace asteroid_filterbanks/multiphase_gammatone_fb.py \
-> -      --replace-fail "np.float(" "float("
-> -  '';
-> +  patches = [
+>    passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
+>    passthru.updateScript = nix-update-script { };
+>  
+>    meta = with lib; {
 
-can you vendor the patch?
-
-this link can break
+Hi there, I recommend stopping making those suggestions. Efforts are really burned by doing pointless work of removing what boils down to taste most of the time If you really care about `with lib;`, consider writing automation that will take care of this automatically and enforce it in CI.

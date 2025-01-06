@@ -1,55 +1,27 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.castepxbin: allow Numpy 2, clean up
-Date: Mon, 06 Jan 2025 17:44:40 +0000
-Message-ID: <371507.patch.f38f211dc0bc@nixpkgs.nixlore.dev>
-In-Reply-To: <371507@nixpkgs.nixlore.dev>
-References: <371507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgx_ulid: init at 0.2.0
+Date: Mon, 06 Jan 2025 17:45:13 +0000
+Message-ID: <371463.rc1904453067@nixpkgs.nixlore.dev>
+In-Reply-To: <371463.patch.e66f498baf4e@nixpkgs.nixlore.dev>
+References: <371463@nixpkgs.nixlore.dev> <371463.patch.e66f498baf4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371507/commits/f38f211dc0bc4c5bcadc90a386ce20821b753052
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371463#discussion_r1904453067
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/castepxbin/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+> diff --git a/nixos/tests/postgresql/pgx_ulid.nix b/nixos/tests/postgresql/pgx_ulid.nix
 
-diff --git a/pkgs/development/python-modules/castepxbin/default.nix b/pkgs/development/python-modules/castepxbin/default.nix
-index 18e753488d1b..760dfd8c547a 100644
---- a/pkgs/development/python-modules/castepxbin/default.nix
-+++ b/pkgs/development/python-modules/castepxbin/default.nix
-@@ -12,11 +12,10 @@
- buildPythonPackage rec {
-   pname = "castepxbin";
-   version = "0.3.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
--  format = "pyproject";
--
-   src = fetchFromGitHub {
-     owner = "zhubonan";
-     repo = "castepxbin";
-@@ -24,13 +23,17 @@ buildPythonPackage rec {
-     hash = "sha256-6kumVnm4PLRxuKO6Uz0iHzfYuu21hFC7EPRsc3S1kxE=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     scipy
-   ];
- 
-+  pythonRelaxDeps = [
-+    "numpy"
-+  ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
+(possibly out of scope for here, but the resource usage is a problem, not sure whether blocking or not...)
+
+A full VM test is pretty heavy for resource usage.. because we're not running a single VM test, but 10 of them. Running all postgresql related VM tests already takes way too much time / memory right now.
+
+Also VM tests have the downside of not working on darwin, yet, IIRC (this might be outdated, not sure).
+
+I don't see anything specific in those tests that might need a VM test - we could achieve the same with a test based on `postgresqlTestExtension`. There are a few examples of this in other extensions.
+
+Those don't use any expectations, yet - just basic running of SELECT statements. I wonder whether we could extend postgresqlTextExtension to support pgtap-based basic tests.
+
+(there could also be a problem with buildPgrxExtension, not sure if it supports finalAttrs, yet, which we'd need for that)

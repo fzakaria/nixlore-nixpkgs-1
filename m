@@ -1,13 +1,13 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sieve: init at 0.6.1-unstable-2025-01-06
-Date: Mon, 06 Jan 2025 16:44:21 +0000
-Message-ID: <331070.rc1904384610@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 16:50:01 +0000
+Message-ID: <331070.rc1904393611@nixpkgs.nixlore.dev>
 In-Reply-To: <331070.rc1894040364@nixpkgs.nixlore.dev>
 References: <331070@nixpkgs.nixlore.dev> <331070.rc1894040364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331070#discussion_r1904384610
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331070#discussion_r1904393611
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "aarch64-darwin"
 > +    ];
 
-It should run on any architecture that electron supports, which doesn't include all of lib.platforms.darwin – maybe doing `platforms = electron.meta.platforms;` would be best?
+That would indeed be better, thanks!

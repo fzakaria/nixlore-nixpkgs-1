@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch: 1.7.0 -> 1.7.1
-Date: Mon, 06 Jan 2025 16:34:56 +0000
-Message-ID: <371481.c2573474918@nixpkgs.nixlore.dev>
-In-Reply-To: <371481@nixpkgs.nixlore.dev>
-References: <371481@nixpkgs.nixlore.dev>
+Subject: Re: Darwin `stdenvNoCC` pulls in full compiler
+Date: Mon, 06 Jan 2025 16:41:22 +0000
+Message-ID: <371465.c2573487143@nixpkgs.nixlore.dev>
+In-Reply-To: <371465@nixpkgs.nixlore.dev>
+References: <371465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371481#issuecomment-2573474918
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371465#issuecomment-2573487143
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+CC @NixOS/darwin-core @NixOS/llvm

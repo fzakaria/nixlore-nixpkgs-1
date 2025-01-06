@@ -1,25 +1,43 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfm: use upstream patch, use `finalAttrs` pattern and remove `with lib;`
-Date: Mon, 06 Jan 2025 23:00:04 +0000
-Message-ID: <371519.c2574076336@nixpkgs.nixlore.dev>
-In-Reply-To: <371519@nixpkgs.nixlore.dev>
-References: <371519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.nia{aml,arm,class,net,py}: fix Numpy 2 upgrade
+Date: Mon, 06 Jan 2025 23:00:15 +0000
+Message-ID: <371234.c2574076592@nixpkgs.nixlore.dev>
+In-Reply-To: <371234@nixpkgs.nixlore.dev>
+References: <371234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371519#issuecomment-2574076336
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371234#issuecomment-2574076592
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally, I prefer patches as the way of resolving issues for the reasons Emily mentions.
+## `nixpkgs-review` result
 
-However, in this case introducing four patch files for trivial casts felt to me like too much of an overhead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-She is right that flags are easily missed during updates but I did not think that was that serious here:
+Command: `nixpkgs-review pr 371234`
 
-- `-Wno-error` is just a no-op when the error is not present.
-- Since we use specific error name, I would not expect more instances to occur without updating the package.
-  - This will not happen when the upstream is dead.
+---
+### `x86_64-linux`
 
-I have only later discovered that the Git repo is active again. This being the case, the concern about forgetting to remove the flag becomes more relevant. I agree that `fetchpatch`ing then becomes preferable solution.
+  :white_check_mark: 18 packages built:
+
+- python312Packages.niaaml
+- python312Packages.niaaml.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.niaclass
+- python312Packages.niaclass.dist
+- python312Packages.nianet
+- python312Packages.nianet.dist
+- python312Packages.niapy
+- python312Packages.niapy.dist
+- python313Packages.niaaml
+- python313Packages.niaaml.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.niaclass
+- python313Packages.niaclass.dist
+- python313Packages.niapy
+- python313Packages.niapy.dist

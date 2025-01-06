@@ -1,15 +1,125 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
+Subject: [PATCH 01/20] Revert "treewide: format all inactive Nix files" for changedetection-io Commit d9d87c51960050e89c79e4025082ed965e770d68
 Date: Mon, 06 Jan 2025 09:16:49 +0000
-Message-ID: <371337.r2531700937@nixpkgs.nixlore.dev>
-In-Reply-To: <371337@nixpkgs.nixlore.dev>
-References: <371337@nixpkgs.nixlore.dev>
+Message-ID: <371369.patch.6a4e3039d2da@nixpkgs.nixlore.dev>
+In-Reply-To: <371369@nixpkgs.nixlore.dev>
+References: <371369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#pullrequestreview-2531700937
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371369/commits/6a4e3039d2da35e1d47d6d246b1bb1fe29b87682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will do a a real review later.
+---
+ .../by-name/ch/changedetection-io/package.nix | 92 +++++++++----------
+ 1 file changed, 44 insertions(+), 48 deletions(-)
+
+diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
+index b134024184b7..b5a13a11a1ec 100644
+--- a/pkgs/by-name/ch/changedetection-io/package.nix
++++ b/pkgs/by-name/ch/changedetection-io/package.nix
+@@ -1,7 +1,6 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  python3,
++{ lib
++, fetchFromGitHub
++, python3
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -18,50 +17,47 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pythonRelaxDeps = true;
+ 
+-  propagatedBuildInputs =
+-    with python3.pkgs;
+-    [
+-      apprise
+-      beautifulsoup4
+-      brotli
+-      babel
+-      chardet
+-      cryptography
+-      dnspython
+-      elementpath
+-      eventlet
+-      feedgen
+-      flask
+-      flask-compress
+-      flask-cors
+-      flask-expects-json
+-      flask-login
+-      flask-paginate
+-      flask-restful
+-      flask-wtf
+-      greenlet
+-      inscriptis
+-      jinja2
+-      jinja2-time
+-      jsonpath-ng
+-      jq
+-      loguru
+-      lxml
+-      paho-mqtt
+-      playwright
+-      pyee
+-      pyppeteer
+-      pytz
+-      requests
+-      selenium
+-      setuptools
+-      timeago
+-      urllib3
+-      validators
+-      werkzeug
+-      wtforms
+-    ]
+-    ++ requests.optional-dependencies.socks;
++  propagatedBuildInputs = with python3.pkgs; [
++    apprise
++    beautifulsoup4
++    brotli
++    babel
++    chardet
++    cryptography
++    dnspython
++    elementpath
++    eventlet
++    feedgen
++    flask
++    flask-compress
++    flask-cors
++    flask-expects-json
++    flask-login
++    flask-paginate
++    flask-restful
++    flask-wtf
++    greenlet
++    inscriptis
++    jinja2
++    jinja2-time
++    jsonpath-ng
++    jq
++    loguru
++    lxml
++    paho-mqtt
++    playwright
++    pyee
++    pyppeteer
++    pytz
++    requests
++    selenium
++    setuptools
++    timeago
++    urllib3
++    validators
++    werkzeug
++    wtforms
++  ] ++ requests.optional-dependencies.socks;
+ 
+   # tests can currently not be run in one pytest invocation and without docker
+   doCheck = false;

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matcha-rss-digest: 0.6.1 -> 0.7.0
-Date: Mon, 06 Jan 2025 15:22:46 +0000
-Message-ID: <371322.merged.1736176966@nixpkgs.nixlore.dev>
-In-Reply-To: <371322@nixpkgs.nixlore.dev>
-References: <371322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-qtutils: 0.1.1 -> 0.1.2
+Date: Mon, 06 Jan 2025 15:23:31 +0000
+Message-ID: <371318.r2532377999@nixpkgs.nixlore.dev>
+In-Reply-To: <371318@nixpkgs.nixlore.dev>
+References: <371318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371318#pullrequestreview-2532377999
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eca8c6add1b33878b031d0696bac779d707ce17.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smap: init at 0.1.12
-Date: Mon, 06 Jan 2025 15:36:01 +0000
-Message-ID: <371402.r2532403741@nixpkgs.nixlore.dev>
-In-Reply-To: <371402@nixpkgs.nixlore.dev>
-References: <371402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.dctorch: allow Numpy 2
+Date: Mon, 06 Jan 2025 15:36:02 +0000
+Message-ID: <371474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371402#pullrequestreview-2532403741
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371474
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371474
+base-commit: 399d2f74143abbb887264fff0a6ed45aaf8c7dd1

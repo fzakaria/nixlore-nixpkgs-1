@@ -1,15 +1,26 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] smap: init at 0.1.12
-Date: Mon, 06 Jan 2025 11:12:39 +0000
-Message-ID: <371146.closed.1736161959@nixpkgs.nixlore.dev>
-In-Reply-To: <371146@nixpkgs.nixlore.dev>
-References: <371146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] halide: 18.0.0 -> 19.0.0
+Date: Mon, 06 Jan 2025 11:12:41 +0000
+Message-ID: <371394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146
-X-GitHub-Login: yechielw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371394
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Does not yet work. Fails with a silly "stddef.h not found" error.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371394
+base-commit: 5c7d6023851c0170c09faf9e798263adb584c891

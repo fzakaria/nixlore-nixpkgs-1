@@ -1,15 +1,26 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cabinpkg: 0.10.1 -> 0.11.0, renamed from poac
-Date: Mon, 06 Jan 2025 02:03:40 +0000
-Message-ID: <371042.c2572020328@nixpkgs.nixlore.dev>
-In-Reply-To: <371042@nixpkgs.nixlore.dev>
-References: <371042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: 2.3.0 -> 3.0.0
+Date: Mon, 06 Jan 2025 02:13:29 +0000
+Message-ID: <370703.rc1903470779@nixpkgs.nixlore.dev>
+In-Reply-To: <370703.patch.17035a6ec562@nixpkgs.nixlore.dev>
+References: <370703@nixpkgs.nixlore.dev> <370703.patch.17035a6ec562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371042#issuecomment-2572020328
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370703#discussion_r1903470779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fwiw it seems like the build is still producing a binary called `poac`, not `cabin`?
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -197,12 +197,12 @@ in rec {
+>  
+>    dracula = mkTmuxPlugin rec {
+>      pluginName = "dracula";
+> -    version = "2.3.0";
+> +    version = "3.0.0";
+>      src = fetchFromGitHub {
+>        owner = "dracula";
+>        repo = "tmux";
+
+This should be switched over to tag =

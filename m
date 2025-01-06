@@ -1,33 +1,20 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: fix cross
-Date: Mon, 06 Jan 2025 20:14:04 +0000
-Message-ID: <371542.patch.5e98eb8163ae@nixpkgs.nixlore.dev>
-In-Reply-To: <371542@nixpkgs.nixlore.dev>
-References: <371542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linuxPackages.shufflecake: 0.4.4 -> 0.5.1
+Date: Mon, 06 Jan 2025 20:20:39 +0000
+Message-ID: <371543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371542/commits/5e98eb8163aec1b26d9ec8bfc430db3eec383b05
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libgpg-error is both buildInput iand nativeBuildInput
+Bot-based backport to `release-24.11`, triggered by a label in #343906.
 
-Change-Id: Iec2f19ee770fb66aedaa444c16ebf3091b04bcef
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/tools/security/gnupg/24.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 8c340f3b3206..79bb6a5e6a33 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config
-     texinfo
-+    libgpg-error
-   ];
-   buildInputs =
-     [
+GitHub: https://github.com/NixOS/nixpkgs/pull/371543
+base-commit: 2f9c03d94d86d643e3ad300e29c0faa7c4ac3097

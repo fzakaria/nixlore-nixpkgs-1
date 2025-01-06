@@ -1,15 +1,26 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "yasinuslu" <yasinuslu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stanza: 1.9.2 -> 1.10.1
-Date: Mon, 06 Jan 2025 12:42:23 +0000
-Message-ID: <371285.merged.1736167343@nixpkgs.nixlore.dev>
-In-Reply-To: <371285@nixpkgs.nixlore.dev>
-References: <371285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustdesk: 1.3.1 -> 1.3.6
+Date: Mon, 06 Jan 2025 12:42:24 +0000
+Message-ID: <371408.c2573035780@nixpkgs.nixlore.dev>
+In-Reply-To: <371408@nixpkgs.nixlore.dev>
+References: <371408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371285
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371408#issuecomment-2573035780
+X-GitHub-Login: yasinuslu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02611c2d10f1b19c916c4d6198ef9f48a42b6282.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371408`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- rustdesk

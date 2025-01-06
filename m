@@ -1,33 +1,77 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs30.pkgs.aio: Fix build
-Date: Mon, 06 Jan 2025 05:08:49 +0000
-Message-ID: <371346.patch.706e9cbfd392@nixpkgs.nixlore.dev>
-In-Reply-To: <371346@nixpkgs.nixlore.dev>
-References: <371346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: remove obsolete `TARGET_OS_*` workarounds
+Date: Mon, 06 Jan 2025 05:12:33 +0000
+Message-ID: <371310.c2572289480@nixpkgs.nixlore.dev>
+In-Reply-To: <371310@nixpkgs.nixlore.dev>
+References: <371310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371346/commits/706e9cbfd392317485a63f6e1d974ae8b167b2e7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310#issuecomment-2572289480
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c309e66419ee30d9b9d07773ed4e3f14e4ef42ff)
----
- .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 42e2340d7238..06d0ec052c7f 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -754,6 +754,9 @@ let
-         # Optimizer error: too much on the stack
-         ack-menu = ignoreCompilationError super.ack-menu;
- 
-+        # https://github.com/skeeto/emacs-aio/issues/31
-+        aio = ignoreCompilationError super.aio;
-+
-         # https://github.com/gongo/airplay-el/issues/2
-         airplay = addPackageRequires super.airplay [ self.request-deferred ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371310`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- convertlit
+- snapdragon-profiler
+
+  :white_check_mark: 47 packages built:
+
+- _2ship2harkinian
+- alac
+- alac.dev
+- alephone
+- alephone.icons
+- antares
+- avalonia-ilspy
+- bytecode-viewer
+- cdo
+- devilutionx
+- fileshelter
+- firebird (firebird_4)
+- firebird_3
+- flamerobin
+- ghidra-bin
+- gnome-connections
+- gotop
+- gotop.man
+- grandorgue
+- groove
+- gtk-frdp
+- iconConvTools
+- icoutils
+- jwhois
+- keepass
+- libtomcrypt
+- libtommath
+- lms
+- lumafly
+- maltego
+- path-of-building
+- playonlinux
+- protege
+- protege-distribution
+- q4wine
+- remmina
+- scarab
+- shairport-sync
+- shairport-sync-airplay2
+- skeditor
+- smpq
+- space-station-14-launcher
+- stm32cubemx
+- stormlib
+- subtitleedit
+- teeworlds
+- wt (wt4)

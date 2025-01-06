@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] got: 0.106 -> 0.108, format, use nix-update-script, fix darwin build
-Date: Sun, 05 Jan 2025 15:22:04 +0000
-Message-ID: <360965.c2571661318@nixpkgs.nixlore.dev>
-In-Reply-To: <360965@nixpkgs.nixlore.dev>
-References: <360965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] narsil: 1.3.0-350-ga51756908 -> 1.4.0
+Date: Mon, 06 Jan 2025 00:24:32 +0000
+Message-ID: <360714.r2531009099@nixpkgs.nixlore.dev>
+In-Reply-To: <360714@nixpkgs.nixlore.dev>
+References: <360714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360965#issuecomment-2571661318
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360714#pullrequestreview-2531009099
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ℹ️ Building `got` on darwin currently fails due to issue addressed in #369649
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

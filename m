@@ -1,77 +1,52 @@
-From: "Andrei Lapshin" <alapshin@fastmail.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] fava: 1.29 -> 1.30.1
-Date: Mon, 06 Jan 2025 20:10:26 +0000
-Message-ID: <371541.patch.b236f1fbb60c@nixpkgs.nixlore.dev>
-In-Reply-To: <371541@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] gnupg: fix cross
+Date: Mon, 06 Jan 2025 20:14:03 +0000
+Message-ID: <371542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541/commits/b236f1fbb60c6484b2cfaa7945a4833d13de8240
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371542
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fava/package.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+Broken since #352434
+Fixes pkgsCross.armv7l-hf-multiplatform.gnupg
 
-diff --git a/pkgs/by-name/fa/fava/package.nix b/pkgs/by-name/fa/fava/package.nix
-index cf346b7c3640..a7069764ea38 100644
---- a/pkgs/by-name/fa/fava/package.nix
-+++ b/pkgs/by-name/fa/fava/package.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "fava";
--  version = "1.29";
-+  version = "1.30.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UZZ142FchYXqPtHb6EWnKjV+xtJ0Gvu+SovTH6+kVn8=";
-+    hash = "sha256-69Wx9/H7nLDPZP9LOUnDJngY9YTCcr+oQ0E6+xeIWPE=";
-   };
- 
-   postPatch = ''
-@@ -24,11 +24,12 @@ python3Packages.buildPythonApplication rec {
-   dependencies = with python3Packages; [
-     babel
-     beancount
-+    beangulp
-+    beanquery
-     cheroot
-     click
-     flask
-     flask-babel
--    jaraco-functools
-     jinja2
-     markdown2
-     ply
-@@ -39,17 +40,22 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeCheckInputs = [ python3Packages.pytestCheckHook ];
- 
-+  env = {
-+    # Disable some tests when building with beancount2
-+    SNAPSHOT_IGNORE = lib.versions.major python3Packages.beancount.version == "2";
-+  };
-+
-   preCheck = ''
-     export HOME=$TEMPDIR
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Web interface for beancount";
-     mainProgram = "fava";
-     homepage = "https://beancount.github.io/fava";
-     changelog = "https://beancount.github.io/fava/changelog.html";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       bhipple
-       sigmanificient
-     ];
+libgpg-error is both buildInput iand nativeBuildInput
+
+Change-Id: Iec2f19ee770fb66aedaa444c16ebf3091b04bcef
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371542
+base-commit: 9e51fd8b0219b38a8222bc3d06a9d8e48c9451f3

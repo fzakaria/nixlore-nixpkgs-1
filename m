@@ -1,15 +1,37 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-streamdeck: init at 0.9.0
-Date: Mon, 06 Jan 2025 20:39:13 +0000
-Message-ID: <371284.c2573886105@nixpkgs.nixlore.dev>
-In-Reply-To: <371284@nixpkgs.nixlore.dev>
-References: <371284@nixpkgs.nixlore.dev>
+Subject: Package request: python3Packages.tivars
+Date: Mon, 06 Jan 2025 20:41:25 +0000
+Message-ID: <371547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371284#issuecomment-2573886105
-X-GitHub-Login: blackheaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371547
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I've done it!
+## Project description
+
+(copied from repository)
+tivars_lib_py is a Python package for interacting with TI-(e)z80 (82/83/84 series) calculator files, i.e. lists, programs, matrices, appvars, etc.
+
+## Metadata
+
+* homepage URL: https://pypi.org/project/tivars/
+* source URL: https://github.com/TI-Toolkit/tivars_lib_py
+* license: mit
+* platforms: unix
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371547

@@ -1,85 +1,65 @@
 From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python313Packages.tatsu-lts: init at 5.13.1
-Date: Mon, 06 Jan 2025 20:10:19 +0000
-Message-ID: <371541.patch.221f0cb01ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python313Packages.beanquery: 0.1.0 -> 0.1.0-unstable-2025-01-10
+Date: Mon, 06 Jan 2025 20:10:20 +0000
+Message-ID: <371541.patch.853f134e66bd@nixpkgs.nixlore.dev>
 In-Reply-To: <371541@nixpkgs.nixlore.dev>
 References: <371541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541/commits/221f0cb01ee834a122a252ba97edc0d4b1ed060b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541/commits/853f134e66bda99f646cc66b7a1b0ede8e8f3d60
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tatsu-lts/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/tatsu-lts/default.nix
+ .../python-modules/beanquery/default.nix        | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tatsu-lts/default.nix b/pkgs/development/python-modules/tatsu-lts/default.nix
-new file mode 100644
-index 000000000000..48c95206cb46
---- /dev/null
-+++ b/pkgs/development/python-modules/tatsu-lts/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  colorama,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  regex,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tatsu-lts";
-+  version = "5.13.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dnicolodi";
-+    repo = "TatSu-LTS";
-+    tag = "v${version}-LTS";
-+    hash = "sha256-cfGAWZDAnoD3ddhVIkOHyiv7gUDgnAWu1ZBvDEiQ2AQ=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    colorama
-+    regex
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "tatsu" ];
-+
-+  meta = {
-+    description = "Generates Python parsers from grammars in a variation of EBNF";
-+    longDescription = ''
-+      TatSu (the successor to Grako) is a tool that takes grammars in a
-+      variation of EBNF as input, and outputs memoizing (Packrat) PEG parsers in
-+      Python.
-+    '';
-+    homepage = "https://tatsu.readthedocs.io/";
-+    changelog = "https://github.com/dnicolodi/TatSu-LTS/releases/tag/${src.tag}";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ alapshin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9612f532197d..75eb7acec0bf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16065,6 +16065,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/beanquery/default.nix b/pkgs/development/python-modules/beanquery/default.nix
+index f1dad530cbc2..198061c736cf 100644
+--- a/pkgs/development/python-modules/beanquery/default.nix
++++ b/pkgs/development/python-modules/beanquery/default.nix
+@@ -7,18 +7,20 @@
+   python-dateutil,
+   pytestCheckHook,
+   setuptools,
+-  tatsu,
++  tatsu-lts,
+ }:
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "beanquery";
+-  version = "0.1.0";
++  version = "0.1.0-unstable-2025-01-10";
+   pyproject = true;
  
-   tatsu = callPackage ../development/python-modules/tatsu { };
+   src = fetchFromGitHub {
+     owner = "beancount";
+     repo = "beanquery";
+-    tag = "v${version}";
+-    hash = "sha256-1+KTUvnqPceRbzY1OZwOSQdK7f78K9kSwtQfI1SUIa8=";
++    # Pinned at commit where tatsu dependency replaced with tatsu-lts
++    # Later snapsot versions break fava build due to API changes at beanquery/shell.py
++    rev = "e77a67996a54eef2e9d77b6352c74a40164e281d";
++    hash = "sha256-XYfKAscm55lY4YjIGTQ6RMFnCPWemfszpheGQ9qjMiM=";
+   };
  
-+  tatsu-lts = callPackage ../development/python-modules/tatsu-lts { };
-+
-   taxi = callPackage ../development/python-modules/taxi { };
+   build-system = [ setuptools ];
+@@ -27,15 +29,12 @@ buildPythonPackage rec {
+     beancount
+     click
+     python-dateutil
+-    tatsu
++    tatsu-lts
+   ];
  
-   taxii2-client = callPackage ../development/python-modules/taxii2-client { };
+-  pythonRelaxDeps = [ "tatsu" ];
+-
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [
+-    "beancount"
+     "beanquery"
+   ];
+ 

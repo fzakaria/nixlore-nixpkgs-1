@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fs: re-add setuptools
-Date: Mon, 06 Jan 2025 08:25:23 +0000
-Message-ID: <368857.merged.1736151923@nixpkgs.nixlore.dev>
-In-Reply-To: <368857@nixpkgs.nixlore.dev>
-References: <368857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyoxigraph: init at 0.4.5
+Date: Mon, 06 Jan 2025 09:12:35 +0000
+Message-ID: <368568.c2572640699@nixpkgs.nixlore.dev>
+In-Reply-To: <368568@nixpkgs.nixlore.dev>
+References: <368568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368857
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368568#issuecomment-2572640699
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b9c7ebcbeee4dd5800d334f0e27680d93174e1cc.
+@ofborg eval

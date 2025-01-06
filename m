@@ -1,25 +1,26 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
-Date: Mon, 06 Jan 2025 19:16:42 +0000
-Message-ID: <371337.rc1904540782@nixpkgs.nixlore.dev>
-In-Reply-To: <371337.rc1904505321@nixpkgs.nixlore.dev>
-References: <371337@nixpkgs.nixlore.dev> <371337.rc1904505321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inori: init at 0.2.1
+Date: Mon, 06 Jan 2025 19:18:22 +0000
+Message-ID: <371494.c2573755032@nixpkgs.nixlore.dev>
+In-Reply-To: <371494@nixpkgs.nixlore.dev>
+References: <371494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1904540782
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371494#issuecomment-2573755032
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/expect-failure.sh b/pkgs/build-support/testers/expect-failure.sh
-> @@ -35,7 +35,28 @@ echo "testBuildFailure: Original builder produced exit code: $r"
->  # -----------------------------------------
->  # Write the build log to the default output
->  #
-> -# # from stdenv setup.sh
-> +# # based on stdenv setup.sh
+## `nixpkgs-review` result
 
-Thanks for the feedback and guidance.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I've pushed this as a `fixup` commit. I can squash once @roberth has had chance to chime in.
+Command: `nixpkgs-review pr 371494`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inori

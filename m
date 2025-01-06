@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: move the plugin patch from `plugins` to `withPlugins`
-Date: Mon, 06 Jan 2025 10:13:41 +0000
-Message-ID: <369770.c2572792213@nixpkgs.nixlore.dev>
-In-Reply-To: <369770@nixpkgs.nixlore.dev>
-References: <369770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Mon, 06 Jan 2025 10:20:43 +0000
+Message-ID: <369729.c2572804852@nixpkgs.nixlore.dev>
+In-Reply-To: <369729@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369770#issuecomment-2572792213
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2572804852
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please format the file to fix the nixfmt check.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369729`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- orca-slicer
+- orca-slicer.debug

@@ -1,50 +1,58 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mame: fix on darwin
-Date: Mon, 06 Jan 2025 12:33:22 +0000
-Message-ID: <371422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mame: fix on darwin
+Date: Mon, 06 Jan 2025 12:33:23 +0000
+Message-ID: <371422.patch.d083ebba5d1c@nixpkgs.nixlore.dev>
+In-Reply-To: <371422@nixpkgs.nixlore.dev>
+References: <371422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371422/commits/d083ebba5d1cdfdbede048a237fe6e9ef0c751c6
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix MAME for Darwin
-|||
-|-|-|
-|https://github.com/user-attachments/assets/398fca53-91ad-4b8f-95f8-9e054143c532|https://github.com/user-attachments/assets/37aa1a80-7a13-4fef-8448-083397cc3a04|
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/mame/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371422
-base-commit: f7a8f92076fec22b9a4aa19ed48418355e0e459f
+diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
+index 86948a575ca9..de203d104413 100644
+--- a/pkgs/applications/emulators/mame/default.nix
++++ b/pkgs/applications/emulators/mame/default.nix
+@@ -7,6 +7,7 @@
+   SDL2_ttf,
+   copyDesktopItems,
+   expat,
++  fetchurl,
+   flac,
+   fontconfig,
+   glm,
+@@ -18,7 +19,6 @@
+   libpulseaudio,
+   makeDesktopItem,
+   makeWrapper,
+-  papirus-icon-theme,
+   pkg-config,
+   portaudio,
+   portmidi,
+@@ -156,7 +156,10 @@ stdenv.mkDerivation rec {
+   # to the final package after we figure out how they work
+   installPhase =
+     let
+-      icon = "${papirus-icon-theme}/share/icons/Papirus/32x32/apps/mame.svg";
++      icon = fetchurl {
++        url = "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/refs/heads/master/Papirus/32x32/apps/mame.svg";
++        hash = "sha256-s44Xl9UGizmddd/ugwABovM8w35P0lW9ByB69MIpG+E=";
++      };
+     in
+     ''
+       runHook preInstall
+@@ -222,7 +225,6 @@ stdenv.mkDerivation rec {
+     ];
+     maintainers = with maintainers; [ thiagokokada ];
+     platforms = platforms.unix;
+-    broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "mame";
+   };
+ }

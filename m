@@ -1,19 +1,28 @@
-From: "implr" <implr@users.noreply.github.com>
+From: "kquick" <kquick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinx: re-enable cython test
-Date: Mon, 06 Jan 2025 21:34:19 +0000
-Message-ID: <365705.c2573966879@nixpkgs.nixlore.dev>
-In-Reply-To: <365705@nixpkgs.nixlore.dev>
-References: <365705@nixpkgs.nixlore.dev>
+Subject: Re: There is no tag 24.11
+Date: Mon, 06 Jan 2025 22:33:38 +0000
+Message-ID: <365885.c2574043437@nixpkgs.nixlore.dev>
+In-Reply-To: <365885@nixpkgs.nixlore.dev>
+References: <365885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365705#issuecomment-2573966879
-X-GitHub-Login: implr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365885#issuecomment-2574043437
+X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OOI does this have to be cython_0? The 7.4.7 pyproject.toml [claims cython>=3.0](https://github.com/sphinx-doc/sphinx/blob/0d912c85fd3ec385432fe707f6a0678425d1e841/pyproject.toml#L98C6-L98C12), which would be normal cython, I think?
+This is a significant change relative previous usage.
 
-Hm, you're right. I was going off the state as it was when it was disabled in nixpkgs, which was a long while ago.
+For flake inputs, a version was referenced simply by the release: 
+>  { inputs = { nixpkgs.url = "github:nixos/nixpkgs/24.05"; ... }; }
 
-It'd maybe be better if we could break the cycle and depend on distutils somehow, but I don't see an obvious way. The setuptools hack it is then.
+It's not clear to me from the discussion above if the intention is that we should switch the nomenclature to
+
+> { inputs = { nixpkgs.url = "github:nixos/nixpkgs/branch-off-24.11"; } }
+
+or to 
+
+> { inputs = { nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11"; } }
+
+The latter is confusing if the user is using nix on a non-nixos system, and the former is ... odd. In either case, I would suggest adding this to the release notes and also to flake documentation.

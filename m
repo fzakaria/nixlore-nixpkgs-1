@@ -1,17 +1,26 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] josm: 19253 -> 19277
-Date: Mon, 06 Jan 2025 04:40:36 +0000
-Message-ID: <371299.r2531312114@nixpkgs.nixlore.dev>
-In-Reply-To: <371299@nixpkgs.nixlore.dev>
-References: <371299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 24.11.0-0 -> 24.12.0-0
+Date: Mon, 06 Jan 2025 04:41:02 +0000
+Message-ID: <371319.c2572263445@nixpkgs.nixlore.dev>
+In-Reply-To: <371319@nixpkgs.nixlore.dev>
+References: <371319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371299#pullrequestreview-2531312114
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371319#issuecomment-2572263445
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371319`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hoppscotch

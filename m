@@ -1,27 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.astroid-filterbanks: 0.4.0 -> 0.4.0-unstable-2024-12-02
-Date: Mon, 06 Jan 2025 03:09:36 +0000
-Message-ID: <371013.rc1903606497@nixpkgs.nixlore.dev>
-In-Reply-To: <371013.rc1903534839@nixpkgs.nixlore.dev>
-References: <371013@nixpkgs.nixlore.dev> <371013.rc1903534839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srec2bin: init at 1.51
+Date: Mon, 06 Jan 2025 03:33:56 +0000
+Message-ID: <370834.c2572213258@nixpkgs.nixlore.dev>
+In-Reply-To: <370834@nixpkgs.nixlore.dev>
+References: <370834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371013#discussion_r1903606497
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370834#issuecomment-2572213258
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-> @@ -17,23 +18,26 @@
-> [...]
->    };
->  
-> -  # np.float is deprecated
-> -  postPatch = ''
-> -    substituteInPlace asteroid_filterbanks/multiphase_gammatone_fb.py \
-> -      --replace-fail "np.float(" "float("
-> -  '';
-> +  patches = [
+## `nixpkgs-review` result
 
-We reference over 2000 patches from GitHub in this repo. Why would this one suddenly break?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370834`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- srec2bin

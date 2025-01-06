@@ -1,17 +1,29 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: 3.0.0 -> 3.0.1
-Date: Mon, 06 Jan 2025 13:45:56 +0000
-Message-ID: <371437.r2532173185@nixpkgs.nixlore.dev>
-In-Reply-To: <371437@nixpkgs.nixlore.dev>
-References: <371437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zerotier desktop UI
+Date: Mon, 06 Jan 2025 13:46:01 +0000
+Message-ID: <371419.rc1904170513@nixpkgs.nixlore.dev>
+In-Reply-To: <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
+References: <371419@nixpkgs.nixlore.dev> <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371437#pullrequestreview-2532173185
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#discussion_r1904170513
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix b/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    gnumake
+> +  ];
+> +
+> +  buildInputs = [
+> +    gcc
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+```suggestion
+```
+`gcc` is included in the Rust stdenv.

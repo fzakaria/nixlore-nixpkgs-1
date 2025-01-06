@@ -1,71 +1,41 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/16]_fizz:_add_patch_for_glog_=E2=89=A5_0.7.0?=
-Date: Mon, 06 Jan 2025 23:58:58 +0000
-Message-ID: <371610.patch.b47bfcac9407@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] mvfst: 2024.12.09.00 -> 2025.01.06.00
+Date: Mon, 06 Jan 2025 23:58:59 +0000
+Message-ID: <371610.patch.61573fe6af0c@nixpkgs.nixlore.dev>
 In-Reply-To: <371610@nixpkgs.nixlore.dev>
 References: <371610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/b47bfcac940720362115d2fb885447ff55dd10db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/61573fe6af0c37997c1b9f08ce020b728c7b92b7
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/facebook/mvfst/compare/refs/tags/v2024.12.09.00...v2025.01.06.00
 ---
- pkgs/by-name/fi/fizz/glog-0.7.patch | 30 +++++++++++++++++++++++++++++
- pkgs/by-name/fi/fizz/package.nix    |  4 ++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/fi/fizz/glog-0.7.patch
+ pkgs/by-name/mv/mvfst/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fi/fizz/glog-0.7.patch b/pkgs/by-name/fi/fizz/glog-0.7.patch
-new file mode 100644
-index 000000000000..263cce53baa9
---- /dev/null
-+++ b/pkgs/by-name/fi/fizz/glog-0.7.patch
-@@ -0,0 +1,30 @@
-+diff --git a/fizz/CMakeLists.txt b/fizz/CMakeLists.txt
-+index c60177c2b9..425326c529 100644
-+--- a/fizz/CMakeLists.txt
-++++ b/fizz/CMakeLists.txt
-+@@ -50,7 +50,7 @@
-+ find_package(fmt CONFIG REQUIRED)
-+ 
-+ find_package(OpenSSL REQUIRED)
-+-find_package(Glog REQUIRED)
-++find_package(Glog CONFIG REQUIRED)
-+ find_package(Threads REQUIRED)
-+ find_package(Zstd REQUIRED)
-+ if (UNIX AND NOT APPLE)
-+@@ -198,7 +198,6 @@
-+     ${sodium_INCLUDE_DIR}
-+     ${ZSTD_INCLUDE_DIR}
-+   PRIVATE
-+-    ${GLOG_INCLUDE_DIRS}
-+     ${FIZZ_INCLUDE_DIRECTORIES}
-+ )
-+ 
-+@@ -212,7 +211,7 @@
-+     ZLIB::ZLIB
-+     ${ZSTD_LIBRARY}
-+   PRIVATE
-+-    ${GLOG_LIBRARIES}
-++    glog::glog
-+     ${GFLAGS_LIBRARIES}
-+     ${FIZZ_LINK_LIBRARIES}
-+     ${CMAKE_DL_LIBS}
-diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index 7079baf88e2a..3d09d856ef4f 100644
---- a/pkgs/by-name/fi/fizz/package.nix
-+++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -41,6 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ENMWP4CkJHe6Z0qsRNkmgw8NcYQvduAs7jIZLwirsCs=";
+diff --git a/pkgs/by-name/mv/mvfst/package.nix b/pkgs/by-name/mv/mvfst/package.nix
+index 7e961b52e65c..7823ea3ab2e6 100644
+--- a/pkgs/by-name/mv/mvfst/package.nix
++++ b/pkgs/by-name/mv/mvfst/package.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mvfst";
+-  version = "2024.12.09.00";
++  version = "2025.01.06.00";
+ 
+   outputs = [
+     "bin"
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebook";
+     repo = "mvfst";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AZauUGOJxspBLSg3bAV3xviYkH4wm7aPJ8SrD+mPHBM=";
++    hash = "sha256-xgqVksPcm9CStAK32oNz7DT0CVzFb8ANohNxtyP0iT0=";
    };
  
-+  patches = [
-+    ./glog-0.7.patch
-+  ];
-+
    nativeBuildInputs = [
-     cmake
-     ninja

@@ -1,15 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbg: init at 0.2.0
+Subject: Re: [PATCH 0/1] python312Packages.py2bit: 0.3.0 -> 0.3.3
 Date: Mon, 06 Jan 2025 02:58:25 +0000
-Message-ID: <371106.c2572178709@nixpkgs.nixlore.dev>
-In-Reply-To: <371106@nixpkgs.nixlore.dev>
-References: <371106@nixpkgs.nixlore.dev>
+Message-ID: <371196.rc1903591808@nixpkgs.nixlore.dev>
+In-Reply-To: <371196.patch.2d67d1e7926e@nixpkgs.nixlore.dev>
+References: <371196@nixpkgs.nixlore.dev> <371196.patch.2d67d1e7926e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371106#issuecomment-2572178709
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371196#discussion_r1903591808
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is not a library, no. Though when I tried in by-name, ocamlPackages was missing in the argset.
+> diff --git a/pkgs/development/python-modules/py2bit/default.nix b/pkgs/development/python-modules/py2bit/default.nix
+> @@ -1,29 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [ "py2bitTest/test.py" ];
+> +
+
+`passthru.updateScript = gitUpdater {}`

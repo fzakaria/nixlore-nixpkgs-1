@@ -1,43 +1,30 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] loco-cli: 0.2.9 -> 0.12.0
-Date: Mon, 06 Jan 2025 06:05:05 +0000
-Message-ID: <371352.patch.afb67b211cbb@nixpkgs.nixlore.dev>
-In-Reply-To: <371352@nixpkgs.nixlore.dev>
-References: <371352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add noghartt
+Date: Mon, 06 Jan 2025 06:05:37 +0000
+Message-ID: <371262.c2572344445@nixpkgs.nixlore.dev>
+In-Reply-To: <371262@nixpkgs.nixlore.dev>
+References: <371262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371352/commits/afb67b211cbb2cc77b709a112bf03f9a084a3a77
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371262#issuecomment-2572344445
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/loco-cli/0.2.9/0.12.0
+Hello,
 
-Changelog: https://github.com/loco-rs/loco/blob/master/CHANGELOG.md
----
- pkgs/by-name/lo/loco-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thank you for your request.
 
-diff --git a/pkgs/by-name/lo/loco-cli/package.nix b/pkgs/by-name/lo/loco-cli/package.nix
-index 453877f87782..d711f150d130 100644
---- a/pkgs/by-name/lo/loco-cli/package.nix
-+++ b/pkgs/by-name/lo/loco-cli/package.nix
-@@ -5,14 +5,14 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "loco-cli";
--  version = "0.2.9";
-+  version = "0.12.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-AhL+k5XEf8m1pyOECTlPwALUG/ELJeACfV2kulxlzaA=";
-+    hash = "sha256-4wEgPnkNEPM9Qi7SG/iw8xjhHs7esdwYs7dMGdAZ18c=";
-   };
- 
--  cargoHash = "sha256-BtunTti1cPbG1Qiv39tLdbXHM413UzsCckyqL5CJEUA=";
-+  cargoHash = "sha256-Ww+DL+XbtEe2vdY7RqNePwQWRP5BSLyuhjwSg7uO0dI=";
- 
-   #Skip trycmd integration tests
-   checkFlags = [ "--skip=cli_tests" ];
+Could you please provide some context or motivation behind your request to be added to the maintainer list? It would be helpful for us to understand how this aligns with your intentions or contributions to the project.
+
+In my opinion, it might be more effective to create a PR that demonstrates why being included in the maintainer list is relevant. For instance:
+
+- Are you planning to contribute to nixpkgs?
+- Do you intend to adopt and maintain specific packages?
+
+If your goal is to adopt packages, there's no need for a separate PR for this request. Instead, you can include a commit in a PR where it's clear which packages you'd like to maintain.
+
+Please note that this is not about discouraging new contributors, on the contrary! We value new maintainers, and some contextual information will help us streamline the process and support your contributions effectively.
+
+Thank you.

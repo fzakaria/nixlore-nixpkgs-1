@@ -1,27 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.runstats: init at 2.0.0
-Date: Mon, 06 Jan 2025 13:41:23 +0000
-Message-ID: <371277.rc1904165707@nixpkgs.nixlore.dev>
-In-Reply-To: <371277.patch.4a6bc638b034@nixpkgs.nixlore.dev>
-References: <371277@nixpkgs.nixlore.dev> <371277.patch.4a6bc638b034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkKdeDerivation: provide proper stdenv when asked for
+Date: Mon, 06 Jan 2025 13:41:28 +0000
+Message-ID: <371444.c2573136251@nixpkgs.nixlore.dev>
+In-Reply-To: <371444@nixpkgs.nixlore.dev>
+References: <371444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371277#discussion_r1904165707
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371444#issuecomment-2573136251
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/runstats/default.nix b/pkgs/development/python-modules/runstats/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "runstats" ];
-> +
-> +  meta = {
-> +    description = "Python module for computing statistics and regression in a single pass.";
-> +    homepage = "https://github.com/grantjenks/python-runstats";
-> +    changelog = "https://github.com/grantjenks/python-runstats/blob/${src.rev}/CHANGELOG";
+I do not have custom KDE applications packaged on my system
 
-Is this generated link working?
+```
+trace: evaluation warning: qt6Packages.stdenv is deprecated. Use stdenv instead.
+```

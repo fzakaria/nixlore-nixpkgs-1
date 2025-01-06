@@ -1,55 +1,46 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dhcpcd: fix updating resolv.conf when using systemd-resolved
-Date: Mon, 06 Jan 2025 17:08:41 +0000
-Message-ID: <371497.patch.fe0eb90cc40b@nixpkgs.nixlore.dev>
-In-Reply-To: <371497@nixpkgs.nixlore.dev>
-References: <371497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] swt: 4.33 -> 4.34
+Date: Mon, 06 Jan 2025 17:08:53 +0000
+Message-ID: <371498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371497/commits/fe0eb90cc40b4387488e0e865c915648b1fd8dce
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371498
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the regression between NixOS 24.05 and 24.11 where using dhcpcd
-(e.g. networking.useDHCP) and systemd-resolved
-(services.resolved.enable) result in no "search" entry getting added to
-/etc/resolv.conf, and dhcpcd logging the following error:
+## Description of changes
 
-  $ systemctl status dhcpcd
-  [...] dhcpcd[2896]: Failed to set DNS configuration: Interactive authentication required.
 
-Fix it by adding a polkit rule that gives the required permissions to
-the 'dhcpcd' user to manipulate resolved. The rule was made by using
-polkit logging and allowing each action.id until the above error went
-away, and /etc/resolv.conf got the correct search entry.
+## Things done
 
-(cherry picked from commit cc5645c6e01a1d9b54ffe6c17a828b5b9d60a0e8)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/dhcpcd.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 310a1f3d1c55..4e3f21c0f3e4 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -303,6 +303,18 @@ in
-         /run/current-system/systemd/bin/systemctl reload dhcpcd.service
-       '';
- 
-+    security.polkit.extraConfig = lib.mkIf config.services.resolved.enable ''
-+      polkit.addRule(function(action, subject) {
-+          if (action.id == 'org.freedesktop.resolve1.revert' ||
-+              action.id == 'org.freedesktop.resolve1.set-dns-servers' ||
-+              action.id == 'org.freedesktop.resolve1.set-domains') {
-+              if (subject.user == '${config.systemd.services.dhcpcd.serviceConfig.User}') {
-+                  return polkit.Result.YES;
-+              }
-+          }
-+      });
-+    '';
-+
-   };
- 
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371498
+base-commit: cc5645c6e01a1d9b54ffe6c17a828b5b9d60a0e8

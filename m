@@ -1,58 +1,17 @@
-From: "genga" <genga898@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_walker:_0.9.0_=E2=86=92_0.11.16?=
-Date: Mon, 06 Jan 2025 09:32:18 +0000
-Message-ID: <371378.patch.0fde2d3a978a@nixpkgs.nixlore.dev>
-In-Reply-To: <371378@nixpkgs.nixlore.dev>
-References: <371378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [Backport release-24.11] deepin desktop environment: 2024.12 update
+Date: Mon, 06 Jan 2025 09:35:28 +0000
+Message-ID: <371369.c2572726204@nixpkgs.nixlore.dev>
+In-Reply-To: <371369@nixpkgs.nixlore.dev>
+References: <371369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371378/commits/0fde2d3a978ab6202c1561dde366356307833f32
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371369#issuecomment-2572726204
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/walker/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+`deepin.dtk6core` build [got broken](https://hydra.nixos.org/build/283916989/nixlog/4/tail), most likely after update of qt6 in PR #363695.  Picking the update in fe7eff0b925b seems to have fixed all deepin builds, but... I expect it's up to @wineee whether more of these updates are better to pick as well to 24.11.
 
-diff --git a/pkgs/by-name/wa/walker/package.nix b/pkgs/by-name/wa/walker/package.nix
-index c6a416788e50..a1e9087b70bf 100644
---- a/pkgs/by-name/wa/walker/package.nix
-+++ b/pkgs/by-name/wa/walker/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   pkg-config,
-+  vips,
-   gobject-introspection,
-   wrapGAppsHook4,
-   gtk4,
-@@ -12,16 +13,16 @@
- 
- buildGoModule rec {
-   pname = "walker";
--  version = "0.9.0";
-+  version = "0.11.16";
- 
-   src = fetchFromGitHub {
-     owner = "abenz1267";
-     repo = "walker";
-     rev = "v${version}";
--    hash = "sha256-nYC6KoLsmMf6uJ74Y2zvDU5wdgeOU9aZb/4zGlnWOJM=";
-+    hash = "sha256-9cZ+cJcBiZA0HU8YU7+DmOPmbeFtuiqmyBEosVxCADQ=";
-   };
- 
--  vendorHash = "sha256-nc/WKBhUxhs1aNUg/GM7vhrKd7FrUdl2uKp7MX2VCdE=";
-+  vendorHash = "sha256-urAtl2aSuNw7UVnuacSACUE8PCwAsrRQbuMb7xItjao=";
-   subPackages = [ "cmd/walker.go" ];
- 
-   passthru.updateScript = nix-update-script { };
-@@ -34,6 +35,7 @@ buildGoModule rec {
- 
-   buildInputs = [
-     gtk4
-+    vips
-     gtk4-layer-shell
-   ];
- 
+The whole thing is in PR https://github.com/NixOS/nixpkgs/pull/369690 now, but that will most likely get into `nixos-24.11` within days.

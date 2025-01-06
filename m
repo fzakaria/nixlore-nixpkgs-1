@@ -1,17 +1,20 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-qt: 2.10.2 -> 2.11.1
-Date: Mon, 06 Jan 2025 00:59:54 +0000
-Message-ID: <371306.r2531021426@nixpkgs.nixlore.dev>
-In-Reply-To: <371306@nixpkgs.nixlore.dev>
-References: <371306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] dotnet: improve language coverage of passthru.tests for dotnet sdks
+Date: Mon, 06 Jan 2025 01:06:38 +0000
+Message-ID: <371313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371306#pullrequestreview-2531021426
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #370789.
 
-Reviewed-by: michaelBelsanti <michaelBelsanti@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371313
+base-commit: 9bff5fc6604bae831d0693cad8ec7658b0cd3f6f

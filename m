@@ -1,27 +1,15 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
-Date: Mon, 06 Jan 2025 22:44:56 +0000
-Message-ID: <371449.rc1904712843@nixpkgs.nixlore.dev>
-In-Reply-To: <371449.patch.81af87439337@nixpkgs.nixlore.dev>
-References: <371449@nixpkgs.nixlore.dev> <371449.patch.81af87439337@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 22:45:16 +0000
+Message-ID: <371449.r2533090589@nixpkgs.nixlore.dev>
+In-Reply-To: <371449@nixpkgs.nixlore.dev>
+References: <371449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1904712843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#pullrequestreview-2533090589
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "neurokit2"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Python Toolbox for Neurophysiological Signal Processing";
-> +    homepage = "https://github.com/neuropsychology/NeuroKit";
-> +    license = lib.licenses.mit;
-
-Please add changelog similar to biosppy.
+Changes requested.

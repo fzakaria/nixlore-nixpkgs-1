@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.craft-application: 4.6.0 -> 4.7.0
-Date: Mon, 06 Jan 2025 15:17:32 +0000
-Message-ID: <369246.rc1904280125@nixpkgs.nixlore.dev>
-In-Reply-To: <369246.patch.05fdade30155@nixpkgs.nixlore.dev>
-References: <369246@nixpkgs.nixlore.dev> <369246.patch.05fdade30155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.editorconfig: 0.12.4 -> 0.17.0
+Date: Mon, 06 Jan 2025 15:25:01 +0000
+Message-ID: <369288.merged.1736177101@nixpkgs.nixlore.dev>
+In-Reply-To: <369288@nixpkgs.nixlore.dev>
+References: <369288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369246#discussion_r1904280125
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369288
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
-> @@ -103,6 +103,10 @@ buildPythonPackage rec {
->        "test_to_yaml_file"
->        # Tests expecting pytest-time
->        "test_monitor_builds_success"
-> +      # Temporary fix until new release to support Python 3.13
-
-Shouldn't we mark it broken on 3.13 instead?
+Merged into master as 9ee7a88f5e10864edce25e000079b29dd47f9c56.

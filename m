@@ -1,30 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: init at 0.3.0
-Date: Mon, 06 Jan 2025 17:15:26 +0000
-Message-ID: <371439.rc1904423375@nixpkgs.nixlore.dev>
-In-Reply-To: <371439.patch.074830ac8658@nixpkgs.nixlore.dev>
-References: <371439@nixpkgs.nixlore.dev> <371439.patch.074830ac8658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inori: init at 0.2.1
+Date: Mon, 06 Jan 2025 17:15:37 +0000
+Message-ID: <371494.rc1904423576@nixpkgs.nixlore.dev>
+In-Reply-To: <371494.patch.0a7c2914aa20@nixpkgs.nixlore.dev>
+References: <371494@nixpkgs.nixlore.dev> <371494.patch.0a7c2914aa20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371439#discussion_r1904423375
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371494#discussion_r1904423576
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/in/inori/package.nix b/pkgs/by-name/in/inori/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +        "${./svm-lists/macosx-amd64.json}"
-> +      else
-> +        "${./svm-lists/linux-amd64.json}";
-> +  };
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "inori";
+> +  version = "0.2.1";
 > +
-> +  meta = {
-> +    homepage = "https://github.com/foundry-rs/foundry";
-> +    description = "A portable, modular toolkit for Ethereum application development written in Rust.";
+> +  src = fetchFromGitHub {
+> +    owner = "eshrh";
+> +    repo = "inori";
+> +    rev = "v${version}";
 
 ```suggestion
-    description = "Portable, modular toolkit for Ethereum application development written in Rust";
+    tag = "v${version}";
 ```
-https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

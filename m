@@ -1,43 +1,20 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent: 3.87.1 -> 3.89.0
-Date: Mon, 06 Jan 2025 08:11:24 +0000
-Message-ID: <371365.patch.a5f24af6da0f@nixpkgs.nixlore.dev>
-In-Reply-To: <371365@nixpkgs.nixlore.dev>
-References: <371365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] xrizer: init at 0.1
+Date: Mon, 06 Jan 2025 08:11:32 +0000
+Message-ID: <371366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371365/commits/a5f24af6da0f2a5ae04024d297a882abe2719bca
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371366
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/buildkite/agent/compare/v3.87.1...v3.89.0
----
- pkgs/by-name/bu/buildkite-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #371093.
 
-diff --git a/pkgs/by-name/bu/buildkite-agent/package.nix b/pkgs/by-name/bu/buildkite-agent/package.nix
-index a846606d836e..48147acca576 100644
---- a/pkgs/by-name/bu/buildkite-agent/package.nix
-+++ b/pkgs/by-name/bu/buildkite-agent/package.nix
-@@ -14,16 +14,16 @@
- }:
- buildGoModule rec {
-   pname = "buildkite-agent";
--  version = "3.87.1";
-+  version = "3.89.0";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-L7ruto57E4uUEwo18krZgCQYl+9aJoIGgeecNEeVt54=";
-+    hash = "sha256-5COo5vXecXLhYAy3bcaYvmluFdfEKGgiTbhat8T3AV8=";
-   };
- 
--  vendorHash = "sha256-Snms9jzQ8+Tw+pJJth7AndskebF31bHKviJBA6Qu52I=";
-+  vendorHash = "sha256-iYc/TWiUFdlgoGB4r/L28yhwQG7g+tBG8usB77JJncM=";
- 
-   postPatch = ''
-     substituteInPlace clicommand/agent_start.go --replace /bin/bash ${bash}/bin/bash
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371366
+base-commit: e967d84f6dd04944a0b3c44e8911d5f73523be1c

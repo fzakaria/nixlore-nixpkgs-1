@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] butterfly: 2.2.2 -> 2.2.3
-Date: Mon, 06 Jan 2025 16:27:46 +0000
-Message-ID: <371485.c2573461708@nixpkgs.nixlore.dev>
-In-Reply-To: <371485@nixpkgs.nixlore.dev>
-References: <371485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundry: init at 0.3.0
+Date: Mon, 06 Jan 2025 16:28:14 +0000
+Message-ID: <371439.rc1904366244@nixpkgs.nixlore.dev>
+In-Reply-To: <371439.patch.074830ac8658@nixpkgs.nixlore.dev>
+References: <371439@nixpkgs.nixlore.dev> <371439.patch.074830ac8658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371485#issuecomment-2573461708
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371439#discussion_r1904366244
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  cargoLock.lockFile = ./Cargo.lock;
+> +
+> +  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ darwin.DarwinTools ];
+> +
+> +  buildInputs =
+> +    [ solc ]
+> +    ++ lib.optionals stdenv.isDarwin [
+> +      darwin.apple_sdk.frameworks.AppKit
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5050
+```suggestion
+```
+You don't have to specify this anymore, it will be added automatically.

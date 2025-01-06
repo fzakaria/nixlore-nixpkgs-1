@@ -1,48 +1,26 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.4.4 -> 0.4.5
-Date: Mon, 06 Jan 2025 14:09:20 +0000
-Message-ID: <371438.c2573188688@nixpkgs.nixlore.dev>
-In-Reply-To: <371438@nixpkgs.nixlore.dev>
-References: <371438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport relase-24.11] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
+Date: Mon, 06 Jan 2025 14:09:45 +0000
+Message-ID: <371391.c2573189469@nixpkgs.nixlore.dev>
+In-Reply-To: <371391@nixpkgs.nixlore.dev>
+References: <371391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371438#issuecomment-2573188688
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371391#issuecomment-2573189469
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
-
-**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12633260144
-
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371438`
+Command: `nixpkgs-review pr 371391`
 
 ---
 ### `x86_64-darwin`
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371438`
-
----
-### `aarch64-darwin`
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371438`
-
----
-### `x86_64-linux`
-
   :white_check_mark: 1 package built:
 
-- openlinkhub
+- wezterm

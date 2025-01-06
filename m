@@ -1,32 +1,45 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] gotop: remove obsolete `TARGET_OS_*` workaround
-Date: Mon, 06 Jan 2025 00:50:45 +0000
-Message-ID: <371310.patch.110cca6232e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] freerdp{,3}: remove obsolete `TARGET_OS_*` workaround
+Date: Mon, 06 Jan 2025 00:50:46 +0000
+Message-ID: <371310.patch.4ba8d9956e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <371310@nixpkgs.nixlore.dev>
 References: <371310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/110cca6232e13741bcf3e2f65faa14c11697225b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/4ba8d9956e1b89be0544258996decafd172c3066
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/gotop/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/applications/networking/remote/freerdp/3.nix       | 2 --
+ pkgs/applications/networking/remote/freerdp/default.nix | 2 --
+ 2 files changed, 4 deletions(-)
 
-diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
-index 0adbb2c4faf9..3c220cf9fd05 100644
---- a/pkgs/tools/system/gotop/default.nix
-+++ b/pkgs/tools/system/gotop/default.nix
-@@ -32,9 +32,6 @@ buildGoModule rec {
-     "-X main.Version=v${version}"
-   ];
+diff --git a/pkgs/applications/networking/remote/freerdp/3.nix b/pkgs/applications/networking/remote/freerdp/3.nix
+index 26c0567c666e..c40db22191e1 100644
+--- a/pkgs/applications/networking/remote/freerdp/3.nix
++++ b/pkgs/applications/networking/remote/freerdp/3.nix
+@@ -197,8 +197,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--  # prevent `error: 'TARGET_OS_MAC' is not defined`
--  env.CGO_CFLAGS = "-Wno-undef-prefix";
--
-   nativeBuildInputs = [ installShellFiles ];
+   env.NIX_CFLAGS_COMPILE = toString (
+     lib.optionals stdenv.hostPlatform.isDarwin [
+-      "-DTARGET_OS_IPHONE=0"
+-      "-DTARGET_OS_WATCH=0"
+       "-include AudioToolbox/AudioToolbox.h"
+     ]
+     ++ lib.optionals stdenv.cc.isClang [
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+index e586c0e89c27..923aeea8db2f 100644
+--- a/pkgs/applications/networking/remote/freerdp/default.nix
++++ b/pkgs/applications/networking/remote/freerdp/default.nix
+@@ -217,8 +217,6 @@ stdenv.mkDerivation rec {
  
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ IOKit ];
+   env.NIX_CFLAGS_COMPILE = toString (
+     lib.optionals stdenv.hostPlatform.isDarwin [
+-      "-DTARGET_OS_IPHONE=0"
+-      "-DTARGET_OS_WATCH=0"
+       "-include AudioToolbox/AudioToolbox.h"
+     ]
+     ++ lib.optionals stdenv.cc.isClang [

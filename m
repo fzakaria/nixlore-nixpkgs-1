@@ -1,17 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.4.4 -> 0.4.5
-Date: Mon, 06 Jan 2025 13:44:43 +0000
-Message-ID: <371438.r2532170956@nixpkgs.nixlore.dev>
-In-Reply-To: <371438@nixpkgs.nixlore.dev>
-References: <371438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zerotier desktop UI
+Date: Mon, 06 Jan 2025 13:44:54 +0000
+Message-ID: <371419.rc1904169261@nixpkgs.nixlore.dev>
+In-Reply-To: <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
+References: <371419@nixpkgs.nixlore.dev> <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371438#pullrequestreview-2532170956
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#discussion_r1904169261
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix b/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+To format this file, run `nix-shell` in the root Nixpkgs directory, and then run `nixfmt pkgs/by-name/ze/zerotierone-desktop-ui/package.nix`.

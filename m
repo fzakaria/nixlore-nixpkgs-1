@@ -1,27 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flex-launcher: init at 2.2
-Date: Mon, 06 Jan 2025 12:54:24 +0000
-Message-ID: <371212.rc1904118305@nixpkgs.nixlore.dev>
-In-Reply-To: <371212.rc1903588140@nixpkgs.nixlore.dev>
-References: <371212@nixpkgs.nixlore.dev> <371212.rc1903588140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.gradio: 5.1.0 -> 5.11.0
+Date: Mon, 06 Jan 2025 12:55:57 +0000
+Message-ID: <371430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371212#discussion_r1904118305
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371430
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flex-launcher/package.nix b/pkgs/by-name/fl/flex-launcher/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    SDL2
-> +    SDL2_ttf
-> +    SDL2_image
-> +    inih
-> +  ];
-> +
+## Things done
 
-It should be somewhere in the nixpkgs manual
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371430
+base-commit: 9d72397f0bb74726fc6dbaee2ba99b949a174df7

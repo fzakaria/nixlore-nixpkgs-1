@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.xdebug: 3.4.0 -> 3.4.1
-Date: Mon, 06 Jan 2025 17:47:41 +0000
-Message-ID: <371510.patch.70e6b217a8c8@nixpkgs.nixlore.dev>
-In-Reply-To: <371510@nixpkgs.nixlore.dev>
-References: <371510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] python312Packages.spacy: 3.8.2 -> 3.8.3
+Date: Mon, 06 Jan 2025 17:48:38 +0000
+Message-ID: <371116.rc1904456454@nixpkgs.nixlore.dev>
+In-Reply-To: <371116.patch.b37bab40e59e@nixpkgs.nixlore.dev>
+References: <371116@nixpkgs.nixlore.dev> <371116.patch.b37bab40e59e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371510/commits/70e6b217a8c814f41fef6e2c8e7e8deea403936a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371116#discussion_r1904456454
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/xdebug/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyemd/default.nix b/pkgs/development/python-modules/pyemd/default.nix
+> @@ -1,48 +1,56 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ numpy ];
+> +  dependencies = [ numpy ];
+>  
+>    nativeCheckInputs = [ pytestCheckHook ];
+>  
+> +  disabledTests = [
+> +    # Assertion error
 
-diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
-index 1fa38229d7a1..6b0b939a7d04 100644
---- a/pkgs/development/php-packages/xdebug/default.nix
-+++ b/pkgs/development/php-packages/xdebug/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "3.4.0";
-+  version = "3.4.1";
- in
- buildPecl {
-   inherit version;
-@@ -16,7 +16,7 @@ buildPecl {
-     owner = "xdebug";
-     repo = "xdebug";
-     rev = version;
--    hash = "sha256-Gt6/ARrUzmsAhsdkKPNiX0CBmWTv7D3mHnxvvWjbLnE=";
-+    hash = "sha256-yOqVS58bsFXGhdkQ20LK0E80bV7O2r/BE76CfBoeEqA=";
-   };
- 
-   doCheck = true;
+```suggestion
+    # Broken with Numpy 2.x
+    # https://github.com/wmayner/pyemd/issues/68
+```

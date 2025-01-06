@@ -1,37 +1,19 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3Packages.tivars
-Date: Mon, 06 Jan 2025 20:41:25 +0000
-Message-ID: <371547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/manual: replace bad advice about package options and overlays
+Date: Mon, 06 Jan 2025 20:43:14 +0000
+Message-ID: <371513.r2532940485@nixpkgs.nixlore.dev>
+In-Reply-To: <371513@nixpkgs.nixlore.dev>
+References: <371513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371547
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371513#pullrequestreview-2532940485
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Approved.
 
-(copied from repository)
-tivars_lib_py is a Python package for interacting with TI-(e)z80 (82/83/84 series) calculator files, i.e. lists, programs, matrices, appvars, etc.
+SGTM, though I haven't done a lot of NixOS module reviews lately, would be great to hear from some people who are doing that.
 
-## Metadata
-
-* homepage URL: https://pypi.org/project/tivars/
-* source URL: https://github.com/TI-Toolkit/tivars_lib_py
-* license: mit
-* platforms: unix
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371547
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

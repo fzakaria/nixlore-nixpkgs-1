@@ -1,72 +1,49 @@
-From: "ZarredFelicite" <zarred.f@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lowfi: init at 1.5.6
-Date: Mon, 06 Jan 2025 04:35:03 +0000
-Message-ID: <371342.patch.6fb189919b40@nixpkgs.nixlore.dev>
-In-Reply-To: <371342@nixpkgs.nixlore.dev>
-References: <371342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluelog: init at 1.1.2
+Date: Mon, 06 Jan 2025 04:35:12 +0000
+Message-ID: <371343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371342/commits/6fb189919b40a1bb55be3d30062361d968627c37
-X-GitHub-Login: ZarredFelicite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371343
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lowfi/package.nix | 47 +++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/lo/lowfi/package.nix
+Add missing package for https://github.com/NixOS/nixpkgs/issues/81418
 
-diff --git a/pkgs/by-name/lo/lowfi/package.nix b/pkgs/by-name/lo/lowfi/package.nix
-new file mode 100644
-index 000000000000..fb5988e05ddd
---- /dev/null
-+++ b/pkgs/by-name/lo/lowfi/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  stdenv,
-+  darwin,
-+  alsa-lib,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "lowfi";
-+  version = "1.5.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "talwat";
-+    repo = "lowfi";
-+    tag = version;
-+    hash = "sha256-pfvTOoWsXukZTfev9+Ifcp3YYIqtYZgmEVPHuqD4IsM=";
-+  };
-+
-+  cargoHash = "sha256-TGj3xH18xanhA25r+gTtLPa7KQKS9WEyGl412pnFZdw=";
-+
-+  buildFeatures = [ "mpris" ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs =
-+    [
-+      openssl
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      alsa-lib
-+    ];
-+
-+  meta = {
-+    description = "Extremely simple lofi player";
-+    homepage = "https://github.com/talwat/lowfi";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ zsenai ];
-+    mainProgram = "lowfi";
-+  };
-+}
+## Things done
+
+Added bluelog
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371343
+base-commit: 5f47d3e04525e5eacf7672a417697f40570cdf62

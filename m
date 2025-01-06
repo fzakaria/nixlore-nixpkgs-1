@@ -1,29 +1,20 @@
-From: "yechielw" <yechielw@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] smap: init at 0.1.12
-Date: Mon, 06 Jan 2025 10:53:55 +0000
-Message-ID: <371146.rc1904008478@nixpkgs.nixlore.dev>
-In-Reply-To: <371146.rc1903984475@nixpkgs.nixlore.dev>
-References: <371146@nixpkgs.nixlore.dev> <371146.rc1903984475@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql on darwin with tests enabled
+Date: Mon, 06 Jan 2025 10:55:44 +0000
+Message-ID: <371242.c2572865981@nixpkgs.nixlore.dev>
+In-Reply-To: <371242@nixpkgs.nixlore.dev>
+References: <371242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371146#discussion_r1904008478
-X-GitHub-Login: yechielw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371242#issuecomment-2572865981
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7010,7 +7010,10 @@
->      github = "ethancedwards8";
->      githubId = 60861925;
->      name = "Ethan Carter Edwards";
-> -    keys = [ { fingerprint = "0E69 0F46 3457 D812 3387  C978 F93D DAFA 26EF 2458"; } ];
-> +    keys = [
-> +      { fingerprint = "0E69 0F46 3457 D812 3387  C978 F93D DAFA 26EF 2458"; }
-> +      { fingerprint = "2E51 F618 39D1 FA94 7A73  00C2 34C0 4305 D581 DBFE"; }
-> +    ];
+> Correct me if I'm wrong, but isn't x86_64-darwin dying out anyways?
 
-I don't know how this happend.
-I ran `git checkout upstream/master -- maintainers/maintainer-list.nix` to update my local branch with the latesets verison. @ethancedwards8 modified the file in the meantime which caused the change to be commited into my branch.
-please refer to https://github.com/NixOS/nixpkgs/commit/c89d90c026587ffcdf3839595fe0f62fd3272adf
-Let me know if i  did something wrong.
+The last Mac models with Intel CPUs were released in 2020 (running on 10th gen Intel CPUs), about half a year before the release of the M1. 
+macOS 17 (scheduled for end of 2026) is rumored to be the first macOS without Intel support, in which case, considering the current scheme of macOS versions we support, nixpkgs would likely  support x86_64-darwin until end of 2032.
+
+Edit: of course it's _possible_ Rosetta will die before that, in which case nixpkgs might have to sunset x86_64-darwin support sooner than that as the builders rely on Rosetta

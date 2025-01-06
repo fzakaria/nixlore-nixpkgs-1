@@ -1,33 +1,31 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] libtomcrypt: remove obsolete `TARGET_OS_*` workaround
-Date: Mon, 06 Jan 2025 00:50:41 +0000
-Message-ID: <371310.patch.69c435e77a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] grandorgue: remove obsolete `TARGET_OS_*` workaround
+Date: Mon, 06 Jan 2025 00:50:42 +0000
+Message-ID: <371310.patch.6cdd31392ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <371310@nixpkgs.nixlore.dev>
 References: <371310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/69c435e77a2833f47a11afa09198c2a588a5798a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/6cdd31392ae4e1f156f40b51e60d58eff5d54b43
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtomcrypt/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/applications/audio/grandorgue/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtomcrypt/package.nix b/pkgs/by-name/li/libtomcrypt/package.nix
-index b44b19cc53cf..f2a74bba838b 100644
---- a/pkgs/by-name/li/libtomcrypt/package.nix
-+++ b/pkgs/by-name/li/libtomcrypt/package.nix
-@@ -16,10 +16,6 @@ stdenv.mkDerivation rec {
-     sha256 = "113vfrgapyv72lalhd3nkw7jnks8az0gcb5wqn9hj19nhcxlrbcn";
-   };
+diff --git a/pkgs/applications/audio/grandorgue/default.nix b/pkgs/applications/audio/grandorgue/default.nix
+index 674486a23adb..ab333f83ed53 100644
+--- a/pkgs/applications/audio/grandorgue/default.nix
++++ b/pkgs/applications/audio/grandorgue/default.nix
+@@ -47,8 +47,6 @@ stdenv.mkDerivation rec {
+     "-DINSTALL_DEPEND=OFF"
+   ] ++ lib.optional (!includeDemo) "-DINSTALL_DEMO=OFF";
  
--  # Fixes a build failure on aarch64-darwin. Define for all Darwin targets for when x86_64-darwin
--  # upgrades to a newer SDK.
 -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-DTARGET_OS_IPHONE=0";
 -
-   patches = [
-     (fetchpatch {
-       name = "CVE-2019-17362.patch";
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir -p $out/{Applications,bin,lib}
+     mv $out/GrandOrgue.app $out/Applications/

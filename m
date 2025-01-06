@@ -1,48 +1,40 @@
-From: "scraptux" <scraptux@users.noreply.github.com>
+From: "scraptux" <git@thomasjasny.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] grpc: 1.68.1 -> 1.69.0
-Date: Mon, 06 Jan 2025 16:49:26 +0000
-Message-ID: <371489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] grpc: 1.69.0 -> 1.69.0
+Date: Mon, 06 Jan 2025 16:49:27 +0000
+Message-ID: <371489.patch.741bc47b4252@nixpkgs.nixlore.dev>
+In-Reply-To: <371489@nixpkgs.nixlore.dev>
+References: <371489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371489/commits/741bc47b4252055e7cea9e9ef1cbfc854220ce04
 X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates grpc and all corresponding python packages to 1.69.0.
-Changelog: https://github.com/grpc/grpc/releases/tag/v1.69.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/grpc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371489
-base-commit: db08c8d4da028146b4f43c0b21ba007bab9b46f5
+diff --git a/pkgs/by-name/gr/grpc/package.nix b/pkgs/by-name/gr/grpc/package.nix
+index 74fe412380b2..ee3780a42bc9 100644
+--- a/pkgs/by-name/gr/grpc/package.nix
++++ b/pkgs/by-name/gr/grpc/package.nix
+@@ -24,7 +24,7 @@
+ # nixpkgs-update: no auto update
+ stdenv.mkDerivation rec {
+   pname = "grpc";
+-  version = "1.68.1"; # N.B: if you change this, please update:
++  version = "1.69.0"; # N.B: if you change this, please update:
+     # pythonPackages.grpcio
+     # pythonPackages.grpcio-channelz
+     # pythonPackages.grpcio-health-checking
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    hash = "sha256-Rp+vg90biF6XXa4rVaLPWMjmWYut9XmBPgxQDTnltzk=";
++    hash = "sha256-rRiPUcr6of/sjqB+qr7eOkKVFGTnu8UjluULmcn8df4=";
+     fetchSubmodules = true;
+   };
+ 

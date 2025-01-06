@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solis-sensor: 3.8.0 -> 3.8.1
+Subject: Re: [PATCH 0/1] python312Packages.pyrainbird: migrate to pytest-cov-stub
 Date: Mon, 06 Jan 2025 12:16:57 +0000
-Message-ID: <371370.merged.1736165817@nixpkgs.nixlore.dev>
-In-Reply-To: <371370@nixpkgs.nixlore.dev>
-References: <371370@nixpkgs.nixlore.dev>
+Message-ID: <371412.c2572995147@nixpkgs.nixlore.dev>
+In-Reply-To: <371412@nixpkgs.nixlore.dev>
+References: <371412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371370
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371412#issuecomment-2572995147
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af8a8161bc24c5256224ffe91378404b4b8ce0d8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371412`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.rainbird
+- python312Packages.pyrainbird
+- python312Packages.pyrainbird.dist
+- python313Packages.pyrainbird
+- python313Packages.pyrainbird.dist

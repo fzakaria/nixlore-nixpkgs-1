@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.pynecil: 3.0.1 -> 4.0.1
-Date: Mon, 06 Jan 2025 22:05:07 +0000
-Message-ID: <371573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pysuezv2: 1.3.5 -> 2.0.1
+Date: Mon, 06 Jan 2025 22:07:00 +0000
+Message-ID: <371574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371574
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tr4nt0r/pynecil/compare/refs/tags/v3.0.1...v4.0.1
+Diff: https://github.com/jb101010-2/pySuez/compare/refs/tags/1.3.5...2.0.1
 
-Changelog: https://github.com/tr4nt0r/pynecil/releases/tag/v4.0.1
+Changelog: https://github.com/jb101010-2/pySuez/releases/tag/2.0.1
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/371573
-base-commit: 8ceb79d0b3f09cc05adc5f035dc4d2291964ec92
+GitHub: https://github.com/NixOS/nixpkgs/pull/371574
+base-commit: 58f12ee8a64f3ec9c7982d1d8ed2ac322d845253

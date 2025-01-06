@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.holidays: 0.63 -> 0.64
-Date: Mon, 06 Jan 2025 22:24:47 +0000
-Message-ID: <371564.c2574032650@nixpkgs.nixlore.dev>
-In-Reply-To: <371564@nixpkgs.nixlore.dev>
-References: <371564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.renault-api: 0.2.8 -> 0.2.9
+Date: Mon, 06 Jan 2025 22:25:23 +0000
+Message-ID: <371579.c2574033379@nixpkgs.nixlore.dev>
+In-Reply-To: <371579@nixpkgs.nixlore.dev>
+References: <371579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371564#issuecomment-2574032650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371579#issuecomment-2574033379
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371564`
+Command: `nixpkgs-review pr 371579`
 
 ---
 ### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.arelle
-- python313Packages.arelle.dist
-- python313Packages.arelle.doc
-
-  :white_check_mark: 21 packages built:
-
-- arelle (python312Packages.arelle)
-- arelle.dist (python312Packages.arelle.dist)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- calcure.dist
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.dist
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.holidays.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- python313Packages.arelle-headless
-- python313Packages.arelle-headless.dist
-- python313Packages.arelle-headless.doc
-- python313Packages.holidays
-- python313Packages.holidays.dist
-- python313Packages.prophet
-- python313Packages.prophet.dist
+- home-assistant-component-tests.renault
+- python312Packages.renault-api
+- python312Packages.renault-api.dist
+- python313Packages.renault-api
+- python313Packages.renault-api.dist

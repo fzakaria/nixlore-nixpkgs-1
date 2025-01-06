@@ -1,38 +1,35 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plasmusic-toolbar: 2.2.0 -> 2.3.0
-Date: Mon, 06 Jan 2025 17:55:13 +0000
-Message-ID: <371512.patch.cee2c1b02fe2@nixpkgs.nixlore.dev>
-In-Reply-To: <371512@nixpkgs.nixlore.dev>
-References: <371512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgx_ulid: init at 0.2.0
+Date: Mon, 06 Jan 2025 17:57:55 +0000
+Message-ID: <371463.rc1904465678@nixpkgs.nixlore.dev>
+In-Reply-To: <371463.patch.5d524ce3764e@nixpkgs.nixlore.dev>
+References: <371463@nixpkgs.nixlore.dev> <371463.patch.5d524ce3764e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371512/commits/cee2c1b02fe28f9af52cc03daf7889b12b3e6fc8
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371463#discussion_r1904465678
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasmusic-toolbar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgx_ulid.nix b/pkgs/servers/sql/postgresql/ext/pgx_ulid.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  cargoHash = "sha256-Gn+SjzGaxnGKJYI9+WyE1+TzlF/2Ne43aKbXrSzfQKM=";
+> +
+> +  postInstall = ''
+> +    # Upstream renames the extension when packaging
+> +    # https://github.com/pksunkara/pgx_ulid/blob/084778c3e2af08d16ec5ec3ef4e8f345ba0daa33/.github/workflows/release.yml#L81
+> +    # Upgrade scripts should be added later, so we also rename them with wildcard
+> +    # https://github.com/pksunkara/pgx_ulid/issues/49
+> +    ${util-linux}/bin/rename ${pname} ulid $out/share/postgresql/extension/${pname}*
 
-diff --git a/pkgs/by-name/pl/plasmusic-toolbar/package.nix b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-index 21d637e39e49..1de7bdefae6b 100644
---- a/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-+++ b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plasmusic-toolbar";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ccatterina";
-     repo = "plasmusic-toolbar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yVhtn52wwBw+lGWbaynuF6Vv1rw5zslW/V1eZ71R140=";
-+    hash = "sha256-YxhZ4XhHCbEPVrc+qqO+phGnEf0nnKiDVRB5K4wjR/Q=";
-   };
- 
-   installPhase = ''
+(nit, non-blocking)
+
+What if I'd like to override the package with some special things - and to make a better distinction to the base package want to overrideAttrs `pname`, too?
+
+Nothing, yet. But once we switch to a finalAttrs pattern, which could happen very quickly, if we end up using `postgresqlTestExtension`, then.. this would suddenly break.
+
+Ok, only theoretical problem at this stage, but it's bad practice to use pname through the derivation like that.
+
+No matter what we set pname to - the files in the source are named `pgx_ulid`, so we should hardcode that knowledge here.

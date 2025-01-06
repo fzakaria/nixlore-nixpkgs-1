@@ -1,49 +1,129 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-{beta,devedition}: make binaryName match desktop file
-Date: Mon, 06 Jan 2025 22:59:36 +0000
-Message-ID: <371598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-{beta,devedition}: make binaryName match desktop file
+Date: Mon, 06 Jan 2025 22:59:37 +0000
+Message-ID: <371598.patch.9df487993daa@nixpkgs.nixlore.dev>
+In-Reply-To: <371598@nixpkgs.nixlore.dev>
+References: <371598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371598/commits/9df487993daabd4a7b126c87ec7e3b2d7be455a5
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branches off of the unmerged PR #294971, which had the goal of distinguishing between the various Firefox packages by giving them all unique binaryNames. The goal of this PR, by contrast, is making the names of the XDG desktop files that we generate match the name by which Firefox will identify itself over D-Bus.
+This branches off of the unmerged PR #294971, which had the goal of
+distinguishing between the various Firefox packages by giving them all
+unique binaryNames. The goal of this PR, by contrast, is making the
+names of the XDG desktop files that we generate match the name by which
+Firefox will identify itself over D-Bus.
 
-(#294971 also sets `binaryName` for `firefox-esr`, but there was some discussion of what that `binaryName` should be, and I don't know what the right answer is so I didn't touch it. It'd be easy to add to this PR if I get some direction.)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Xandor Schiefer <me@xandor.co.za>
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix    | 1 +
+ .../networking/browsers/firefox/packages/firefox-beta.nix   | 3 ++-
+ .../browsers/firefox/packages/firefox-devedition.nix        | 3 ++-
+ pkgs/applications/networking/browsers/floorp/default.nix    | 1 -
+ .../networking/browsers/librewolf/librewolf.nix             | 1 -
+ pkgs/top-level/all-packages.nix                             | 6 ------
+ 6 files changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371598
-base-commit: ce1a986a9e0151f133e86bc64c53d36f0ed91650
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 80ba8f6c32e0..bd853b8fd10b 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -425,6 +425,7 @@ buildStdenv.mkDerivation {
+     "--disable-updater"
+     "--enable-application=${application}"
+     "--enable-default-toolkit=${toolkit}"
++    "--with-app-name=${binaryName}"
+     "--with-distribution-id=org.nixos"
+     "--with-libclang-path=${lib.getLib llvmPackagesBuildBuild.libclang}/lib"
+     "--with-wasi-sysroot=${wasiSysRoot}"
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+index dc2aad33c03a..131820b3164b 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+@@ -9,6 +9,7 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox-beta";
++  binaryName = pname;
+   version = "135.0b9";
+   applicationName = "Mozilla Firefox Beta";
+   src = fetchurl {
+@@ -27,7 +28,7 @@ buildMozillaMach rec {
+     # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+     maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
+     license = lib.licenses.mpl20;
+-    mainProgram = "firefox";
++    mainProgram = binaryName;
+   };
+   tests = {
+     inherit (nixosTests) firefox-beta;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+index ae63bc7d9d87..e44a8c40e6d1 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+@@ -9,6 +9,7 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox-devedition";
++  binaryName = pname;
+   version = "135.0b9";
+   applicationName = "Mozilla Firefox Developer Edition";
+   requireSigning = false;
+@@ -29,7 +30,7 @@ buildMozillaMach rec {
+     # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+     maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
+     license = lib.licenses.mpl20;
+-    mainProgram = "firefox";
++    mainProgram = binaryName;
+   };
+   tests = {
+     inherit (nixosTests) firefox-devedition;
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index 90ee49000ba6..3158a1819263 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -28,7 +28,6 @@
+     };
+ 
+     extraConfigureFlags = [
+-      "--with-app-name=${pname}"
+       "--with-app-basename=${applicationName}"
+       "--with-unsigned-addon-scopes=app,system"
+       "--enable-proxy-bypass-protection"
+diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+index 9ca55de722c8..b7d80bfdd221 100644
+--- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
++++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+@@ -9,7 +9,6 @@ rec {
+   extraPatches = [ "${source}/patches/pref-pane/pref-pane-small.patch" ];
+ 
+   extraConfigureFlags = [
+-    "--with-app-name=librewolf"
+     "--with-unsigned-addon-scopes=app,system"
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa6cdc64dc4f..1c55e6b460dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13457,16 +13457,10 @@ with pkgs;
+ 
+   firefox = wrapFirefox firefox-unwrapped { };
+   firefox-beta = wrapFirefox firefox-beta-unwrapped {
+-    nameSuffix = "-beta";
+     desktopName = "Firefox Beta";
+-    wmClass = "firefox-beta";
+-    icon = "firefox-beta";
+   };
+   firefox-devedition = wrapFirefox firefox-devedition-unwrapped {
+-    nameSuffix = "-devedition";
+     desktopName = "Firefox Developer Edition";
+-    wmClass = "firefox-devedition";
+-    icon = "firefox-devedition";
+   };
+ 
+   firefox-mobile = callPackage ../applications/networking/browsers/firefox/mobile-config.nix { };

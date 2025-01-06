@@ -1,39 +1,41 @@
 From: "LucasFA" <23667494+LucasFA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qc71_laptop: 2023-03-02 -> 2025-01-07
-Date: Mon, 06 Jan 2025 22:34:18 +0000
-Message-ID: <371586.patch.846ed3d86b7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qc71_laptop: add updateScript
+Date: Mon, 06 Jan 2025 22:34:19 +0000
+Message-ID: <371586.patch.0d6d5b3a0fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <371586@nixpkgs.nixlore.dev>
 References: <371586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371586/commits/846ed3d86b7ada28ede8a8847990aacb9cff74fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371586/commits/0d6d5b3a0fb15c46b6c1282c6ffef0dbba98f7f3
 X-GitHub-Login: LucasFA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/qc71_laptop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/qc71_laptop/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/qc71_laptop/default.nix b/pkgs/os-specific/linux/qc71_laptop/default.nix
-index e6e51938518b..aaeedb91c612 100644
+index aaeedb91c612..73a6a77dbad9 100644
 --- a/pkgs/os-specific/linux/qc71_laptop/default.nix
 +++ b/pkgs/os-specific/linux/qc71_laptop/default.nix
-@@ -8,13 +8,13 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   kernel,
+   kernelModuleMakeFlags,
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "qc71_laptop";
--  version = "unstable-2023-03-02";
-+  version = "0-unstable-2025-01-07";
+@@ -30,6 +31,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "pobrn";
-     repo = "qc71_laptop";
--    rev = "8805dc5639f6659addf153a295ad4bbaa2483fa3";
--    hash = "sha256-wg7APGArjrl9DEAHTG6BknOBx+UbtNrzziwmLueKPfA=";
-+    rev = "ebab4af0b2c5b162bb9f27c80cd284c36b8fb7a9";
-+    hash = "sha256-sRvxcdocYKnwMH/qYkKj66uClI1bSmMSxXHrHsc7uco=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
+   meta = with lib; {
+     description = "Linux driver for QC71 laptop";
+     homepage = "https://github.com/pobrn/qc71_laptop/";

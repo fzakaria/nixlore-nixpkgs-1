@@ -1,26 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport relase-24.11] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
-Date: Mon, 06 Jan 2025 14:09:45 +0000
-Message-ID: <371391.c2573189469@nixpkgs.nixlore.dev>
-In-Reply-To: <371391@nixpkgs.nixlore.dev>
-References: <371391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
+Date: Mon, 06 Jan 2025 14:10:18 +0000
+Message-ID: <371189.c2573190491@nixpkgs.nixlore.dev>
+In-Reply-To: <371189@nixpkgs.nixlore.dev>
+References: <371189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371391#issuecomment-2573189469
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2573190491
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think there is an intermediate node_headers directory (out/Release/gen/node_headers) which we could tar manually (and in a reproducible way).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Another solution would be to just to keep it unpacked, though in that case we'd have to also do that for electron-bin.
 
-Command: `nixpkgs-review pr 371391`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
+If we did unpack it, it would be easier to set `npm_config_nodedir` to the directory (which is the only use I've discovered so far)

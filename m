@@ -1,30 +1,26 @@
-From: "TooDistractedToFocus" <TooDistractedToFocus@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: STM32CubeCLT
-Date: Mon, 06 Jan 2025 09:11:21 +0000
-Message-ID: <371368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
+Date: Mon, 06 Jan 2025 09:16:43 +0000
+Message-ID: <371337.rc1903889018@nixpkgs.nixlore.dev>
+In-Reply-To: <371337.patch.40a6c466fcb8@nixpkgs.nixlore.dev>
+References: <371337@nixpkgs.nixlore.dev> <371337.patch.40a6c466fcb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371368
-X-GitHub-Login: TooDistractedToFocus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1903889018
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+> @@ -24,7 +24,10 @@
+>    testBuildFailure = drv: drv.overrideAttrs (orig: {
+>      builder = buildPackages.bash;
+>      args = [
+> -      (replaceVars ./expect-failure.sh { coreutils = buildPackages.coreutils; })
+> +      (replaceVars ./expect-failure.sh {
+> +        coreutils = buildPackages.coreutils;
+> +        structuredAttrs = orig.__structuredAttrs or false;
+> +      })
 
-STM32CubeCLT is an all-in-one multi-OS command-line toolset, which is part of the STM32Cube ecosystem.
-STM32CubeCLT is a toolset for third-party integrated development environment (IDE) providers, allowing the use of STMicroelectronics proprietary tools within their own IDE frameworks.
-
-## Metadata
-
-* homepage URL:https://www.st.com/en/development-tools/stm32cubeclt.html
-* source URL: https://www.st.com/en/development-tools/stm32cubeclt.html
-* license: unfree
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371368
+I don't like the passing of `structuredAttrs` like this here.

@@ -1,33 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.38 -> 8.0.40
-Date: Mon, 06 Jan 2025 06:10:20 +0000
-Message-ID: <369489.c2572349816@nixpkgs.nixlore.dev>
-In-Reply-To: <369489@nixpkgs.nixlore.dev>
-References: <369489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Mon, 06 Jan 2025 06:21:18 +0000
+Message-ID: <369283.c2572380923@nixpkgs.nixlore.dev>
+In-Reply-To: <369283@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369489#issuecomment-2572349816
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2572380923
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369489`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mysql-workbench
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mysql-workbench
+Would it be a good idea to have some documentation for this ?

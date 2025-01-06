@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: 0.10.8 -> 0.10.9
-Date: Mon, 06 Jan 2025 19:08:43 +0000
-Message-ID: <371505.merged.1736190523@nixpkgs.nixlore.dev>
-In-Reply-To: <371505@nixpkgs.nixlore.dev>
-References: <371505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.11] manaplus: fix build, disable internalsdlgfx, move to by-name
+Date: Mon, 06 Jan 2025 19:09:55 +0000
+Message-ID: <371516.merged.1736190595@nixpkgs.nixlore.dev>
+In-Reply-To: <371516@nixpkgs.nixlore.dev>
+References: <371516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371505
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371516
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dec6c3523f61a1299065e42c81dcf9552747bae.
+Merged into release-24.11 as f66851c67166a45c77bb2503363115a526c13df8.

@@ -1,19 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vorta: 0.9.1 -> 0.10.3
-Date: Mon, 06 Jan 2025 19:11:35 +0000
-Message-ID: <370650.c2573744180@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 19:15:18 +0000
+Message-ID: <370650.c2573750155@nixpkgs.nixlore.dev>
 In-Reply-To: <370650@nixpkgs.nixlore.dev>
 References: <370650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370650#issuecomment-2573744180
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370650#issuecomment-2573750155
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> guys?? merge it
+> > guys?? merge it
+> 
+> Are we doing a Jia Tan move here?
+> 
+> Ffs...
 
-Are we doing a Jia Tan move here?
-
-Ffs...
+I though the same lol

@@ -1,15 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 1.11.0 to 1.11.1
-Date: Mon, 06 Jan 2025 14:24:39 +0000
-Message-ID: <371397.merged.1736173479@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 14:25:29 +0000
+Message-ID: <371397.c2573220458@nixpkgs.nixlore.dev>
 In-Reply-To: <371397@nixpkgs.nixlore.dev>
 References: <371397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371397
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371397#issuecomment-2573220458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebdb307d51e998a7755bf02731dafd230d27ddd6.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-371397-to-release-24.11 origin/release-24.11
+cd .worktree/backport-371397-to-release-24.11
+git switch --create backport-371397-to-release-24.11
+git cherry-pick -x ebdb307d51e998a7755bf02731dafd230d27ddd6
+```

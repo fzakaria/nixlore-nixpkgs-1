@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] josm: 19253 -> 19277
-Date: Mon, 06 Jan 2025 04:39:21 +0000
-Message-ID: <371299.c2572262210@nixpkgs.nixlore.dev>
-In-Reply-To: <371299@nixpkgs.nixlore.dev>
-References: <371299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: make cargoHash the same on Linux and Darwin
+Date: Mon, 06 Jan 2025 04:40:05 +0000
+Message-ID: <371272.c2572262732@nixpkgs.nixlore.dev>
+In-Reply-To: <371272@nixpkgs.nixlore.dev>
+References: <371272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371299#issuecomment-2572262210
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371272#issuecomment-2572262732
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371299`
+Command: `nixpkgs-review pr 371272`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- josm
+- atuin

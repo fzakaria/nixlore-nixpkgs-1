@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.papis-nvim: init at 2024-10-30
-Date: Mon, 06 Jan 2025 12:13:31 +0000
-Message-ID: <370745.c2572989313@nixpkgs.nixlore.dev>
-In-Reply-To: <370745@nixpkgs.nixlore.dev>
-References: <370745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabinpkg: 0.10.1 -> 0.11.0, renamed from poac
+Date: Mon, 06 Jan 2025 12:19:13 +0000
+Message-ID: <371042.c2572998639@nixpkgs.nixlore.dev>
+In-Reply-To: <371042@nixpkgs.nixlore.dev>
+References: <371042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370745#issuecomment-2572989313
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371042#issuecomment-2572998639
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that aarch build failures are probably a configuration error, `vimPluginsUpdater` cannot fail because of this change
+## `nixpkgs-review` result
 
-Yes, the builder crashed when the build was ongoing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371042`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cabin
+- cabin-fonts

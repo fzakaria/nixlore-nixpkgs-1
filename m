@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpine-make-vm-image: 0.13.0 -> 0.13.1
-Date: Mon, 06 Jan 2025 13:19:24 +0000
-Message-ID: <371426.merged.1736169564@nixpkgs.nixlore.dev>
-In-Reply-To: <371426@nixpkgs.nixlore.dev>
-References: <371426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [Backport release-24.11] deepin desktop environment: 2024.12 update
+Date: Mon, 06 Jan 2025 13:19:59 +0000
+Message-ID: <371369.c2573097829@nixpkgs.nixlore.dev>
+In-Reply-To: <371369@nixpkgs.nixlore.dev>
+References: <371369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371426
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371369#issuecomment-2573097829
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf4e54a1c58704fa965d677ed486bc19931feeb0.
+OK.  I'll trust your review and pull this.  I'm sorry about GitHub UI confusing the PR now with a few unrelated commits from release-24.11.

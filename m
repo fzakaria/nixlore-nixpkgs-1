@@ -1,19 +1,40 @@
-From: "KaylorBen" <KaylorBen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] razer-cli: init at 2.2.1
-Date: Sun, 05 Jan 2025 20:05:38 +0000
-Message-ID: <348822.c2571736806@nixpkgs.nixlore.dev>
-In-Reply-To: <348822@nixpkgs.nixlore.dev>
-References: <348822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: update sandboxing options
+Date: Mon, 06 Jan 2025 19:22:04 +0000
+Message-ID: <349041.rc1904545525@nixpkgs.nixlore.dev>
+In-Reply-To: <349041.rc1903299189@nixpkgs.nixlore.dev>
+References: <349041@nixpkgs.nixlore.dev> <349041.rc1903299189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348822#issuecomment-2571736806
-X-GitHub-Login: KaylorBen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349041#discussion_r1904545525
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The thing is that AFAICT the latest commit is literally just 2.2.1 with a minor CI fix and it's not at all functionally different
-> 
-> Agreed - no point in packaging unstable here. Let's use 2.2.1.
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -275,7 +276,7 @@ in
+>              RestrictSUIDSGID = true;
+>              SystemCallFilter = [
+>                "@system-service"
+> -              "~@aio" "~@chown" "~@keyring" "~@memlock"
+> +              "~@aio" "~@keyring" "~@memlock" "~@mount" "~@privileged" "~@resources"
 
-Yep, was planning on getting this changed. Just got busy over the holidays. I'll probably get to it tomorrow, and it should be good then.
+He is included in '@privileged' group:
+```
+systemd-analyze syscall-filter @privileged
+```
+
+```
+@privileged
+    # All system calls which need super-user capabilities
+    @chown
+    @clock
+    @module
+    @raw-io
+    @reboot
+    @swap
+    _sysctl
+    acct
+...
+```

@@ -1,17 +1,17 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rabbitmq-server: Fix building on Darwin
-Date: Mon, 06 Jan 2025 10:38:30 +0000
-Message-ID: <371045.r2531864217@nixpkgs.nixlore.dev>
-In-Reply-To: <371045@nixpkgs.nixlore.dev>
-References: <371045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.papis-nvim: init at 2024-10-30
+Date: Mon, 06 Jan 2025 10:42:03 +0000
+Message-ID: <370745.c2572841336@nixpkgs.nixlore.dev>
+In-Reply-To: <370745@nixpkgs.nixlore.dev>
+References: <370745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371045#pullrequestreview-2531864217
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370745#issuecomment-2572841336
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, the luarocks updater does struggle. I have never run it successfully before.
 
-Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
+But you can generate individual plugin updates using `nix-shell -p luarocks-nix --run 'luarocks nix papis.nvim'`

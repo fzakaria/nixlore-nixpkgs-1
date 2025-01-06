@@ -1,73 +1,47 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: prefix nixpkgs-specific env var with NIXPKGS_
-Date: Mon, 06 Jan 2025 21:37:29 +0000
-Message-ID: <371559.patch.daac73ec333f@nixpkgs.nixlore.dev>
-In-Reply-To: <371559@nixpkgs.nixlore.dev>
-References: <371559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.167.1 -> 0.167.2
+Date: Mon, 06 Jan 2025 21:37:48 +0000
+Message-ID: <371560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371559/commits/daac73ec333fdefe31f595713aa7637bf9507f8a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371560
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought HOMEPAGE_CACHE_DIR was an upstream env var, and it confused me
-a lot. Let's prefix it with NIXPKGS_ to make it clear that it's nixpkgs
-specific.
+https://github.com/zed-industries/zed/releases/tag/v0.167.2
 
-(cherry picked from commit be0fda65110b123a09313ca03d087a16a63276ca)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/homepage-dashboard.nix         | 2 +-
- pkgs/servers/homepage-dashboard/default.nix                | 4 ++--
- pkgs/servers/homepage-dashboard/prerender_cache_path.patch | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/misc/homepage-dashboard.nix b/nixos/modules/services/misc/homepage-dashboard.nix
-index 612a88ed48b5..a4e5b8d2fc8c 100644
---- a/nixos/modules/services/misc/homepage-dashboard.nix
-+++ b/nixos/modules/services/misc/homepage-dashboard.nix
-@@ -240,7 +240,7 @@ in
- 
-         environment = {
-           HOMEPAGE_CONFIG_DIR = configDir;
--          HOMEPAGE_CACHE_DIR = "/var/cache/homepage-dashboard";
-+          NIXPKGS_HOMEPAGE_CACHE_DIR = "/var/cache/homepage-dashboard";
-           PORT = toString cfg.listenPort;
-           LOG_TARGETS = lib.mkIf managedConfig "stdout";
-         };
-diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-index 96c58a598187..a19ba2aa5df7 100644
---- a/pkgs/servers/homepage-dashboard/default.nix
-+++ b/pkgs/servers/homepage-dashboard/default.nix
-@@ -76,7 +76,7 @@ buildNpmPackage rec {
-     # write its prerender cache.
-     #
-     # This patch ensures that the cache implementation respects the env
--    # variable `HOMEPAGE_CACHE_DIR`, which is set by default in the
-+    # variable `NIXPKGS_HOMEPAGE_CACHE_DIR`, which is set by default in the
-     # wrapper below.
-     pushd $out
-     git apply ${./prerender_cache_path.patch}
-@@ -85,7 +85,7 @@ buildNpmPackage rec {
-     makeWrapper $out/share/homepage/server.js $out/bin/homepage \
-       --set-default PORT 3000 \
-       --set-default HOMEPAGE_CONFIG_DIR /var/lib/homepage-dashboard \
--      --set-default HOMEPAGE_CACHE_DIR /var/cache/homepage-dashboard
-+      --set-default NIXPKGS_HOMEPAGE_CACHE_DIR /var/cache/homepage-dashboard
- 
-     ${if enableLocalIcons then installLocalIcons else ""}
- 
-diff --git a/pkgs/servers/homepage-dashboard/prerender_cache_path.patch b/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
-index 05746b5601c4..1d8c3b34384a 100644
---- a/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
-+++ b/pkgs/servers/homepage-dashboard/prerender_cache_path.patch
-@@ -12,7 +12,7 @@ index b1b74d8..a46c80b 100644
-          this.fs = ctx.fs;
-          this.flushToDisk = ctx.flushToDisk;
- -        this.serverDistDir = ctx.serverDistDir;
--+        this.serverDistDir = path.join(process.env.HOMEPAGE_CACHE_DIR, "homepage");
-++        this.serverDistDir = path.join(process.env.NIXPKGS_HOMEPAGE_CACHE_DIR, "homepage");
-          this.appDir = !!ctx._appDir;
-          if (ctx.maxMemoryCacheSize) {
-              this.memoryCache = new _lruCache.default({
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371560
+base-commit: 58f12ee8a64f3ec9c7982d1d8ed2ac322d845253

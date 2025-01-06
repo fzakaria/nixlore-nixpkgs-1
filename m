@@ -1,38 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.craft-application: 4.6.0 -> 4.7.0
-Date: Mon, 06 Jan 2025 09:40:22 +0000
-Message-ID: <369246.c2572734066@nixpkgs.nixlore.dev>
-In-Reply-To: <369246@nixpkgs.nixlore.dev>
-References: <369246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik: Fix ak script for systemd units
+Date: Mon, 06 Jan 2025 09:44:08 +0000
+Message-ID: <369445.c2572740511@nixpkgs.nixlore.dev>
+In-Reply-To: <369445@nixpkgs.nixlore.dev>
+References: <369445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369246#issuecomment-2572734066
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369445#issuecomment-2572740511
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369246`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-
-  :white_check_mark: 8 packages built:
-
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+@leona-ya would it be possible to merge this? The authentik update to 2024.12.1 that is now in release 24.11 does not work in non-tty environments like systemd units without this

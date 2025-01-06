@@ -1,45 +1,34 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] freerdp{,3}: remove obsolete `TARGET_OS_*` workaround
-Date: Mon, 06 Jan 2025 00:50:46 +0000
-Message-ID: <371310.patch.4ba8d9956e1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] remmina: remove obsolete `TARGET_OS_*` workaround
+Date: Mon, 06 Jan 2025 00:50:47 +0000
+Message-ID: <371310.patch.07464c4dca6f@nixpkgs.nixlore.dev>
 In-Reply-To: <371310@nixpkgs.nixlore.dev>
 References: <371310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/4ba8d9956e1b89be0544258996decafd172c3066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/07464c4dca6f10b8f3197552eb9b76bd59cc5797
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/remote/freerdp/3.nix       | 2 --
- pkgs/applications/networking/remote/freerdp/default.nix | 2 --
- 2 files changed, 4 deletions(-)
+ pkgs/applications/networking/remote/remmina/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/freerdp/3.nix b/pkgs/applications/networking/remote/freerdp/3.nix
-index 26c0567c666e..c40db22191e1 100644
---- a/pkgs/applications/networking/remote/freerdp/3.nix
-+++ b/pkgs/applications/networking/remote/freerdp/3.nix
-@@ -197,8 +197,6 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
+index ba512da0c6aa..394bccb19fe1 100644
+--- a/pkgs/applications/networking/remote/remmina/default.nix
++++ b/pkgs/applications/networking/remote/remmina/default.nix
+@@ -125,11 +125,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "-DWITH_ICON_CACHE=OFF"
+     ];
  
-   env.NIX_CFLAGS_COMPILE = toString (
-     lib.optionals stdenv.hostPlatform.isDarwin [
--      "-DTARGET_OS_IPHONE=0"
--      "-DTARGET_OS_WATCH=0"
-       "-include AudioToolbox/AudioToolbox.h"
-     ]
-     ++ lib.optionals stdenv.cc.isClang [
-diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
-index e586c0e89c27..923aeea8db2f 100644
---- a/pkgs/applications/networking/remote/freerdp/default.nix
-+++ b/pkgs/applications/networking/remote/freerdp/default.nix
-@@ -217,8 +217,6 @@ stdenv.mkDerivation rec {
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin (toString [
+-    "-DTARGET_OS_IPHONE=0"
+-    "-DTARGET_OS_WATCH=0"
+-  ]);
+-
+   dontWrapQtApps = true;
  
-   env.NIX_CFLAGS_COMPILE = toString (
-     lib.optionals stdenv.hostPlatform.isDarwin [
--      "-DTARGET_OS_IPHONE=0"
--      "-DTARGET_OS_WATCH=0"
-       "-include AudioToolbox/AudioToolbox.h"
-     ]
-     ++ lib.optionals stdenv.cc.isClang [
+   preFixup = ''

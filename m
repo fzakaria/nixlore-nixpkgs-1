@@ -1,49 +1,85 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Mon, 06 Jan 2025 20:10:18 +0000
-Message-ID: <371541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python313Packages.tatsu-lts: init at 5.13.1
+Date: Mon, 06 Jan 2025 20:10:19 +0000
+Message-ID: <371541.patch.221f0cb01ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <371541@nixpkgs.nixlore.dev>
+References: <371541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541/commits/221f0cb01ee834a122a252ba97edc0d4b1ed060b
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package for beancount v3
-Add package for `beangulp` as a replacement for `beancount.ingest`
-Update package for `beanquery` to use snapshot version that using TatSu-LTS dependency: https://github.com/beancount/beanquery/issues/226
-Update `fava` to version 1.30.1 which supports both `beancount2` and `beancount3`.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tatsu-lts/default.nix      | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tatsu-lts/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371541
-base-commit: f1c5d6d23fd57011b78cb2424f5c73e68c9e8879
+diff --git a/pkgs/development/python-modules/tatsu-lts/default.nix b/pkgs/development/python-modules/tatsu-lts/default.nix
+new file mode 100644
+index 000000000000..48c95206cb46
+--- /dev/null
++++ b/pkgs/development/python-modules/tatsu-lts/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  colorama,
++  fetchFromGitHub,
++  pytestCheckHook,
++  regex,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "tatsu-lts";
++  version = "5.13.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dnicolodi";
++    repo = "TatSu-LTS";
++    tag = "v${version}-LTS";
++    hash = "sha256-cfGAWZDAnoD3ddhVIkOHyiv7gUDgnAWu1ZBvDEiQ2AQ=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    colorama
++    regex
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "tatsu" ];
++
++  meta = {
++    description = "Generates Python parsers from grammars in a variation of EBNF";
++    longDescription = ''
++      TatSu (the successor to Grako) is a tool that takes grammars in a
++      variation of EBNF as input, and outputs memoizing (Packrat) PEG parsers in
++      Python.
++    '';
++    homepage = "https://tatsu.readthedocs.io/";
++    changelog = "https://github.com/dnicolodi/TatSu-LTS/releases/tag/${src.tag}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ alapshin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9612f532197d..75eb7acec0bf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16065,6 +16065,8 @@ self: super: with self; {
+ 
+   tatsu = callPackage ../development/python-modules/tatsu { };
+ 
++  tatsu-lts = callPackage ../development/python-modules/tatsu-lts { };
++
+   taxi = callPackage ../development/python-modules/taxi { };
+ 
+   taxii2-client = callPackage ../development/python-modules/taxii2-client { };

@@ -1,109 +1,140 @@
 From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.biosppy: init at 2.2.2
-Date: Mon, 06 Jan 2025 13:55:22 +0000
-Message-ID: <371449.patch.62c7468dbf17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.neurokit2: init at 0.2.10
+Date: Mon, 06 Jan 2025 13:55:23 +0000
+Message-ID: <371449.patch.81af87439337@nixpkgs.nixlore.dev>
 In-Reply-To: <371449@nixpkgs.nixlore.dev>
 References: <371449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449/commits/62c7468dbf175539ed7a586424c5b0b4d18adf63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449/commits/81af87439337ca84156e18a71b2aae7fb59a2451
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/biosppy/default.nix        | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/biosppy/default.nix
+ .../python-modules/neurokit2/default.nix      | 101 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 103 insertions(+)
+ create mode 100644 pkgs/development/python-modules/neurokit2/default.nix
 
-diff --git a/pkgs/development/python-modules/biosppy/default.nix b/pkgs/development/python-modules/biosppy/default.nix
+diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
 new file mode 100644
-index 000000000000..0e739754692c
+index 000000000000..acbfa7b94929
 --- /dev/null
-+++ b/pkgs/development/python-modules/biosppy/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/neurokit2/default.nix
+@@ -0,0 +1,101 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  buildPythonPackage,
 +  setuptools,
-+  bidict,
-+  h5py,
-+  matplotlib,
-+  numpy,
-+  scikit-learn,
++  pytest,
 +  scipy,
-+  shortuuid,
-+  six,
-+  joblib,
-+  pywavelets,
++  scikit-learn,
++  pandas,
++  matplotlib,
++  requests,
++  cvxopt,
++  biosppy,
++  pytest-cov-stub,
 +  mock,
-+  tkinter,
-+  opencv-python,
++  plotly,
++  astropy,
++  coverage,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "biosppy";
-+  version = "2.2.2";
++  pname = "neurokit2";
++  version = "0.2.10";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "scientisst";
-+    repo = "BioSPPy";
++    owner = "neuropsychology";
++    repo = "NeuroKit";
 +    tag = "v${version}";
-+    hash = "sha256-U0ZftAlRlazSO66raH74o/6eP1RpmuFoA6HJ+xmgKR8=";
++    hash = "sha256-e/B1JvO6uYZ6iVskFvxZLSSXi0cPep9bBZ0JXZTVS28=";
 +  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail '"pytest-runner"' '"pytest"'
++  '';
 +
 +  build-system = [
 +    setuptools
++    pytest
 +  ];
 +
 +  dependencies = [
-+    opencv-python
-+    bidict
-+    h5py
-+    matplotlib
-+    numpy
-+    scikit-learn
 +    scipy
-+    shortuuid
-+    six
-+    joblib
-+    pywavelets
-+    mock
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ tkinter ];
++    scikit-learn
++    pandas
++    matplotlib
++    requests
++    cvxopt
++    biosppy
++  ];
 +
-+  doCheck = false; # no tests
++  nativeCheckInputs = [
++    pytest-cov-stub
++    mock
++    plotly
++    astropy
++    coverage
++    pytestCheckHook
++  ];
++
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Crash in matplotlib (Fatal Python error: Aborted)
++    "test_events_plot"
++  ];
++
++  disabledTestPaths = [
++    # Required dependencies not available in nixpkgs
++    "tests/tests_complexity.py"
++    "tests/tests_eeg.py"
++    "tests/tests_eog.py"
++    "tests/tests_ecg.py"
++    "tests/tests_bio.py"
++    "tests/tests_data.py"
++    "tests/tests_epochs.py"
++    "tests/tests_ecg_findpeaks.py"
++    "tests/tests_eda.py"
++    "tests/tests_emg.py"
++    "tests/tests_hrv.py"
++    "tests/tests_rsp.py"
++    "tests/tests_ppg.py"
++    "tests/tests_signal.py"
++
++    # Dependency is broken `mne-python`
++    "tests/tests_microstates.py"
++  ];
 +
 +  pythonImportsCheck = [
-+    "biosppy"
-+    "biosppy.signals"
-+    "biosppy.synthesizers"
-+    "biosppy.inter_plotting"
-+    "biosppy.features"
++    "neurokit2"
 +  ];
 +
 +  meta = {
-+    description = "Biosignal Processing in Python";
-+    homepage = "https://biosppy.readthedocs.io/";
-+    changelog = "https://github.com/scientisst/BioSPPy/releases/tag/v${version}";
-+    license = lib.licenses.bsd3;
++    description = "Python Toolbox for Neurophysiological Signal Processing";
++    homepage = "https://github.com/neuropsychology/NeuroKit";
++    changelog = "https://github.com/neuropsychology/NeuroKit/releases/tag/v${version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ genga898 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 326234f325be..63d61d67e262 100644
+index 63d61d67e262..8940950d012a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1677,6 +1677,8 @@ self: super: with self; {
+@@ -9191,6 +9191,8 @@ self: super: with self; {
  
-   biopython = callPackage ../development/python-modules/biopython { };
+   neuralfoil = callPackage ../development/python-modules/neuralfoil { };
  
-+  biosppy = callPackage ../development/python-modules/biosppy { };
++  neurokit2 = callPackage ../development/python-modules/neurokit2 { };
 +
-   biothings-client = callPackage ../development/python-modules/biothings-client { };
+   neuron-full = pkgs.neuron-full.override { python3 = python; };
  
-   biplist = callPackage ../development/python-modules/biplist { };
+   neuronpy = toPythonModule neuron-full;

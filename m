@@ -1,54 +1,50 @@
-From: "Alex Gorichev" <Alex.Gorichev@protonmail.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fail2ban: Update openssh option in docs
-Date: Mon, 06 Jan 2025 11:23:04 +0000
-Message-ID: <371398.patch.c5567687762a@nixpkgs.nixlore.dev>
-In-Reply-To: <371398@nixpkgs.nixlore.dev>
-References: <371398@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_cargo-hakari:_0.9.33_=E2=86=92_0.9.35?=
+Date: Mon, 06 Jan 2025 11:28:00 +0000
+Message-ID: <371399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371398/commits/c5567687762a0faf9c928cf890dd70d299bda8f6
-X-GitHub-Login: Voklen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371399
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The
-```
-services.openssh.logLevel
-```
-option has been changed to
-```
-services.openssh.settings.LogLevel
-```
-since cf10d7aef8ff9ca0e178e87981d9e4fd3018193c and this service is
-already using the new option (on line 462) but the description just
-hasn't been updated.
+https://github.com/NixOS/nixpkgs/issues/371364
 
-The `option` formatting as also been updated by the suggestion of
-@Defelo
+## Maintainer Ping
+@figsoda @macalinao @nartsiss
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/security/fail2ban.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 83a65111756b..dffb246dd1d5 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -91,7 +91,7 @@ in
-         description = ''
-           Whether to enable the fail2ban service.
- 
--          See the documentation of {option}`services.fail2ban.jails`
-+          See the documentation of [](#opt-services.fail2ban.jails)
-           for what jails are enabled by default.
-         '';
-       };
-@@ -326,7 +326,7 @@ in
- 
-           NixOS comes with a default `sshd` jail;
-           for it to work well,
--          {option}`services.openssh.logLevel` should be set to
-+          [](#opt-services.openssh.settings.LogLevel) should be set to
-           `"VERBOSE"` or higher so that fail2ban
-           can observe failed login attempts.
-           This module sets it to `"VERBOSE"` if
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371399
+base-commit: a8be94c0af330325c8c96730cdae5e168a0632a1

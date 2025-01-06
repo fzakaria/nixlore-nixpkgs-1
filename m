@@ -1,19 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add no-broken-symlinks hook
-Date: Mon, 06 Jan 2025 09:36:31 +0000
-Message-ID: <370750.r2531749807@nixpkgs.nixlore.dev>
-In-Reply-To: <370750@nixpkgs.nixlore.dev>
-References: <370750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wxSVG: move to pkgs/by-name, use new apple sdk pattern
+Date: Mon, 06 Jan 2025 09:37:05 +0000
+Message-ID: <370933.rc1903921557@nixpkgs.nixlore.dev>
+In-Reply-To: <370933.rc1903472424@nixpkgs.nixlore.dev>
+References: <370933@nixpkgs.nixlore.dev> <370933.rc1903472424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370750#pullrequestreview-2531749807
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370933#discussion_r1903921557
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wx/wxSVG/package.nix b/pkgs/by-name/wx/wxSVG/package.nix
+> @@ -8,15 +8,11 @@
+> [...]
+> -  darwin,
+> +  wxGTK32,
+>  }:
+>  
+> -let
+> -  inherit (darwin.apple_sdk.frameworks) Cocoa;
+> -in
+>  stdenv.mkDerivation rec {
 
-Conceptually LGTM, bash looks roughly OK and I don't trust myself to comment any further than that. Has anyone tried running the data on the number of broken symlinks in the current Hydra outputs?
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+Done.

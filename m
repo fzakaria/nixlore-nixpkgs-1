@@ -1,31 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pds: init at 0.4.74, nixos/pds: init
-Date: Mon, 30 Dec 2024 21:12:37 +0000
-Message-ID: <350645.c2565921611@nixpkgs.nixlore.dev>
-In-Reply-To: <350645@nixpkgs.nixlore.dev>
-References: <350645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.psutil: 6.0.0 -> 6.1.0
+Date: Mon, 06 Jan 2025 08:29:32 +0000
+Message-ID: <350648.c2572557110@nixpkgs.nixlore.dev>
+In-Reply-To: <350648@nixpkgs.nixlore.dev>
+References: <350648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645#issuecomment-2565921611
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350648#issuecomment-2572557110
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350645`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.pds
-
-  :white_check_mark: 2 packages built:
-
-- pds
-- pdsadmin
+Done the same way but with 6.1.1 in PR #363274

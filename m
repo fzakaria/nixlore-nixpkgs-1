@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.craft-application: 4.6.0 -> 4.7.0
-Date: Mon, 06 Jan 2025 17:11:35 +0000
-Message-ID: <369246.rc1904417202@nixpkgs.nixlore.dev>
-In-Reply-To: <369246.rc1904280125@nixpkgs.nixlore.dev>
-References: <369246@nixpkgs.nixlore.dev> <369246.rc1904280125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_notify-osd:_0.9.34_=E2=86=92_0.9.35+20.04.20191?= =?utf-8?q?129?=
+Date: Mon, 06 Jan 2025 17:41:14 +0000
+Message-ID: <369308.merged.1736185274@nixpkgs.nixlore.dev>
+In-Reply-To: <369308@nixpkgs.nixlore.dev>
+References: <369308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369246#discussion_r1904417202
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369308
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
-> @@ -103,6 +103,10 @@ buildPythonPackage rec {
->        "test_to_yaml_file"
->        # Tests expecting pytest-time
->        "test_monitor_builds_success"
-> +      # Temporary fix until new release to support Python 3.13
-
-It that case disabling the test seems fine.
+Merged into master as 53d5113debb7e15c41eec470f602b6b01f60d09b.

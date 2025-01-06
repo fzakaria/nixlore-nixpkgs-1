@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] badchars: 0.4.0 -> 0.5.0
-Date: Mon, 06 Jan 2025 01:49:12 +0000
-Message-ID: <371253.rc1903413623@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 01:49:44 +0000
+Message-ID: <371253.rc1903415068@nixpkgs.nixlore.dev>
 In-Reply-To: <371253.patch.9b4fbc7af923@nixpkgs.nixlore.dev>
 References: <371253@nixpkgs.nixlore.dev> <371253.patch.9b4fbc7af923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371253#discussion_r1903413623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371253#discussion_r1903415068
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    # no tests are available and it can't be imported (it's only a script, not a module)
 >    doCheck = false;
 
-remove with lib
+add update script, gitUpdater

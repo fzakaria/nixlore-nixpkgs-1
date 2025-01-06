@@ -1,19 +1,17 @@
-From: "korrat" <korrat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyxt: remove old dependency on notify-osd
-Date: Mon, 06 Jan 2025 14:14:46 +0000
-Message-ID: <371456.c2573199456@nixpkgs.nixlore.dev>
-In-Reply-To: <371456@nixpkgs.nixlore.dev>
-References: <371456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: add passthru.updateScript
+Date: Mon, 06 Jan 2025 14:15:44 +0000
+Message-ID: <371304.r2532231636@nixpkgs.nixlore.dev>
+In-Reply-To: <371304@nixpkgs.nixlore.dev>
+References: <371304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371456#issuecomment-2573199456
-X-GitHub-Login: korrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371304#pullrequestreview-2532231636
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371456`
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

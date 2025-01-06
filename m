@@ -1,49 +1,76 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neocmakelsp: 0.8.13 -> 0.8.15 and revert use meson
-Date: Mon, 06 Jan 2025 10:07:31 +0000
-Message-ID: <371383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neocmakelsp: 0.8.13 -> 0.8.15
+Date: Mon, 06 Jan 2025 10:07:32 +0000
+Message-ID: <371383.patch.656ed28e8d38@nixpkgs.nixlore.dev>
+In-Reply-To: <371383@nixpkgs.nixlore.dev>
+References: <371383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371383/commits/656ed28e8d388d46475af422fd0d2985a14e0805
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/NixOS/nixpkgs/pull/370200#issuecomment-2572790151
-
-@xokdvium
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/neocmakelsp/package.nix | 33 ++++++++++---------------
+ 1 file changed, 13 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371383
-base-commit: f3dfdd4524133cfaadb7b2df11fc99efbf2b71c1
+diff --git a/pkgs/by-name/ne/neocmakelsp/package.nix b/pkgs/by-name/ne/neocmakelsp/package.nix
+index 01a36d4b2f67..ec13603654f6 100644
+--- a/pkgs/by-name/ne/neocmakelsp/package.nix
++++ b/pkgs/by-name/ne/neocmakelsp/package.nix
+@@ -1,40 +1,33 @@
+ {
+   lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  python3,
+   rustPlatform,
+-  rustc,
+-  cargo,
++  fetchFromGitHub,
++  installShellFiles,
+ }:
+ 
+-stdenv.mkDerivation rec {
++rustPlatform.buildRustPackage rec {
+   pname = "neocmakelsp";
+-  version = "0.8.13";
++  version = "0.8.15";
+ 
+   src = fetchFromGitHub {
+     owner = "Decodetalkers";
+     repo = "neocmakelsp";
+     rev = "v${version}";
+-    hash = "sha256-MRno86pi389p2lBTu86LCPx5yFN76CbM5AXAs4bsl7c=";
++    hash = "sha256-TCzW8QPSCGufLQanwcvgA5YsTV/QqDs7NKgOMPOgGho=";
+   };
+ 
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit pname version src;
+-    hash = "sha256-UVXJF8jvZUcEWbsL+UmrO2VSlvowkXNGRbxCEmB89OU=";
+-  };
++  cargoHash = "sha256-oRt4af7KqPIckzZ8FhCNjkVC/j2PdprFL91K/qUWV3g=";
+ 
+   nativeBuildInputs = [
+-    meson
+-    ninja
+-    python3
+-    rustPlatform.cargoSetupHook
+-    rustc
+-    cargo
++    installShellFiles
+   ];
+ 
++  postInstall = ''
++    installShellCompletion --bash completions/bash/neocmakelsp
++    installShellCompletion --fish completions/fish/neocmakelsp.fish
++    installShellCompletion --zsh completions/zsh/_neocmakelsp
++  '';
++
+   meta = {
+     description = "CMake lsp based on tower-lsp and treesitter";
+     homepage = "https://github.com/Decodetalkers/neocmakelsp";

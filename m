@@ -1,39 +1,38 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: remove obsolete `TARGET_OS_*` workarounds
-Date: Mon, 06 Jan 2025 13:21:55 +0000
-Message-ID: <371310.r2532131327@nixpkgs.nixlore.dev>
-In-Reply-To: <371310@nixpkgs.nixlore.dev>
-References: <371310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jaxopt: disable failing test
+Date: Mon, 06 Jan 2025 13:22:02 +0000
+Message-ID: <371423.c2573101184@nixpkgs.nixlore.dev>
+In-Reply-To: <371423@nixpkgs.nixlore.dev>
+References: <371423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310#pullrequestreview-2532131327
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371423#issuecomment-2573101184
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-```
-$ clang -dM -E - </dev/null | grep TARGET
-#define TARGET_IPHONE_SIMULATOR 0
-#define TARGET_OS_DRIVERKIT 0
-#define TARGET_OS_EMBEDDED 0
-#define TARGET_OS_IOS 0
-#define TARGET_OS_IPHONE 0
-#define TARGET_OS_LINUX 0
-#define TARGET_OS_MAC 1
-#define TARGET_OS_MACCATALYST 0
-#define TARGET_OS_NANO 0
-#define TARGET_OS_OSX 1
-#define TARGET_OS_SIMULATOR 0
-#define TARGET_OS_TV 0
-#define TARGET_OS_UIKITFORMAC 0
-#define TARGET_OS_UNIX 0
-#define TARGET_OS_VISION 0
-#define TARGET_OS_WATCH 0
-#define TARGET_OS_WIN32 0
-#define TARGET_OS_WINDOWS 0
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+Command: `nixpkgs-review pr 371423`
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist

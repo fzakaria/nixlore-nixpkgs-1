@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "6058aa27-6ced-4d77-952a-bf55d59351c2" <6058aa27-6ced-4d77-952a-bf55d59351c2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pynmeagps: 1.0.43 -> 1.0.44
-Date: Mon, 06 Jan 2025 04:04:13 +0000
-Message-ID: <371338.patch.1cedae1f6ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <371338@nixpkgs.nixlore.dev>
-References: <371338@nixpkgs.nixlore.dev>
+Subject: Package request: ente-desktop
+Date: Mon, 06 Jan 2025 04:06:24 +0000
+Message-ID: <371339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371338/commits/1cedae1f6ae49c0101c88e3bfd8891be72001598
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371339
+X-GitHub-Login: 6058aa27-6ced-4d77-952a-bf55d59351c2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynmeagps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/development/python-modules/pynmeagps/default.nix b/pkgs/development/python-modules/pynmeagps/default.nix
-index 83aeedff822b..2da61ea55396 100644
---- a/pkgs/development/python-modules/pynmeagps/default.nix
-+++ b/pkgs/development/python-modules/pynmeagps/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pynmeagps";
--  version = "1.0.43";
-+  version = "1.0.44";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "semuconsulting";
-     repo = "pynmeagps";
-     tag = "v${version}";
--    hash = "sha256-U5AI6iQiMvlCfL0SMAl0PkwC/orCr57royWvHKvWpAI=";
-+    hash = "sha256-AnLQJueJYhoOzTjC1hKyo4UFL//pDyKETvLNA4pKp7A=";
-   };
- 
-   build-system = [ setuptools ];
+A desktop app for Ente Photos, an open source and encrypted cloud image backup service and gallery app.
+
+## Metadata
+
+* homepage URL: https://ente.io/
+* source URL: https://github.com/ente-io/ente/tree/main/desktop#readme
+* license: AGPL-3.0-only
+* platforms: Linux, Darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371339

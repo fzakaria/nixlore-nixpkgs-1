@@ -1,21 +1,19 @@
-From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx option defaultListen doesn't consider unix socket paths
-Date: Mon, 06 Jan 2025 10:42:58 +0000
-Message-ID: <370905.c2572842848@nixpkgs.nixlore.dev>
-In-Reply-To: <370905@nixpkgs.nixlore.dev>
-References: <370905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.papis-nvim: init at 2024-10-30
+Date: Mon, 06 Jan 2025 10:52:30 +0000
+Message-ID: <370745.c2572860487@nixpkgs.nixlore.dev>
+In-Reply-To: <370745@nixpkgs.nixlore.dev>
+References: <370745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370905#issuecomment-2572842848
-X-GitHub-Login: Bert-Proesmans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370745#issuecomment-2572860487
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, is something like the following ok?
+> Yeah, the luarocks updater does struggle. I have never run it successfully before.
+> 
+> But you can generate individual plugin updates using `nix-shell -p luarocks-nix --run 'luarocks nix papis.nvim'`
 
-```nix
-optionals (hasSSL || vhost.rejectSSL) 
-     (map (listen: { port = lib.mkIf !(lib.strings.hasPrefix "unix:" cfg.addr) cfg.defaultSSLListenPort; ssl = true; } // listen) 
-     [..]
-```
+Thanks a lot for the tip, it worked perfectly.

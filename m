@@ -1,17 +1,15 @@
-From: "noghartt" <noghartt@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add noghartt
-Date: Mon, 06 Jan 2025 13:30:28 +0000
-Message-ID: <371262.c2573115874@nixpkgs.nixlore.dev>
-In-Reply-To: <371262@nixpkgs.nixlore.dev>
-References: <371262@nixpkgs.nixlore.dev>
+Subject: Re: conduwuit is missing config option
+Date: Mon, 06 Jan 2025 13:31:32 +0000
+Message-ID: <371410.c2573117769@nixpkgs.nixlore.dev>
+In-Reply-To: <371410@nixpkgs.nixlore.dev>
+References: <371410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371262#issuecomment-2573115874
-X-GitHub-Login: noghartt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371410#issuecomment-2573117769
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened the PR here: https://github.com/NixOS/nixpkgs/pull/371442
-
-cc @lucasew @drupol
+You can look at this example for overriding cargoHash: https://gist.github.com/niklaskorz/571ff7d72a5f51bce58438c1caa23ce5

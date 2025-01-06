@@ -1,42 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.huggingface-hub: 0.26.5 -> 0.27.1
-Date: Mon, 06 Jan 2025 14:07:55 +0000
-Message-ID: <371451.patch.c18d584e5810@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.transformers: 4.47.1 -> 4.48.0
+Date: Mon, 06 Jan 2025 14:07:56 +0000
+Message-ID: <371451.patch.70df53626710@nixpkgs.nixlore.dev>
 In-Reply-To: <371451@nixpkgs.nixlore.dev>
 References: <371451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371451/commits/c18d584e58100b7584c1f659829bdb039ec8196b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371451/commits/70df53626710ac0d41ad4eda04ad173f92c78118
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/huggingface_hub/compare/refs/tags/v0.26.5...v0.27.1
+Diff: https://github.com/huggingface/transformers/compare/refs/tags/v4.47.1...v4.48.0
 
-Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v0.27.1
+Changelog: https://github.com/huggingface/transformers/releases/tag/v4.48.0
 ---
- pkgs/development/python-modules/huggingface-hub/default.nix | 4 ++--
+ pkgs/development/python-modules/transformers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 1ea3d6f193ba..e9c6c2cf6f42 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 909c16363426..edfd88f95388 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -58,14 +58,14 @@
  
  buildPythonPackage rec {
-   pname = "huggingface-hub";
--  version = "0.26.5";
-+  version = "0.27.1";
+   pname = "transformers";
+-  version = "4.47.1";
++  version = "4.48.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "huggingface_hub";
+     repo = "transformers";
      tag = "v${version}";
--    hash = "sha256-0yg0UwC0vyp8Q+2RTyAJkFP9I4/RQ6zRj3CaKJwU8Gc=";
-+    hash = "sha256-7cfu+qBro6u7bcRTTWHq+AemHqW7yb702owGoE5iTVg=";
+-    hash = "sha256-xwc84wFUSRJ8SNCLiI7FQ1v/JKnXkTW4EpNCjgUbZ8E=";
++    hash = "sha256-jh2bMmvTC0G0kLJl7xXpsvXvBmlbZEDA88AfosoE9sA=";
    };
  
    build-system = [ setuptools ];

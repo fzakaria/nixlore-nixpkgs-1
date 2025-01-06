@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.spx: 0.4.17 -> 0.4.18
-Date: Mon, 06 Jan 2025 17:20:51 +0000
-Message-ID: <371500.r2532615483@nixpkgs.nixlore.dev>
-In-Reply-To: <371500@nixpkgs.nixlore.dev>
-References: <371500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpstan: 2.0.4 -> 2.1.1
+Date: Mon, 06 Jan 2025 17:21:05 +0000
+Message-ID: <371502.r2532615885@nixpkgs.nixlore.dev>
+In-Reply-To: <371502@nixpkgs.nixlore.dev>
+References: <371502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371500#pullrequestreview-2532615483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371502#pullrequestreview-2532615885
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

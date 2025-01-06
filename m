@@ -1,22 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/victoriametrics: Add ability to pass basicAuthPassword file
-Date: Mon, 06 Jan 2025 13:35:31 +0000
-Message-ID: <370996.c2573125225@nixpkgs.nixlore.dev>
-In-Reply-To: <370996@nixpkgs.nixlore.dev>
-References: <370996@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fetch-nupkg SkiaSharp.NativeAssets.Linux 3.0.0-preview.4.1
+Date: Mon, 06 Jan 2025 13:39:00 +0000
+Message-ID: <370827.c2573131561@nixpkgs.nixlore.dev>
+In-Reply-To: <370827@nixpkgs.nixlore.dev>
+References: <370827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370996#issuecomment-2573125225
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370827#issuecomment-2573131561
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It might be worth to add a release notes entry to make ppl aware of that improvement
-> > Edit: btw, nice catch I wasn't aware that VM server component also can handle basic auth, I was deploying vmauth for that on my setups. So maybe that worth mentioning, that people could remove vmauth on their single node server setups with that option (if they, like me, hadn't know that before)
-> 
-> Speaking specifically about vmauth - It is not limited to handling auth but also it can do loadbalancing and many more defined under https://docs.victoriametrics.com/vmauth/#use-cases
-> 
-> I woudn't want to instruct users what to do in the changelog, but only higligh new features so end-user could decide on their own.
+> Older versions of the package don't even have content/ or contentFiles/. This seems like a packaging error. Maybe stripping them in our override would be a good idea.
 
-That is true, but still on a single node setup (which I named explicitly) there is no load balancing and if for those setups vmauth is just used for (basic) authentication, then it *might* me worth to switch. So I still think that my statement is valid. Tho I am not trying to enforce that mentioning. I was just thinking about that people might wonder for what that option should be used (like me) when using vmauth for authentication.
+We could also manually call `autoPatchelf` instead of letting the hook try to patchelf everything. I don't know how those directories are used and removing them might break something (although it doesn't seem like it would currently).

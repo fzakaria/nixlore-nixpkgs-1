@@ -1,32 +1,34 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] icoutils: remove obsolete `TARGET_OS_*` workaround
-Date: Mon, 06 Jan 2025 00:50:51 +0000
-Message-ID: <371310.patch.e28dd23eed8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] jwhois: remove obsolete `TARGET_OS_*` workaround
+Date: Mon, 06 Jan 2025 00:50:52 +0000
+Message-ID: <371310.patch.cb73dab54d14@nixpkgs.nixlore.dev>
 In-Reply-To: <371310@nixpkgs.nixlore.dev>
 References: <371310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/e28dd23eed8b0265b3bae12369cabf6e3e498914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310/commits/cb73dab54d14b352bde5b43e96b4ac88fbc609a7
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ic/icoutils/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/jw/jwhois/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/ic/icoutils/package.nix b/pkgs/by-name/ic/icoutils/package.nix
-index 399ff1cc6234..e85ef53206a8 100644
---- a/pkgs/by-name/ic/icoutils/package.nix
-+++ b/pkgs/by-name/ic/icoutils/package.nix
-@@ -37,9 +37,6 @@ stdenv.mkDerivation rec {
-   ];
-   propagatedBuildInputs = [ perlPackages.LWP ];
+diff --git a/pkgs/by-name/jw/jwhois/package.nix b/pkgs/by-name/jw/jwhois/package.nix
+index 78f2398b2876..a4f0de644ef2 100644
+--- a/pkgs/by-name/jw/jwhois/package.nix
++++ b/pkgs/by-name/jw/jwhois/package.nix
+@@ -33,11 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s $out/bin/jwhois $out/bin/whois
+   '';
  
--  # Fixes build failures on Darwin. These should be defined in `TargetConditional.h`, but it’s failing anyway.
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-DTARGET_OS_IPHONE=0 -DTARGET_OS_EMBEDDED=0";
+-  # Work around error from <stdio.h> on aarch64-darwin:
+-  #     error: 'TARGET_OS_IPHONE' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
+-  # TODO: this should probably be fixed at a lower level than this?
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-undef-prefix";
 -
-   postPatch = ''
-     patchShebangs extresso/extresso
-     patchShebangs extresso/extresso.in
+   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-liconv";
+ 
+   meta = {

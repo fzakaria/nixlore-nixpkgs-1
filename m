@@ -1,27 +1,19 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libmsquic: init at 2.4.7
-Date: Mon, 06 Jan 2025 17:05:32 +0000
-Message-ID: <370390.rc1904410852@nixpkgs.nixlore.dev>
-In-Reply-To: <370390.rc1904359730@nixpkgs.nixlore.dev>
-References: <370390@nixpkgs.nixlore.dev> <370390.rc1904359730@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 17:14:12 +0000
+Message-ID: <370390.r2532603054@nixpkgs.nixlore.dev>
+In-Reply-To: <370390@nixpkgs.nixlore.dev>
+References: <370390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390#discussion_r1904410852
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370390#pullrequestreview-2532603054
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +      if test -f $g; then
-> +        sed -i "s|/usr/bin/env|${coreutils}/bin/env|g" $g
-> +      fi
-> +    done
-> +  '';
-> +
-> +  meta = {
-> +    description = "Cross-platform, C implementation of the IETF QUIC protocol, exposed to C, C++, C# and Rust. ";
+Approved.
 
-Done
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

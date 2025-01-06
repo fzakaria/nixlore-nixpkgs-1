@@ -1,49 +1,38 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plasmusic-toolbar: 2.1.1 -> 2.3.0
-Date: Mon, 06 Jan 2025 17:55:11 +0000
-Message-ID: <371512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plasmusic-toolbar: 2.1.1 -> 2.2.0
+Date: Mon, 06 Jan 2025 17:55:12 +0000
+Message-ID: <371512.patch.5042c058bdd3@nixpkgs.nixlore.dev>
+In-Reply-To: <371512@nixpkgs.nixlore.dev>
+References: <371512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371512/commits/5042c058bdd3695795d532b5a965f22201eb5f0a
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates plasmusic-toolbar from `2.1.1` to `2.3.0`
-Changelog: https://github.com/ccatterina/plasmusic-toolbar/releases/tag/v2.2.0
-Changelog: https://github.com/ccatterina/plasmusic-toolbar/releases/tag/v2.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plasmusic-toolbar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371512
-base-commit: 53d5113debb7e15c41eec470f602b6b01f60d09b
+diff --git a/pkgs/by-name/pl/plasmusic-toolbar/package.nix b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
+index 1240632b805a..21d637e39e49 100644
+--- a/pkgs/by-name/pl/plasmusic-toolbar/package.nix
++++ b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "plasmusic-toolbar";
+-  version = "2.1.1";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ccatterina";
+     repo = "plasmusic-toolbar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dQG6YOILsTsxbMfdrThodokixM2PrXPd5nB7+NWxFXg=";
++    hash = "sha256-yVhtn52wwBw+lGWbaynuF6Vv1rw5zslW/V1eZ71R140=";
+   };
+ 
+   installPhase = ''

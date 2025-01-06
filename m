@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
-Date: Mon, 06 Jan 2025 11:20:57 +0000
-Message-ID: <371337.rc1904033843@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 11:22:43 +0000
+Message-ID: <371337.rc1904035259@nixpkgs.nixlore.dev>
 In-Reply-To: <371337.patch.40a6c466fcb8@nixpkgs.nixlore.dev>
 References: <371337@nixpkgs.nixlore.dev> <371337.patch.40a6c466fcb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1904033843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1904035259
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/testers/expect-failure.sh b/pkgs/build-support/testers/expect-failure.sh
 > @@ -35,7 +35,28 @@ echo "testBuildFailure: Original builder produced exit code: $r"
->  # -----------------------------------------
->  # Write the build log to the default output
->  #
-> -# # from stdenv setup.sh
-> +# # based on stdenv setup.sh
-> +if [ -f .attrs.sh ] || [[ -n "${NIX_ATTRS_SH_FILE:-}" ]] || [[ -n "${NIX_ATTRS_JSON_FILE:-}" ]]; then
+> [...]
+> +    __structuredAttrs=1
+> +
+> +    # Source the attr-vars
+> +    if [ -e "${NIX_ATTRS_SH_FILE:-}" ]; then
+> +        . "$NIX_ATTRS_SH_FILE"
+> +    elif [ -f .attrs.sh ]; then
+> +        . .attrs.sh
+> +    fi
+
+Is this reliably setup before running this script?
 
 ```suggestion
-if [ -f .attrs.sh ] || [[ -n "${NIX_ATTRS_SH_FILE:-}" ]]; then
+    if [ -e "$NIX_ATTRS_SH_FILE" ]; then
+        . "$NIX_ATTRS_SH_FILE"
+    fi
 ```
 
-I think by the time we get here, `NIX_ATTRS_JSON_FILE` has already been coerced into a `NIX_ATTRS_SH_FILE`?
+----
 
----
-
-In fact, I think this can actually be:
+Or even?
 ```suggestion
-if [[ -n "${NIX_ATTRS_SH_FILE:-}" ]]; then
+    . "$NIX_ATTRS_SH_FILE"
 ```
-Since I believe that var is reliably defined in this context?
-
----
-
-Not sure how best to go about testing this. Do you know of any derivations that'd run into edge-cases here?

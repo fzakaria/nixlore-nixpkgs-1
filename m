@@ -1,19 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add noghartt
-Date: Mon, 06 Jan 2025 11:42:37 +0000
-Message-ID: <371262.c2572940130@nixpkgs.nixlore.dev>
-In-Reply-To: <371262@nixpkgs.nixlore.dev>
-References: <371262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport relase-24.11] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
+Date: Mon, 06 Jan 2025 11:42:51 +0000
+Message-ID: <371391.c2572940485@nixpkgs.nixlore.dev>
+In-Reply-To: <371391@nixpkgs.nixlore.dev>
+References: <371391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371262#issuecomment-2572940130
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371391#issuecomment-2572940485
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem :-)
+## `nixpkgs-review` result
 
-It is better to have the commit from this PR in your other PR so that we have some context and less PR to review :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Please close this one now and move forward with the other.
+Command: `nixpkgs-review pr 371391`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- wezterm

@@ -1,15 +1,17 @@
-From: "parnavh" <parnavh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeconnect: broken on sway
-Date: Mon, 06 Jan 2025 15:43:33 +0000
-Message-ID: <371475.c2573376347@nixpkgs.nixlore.dev>
-In-Reply-To: <371475@nixpkgs.nixlore.dev>
-References: <371475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddrescue: 1.28 -> 1.29
+Date: Mon, 06 Jan 2025 15:44:29 +0000
+Message-ID: <371305.r2532421411@nixpkgs.nixlore.dev>
+In-Reply-To: <371305@nixpkgs.nixlore.dev>
+References: <371305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371475#issuecomment-2573376347
-X-GitHub-Login: parnavh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371305#pullrequestreview-2532421411
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed, the install steps in the wiki won't do then right?
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

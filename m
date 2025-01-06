@@ -1,35 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Rixxc" <Rixxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
-Date: Mon, 06 Jan 2025 09:25:33 +0000
-Message-ID: <369729.c2572667492@nixpkgs.nixlore.dev>
-In-Reply-To: <369729@nixpkgs.nixlore.dev>
-References: <369729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oqs-provider: 0.7.0 -> 0.8.0
+Date: Mon, 06 Jan 2025 09:32:55 +0000
+Message-ID: <369911.c2572721810@nixpkgs.nixlore.dev>
+In-Reply-To: <369911@nixpkgs.nixlore.dev>
+References: <369911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2572667492
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369911#issuecomment-2572721810
+X-GitHub-Login: Rixxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Package is functional
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 369729`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- orca-slicer
-- orca-slicer.debug
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- orca-slicer
-- orca-slicer.debug
+@NixOS/nixpkgs-merge-bot merge

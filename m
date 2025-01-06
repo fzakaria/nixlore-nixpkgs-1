@@ -1,15 +1,21 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smap: init at 0.1.12
-Date: Mon, 06 Jan 2025 15:10:57 +0000
-Message-ID: <371402.r2532337177@nixpkgs.nixlore.dev>
-In-Reply-To: <371402@nixpkgs.nixlore.dev>
-References: <371402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amber-secret: add changelog to meta
+Date: Mon, 06 Jan 2025 15:11:24 +0000
+Message-ID: <371251.rc1904272483@nixpkgs.nixlore.dev>
+In-Reply-To: <371251.rc1903419987@nixpkgs.nixlore.dev>
+References: <371251@nixpkgs.nixlore.dev> <371251.rc1903419987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371402#pullrequestreview-2532337177
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371251#discussion_r1904272483
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change the pull request title to `smap: init at 0.1.12`. Also, the first commit message should be `maintainers: add yechielw`
+> diff --git a/pkgs/tools/security/amber/default.nix b/pkgs/tools/security/amber/default.nix
+> @@ -25,6 +25,7 @@ rustPlatform.buildRustPackage rec {
+>    meta = with lib; {
+
+> passthru.updateScript, nix-update-script
+
+Can we stop adding these everywhere? I'm pretty sure the bot can handle most common cases even without an explicitly set updateScript.

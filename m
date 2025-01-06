@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.80.3 -> 1.81
-Date: Mon, 06 Jan 2025 00:06:34 +0000
-Message-ID: <371005.merged.1736121994@nixpkgs.nixlore.dev>
-In-Reply-To: <371005@nixpkgs.nixlore.dev>
-References: <371005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webdav: 5.7.0 -> 5.7.1
+Date: Mon, 06 Jan 2025 00:27:28 +0000
+Message-ID: <370950.c2571814123@nixpkgs.nixlore.dev>
+In-Reply-To: <370950@nixpkgs.nixlore.dev>
+References: <370950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371005
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370950#issuecomment-2571814123
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23209a993c44f890edf95a43dad90d4b854eb74f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370950`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- webdav

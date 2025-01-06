@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.comicon: refactor
-Date: Mon, 06 Jan 2025 07:51:57 +0000
-Message-ID: <371362.patch.c59e3ea1085b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.mandown: 1.10.1 -> 1.11.1
+Date: Mon, 06 Jan 2025 07:51:58 +0000
+Message-ID: <371362.patch.210b2262a96a@nixpkgs.nixlore.dev>
 In-Reply-To: <371362@nixpkgs.nixlore.dev>
 References: <371362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371362/commits/c59e3ea1085b26cdc39a97a0bc624b618311458d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371362/commits/210b2262a96a03a7dfd2f9e74cd568047cafcaf8
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../python-modules/comicon/default.nix        | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/mandown/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/comicon/default.nix b/pkgs/development/python-modules/comicon/default.nix
-index 23f09def1162..3f902b0128e9 100644
---- a/pkgs/development/python-modules/comicon/default.nix
-+++ b/pkgs/development/python-modules/comicon/default.nix
-@@ -1,14 +1,15 @@
- {
--  lib,
-   buildPythonPackage,
--  fetchFromGitHub,
--  poetry-core,
--  pythonOlder,
-   ebooklib,
-+  fetchFromGitHub,
-+  lib,
-   lxml,
-+  nix-update-script,
-   pillow,
-+  poetry-core,
-   pypdf,
-   python-slugify,
-+  pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/mandown/default.nix b/pkgs/development/python-modules/mandown/default.nix
+index b45bec563437..175aee741c06 100644
+--- a/pkgs/development/python-modules/mandown/default.nix
++++ b/pkgs/development/python-modules/mandown/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-@@ -24,15 +25,11 @@ buildPythonPackage rec {
-     hash = "sha256-jZ/ZhSFg0ZPTYI10s8Cn1s9UZRFFnuLjS96lnUFVekQ=";
+   pname = "mandown";
+-  version = "1.10.1";
++  version = "1.11.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "potatoeggy";
+     repo = "mandown";
+     tag = "v${version}";
+-    hash = "sha256-6i0a2jEJy7aL6W801Xki7jmHhO5kkFL8rJI+y+MhWVo=";
++    hash = "sha256-xoRUGtZMM1l3gCtF1wFHBo3vTEGJcNxqkO/yeTuEke8=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
- 
--  pythonRelaxDeps = [
--    "pillow"
--  ];
--
--  propagatedBuildInputs = [
-+  dependencies = [
-     ebooklib
-     lxml
-     pillow
-@@ -40,15 +37,21 @@ buildPythonPackage rec {
-     python-slugify
-   ];
- 
-+  pythonRelaxDeps = [
-+    "pillow"
-+  ];
-+
-   doCheck = false; # test artifacts are not public
- 
-   pythonImportsCheck = [ "comicon" ];
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     changelog = "https://github.com/potatoeggy/comicon/releases/tag/v${version}";
-     description = "Lightweight comic converter library between CBZ, PDF, and EPUB";
-     homepage = "https://github.com/potatoeggy/comicon";
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ Scrumplex ];
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ Scrumplex ];
-   };
- }
+   nativeBuildInputs = [

@@ -1,30 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add zerotier desktop UI
-Date: Mon, 06 Jan 2025 13:40:53 +0000
-Message-ID: <371419.rc1904165190@nixpkgs.nixlore.dev>
-In-Reply-To: <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
-References: <371419@nixpkgs.nixlore.dev> <371419.patch.598dcc852282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.runstats: init at 2.0.0
+Date: Mon, 06 Jan 2025 13:41:23 +0000
+Message-ID: <371277.rc1904165707@nixpkgs.nixlore.dev>
+In-Reply-To: <371277.patch.4a6bc638b034@nixpkgs.nixlore.dev>
+References: <371277@nixpkgs.nixlore.dev> <371277.patch.4a6bc638b034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#discussion_r1904165190
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371277#discussion_r1904165707
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix b/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/development/python-modules/runstats/default.nix b/pkgs/development/python-modules/runstats/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    cp ZeroTierIcon.png $out/share/zerotier/
-> +    cp zerotier-ui.desktop $out/share/applications/
-> +    substituteInPlace $out/share/applications/zerotier-ui.desktop \
-> +      --replace "/usr/bin/zerotier_desktop_ui" "$out/bin/zerotier_desktop_ui" \
-> +      --replace "/usr/share/zerotier/ZeroTierIcon.png" "$out/share/zerotier/ZeroTierIcon.png"
-> +  '';
+> +  ];
 > +
-> +  meta = with lib; {
+> +  pythonImportsCheck = [ "runstats" ];
+> +
+> +  meta = {
+> +    description = "Python module for computing statistics and regression in a single pass.";
+> +    homepage = "https://github.com/grantjenks/python-runstats";
+> +    changelog = "https://github.com/grantjenks/python-runstats/blob/${src.rev}/CHANGELOG";
 
-```suggestion
-  meta = {
-```
-Avoid nesting `with` expressions.
+Is this generated link working?

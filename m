@@ -1,17 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabian-mv" <fabian-mv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: add ifc support
-Date: Fri, 03 Jan 2025 11:49:24 +0000
-Message-ID: <330190.c2569104868@nixpkgs.nixlore.dev>
-In-Reply-To: <330190@nixpkgs.nixlore.dev>
-References: <330190@nixpkgs.nixlore.dev>
+Subject: Re: Missing icons in Gajim
+Date: Mon, 06 Jan 2025 03:56:47 +0000
+Message-ID: <330506.c2572229550@nixpkgs.nixlore.dev>
+In-Reply-To: <330506@nixpkgs.nixlore.dev>
+References: <330506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330190#issuecomment-2569104868
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330506#issuecomment-2572229550
+X-GitHub-Login: fabian-mv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think it does anything though, does it? Or maybe I misunderstood?
+imo this is not a bug, i have the following config for graphical stuff on my home manager:
 
-I guess it doesn't
+```
+    gtk = {
+        enable = true;
+
+        iconTheme = {
+          name = "Papirus-Dark";
+          package = pkgs.papirus-icon-theme;
+        };
+        theme = {
+          package = pkgs.materia-theme;
+          name = "Materia-dark";
+        };
+
+        gtk2.extraConfig = ''
+          gtk-toolbar-style=GTK_TOOLBAR_BOTH_HORIZ
+          gtk-menu-images=1
+          gtk-button-images=1
+        '';
+
+        gtk3.extraConfig = {
+          gtk-application-prefer-dark-theme = 1;
+        };
+        gtk4.extraConfig = {
+          gtk-application-prefer-dark-theme = 1;
+        };
+      };
+
+
+      home.sessionVariables = {
+        # Use gtk in jvm apps
+        _JAVA_OPTIONS = concatStringsSep " " [
+          "-Dawt.useSystemAAFontSettings=on"
+          "-Dswing.aatext=true"
+          "-Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel"
+          "-Dswing.crossplatformlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel"
+        ];
+      };
+```
+and all icons display correctly

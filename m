@@ -1,27 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: 2.3.0 -> 3.0.0
-Date: Mon, 06 Jan 2025 02:27:20 +0000
-Message-ID: <370703.rc1903502810@nixpkgs.nixlore.dev>
-In-Reply-To: <370703.rc1903471494@nixpkgs.nixlore.dev>
-References: <370703@nixpkgs.nixlore.dev> <370703.rc1903471494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mlterm: unbreak
+Date: Mon, 06 Jan 2025 02:27:58 +0000
+Message-ID: <370949.rc1903504345@nixpkgs.nixlore.dev>
+In-Reply-To: <370949.patch.75f5ce8906b8@nixpkgs.nixlore.dev>
+References: <370949@nixpkgs.nixlore.dev> <370949.patch.75f5ce8906b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370703#discussion_r1903502810
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370949#discussion_r1903504345
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -197,12 +197,12 @@ in rec {
-> [...]
-> -    version = "2.3.0";
-> +    version = "3.0.0";
->      src = fetchFromGitHub {
->        owner = "dracula";
->        repo = "tmux";
->        rev = "v${version}";
-> -      sha256 = "IrNDBRopg9lgN5AfeXbhhh+uXiWQD2bjS1sNOgOJsu4=";
-> +      sha256 = "VY4PyaQRwTc6LWhPJg4inrQf5K8+bp0+eqRhR7+Iexk=";
+> diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
+> @@ -176,6 +168,8 @@ stdenv.mkDerivation rec {
+>      export XDG_DATA_DIRS="${shared-mime-info}/share"
+>    '';
+>  
+> +  enableParallelBuilding = false;
+> +
+>    dontUseCmakeConfigure = true;
 
-Will change, thanks.
+`passthru.updateScript = gitUpdater { rev-prefix = "v"; };`

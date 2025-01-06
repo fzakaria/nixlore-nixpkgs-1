@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliae: 0.24.1 -> 0.26.4
-Date: Mon, 06 Jan 2025 22:24:34 +0000
-Message-ID: <371585.patch.23d68336aaa7@nixpkgs.nixlore.dev>
-In-Reply-To: <371585@nixpkgs.nixlore.dev>
-References: <371585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.holidays: 0.63 -> 0.64
+Date: Mon, 06 Jan 2025 22:24:47 +0000
+Message-ID: <371564.c2574032650@nixpkgs.nixlore.dev>
+In-Reply-To: <371564@nixpkgs.nixlore.dev>
+References: <371564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371585/commits/23d68336aaa7c37a3912a4f0737a13a9c08da232
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371564#issuecomment-2574032650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliae/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/aliae/package.nix b/pkgs/by-name/al/aliae/package.nix
-index 386958b88836..5de675497c7f 100644
---- a/pkgs/by-name/al/aliae/package.nix
-+++ b/pkgs/by-name/al/aliae/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "aliae";
--  version = "0.24.1";
-+  version = "0.26.4";
- 
-   src = fetchFromGitHub {
-     owner = "jandedobbeleer";
-     repo = "aliae";
-     tag = "v${version}";
--    hash = "sha256-HccUA4+es9M7PZUTqWvIb3xNxmOeyI2iw5bG316RgLE=";
-+    hash = "sha256-Xyj/CEvYnVz8bX0vMsFAyRY7Hp6heHFjvq+VeCYWXow=";
-   };
- 
-   vendorHash = "sha256-wNcn7ATUumuki8IQIrs7f8cf3uD7sMFlaS6BhgpEMVM=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371564`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- python313Packages.arelle
+- python313Packages.arelle.dist
+- python313Packages.arelle.doc
+
+  :white_check_mark: 21 packages built:
+
+- arelle (python312Packages.arelle)
+- arelle.dist (python312Packages.arelle.dist)
+- arelle.doc (python312Packages.arelle.doc)
+- calcure
+- calcure.dist
+- home-assistant-component-tests.holiday
+- home-assistant-component-tests.workday
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.holidays
+- python312Packages.holidays.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python313Packages.arelle-headless
+- python313Packages.arelle-headless.dist
+- python313Packages.arelle-headless.doc
+- python313Packages.holidays
+- python313Packages.holidays.dist
+- python313Packages.prophet
+- python313Packages.prophet.dist

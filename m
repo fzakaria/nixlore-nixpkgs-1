@@ -1,26 +1,27 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: drop unneeded dependency on git
-Date: Mon, 06 Jan 2025 01:56:06 +0000
-Message-ID: <371248.c2571989719@nixpkgs.nixlore.dev>
-In-Reply-To: <371248@nixpkgs.nixlore.dev>
-References: <371248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-streamdeck: init at 0.9.0
+Date: Mon, 06 Jan 2025 01:57:39 +0000
+Message-ID: <371284.rc1903435204@nixpkgs.nixlore.dev>
+In-Reply-To: <371284.patch.fd244e3adf74@nixpkgs.nixlore.dev>
+References: <371284@nixpkgs.nixlore.dev> <371284.patch.fd244e3adf74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371248#issuecomment-2571989719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371284#discussion_r1903435204
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ru/rust-streamdeck/package.nix b/pkgs/by-name/ru/rust-streamdeck/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  buildInputs = [ udev ];
+> +
+> +  doInstallCheck = false;
+> +  postInstall = ''
+> +    mkdir -p $out/lib/udev/rules.d
+> +    cp $src/40-streamdeck.rules $out/lib/udev/rules.d/
+> +  '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371248`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- homepage-dashboard
+`passthru.updateScript = nix-update-script {}`

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update github account for yuka
-Date: Mon, 06 Jan 2025 11:41:13 +0000
-Message-ID: <371392.c2572938008@nixpkgs.nixlore.dev>
-In-Reply-To: <371392@nixpkgs.nixlore.dev>
-References: <371392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharpier: 0.30.3 -> 0.30.5
+Date: Mon, 06 Jan 2025 11:41:33 +0000
+Message-ID: <371360.merged.1736163693@nixpkgs.nixlore.dev>
+In-Reply-To: <371360@nixpkgs.nixlore.dev>
+References: <371360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371392#issuecomment-2572938008
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371360
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for @yuyuyureka to accept the invite the org.
+Merged into master as 7e04d9dd073739da4a6f704a0e7aa1e4e9022dd1.

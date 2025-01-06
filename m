@@ -1,30 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arpack-mpi: workaround darwin link error / append '-mpi' to pname
-Date: Mon, 06 Jan 2025 18:08:37 +0000
-Message-ID: <371421.rc1904475517@nixpkgs.nixlore.dev>
-In-Reply-To: <371421.patch.8213eace7818@nixpkgs.nixlore.dev>
-References: <371421@nixpkgs.nixlore.dev> <371421.patch.8213eace7818@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pbzip2
+Date: Mon, 06 Jan 2025 18:10:44 +0000
+Message-ID: <371484.c2573646984@nixpkgs.nixlore.dev>
+In-Reply-To: <371484@nixpkgs.nixlore.dev>
+References: <371484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371421#discussion_r1904475517
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371484#issuecomment-2573646984
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arpack/package.nix b/pkgs/by-name/ar/arpack/package.nix
-> @@ -12,14 +12,14 @@
->  assert useMpi -> !blas.isILP64;
->  assert useAccel -> stdenv.hostPlatform.isDarwin;
->  
-> -stdenv.mkDerivation rec {
-> -  pname = "arpack";
-> +stdenv.mkDerivation (final: {
+```diff
+diff --git a/pkgs/by-name/pb/pbzip2/package.nix b/pkgs/by-name/pb/pbzip2/package.nix
+index 3348f0b85ee3..f338ead482a2 100644
+--- a/pkgs/by-name/pb/pbzip2/package.nix
++++ b/pkgs/by-name/pb/pbzip2/package.nix
+@@ -18,13 +18,23 @@ stdenv.mkDerivation rec {
+     sha256 = "1rnvgcdixjzbrmcr1nv9b6ccrjfrhryaj7jwz28yxxv6lam3xlcg";
+   };
+ 
+-  buildInputs = [ bzip2 ];
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "#CXXFLAGS += -std=c++0x" "CXXFLAGS += -std=c++20"
+ 
+-  preBuild = "substituteInPlace Makefile --replace g++ c++";
++    substituteInPlace BZ2StreamScanner.h \
++      --replace-fail "typedef unsigned char CharType;" "typedef char8_t CharType;"
+ 
+-  installFlags = [ "PREFIX=$(out)" ];
++    substituteInPlace BZ2StreamScanner.cpp \
++      --replace-fail 'CharType bz2header[] = "' 'CharType bz2header[] = u8"'
++
++    substituteInPlace pbzip2.cpp \
++      --replace-fail '"PRIuMAX"' '" PRIuMAX "'
++  '';
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=reserved-user-defined-literal";
++  buildInputs = [ bzip2 ];
++
++  installFlags = [ "PREFIX=$(out)" ];
+ 
+   meta = with lib; {
+     homepage = "http://compression.ca/pbzip2/";
 
-I think common convention is to use:
-
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
 ```
-
-etc.

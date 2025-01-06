@@ -1,21 +1,55 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patch code-cursor to remove double window header
-Date: Sun, 05 Jan 2025 18:41:31 +0000
-Message-ID: <348282.c2571715770@nixpkgs.nixlore.dev>
-In-Reply-To: <348282@nixpkgs.nixlore.dev>
-References: <348282@nixpkgs.nixlore.dev>
+Subject: Re: Odin lang raylib is broken
+Date: Mon, 06 Jan 2025 08:06:52 +0000
+Message-ID: <348498.c2572515451@nixpkgs.nixlore.dev>
+In-Reply-To: <348498@nixpkgs.nixlore.dev>
+References: <348498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348282#issuecomment-2571715770
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348498#issuecomment-2572515451
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ultimately, the proper fix needs to come from cursor. I doubt their business model is sustainable if they keep shipping half-baked releases. But let's continue to think about how to package a patch.
+This needs to be done in order to let Odin find all needed libraries. This is the flake i use with `nix develop`.
+```
+{
+ inputs = {
+   nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+ };
 
-> Maybe one could simply add an option to the module that allows the users to enable the patch if desired.
+ outputs = {
+   nixpkgs
+ , ...
+ }:
 
-I think the smartest way to do this would be to create a `code-cursor-gtk` derivation that takes its `src` from `code-cursor`, then patches and repackages the AppImage. You can set the platform as linux-only. 
+let
+  inherit (pkgs)
+   mkShell;
 
-That way, you get updates whenever the parent package updates and we de-risk the generic code-cursor build. In fact, Darwin-{x86,ARM} was just added to the package today so it makes even more sense to have a custom package for the patched version.
+  inherit (pkgs.lib)
+   makeLibraryPath;
+
+  pkgs = import nixpkgs {
+    system = "x86_64-linux";
+  };
+in {
+   devShells.x86_64-linux.default = mkShell {
+     buildInputs = with pkgs; [
+       libGL
+       xorg.libX11
+     ];
+
+     LD_LIBRARY_PATH = with pkgs; "$LD_LIBRARY_PATH:${
+        makeLibraryPath [
+         libGL
+         xorg.libX11
+        ]
+     }";
+   };
+ };
+}
+```
+
+For other issues relating to Odin and RayLib, see #338972.

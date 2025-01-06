@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [BUG] qt6.qtwebengine missing opus codecs
-Date: Mon, 06 Jan 2025 19:17:55 +0000
-Message-ID: <363604.c2573754289@nixpkgs.nixlore.dev>
-In-Reply-To: <363604@nixpkgs.nixlore.dev>
-References: <363604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiqc: init at 1.25.1
+Date: Mon, 06 Jan 2025 19:19:15 +0000
+Message-ID: <364029.rc1904543098@nixpkgs.nixlore.dev>
+In-Reply-To: <364029.rc1903164411@nixpkgs.nixlore.dev>
+References: <364029@nixpkgs.nixlore.dev> <364029.rc1903164411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363604#issuecomment-2573754289
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364029#discussion_r1904543098
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is somewhat related to https://gitlab.archlinux.org/archlinux/packaging/packages/qt6-webengine/-/issues/2, looking for workarounds.
+> diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    sha256 = "sha256-4A2TWTxYqckJ3DX5cd2KN3KXcmO/lQdXmOEnGi76RsA=";
+> +  };
+> +
+> +  dependencies = [ colormath ];
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  postInstall = "install -Dm755 $src/spectra/grapefruit.py $out/bin/grapefruit.py";
 
-Edit: yes indeed, this issue originally only mentioned mp3, which is a regression fixed in qt 6.8.1. Now that mp3 audio tags work well, everything opus related is still left broken for unrelated reasons.
+PyPI source releases often have tests stripped, which isn't ideal. I personally would recommend using source repos if possible

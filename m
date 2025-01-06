@@ -1,26 +1,15 @@
-From: "bratorange" <bratorange@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: conduwuit is missing config option
-Date: Mon, 06 Jan 2025 12:03:11 +0000
-Message-ID: <371410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: 0.18.0 -> 0.18.1
+Date: Mon, 06 Jan 2025 12:03:21 +0000
+Message-ID: <371173.merged.1736165001@nixpkgs.nixlore.dev>
+In-Reply-To: <371173@nixpkgs.nixlore.dev>
+References: <371173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371410
-X-GitHub-Login: bratorange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371173
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-
-The registration_token_file option is not implemented despite being mentioned in the docu of the project. This is an upstream problem which was already fixed girlbossceo/conduwuit#615 , although no release withe fix was made. Only a prerelease. Can we update to a prerelease like this?
-https://github.com/girlbossceo/conduwuit/releases/tag/v0.5.0-rc2
-
-@niklaskorz 
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371410
+Merged into master as ddff3263299e09069c7800fb83d61c8d75b5346c.

@@ -1,32 +1,22 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duplicity: fix darwin build
-Date: Mon, 06 Jan 2025 18:40:43 +0000
-Message-ID: <371517.patch.72fec780c6fb@nixpkgs.nixlore.dev>
-In-Reply-To: <371517@nixpkgs.nixlore.dev>
-References: <371517@nixpkgs.nixlore.dev>
+Subject: Build failure: jecec-rtorrent
+Date: Mon, 06 Jan 2025 18:41:33 +0000
+Message-ID: <371518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371517/commits/72fec780c6fb5105efcb80e7ebb1a5a1a6f405e3
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371518
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duplicity/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+`jesec-libtorrent` (a part of `jesec-rtorrent`) fails to build on master: 
 
-diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
-index 1b2e9ed23c2b..bd0a0d618aec 100644
---- a/pkgs/by-name/du/duplicity/package.nix
-+++ b/pkgs/by-name/du/duplicity/package.nix
-@@ -49,9 +49,6 @@ let
-           --replace-fail /var/log /test/log
-         substituteInPlace testing/unit/test_selection.py \
-           --replace-fail /usr/bin /dev
--        # don't use /tmp/ in tests
--        substituteInPlace duplicity/backends/_testbackend.py \
--          --replace-fail '"/tmp/' 'os.environ.get("TMPDIR")+"/'
-       '';
- 
-     disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+```
+/build/source/include/torrent/utils/allocators.h:61:21: error: 'posix_memalign' was not declared in this scope, and no declarations were found by argument-dependent lookup at the point of instantiation
+   61 |       posix_memalign((void**)&ptr, LT_SMP_CACHE_BYTES, size);
+      |       ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371518

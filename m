@@ -1,55 +1,46 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cufflinks: fix Numpy 2 compat
-Date: Mon, 06 Jan 2025 09:31:13 +0000
-Message-ID: <371377.patch.47d68acbacdb@nixpkgs.nixlore.dev>
-In-Reply-To: <371377@nixpkgs.nixlore.dev>
-References: <371377@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_walker:_0.9.0_=E2=86=92_0.11.16?=
+Date: Mon, 06 Jan 2025 09:32:17 +0000
+Message-ID: <371378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371377/commits/47d68acbacdb0974078abec9e0b67de560c15c97
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371378
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/cufflinks/default.nix |  6 ++++++
- .../python-modules/cufflinks/numpy2.patch            | 12 ++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/python-modules/cufflinks/numpy2.patch
+Closes #371113
+## Things done
 
-diff --git a/pkgs/development/python-modules/cufflinks/default.nix b/pkgs/development/python-modules/cufflinks/default.nix
-index 6f550580a208..f662f49ae6c4 100644
---- a/pkgs/development/python-modules/cufflinks/default.nix
-+++ b/pkgs/development/python-modules/cufflinks/default.nix
-@@ -23,6 +23,12 @@ buildPythonPackage rec {
-     hash = "sha256-SMGzQG3AMABBIZZkie68VRjOpw/U4/FjebSRMoUBpkQ=";
-   };
- 
-+  patches = [
-+    # fix for Numpy 2.x
-+    # https://github.com/santosjorge/cufflinks/pull/288
-+    ./numpy2.patch
-+  ];
-+
-   # replace duplicated pandas method
-   # https://github.com/santosjorge/cufflinks/pull/249#issuecomment-1759619149
-   postPatch = ''
-diff --git a/pkgs/development/python-modules/cufflinks/numpy2.patch b/pkgs/development/python-modules/cufflinks/numpy2.patch
-new file mode 100644
-index 000000000000..c87308d09998
---- /dev/null
-+++ b/pkgs/development/python-modules/cufflinks/numpy2.patch
-@@ -0,0 +1,12 @@
-+diff --git a/cufflinks/colors.py b/cufflinks/colors.py
-+index 55c75fb..d0b5b78 100644
-+--- a/cufflinks/colors.py
-++++ b/cufflinks/colors.py
-+@@ -37,6 +37,7 @@ def to_rgba(color, alpha):
-+             to_rgba('#f03',0.7)
-+             to_rgba('rgb(23,23,23)',.5)
-+     """
-++    alpha = float(alpha)
-+     if type(color) == tuple:
-+         color, alpha = color
-+     color = color.lower()
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371378
+base-commit: 53d7ab796538e94c187e85719aa976c7b357ef06

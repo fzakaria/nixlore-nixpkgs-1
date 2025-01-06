@@ -1,25 +1,27 @@
-From: "fuma-afk" <fuma-afk@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD v1.0.0 fails to start - segmentation fault
-Date: Mon, 06 Jan 2025 12:47:52 +0000
-Message-ID: <366299.c2573044424@nixpkgs.nixlore.dev>
-In-Reply-To: <366299@nixpkgs.nixlore.dev>
-References: <366299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nik4: init at 1.8
+Date: Mon, 06 Jan 2025 12:47:56 +0000
+Message-ID: <366194.rc1904112340@nixpkgs.nixlore.dev>
+In-Reply-To: <366194.rc1900762852@nixpkgs.nixlore.dev>
+References: <366194@nixpkgs.nixlore.dev> <366194.rc1900762852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366299#issuecomment-2573044424
-X-GitHub-Login: fuma-afk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#discussion_r1904112340
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the exact same issue on my desktop with nvidia GPU (RTX 3070)
-if i run it with gdb it starts without issue but, if normally executed it goes into Seg fault.
-i'm on unstable channels.
+> diff --git a/pkgs/by-name/op/openstreetmap-carto/package.nix b/pkgs/by-name/op/openstreetmap-carto/package.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +        '#!${lib.getExe generate_env}'
+> +  '';
+> +
+> +  outputs = [
+> +    "out"
+> +    "sql"
+> +    "lua"
+> +    "get_external_data"
 
-On my framework laptop with AMD and the exact same flake and versions i'm using on my desktop (except for AMD drivers instead of Nvidia) it starts without issue, so i guess it's Nvidia
-
-i got open set to true on my nvidia conf but i doubt that is the issue, and it was working ok before with it.
-
-Edit: cannot comment on orca slicer since since the last update it fails to build and there is a PR open which hasn't reached unstable yet
-
-Edit2: can confirm orca-slicer package behave the same now that i managed to make it compile again
+The script is called `get-external-data.py`, so I named the output `get_external_data`. The output does not directly contain the external data but only a script that knows how to "get" it. Do you still think that I should rename it?

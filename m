@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hiddify-app: 2.5.7-unstable-2024-11-18 -> 2.5.7-unstable-2025-01-06
-Date: Mon, 06 Jan 2025 16:27:48 +0000
-Message-ID: <369740.c2573461746@nixpkgs.nixlore.dev>
-In-Reply-To: <369740@nixpkgs.nixlore.dev>
-References: <369740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf: Fix eBPF skeletons for perf trace 6.11+
+Date: Mon, 06 Jan 2025 16:40:45 +0000
+Message-ID: <369739.rc1904380360@nixpkgs.nixlore.dev>
+In-Reply-To: <369739.patch.95474ed28f6a@nixpkgs.nixlore.dev>
+References: <369739@nixpkgs.nixlore.dev> <369739.patch.95474ed28f6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369740#issuecomment-2573461746
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369739#discussion_r1904380360
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+> @@ -117,16 +127,16 @@ stdenv.mkDerivation {
+> [...]
+>  
+> -  hardeningDisable = [
+> -    "format"
+> -    "zerocallusedregs"
+> -  ];
+> +  hardeningDisable = [ "format" ];
+> +
+> +  depsBuildBuild = [ buildPackages.clang ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5050
+I don't think we need this. The entry added to `makeFlags` should be enough.

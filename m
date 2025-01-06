@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] keyscope: 1.3.0 -> 1.4.0
-Date: Mon, 06 Jan 2025 03:10:23 +0000
-Message-ID: <371261.rc1903606848@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 03:10:35 +0000
+Message-ID: <371261.rc1903606967@nixpkgs.nixlore.dev>
 In-Reply-To: <371261.patch.af7ff9f279aa@nixpkgs.nixlore.dev>
 References: <371261@nixpkgs.nixlore.dev> <371261.patch.af7ff9f279aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371261#discussion_r1903606848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371261#discussion_r1903606967
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +  # Test require network access
 > +  doCheck = false;
 > +
->    meta = with lib; {
 
-remove with lib
+`passthru.updateScript = nix-update-script {}`

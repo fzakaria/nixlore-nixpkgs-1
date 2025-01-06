@@ -1,59 +1,43 @@
-From: "mdonoughe" <mdonoughe@users.noreply.github.com>
+From: "ailocam" <ailocam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hatch patches break hatch build?
-Date: Mon, 06 Jan 2025 05:25:43 +0000
-Message-ID: <371347@nixpkgs.nixlore.dev>
+Subject: Update request: postgresql [multiple versions] - broken package
+Date: Mon, 06 Jan 2025 05:28:05 +0000
+Message-ID: <371348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371347
-X-GitHub-Login: mdonoughe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371348
+X-GitHub-Login: ailocam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Package Information
 
-If you install the hatch package and try to build a package that uses hatchling, the wrong hatchling is used, leading to incorrect package builds, and preventing some packages from being uploaded to pypi.
+In response to CVE-2024-10978 the PostgreSQL maintainers released a security patch and back-ported it to all supported versions: 17.1, 16.5, 15.9, 14.14, 13.17. 12.21
 
-## Steps To Reproduce
+But these new versions introduced a serious bug, as noted in this [news post](https://www.postgresql.org/about/news/postgresql-172-166-1510-1415-1318-and-1222-released-2965/):
+```The fix for CVE-2024-10978 accidentally caused settings for role to not be applied if they come from non-interactive sources, including previous ALTER {ROLE|DATABASE} commands and the PGOPTIONS environment variable.```
 
-Steps to reproduce the behavior:
+This silently breaks the `ALTER {ROLE|DATABASE} SET role` statement. This can result in database objects being created with incorrect ownership which has security implications and can result in application downtime.
 
-1. Install hatch from nixpkgs.
-2. Create a hatch package. `hatch new temp` should be good enough.
-3. Open the `pyproject.toml` file and change `build-system.requires` to `["hatchling~=1.27.0"]`
-4. Build the package with `hatch build -c` from inside the package directory.
-5. Check the metadata version in the built package: `tar -xf dist/temp-0.0.1.tar.gz 'temp-0.0.1/PKG-INFO' -O | grep Metadata-Version`
+The versions listed above should be considered "broken".
 
-## Expected behavior
+Further details:
+https://www.postgresql.org/message-id/CADOZwSb0UsEr4_UTFXC5k7=fyyK8uKXekucd+-uuGjJsGBfxgw@mail.gmail.com
 
-The version should be 2.4, because that is the version used by hatchling 1.27.0, but instead it is 2.3, and this will prevent the package from being uploaded to PyPI because PyPI now forbids `License-Expression` to be set with `Metadata-Version` less than 2.4.
+- Package name: postgresql
+- Latest released version:  17.2
+- Current version on the unstable channel: 17.2
+- Current version on the stable/release channel: 16.5
 
-## Additional context
+## Checklist
 
-Running strace reveals that hatchling is being loaded from the nix store, in my case `/nix/store/xvi3zndl6rdc77f9ppj05hngnrwcamwl-python3.12-hatchling-1.25.0/`, instead of a build virtual environment.
-
-What's supposed to happen, is that `hatch`, like any other PEP-517 builder, is supposed to create a virtual environment containing the pypi packages from `build-system.requires` and invoke the build backend specified by `build-system.build-backend` within that virtual environment to build the package. I suspect the Nix patches to hatch or one of its dependencies are causing the virtual environment to be skipped, which likely results in problems for other build backends besides hatchling. I'd expect if the virtual environment were being created and used correctly, it would override whatever is in the nix store, and I'd be using a version of hatchling that satisfies the dependencies from the pyproject.toml file.
-
-Creating a virtual environment with `python -m venv` (I used the Python 3.13 package from nixpkgs), activating it, and installing hatch with `pip install hatch`, works as expected.
-
-I didn't figure out which patch is responsible and I don't really know how hatch implements the PEP-517 builder so I don't know if it's the hatch patches that cause the problem or a patch to one of the dependencies.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.68, NixOS, 24.11 (Vicuna), 24.11.712148.edf04b75c13c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"home-manager-24.11.tar.gz, nixos-24.11, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-nixos-unstable is only used for inkscape.
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
 ## Notify maintainers
 
-@onny
-
+@wolfgangwalther 
+@ivan 
+@Ma27 
 ---
 
 Note for maintainers: Please tag this issue in your PR.
@@ -66,4 +50,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371347
+GitHub: https://github.com/NixOS/nixpkgs/issues/371348

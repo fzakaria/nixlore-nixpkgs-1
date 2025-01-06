@@ -1,30 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add yechielw
-Date: Mon, 06 Jan 2025 06:05:59 +0000
-Message-ID: <371230.c2572344852@nixpkgs.nixlore.dev>
-In-Reply-To: <371230@nixpkgs.nixlore.dev>
-References: <371230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: 0.1.9 -> 0.1.11
+Date: Mon, 06 Jan 2025 06:12:34 +0000
+Message-ID: <371334.r2531403390@nixpkgs.nixlore.dev>
+In-Reply-To: <371334@nixpkgs.nixlore.dev>
+References: <371334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371230#issuecomment-2572344852
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371334#pullrequestreview-2531403390
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Approved.
 
-Thank you for your request.
-
-Could you please provide some context or motivation behind your request to be added to the maintainer list? It would be helpful for us to understand how this aligns with your intentions or contributions to the project.
-
-In my opinion, it might be more effective to create a PR that demonstrates why being included in the maintainer list is relevant. For instance:
-
-- Are you planning to contribute to nixpkgs?
-- Do you intend to adopt and maintain specific packages?
-
-If your goal is to adopt packages, there's no need for a separate PR for this request. Instead, you can include a commit in a PR where it's clear which packages you'd like to maintain.
-
-Please note that this is not about discouraging new contributors, on the contrary! We value new maintainers, and some contextual information will help us streamline the process and support your contributions effectively.
-
-Thank you.
+Reviewed-by: lromor <lromor@users.noreply.github.com>

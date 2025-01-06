@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeconnect: broken on sway
-Date: Mon, 06 Jan 2025 15:42:44 +0000
-Message-ID: <371475.c2573374815@nixpkgs.nixlore.dev>
-In-Reply-To: <371475@nixpkgs.nixlore.dev>
-References: <371475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: fix cross builds
+Date: Mon, 06 Jan 2025 15:43:13 +0000
+Message-ID: <371477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371475#issuecomment-2573374815
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371477
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You want to be using the version in `kdePackages.kdeconnect-kde` unless you're running Plasma 5.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371477
+base-commit: c97cbc1c98e3515de6e61cff429def14b05399de

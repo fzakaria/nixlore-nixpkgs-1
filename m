@@ -1,23 +1,25 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: Update openssh option in docs
-Date: Mon, 06 Jan 2025 18:04:44 +0000
-Message-ID: <371398.rc1904471932@nixpkgs.nixlore.dev>
-In-Reply-To: <371398.rc1904459824@nixpkgs.nixlore.dev>
-References: <371398@nixpkgs.nixlore.dev> <371398.rc1904459824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: add a disableUnshare option
+Date: Mon, 06 Jan 2025 18:05:53 +0000
+Message-ID: <371387.rc1904472985@nixpkgs.nixlore.dev>
+In-Reply-To: <371387.rc1904470861@nixpkgs.nixlore.dev>
+References: <371387@nixpkgs.nixlore.dev> <371387.rc1904470861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371398#discussion_r1904471932
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371387#discussion_r1904472985
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -326,7 +326,7 @@ in
->  
->            NixOS comes with a default `sshd` jail;
->            for it to work well,
-> -          {option}`services.openssh.logLevel` should be set to
-> +          {option}`services.openssh.settings.LogLevel` should be set to
+> diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+> @@ -29,6 +29,10 @@
+>    bubblewrap,
+>    autoconf,
+>    gnupg,
+> +
+> +  # Disable the unshare RPM plugin, which can be useful if
+> +  # RPM is ran within the Nix sandbox.
+> +  disableUnshare ? false,
 
-same thing in the description of `services.fail2ban.enable`
+I am hesitant to change the default given that this'd break the current default behaviour that people might be depending upon. (Even though I doubt that, as I see package managers from Nix to be used rarely)

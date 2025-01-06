@@ -1,15 +1,29 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ppp: Enable support for systemd(sdnotify)
-Date: Mon, 06 Jan 2025 02:37:15 +0000
-Message-ID: <371022.c2572127451@nixpkgs.nixlore.dev>
-In-Reply-To: <371022@nixpkgs.nixlore.dev>
-References: <371022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.astroid-filterbanks: 0.4.0 -> 0.4.0-unstable-2024-12-02
+Date: Mon, 06 Jan 2025 02:38:03 +0000
+Message-ID: <371013.rc1903534839@nixpkgs.nixlore.dev>
+In-Reply-To: <371013.patch.62168d3ae622@nixpkgs.nixlore.dev>
+References: <371013@nixpkgs.nixlore.dev> <371013.patch.62168d3ae622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371022#issuecomment-2572127451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371013#discussion_r1903534839
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this looks the kind of stuff that before being merged would have to be rebased to staging because of the amount of rebuilds
+> diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
+> @@ -17,23 +18,26 @@
+> [...]
+>    };
+>  
+> -  # np.float is deprecated
+> -  postPatch = ''
+> -    substituteInPlace asteroid_filterbanks/multiphase_gammatone_fb.py \
+> -      --replace-fail "np.float(" "float("
+> -  '';
+> +  patches = [
+
+can you vendor the patch?
+
+this link can break

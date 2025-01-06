@@ -1,22 +1,19 @@
-From: "yasinuslu" <yasinuslu@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.3.1 -> 1.3.6
-Date: Mon, 06 Jan 2025 13:38:43 +0000
-Message-ID: <371408.c2573130973@nixpkgs.nixlore.dev>
-In-Reply-To: <371408@nixpkgs.nixlore.dev>
-References: <371408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.runstats: init at 2.0.0
+Date: Mon, 06 Jan 2025 13:39:15 +0000
+Message-ID: <371277.c2573132049@nixpkgs.nixlore.dev>
+In-Reply-To: <371277@nixpkgs.nixlore.dev>
+References: <371277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371408#issuecomment-2573130973
-X-GitHub-Login: yasinuslu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371277#issuecomment-2573132049
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I was having a pytest error and i fixed it with the last commit. I dont know how to split commits but now i will look into that.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Search for `git rebase --interactive` to join, to split you can `git reset --soft` that will drop the commits but stage the changes then you redo the commits.
 
-Command: `nixpkgs-review pr 371408`
-
----
-### `aarch64-linux`
+At the end you `git push --force` to update the commits here.

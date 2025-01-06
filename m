@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.craft-application: 4.6.0 -> 4.7.0
-Date: Mon, 06 Jan 2025 10:29:33 +0000
-Message-ID: <369246.c2572820412@nixpkgs.nixlore.dev>
-In-Reply-To: <369246@nixpkgs.nixlore.dev>
-References: <369246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.smtcoq: don't build currently-broken specific veriT
+Date: Mon, 06 Jan 2025 10:54:13 +0000
+Message-ID: <369217.merged.1736160853@nixpkgs.nixlore.dev>
+In-Reply-To: <369217@nixpkgs.nixlore.dev>
+References: <369217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369246#issuecomment-2572820412
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369217
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now fixes the *craft applications under Python 3.13 - the other failures are unrelated (or at least, were already broken under 3.13) and should be fixed separately imo.
+Merged into master as 0018055bc1a013f5e39281a1ea7c26bbf88bf534.

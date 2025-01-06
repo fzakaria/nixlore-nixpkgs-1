@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.bizkaibus: 0.1.4 -> 0.2.0
-Date: Mon, 06 Jan 2025 22:42:56 +0000
-Message-ID: <371588.c2574054426@nixpkgs.nixlore.dev>
-In-Reply-To: <371588@nixpkgs.nixlore.dev>
-References: <371588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohomeconnect: 0.7.2 -> 0.7.5
+Date: Mon, 06 Jan 2025 22:44:03 +0000
+Message-ID: <371589.c2574055646@nixpkgs.nixlore.dev>
+In-Reply-To: <371589@nixpkgs.nixlore.dev>
+References: <371589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371588#issuecomment-2574054426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371589#issuecomment-2574055646
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371588`
+Command: `nixpkgs-review pr 371589`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.bizkaibus
-- python312Packages.bizkaibus.dist
-- python313Packages.bizkaibus
-- python313Packages.bizkaibus.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist

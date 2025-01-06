@@ -1,77 +1,48 @@
-From: "ChrisOboe" <ChrisOboe@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Irqbalance doesn't work when enabled via nixos module
-Date: Mon, 06 Jan 2025 12:17:04 +0000
-Message-ID: <371415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arouteserver: disable copyright year test
+Date: Mon, 06 Jan 2025 12:20:09 +0000
+Message-ID: <371416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371415
-X-GitHub-Login: ChrisOboe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371416
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Things done
 
-When enabling irqbalance via nixos module it can't work and will fail with error messages like this:
-```
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 121 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 121 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 154 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 154 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 152 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 152 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 160 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 160 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 159 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 159 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 157 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 157 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 153 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 153 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 151 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 151 affinity is now unmanaged
-Jan 06 12:15:14 werblount irqbalance[1415]: Cannot change IRQ 158 affinity: Read-only file system
-Jan 06 12:15:14 werblount irqbalance[1415]: IRQ 158 affinity is now unmanaged
-```
-## Steps To Reproduce
+Disable copyright year test.
+In response to: https://github.com/NixOS/nixpkgs/pull/353218#issuecomment-2572900905
 
-Steps to reproduce the behavior:
-
-1. enable irqbalance via services.irqbalance.enable = true
-
-## Expected behavior
-
-that irqbalance works as expected
-
-## Screenshots
-
-## Additional context
-
-this happens because the systemd service has "ProtectKernelTunables=yes" set. This will prevent irqbalance changing kernel tunables like setting irqs to specific cpus.
-
-setting `systemd.services.irqbalance.serviceConfig.ProtectKernelTunables = "no";` manually is a workarround.
-
-it seems to be the systemd config comes from upstream (where it's fixed now)
-https://github.com/Irqbalance/irqbalance/issues/308
-
-but the latest release doesn't seem to include the fix yet.
-
-## Metadata
-
-## Notify maintainers
-
-@moni
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/371415
+GitHub: https://github.com/NixOS/nixpkgs/pull/371416
+base-commit: d52b9ed1180233e7de38107815c41bef72bab90d

@@ -1,74 +1,40 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tests.testers.testBuildFailure: test with `structuredAttrs`
-Date: Mon, 06 Jan 2025 03:52:44 +0000
-Message-ID: <371337.patch.68be5bbbde1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] neovim.tests: enable `failing_check`
+Date: Mon, 06 Jan 2025 03:52:45 +0000
+Message-ID: <371337.patch.e652e9c696a0@nixpkgs.nixlore.dev>
 In-Reply-To: <371337@nixpkgs.nixlore.dev>
 References: <371337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337/commits/68be5bbbde1f79543d0d4d3a8128b673b07865c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337/commits/e652e9c696a02a2e86116c6703122faeea8ac7cd
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/testers/test/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/neovim/tests/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
-index 2a7c6a1d6b41..b0f2b4c1d391 100644
---- a/pkgs/build-support/testers/test/default.nix
-+++ b/pkgs/build-support/testers/test/default.nix
-@@ -22,6 +22,15 @@ let
-     label = "test";
-   };
+diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+index 8f14fd8556ff..431e4fbb0762 100644
+--- a/pkgs/applications/editors/neovim/tests/default.nix
++++ b/pkgs/applications/editors/neovim/tests/default.nix
+@@ -13,6 +13,7 @@ Here are some common neovim flags used in the tests:
+ , neovim-unwrapped
+ , fetchFromGitLab
+ , runCommandLocal
++, testers
+ , pkgs
+ }:
+ let
+@@ -107,8 +108,7 @@ in
  
-+  overrideStructuredAttrs =
-+    enable: drv:
-+    drv.overrideAttrs (old: {
-+      failed = old.failed.overrideAttrs (oldFailed: {
-+        name = oldFailed.name + "${lib.optionalString (!enable) "-no"}-structuredAttrs";
-+        __structuredAttrs = enable;
-+      });
-+    });
-+
- in
- lib.recurseIntoAttrs {
-   lycheeLinkCheck = lib.recurseIntoAttrs pkgs.lychee.tests;
-@@ -93,7 +102,7 @@ lib.recurseIntoAttrs {
-     }
-   );
+   inherit nmt;
  
--  testBuildFailure = lib.recurseIntoAttrs {
-+  testBuildFailure = lib.recurseIntoAttrs rec {
-     happy =
-       runCommand "testBuildFailure-happy"
-         {
-@@ -123,6 +132,8 @@ lib.recurseIntoAttrs {
-           touch $out
-         '';
+-  # Disabled because of https://github.com/NixOS/nixpkgs/pull/352727
+-  # failed_check = pkgs.testers.testBuildFailure nvim-run-failing-check;
++  failed_check = testers.testBuildFailure nvim-run-failing-check;
  
-+    happyStructuredAttrs = overrideStructuredAttrs true happy;
-+
-     helloDoesNotFail =
-       runCommand "testBuildFailure-helloDoesNotFail"
-         {
-@@ -169,6 +180,8 @@ lib.recurseIntoAttrs {
-           touch $out
-         '';
+   vim_empty_config = vimUtils.vimrcFile { beforePlugins = ""; customRC = ""; };
  
-+    multiOutputStructuredAttrs = overrideStructuredAttrs true multiOutput;
-+
-     sideEffects =
-       runCommand "testBuildFailure-sideEffects"
-         {
-@@ -203,6 +216,8 @@ lib.recurseIntoAttrs {
- 
-           touch $out
-         '';
-+
-+    sideEffectStructuredAttrs = overrideStructuredAttrs true sideEffects;
-   };
- 
-   testEqualContents = lib.recurseIntoAttrs {

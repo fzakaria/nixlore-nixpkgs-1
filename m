@@ -1,77 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: remove obsolete `TARGET_OS_*` workarounds
-Date: Mon, 06 Jan 2025 05:12:33 +0000
-Message-ID: <371310.c2572289480@nixpkgs.nixlore.dev>
-In-Reply-To: <371310@nixpkgs.nixlore.dev>
-References: <371310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openwebifpy: 4.3.0 -> 4.3.1
+Date: Mon, 06 Jan 2025 05:17:54 +0000
+Message-ID: <371086.r2531341624@nixpkgs.nixlore.dev>
+In-Reply-To: <371086@nixpkgs.nixlore.dev>
+References: <371086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371310#issuecomment-2572289480
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371086#pullrequestreview-2531341624
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This LGTM. Not necessary in this PR, but I noticed also that the disabled test has been fixed for awhile now too.
 
-Command: `nixpkgs-review pr 371310`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- convertlit
-- snapdragon-profiler
-
-  :white_check_mark: 47 packages built:
-
-- _2ship2harkinian
-- alac
-- alac.dev
-- alephone
-- alephone.icons
-- antares
-- avalonia-ilspy
-- bytecode-viewer
-- cdo
-- devilutionx
-- fileshelter
-- firebird (firebird_4)
-- firebird_3
-- flamerobin
-- ghidra-bin
-- gnome-connections
-- gotop
-- gotop.man
-- grandorgue
-- groove
-- gtk-frdp
-- iconConvTools
-- icoutils
-- jwhois
-- keepass
-- libtomcrypt
-- libtommath
-- lms
-- lumafly
-- maltego
-- path-of-building
-- playonlinux
-- protege
-- protege-distribution
-- q4wine
-- remmina
-- scarab
-- shairport-sync
-- shairport-sync-airplay2
-- skeditor
-- smpq
-- space-station-14-launcher
-- stm32cubemx
-- stormlib
-- subtitleedit
-- teeworlds
-- wt (wt4)
+Reviewed-by: tjni <tjni@users.noreply.github.com>

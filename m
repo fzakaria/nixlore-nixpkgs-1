@@ -1,41 +1,44 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] folly: 2024.12.09.00 -> 2025.01.06.00
-Date: Mon, 06 Jan 2025 23:58:55 +0000
-Message-ID: <371610.patch.27aa04d68721@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/16]_folly:_add_AUR_patch_for_glog_=E2=89=A5_0.7.0?=
+Date: Mon, 06 Jan 2025 23:58:56 +0000
+Message-ID: <371610.patch.66510453855c@nixpkgs.nixlore.dev>
 In-Reply-To: <371610@nixpkgs.nixlore.dev>
 References: <371610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/27aa04d687211fd26e176cd15124a3b95025b0d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/66510453855c84f50f466e3171cf4db85972f97f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/folly/compare/refs/tags/v2024.12.09.00...v2025.01.06.00
 ---
- pkgs/by-name/fo/folly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fo/folly/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 5f25a495024d..3cbe8f34677f 100644
+index 3cbe8f34677f..0ee9b228d6ea 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -39,7 +39,7 @@
+@@ -3,6 +3,7 @@
+   stdenv,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "folly";
--  version = "2024.12.09.00";
-+  version = "2025.01.06.00";
+   fetchFromGitHub,
++  fetchpatch,
  
-   # split outputs to reduce downstream closure sizes
-   outputs = [
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "folly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uX63Zg0Dy5kHdDFYAX7kbVTXUyrWNsdz867VJ0191YI=";
-+    hash = "sha256-GxHOs6jfjiKQWWFs03O/sI92OvpPsf+Xilnawb8Nygs=";
-   };
+   cmake,
+   ninja,
+@@ -121,6 +122,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # The base template for std::char_traits has been removed in LLVM 19
+     # https://releases.llvm.org/19.1.0/projects/libcxx/docs/ReleaseNotes.html
+     ./char_traits.patch
++
++    # <https://github.com/facebook/folly/issues/2171>
++    (fetchpatch {
++      name = "folly-fix-glog-0.7.patch";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-cmake-find-glog.patch?h=folly&id=4b68f47338d4b20111e3ffa1291433120bb899f0";
++      hash = "sha256-QGNpS5UNEm+0PW9+agwUVILzpK9t020KXDGyP03OAwE=";
++    })
+   ];
  
-   nativeBuildInputs = [
+   # https://github.com/NixOS/nixpkgs/issues/144170

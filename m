@@ -1,32 +1,47 @@
-From: "Sergei Zimmerman" <145775305+xokdvium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] manaplus: use badPlatforms instead of broken
-Date: Mon, 06 Jan 2025 18:25:41 +0000
-Message-ID: <371516.patch.8354760b479e@nixpkgs.nixlore.dev>
-In-Reply-To: <371516@nixpkgs.nixlore.dev>
-References: <371516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundry: init at 0.3.0
+Date: Mon, 06 Jan 2025 18:33:18 +0000
+Message-ID: <371439.c2573682956@nixpkgs.nixlore.dev>
+In-Reply-To: <371439@nixpkgs.nixlore.dev>
+References: <371439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371516/commits/8354760b479ec9d27a660c11084cbc7d0ea7115a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371439#issuecomment-2573682956
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e888c89b283c7067ff15bc425a7979358f92afef)
----
- pkgs/by-name/ma/manaplus/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/manaplus/package.nix b/pkgs/by-name/ma/manaplus/package.nix
-index e78f6fc08a02..f6390f2f0f92 100644
---- a/pkgs/by-name/ma/manaplus/package.nix
-+++ b/pkgs/by-name/ma/manaplus/package.nix
-@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Free OpenSource 2D MMORPG client";
-     homepage = "https://manaplus.org/";
-     license = lib.licenses.gpl2Plus;
--    broken = stdenv.hostPlatform.isDarwin;
-+    platforms = lib.platforms.all;
-+    badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371439`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- foundry
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- foundry
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- foundry
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- foundry

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwayland: backport fix for qtwayland compositor
-Date: Mon, 06 Jan 2025 10:53:41 +0000
-Message-ID: <370520.c2572862596@nixpkgs.nixlore.dev>
-In-Reply-To: <370520@nixpkgs.nixlore.dev>
-References: <370520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: build webapp from source
+Date: Mon, 06 Jan 2025 10:59:45 +0000
+Message-ID: <370450.c2572872314@nixpkgs.nixlore.dev>
+In-Reply-To: <370450@nixpkgs.nixlore.dev>
+References: <370450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370520#issuecomment-2572862596
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370450#issuecomment-2572872314
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #371388
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5049

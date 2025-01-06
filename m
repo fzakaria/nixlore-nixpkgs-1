@@ -1,27 +1,18 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: init at 0.3.0
-Date: Mon, 06 Jan 2025 16:56:11 +0000
-Message-ID: <371439.rc1904400863@nixpkgs.nixlore.dev>
-In-Reply-To: <371439.rc1904365708@nixpkgs.nixlore.dev>
-References: <371439@nixpkgs.nixlore.dev> <371439.rc1904365708@nixpkgs.nixlore.dev>
+Subject: Tracking issue: Tracking of nixpkgs-merge-bot errors
+Date: Mon, 06 Jan 2025 16:57:12 +0000
+Message-ID: <371492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371439#discussion_r1904400863
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371492
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "foundry-rs";
-> +    repo = "foundry";
-> +    tag = "v${version}";
-> +    hash = "sha256-SdxcNbe8/dNZ4JcxKksWmDBAvQorpC8ePvQgnyeKgxU=";
-> +  };
-> +
-> +  cargoLock.lockFile = ./Cargo.lock;
+### Tracking description
 
-No, this got lost when I discovered that there were no more Git dependencies during refactoring.
+This issue is to collect the error we encounter with the github api
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371492

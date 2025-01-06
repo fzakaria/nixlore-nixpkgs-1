@@ -1,17 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
-Date: Mon, 06 Jan 2025 15:06:21 +0000
-Message-ID: <371189.c2573302968@nixpkgs.nixlore.dev>
-In-Reply-To: <371189@nixpkgs.nixlore.dev>
-References: <371189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymunk: 6.9.0 -> 6.10.0
+Date: Mon, 06 Jan 2025 15:07:38 +0000
+Message-ID: <371168.r2532344906@nixpkgs.nixlore.dev>
+In-Reply-To: <371168@nixpkgs.nixlore.dev>
+References: <371168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2573302968
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371168#pullrequestreview-2532344906
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the reason why the number of jobs was the same was because the `chromium/common.nix` builder runs the ninja targets sequentially, and I only saw the main target's job count (because that was the first in the list).
+Approved.
 
-Now that I changed the ordering, the `node_headers.tar.gz` file gets generated before the main `electron:electron_dist_zip` begins
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

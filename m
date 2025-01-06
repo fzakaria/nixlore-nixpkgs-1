@@ -1,17 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uiua{,-unstable}: add windowSupport option and refactor
-Date: Mon, 06 Jan 2025 03:57:01 +0000
-Message-ID: <371040.r2531282745@nixpkgs.nixlore.dev>
-In-Reply-To: <371040@nixpkgs.nixlore.dev>
-References: <371040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanillatd: init vanillatd and vanillara
+Date: Mon, 06 Jan 2025 04:02:51 +0000
+Message-ID: <370873.rc1903627154@nixpkgs.nixlore.dev>
+In-Reply-To: <370873.rc1903267198@nixpkgs.nixlore.dev>
+References: <370873@nixpkgs.nixlore.dev> <370873.rc1903267198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371040#pullrequestreview-2531282745
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370873#discussion_r1903627154
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
+> @@ -0,0 +1,264 @@
+> [...]
+> +  ];
+> +
+> +  # TODO: Fix this from the upstream
+> +  # remove the old FindSDL2.cmake logic, use cmake's built-in SDL2 support
+> +  # replace ${SDL2_LIBRARY} to SDL2::SDL2 in CMakeLists.txt
+> +  preConfigure = ''
+> +    rm cmake/FindSDL2.cmake
+> +    sed -i 's/..SDL2_LIBRARY./SDL2::SDL2/g' CMakeLists.txt
 
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Both `'''${SDL2_LIBRARY}` and `$'''{SDL2_LIBRARY}` is not working

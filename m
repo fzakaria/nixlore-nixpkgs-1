@@ -1,44 +1,43 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/16]_folly:_add_AUR_patch_for_glog_=E2=89=A5_0.7.0?=
-Date: Mon, 06 Jan 2025 23:58:56 +0000
-Message-ID: <371610.patch.66510453855c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] fizz: 2024.12.09.00 -> 2025.01.06.00
+Date: Mon, 06 Jan 2025 23:58:57 +0000
+Message-ID: <371610.patch.71658f5160f9@nixpkgs.nixlore.dev>
 In-Reply-To: <371610@nixpkgs.nixlore.dev>
 References: <371610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/66510453855c84f50f466e3171cf4db85972f97f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/71658f5160f9ad8785c29c569cea021dcbffcf03
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folly/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Diff: https://github.com/facebookincubator/fizz/compare/refs/tags/v2024.12.09.00...v2025.01.06.00
 
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 3cbe8f34677f..0ee9b228d6ea 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+Changelog: https://github.com/facebookincubator/fizz/releases/tag/v2025.01.06.00
+---
+ pkgs/by-name/fi/fizz/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
+index 5698813aeeac..7079baf88e2a 100644
+--- a/pkgs/by-name/fi/fizz/package.nix
++++ b/pkgs/by-name/fi/fizz/package.nix
+@@ -26,7 +26,7 @@
  
-   fetchFromGitHub,
-+  fetchpatch,
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fizz";
+-  version = "2024.12.09.00";
++  version = "2025.01.06.00";
  
-   cmake,
-   ninja,
-@@ -121,6 +122,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # The base template for std::char_traits has been removed in LLVM 19
-     # https://releases.llvm.org/19.1.0/projects/libcxx/docs/ReleaseNotes.html
-     ./char_traits.patch
-+
-+    # <https://github.com/facebook/folly/issues/2171>
-+    (fetchpatch {
-+      name = "folly-fix-glog-0.7.patch";
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-cmake-find-glog.patch?h=folly&id=4b68f47338d4b20111e3ffa1291433120bb899f0";
-+      hash = "sha256-QGNpS5UNEm+0PW9+agwUVILzpK9t020KXDGyP03OAwE=";
-+    })
-   ];
+   outputs = [
+     "bin"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebookincubator";
+     repo = "fizz";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fdaNIGndj3tCbMHE+nVtw+aTxrlaftz6gs9VFs1ANqs=";
++    hash = "sha256-ENMWP4CkJHe6Z0qsRNkmgw8NcYQvduAs7jIZLwirsCs=";
+   };
  
-   # https://github.com/NixOS/nixpkgs/issues/144170
+   nativeBuildInputs = [

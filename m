@@ -1,23 +1,17 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ihaskell: Fix package dataset path
-Date: Mon, 06 Jan 2025 00:21:44 +0000
-Message-ID: <371302.rc1903380471@nixpkgs.nixlore.dev>
-In-Reply-To: <371302.patch.5e29f083f80f@nixpkgs.nixlore.dev>
-References: <371302@nixpkgs.nixlore.dev> <371302.patch.5e29f083f80f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xmlformat: switch to someth2say's fork
+Date: Mon, 06 Jan 2025 00:28:31 +0000
+Message-ID: <371266.c2571814684@nixpkgs.nixlore.dev>
+In-Reply-To: <371266@nixpkgs.nixlore.dev>
+References: <371266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371302#discussion_r1903380471
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371266#issuecomment-2571814684
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/haskell/ihaskell/wrapper.nix b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
-> @@ -22,7 +22,7 @@ let
->    );
->    ihaskellSh = writeScriptBin "ihaskell-notebook" ''
->      #! ${stdenv.shell}
-> -    export GHC_PACKAGE_PATH="$(echo ${ihaskellEnv}/lib/*/package.conf.d| tr ' ' ':'):$GHC_PACKAGE_PATH"
-> +    export GHC_PACKAGE_PATH="$(${ihaskellEnv}/bin/ghc --print-global-package-db):$GHC_PACKAGE_PATH"
+> Seems there’s an active fork at [someth2say/xmlformat](https://github.com/someth2say/xmlformat?rgh-link-date=2025-01-05T23%3A13%3A17Z) used by openSUSE. No objections to dropping this, although it’s [surprisingly widely‐packaged](https://repology.org/project/xmlformat/versions) (Debian, FreeBSD, Gentoo, Homebrew, MacPorts, openSUSE).
 
-See https://ghc.gitlab.haskell.org/ghc/doc/users_guide/using.html#ghc-flag-print-global-package-db .
+Thanks for finding that fork! It doesn't seem to be popular, but considering other distros still keep it (with the old and broken homepage), we could keep it too.

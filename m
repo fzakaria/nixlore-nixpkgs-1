@@ -1,26 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
-Date: Mon, 06 Jan 2025 09:16:43 +0000
-Message-ID: <371337.rc1903889018@nixpkgs.nixlore.dev>
-In-Reply-To: <371337.patch.40a6c466fcb8@nixpkgs.nixlore.dev>
-References: <371337@nixpkgs.nixlore.dev> <371337.patch.40a6c466fcb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] [Backport release-24.11] deepin desktop environment: 2024.12 update
+Date: Mon, 06 Jan 2025 09:16:48 +0000
+Message-ID: <371369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1903889018
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371369
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
-> @@ -24,7 +24,10 @@
->    testBuildFailure = drv: drv.overrideAttrs (orig: {
->      builder = buildPackages.bash;
->      args = [
-> -      (replaceVars ./expect-failure.sh { coreutils = buildPackages.coreutils; })
-> +      (replaceVars ./expect-failure.sh {
-> +        coreutils = buildPackages.coreutils;
-> +        structuredAttrs = orig.__structuredAttrs or false;
-> +      })
+Bot-based backport to `release-24.11`, triggered by a label in #363854.
 
-I don't like the passing of `structuredAttrs` like this here.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371369
+base-commit: fe7eff0b925b09b9e03031b0321486a4e923a649

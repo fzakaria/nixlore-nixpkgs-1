@@ -1,27 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
-Date: Mon, 02 Dec 2024 19:54:54 +0000
-Message-ID: <270537.rc1866526452@nixpkgs.nixlore.dev>
-In-Reply-To: <270537.rc1414699234@nixpkgs.nixlore.dev>
-References: <270537@nixpkgs.nixlore.dev> <270537.rc1414699234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mtv-dl: init at 0.23.25
+Date: Mon, 06 Jan 2025 16:10:31 +0000
+Message-ID: <270215.c2573429537@nixpkgs.nixlore.dev>
+In-Reply-To: <270215@nixpkgs.nixlore.dev>
+References: <270215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1866526452
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270215#issuecomment-2573429537
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -154,4 +166,162 @@ in
-> [...]
-> +    Type:
-> +      packagesFromDirectory :: (Path -> AttrSet -> Package) -> Path -> AttrSet
-> +  */
-> +  packagesFromDirectory =
-> +    # `pkgs.callPackage`
-> +    callPackage:
-> +    # The directory to read package files from
-> +    directory:
+I updated the PR with the following changes:
 
-+1 for dropping `...`!
+- Rebased on `master`
+- Removed obsolete commits for `rich` and `certifi`. They are up-to-date enough now.
+- Bumped version of mtv-dl to 0.24.0
+- Moved the package into the `by-name` directory
+
+Can we get this merged now?

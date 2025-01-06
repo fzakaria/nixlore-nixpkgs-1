@@ -1,106 +1,49 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hardware: add FreeJoy udev rules
-Date: Mon, 06 Jan 2025 21:54:11 +0000
-Message-ID: <371566.patch.62d090157db4@nixpkgs.nixlore.dev>
-In-Reply-To: <371566@nixpkgs.nixlore.dev>
-References: <371566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pylutron-caseta: 0.22.0 -> 0.23.0
+Date: Mon, 06 Jan 2025 21:54:51 +0000
+Message-ID: <371567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371566/commits/62d090157db42e25ad1b6ef05ab87b4afb76c18d
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371567
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/hardware/freejoy.nix            | 54 +++++++++++++++++++
- nixos/modules/module-list.nix                 |  1 +
- 3 files changed, 57 insertions(+)
- create mode 100644 nixos/modules/hardware/freejoy.nix
+Diff: https://github.com/gurumitts/pylutron-caseta/compare/refs/tags/v0.22.0...v0.23.0
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 32f2bab23a62..a56f7f811c72 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -22,6 +22,8 @@
- 
- - [Stump](https://www.stumpapp.dev/), a free and open source comics, manga and digital book server with OPDS support. Available as [services.stump](#opt-services.stump.enable).
- 
-+- [FreeJoy](https://github.com/FreeJoy-Team/FreeJoy) udev rules. Available as [hardware.freejoy](#opt-hardware.freejoy.enable).
-+
- - [Freescout](https://freescout.net/), a free, open source Helpdesk and shared mailbox. Available as [services.freescout](#opt-services.freescout.enable).
- 
- - [FlapAlerted](https://github.com/Kioubit/FlapAlerted), detects BGP flapping events and provides statistics based on BGP update messages. Available as [services.flap-alerted](#opt-services.flap-alerted.enable).
-diff --git a/nixos/modules/hardware/freejoy.nix b/nixos/modules/hardware/freejoy.nix
-new file mode 100644
-index 000000000000..76fb075a1322
---- /dev/null
-+++ b/nixos/modules/hardware/freejoy.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  config,
-+  options,
-+  ...
-+}:
-+let
-+  cfg = config.hardware.freejoy;
-+  opt = options.hardware.freejoy;
-+in
-+{
-+  options.hardware.freejoy = {
-+    enable = lib.mkEnableOption "udev rules for FreeJoy USB devices";
-+    owner = lib.mkOption {
-+      type = lib.types.str;
-+      default = "root";
-+      example = "nobody";
-+      description = "Owner of FreeJoy devices";
-+    };
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = "plugdev";
-+      example = "nobody";
-+      description = "Group of FreeJoy devices";
-+    };
-+    mode = lib.mkOption {
-+      type = lib.types.str;
-+      default = "0660";
-+      example = "0640";
-+      description = "Mode of FreeJoy devices";
-+    };
-+  };
-+
-+  config = lib.mkMerge [
-+    (lib.mkIf cfg.enable {
-+      assertions = [
-+        {
-+          assertion = builtins.hasAttr cfg.owner config.users.users;
-+          message = "Owner '${cfg.owner}' set in `${opt.owner}` is not configured via `${options.users.users}.\"${cfg.owner}\"`.";
-+        }
-+        {
-+          assertion = (cfg.group == opt.group.default) || (builtins.hasAttr cfg.group config.users.groups);
-+          message = "Group '${cfg.group}' set in `${opt.group}` is not configured via `${options.users.groups}.\"${cfg.group}\"`.";
-+        }
-+      ];
-+      services.udev.extraRules = ''
-+        ENV{ID_VENDOR}=="FreeJoy", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
-+      '';
-+      users.groups.plugdev = lib.mkIf (config.group == "plugdev") { };
-+    })
-+  ];
-+
-+  meta.maintainers = with lib.maintainers; [ pandapip1 ];
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5d23788ca4a0..a4d55532c0cb 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -70,6 +70,7 @@
-   ./hardware/facter
-   ./hardware/flipperzero.nix
-   ./hardware/flirc.nix
-+  ./hardware/freejoy.nix
-   ./hardware/fw-fanctrl.nix
-   ./hardware/glasgow.nix
-   ./hardware/gpgsmartcards.nix
+Changelog: https://github.com/gurumitts/pylutron-caseta/blob/v0.23.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371567
+base-commit: 58f12ee8a64f3ec9c7982d1d8ed2ac322d845253

@@ -1,51 +1,121 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hardware: add ST-Link udev rules
-Date: Mon, 06 Jan 2025 19:46:55 +0000
-Message-ID: <371538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hardware/stlink: add ST-Link udev rules
+Date: Mon, 06 Jan 2025 19:46:56 +0000
+Message-ID: <371538.patch.3ea83e79c77e@nixpkgs.nixlore.dev>
+In-Reply-To: <371538@nixpkgs.nixlore.dev>
+References: <371538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371538/commits/3ea83e79c77ed6537d3f5cabfe9672a9850a8c81
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~There are other ST-Link devices, but this is the only one I own and therefore have vendor/device IDs for.~~
-
-Found http://www.linux-usb.org/usb.ids, which agreed with my ST-Link V2. I have therefore copied the rest of the ST-Link devices from it.
-
-Derived from `x86-msr.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/hardware/stlink.nix             | 69 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 3 files changed, 72 insertions(+)
+ create mode 100644 nixos/modules/hardware/stlink.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371538
-base-commit: 82dcb1c5c9751bbfe1c8e6f2861eeae2a9aa906d
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 32f2bab23a62..15328c167697 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -16,6 +16,8 @@
+ 
+ - [Nezha](https://github.com/nezhahq/nezha), a self-hosted, lightweight server and website monitoring and O&M tool. Available as [services.nezha](#opt-services.nezha.enable).
+ 
++- [ST-Link](https://www.st.com/en/development-tools/st-link-v2.html) udev rules. Available as [hardware.stlink](#opt-hardware.stlink.enable).
++
+ - [mail-tlsa-check-exporter](https://github.com/ietf-tools/mail-tlsa-check-exporter), validates SMTP / IMAP server certificates against a TLSA record as a Prometheus exporter. Available as [services.prometheus.exporters.mail-tlsa-check](#opt-services.prometheus.exporters.mail-tlsa-check.enable).
+ 
+ - [CastSponsorSkip](https://github.com/gabe565/CastSponsorSkip/), skips YouTube sponsorships (and sometimes ads) on all local Google Cast devices.
+diff --git a/nixos/modules/hardware/stlink.nix b/nixos/modules/hardware/stlink.nix
+new file mode 100644
+index 000000000000..7c1866ebcddd
+--- /dev/null
++++ b/nixos/modules/hardware/stlink.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  config,
++  options,
++  ...
++}:
++let
++  cfg = config.hardware.stlink;
++  opt = options.hardware.stlink;
++in
++{
++  options.hardware.stlink = {
++    enable = lib.mkEnableOption "udev rules for ST-Link programmer devices";
++    owner = lib.mkOption {
++      type = lib.types.str;
++      default = "root";
++      description = "Owner of ST-Link devices";
++    };
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "plugdev";
++      description = "Group of ST-Link devices";
++    };
++    mode = lib.mkOption {
++      type = lib.types.str;
++      default = "0660";
++      example = "0640";
++      description = "Mode of ST-Link devices";
++    };
++  };
++
++  config = lib.mkMerge [
++    (lib.mkIf cfg.enable {
++      assertions = [
++        {
++          assertion = builtins.hasAttr cfg.owner config.users.users;
++          message = "Owner '${cfg.owner}' set in `${opt.owner}` is not configured via `${options.users.users}.\"${cfg.owner}\"`.";
++        }
++        {
++          assertion = (cfg.group == opt.group.default) || (builtins.hasAttr cfg.group config.users.groups);
++          message = "Group '${cfg.group}' set in `${opt.group}` is not configured via `${options.users.groups}.\"${cfg.group}\"`.";
++        }
++      ];
++      # Source: https://www.linux-usb.org/usb.ids
++      services.udev.extraRules = ''
++        # ST-Link V1
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3744", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++
++        # ST-Link V2
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3748", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3752", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++
++        # ST-Link V2.1
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374b", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3752", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++
++        # ST-Link V3
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374e", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374f", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3753", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++        # ST-Link V3 Loader (what is this?)
++        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374d", OWNER="${cfg.owner}", GROUP="${cfg.group}", MODE="${cfg.mode}"
++      '';
++      users.groups.plugdev = lib.mkIf (config.group == "plugdev") { };
++    })
++  ];
++
++  meta.maintainers = with lib.maintainers; [ pandapip1 ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5d23788ca4a0..9758dd7d8044 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -111,6 +111,7 @@
+   ./hardware/sensor/iio.nix
+   ./hardware/sheep-net.nix
+   ./hardware/steam-hardware.nix
++  ./hardware/stlink.nix
+   ./hardware/system-76.nix
+   ./hardware/tenstorrent.nix
+   ./hardware/tuxedo-drivers.nix

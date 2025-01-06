@@ -1,16 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: fix state directory mode
+Subject: [PATCH 1/1] nixos/netbird: fix state directory mode
 Date: Mon, 06 Jan 2025 06:02:17 +0000
-Message-ID: <371315.c2572340801@nixpkgs.nixlore.dev>
-In-Reply-To: <371315@nixpkgs.nixlore.dev>
-References: <371315@nixpkgs.nixlore.dev>
+Message-ID: <371351.patch.af76d3d5690e@nixpkgs.nixlore.dev>
+In-Reply-To: <371351@nixpkgs.nixlore.dev>
+References: <371351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371315#issuecomment-2572340801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371351/commits/af76d3d5690e51bd2e4248c85f980d4251b5a3ee
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #371351
+(cherry picked from commit 8e44bd9c6668e9f69593acfae351b24ee25baff7)
+---
+ nixos/modules/services/networking/netbird/management.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
+index 4ebaa60ecb05..f05adb671e99 100644
+--- a/nixos/modules/services/networking/netbird/management.nix
++++ b/nixos/modules/services/networking/netbird/management.nix
+@@ -425,6 +425,8 @@ in
+           "netbird-mgmt"
+           "netbird-mgmt/data"
+         ];
++        StateDirectoryMode = "0750";
++        RuntimeDirectoryMode = "0750";
+         WorkingDirectory = stateDir;
+ 
+         # hardening

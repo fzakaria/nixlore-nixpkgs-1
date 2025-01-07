@@ -1,27 +1,17 @@
-From: "Jegp" <Jegp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: 3.5.9 -> 3.6.6
-Date: Tue, 07 Jan 2025 10:38:56 +0000
-Message-ID: <367347.rc1905256531@nixpkgs.nixlore.dev>
-In-Reply-To: <367347.rc1904475135@nixpkgs.nixlore.dev>
-References: <367347@nixpkgs.nixlore.dev> <367347.rc1904475135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-wallpaperengine: disable aarch64-linux build on hydra
+Date: Tue, 07 Jan 2025 11:17:25 +0000
+Message-ID: <367149.r2534073512@nixpkgs.nixlore.dev>
+In-Reply-To: <367149@nixpkgs.nixlore.dev>
+References: <367149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367347#discussion_r1905256531
-X-GitHub-Login: Jegp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367149#pullrequestreview-2534073512
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
-> @@ -3,14 +3,14 @@
-> [...]
->    src = fetchurl {
->      name = "morgen-${version}.deb";
->      url = "https://dl.todesktop.com/210203cqcj00tw1/versions/${version}/linux/deb";
-> -    hash = "sha256-ZKlj/QuQnrqQepsJY6KCROC2fXK/4Py5tmI/FVnRi9w=";
-> +    hash = "sha256-kq7g79uKzk9k0RQ2OqHPRJxiHCYceVlfCUQ300rVn5E=";
->    };
-> -
-> +
+Approved.
 
-Done
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

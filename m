@@ -1,27 +1,63 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanillatd: init vanillatd and vanillara
-Date: Tue, 07 Jan 2025 14:12:54 +0000
-Message-ID: <370873.rc1905515736@nixpkgs.nixlore.dev>
-In-Reply-To: <370873.rc1903267198@nixpkgs.nixlore.dev>
-References: <370873@nixpkgs.nixlore.dev> <370873.rc1903267198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] faust2: fix cross / strictDeps build
+Date: Tue, 07 Jan 2025 14:53:44 +0000
+Message-ID: <370582.r2534544711@nixpkgs.nixlore.dev>
+In-Reply-To: <370582@nixpkgs.nixlore.dev>
+References: <370582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370873#discussion_r1905515736
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370582#pullrequestreview-2534544711
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
-> @@ -0,0 +1,264 @@
-> [...]
-> +  ];
-> +
-> +  # TODO: Fix this from the upstream
-> +  # remove the old FindSDL2.cmake logic, use cmake's built-in SDL2 support
-> +  # replace ${SDL2_LIBRARY} to SDL2::SDL2 in CMakeLists.txt
-> +  preConfigure = ''
-> +    rm cmake/FindSDL2.cmake
-> +    sed -i 's/..SDL2_LIBRARY./SDL2::SDL2/g' CMakeLists.txt
+Approved.
 
-Let's just use sed here. substituteInPlace should be only be used for simple patterns.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370582`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- magnetophonDSP.ConstantDetuneChorus
+
+  :x: 2 packages failed to build:
+
+- faust2csound
+- magnetophonDSP.VoiceOfFaust
+
+  :white_check_mark: 25 packages built:
+
+- faust
+- faust2alqt
+- faust2alsa
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- guitarix
+- kapitonov-plugins-pack
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- open-music-kontrollers.mephisto
+- tambura
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

@@ -1,105 +1,52 @@
 From: "Neal Fennimore" <hi@neal.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.hass-web-proxy-lib: init at 0.0.7
-Date: Tue, 07 Jan 2025 17:38:12 +0000
-Message-ID: <371866.patch.02599cffa667@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant-custom-components.frigate: 5.3.0 -> 5.6.0
+Date: Tue, 07 Jan 2025 17:38:13 +0000
+Message-ID: <371866.patch.a1b81aeaeede@nixpkgs.nixlore.dev>
 In-Reply-To: <371866@nixpkgs.nixlore.dev>
 References: <371866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371866/commits/02599cffa667c3112aee76749586f9387d5b4728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371866/commits/a1b81aeaeede33d426639503acda33be3faf5370
 X-GitHub-Login: nealfennimore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hass-web-proxy-lib/default.nix            | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/hass-web-proxy-lib/default.nix
+ .../custom-components/frigate/package.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-web-proxy-lib/default.nix b/pkgs/development/python-modules/hass-web-proxy-lib/default.nix
-new file mode 100644
-index 000000000000..bc2584004681
---- /dev/null
-+++ b/pkgs/development/python-modules/hass-web-proxy-lib/default.nix
-@@ -0,0 +1,66 @@
-+{
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  freezegun,
-+  home-assistant,
-+  lib,
-+  mypy,
-+  poetry-core,
-+  pytest-aiohttp,
-+  pytest-asyncio,
-+  pytest-cov,
-+  pytest-homeassistant-custom-component,
-+  pytest-socket,
-+  pytest-timeout,
-+  pytest,
-+  requests-mock,
-+  respx,
-+  syrupy,
-+  toPythonModule,
-+}:
-+
-+buildPythonPackage {
-+  pname = "hass-web-proxy-lib";
-+  version = "0.0.7";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dermotduffy";
-+    repo = "hass-web-proxy-lib";
-+    rev = "f96dfdec6e24275dc83b462a3471d89509f3d42a";
-+    hash = "sha256-RJ7XUkgutgnbwZnmV7jtt+Hit7ZM/08hNZWTTEARlNc=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  meta = {
-+    description = "Home Assistant Web Proxy Library ";
-+    homepage = "https://github.com/dermotduffy/hass-web-proxy-lib";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nealfennimore ];
-+  };
-+
-+  buildInputs = [
-+    (toPythonModule home-assistant)
-+    aiohttp
-+    freezegun
-+    mypy
-+    pytest
-+    pytest-aiohttp
-+    pytest-asyncio
-+    pytest-cov
-+    pytest-homeassistant-custom-component
-+    pytest-socket
-+    pytest-timeout
-+    requests-mock
-+    respx
-+    syrupy
+diff --git a/pkgs/servers/home-assistant/custom-components/frigate/package.nix b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
+index 11a7d1fcd93a..20204d1b7fa9 100644
+--- a/pkgs/servers/home-assistant/custom-components/frigate/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
+@@ -3,21 +3,25 @@
+   fetchFromGitHub,
+   buildHomeAssistantComponent,
+   pytz,
++  hass-web-proxy-lib,
+ }:
+ 
+ buildHomeAssistantComponent rec {
+   owner = "blakeblackshear";
+   domain = "frigate";
+-  version = "5.4.0";
++  version = "5.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "blakeblackshear";
+     repo = "frigate-hass-integration";
+-    rev = "v${version}";
+-    hash = "sha256-V2Y+xUAA/Lu7u82WUlUI5CFi9SGWe6ocVQtlXeVg2ZA=";
++    tag = "v${version}";
++    hash = "sha256-rwPJdTN7UrFM7GaKfX2veYxmr2XodvaprNcjjVO/ciI=";
+   };
+ 
+-  dependencies = [ pytz ];
++  dependencies = [
++    pytz
++    hass-web-proxy-lib
 +  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${pytest}/bin/pytest -p no:sugar
-+    runHook postCheck
-+  '';
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e66c96daec59..8d3015413cdc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5794,6 +5794,8 @@ self: super: with self; {
  
-   hass-splunk = callPackage ../development/python-modules/hass-splunk { };
+   dontBuild = true;
  
-+  hass-web-proxy-lib = callPackage ../development/python-modules/hass-web-proxy-lib { };
-+
-   hassil = callPackage ../development/python-modules/hassil { };
- 
-   hatasmota = callPackage ../development/python-modules/hatasmota { };

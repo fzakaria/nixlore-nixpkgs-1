@@ -1,25 +1,15 @@
-From: "jbbjarnason" <jbbjarnason@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add zerotier desktop UI
-Date: Tue, 07 Jan 2025 11:21:46 +0000
-Message-ID: <371419.c2575037669@nixpkgs.nixlore.dev>
-In-Reply-To: <371419@nixpkgs.nixlore.dev>
-References: <371419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doh-server: init
+Date: Tue, 07 Jan 2025 11:21:56 +0000
+Message-ID: <371075.c2575038635@nixpkgs.nixlore.dev>
+In-Reply-To: <371075@nixpkgs.nixlore.dev>
+References: <371075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#issuecomment-2575037669
-X-GitHub-Login: jbbjarnason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#issuecomment-2575038635
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron I have made most of your suggestions but I am not sure how I can fix the workflow error:
-
-```bash
-        … while realising the context of path '/nix/store/2cqv3q50q5lcq9yjc4f11s062ilibdyc-source/Cargo.lock'
-
-       error: path '/nix/store/a962j472psil967m5nq25ksam01fn6vi-source.drv' is not valid
-```
-
-Do you have a suggestion on how to fix it or how I can debug this locally?
-
-Thanks for your time.
+I'll test the examples in the doc later today

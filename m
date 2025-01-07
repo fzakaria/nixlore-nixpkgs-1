@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nginx/modules: remove with lib in meta
-Date: Tue, 07 Jan 2025 17:59:22 +0000
-Message-ID: <371870.patch.c8cd1bb3ce4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] perlPackages: remove with lib in meta
+Date: Tue, 07 Jan 2025 17:59:23 +0000
+Message-ID: <371870.patch.c281d764ecf8@nixpkgs.nixlore.dev>
 In-Reply-To: <371870@nixpkgs.nixlore.dev>
 References: <371870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/c8cd1bb3ce4a3e3ee7d28111fa7157f904f35524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/c281d764ecf85b8c3d3842c0801eb9a867e1ec11
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,659 +14,1714 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/servers/http/nginx/modules.nix | 208 ++++++++++++++--------------
- 1 file changed, 104 insertions(+), 104 deletions(-)
+ pkgs/top-level/perl-packages.nix | 388 +++++++++++++++----------------
+ 1 file changed, 194 insertions(+), 194 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 44575bb91b57..556672965c27 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -51,10 +51,10 @@ let
-       "${src}/patch/${patchName}.patch"
-     ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Forward proxy module for CONNECT request handling";
-       homepage = "https://github.com/chobits/ngx_http_proxy_connect_module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -74,10 +74,10 @@ let self = {
- 
-     inputs = [ openssl ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Validates Akamai v2 query string tokens";
-       homepage = "https://github.com/kaltura/nginx-akamai-token-validate-module";
--      license = with licenses; [ agpl3Only ];
-+      license = with lib.licenses; [ agpl3Only ];
-       maintainers = [ ];
-     };
-   };
-@@ -106,10 +106,10 @@ let self = {
-         }))
-     ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Integrate ARPA2 Resource ACLs into nginx";
-       homepage = "https://gitlab.com/arpa2/nginx-auth-a2aclr";
--      license = with licenses; [ isc ];
-+      license = with lib.licenses; [ isc ];
-       maintainers = [ ];
-     };
-   };
-@@ -124,10 +124,10 @@ let self = {
-       sha256 = "10z67g40w7wpd13fwxyknkbg3p6hn61i4v8xw6lh27br29v1y6h9";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Proxy to authenticated AWS services";
-       homepage = "https://github.com/anomalizer/ngx_aws_auth";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -149,10 +149,10 @@ let self = {
- 
-     inputs = [ brotli ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Brotli compression";
-       homepage = "https://github.com/google/ngx_brotli";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -167,10 +167,10 @@ let self = {
-       sha256 = "0va4jz36mxj76nmq05n3fgnpdad30cslg7c10vnlhdmmic9vqncd";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Adds ability to purge content from FastCGI, proxy, SCGI and uWSGI caches";
-       homepage = "https://github.com/nginx-modules/ngx_cache_purge";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -185,10 +185,10 @@ let self = {
-       sha256 = "1idj0cqmfsdqawjcqpr1fsq670fdki51ksqk2lslfpcs3yrfjpqh";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Collection of small and useful nginx add-ons";
-       homepage = "https://github.com/FRiCKLE/ngx_coolkit";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -205,10 +205,10 @@ let self = {
- 
-     inputs = [ expat ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "WebDAV PROPFIND,OPTIONS,LOCK,UNLOCK support";
-       homepage = "https://github.com/arut/nginx-dav-ext-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -223,10 +223,10 @@ let self = {
-       hash= "sha256-/RQUVHwIdNqm3UemQ/oNs2ksg8beziA4Pxejd5Yg0Pg=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Adds additional generic tools that module developers can use in their own modules";
-       homepage = "https://github.com/vision5/ngx_devel_kit";
--      license = with licenses; [ bsd3 ];
-+      license = with lib.licenses; [ bsd3 ];
-       maintainers = [ ];
-     };
-   };
-@@ -243,10 +243,10 @@ let self = {
-       hash = "sha256-K7oOE0yxPYLf+3YMVbBsncpHRpGHXjs/8B5QPO3MQC4=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Brings echo, sleep, time, exec and more shell-style goodies to Nginx";
-       homepage = "https://github.com/openresty/echo-nginx-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -261,11 +261,11 @@ let self = {
-       sha256 = "0nar45lp3jays3p6b01a78a6gwh6v0snpzcncgiphcqmj5kw8ipg";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = " Fancy indexes module";
-       homepage = "https://github.com/aperezdc/ngx-fancyindex";
--      license = with licenses; [ bsd2 ];
--      maintainers = with maintainers; [ aneeshusa ];
-+      license = with lib.licenses; [ bsd2 ];
-+      maintainers = with lib.maintainers; [ aneeshusa ];
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 94923ff13f68..e88f615baca3 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -228,7 +228,7 @@ with self; {
+     meta = {
+       description = "Perl extension for getting the Longest Common Sub-Sequence";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
  
-@@ -279,10 +279,10 @@ let self = {
-       sha256 = "1ycb5zd9sw60ra53jpak1m73zwrjikwhrrh9q6266h1mlyns7zxm";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Fluentd data collector";
-       homepage = "https://github.com/fluent/nginx-fluentd-module";
--      license = with licenses; [ asl20 ];
-+      license = with lib.licenses; [ asl20 ];
-       maintainers = [ ];
-     };
-   };
-@@ -299,11 +299,11 @@ let self = {
- 
-     inputs = [ libmaxminddb ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Creates variables with values from the maxmind geoip2 databases";
-       homepage = "https://github.com/leev/ngx_http_geoip2_module";
--      license = with licenses; [ bsd2 ];
--      maintainers = with maintainers; [ pinpox ];
-+      license = with lib.licenses; [ bsd2 ];
-+      maintainers = with lib.maintainers; [ pinpox ];
+@@ -309,7 +309,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/Alien::FFI";
+       description = "Build and make available libffi";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
      };
    };
  
-@@ -327,10 +327,10 @@ let self = {
- 
-     inputs = [ libbsd ];
- 
--    meta = with lib; {
-+    meta = {
-       description = " IP address anonymizer";
-       homepage = "https://github.com/masonicboom/ipscrub";
--      license = with licenses; [ bsd3 ];
-+      license = with lib.licenses; [ bsd3 ];
-       maintainers = [ ];
-     };
-   };
-@@ -345,10 +345,10 @@ let self = {
-       sha256 = "0kkrd08zpcwx938i2is07vq6pgjkvn97xzjab0g4zaz8bivgmjp8";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Limit the total speed from the specific user";
-       homepage = "https://github.com/yaoweibin/nginx_limit_speed_module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -363,10 +363,10 @@ let self = {
-       sha256 = "1kpnhl4b50zim84z22ahqxyxfq4jv8ab85kzsy2n5ciqbyg491lz";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "HTTP live module";
-       homepage = "https://github.com/arut/nginx-live-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -399,10 +399,10 @@ let self = {
- 
-     allowMemoryWriteExecute = true;
- 
--    meta = with lib; {
-+    meta = {
-       description = "Embed the Power of Lua";
-       homepage = "https://github.com/openresty/lua-nginx-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -420,10 +420,10 @@ let self = {
-     inputs = [ luajit_openresty ];
-     allowMemoryWriteExecute = true;
- 
--    meta = with lib; {
-+    meta = {
-       description = "Expose Lua API to ngx_lua for Nginx upstreams";
-       homepage = "https://github.com/openresty/lua-upstream-nginx-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -440,10 +440,10 @@ let self = {
- 
-     inputs = [ curl geoip libmodsecurity libxml2 lmdb yajl ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Open source, cross platform web application firewall (WAF)";
-       homepage = "https://github.com/SpiderLabs/ModSecurity";
--      license = with licenses; [ asl20 ];
-+      license = with lib.licenses; [ asl20 ];
-       maintainers = [ ];
-     };
-   };
-@@ -458,11 +458,11 @@ let self = {
-       sha256 = "sha256-X+ygIesQ9PGm5yM+u1BOLYVpm1172P8jWwXNr3ixFY4=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Set, add, and clear arbitrary output headers";
-       homepage = "https://github.com/openresty/headers-more-nginx-module";
--      license = with licenses; [ bsd2 ];
--      maintainers = with maintainers; [ SuperSandro2000 ];
-+      license = with lib.licenses; [ bsd2 ];
-+      maintainers = with lib.maintainers; [ SuperSandro2000 ];
+@@ -492,7 +492,7 @@ with self; {
+       description = "RSA public-key cryptosystem, using Math::BigInt";
+       homepage = "https://github.com/danaj/Alt-Crypt-RSA-BigInt";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
  
-@@ -476,10 +476,10 @@ let self = {
-       sha256 = "12dxcyy6wna1fccl3a9lnsbymd6p4apnwz6c24w74v97qvpfdxqd";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "MPEG-TS Live Module";
-       homepage = "https://github.com/arut/nginx-ts-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
+@@ -877,7 +877,7 @@ with self; {
+       description = "Fast CPAN module installer";
+       homepage = "https://github.com/skaji/cpm";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+       mainProgram = "cpm";
      };
    };
-@@ -494,10 +494,10 @@ let self = {
-       sha256 = "0b5pnqkgg18kbw5rf2ifiq7lsx5rqmpqsql6hx5ycxjzxj6acfb3";
-     } + "/naxsi_src";
- 
--    meta = with lib; {
-+    meta = {
-       description = "Open-source, high performance, low rules maintenance WAF";
-       homepage = "https://github.com/nbs-system/naxsi";
--      license = with licenses; [ gpl3 ];
-+      license = with lib.licenses; [ gpl3 ];
-       maintainers = [ ];
+@@ -893,7 +893,7 @@ with self; {
+       description = "Write object oriented scripts with ease";
+       homepage = "https://github.com/jhthorsen/applify";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
-@@ -524,10 +524,10 @@ let self = {
  
-     inputs = [ which ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Subset of the JavaScript language that allows extending nginx functionality";
-       homepage = "https://nginx.org/en/docs/njs/";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
+@@ -1062,7 +1062,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/Archive::Libarchive";
+       description = "Modern Perl bindings to libarchive";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
      };
    };
-@@ -546,10 +546,10 @@ let self = {
  
-     inputs = [ opentracing-cpp ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Enable requests served by nginx for distributed tracing via The OpenTracing Project";
-       homepage = "https://github.com/opentracing-contrib/nginx-opentracing";
--      license = with licenses; [ asl20 ];
-+      license = with lib.licenses; [ asl20 ];
-       maintainers = [ ];
+@@ -1079,7 +1079,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/Archive::Libarchive::Extract";
+       description = "Archive extracting mechanism (using libarchive)";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
      };
    };
-@@ -579,10 +579,10 @@ let self = {
-     inputs = [ zlib libuuid ]; # psol deps
-     allowMemoryWriteExecute = true;
  
--    meta = with lib; {
-+    meta = {
-       description = "Automatic PageSpeed optimization";
-       homepage = "https://github.com/apache/incubator-pagespeed-ngx";
--      license = with licenses; [ asl20 ];
-+      license = with lib.licenses; [ asl20 ];
-       maintainers = [ ];
+@@ -1096,7 +1096,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/Archive::Libarchive::Peek";
+       description = "Peek into archives without extracting them";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
      };
    };
-@@ -599,10 +599,10 @@ let self = {
  
-     inputs = [ pam ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Use PAM for simple http authentication";
-       homepage = "https://github.com/sto/ngx_http_auth_pam_module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
+@@ -1438,7 +1438,7 @@ with self; {
+       description = "OATH One Time Passwords";
+       homepage = "https://github.com/oalders/authen-oath";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
-@@ -617,10 +617,10 @@ let self = {
-       sha256 = "00fii8bjvyipq6q47xhjhm3ylj4rhzmlk3qwxmfpdn37j7bc8p8c";
-     };
  
--    meta = with lib; {
-+    meta = {
-       description = "Pinba module for nginx";
-       homepage = "https://github.com/tony2001/ngx_http_pinba_module";
--      license = with licenses; [ unfree ]; # no license in repo
-+      license = with lib.licenses; [ unfree ]; # no license in repo
-       maintainers = [ ];
+@@ -1497,7 +1497,7 @@ with self; {
+     meta = {
+       description = "Stringprep Profile for User Names and Passwords (RFC 4013)";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
-@@ -635,10 +635,10 @@ let self = {
-       sha256 = "0ijka32b37dl07k2jl48db5a32ix43jaczrpjih84cvq8yph0jjr";
-     };
  
--    meta = with lib; {
-+    meta = {
-       description = "Pure stream http push technology";
-       homepage = "https://github.com/wandenberg/nginx-push-stream-module";
--      license = with licenses; [ gpl3 ];
-+      license = with lib.licenses; [ gpl3 ];
-       maintainers = [ ];
+@@ -1514,7 +1514,7 @@ with self; {
+       description = "Salted Challenge Response Authentication Mechanism (RFC 5802)";
+       homepage = "https://github.com/dagolden/Authen-SCRAM";
+       license = with lib.licenses; [ asl20 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
-@@ -653,10 +653,10 @@ let self = {
-       sha256 = "0y45bswk213yhkc2v1xca2rnsxrhx8v6azxz9pvi71vvxcggqv6h";
-     };
  
--    meta = with lib; {
-+    meta = {
-       description = "Media Streaming Server";
-       homepage = "https://github.com/arut/nginx-rtmp-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -674,10 +674,10 @@ let self = {
- 
-     inputs = [ openssl ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Generates CDN tokens, either as a cookie or as a query string parameter";
-       homepage = "https://github.com/kaltura/nginx-secure-token-module";
--      license = with licenses; [ agpl3Only ];
-+      license = with lib.licenses; [ agpl3Only ];
-       maintainers = [ ];
-     };
-   };
-@@ -692,10 +692,10 @@ let self = {
-       hash = "sha256-jMMj3Ki1uSfQzagoB/O4NarxPjiaF9YRwjSKo+cgMxo=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Various set_xxx directives added to the rewrite module (md5/sha1, sql/json quoting and many more)";
-       homepage = "https://github.com/openresty/set-misc-nginx-module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -710,10 +710,10 @@ let self = {
-       sha256 = "136zjipaz7iikgcgqwdv1mrh3ya996zyzbkdy6d4k07s2h9g7hy6";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Shibboleth auth request";
-       homepage = "https://github.com/nginx-shib/nginx-http-shibboleth";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -728,10 +728,10 @@ let self = {
-       sha256 = "1x5hm6r0dkm02ffny8kjd7mmq8przyd9amg2qvy5700x6lb63pbs";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Implements a collection of augmented statistics based on HTTP-codes and upstreams response time";
-       homepage = "https://github.com/goldenclone/nginx-sla";
--      license = with licenses; [ unfree ]; # no license in repo
-+      license = with lib.licenses; [ unfree ]; # no license in repo
-       maintainers = [ ];
-     };
-   };
-@@ -746,10 +746,10 @@ let self = {
-       sha256 = "1gyza02pcws3zqm1phv3ag50db5gnapxyjwy8skjmvawz7p5bmxr";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Adds ability to cache static files";
-       homepage = "https://github.com/friCKLE/ngx_slowfs_cache";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -764,10 +764,10 @@ let self = {
-       sha256 = "0p6b0hcws39n27fx4xp9k4hb3pcv7b6kah4qqaj0pzjy3nbp4gj7";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Expose querystring parameters sorted in a variable";
-       homepage = "https://github.com/wandenberg/nginx-sorted-querystring-module";
--      license = with licenses; [ mit ];
-+      license = with lib.licenses; [ mit ];
-       maintainers = [ ];
-     };
-   };
-@@ -784,11 +784,11 @@ let self = {
- 
-     inputs = [ libkrb5 ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "SPNEGO HTTP Authentication Module";
-       homepage = "https://github.com/stnoonan/spnego-http-auth-nginx-module";
--      license = with licenses; [ bsd2 ];
+@@ -1963,7 +1963,7 @@ with self; {
+     meta = {
+       description = "BSD process resource limit and priority functions";
+       license = with lib.licenses; [ artistic2 ];
 -      maintainers = teams.deshaw.members;
-+      license = with lib.licenses; [ bsd2 ];
 +      maintainers = lib.teams.deshaw.members;
      };
    };
  
-@@ -802,10 +802,10 @@ let self = {
-       sha256 = "1x8j4i1i2ahrr7qvz03vkldgdjdxi6mx75mzkfizfcc8smr4salr";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Send statistics to statsd";
-       homepage = "https://github.com/harvesthq/nginx-statsd";
--      license = with licenses; [ bsd3 ];
-+      license = with lib.licenses; [ bsd3 ];
-       maintainers = [ ];
-     };
-   };
-@@ -820,10 +820,10 @@ let self = {
-       sha256 = "1jdj1kik6l3rl9nyx61xkqk7hmqbncy0rrqjz3dmjqsz92y8zaya";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Stream server traffic status core module";
-       homepage = "https://github.com/vozlt/nginx-module-stream-sts";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -838,10 +838,10 @@ let self = {
-       sha256 = "0nvb29641x1i7mdbydcny4qwlvdpws38xscxirajd2x7nnfdflrk";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Stream server traffic status module";
-       homepage = "https://github.com/vozlt/nginx-module-sts";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -856,10 +856,10 @@ let self = {
-       sha256 = "sha256-3sWgue6QZYwK69XSi9q8r3WYGVyMCIgfqqLvPBHqJKU=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Filter module which can do both regular expression and fixed string substitutions";
-       homepage = "https://github.com/yaoweibin/ngx_http_substitutions_filter_module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -874,10 +874,10 @@ let self = {
-       sha256 = "19c6w6wscbq9phnx7vzbdf4ay6p2ys0g7kp2rmc9d4fb53phrhfx";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Nginx sysguard module";
-       homepage = "https://github.com/vozlt/nginx-module-sysguard";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -892,10 +892,10 @@ let self = {
-       sha256 = "8veZP516oC7TESO368ZsZreetbDt+1eTcamk7P1kWjU=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Handle file uploads using multipart/form-data encoding and resumable uploads";
-       homepage = "https://github.com/fdintino/nginx-upload-module";
--      license = with licenses; [ bsd3 ];
-+      license = with lib.licenses; [ bsd3 ];
-       maintainers = [ ];
-     };
-   };
-@@ -910,10 +910,10 @@ let self = {
-       sha256 = "06y7k04072xzqyqyb08m0vaaizkp4rfwm0q7i735imbzw2rxb74l";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Support upstream health check";
-       homepage = "https://github.com/yaoweibin/nginx_upstream_check_module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -930,10 +930,10 @@ let self = {
- 
-     inputs = [ msgpuck.dev yajl ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Tarantool NginX upstream module (REST, JSON API, websockets, load balancing)";
-       homepage = "https://github.com/tarantool/nginx_upstream_module";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -948,10 +948,10 @@ let self = {
-       sha256 = "0mk1gjmfnry6hgdsnlavww9bn7223idw50jlkhh5k00q5509w4ip";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "URL encoding converting module";
-       homepage = "https://github.com/vozlt/nginx-module-url";
--      license = with licenses; [ bsd2 ];
-+      license = with lib.licenses; [ bsd2 ];
-       maintainers = [ ];
-     };
-   };
-@@ -969,10 +969,10 @@ let self = {
- 
-     inputs = [ ffmpeg-headless libjpeg ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Extract thumbs from a video file";
-       homepage = "https://github.com/wandenberg/nginx-video-thumbextractor-module";
--      license = with licenses; [ gpl3 ];
-+      license = with lib.licenses; [ gpl3 ];
-       maintainers = [ ];
-     };
-   };
-@@ -993,10 +993,10 @@ let self = {
- 
-     inputs = [ ffmpeg_6-headless fdk_aac openssl libxml2 libiconv ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "VOD packager";
-       homepage = "https://github.com/kaltura/nginx-vod-module";
--      license = with licenses; [ agpl3Only ];
-+      license = with lib.licenses; [ agpl3Only ];
-       maintainers = [ ];
-     };
-   };
-@@ -1011,11 +1011,11 @@ let self = {
-       sha256 = "sha256-ReTmYGVSOwtnYDMkQDMWwxw09vT4iHYfYZvgd8iBotk=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Virtual host traffic status module";
-       homepage = "https://github.com/vozlt/nginx-module-vts";
--      license = with licenses; [ bsd2 ];
--      maintainers = with maintainers; [ SuperSandro2000 ];
-+      license = with lib.licenses; [ bsd2 ];
-+      maintainers = with lib.maintainers; [ SuperSandro2000 ];
+@@ -2099,7 +2099,7 @@ with self; {
+     meta = {
+       description = "Perl extension to generate cryptographically-secure random bytes";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
  
-@@ -1031,11 +1031,11 @@ let self = {
- 
-     inputs = [ zstd ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Nginx modules for the Zstandard compression";
-       homepage = "https://github.com/tokers/zstd-nginx-module";
--      license = with licenses; [ bsd2 ];
--      maintainers = with maintainers; [ SuperSandro2000 ];
-+      license = with lib.licenses; [ bsd2 ];
-+      maintainers = with lib.maintainers; [ SuperSandro2000 ];
+@@ -2113,7 +2113,7 @@ with self; {
+     meta = {
+       description = "Tiny Perl extension to generate cryptographically-secure random bytes";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
      };
    };
- }; in self // lib.optionalAttrs config.allowAliases {
+ 
+@@ -2261,7 +2261,7 @@ with self; {
+     meta = {
+       description = "Sanity-check calling context";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -3090,7 +3090,7 @@ with self; {
+     meta = {
+       description = "Get the CDDB info for an audio cd";
+       license = with lib.licenses; [ artistic1 ];
+-      maintainers = [ maintainers.endgame ];
++      maintainers = [ lib.maintainers.endgame ];
+       mainProgram = "cddb.pl";
+     };
+   };
+@@ -3345,7 +3345,7 @@ with self; {
+       description = "Communicate with a smart card using PC/SC";
+       homepage = "https://pcsc-perl.apdu.fr/";
+       license = with lib.licenses; [ gpl2Plus ];
+-      maintainers = with maintainers; [ abbradar anthonyroussel ];
++      maintainers = with lib.maintainers; [ abbradar anthonyroussel ];
+     };
+   };
+ 
+@@ -3373,7 +3373,7 @@ with self; {
+       description = "Alias for __PACKAGE__";
+       homepage = "https://metacpan.org/pod/CLASS";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -3570,7 +3570,7 @@ with self; {
+     meta = {
+       description = "Base class for hierarchally ordered objects";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -4083,7 +4083,7 @@ with self; {
+       description = "Run external commands and Perl code refs";
+       homepage = "https://github.com/skaji/Command-Runner";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -4338,7 +4338,7 @@ with self; {
+       description = "Module for reading .ini-style configuration files";
+       homepage = "https://metacpan.org/release/Config-IniFiles";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -4523,7 +4523,7 @@ with self; {
+     meta = {
+       description = "Convert binary octets into ASCII armoured messages";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -4551,7 +4551,7 @@ with self; {
+     meta = {
+       description = "Encoding and decoding of base32 strings";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -4777,7 +4777,7 @@ with self; {
+       description = "Create a minimal mirror of CPAN";
+       homepage = "https://github.com/rjbs/CPAN-Mini";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+       mainProgram = "minicpan";
+     };
+   };
+@@ -4809,7 +4809,7 @@ with self; {
+       description = "Search packages in 02packages.details.txt";
+       homepage = "https://github.com/skaji/CPAN-02Packages-Search";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -4980,7 +4980,7 @@ with self; {
+     meta = {
+       description = "CAST5 block cipher in pure Perl";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5039,7 +5039,7 @@ with self; {
+     meta = {
+       description = "Triple-DES EDE encryption/decryption";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5084,7 +5084,7 @@ with self; {
+     meta = {
+       description = "DSA Signatures and Key Generation";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5127,7 +5127,7 @@ with self; {
+     meta = {
+       description = "Conversion utilities for encryption applications";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5148,7 +5148,7 @@ with self; {
+       description = "Secure memorable password generator";
+       homepage = "http://www.bartb.ie/hsxkpasswd";
+       license = with lib.licenses; [ bsd2 ];
+-      maintainers = [ maintainers.dannixon ];
++      maintainers = [ lib.maintainers.dannixon ];
+       mainProgram = "hsxkpasswd";
+     };
+     # Two tests fail as a result of https://github.com/bbusschots/hsxkpasswd/issues/42
+@@ -5267,7 +5267,7 @@ with self; {
+       description = "Provide strong randomness for seeding";
+       homepage = "https://github.com/danaj/Crypt-Random-Seed";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5353,7 +5353,7 @@ with self; {
+       description = "Perl extension for the RIPEMD-160 Hash function";
+       homepage = "https://wiki.github.com/toddr/Crypt-RIPEMD160";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5408,7 +5408,7 @@ with self; {
+     meta = {
+       description = "Provide non blocking randomness";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5425,7 +5425,7 @@ with self; {
+       description = "Scrypt password based key derivation function";
+       homepage = "https://github.com/DCIT/perl-Crypt-ScryptKDF";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5455,7 +5455,7 @@ with self; {
+       description = "Perl bindings for libsodium (NaCL)";
+       homepage = "https://metacpan.org/release/Crypt-Sodium";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5469,7 +5469,7 @@ with self; {
+     meta = {
+       description = "Twofish Encryption Algorithm";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5497,7 +5497,7 @@ with self; {
+       description = "Pure-Perl OpenPGP implementation";
+       homepage = "https://github.com/btrott/Crypt-OpenPGP";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+       mainProgram = "pgplet";
+     };
+   };
+@@ -5598,7 +5598,7 @@ with self; {
+       description = "Perl extension to OpenSSL's X509 API";
+       homepage = "https://github.com/dsully/perl-crypt-openssl-x509";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5615,7 +5615,7 @@ with self; {
+       description = "PBKDF2 password hash algorithm";
+       homepage = "https://metacpan.org/release/Crypt-PBKDF2";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5632,7 +5632,7 @@ with self; {
+     meta = {
+       description = "Cryptography in pure Perl";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -5650,7 +5650,7 @@ with self; {
+     meta = {
+       description = "Minimal Ed25519 bindings";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.thoughtpolice ];
++      maintainers = [ lib.maintainers.thoughtpolice ];
+     };
+   };
+ 
+@@ -5979,7 +5979,7 @@ with self; {
+       description = "Hexadecial Dumper";
+       homepage = "https://github.com/neilb/Data-HexDump";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ ];
++      maintainers = with lib.maintainers; [ ];
+       mainProgram = "hexdump";
+     };
+   };
+@@ -6066,7 +6066,7 @@ with self; {
+       description = "Grep-like program for searching source code";
+       homepage = "https://github.com/msgpack/msgpack-perl";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+       broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/staging-next/perl534Packages.DataMessagePack.x86_64-darwin
+     };
+   };
+@@ -6316,7 +6316,7 @@ with self; {
+       description = "Universally Unique Lexicographically Sortable Identifier";
+       homepage = "https://metacpan.org/release/Data-ULID";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -7089,7 +7089,7 @@ with self; {
+     meta = {
+       description = "Handle hardware MAC Addresses (EUI-48 and EUI-64)";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7106,7 +7106,7 @@ with self; {
+     meta = {
+       description = "Resolve an Organizationally Unique Identifier";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7194,7 +7194,7 @@ with self; {
+       description = "MariaDB and MySQL driver for the Perl5 Database Interface (DBI)";
+       homepage = "https://github.com/gooddata/DBD-MariaDB";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7397,7 +7397,7 @@ with self; {
+       description = "Create a temporary database from a DBIx::Class::Schema";
+       homepage = "https://metacpan.org/pod/DBICx::TestDatabase";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7462,7 +7462,7 @@ with self; {
+       description = "Automatically set and update fields";
+       homepage = "https://metacpan.org/pod/DBIx::Class::DynamicDefault";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7509,7 +7509,7 @@ with self; {
+       description = "Inflators to serialize data structures for DBIx::Class";
+       homepage = "https://metacpan.org/release/DBIx-Class-InflateColumn-Serializer";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7639,7 +7639,7 @@ with self; {
+     meta = {
+       description = "Read/write buffer class";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7925,7 +7925,7 @@ with self; {
+     meta = {
+       description = "Perl interface to the MD2 Algorithm";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -7993,7 +7993,7 @@ with self; {
+       description = "Perl extension for SHA-3";
+       homepage = "https://metacpan.org/release/Digest-SHA3";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+       mainProgram = "sha3sum";
+     };
+   };
+@@ -8645,7 +8645,7 @@ with self; {
+       homepage = "https://www.matijs.net/software/msgconv/";
+       description = ".MSG to mbox converter";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ peterhoeg ];
++      maintainers = with lib.maintainers; [ peterhoeg ];
+       mainProgram = "msgconvert";
+     };
+   };
+@@ -8701,7 +8701,7 @@ with self; {
+       description = "More casual approach to creating and sending Email:: emails";
+       homepage = "https://github.com/rjbs/Email-Stuffer";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -8761,7 +8761,7 @@ with self; {
+       description = "High speed Base32 encoding using GMP with BigInt and MD5 support";
+       homepage = "https://metacpan.org/release/Encode-Base32-GMP";
+       license = with lib.licenses; [ mit ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -9006,11 +9006,11 @@ with self; {
+       hash = "sha256-VaUsIz4troYRP58Zs09hftz8hBb5vs5nEme9GBGxIRE=";
+     };
+     outputs = [ "out" ];
+-    meta = with lib; {
++    meta = {
+       description = "Simplified safe evaluation of Perl code";
+       homepage = "https://github.com/mkende/perl-eval-safe";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ figsoda ];
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ figsoda ];
+     };
+   };
+ 
+@@ -9495,7 +9495,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/FFI::C";
+       description = "C data types for FFI";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -9543,7 +9543,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/FFI::C::Stat";
+       description = "Object-oriented FFI interface to native stat and lstat";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -9560,7 +9560,7 @@ with self; {
+       homepage = "https://pl.atypus.org";
+       description = "Write Perl bindings to non-Perl libraries with FFI. No XS required";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -9577,7 +9577,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/FFI::Platypus::Type::PtrObject";
+       description = "Platypus custom type for an object wrapped around an opaque pointer";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -9594,7 +9594,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/FFI::Platypus::Type::Enum";
+       description = "Custom platypus type for dealing with C enumerated types";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -9890,7 +9890,7 @@ with self; {
+     meta = {
+       description = "Simple filename and pathname matching";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -9904,7 +9904,7 @@ with self; {
+     meta = {
+       description = "File locking with fcntl(2)";
+       license = with lib.licenses; [ artistic1 ];
+-      maintainers = with maintainers; [ das_j ];
++      maintainers = with lib.maintainers; [ das_j ];
+     };
+   };
+ 
+@@ -9918,7 +9918,7 @@ with self; {
+     meta = {
+       description = "Find matches to a pattern in a series of files and related functions";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -9934,7 +9934,7 @@ with self; {
+       description = "FileHandle which supports multi-byte unget";
+       homepage = "https://github.com/coppit/filehandle-unget";
+       license = with lib.licenses; [ gpl2Only ];
+-      maintainers = with maintainers; [ romildo ];
++      maintainers = with lib.maintainers; [ romildo ];
+     };
+   };
+ 
+@@ -10161,7 +10161,7 @@ with self; {
+     meta = {
+       description = "Pid File Manipulation";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -10248,7 +10248,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/File::ShareDir::Dist";
+       description = "Locate per-dist shared files";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -10359,7 +10359,7 @@ with self; {
+     meta = {
+       description = "Perl extension for reading from continously updated files";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -10374,7 +10374,7 @@ with self; {
+       description = "Update file access and modification times, optionally creating files if needed";
+       homepage = "https://github.com/neilb/File-Touch";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -10432,7 +10432,7 @@ with self; {
+       description = "Cross-platform way to get system-wide & user private temporary directory";
+       homepage = "https://metacpan.org/release/File-Util-Tempdir";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -10651,7 +10651,7 @@ with self; {
+     meta = {
+       description = "Deferred subroutine syntax for futures";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -10668,7 +10668,7 @@ with self; {
+     meta = {
+       description = "Future-returning IO methods";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -10811,7 +10811,7 @@ with self; {
+     meta = {
+       description = "Interpolates script options from files into @ARGV or another array";
+       license = with lib.licenses; [ artistic1 ];
+-      maintainers = [ maintainers.pSub ];
++      maintainers = [ lib.maintainers.pSub ];
+     };
+   };
+ 
+@@ -10868,7 +10868,7 @@ with self; {
+     meta = {
+       description = "This is the Git.pm, plus the other files in the perl/Git directory, from github's git/git";
+       license = with lib.licenses; [ gpl2Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -10886,7 +10886,7 @@ with self; {
+     meta = {
+       description = "Create fixup commits for topic branches";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.DamienCassou ];
++      maintainers = [ lib.maintainers.DamienCassou ];
+       mainProgram = "git-autofixup";
+     };
+   };
+@@ -11224,7 +11224,7 @@ with self; {
+       description = "Search mailboxes for mail matching a regular expression";
+       homepage = "https://github.com/coppit/grepmail";
+       license = with lib.licenses; [ gpl2Only ];
+-      maintainers = with maintainers; [ romildo ];
++      maintainers = with lib.maintainers; [ romildo ];
+     };
+   };
+ 
+@@ -11255,7 +11255,7 @@ with self; {
+     meta = {
+       description = "Perl extension providing access to the GSSAPIv2 library";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -12494,7 +12494,7 @@ with self; {
+       description = "Cache HTTP::Tiny responses";
+       homepage = "https://metacpan.org/release/HTTP-Tiny-Cache";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -12570,7 +12570,7 @@ with self; {
+     meta = {
+       description = "Generate QR Code with Imager using libqrencode";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -12776,7 +12776,7 @@ with self; {
+     meta = {
+       description = "Use SSL/TLS with IO::Async";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -13269,7 +13269,7 @@ with self; {
+       description = "Common utilities for IRC-related tasks";
+       homepage = "https://metacpan.org/release/IRC-Utils";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -13520,7 +13520,7 @@ with self; {
+       description = "Validate data against a JSON schema";
+       homepage = "https://github.com/mojolicious/json-validator";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -13642,7 +13642,7 @@ with self; {
+       description = "Transforms TeX and LaTeX into XML/HTML/MathML";
+       homepage = "https://dlmf.nist.gov/LaTeXML/";
+       license = with lib.licenses; [ publicDomain ];
+-      maintainers = with maintainers; [ xworld21 ];
++      maintainers = with lib.maintainers; [ xworld21 ];
+       mainProgram = "latexmlc";
+     };
+   };
+@@ -14026,7 +14026,7 @@ with self; {
+       description = "Embed / expand oEmbed resources and other URL / links";
+       homepage = "https://github.com/jhthorsen/linkembedder";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -14042,7 +14042,7 @@ with self; {
+     meta = {
+       description = "Perl extension for reading and setting Access Control Lists for files by libacl linux library";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -14550,7 +14550,7 @@ with self; {
+       description = "Perl module to rotate logfiles";
+       homepage = "https://metacpan.org/dist/Logfile-Rotate";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -14565,7 +14565,7 @@ with self; {
+       description = "Lightweight, flexible logging framework";
+       homepage = "https://metacpan.org/release/Log-ger";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -15038,7 +15038,7 @@ with self; {
+       description = "Fast and simple mbox folder reader";
+       homepage = "https://github.com/coppit/mail-mbox-messageparser";
+       license = with lib.licenses; [ gpl2Only ];
+-      maintainers = with maintainers; [ romildo ];
++      maintainers = with lib.maintainers; [ romildo ];
+     };
+   };
+ 
+@@ -15145,7 +15145,7 @@ with self; {
+       description = "Simple platform independent mailer";
+       homepage = "https://github.com/neilb/Mail-Sendmail";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -15254,7 +15254,7 @@ with self; {
+       homepage = "https://github.com/Grinnz/Math-Calc-Parser";
+       broken = true;
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -15387,7 +15387,7 @@ with self; {
+       description = "Perl interface to the GMP integer functions";
+       homepage = "https://github.com/sisyphus/math-gmpz";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -15488,7 +15488,7 @@ with self; {
+       description = "Utilities related to prime numbers, including fast sieves and factoring";
+       homepage = "https://github.com/danaj/Math-Prime-Util";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -15506,7 +15506,7 @@ with self; {
+       description = "Utilities related to prime numbers, using GMP";
+       homepage = "https://github.com/danaj/Math-Prime-Util-GMP";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -15522,7 +15522,7 @@ with self; {
+     meta = {
+       description = "Generate a provable prime number, in pure Perl";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -15774,7 +15774,7 @@ with self; {
+     meta = {
+       description = "Meta-programming API";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -15813,7 +15813,7 @@ with self; {
+       description = "Comprehensive, DWIM-featured client to the MetaCPAN API";
+       homepage = "https://github.com/metacpan/metacpan-client";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -15912,7 +15912,7 @@ with self; {
+       description = "Deal with RFC 2047 encoded words (improved)";
+       homepage = "https://metacpan.org/pod/MIME::EncWords";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -15986,7 +15986,7 @@ with self; {
+       description = "High performance job queue for Perl";
+       homepage = "https://github.com/mojolicious/minion";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16003,7 +16003,7 @@ with self; {
+       homepage = "https://github.com/Difegue/Minion-Backend-Redis";
+       description = "Redis backend for Minion job queue";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -16020,7 +16020,7 @@ with self; {
+       description = "SQLite backend for Minion job queue";
+       homepage = "https://github.com/Grinnz/Minion-Backend-SQLite";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16037,7 +16037,7 @@ with self; {
+       description = "MySQL backend for the Minion job queue";
+       homepage = "https://github.com/preaction/Minion-Backend-mysql";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16127,7 +16127,7 @@ with self; {
+       description = "Parse cpmfile";
+       homepage = "https://github.com/skaji/cpmfile";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -16441,7 +16441,7 @@ with self; {
+       description = "Module::Install extension to include GitHub meta information in META.yml";
+       homepage = "https://github.com/bingos/module-install-githubmeta";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16458,7 +16458,7 @@ with self; {
+       description = "Module::Install extension to automatically convert POD to a README";
+       homepage = "https://github.com/bingos/module-install-readmefrompod";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16475,7 +16475,7 @@ with self; {
+       description = "Create README.mkdn from POD";
+       homepage = "https://search.cpan.org/dist/Module-Install-ReadmeMarkdownFromPod";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16490,7 +16490,7 @@ with self; {
+     meta = {
+       description = "Automatically sets repository URL from svn/svk/Git checkout";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16731,7 +16731,7 @@ with self; {
+       description = "Real-time web framework";
+       homepage = "https://mojolicious.org";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = with maintainers; [ marcusramberg sgo thoughtpolice ];
++      maintainers = with lib.maintainers; [ marcusramberg sgo thoughtpolice ];
+       mainProgram = "mojo";
+     };
+   };
+@@ -16748,7 +16748,7 @@ with self; {
+       description = "Compress and convert css, less, sass, javascript and coffeescript files";
+       homepage = "https://github.com/jhthorsen/mojolicious-plugin-assetpack";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -16763,7 +16763,7 @@ with self; {
+     meta = {
+       description = "Globally Recognized Avatars for Mojolicious";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -16794,7 +16794,7 @@ with self; {
+       description = "Mojolicious Plugin for send mail";
+       homepage = "https://github.com/sharifulin/Mojolicious-Plugin-Mail";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16810,7 +16810,7 @@ with self; {
+       description = "OpenAPI / Swagger plugin for Mojolicious";
+       homepage = "https://github.com/jhthorsen/mojolicious-plugin-openapi";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16826,7 +16826,7 @@ with self; {
+       description = "\"render_file\" helper for Mojolicious";
+       homepage = "https://github.com/koorchik/Mojolicious-Plugin-RenderFile";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -16842,7 +16842,7 @@ with self; {
+       description = "Mojolicious server status";
+       homepage = "https://mojolicious.org";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.thoughtpolice ];
++      maintainers = [ lib.maintainers.thoughtpolice ];
+     };
+   };
+ 
+@@ -16858,7 +16858,7 @@ with self; {
+       description = "Plugin for enabling a Mojolicious app to log to syslog";
+       homepage = "https://github.com/jhthorsen/mojolicious-plugin-syslog";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16875,7 +16875,7 @@ with self; {
+       homepage = "https://github.com/Grinnz/Mojolicious-Plugin-TemplateToolkit";
+       description = "Template Toolkit renderer plugin for Mojolicious";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -16891,7 +16891,7 @@ with self; {
+       description = "Render exceptions as text in command line user agents";
+       homepage = "https://github.com/marcusramberg/mojolicious-plugin-textexceptions";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16907,7 +16907,7 @@ with self; {
+       description = "Mojolicious <3 Webpack";
+       homepage = "https://github.com/jhthorsen/mojolicious-plugin-webpack";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16923,7 +16923,7 @@ with self; {
+       description = "Redis driver based on Mojo::IOLoop";
+       homepage = "https://github.com/jhthorsen/mojo-redis";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16939,7 +16939,7 @@ with self; {
+     meta = {
+       description = "SAML2 toolkit using the Mojo toolkit";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16956,7 +16956,7 @@ with self; {
+       description = "Tiny Mojolicious wrapper for SQLite";
+       homepage = "https://github.com/Grinnz/Mojo-SQLite";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16973,7 +16973,7 @@ with self; {
+       description = "Mojolicious and Async MySQL/MariaDB";
+       homepage = "https://github.com/jhthorsen/mojo-mysql";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -16990,7 +16990,7 @@ with self; {
+       description = "(DISCOURAGED) Promises/A+ and flow-control helpers";
+       homepage = "https://github.com/jberger/Mojo-IOLoop-Delay";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -17011,7 +17011,7 @@ with self; {
+       description = "(DEPRECATED) run blocking functions asynchronously by forking";
+       homepage = "https://github.com/jberger/Mojo-IOLoop-ForkCall";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -17028,7 +17028,7 @@ with self; {
+       description = "JSON Web Token the Mojo way";
+       homepage = "https://github.com/jberger/Mojo-JWT";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -17045,7 +17045,7 @@ with self; {
+       description = "Mojolicious ♥ PostgreSQL";
+       homepage = "https://mojolicious.org";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -17063,7 +17063,7 @@ with self; {
+       description = "Caching, Non-blocking I/O HTTP, Local file and WebSocket user agent";
+       homepage = "https://github.com/nicomen/mojo-useragent-cached";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -17457,7 +17457,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/Test::Archive::Libarchive";
+       description = "Testing tools for Archive::Libarchive";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -18285,11 +18285,11 @@ with self; {
+       hash = "sha256-hVnitkzZjZmrxmbt8qTIckyVNGEmFq8R9OsLvQ1CLaw=";
+     };
+     checkInputs = [ TestPod TestPodCoverage ];
+-    meta = with lib; {
++    meta = {
+       description = "Perl bindings to the msgpack C library";
+       homepage = "https://github.com/jacquesg/p5-MsgPack-Raw";
+-      license = with licenses; [ gpl1Plus /* or */ artistic1 ];
+-      maintainers = with maintainers; [ figsoda ];
++      license = with lib.licenses; [ gpl1Plus /* or */ artistic1 ];
++      maintainers = with lib.maintainers; [ figsoda ];
+     };
+   };
+ 
+@@ -18355,7 +18355,7 @@ with self; {
+       description = "Generates a database upgrade instruction set";
+       homepage = "https://github.com/estrabd/mysqldiff";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+       mainProgram = "mysqldiff";
+     };
+   };
+@@ -18414,11 +18414,11 @@ with self; {
+     ];
+     # TODO: fix tests
+     doCheck = false;
+-    meta = with lib; {
++    meta = {
+       description = "Perl bindings for Neovim";
+       homepage = "https://github.com/jacquesg/p5-Neovim-Ext";
+-      license = with licenses; [ gpl1Plus /* or */ artistic1 ];
+-      maintainers = with maintainers; [ figsoda ];
++      license = with lib.licenses; [ gpl1Plus /* or */ artistic1 ];
++      maintainers = with lib.maintainers; [ figsoda ];
+     };
+   };
+ 
+@@ -18432,7 +18432,7 @@ with self; {
+     meta = {
+       description = "Non-blocking system DNS resolver";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -18571,7 +18571,7 @@ with self; {
+     meta = {
+       description = "Use HTTP with IO::Async";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -18587,7 +18587,7 @@ with self; {
+     meta = {
+       description = "Serve HTTP with IO::Async";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.anoa ];
++      maintainers = [ lib.maintainers.anoa ];
+     };
+   };
+ 
+@@ -18624,7 +18624,7 @@ with self; {
+     meta = {
+       description = "Use WebSockets with IO::Async";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -18654,7 +18654,7 @@ with self; {
+     meta = {
+       description = "Manipulate IPv4/IPv6 netblocks in CIDR notation";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.bjornfor ];
++      maintainers = [ lib.maintainers.bjornfor ];
+     };
+   };
+ 
+@@ -18668,7 +18668,7 @@ with self; {
+     meta = {
+       description = "Perl extension for merging IPv4 or IPv6 CIDR addresses";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -18936,7 +18936,7 @@ with self; {
+       description = "Perl extension for manipulating IPv4/IPv6 addresses";
+       homepage = "https://metacpan.org/pod/Net::IP::Lite";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -19605,7 +19605,7 @@ with self; {
+     meta = {
+       description = "NTLM authentication module";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.pSub ];
++      maintainers = [ lib.maintainers.pSub ];
+     };
+   };
+ 
+@@ -19663,7 +19663,7 @@ with self; {
+     meta = {
+       description = "Simple syntax for lexical field-based objects";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -19735,7 +19735,7 @@ with self; {
+       description = "Client for talking to an Open API powered server";
+       homepage = "https://github.com/jhthorsen/openapi-client";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -19779,7 +19779,7 @@ with self; {
+     meta = {
+       description = "Perl Open OpenDocument Connector";
+       license = with lib.licenses; [ lgpl21Only ];
+-      maintainers = [ maintainers.wentasah ];
++      maintainers = [ lib.maintainers.wentasah ];
+     };
+   };
+ 
+@@ -19853,7 +19853,7 @@ with self; {
+       description = "Perl extension for Apache ZooKeeper";
+       homepage = "https://github.com/mark-5/p5-net-zookeeper";
+       license = with lib.licenses; [ asl20 ];
+-      maintainers = teams.deshaw.members ++ [ maintainers.ztzg ];
++      maintainers = lib.teams.deshaw.members ++ [ maintainers.ztzg ];
+     };
+   };
+ 
+@@ -19975,7 +19975,7 @@ with self; {
+       description = "Execute loops using parallel forked subprocesses";
+       homepage = "https://github.com/pmorch/perl-Parallel-Loops";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -19991,7 +19991,7 @@ with self; {
+       description = "Parallel processing using pipe(2) for communication and synchronization";
+       homepage = "https://github.com/skaji/Parallel-Pipes";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -20087,7 +20087,7 @@ with self; {
+     meta = {
+       description = "General function library for safer, more secure programming";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -20141,9 +20141,9 @@ with self; {
+       url = "mirror://cpan/authors/id/J/JM/JMACFARLA/Parse-Win32Registry-1.1.tar.gz";
+       hash = "sha256-wWOyAr5q17WPSEZJT/crjJqXloPKmU5DgOmsZWTcBbo=";
+     };
+-    meta = with lib; {
++    meta = {
+       description = "Module for parsing Windows Registry files";
+-      license = with licenses; [ artistic1 gpl1Only ];
++      license = with lib.licenses; [ artistic1 gpl1Only ];
+     };
+   };
+ 
+@@ -20200,7 +20200,7 @@ with self; {
+       description = "Parser for the IRC protocol";
+       homepage = "https://github.com/bingos/parse-irc";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -20230,7 +20230,7 @@ with self; {
+     meta = {
+       description = "Parser/Generator of human-readable conf files";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -20399,7 +20399,7 @@ with self; {
+       description = "Minimalist PBKDF2 (RFC 2898) with HMAC-SHA1 or HMAC-SHA2";
+       homepage = "https://github.com/dagolden/PBKDF2-Tiny";
+       license = with lib.licenses; [ asl20 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -20757,7 +20757,7 @@ with self; {
+       description = "LDAP client library";
+       homepage = "https://ldap.perl.org";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -20824,7 +20824,7 @@ with self; {
+       description = "Pure-Perl Core-Only replacement for pkg-config";
+       homepage = "https://metacpan.org/pod/PkgConfig";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+       mainProgram = "ppkg-config";
+     };
+   };
+@@ -21048,7 +21048,7 @@ with self; {
+       description = "Perl Language Server";
+       homepage = "https://github.com/FractalBoy/perl-language-server";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.artturin ];
++      maintainers = [ lib.maintainers.artturin ];
+       mainProgram = "pls";
+     };
+   };
+@@ -21102,7 +21102,7 @@ with self; {
+       description = "Portable, event-loop agnostic eventy networking and multitasking";
+       homepage = "http://poe.perl.org";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+     };
+   };
+ 
+@@ -21117,7 +21117,7 @@ with self; {
+       description = "Reusable tests for POE::Loop authors";
+       homepage = "https://search.cpan.org/dist/POE-Test-Loops";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = teams.deshaw.members;
++      maintainers = lib.teams.deshaw.members;
+       mainProgram = "poe-gen-tests";
+     };
+   };
+@@ -21211,7 +21211,7 @@ with self; {
+     meta = {
+       description = "Pattern-based Perl Recognizer";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.artturin ];
++      maintainers = [ lib.maintainers.artturin ];
+     };
+   };
+ 
+@@ -21381,7 +21381,7 @@ with self; {
+       description = "Redis protocol parser/encoder with asynchronous capabilities";
+       homepage = "https://github.com/und3f/protocol-redis";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -21397,7 +21397,7 @@ with self; {
+       description = "Optimized pure-perl Redis protocol parser/encoder";
+       homepage = "https://github.com/Grinnz/Protocol-Redis-Faster";
+       license = with lib.licenses; [ artistic2 ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -22123,7 +22123,7 @@ with self; {
+       description = "Date and time regexps";
+       homepage = "https://github.com/manwar/Regexp-Common-time";
+       license = with lib.licenses; [ artistic2 mit bsd3 ];
+-      maintainers = [ maintainers.artturin ];
++      maintainers = [ lib.maintainers.artturin ];
+     };
+   };
+ 
+@@ -22548,7 +22548,7 @@ with self; {
+       description = "Fast, compact, powerful binary deserialization";
+       homepage = "https://github.com/Sereal/Sereal";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.thoughtpolice ];
++      maintainers = [ lib.maintainers.thoughtpolice ];
+     };
+   };
+ 
+@@ -22564,7 +22564,7 @@ with self; {
+       description = "Fast, compact, powerful binary serialization";
+       homepage = "https://github.com/Sereal/Sereal";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.thoughtpolice ];
++      maintainers = [ lib.maintainers.thoughtpolice ];
+     };
+   };
+ 
+@@ -22580,7 +22580,7 @@ with self; {
+     meta = {
+       description = "Fast, compact, powerful binary (de-)serialization";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.thoughtpolice ];
++      maintainers = [ lib.maintainers.thoughtpolice ];
+     };
+   };
+ 
+@@ -22633,7 +22633,7 @@ with self; {
+       description = "Secure, efficient, simple random session token generation";
+       homepage = "https://github.com/hoytech/Session-Token";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -22701,7 +22701,7 @@ with self; {
+       description = "Comments that do more than just sit there";
+       homepage = "https://github.com/neilb/Smart-Comments";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -23351,7 +23351,7 @@ with self; {
+       description = "Simple diff to String";
+       homepage = "https://github.com/yappo/p5-String-Diff";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -23904,7 +23904,7 @@ with self; {
+     meta = {
+       description = "Read Perl's symbol table programmatically";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -23978,7 +23978,7 @@ with self; {
+     meta = {
+       description = "Try/catch/finally syntax for perl";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -23991,7 +23991,7 @@ with self; {
+     };
+     meta = {
+       description = "Use mmap to map in a file as a Perl variable";
+-      maintainers = with maintainers; [ peterhoeg ];
++      maintainers = with lib.maintainers; [ peterhoeg ];
+       license = with lib.licenses; [ gpl2Plus ];
+     };
+   };
+@@ -24006,7 +24006,7 @@ with self; {
+     meta = {
+       description = "Memory information";
+       license = with lib.licenses; [ gpl2Plus ];
+-      maintainers = [ maintainers.pSub ];
++      maintainers = [ lib.maintainers.pSub ];
+     };
+   };
+ 
+@@ -24048,7 +24048,7 @@ with self; {
+     meta = {
+       description = "Set CPU affinity for processes";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -24786,7 +24786,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/Test2::Tools::FFI";
+       description = "Tools for testing FFI";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -24803,7 +24803,7 @@ with self; {
+       homepage = "https://metacpan.org/pod/Test2::Tools::MemoryCycle";
+       description = "Check for memory leaks and circular memory references";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ tomasajt ];
++      maintainers = with lib.maintainers; [ tomasajt ];
+     };
+   };
+ 
+@@ -25723,7 +25723,7 @@ with self; {
+       description = "Mysqld runner for tests";
+       homepage = "https://github.com/kazuho/p5-test-mysqld";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -26690,7 +26690,7 @@ with self; {
+       description = "Various subroutines to format text";
+       homepage = "https://github.com/shlomif/perl-Module-Format";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ bcdarwin ];
++      maintainers = with lib.maintainers; [ bcdarwin ];
+     };
+   };
+ 
+@@ -26705,7 +26705,7 @@ with self; {
+     meta = {
+       description = "Generate a colorful HTML diff of strings/files";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -26788,7 +26788,7 @@ with self; {
+       description = "Test environment setup for development with IDE";
+       homepage = "https://github.com/wchristian/Test-InDistDir";
+       license = with lib.licenses; [ wtfpl ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -26843,7 +26843,7 @@ with self; {
+     meta = {
+       description = "Generate random Latin looking text";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+       mainProgram = "lorem";
+     };
+   };
+@@ -27278,7 +27278,7 @@ with self; {
+     meta = {
+       description = "Extract collocations and Ngrams from text";
+       license = with lib.licenses; [ gpl2Plus ];
+-      maintainers = [ maintainers.bzizou ];
++      maintainers = [ lib.maintainers.bzizou ];
+     };
+   };
+ 
+@@ -27425,7 +27425,7 @@ with self; {
+     meta = {
+       description = "Hashes (and objects based on hashes) with encrypting fields";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -27671,7 +27671,7 @@ with self; {
+     meta = {
+       description = "Perl module to deal with time periods";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.winpat ];
++      maintainers = [ lib.maintainers.winpat ];
+     };
+   };
+ 
+@@ -27686,7 +27686,7 @@ with self; {
+       description = "Object Oriented time objects";
+       homepage = "https://metacpan.org/release/Time-Piece";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -27975,7 +27975,7 @@ with self; {
+     meta = {
+       description = "Preparation of Internationalized Strings (RFC 3454)";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -27991,7 +27991,7 @@ with self; {
+       description = "Encoding and decoding of UTF-8 encoding form";
+       homepage = "https://github.com/chansen/p5-unicode-utf8";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = with maintainers; [ sgo ];
++      maintainers = with lib.maintainers; [ sgo ];
+     };
+   };
+ 
+@@ -28273,7 +28273,7 @@ with self; {
+     meta = {
+       description = "File manager USING vim itself";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.chreekat ];
++      maintainers = [ lib.maintainers.chreekat ];
+       mainProgram = "vidir";
+     };
+   };
+@@ -28615,7 +28615,7 @@ with self; {
+     meta = {
+       description = "Perl extension for inclusive (1.0 and 1.1) and exclusive canonicalization of XML using libxml2";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.sgo ];
++      maintainers = [ lib.maintainers.sgo ];
+     };
+   };
+ 
+@@ -29170,7 +29170,7 @@ with self; {
+     meta = {
+       description = "XS functions to assist in parsing keyword syntax";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 
+@@ -29187,7 +29187,7 @@ with self; {
+     meta = {
+       description = "XS functions to assist in parsing sub-like syntax";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+-      maintainers = [ maintainers.zakame ];
++      maintainers = [ lib.maintainers.zakame ];
+     };
+   };
+ 

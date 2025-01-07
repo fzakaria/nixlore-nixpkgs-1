@@ -1,15 +1,27 @@
-From: "zze0s" <zze0s@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] autobrr: init at 1.57.0
-Date: Tue, 07 Jan 2025 09:12:34 +0000
-Message-ID: <287593.c2574763986@nixpkgs.nixlore.dev>
-In-Reply-To: <287593@nixpkgs.nixlore.dev>
-References: <287593@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 09:38:43 +0000
+Message-ID: <287593.rc1905172454@nixpkgs.nixlore.dev>
+In-Reply-To: <287593.rc1904002468@nixpkgs.nixlore.dev>
+References: <287593@nixpkgs.nixlore.dev> <287593.rc1904002468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#issuecomment-2574763986
-X-GitHub-Login: zze0s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#discussion_r1905172454
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yesterday we released [v1.57.0](https://github.com/autobrr/autobrr/releases/tag/v1.57.0) No changes to the build etc.
+> diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +  '';
+> +
+> +  ldflags = [
+> +    "-X main.version=${version}"
+> +    "-X main.commit=${src.tag}"
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script {
+
+`autobrrctl version` checks for the most recent version and prints it after the current version. So I think `versionCheckHook` would always succeed, even if the actual version is incorrect.

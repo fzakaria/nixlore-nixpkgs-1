@@ -1,40 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xterm: 396 -> 397
-Date: Tue, 07 Jan 2025 06:35:10 +0000
-Message-ID: <371701.patch.914846dbe98f@nixpkgs.nixlore.dev>
-In-Reply-To: <371701@nixpkgs.nixlore.dev>
-References: <371701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openscad-unstable: 2024-12-21 -> 2025-01-05
+Date: Tue, 07 Jan 2025 06:38:43 +0000
+Message-ID: <371702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371701/commits/914846dbe98f001a2aac86f9534041e9668b44fe
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371702
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://invisible-island.net/xterm/xterm.log.html#xterm_397
----
- pkgs/by-name/xt/xterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to head.
 
-diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index c467b38928ea..b3ceeac4b34b 100644
---- a/pkgs/by-name/xt/xterm/package.nix
-+++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xterm";
--  version = "396";
-+  version = "397";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
-     ];
--    hash = "sha256-Q/lLbQ7stCGamfRjUudG8qtVWOQNki1BGs/5bMd4pqU=";
-+    hash = "sha256-Lpt0K5y6ROzsWAdOUTI39s1tWSPxc3yzak5WJfSuhmI=";
-   };
- 
-   patches = [ ./sixel-256.support.patch ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371702
+base-commit: 66ca9869c7588aaf8077e454674877c382b91451

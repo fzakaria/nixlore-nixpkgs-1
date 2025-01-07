@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pypy{27,310}: 7.3.12 -> 7.3.17
-Date: Tue, 07 Jan 2025 12:38:56 +0000
-Message-ID: <370527.rc1905395419@nixpkgs.nixlore.dev>
-In-Reply-To: <370527.patch.a104720c3e73@nixpkgs.nixlore.dev>
-References: <370527@nixpkgs.nixlore.dev> <370527.patch.a104720c3e73@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 12:58:21 +0000
+Message-ID: <370527.rc1905420339@nixpkgs.nixlore.dev>
+In-Reply-To: <370527.rc1905395419@nixpkgs.nixlore.dev>
+References: <370527@nixpkgs.nixlore.dev> <370527.rc1905395419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370527#discussion_r1905395419
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370527#discussion_r1905420339
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  pypy39_prebuilt = callPackage ./pypy/prebuilt.nix {
 > +  pypy39_prebuilt = throw "pypy 3.9 has been removed, use pypy 3.10 instead"; # Added 2025-01-03
 
-This seems to have broken the documentation CI workflow?
-
-E.g. https://github.com/NixOS/nixpkgs/actions/runs/12651514173/job/35252259343?pr=371770
+Fix: #371791

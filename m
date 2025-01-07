@@ -1,112 +1,50 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appium-inspector: init at 2024.12.1
-Date: Tue, 07 Jan 2025 12:07:00 +0000
-Message-ID: <371765.patch.98fdeec1614a@nixpkgs.nixlore.dev>
-In-Reply-To: <371765@nixpkgs.nixlore.dev>
-References: <371765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oxefmsynth: fix possible vst2sdk license violation
+Date: Tue, 07 Jan 2025 12:07:02 +0000
+Message-ID: <371766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371765/commits/98fdeec1614acab1c15cd878300e6bd61c9c4af5
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371766
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/appium-inspector/package.nix | 87 ++++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100644 pkgs/by-name/ap/appium-inspector/package.nix
+Please see: https://github.com/NixOS/nixpkgs/issues/145607. VST2 SDK is not open source and can not be redistributed under a GPL license.
 
-diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
-new file mode 100644
-index 000000000000..ac17e91e8eb6
---- /dev/null
-+++ b/pkgs/by-name/ap/appium-inspector/package.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  copyDesktopItems,
-+  electron_33,
-+  fetchFromGitHub,
-+  makeDesktopItem,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+
-+let
-+  electron = electron_33;
-+  version = "2024.12.1";
-+in
-+
-+buildNpmPackage {
-+  pname = "appium-inspector";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "appium";
-+    repo = "appium-inspector";
-+    tag = "v${version}";
-+    hash = "sha256-O2rBODsZuW6M3dM1zL2TVTPxnTPaReD+yOyBLywnxIU=";
-+  };
-+
-+  npmDepsHash = "sha256-RhRa0VgEfVv9kW+EY7yhmm6k/waYAVcvom55xUbfhDs=";
-+  npmFlags = [ "--ignore-scripts" ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    npm run build:electron
-+    npm exec electron-builder -- \
-+      --dir \
-+      -c.electronDist=${electron.dist} \
-+      -c.electronVersion=${electron.version}
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/share/appium-inspector"
-+    cp -r release/*-unpacked/resources "$out/share/appium-inspector/"
-+
-+    makeWrapper '${electron}/bin/electron' "$out/bin/appium-inspector" \
-+      --add-flags "$out/share/appium-inspector/resources/app.asar" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --set NODE_ENV production
-+
-+    install -m 444 -D 'app/common/renderer/assets/images/icon.png' \
-+      $out/share/icons/hicolor/512x512/apps/appium-inspector.png
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "appium-inspector";
-+      exec = "appium-inspector";
-+      desktopName = "Appium Inspector";
-+      comment = "A GUI inspector for mobile apps and more, powered by a (separately installed) Appium server";
-+      categories = [ "Development" ];
-+      icon = "appium-inspector";
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "GUI inspector for the appium UI automation tool";
-+    homepage = "https://appium.github.io/appium-inspector";
-+    changelog = "https://github.com/appium/appium-inspector/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    mainProgram = "appium-inspector";
-+    maintainers = with lib.maintainers; [ marie ];
-+    inherit (electron.meta) platforms;
-+  };
-+}
+This updates the license so it is indicated as an `unfree` package.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+cc: maintainer @hirenashah for review.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371766
+base-commit: dfc2a331f2acbcecae02739a68b9a33e61a03a9b

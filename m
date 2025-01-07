@@ -1,27 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
-Date: Tue, 07 Jan 2025 19:01:39 +0000
-Message-ID: <371449.rc1905918482@nixpkgs.nixlore.dev>
-In-Reply-To: <371449.patch.81af87439337@nixpkgs.nixlore.dev>
-References: <371449@nixpkgs.nixlore.dev> <371449.patch.81af87439337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluelog: init at 1.1.2
+Date: Tue, 07 Jan 2025 19:01:48 +0000
+Message-ID: <371343.rc1905918643@nixpkgs.nixlore.dev>
+In-Reply-To: <371343.rc1905624142@nixpkgs.nixlore.dev>
+References: <371343@nixpkgs.nixlore.dev> <371343.rc1905624142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1905918482
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371343#discussion_r1905918643
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/bl/bluelog/package.nix b/pkgs/by-name/bl/bluelog/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +    pandas
-> +    matplotlib
-> +    requests
-> +    cvxopt
-> +    biosppy
-> +  ];
+> +  checkPhase = ''
+> +    $out/bin/bluelog -h > /dev/null
+> +  '';
 > +
-> +  # Skipped tests cause they get stuck after the fifth one
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp bluelog $out/bin/bluelog
+> +  '';
 
-In this case explicitly set `doCheck = false` followed by your comment
+It is trying to move the files to `/usr/share` obviously, it can't. How do I force it to move to $out instead?

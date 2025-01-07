@@ -1,15 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: fix pypy39 removal
-Date: Tue, 07 Jan 2025 20:55:18 +0000
-Message-ID: <371901.c2576203233@nixpkgs.nixlore.dev>
-In-Reply-To: <371901@nixpkgs.nixlore.dev>
-References: <371901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glog: disable broken test
+Date: Tue, 07 Jan 2025 20:57:00 +0000
+Message-ID: <371915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371901#issuecomment-2576203233
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371915
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the «aliases» it does want are actually declared in the `all-packages.nix`, and the aliases in `aliases.nix` are end-user-only aliases. So yes, the name is misleading.
+Full log: https://paste.fliegendewurst.eu/YLB4qa
+
+ref. #205031
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371915
+base-commit: 6269d0714b06991b0c2e5437574c8cc28d218484

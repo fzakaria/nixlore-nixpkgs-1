@@ -1,127 +1,47 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "damhiya" <damhiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namecoind: 25.0 -> 28.0
-Date: Tue, 07 Jan 2025 04:59:05 +0000
-Message-ID: <371683.patch.d74aaeba32ca@nixpkgs.nixlore.dev>
-In-Reply-To: <371683@nixpkgs.nixlore.dev>
-References: <371683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.paco: 4.2.0 -> 4.2.2
+Date: Tue, 07 Jan 2025 05:03:16 +0000
+Message-ID: <371684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371683/commits/d74aaeba32ca61a783f234b05de73168ccd77ad2
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371684
+X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namecoind/package.nix | 77 ++++++++++++++++-----------
- 1 file changed, 47 insertions(+), 30 deletions(-)
+I added version `4.2.1` and `4.2.2` of `coqPackages.paco`, and tested build of both version with coq 8.13 and 8.20.
 
-diff --git a/pkgs/by-name/na/namecoind/package.nix b/pkgs/by-name/na/namecoind/package.nix
-index ce27b8fadde6..f6bbad0dfb49 100644
---- a/pkgs/by-name/na/namecoind/package.nix
-+++ b/pkgs/by-name/na/namecoind/package.nix
-@@ -2,57 +2,74 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
--  openssl,
-+  python3,
-   boost,
-   libevent,
-   autoreconfHook,
-   db4,
-   miniupnpc,
--  eject,
-+  sqlite,
-   pkg-config,
-+  util-linux,
-   hexdump,
-+  zeromq,
-+  zlib,
-+  darwin,
-+  withWallet ? true,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "namecoind";
--  version = "25.0";
-+  version = "28.0";
- 
-   src = fetchFromGitHub {
-     owner = "namecoin";
-     repo = "namecoin-core";
--    rev = "nc${version}";
--    sha256 = "sha256-2KMK5Vb8osuaKbzI1aaPSYg+te+v9CEcGUkrVI6Fk54=";
-+    tag = "nc${version}";
-+    hash = "sha256-r6rVgPrKz7nZ07oXw7KmVhGF4jVn6L+R9YHded+3E9k=";
-   };
- 
--  patches = [
--    # upnp: add compatibility for miniupnpc 2.2.8
--    (fetchpatch2 {
--      url = "https://github.com/namecoin/namecoin-core/commit/8acdf66540834b9f9cf28f16d389e8b6a48516d5.patch?full_index=1";
--      hash = "sha256-oDvHUvwAEp0LJCf6QBESn38Bu359TcPpLhvuLX3sm6M=";
--    })
--  ];
-+  nativeBuildInputs =
-+    [
-+      autoreconfHook
-+      pkg-config
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linux ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ hexdump ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+      darwin.autoSignDarwinBinariesHook
-+    ];
- 
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    hexdump
--  ];
--
--  buildInputs = [
--    openssl
--    boost
--    libevent
--    db4
--    miniupnpc
--    eject
--  ];
-+  buildInputs =
-+    [
-+      boost
-+      libevent
-+      db4
-+      miniupnpc
-+      zeromq
-+      zlib
-+    ]
-+    ++ lib.optionals withWallet [ sqlite ]
-+    # building with db48 (for legacy descriptor wallet support) is broken on Darwin
-+    ++ lib.optionals (withWallet && !stdenv.hostPlatform.isDarwin) [ db4 ];
- 
-   enableParallelBuilding = true;
- 
--  configureFlags = [
--    "--with-boost-libdir=${boost.out}/lib"
--  ];
-+  configureFlags =
-+    [
-+      "--with-boost-libdir=${boost.out}/lib"
-+      "--disable-bench"
-+      "--disable-gui-tests"
-+    ]
-+    ++ lib.optionals (!withWallet) [
-+      "--disable-wallet"
-+    ];
-+
-+  nativeCheckInputs = [ python3 ];
-+
-+  doCheck = true;
-+
-+  checkFlags = [ "LC_ALL=en_US.UTF-8" ];
- 
-   meta = with lib; {
-     description = "Decentralized open source information registration and transfer system based on the Bitcoin cryptocurrency";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371684
+base-commit: 66ca9869c7588aaf8077e454674877c382b91451

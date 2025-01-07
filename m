@@ -1,60 +1,45 @@
-From: "Stephen Huan" <stephen.huan@cgdct.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inori: init at 0.2.2
-Date: Tue, 07 Jan 2025 11:44:07 +0000
-Message-ID: <371762.patch.4882bd152bbc@nixpkgs.nixlore.dev>
-In-Reply-To: <371762@nixpkgs.nixlore.dev>
-References: <371762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.frelatage: relax numpy
+Date: Tue, 07 Jan 2025 11:49:18 +0000
+Message-ID: <371763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371762/commits/4882bd152bbcc79a4f42e4f2197ac77dd40e610a
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371763
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inori/package.nix | 35 +++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/in/inori/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/in/inori/package.nix b/pkgs/by-name/in/inori/package.nix
-new file mode 100644
-index 000000000000..b7d7d87bf482
---- /dev/null
-+++ b/pkgs/by-name/in/inori/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "inori";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "eshrh";
-+    repo = "inori";
-+    tag = "v${version}";
-+    hash = "sha256-yd1kIlPepVbeTEFzjxTDWEh8o4m6dh/ya9GitqYHHT8=";
-+  };
-+
-+  cargoHash = "sha256-mmzJXIl0wfcyEaYc2wZfA22ZEbTQXG5LVqxEQ4+x76M=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Client for the Music Player Daemon (MPD)";
-+    homepage = "https://github.com/eshrh/inori";
-+    changelog = "https://github.com/eshrh/inori/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-+    mainProgram = "inori";
-+    maintainers = with lib.maintainers; [
-+      stephen-huan
-+      esrh
-+    ];
-+  };
-+}
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371763
+base-commit: ceae23d25057860650bb0de917e97c582655b242

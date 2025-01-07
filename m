@@ -1,49 +1,102 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-option: drop dependency on git
-Date: Tue, 07 Jan 2025 15:33:30 +0000
-Message-ID: <371835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-option: drop dependency on git
+Date: Tue, 07 Jan 2025 15:33:31 +0000
+Message-ID: <371835.patch.cb4072b1842e@nixpkgs.nixlore.dev>
+In-Reply-To: <371835@nixpkgs.nixlore.dev>
+References: <371835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371835/commits/cb4072b1842eb797dca6cf9746160b9453a5b9f0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Just realized that `git` would be an issue for the perlless profile.
-
-Related to https://github.com/NixOS/nixpkgs/pull/369151
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nixos-option/nixos-option.sh | 39 +++++++++++++++++---
+ pkgs/by-name/ni/nixos-option/package.nix     |  2 -
+ 2 files changed, 33 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371835
-base-commit: adfaabe4927dcf7981f9cc91430ae35145d5d5e6
+diff --git a/pkgs/by-name/ni/nixos-option/nixos-option.sh b/pkgs/by-name/ni/nixos-option/nixos-option.sh
+index 81dbc523f4b7..5690783c5657 100644
+--- a/pkgs/by-name/ni/nixos-option/nixos-option.sh
++++ b/pkgs/by-name/ni/nixos-option/nixos-option.sh
+@@ -8,6 +8,34 @@ positional_args=()
+ nix_args=(--arg nixos "import <nixpkgs/nixos> { }")
+ flake=""
+ 
++
++discover_git() {
++  if [[ $# -ne 1 ]]; then
++    echo "$0 directory"
++    return 1
++  fi
++  local previous=
++  local current=$1
++
++  while [[ -d "$current" && "$current" != "$previous" ]]; do
++    # .git can be a file for worktrees otherwise it's a directory
++    if [[ -d "$current/.git" ]]; then
++      echo "$current"
++      return
++    elif [[ -f "$current/.git" ]]; then
++      # resolve worktree
++      dotgit=$(<"$current/.git")
++      if [[ ${dotgit[0]} =~ gitdir:\ (.*) ]]; then
++        echo "${BASH_REMATCH[1]}"
++        return
++      fi
++    else
++      previous=$current
++      current=$(dirname "$current")
++    fi
++  done
++}
++
+ while [[ $# -gt 0 ]]; do
+   case "$1" in
+     --help)
+@@ -66,18 +94,17 @@ if [[ -z "$flake" ]] && [[ -e /etc/nixos/flake.nix ]] && [[ "$no_flake" == "fals
+ fi
+ 
+ if [[ -n "$flake" ]]; then
+-  echo >&2 "[WARN] Flake support in nixos-option is experimental and has known issues."
+-
+   if [[ $flake =~ ^(.*)\#([^\#\"]*)$ ]]; then
+     flake="${BASH_REMATCH[1]}"
+     flakeAttr="${BASH_REMATCH[2]}"
+   fi
+   # Unlike nix cli, builtins.getFlake infer path:// when a path is given
+   # See https://github.com/NixOS/nix/issues/5836
+-  # Using `git rev-parse --show-toplevel` since we can't assume the flake dir
+-  # itself is a git repo, because the flake could be in a sub directory
+-  if [[ -d "$flake" ]] && git -C "$flake" rev-parse --show-toplevel &>/dev/null; then
+-    flake="git+file://$(realpath "$flake")"
++  if [[ -d "$flake" ]]; then
++      repo=$(discover_git "$(realpath "$flake")")
++    if [[ -n "$repo" ]]; then
++      flake="git+file://$repo"
++    fi
+   fi
+   if [[ -z "${flakeAttr:-}" ]]; then
+     hostname=$(< /proc/sys/kernel/hostname)
+diff --git a/pkgs/by-name/ni/nixos-option/package.nix b/pkgs/by-name/ni/nixos-option/package.nix
+index ce9f924766d7..10f1f51833ac 100644
+--- a/pkgs/by-name/ni/nixos-option/package.nix
++++ b/pkgs/by-name/ni/nixos-option/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   coreutils,
+-  git,
+   installShellFiles,
+   jq,
+   makeWrapper,
+@@ -57,7 +56,6 @@ stdenvNoCC.mkDerivation {
+       --prefix PATH : ${
+         lib.makeBinPath [
+           coreutils
+-          git
+           jq
+           man-db
+           nix

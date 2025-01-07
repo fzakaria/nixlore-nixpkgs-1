@@ -1,15 +1,61 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us on nix-os unstable won't launch and maxes out system memory usage
-Date: Tue, 07 Jan 2025 18:30:19 +0000
-Message-ID: <371488.c2575970402@nixpkgs.nixlore.dev>
-In-Reply-To: <371488@nixpkgs.nixlore.dev>
-References: <371488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgx_ulid: init at 0.2.0
+Date: Tue, 07 Jan 2025 18:32:57 +0000
+Message-ID: <371463.c2575974643@nixpkgs.nixlore.dev>
+In-Reply-To: <371463@nixpkgs.nixlore.dev>
+References: <371463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371488#issuecomment-2575970402
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371463#issuecomment-2575974643
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is a NixOS specific issue. I also repro it and worked around it in my config with the following override: https://github.com/philiptaron/flock.nix/commit/3efc4cb8d3d79ff2ee084ec3d05d600f8c5eb82f
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371463`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- postgresql13JitPackages.pgx_ulid
+- postgresql13Packages.pgx_ulid
+
+  :white_check_mark: 8 packages built:
+
+- postgresql14JitPackages.pgx_ulid
+- postgresql14Packages.pgx_ulid
+- postgresql15JitPackages.pgx_ulid
+- postgresql15Packages.pgx_ulid
+- postgresql16JitPackages.pgx_ulid
+- postgresql16Packages.pgx_ulid
+- postgresqlJitPackages.pgx_ulid (postgresql17JitPackages.pgx_ulid)
+- postgresqlPackages.pgx_ulid (postgresql17Packages.pgx_ulid)
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- postgresql13JitPackages.pgx_ulid
+- postgresql13Packages.pgx_ulid
+
+  :x: 8 packages failed to build:
+
+- postgresql14JitPackages.pgx_ulid
+- postgresql14Packages.pgx_ulid
+- postgresql15JitPackages.pgx_ulid
+- postgresql15Packages.pgx_ulid
+- postgresql16JitPackages.pgx_ulid
+- postgresql16Packages.pgx_ulid
+- postgresqlJitPackages.pgx_ulid (postgresql17JitPackages.pgx_ulid)
+- postgresqlPackages.pgx_ulid (postgresql17Packages.pgx_ulid)
+
+---
+
+Now we only need to figure out darwin.

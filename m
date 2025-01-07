@@ -1,30 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wxSVG: move to pkgs/by-name, use new apple sdk pattern
-Date: Tue, 07 Jan 2025 16:00:36 +0000
-Message-ID: <370933.c2575655378@nixpkgs.nixlore.dev>
-In-Reply-To: <370933@nixpkgs.nixlore.dev>
-References: <370933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mlterm: unbreak
+Date: Tue, 07 Jan 2025 16:04:03 +0000
+Message-ID: <370949.c2575663376@nixpkgs.nixlore.dev>
+In-Reply-To: <370949@nixpkgs.nixlore.dev>
+References: <370949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370933#issuecomment-2575655378
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370949#issuecomment-2575663376
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@lucasew please don't request changes based on personal preference, not technical merit.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Doubly please don't request changes on lines that were not changed. Nothing you commented about had even the slightest thing to do with this PR's intention.
 
-Command: `nixpkgs-review pr 370933`
+***
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- dvdstyler
-
-  :white_check_mark: 1 package built:
-
-- wxSVG
+I still plan to respond to @emilazy.

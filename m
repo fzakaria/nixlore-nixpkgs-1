@@ -1,19 +1,27 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authoscope: refactor
-Date: Tue, 07 Jan 2025 17:02:32 +0000
-Message-ID: <371250.c2575806366@nixpkgs.nixlore.dev>
-In-Reply-To: <371250@nixpkgs.nixlore.dev>
-References: <371250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluelog: init at 1.1.2
+Date: Tue, 07 Jan 2025 17:07:49 +0000
+Message-ID: <371343.rc1905797033@nixpkgs.nixlore.dev>
+In-Reply-To: <371343.rc1905624142@nixpkgs.nixlore.dev>
+References: <371343@nixpkgs.nixlore.dev> <371343.rc1905624142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371250#issuecomment-2575806366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371343#discussion_r1905797033
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bl/bluelog/package.nix b/pkgs/by-name/bl/bluelog/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  checkPhase = ''
+> +    $out/bin/bluelog -h > /dev/null
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp bluelog $out/bin/bluelog
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371250`
+Patch it out and download to the expected place using fetchurl

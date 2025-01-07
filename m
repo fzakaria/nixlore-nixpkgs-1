@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.9.58 -> 0.9.59
-Date: Tue, 07 Jan 2025 20:23:56 +0000
-Message-ID: <371879.c2576156451@nixpkgs.nixlore.dev>
-In-Reply-To: <371879@nixpkgs.nixlore.dev>
-References: <371879@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/16]_{folly,fizz,mvfst,wangle,fbthrift,fb303,edenc?= =?utf-8?q?ommon,watchman}:_2024.12.09.00_->_2025.01.06.00,_add_patches_fo?= =?utf-8?q?r_glog_=E2=89=A5_0.7.0?=
+Date: Tue, 07 Jan 2025 20:26:25 +0000
+Message-ID: <371610.c2576159974@nixpkgs.nixlore.dev>
+In-Reply-To: <371610@nixpkgs.nixlore.dev>
+References: <371610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371879#issuecomment-2576156451
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610#issuecomment-2576159974
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Sure, we can just merge both of the PRs together.

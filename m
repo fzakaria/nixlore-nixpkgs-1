@@ -1,57 +1,71 @@
 From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <greyrol@kiosc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] watcher: init at 0.13.2
-Date: Tue, 07 Jan 2025 08:28:50 +0000
-Message-ID: <371724.patch.903e45c6c2e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] frankenphp: 1.2.5 -> 1.4.0
+Date: Tue, 07 Jan 2025 08:28:51 +0000
+Message-ID: <371724.patch.a41d00738329@nixpkgs.nixlore.dev>
 In-Reply-To: <371724@nixpkgs.nixlore.dev>
 References: <371724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371724/commits/903e45c6c2e293a1eff450f113ac85aec1779ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371724/commits/a41d007383293f5eb25e026edc8cfdca4681a618
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/watcher/package.nix | 32 +++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/wa/watcher/package.nix
+ pkgs/by-name/fr/frankenphp/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/wa/watcher/package.nix b/pkgs/by-name/wa/watcher/package.nix
-new file mode 100644
-index 000000000000..24b0a7d00937
---- /dev/null
-+++ b/pkgs/by-name/wa/watcher/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "watcher";
-+  version = "0.13.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "e-dant";
-+    repo = "watcher";
-+    tag = version;
-+    hash = "sha256-PpDeZBOdWJewZAyE1J1+IF8TxlkPXUuA9TDpQqtG8I4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  meta = {
-+    description = "Filesystem watcher. Works anywhere. Simple, efficient and friendly";
-+    homepage = "https://github.com/e-dant/watcher";
-+    changelog = "https://github.com/e-dant/watcher/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gaelreyrol ];
-+    mainProgram = "tw";
-+    platforms = lib.platforms.all;
-+  };
-+}
+diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
+index d4ad0287e797..22ee2678e321 100644
+--- a/pkgs/by-name/fr/frankenphp/package.nix
++++ b/pkgs/by-name/fr/frankenphp/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   php,
+   brotli,
++  watcher,
+   testers,
+   frankenphp,
+   cctools,
+@@ -30,13 +31,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "frankenphp";
+-  version = "1.2.5";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dunglas";
+     repo = "frankenphp";
+-    rev = "v${version}";
+-    hash = "sha256-X6lWbxgqj0wis/cljoNSh7AsH1zY30GTjSOAGXzUIek=";
++    tag = "v${version}";
++    hash = "sha256-DxKNem7U5DD2l34vIwE6s3TIM1PSixq2J/5jufk1JUc=";
+   };
+ 
+   sourceRoot = "${src.name}/caddy";
+@@ -44,11 +45,12 @@ buildGoModule rec {
+   # frankenphp requires C code that would be removed with `go mod tidy`
+   # https://github.com/golang/go/issues/26366
+   proxyVendor = true;
+-  vendorHash = "sha256-U2B0ok6TgqUPMwlnkzpPkJLG22S3VpoU80bWwZAeaJo=";
++  vendorHash = "sha256-KlWRyQz//sR24IJj9RvRtPQG0N0FjVSL6Yrq0Nhgi/A=";
+ 
+   buildInputs = [
+     phpUnwrapped
+     brotli
++    watcher
+   ] ++ phpUnwrapped.buildInputs;
+   nativeBuildInputs =
+     [ makeBinaryWrapper ]
+@@ -65,6 +67,9 @@ buildGoModule rec {
+     "netgo"
+     "ousergo"
+     "static_build"
++    "nobadger"
++    "nomysql"
++    "nopgx"
+   ];
+ 
+   ldflags = [

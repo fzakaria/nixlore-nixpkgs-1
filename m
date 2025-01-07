@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpdPackages.mod_python: 3.5.0.2 -> 3.5.0.4
-Date: Tue, 07 Jan 2025 09:30:25 +0000
-Message-ID: <371736.patch.42c0aeb9b753@nixpkgs.nixlore.dev>
-In-Reply-To: <371736@nixpkgs.nixlore.dev>
-References: <371736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.5.14 -> 0.5.15
+Date: Tue, 07 Jan 2025 09:30:47 +0000
+Message-ID: <371713.r2533822588@nixpkgs.nixlore.dev>
+In-Reply-To: <371713@nixpkgs.nixlore.dev>
+References: <371713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371736/commits/42c0aeb9b75305a4bf2277c8b46ae7885cd92e2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371713#pullrequestreview-2533822588
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-modules/mod_python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
-index cc40b75bbad1..4141824ad002 100644
---- a/pkgs/servers/http/apache-modules/mod_python/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_python/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mod_python";
--  version = "3.5.0.2";
-+  version = "3.5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "grisha";
-     repo = "mod_python";
-     tag = finalAttrs.version;
--    hash = "sha256-++yHNKVe1u3w47DaB0zvYyuTrBcQdmuDm22areAeejs=";
-+    hash = "sha256-bZ0w61+0If70KD3UW24JllY6vD0vQX2C7FssYG1YLPI=";
-   };
- 
-   patches = [ ./install.patch ];
+Reviewed-by: drupol <drupol@users.noreply.github.com>

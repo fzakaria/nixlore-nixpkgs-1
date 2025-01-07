@@ -1,51 +1,39 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "Lukas Werling" <lukas@lwrl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/caddy: Fix default log file for http:// hostnames
-Date: Tue, 07 Jan 2025 13:23:49 +0000
-Message-ID: <371802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/caddy: Fix default log file for http:// hostnames
+Date: Tue, 07 Jan 2025 13:23:50 +0000
+Message-ID: <371802.patch.ff07c0760874@nixpkgs.nixlore.dev>
+In-Reply-To: <371802@nixpkgs.nixlore.dev>
+References: <371802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371802/commits/ff07c07608740e2297605b9b0b6d47a84d4126a3
 X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caddy hostnames can begin with http:// to disable automatic HTTPS. The default value for `services.caddy.<host>.logFormat` puts the hostname in the log filename, resulting in a broken path.
+Caddy hostnames can begin with http:// to disable automatic HTTPS.
+The default value for services.caddy.<host>.logFormat puts the hostname
+in the log filename, resulting in a broken path. Similarly, multiple
+space-separated host names would not work before.
 
-Since version 2.9.0 (commit 7c52e7a), caddy fails to start if it cannot open the log file. This caused NixOS test failures (e.g., nixosTests.dokuwiki).
-
-See also https://github.com/NixOS/nixpkgs/pull/327743
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since version 2.9.0 (commit 7c52e7a), caddy fails to start if it cannot
+open the log file. This caused NixOS test failures (e.g.,
+nixosTests.dokuwiki).
 ---
+ nixos/modules/services/web-servers/caddy/vhost-options.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371802
-base-commit: ab84748075f1ee255688205e7694d123160e1c19
+diff --git a/nixos/modules/services/web-servers/caddy/vhost-options.nix b/nixos/modules/services/web-servers/caddy/vhost-options.nix
+index 04feb6dc66c6..73ef4b87ee52 100644
+--- a/nixos/modules/services/web-servers/caddy/vhost-options.nix
++++ b/nixos/modules/services/web-servers/caddy/vhost-options.nix
+@@ -58,7 +58,7 @@ in
+     logFormat = mkOption {
+       type = types.lines;
+       default = ''
+-        output file ${cfg.logDir}/access-${config.hostName}.log
++        output file ${cfg.logDir}/access-${lib.replaceStrings [ "/" " " ] [ "_" "_" ] config.hostName}.log
+       '';
+       defaultText = ''
+         output file ''${config.services.caddy.logDir}/access-''${hostName}.log

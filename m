@@ -1,23 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nix-{gc,optimise}: make `dates` parameter more consistent
-Date: Tue, 07 Jan 2025 15:33:41 +0000
-Message-ID: <371483.rc1905637931@nixpkgs.nixlore.dev>
-In-Reply-To: <371483.rc1905634463@nixpkgs.nixlore.dev>
-References: <371483@nixpkgs.nixlore.dev> <371483.rc1905634463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.gradio: 5.1.0 -> 5.11.0
+Date: Tue, 07 Jan 2025 15:37:12 +0000
+Message-ID: <371430.rc1905644121@nixpkgs.nixlore.dev>
+In-Reply-To: <371430.patch.6bcb3566027e@nixpkgs.nixlore.dev>
+References: <371430@nixpkgs.nixlore.dev> <371430.patch.6bcb3566027e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371483#discussion_r1905637931
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371430#discussion_r1905644121
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
-> @@ -86,7 +86,7 @@ in
->        description = "Nix Garbage Collector";
->        script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
->        serviceConfig.Type = "oneshot";
-> -      startAt = lib.optional cfg.automatic cfg.dates;
-> +      startAt = lib.optionals cfg.automatic cfg.dates;
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -185,6 +191,9 @@ buildPythonPackage rec {
+>        "test_in_interface_as_output"
+>        "test_should_warn_url_not_having_version"
+>  
+> +      # Numpy 2.x broke this test https://github.com/gradio-app/gradio/issues/10295
+> +      "test_subclass_conversion"
 
-Maybe check if it is a string and then put it into a list so we always have a list?
+```suggestion
+```
+Include https://github.com/gradio-app/gradio/commit/1e253ff127e97c18852a32cbc1269494c6cee017 in patches

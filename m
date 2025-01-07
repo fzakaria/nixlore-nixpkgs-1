@@ -1,21 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: paperless-ngx
-Date: Tue, 07 Jan 2025 13:14:10 +0000
-Message-ID: <361006.c2575270204@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 22:19:35 +0000
+Message-ID: <361006.c2576337900@nixpkgs.nixlore.dev>
 In-Reply-To: <361006@nixpkgs.nixlore.dev>
 References: <361006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2575270204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2576337900
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO xdist should still be disabled, if it does not consistently work
+¯\\\_(ツ)\_/¯ the only sysctl I have set is `"kernel.dmesg_restrict" = false`, and I am doubtful that loading the `amd_pstate` kernel module would cause this... I also don't know what to suggest other than "the tests are order-sensitive and therefore broken under xdist if you get unlucky". (but if they are broken on some machines without xdist, then maybe the tests are just broken overall.)
 
-I am not a big fan of that because without it the tests take a really long time and I would try to avoid it.
+> and fails 100% of the time on machines where it fails.
 
----
-
-As already said earlier, I cannot reproduce this issue so it is probably some configuration issue like kernel or maybe sysctl settings. I really have no clue.
+well, it clearly does not fail 100% of the time for me :)

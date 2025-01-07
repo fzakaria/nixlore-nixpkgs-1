@@ -1,17 +1,35 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] weechat: 4.4.4 -> 4.5.1
-Date: Tue, 07 Jan 2025 06:31:26 +0000
-Message-ID: <365341.c2574487509@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 07:15:46 +0000
+Message-ID: <365341.c2574547120@nixpkgs.nixlore.dev>
 In-Reply-To: <365341@nixpkgs.nixlore.dev>
 References: <365341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365341#issuecomment-2574487509
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365341#issuecomment-2574547120
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5053
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365341`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.php
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl

@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal-install: suppress error of missing local index
-Date: Mon, 06 Jan 2025 23:45:58 +0000
-Message-ID: <370128.c2574124791@nixpkgs.nixlore.dev>
-In-Reply-To: <370128@nixpkgs.nixlore.dev>
-References: <370128@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Luciole typeface
+Date: Tue, 07 Jan 2025 02:53:27 +0000
+Message-ID: <370276.c2574293497@nixpkgs.nixlore.dev>
+In-Reply-To: <370276@nixpkgs.nixlore.dev>
+References: <370276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370128#issuecomment-2574124791
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370276#issuecomment-2574293497
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping :)
+Got a reply. Version is 1.0, but they'll be redesigning the website soon and the download link may change. I'll wait for the redesign, but if you need the fonts right now, feel free to `callPackage` the file above.

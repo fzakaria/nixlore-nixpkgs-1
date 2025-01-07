@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lomiri.lomiri-schemas: 0.1.5 -> 0.1.6
-Date: Tue, 07 Jan 2025 22:37:31 +0000
-Message-ID: <370966.c2576360350@nixpkgs.nixlore.dev>
-In-Reply-To: <370966@nixpkgs.nixlore.dev>
-References: <370966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyseerr: 2.1.0 -> 2.2.3
+Date: Tue, 07 Jan 2025 22:39:40 +0000
+Message-ID: <371028.c2576362700@nixpkgs.nixlore.dev>
+In-Reply-To: <371028@nixpkgs.nixlore.dev>
+References: <371028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370966#issuecomment-2576360350
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371028#issuecomment-2576362700
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So… I assume the error doesn't reproduce at all for you anymore? Or if it was flaky, then you did afew rebuilds as asked to make _sure_ this fixes it?
-
-I did requeue the nixpkgs-review job. That should be just a data race that disabling parallel tests solved.
+A backport probably needs #360844 as well. Not sure if it should be backported since it's a bump of the major version (and [by the release page, includes breaking changes](https://github.com/Fallenbagel/jellyseerr/releases/tag/v2.0.0)).

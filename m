@@ -1,19 +1,31 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich-public-proxy: 1.5.4 -> 1.5.6
-Date: Tue, 07 Jan 2025 03:42:28 +0000
-Message-ID: <370764.r2533330785@nixpkgs.nixlore.dev>
-In-Reply-To: <370764@nixpkgs.nixlore.dev>
-References: <370764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigbee2mqtt_2: init at 2.1.1
+Date: Tue, 07 Jan 2025 03:51:45 +0000
+Message-ID: <371053.rc1904874685@nixpkgs.nixlore.dev>
+In-Reply-To: <371053.rc1903517396@nixpkgs.nixlore.dev>
+References: <371053@nixpkgs.nixlore.dev> <371053.rc1903517396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370764#pullrequestreview-2533330785
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371053#discussion_r1904874685
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+> @@ -1,38 +1,60 @@
+> [...]
+> +  '';
+> +
+> +  dontNpmPrune = true;
+>  
+>    passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
+>    passthru.updateScript = nix-update-script { };
+>  
+>    meta = with lib; {
 
-Oh, I have to approve this too?
+> Hi there, I recommend stopping making those suggestions. Efforts are really burned by doing pointless work of removing what boils down to taste most of the time If you really care about `with lib;`, consider writing automation that will take care of this automatically and enforce it in CI.
 
-Reviewed-by: Jaculabilis <Jaculabilis@users.noreply.github.com>
+I was cooking this PR this afternoon. It still has some rough edges like not detecting some breakages because of with. I'm going to continue it tomorrow.
+
+https://github.com/NixOS/nixpkgs/pull/371665

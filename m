@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: fix shellcheck availability check
-Date: Mon, 06 Jan 2025 15:32:01 +0000
-Message-ID: <362868.c2573353701@nixpkgs.nixlore.dev>
-In-Reply-To: <362868@nixpkgs.nixlore.dev>
-References: <362868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dotnet: default to source-built sdk/runtimes
+Date: Tue, 07 Jan 2025 17:27:40 +0000
+Message-ID: <363008.rc1905820473@nixpkgs.nixlore.dev>
+In-Reply-To: <363008.rc1895131627@nixpkgs.nixlore.dev>
+References: <363008@nixpkgs.nixlore.dev> <363008.rc1895131627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362868#issuecomment-2573353701
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363008#discussion_r1905820473
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not right now but later I can. When I was testing this, I was using `nixos-unstable` but I moved to `master` and the error is gone. According to the `nix flake update`, it's only 3 days apart from each other so I'm not sure why it wasn't working. I can see this PR's changes in the unstable branch and the PR tracker says it's fully through the pipeline.
+> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+> @@ -48,7 +52,19 @@ makeScopeWithSplicing' {
+> [...]
+> +        sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
+> +        sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
+> +        sdk_3_1 = throw "Dotnet SDK 3.1 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
+> +        sdk_5_0 = throw "Dotnet SDK 5.0 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
+> +      }
+> +      // dotnet-bin
+> +    )
+> +    // lib.mapAttrs' (k: v: lib.nameValuePair "${k}-bin" v) dotnet-bin
+
+Do you mean warn whenever a -bin package is used?

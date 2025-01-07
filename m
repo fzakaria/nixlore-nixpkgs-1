@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] octoprint: remove with lib in meta
-Date: Tue, 07 Jan 2025 17:59:17 +0000
-Message-ID: <371870.patch.c02991aac38d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] cpython: remove with lib in meta, remove top level with
+Date: Tue, 07 Jan 2025 17:59:18 +0000
+Message-ID: <371870.patch.0c7aadf000e6@nixpkgs.nixlore.dev>
 In-Reply-To: <371870@nixpkgs.nixlore.dev>
 References: <371870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/c02991aac38de8564945c7f94c3b3671ec2edb48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/0c7aadf000e6bd575c6a6b6343416f44808e63e3
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,475 +14,299 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/by-name/oc/octoprint/plugins.nix | 186 +++++++++++++-------------
- 1 file changed, 93 insertions(+), 93 deletions(-)
+ .../interpreters/python/cpython/default.nix   | 82 +++++++++----------
+ 1 file changed, 41 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
-index 2dd462d4a487..1809a0339f6a 100644
---- a/pkgs/by-name/oc/octoprint/plugins.nix
-+++ b/pkgs/by-name/oc/octoprint/plugins.nix
-@@ -30,11 +30,11 @@ in
-       sha256 = "1w6h4hia286lbz2gy33rslq02iypx067yqn413xcipb07ivhvdq7";
-     };
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 4027cc03da1b..518eab48cf70 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -15,13 +15,13 @@
+ , bzip2
+ , expat
+ , libffi
+-, libxcrypt
+ , mpdecimal
+ , ncurses
+ , openssl
+ , sqlite
+ , xz
+ , zlib
++, libxcrypt
  
--    meta = with lib; {
-+    meta = {
-       description = "Changes the \"Motors off\" button in octoprint's control tab to issue an M84 command to allow compatibility with Repetier firmware Resources";
-       homepage = "https://github.com/ntoff/OctoPrint-M84MotOff";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ stunkymonkey ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ stunkymonkey ];
-     };
-   };
+ # platform-specific dependencies
+ , bash
+@@ -120,7 +120,7 @@ let
+   ;
  
-@@ -50,11 +50,11 @@ in
-       sha256 = "0ij3rvdwya1sbymwm5swlh2j4jagb6fal945g88zrzh5xf26hzjh";
-     };
+   # mixes libc and libxcrypt headers and libs and causes segfaults on importing crypt
+-  libxcrypt = if stdenv.hostPlatform.isFreeBSD then null else inputs.libxcrypt;
++  libxcrypt' = if stdenv.hostPlatform.isFreeBSD then null else libxcrypt;
  
--    meta = with lib; {
-+    meta = {
-       description = "Marlin auto bed leveling control, mesh correction, and z probe handling";
-       homepage = "https://framagit.org/razer/Octoprint_ABL_Expert/";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ WhittlesJr ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ WhittlesJr ];
-     };
-   };
+   buildPackages = pkgsBuildHost;
+   inherit (passthru) pythonOnBuildForHost;
+@@ -166,7 +166,7 @@ let
+     bzip2
+     expat
+     libffi
+-    libxcrypt
++    libxcrypt'
+     mpdecimal
+     ncurses
+     openssl
+@@ -229,7 +229,7 @@ let
+   in "${machdep}-${cpu}";
  
-@@ -69,11 +69,11 @@ in
-       sha256 = "sha256-6JcYvYgEmphp5zz4xZi4G0yTo4FCIR6Yh+MXYK7H7+w=";
-     };
+   execSuffix = stdenv.hostPlatform.extensions.executable;
+-in with passthru; stdenv.mkDerivation (finalAttrs: {
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "python3";
+   inherit src version;
  
--    meta = with lib; {
-+    meta = {
-       description = "Displays 3D mesh of bed topography report";
-       homepage = "https://github.com/jneilliii/OctoPrint-BedLevelVisualizer";
--      license = licenses.mit;
--      maintainers = with maintainers; [ lovesegfault ];
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ lovesegfault ];
-     };
-   };
+@@ -240,7 +240,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
  
-@@ -88,11 +88,11 @@ in
-       sha256 = "sha256-04OPa/RpM8WehUmOp195ocsAjAvKdVY7iD5ybzQO7Dg=";
-     };
+   prePatch = optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace configure --replace-fail '`/usr/bin/arch`' '"i386"'
+-  '' + optionalString (pythonOlder "3.9" && stdenv.hostPlatform.isDarwin && x11Support) ''
++  '' + optionalString (passthru.pythonOlder "3.9" && stdenv.hostPlatform.isDarwin && x11Support) ''
+     # Broken on >= 3.9; replaced with ./3.9/darwin-tcl-tk.patch
+     substituteInPlace setup.py --replace-fail /Library/Frameworks /no-such-path
+   '';
+@@ -257,28 +257,28 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     # configurations. If you're reading this and it's been a long time
+     # since this diff, consider submitting this patch upstream!
+     ./freebsd-cross.patch
+-  ] ++ optionals (pythonOlder "3.13") [
++  ] ++ optionals (passthru.pythonOlder "3.13") [
+     # Make sure that the virtualenv activation scripts are
+     # owner-writable, so venvs can be recreated without permission
+     # errors.
+     ./virtualenv-permissions.patch
+-  ] ++ optionals (pythonAtLeast "3.13") [
++  ] ++ optionals (passthru.pythonAtLeast "3.13") [
+     ./3.13/virtualenv-permissions.patch
+   ] ++ optionals mimetypesSupport [
+     # Make the mimetypes module refer to the right file
+     ./mimetypes.patch
+-  ] ++ optionals (pythonAtLeast "3.9" && pythonOlder "3.11" && stdenv.hostPlatform.isDarwin) [
++  ] ++ optionals (passthru.pythonAtLeast "3.9" && passthru.pythonOlder "3.11" && stdenv.hostPlatform.isDarwin) [
+     # Stop checking for TCL/TK in global macOS locations
+     ./3.9/darwin-tcl-tk.patch
+-  ] ++ optionals (hasDistutilsCxxPatch && pythonOlder "3.12") [
++  ] ++ optionals (hasDistutilsCxxPatch && passthru.pythonOlder "3.12") [
+     # Fix for http://bugs.python.org/issue1222585
+     # Upstream distutils is calling C compiler to compile C++ code, which
+     # only works for GCC and Apple Clang. This makes distutils to call C++
+     # compiler when needed.
+     (
+-      if pythonAtLeast "3.7" && pythonOlder "3.11" then
++      if passthru.pythonAtLeast "3.7" && passthru.pythonOlder "3.11" then
+         ./3.7/python-3.x-distutils-C++.patch
+-      else if pythonAtLeast "3.11" then
++      else if passthru.pythonAtLeast "3.11" then
+         ./3.11/python-3.x-distutils-C++.patch
+       else
+         fetchpatch {
+@@ -286,17 +286,17 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+           sha256 = "1h18lnpx539h5lfxyk379dxwr8m2raigcjixkf133l4xy3f4bzi2";
+         }
+     )
+-  ] ++ optionals (pythonAtLeast "3.7" && pythonOlder "3.12") [
++  ] ++ optionals (passthru.pythonAtLeast "3.7" && passthru.pythonOlder "3.12") [
+     # LDSHARED now uses $CC instead of gcc. Fixes cross-compilation of extension modules.
+     ./3.8/0001-On-all-posix-systems-not-just-Darwin-set-LDSHARED-if.patch
+     # Use sysconfigdata to find headers. Fixes cross-compilation of extension modules.
+     ./3.7/fix-finding-headers-when-cross-compiling.patch
+-  ] ++ optionals (pythonOlder "3.12") [
++  ] ++ optionals (passthru.pythonOlder "3.12") [
+     # https://github.com/python/cpython/issues/90656
+     ./loongarch-support.patch
+-  ] ++ optionals (pythonAtLeast "3.12") [
++  ] ++ optionals (passthru.pythonAtLeast "3.12") [
+     ./3.12/CVE-2024-12254.patch
+-  ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.13") [
++  ] ++ optionals (passthru.pythonAtLeast "3.11" && passthru.pythonOlder "3.13") [
+     # backport fix for https://github.com/python/cpython/issues/95855
+     ./platform-triplet-detection.patch
+   ] ++ optionals (stdenv.hostPlatform.isMinGW) (let
+@@ -333,7 +333,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   '' + optionalString mimetypesSupport ''
+     substituteInPlace Lib/mimetypes.py \
+       --replace-fail "@mime-types@" "${mailcap}"
+-  '' + optionalString (pythonOlder "3.13" && x11Support && ((tclPackages.tix or null) != null)) ''
++  '' + optionalString (passthru.pythonOlder "3.13" && x11Support && ((tclPackages.tix or null) != null)) ''
+     substituteInPlace "Lib/tkinter/tix.py" --replace-fail \
+       "os.environ.get('TIX_LIBRARY')" \
+       "os.environ.get('TIX_LIBRARY') or '${tclPackages.tix}/lib'"
+@@ -368,15 +368,15 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     "--enable-shared"
+   ] ++ optionals enableFramework [
+     "--enable-framework=${placeholder "out"}/Library/Frameworks"
+-  ] ++ optionals (pythonAtLeast "3.13") [
++  ] ++ optionals (passthru.pythonAtLeast "3.13") [
+     (enableFeature enableGIL "gil")
+   ] ++ optionals enableOptimizations [
+     "--enable-optimizations"
+   ] ++ optionals (sqlite != null) [
+     "--enable-loadable-sqlite-extensions"
+-  ] ++ optionals (libxcrypt != null) [
+-    "CFLAGS=-I${libxcrypt}/include"
+-    "LIBS=-L${libxcrypt}/lib"
++  ] ++ optionals (libxcrypt' != null) [
++    "CFLAGS=-I${libxcrypt'}/include"
++    "LIBS=-L${libxcrypt'}/lib"
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "ac_cv_buggy_getaddrinfo=no"
+     # Assume little-endian IEEE 754 floating point when cross compiling
+@@ -399,7 +399,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     # Both fail when building for windows, normally configure checks this by itself but on other platforms this is set to yes always.
+     "ac_cv_file__dev_ptmx=${if stdenv.hostPlatform.isWindows then "no" else "yes"}"
+     "ac_cv_file__dev_ptc=${if stdenv.hostPlatform.isWindows then "no" else "yes"}"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform && pythonAtLeast "3.11") [
++  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform && passthru.pythonAtLeast "3.11") [
+     "--with-build-python=${pythonOnBuildForHostInterpreter}"
+   ] ++ optionals stdenv.hostPlatform.isLinux [
+     # Never even try to use lchmod on linux,
+@@ -417,7 +417,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     # Attempt to purify some of the host info collection
+     sed -E -i -e 's/uname -r/echo/g' -e 's/uname -n/echo nixpkgs/g' config.guess
+     sed -E -i -e 's/uname -r/echo/g' -e 's/uname -n/echo nixpkgs/g' configure
+-  '' + optionalString (pythonOlder "3.12") ''
++  '' + optionalString (passthru.pythonOlder "3.12") ''
+     # Improve purity
+     for path in /usr /sw /opt /pkg; do
+       substituteInPlace ./setup.py --replace-warn $path /no-such-path
+@@ -427,11 +427,11 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     export PYTHON_DECIMAL_WITH_MACHINE=${if stdenv.hostPlatform.isAarch64 then "uint128" else "x64"}
+     # Ensure that modern platform features are enabled on Darwin in spite of having no version suffix.
+     sed -E -i -e 's|Darwin/\[12\]\[0-9\]\.\*|Darwin/*|' configure
+-  '' + optionalString (pythonAtLeast "3.11") ''
++  '' + optionalString (passthru.pythonAtLeast "3.11") ''
+     # Also override the auto-detection in `configure`.
+     substituteInPlace configure \
+       --replace-fail 'libmpdec_machine=universal' 'libmpdec_machine=${if stdenv.hostPlatform.isAarch64 then "uint128" else "x64"}'
+-  '' + optionalString (stdenv.hostPlatform.isDarwin && x11Support && pythonAtLeast "3.11") ''
++  '' + optionalString (stdenv.hostPlatform.isDarwin && x11Support && passthru.pythonAtLeast "3.11") ''
+     export TCLTK_LIBS="-L${tcl}/lib -L${tk}/lib -l${tcl.libPrefix} -l${tk.libPrefix}"
+     export TCLTK_CFLAGS="-I${tcl}/include -I${tk}/include"
+   '' + optionalString stdenv.hostPlatform.isMusl ''
+@@ -449,13 +449,13 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     export CFLAGS_NODIST="-fno-semantic-interposition"
+   '';
  
--    meta = with lib; {
-+    meta = {
-       description = "Plugin to display the estimated print cost for the loaded model";
-       homepage = "https://github.com/OllisGit/OctoPrint-CostEstimation";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ stunkymonkey ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ stunkymonkey ];
-     };
-   };
+-  setupHook = python-setup-hook sitePackages;
++  setupHook = python-setup-hook passthru.sitePackages;
  
-@@ -107,11 +107,11 @@ in
-       sha256 = "sha256-54siSmzgPlnCRpkpZhXU9theNQ3hqL3j+Ip4Ie2w2vA=";
-     };
+   postInstall = let
+     # References *not* to nuke from (sys)config files
+     keep-references = concatMapStringsSep " " (val: "-e ${val}") ([
+       (placeholder "out")
+-    ] ++ lib.optional (libxcrypt != null) libxcrypt
++    ] ++ lib.optional (libxcrypt' != null) libxcrypt'
+       ++ lib.optional tzdataSupport tzdata
+     );
+   in lib.optionalString enableFramework ''
+@@ -465,7 +465,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   '' + ''
+     # needed for some packages, especially packages that backport functionality
+     # to 2.x from 3.x
+-    for item in $out/lib/${libPrefix}/test/*; do
++    for item in $out/lib/${passthru.libPrefix}/test/*; do
+       if [[ "$item" != */test_support.py*
+          && "$item" != */test/support
+          && "$item" != */test/libregrtest
+@@ -475,7 +475,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+         echo $item
+       fi
+     done
+-    touch $out/lib/${libPrefix}/test/__init__.py
++    touch $out/lib/${passthru.libPrefix}/test/__init__.py
  
--    meta = with lib; {
-+    meta = {
-       description = "Plugin for slicing via Cura Legacy from within OctoPrint";
-       homepage = "https://github.com/OctoPrint/OctoPrint-CuraEngineLegacy";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ gebner ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ gebner ];
-     };
-   };
+     # Determinism: Windows installers were not deterministic.
+     # We're also not interested in building Windows installers.
+@@ -492,7 +492,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     # Get rid of retained dependencies on -dev packages, and remove
+     # some $TMPDIR references to improve binary reproducibility.
+     # Note that the .pyc file of _sysconfigdata.py should be regenerated!
+-    for i in $out/lib/${libPrefix}/_sysconfigdata*.py $out/lib/${libPrefix}/config-${sourceVersion.major}${sourceVersion.minor}*/Makefile; do
++    for i in $out/lib/${passthru.libPrefix}/_sysconfigdata*.py $out/lib/${passthru.libPrefix}/config-${sourceVersion.major}${sourceVersion.minor}*/Makefile; do
+        sed -i $i -e "s|$TMPDIR|/no-such-path|g"
+     done
  
-@@ -126,11 +126,11 @@ in
-       sha256 = "080prvfwggl4vkzyi369vxh1n8231hrl8a44f399laqah3dn5qw4";
-     };
+@@ -502,8 +502,8 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
  
--    meta = with lib; {
-+    meta = {
-       description = "Displays the job progress on the printer's display";
-       homepage = "https://github.com/OctoPrint/OctoPrint-DisplayProgress";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ stunkymonkey ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ stunkymonkey ];
-     };
-   };
+     # Make the sysconfigdata module accessible on PYTHONPATH
+     # This allows build Python to import host Python's sysconfigdata
+-    mkdir -p "$out/${sitePackages}"
+-    ln -s "$out/lib/${libPrefix}/"_sysconfigdata*.py "$out/${sitePackages}/"
++    mkdir -p "$out/${passthru.sitePackages}"
++    ln -s "$out/lib/${passthru.libPrefix}/"_sysconfigdata*.py "$out/${passthru.sitePackages}/"
+     '' + optionalString stripConfig ''
+     rm -R $out/bin/python*-config $out/lib/python*/config-*
+     '' + optionalString stripIdlelib ''
+@@ -516,7 +516,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     rm -R $out/lib/python*/test $out/lib/python*/**/test{,s}
+     '' + optionalString includeSiteCustomize ''
+     # Include a sitecustomize.py file
+-    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
++    cp ${../sitecustomize.py} $out/${passthru.sitePackages}/sitecustomize.py
+     '' + optionalString stripBytecode ''
+     # Determinism: deterministic bytecode
+     # First we delete all old bytecode.
+@@ -541,7 +541,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     sed '/^#!/d' Tools/gdb/libpython.py > $out/share/gdb/libpython.py
  
-@@ -145,11 +145,11 @@ in
-       sha256 = "sha256-hhHc2SPixZCPJzCP8enMMWNYaYbNZAU0lNSx1B0d++4=";
-     };
+     # Disable system-wide pip installation. See https://peps.python.org/pep-0668/.
+-    cat <<'EXTERNALLY_MANAGED' > $out/lib/${libPrefix}/EXTERNALLY-MANAGED
++    cat <<'EXTERNALLY_MANAGED' > $out/lib/${passthru.libPrefix}/EXTERNALLY-MANAGED
+     [externally-managed]
+     Error=This command has been disabled as it tries to modify the immutable
+      `/nix/store` filesystem.
+@@ -610,9 +610,9 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   passthru = passthru // {
+     doc = stdenv.mkDerivation {
+       inherit src;
+-      name = "python${pythonVersion}-${version}-doc";
++      name = "python${passthru.pythonVersion}-${version}-doc";
  
--    meta = with lib; {
-+    meta = {
-       description = "OctoPrint-Plugin that sends the current progress of a print via M117 command";
-       homepage = "https://github.com/OllisGit/OctoPrint-DisplayLayerProgress";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ j0hax ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ j0hax ];
-     };
-   };
+-      patches = optionals (pythonAtLeast "3.9" && pythonOlder "3.10") [
++      patches = optionals (passthru.pythonAtLeast "3.9" && passthru.pythonOlder "3.10") [
+         # https://github.com/python/cpython/issues/98366
+         (fetchpatch {
+           url = "https://github.com/python/cpython/commit/5612471501b05518287ed61c1abcb9ed38c03942.patch";
+@@ -627,7 +627,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+       sphinxRoot = "Doc";
  
-@@ -164,11 +164,11 @@ in
-       sha256 = "03bc2zbffw4ksk8if90kxhs3179nbhb4xikp4f0adm3lrnvxkd3s";
-     };
+       postInstallSphinx = ''
+-        mv $out/share/doc/* $out/share/doc/python${pythonVersion}-${version}
++        mv $out/share/doc/* $out/share/doc/python${passthru.pythonVersion}-${version}
+       '';
  
--    meta = with lib; {
-+    meta = {
-       description = "Fixes the double temperature reporting from the Creality Ender-3 v2 printer";
-       homepage = "https://github.com/SimplyPrint/OctoPrint-Creality2xTemperatureReportingFix";
--      license = licenses.mit;
--      maintainers = with maintainers; [ illustris ];
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ illustris ];
-     };
-   };
+       nativeBuildInputs = with pkgsBuildBuild.python3.pkgs; [ sphinxHook python-docs-theme ];
+@@ -640,10 +640,10 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
  
-@@ -185,11 +185,11 @@ in
+   enableParallelBuilding = true;
  
-     propagatedBuildInputs = with super; [ pyserial  ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Printer Firmware Updater";
-       homepage = "https://github.com/OctoPrint/OctoPrint-FirmwareUpdater";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -204,11 +204,11 @@ in
-       sha256 = "sha256-Z8twpj+gqgbiWWxNd9I9qflEAln5Obpb3cn34KwSc5A=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Open webcam in fullscreen mode";
-       homepage = "https://github.com/BillyBlaze/OctoPrint-FullScreen";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -223,11 +223,11 @@ in
-       sha256 = "sha256-1Sk2ri3DKW8q8VJ/scFjpRsz65Pwt8OEURP1k70aydE=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Edit gcode on OctoPrint";
-       homepage = "https://github.com/ieatacid/OctoPrint-GcodeEditor";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ WhittlesJr ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ WhittlesJr ];
-     };
-   };
- 
-@@ -242,11 +242,11 @@ in
-       sha256 = "sha256-3ay6iCxZk8QkFM/2Y14VTpPoxr6NXq14BFSHofn3q7I=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Displays GCode documentation for Marlin in the Octoprint terminal command line";
-       homepage = "https://github.com/costas-basdekis/MarlinGcodeDocumentation";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ lovesegfault ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ lovesegfault ];
-     };
-   };
- 
-@@ -263,11 +263,11 @@ in
- 
-     propagatedBuildInputs = with super; [ paho-mqtt ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Publish printer status MQTT";
-       homepage = "https://github.com/OctoPrint/OctoPrint-MQTT";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ peterhoeg ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ peterhoeg ];
-     };
-   };
- 
-@@ -284,11 +284,11 @@ in
- 
-     propagatedBuildInputs = with super; [ jsonpath-ng ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Enables Chamber temperature reporting via subscribing to an MQTT topic";
-       homepage = "https://github.com/synman/OctoPrint-MqttChamberTemperature";
--      license = licenses.wtfpl;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.wtfpl;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -303,11 +303,11 @@ in
-       sha256 = "sha256-ZPpTx+AadRffUb53sZbMUbCZa7xYGQW/5si7UB8mnVI=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Displays temperatures on navbar";
-       homepage = "https://github.com/imrahil/OctoPrint-NavbarTemp";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -329,11 +329,11 @@ in
-       distro
-     ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Monitor Octoprint-connected printers with Obico";
-       homepage = "https://www.obico.io/";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -350,11 +350,11 @@ in
- 
-     propagatedBuildInputs = with super; [ pillow ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "OctoPod extension for OctoPrint";
-       homepage = "https://github.com/gdombiak/OctoPrint-OctoPod";
--      license = licenses.asl20;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.asl20;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -380,11 +380,11 @@ in
-       sed 's@"{}.{}".format(binary_base_name, machine)@"${marlin-calc}/bin/marlin-calc"@' -i */analyzers/analyze_progress.py
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.python.org";
+     changelog = let
+-      majorMinor = versions.majorMinor version;
++      majorMinor = lib.versions.majorMinor version;
+       dashedVersion = replaceStrings [ "." "a" "b" ] [ "-" "-alpha-" "-beta-" ] version;
+     in
+       if sourceVersion.suffix == "" then
+@@ -660,10 +660,10 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+       hierarchical packages; exception-based error handling; and very
+       high level dynamic data types.
      '';
- 
--    meta = with lib; {
-+    meta = {
-       description = "Better print time estimation for OctoPrint";
-       homepage = "https://github.com/eyal0/OctoPrint-PrintTimeGenius";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ gebner ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ gebner ];
-     };
+-    license = licenses.psfl;
++    license = lib.licenses.psfl;
+     pkgConfigModules = [ "python3" ];
+-    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows ++ platforms.freebsd;
+-    mainProgram = executable;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.windows ++ lib.platforms.freebsd;
++    mainProgram = passthru.executable;
+     maintainers = lib.teams.python.members;
    };
- 
-@@ -401,11 +401,11 @@ in
- 
-     propagatedBuildInputs = with super; [ psutil  ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Plugin that extracts thumbnails from uploaded gcode files sliced by PrusaSlicer";
-       homepage = "https://github.com/jneilliii/OctoPrint-PrusaSlicerThumbnails";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -429,11 +429,11 @@ in
-       sed /RPi.GPIO/d -i requirements.txt
-     '';
- 
--    meta = with lib; {
-+    meta = {
-       description = "OctoPrint plugin to control ATX/AUX power supply";
-       homepage = "https://github.com/kantlivelong/OctoPrint-PSUControl";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ gebner ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ gebner ];
-     };
-   };
- 
-@@ -450,11 +450,11 @@ in
- 
-     propagatedBuildInputs = with super; [ psutil  ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Plugin to view the current CPU and RAM usage on your system";
-       homepage = "https://github.com/Renaud11232/OctoPrint-Resource-Monitor";
--      license = licenses.mit;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -469,11 +469,11 @@ in
-       sha256 = "sha256-MbP3cKa9FPElQ/M8ykYh9kVXl8hNvmGiCHDvjgWvm9k=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Simple plugin that add an emergency stop buton on NavBar of OctoPrint";
-       homepage = "https://github.com/Sebclem/OctoPrint-SimpleEmergencyStop";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ WhittlesJr ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ WhittlesJr ];
-     };
-   };
- 
-@@ -488,11 +488,11 @@ in
-       sha256 = "sha256-S7zjEbyo59OJpa7INCv1o4ybQ+Sy6a3EJ5AJ6wiBe1Y=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Simple stl viewer tab for OctoPrint";
-       homepage = "https://github.com/jneilliii/Octoprint-STLViewer";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ abbradar ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ abbradar ];
-     };
-   };
- 
-@@ -509,11 +509,11 @@ in
- 
-     propagatedBuildInputs = with super; [ pillow ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Plugin to send status messages and receive commands via Telegram messenger";
-       homepage = "https://github.com/fabianonline/OctoPrint-Telegram";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ stunkymonkey ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ stunkymonkey ];
-     };
-   };
- 
-@@ -528,11 +528,11 @@ in
-       sha256 = "sha256-om9IUSmxU8y0x8DrodW1EU/pilAN3+PbtYck6KfROEg=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Beautiful themes for OctoPrint";
-       homepage = "https://github.com/birkbjo/OctoPrint-Themeify";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ lovesegfault ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ lovesegfault ];
-     };
-   };
- 
-@@ -547,11 +547,11 @@ in
-       sha256 = "sha256-XS4m4KByScGTPfVE4kuRLw829gNE2CdM0RyhRqGGxyw=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Automatically deletes timelapses that are older than configured timeframe";
-       homepage = "https://github.com/jneilliii/OctoPrint-TimelapsePurger";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ tri-ler ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ tri-ler ];
-     };
-   };
- 
-@@ -566,11 +566,11 @@ in
-       sha256 = "10nxjrixg0i6n6x8ghc1ndshm25c97bvkcis5j9kmlkkzs36i2c6";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Show printers status in window title";
-       homepage = "https://github.com/MoonshineSG/OctoPrint-TitleStatus";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ abbradar ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ abbradar ];
-     };
-   };
- 
-@@ -585,11 +585,11 @@ in
-       sha256 = "sha256-PNDCjY7FhfnwK7Nd86el9ZQ00G4uMANH2Sk080iMYXw=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Touch friendly interface for a small TFT module or phone for OctoPrint";
-       homepage = "https://github.com/BillyBlaze/OctoPrint-TouchUI";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ gebner ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ gebner ];
-     };
-   };
- 
-@@ -604,11 +604,11 @@ in
-       sha256 = "sha256-6r5jJDSR0DxlDQ/XWmQgYUgeL1otNNBnwurX7bbcThg=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Plugin for a better integration of Klipper into OctoPrint";
-       homepage = "https://github.com/AliceGrey/OctoprintKlipperPlugin";
--      license = licenses.agpl3Only;
--      maintainers = with maintainers; [ lovesegfault ];
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ lovesegfault ];
-     };
-   };
- 
-@@ -637,11 +637,11 @@ in
- 
-     propagatedBuildInputs = with super; [ awesome-slugify setuptools pillow sarge six pillow psutil file-read-backwards ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Stabilized timelapses for Octoprint";
-       homepage = "https://github.com/FormerLurker/OctoLapse";
--      license = licenses.agpl3Plus;
--      maintainers = with maintainers; [ illustris j0hax ];
-+      license = lib.licenses.agpl3Plus;
-+      maintainers = with lib.maintainers; [ illustris j0hax ];
-       # requires pillow >=6.2.0,<7.0.0
-       broken = true;
-     };
-@@ -658,11 +658,11 @@ in
-       sha256 = "sha256-hLHT3Uze/6PlOCEICVZ2ieFTyXgcqCvgHOlIIEquujg=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       description = "Dashboard for Octoprint";
-       homepage = "https://github.com/StefanCohen/OctoPrint-Dashboard";
--      license = licenses.agpl3Plus;
--      maintainers = with maintainers; [ j0hax ];
-+      license = lib.licenses.agpl3Plus;
-+      maintainers = with lib.maintainers; [ j0hax ];
-     };
-   };
- } // lib.optionalAttrs config.allowAliases {
+ })

@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vorta_0.9.1_=E2=86=92_0.10.3?=
-Date: Mon, 06 Jan 2025 23:06:45 +0000
-Message-ID: <370591.closed.1736204805@nixpkgs.nixlore.dev>
-In-Reply-To: <370591@nixpkgs.nixlore.dev>
-References: <370591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 24.07 -> 25.01
+Date: Tue, 07 Jan 2025 01:36:34 +0000
+Message-ID: <370713.rc1904804735@nixpkgs.nixlore.dev>
+In-Reply-To: <370713.rc1902169004@nixpkgs.nixlore.dev>
+References: <370713@nixpkgs.nixlore.dev> <370713.rc1902169004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370591
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713#discussion_r1904804735
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -39,12 +41,28 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>  
+> -  meta = with lib; {
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  # `hx --version` outputs 25.1 instead of 25.01
+> +  preVersionCheck = ''
+> +    export version=${lib.replaceStrings [ "0" ] [ "" ] version}
+
+I asked about the leading zero at helix, and it seems like it was due to rust/cargo. They "fixed" it upstream now, so the next release can be version-checked without the "hack". Check out the issue at the bottom of the PR.

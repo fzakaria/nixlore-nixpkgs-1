@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simple-term-menu: 1.6.4 -> 1.6.6
-Date: Tue, 07 Jan 2025 15:49:50 +0000
-Message-ID: <371182.c2575629627@nixpkgs.nixlore.dev>
-In-Reply-To: <371182@nixpkgs.nixlore.dev>
-References: <371182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-hdr-layer-kwin6: 0-unstable-2024-10-19 -> 0-unstable-2024-12-27
+Date: Tue, 07 Jan 2025 15:50:40 +0000
+Message-ID: <371178.c2575631597@nixpkgs.nixlore.dev>
+In-Reply-To: <371178@nixpkgs.nixlore.dev>
+References: <371178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371182#issuecomment-2575629627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371178#issuecomment-2575631597
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371182`
+Command: `nixpkgs-review pr 371178`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.simple-term-menu
-- python312Packages.simple-term-menu.dist
-- python313Packages.simple-term-menu
-- python313Packages.simple-term-menu.dist
-- streamrip
-- streamrip.dist
+- vulkan-hdr-layer-kwin6

@@ -1,23 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: skip failing tests
-Date: Tue, 07 Jan 2025 18:41:29 +0000
-Message-ID: <371743.r2535118492@nixpkgs.nixlore.dev>
-In-Reply-To: <371743@nixpkgs.nixlore.dev>
-References: <371743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] snipe-it: 7.0.13 -> 7.1.15
+Date: Tue, 07 Jan 2025 18:44:32 +0000
+Message-ID: <371880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371743#pullrequestreview-2535118492
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #362571.
 
-Ugh, I just spent ages debugging this myself only to stumble on your PR being referenced from an upstream issue :sweat_smile:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-The changes look good and fix the build on my machine.
-
-Could you mark this as fixing #366359 ?
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371880
+base-commit: cab1ebb09c8263602cd87bd1b1013625fbf3f49a

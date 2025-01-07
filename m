@@ -1,33 +1,20 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glog: disable broken test everywhere
-Date: Tue, 07 Jan 2025 20:57:01 +0000
-Message-ID: <371915.patch.4517d158a1c8@nixpkgs.nixlore.dev>
-In-Reply-To: <371915@nixpkgs.nixlore.dev>
-References: <371915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wordpressPackages.plugins.wp-fail2ban-addon-contact-form-7: init at 2.0.0
+Date: Tue, 07 Jan 2025 20:57:42 +0000
+Message-ID: <371916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371915/commits/4517d158a1c8bfdeeaefc20a66e56c977e82ec90
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #332807.
 
-diff --git a/pkgs/by-name/gl/glog/package.nix b/pkgs/by-name/gl/glog/package.nix
-index ed30b55a60f4..6206cdf3e1c9 100644
---- a/pkgs/by-name/gl/glog/package.nix
-+++ b/pkgs/by-name/gl/glog/package.nix
-@@ -67,8 +67,8 @@ stdenv.mkDerivation rec {
-         lib.optionals stdenv.hostPlatform.isDarwin [
-           "mock-log"
-         ]
--        ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
--          "logging" # works around segfaults on aarch64-darwin for now
-+        ++ [
-+          "logging" # works around segfaults for now
-         ];
-       excludedTestsRegex = lib.optionalString (
-         excludedTests != [ ]
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371916
+base-commit: 91d6eafe761e330614b54d749ec28bf36b4462b6

@@ -1,163 +1,71 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "AstroSnail" <AstroSnail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/image.modules: siplify type for better UX
-Date: Tue, 07 Jan 2025 06:03:03 +0000
-Message-ID: <371696.patch.6e6be766010b@nixpkgs.nixlore.dev>
-In-Reply-To: <371696@nixpkgs.nixlore.dev>
-References: <371696@nixpkgs.nixlore.dev>
+Subject: #365711 causes EGL to break in sway when using nvidia
+Date: Tue, 07 Jan 2025 06:03:41 +0000
+Message-ID: <371697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371696/commits/6e6be766010b911c69ac096735199f13344b1df1
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371697
+X-GitHub-Login: AstroSnail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usage before:
+## Describe the bug
 
-```
-image.modules.my-format = [
-  (
-    { config, pkgs, ... }:
-    {
-      imports = [ ./my-other-module.nix ];
-      foo = "bar";
-    };
-  )
-]
-```
+#365711 causes EGL to break in sway when using nvidia
 
-Usage after:
+## Steps To Reproduce
 
-```
-image.modules.my-format = { config, pkgs, ... }: {
-  imports = [ ./my-other-module.nix ];
-  foo = "bar";
-};
-```
+Steps to reproduce the behavior:
 
-If the user wants to pass a list of modules only:
-```
-image.modules.my-format.imports = [
-  ./module1.nix
-  ./module2.nix
-]
-```
+`services.xserver.videoDrivers = [ "nvidia" ];`
+`hardware.nvidia.open = false;`
+`programs.sway.enable = true;`
 
-cc @phaer @zimbatm
+## Expected behavior
+
+EGL works, and applications that use it benefit from hardware acceleration.
+
+## Screenshots
+
+I found the cause of this issue by bisecting nixos, here's a screenshot of the middle of bisecting, with examples of errors that occur when EGL is broken:
+- sway: the errors that start with `[ERROR] [wlr] [EGL]` `[ERROR] [wlr] [render/egl.c:851]`
+- mpv: the first warning that starts with `[vo/gpu-next/opengl]` (the rest are various fallbacks failing until finding `waylandvk` which works)
+
+![20250107_04h45m26s_grim](https://github.com/user-attachments/assets/38330218-670e-44fb-96cd-54578ebff54a)
+Other effects include `eglinfo` reporting a software renderer on the Wayland platform, and screen sharing not working in firefox.
+
+## Additional context
+
+The problem is easily solved by setting:
+`hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;`
+I don't disagree with the change in #365711, but I'm a bit upset that it took bisecting nixos to discover this change and find this easy fix.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.69, NixOS, 25.05 (Warbler), 25.05beta733374.8f3e1f807051`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos"`
+ - channels(erry): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+## Notify maintainers
+
+@NklsCh
+
 ---
- nixos/modules/image/images.nix | 89 ++++++++++++++++------------------
- 1 file changed, 41 insertions(+), 48 deletions(-)
 
-diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
-index 84e364818adc..6040a5c76182 100644
---- a/nixos/modules/image/images.nix
-+++ b/nixos/modules/image/images.nix
-@@ -9,59 +9,52 @@ let
-   inherit (lib) types;
- 
-   imageModules = {
--    amazon = [ ../../maintainers/scripts/ec2/amazon-image.nix ];
--    azure = [ ../virtualisation/azure-image.nix ];
--    digital-ocean = [ ../virtualisation/digital-ocean-image.nix ];
--    google-compute = [ ../virtualisation/google-compute-image.nix ];
--    hyperv = [ ../virtualisation/hyperv-image.nix ];
--    linode = [ ../virtualisation/linode-image.nix ];
--    lxc = [ ../virtualisation/lxc-container.nix ];
--    lxc-metadata = [ ../virtualisation/lxc-image-metadata.nix ];
--    oci = [ ../virtualisation/oci-image.nix ];
--    openstack = [ ../../maintainers/scripts/openstack/openstack-image.nix ];
--    openstack-zfs = [ ../../maintainers/scripts/openstack/openstack-image-zfs.nix ];
--    proxmox = [ ../virtualisation/proxmox-image.nix ];
--    proxmox-lxc = [ ../virtualisation/proxmox-lxc.nix ];
--    qemu-efi = [ ../virtualisation/disk-image.nix ];
--    qemu = [
--      ../virtualisation/disk-image.nix
--      {
--        image.efiSupport = false;
--      }
--    ];
--    raw-efi = [
--      ../virtualisation/disk-image.nix
--      {
--        image.format = "raw";
--      }
--    ];
--    raw = [
--      ../virtualisation/disk-image.nix
--      {
--        image.format = "raw";
--        image.efiSupport = false;
--      }
--    ];
--    kubevirt = [ ../virtualisation/kubevirt.nix ];
--    vagrant-virtualbox = [ ../virtualisation/vagrant-virtualbox-image.nix ];
--    virtualbox = [ ../virtualisation/virtualbox-image.nix ];
--    vmware = [ ../virtualisation/vmware-image.nix ];
--    iso = [ ../installer/cd-dvd/iso-image.nix ];
--    iso-installer = [ ../installer/cd-dvd/installation-cd-base.nix ];
--    sd-card = [
--      (
-+    amazon = ../../maintainers/scripts/ec2/amazon-image.nix;
-+    azure = ../virtualisation/azure-image.nix;
-+    digital-ocean = ../virtualisation/digital-ocean-image.nix;
-+    google-compute = ../virtualisation/google-compute-image.nix;
-+    hyperv = ../virtualisation/hyperv-image.nix;
-+    linode = ../virtualisation/linode-image.nix;
-+    lxc = ../virtualisation/lxc-container.nix;
-+    lxc-metadata = ../virtualisation/lxc-image-metadata.nix;
-+    oci = ../virtualisation/oci-image.nix;
-+    openstack = ../../maintainers/scripts/openstack/openstack-image.nix;
-+    openstack-zfs = ../../maintainers/scripts/openstack/openstack-image-zfs.nix;
-+    proxmox = ../virtualisation/proxmox-image.nix;
-+    proxmox-lxc = ../virtualisation/proxmox-lxc.nix;
-+    qemu-efi = ../virtualisation/disk-image.nix;
-+    qemu = {
-+      imports = [ ../virtualisation/disk-image.nix ];
-+      image.efiSupport = false;
-+    };
-+    raw-efi = {
-+      imports = [ ../virtualisation/disk-image.nix ];
-+      image.format = "raw";
-+    };
-+    raw = {
-+      imports = [ ../virtualisation/disk-image.nix ];
-+      image.format = "raw";
-+      image.efiSupport = false;
-+    };
-+    kubevirt = ../virtualisation/kubevirt.nix;
-+    vagrant-virtualbox = ../virtualisation/vagrant-virtualbox-image.nix;
-+    virtualbox = ../virtualisation/virtualbox-image.nix;
-+    vmware = ../virtualisation/vmware-image.nix;
-+    iso = ../installer/cd-dvd/iso-image.nix;
-+    iso-installer = ../installer/cd-dvd/installation-cd-base.nix;
-+    sd-card = {
-+      imports =
-         let
-           module = ../. + "/installer/sd-card/sd-image-${pkgs.targetPlatform.linuxArch}.nix";
-         in
--        if builtins.pathExists module then module else throw "The module ${module} does not exist."
--      )
--    ];
--    kexec = [ ../installer/netboot/netboot-minimal.nix ];
-+        if builtins.pathExists module then [ module ] else throw "The module ${module} does not exist.";
-+    };
-+    kexec = ../installer/netboot/netboot-minimal.nix;
-   };
-   imageConfigs = lib.mapAttrs (
--    name: modules:
-+    name: module:
-     extendModules {
--      inherit modules;
-+      modules = [ module ];
-     }
-   ) config.image.modules;
- in
-@@ -77,7 +70,7 @@ in
-       };
-     };
-     image.modules = lib.mkOption {
--      type = types.attrsOf (types.listOf types.deferredModule);
-+      type = types.attrsOf types.deferredModule;
-       description = ''
-         image-specific NixOS Modules used for `system.build.images`.
-       '';
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371697

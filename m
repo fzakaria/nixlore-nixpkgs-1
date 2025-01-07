@@ -1,19 +1,27 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: remove unneeded `openssl` from the `buildInputs`
-Date: Tue, 07 Jan 2025 23:19:59 +0000
-Message-ID: <371946.c2576411364@nixpkgs.nixlore.dev>
-In-Reply-To: <371946@nixpkgs.nixlore.dev>
-References: <371946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: use useFetchCargoVendor instead of vendoring the lock file
+Date: Tue, 07 Jan 2025 23:22:26 +0000
+Message-ID: <371898.c2576413516@nixpkgs.nixlore.dev>
+In-Reply-To: <371898@nixpkgs.nixlore.dev>
+References: <371898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371946#issuecomment-2576411364
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371898#issuecomment-2576413516
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm fine with merging [Erethon@c8c0c92](https://github.com/Erethon/nixpkgs/commit/c8c0c9252e6df67c8e2f83565b2d30d24fc14aa3) ;)
-> 
-> Could you please open the corresponding PR?
+## `nixpkgs-review` result
 
-Done in https://github.com/NixOS/nixpkgs/pull/371951
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371898`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- niri
+- stardust-xr-kiara

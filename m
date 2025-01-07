@@ -1,15 +1,15 @@
-From: "naturallaw777" <naturallaw777@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: fix test errors
-Date: Tue, 07 Jan 2025 16:33:51 +0000
-Message-ID: <371815.c2575743418@nixpkgs.nixlore.dev>
-In-Reply-To: <371815@nixpkgs.nixlore.dev>
-References: <371815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sccache: 0.9.0 -> 0.9.1
+Date: Tue, 07 Jan 2025 16:36:17 +0000
+Message-ID: <371803.merged.1736267777@nixpkgs.nixlore.dev>
+In-Reply-To: <371803@nixpkgs.nixlore.dev>
+References: <371803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371815#issuecomment-2575743418
-X-GitHub-Login: naturallaw777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371803
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad for posting the duplicate. I guess I did not see the previous comment. Anyways, thanks again for all your hard work to get this resolved!
+Merged into master as e800f86f0773b3f6002629d4e103e6b9a739f8de.

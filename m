@@ -1,45 +1,47 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Michael Raitza" <spacefrogg-git@spacefrogg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdeltachat: 1.152.2 -> 1.153.0
-Date: Tue, 07 Jan 2025 16:14:19 +0000
-Message-ID: <371844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdeltachat: 1.152.2 -> 1.153.0
+Date: Tue, 07 Jan 2025 16:14:20 +0000
+Message-ID: <371844.patch.55bd4d4796ee@nixpkgs.nixlore.dev>
+In-Reply-To: <371844@nixpkgs.nixlore.dev>
+References: <371844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371844/commits/55bd4d4796ee798d2a8c3e913cf687e50a3baec8
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371844
-base-commit: a0a52ffcd05fa9f440f52bc6207ec34568f5126b
+diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
+index 9c740ff6cd29..529e01227574 100644
+--- a/pkgs/by-name/li/libdeltachat/package.nix
++++ b/pkgs/by-name/li/libdeltachat/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdeltachat";
+-  version = "1.152.2";
++  version = "1.153.0";
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-core-rust";
+     tag = "v${version}";
+-    hash = "sha256-NPdUHBge6k2BqWf6SxA35Tqo0xGjFIIU2t5dbdnbMGg=";
++    hash = "sha256-kRyDmbz17zHCDfIvxejEvNZTRRF0bHApa3jT5hs4htM=";
+   };
+ 
+   patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     pname = "deltachat-core-rust";
+     inherit version src;
+-    hash = "sha256-AbFtGL63wl2fo4rbxq8Hx8VvEw64sawtLHS8jQ496Vw=";
++    hash = "sha256-hPfWyJbBFFlh+Cy1ZrzJ9mq1nhEVr+GGTneMkqYfAtk=";
+   };
+ 
+   nativeBuildInputs = [

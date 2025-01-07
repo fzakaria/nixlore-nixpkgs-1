@@ -1,15 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suyu: init at 0.0.4
-Date: Tue, 07 Jan 2025 17:54:46 +0000
-Message-ID: <368117.merged.1736272486@nixpkgs.nixlore.dev>
-In-Reply-To: <368117@nixpkgs.nixlore.dev>
-References: <368117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: build from source
+Date: Tue, 07 Jan 2025 19:42:31 +0000
+Message-ID: <368138.c2576092180@nixpkgs.nixlore.dev>
+In-Reply-To: <368138@nixpkgs.nixlore.dev>
+References: <368138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368117
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368138#issuecomment-2576092180
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 335a1ff8dcaa73ab92437b7444f0bddc543197b0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368138`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rquickshare
+- rquickshare-legacy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rquickshare
+- rquickshare-legacy

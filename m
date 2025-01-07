@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove with lib in meta, will be dismembered later
-Date: Tue, 07 Jan 2025 13:44:54 +0000
-Message-ID: <371665.c2575330596@nixpkgs.nixlore.dev>
-In-Reply-To: <371665@nixpkgs.nixlore.dev>
-References: <371665@nixpkgs.nixlore.dev>
+Subject: Re: #365711 causes EGL to break in sway when using nvidia
+Date: Tue, 07 Jan 2025 13:45:18 +0000
+Message-ID: <371697.c2575331399@nixpkgs.nixlore.dev>
+In-Reply-To: <371697@nixpkgs.nixlore.dev>
+References: <371697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371665#issuecomment-2575330596
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371697#issuecomment-2575331399
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed now because with the merge conflicts rebase it's becoming kinda pointless to keep that way.
+> Using latest drivers 565.77.
+
+In that case this is not the right issue, OP was running 550.135

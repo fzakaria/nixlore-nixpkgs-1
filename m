@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shringe" <Shringe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutemaze: 1.3.3 -> 1.3.4
-Date: Tue, 07 Jan 2025 00:44:48 +0000
-Message-ID: <371620.patch.6f0145886bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <371620@nixpkgs.nixlore.dev>
-References: <371620@nixpkgs.nixlore.dev>
+Subject: Package request: wofi-power-menu
+Date: Tue, 07 Jan 2025 00:46:15 +0000
+Message-ID: <371621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371620/commits/6f0145886bd4d7566c5668613837ee5378316322
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371621
+X-GitHub-Login: Shringe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cutemaze/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/games/cutemaze/default.nix b/pkgs/games/cutemaze/default.nix
-index f2f741934f25..348414d96144 100644
---- a/pkgs/games/cutemaze/default.nix
-+++ b/pkgs/games/cutemaze/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cutemaze";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchurl {
-     url = "https://gottcode.org/cutemaze/cutemaze-${version}.tar.bz2";
--    hash = "sha256-WvbeA1zgaGx5Hw5JeYrYX72MJw3Ou1VnAbB6R6Y0Rpw=";
-+    hash = "sha256-DKWg/wuWSsjs9dkJlanIxQhVWpebWRx5h6SRi5yFm84=";
-   };
- 
-   nativeBuildInputs = [
+Wofi power menu inspired by [rofi-power-menu](https://github.com/jluttine/rofi-power-menu) and written in Rust.
+
+## Metadata
+
+* homepage URL: https://github.com/szaffarano/wofi-power-menu?tab=readme-ov-file
+* source URL: https://github.com/szaffarano/wofi-power-menu?tab=readme-ov-file
+* license: mit
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371621

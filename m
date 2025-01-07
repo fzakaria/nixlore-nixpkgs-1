@@ -1,29 +1,33 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inori: init at 0.2.2
-Date: Tue, 07 Jan 2025 12:56:20 +0000
-Message-ID: <371762.rc1905417929@nixpkgs.nixlore.dev>
-In-Reply-To: <371762.patch.4882bd152bbc@nixpkgs.nixlore.dev>
-References: <371762@nixpkgs.nixlore.dev> <371762.patch.4882bd152bbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snakefmt: init at 0.10.2
+Date: Tue, 07 Jan 2025 12:56:44 +0000
+Message-ID: <371774.rc1905418453@nixpkgs.nixlore.dev>
+In-Reply-To: <371774.patch.d810e9e93662@nixpkgs.nixlore.dev>
+References: <371774@nixpkgs.nixlore.dev> <371774.patch.d810e9e93662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371762#discussion_r1905417929
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371774#discussion_r1905418453
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inori/package.nix b/pkgs/by-name/in/inori/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/sn/snakefmt/package.nix b/pkgs/by-name/sn/snakefmt/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
+> +    black
+> +    click
+> +    importlib-metadata
+> +    toml
+> +  ];
 > +
-> +  passthru.updateScript = nix-update-script { };
+> +  pythonImportsCheck = [ "snakefmt" ];
 > +
-> +  meta = {
-> +    description = "Client for the Music Player Daemon (MPD)";
-> +    homepage = "https://github.com/eshrh/inori";
-> +    license = lib.licenses.gpl3Only;
-> +    platforms = lib.platforms.all;
 
-```suggestion
-    platforms = lib.platforms.unix;
+```nix
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 ```

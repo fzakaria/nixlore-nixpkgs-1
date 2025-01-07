@@ -1,28 +1,27 @@
-From: "sliedes" <sliedes@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-remote-ssh: Use $VSCODE_AGENT_FOLDER instead of ~/.vscode-server to unbreak insiders
-Date: Tue, 07 Jan 2025 16:07:41 +0000
-Message-ID: <371839.rc1905688857@nixpkgs.nixlore.dev>
-In-Reply-To: <371839.patch.b1c4f6f89181@nixpkgs.nixlore.dev>
-References: <371839@nixpkgs.nixlore.dev> <371839.patch.b1c4f6f89181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/16]_{folly,fizz,mvfst,wangle,fbthrift,fb303,edenc?= =?utf-8?q?ommon,watchman}:_2024.12.09.00_->_2025.01.06.00,_add_patches_fo?= =?utf-8?q?r_glog_=E2=89=A5_0.7.0?=
+Date: Tue, 07 Jan 2025 16:08:04 +0000
+Message-ID: <371610.rc1905689334@nixpkgs.nixlore.dev>
+In-Reply-To: <371610.rc1905035904@nixpkgs.nixlore.dev>
+References: <371610@nixpkgs.nixlore.dev> <371610.rc1905035904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371839#discussion_r1905688857
-X-GitHub-Login: sliedes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610#discussion_r1905689334
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode-remote.remote-ssh/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode-remote.remote-ssh/default.nix
-> @@ -67,12 +67,12 @@ let
->      ${lib.optionalString useLocalExtensions ''
->        # Use local extensions
->        if [ -d $HOME/.vscode/extensions ]; then
+> diff --git a/pkgs/by-name/ed/edencommon/glog-0.7.patch b/pkgs/by-name/ed/edencommon/glog-0.7.patch
+> @@ -0,0 +1,27 @@
+> [...]
+> ++++ b/CMakeLists.txt
+> +@@ -50,8 +50,7 @@
+> +   "${CMAKE_CURRENT_SOURCE_DIR}/build/fbcode_builder/CMake"
+> +   ${CMAKE_MODULE_PATH})
+> + 
+> +-find_package(Glog MODULE REQUIRED)
+> +-include_directories(${GLOG_INCLUDE_DIR})
+> ++find_package(Glog CONFIG REQUIRED)
 
-Note that here we still refer to `$HOME/.vscode/extensions` instead of, conditionally, `$HOME/.vscode-insiders/extensions`. I think this is a bit tricky decision in some ways: non-insiders generally uses `~/.vscode` and insiders `~/.vscode-insiders`. However, the fact that a user locally uses insiders by no means seems to require that they also use insiders on the remote when working on it locally.
-
-In any case, IIUC:
-
-- This "use local extensions" is a nixpkgs enhancement not supported by upstream vscode?
-- This PR still does not break any use case by not changing this, and does fix remote SSH on insiders. If `useLocalExtensions`, it would use the extensions from a local non-insiders version of vscode, which IMO may or may not be what the user wants (either option seems right in some cases and wrong in some), but probably should generally work.
-
-So I just left this as is.
+They require signing a CLA and there’s an open Folly issue with a link to the AUR patch that they’ve completely ignored for half a year. These libraries are all thrown‐over‐the‐wall source dumps exported from Facebook’s monorepo that are a pain to build externally; their provided build scripts just download fixed versions of all their dependencies into place, so I’m not sure they care. Agreed that it would be nice for them to fix it upstream though and perhaps I’ll find the time to jump through all the hoops, but I just wanted to get thousands of builds unblocked on `staging-next` for now.

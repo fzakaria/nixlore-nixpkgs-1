@@ -1,36 +1,39 @@
-From: "gale-explores" <gale-explores@users.noreply.github.com>
+From: "gale" <git@galewebsite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slimevr-server: fix OSC support
-Date: Tue, 07 Jan 2025 04:19:14 +0000
-Message-ID: <371677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slimevr-server: fix OSC support
+Date: Tue, 07 Jan 2025 04:19:15 +0000
+Message-ID: <371677.patch.14d97890361d@nixpkgs.nixlore.dev>
+In-Reply-To: <371677@nixpkgs.nixlore.dev>
+References: <371677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371677/commits/14d97890361d49ca4a9415788cabd98f86d3014b
 X-GitHub-Login: gale-explores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #371329.
-
-See https://github.com/SlimeVR/SlimeVR-Server/pull/1133 for why SlimeVR currently uses an older JavaOSC version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/slimevr-server/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371677
-base-commit: 66ca9869c7588aaf8077e454674877c382b91451
+diff --git a/pkgs/by-name/sl/slimevr-server/package.nix b/pkgs/by-name/sl/slimevr-server/package.nix
+index 2cc03b62f794..18f855bd4811 100644
+--- a/pkgs/by-name/sl/slimevr-server/package.nix
++++ b/pkgs/by-name/sl/slimevr-server/package.nix
+@@ -4,13 +4,14 @@
+   runCommand,
+   replaceVars,
+   slimevr,
+-  jdk17_headless,
++  jdk17,
+   gradle,
+   hidapi,
+   makeWrapper,
+ }:
+ let
+-  java = jdk17_headless;
++  # JDK can't be headless while SlimeVR uses JavaOSC 0.8.
++  java = jdk17;
+   # Without this the hidapi bundled with `org.hid4java:hid4java` will be used.
+   # The bundled version won't be able to find `libudev.so.1`.
+   javaOptions =

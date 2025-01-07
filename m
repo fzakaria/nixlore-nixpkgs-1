@@ -1,30 +1,18 @@
-From: "addict3d" <addict3d@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: add toolchain paths to gradle.properties
-Date: Tue, 07 Jan 2025 17:37:14 +0000
-Message-ID: <366929.rc1905831281@nixpkgs.nixlore.dev>
-In-Reply-To: <366929.rc1899433300@nixpkgs.nixlore.dev>
-References: <366929@nixpkgs.nixlore.dev> <366929.rc1899433300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_upbound:_0.36.1_->_0.36.2,_upbound-main:_0.37.0?= =?utf-8?q?-0.rc.0.38.g797e121_->=E2=80=A6?=
+Date: Tue, 07 Jan 2025 23:42:21 +0000
+Message-ID: <366766.rc1906162234@nixpkgs.nixlore.dev>
+In-Reply-To: <366766.rc1896953390@nixpkgs.nixlore.dev>
+References: <366766@nixpkgs.nixlore.dev> <366766.rc1896953390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366929#discussion_r1905831281
-X-GitHub-Login: addict3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366766#discussion_r1906162234
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -100,6 +103,8 @@ rec {
->            makeWrapper ${java}/bin/java $out/bin/gradle \
->              ${varDefs}
->              --add-flags "-classpath $gradle_launcher_jar org.gradle.launcher.GradleMain${toolchain.property}"
-> +
-> +          echo "${toolchain.paths}" > $out/lib/gradle/gradle.properties
+> diff --git a/pkgs/by-name/up/upbound/update.sh b/pkgs/by-name/up/upbound/update.sh
 
-How about this?
-
-```bash
--          echo "${toolchain.paths}" > $out/lib/gradle/gradle.properties
-+          if [[ -n "${toString javaToolchains}" ]]; then
-+            echo "${toolchain.paths}" > $out/lib/gradle/gradle.properties
-+          fi
-```
+Done.
+I have done it in Haskell.

@@ -1,51 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DictXiong" <DictXiong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-kdl: init
-Date: Tue, 07 Jan 2025 10:18:07 +0000
-Message-ID: <371287.c2574909518@nixpkgs.nixlore.dev>
-In-Reply-To: <371287@nixpkgs.nixlore.dev>
-References: <371287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doh-server: init
+Date: Tue, 07 Jan 2025 10:38:41 +0000
+Message-ID: <371075.rc1905256209@nixpkgs.nixlore.dev>
+In-Reply-To: <371075.rc1905175612@nixpkgs.nixlore.dev>
+References: <371075@nixpkgs.nixlore.dev> <371075.rc1905175612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371287#issuecomment-2574909518
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#discussion_r1905256209
+X-GitHub-Login: DictXiong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/doh-server.md b/nixos/modules/services/networking/doh-server.md
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +```nix
+> +services.doh-server = {
+> +  enable = true;
+> +  settings = {
+> +    listen = [ ":443" ];
+> +    upstream = [ "udp:1.1.1.1:53" ];
+> +    cert = "/path/to/cert.crt";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371287`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- diffsitter
-- tree-sitter-grammars.tree-sitter-kdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- diffsitter
-- tree-sitter-grammars.tree-sitter-kdl
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- diffsitter
-- tree-sitter-grammars.tree-sitter-kdl
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- diffsitter
-- tree-sitter-grammars.tree-sitter-kdl
+Maybe `systemd.services.doh-server` should configure `requires` and `after` instead of `requiredBy` and `before`?

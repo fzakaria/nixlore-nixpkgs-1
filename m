@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxefmsynth: fix possible vst2sdk license violation
+Subject: Re: [PATCH 0/2] airwindows: init at 0-unstable-2025-01-06
 Date: Tue, 07 Jan 2025 14:19:13 +0000
-Message-ID: <371766.c2575403732@nixpkgs.nixlore.dev>
-In-Reply-To: <371766@nixpkgs.nixlore.dev>
-References: <371766@nixpkgs.nixlore.dev>
+Message-ID: <371817.c2575403705@nixpkgs.nixlore.dev>
+In-Reply-To: <371817@nixpkgs.nixlore.dev>
+References: <371817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371766#issuecomment-2575403732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371817#issuecomment-2575403705
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

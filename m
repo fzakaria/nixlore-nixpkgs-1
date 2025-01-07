@@ -1,15 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jbbjarnason" <jbbjarnason@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swt: 4.33 -> 4.34
-Date: Tue, 07 Jan 2025 11:21:15 +0000
-Message-ID: <371498.merged.1736248875@nixpkgs.nixlore.dev>
-In-Reply-To: <371498@nixpkgs.nixlore.dev>
-References: <371498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zerotier desktop UI
+Date: Tue, 07 Jan 2025 11:21:46 +0000
+Message-ID: <371419.c2575037669@nixpkgs.nixlore.dev>
+In-Reply-To: <371419@nixpkgs.nixlore.dev>
+References: <371419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371498
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#issuecomment-2575037669
+X-GitHub-Login: jbbjarnason
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abc3278076e26d822c3b9145f72041df580d156.
+@SigmaSquadron I have made most of your suggestions but I am not sure how I can fix the workflow error:
+
+```bash
+        … while realising the context of path '/nix/store/2cqv3q50q5lcq9yjc4f11s062ilibdyc-source/Cargo.lock'
+
+       error: path '/nix/store/a962j472psil967m5nq25ksam01fn6vi-source.drv' is not valid
+```
+
+Do you have a suggestion on how to fix it or how I can debug this locally?
+
+Thanks for your time.

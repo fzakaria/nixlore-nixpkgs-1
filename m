@@ -1,17 +1,49 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.10.2 -> 4.10.3
-Date: Tue, 07 Jan 2025 15:06:03 +0000
-Message-ID: <371819.c2575528128@nixpkgs.nixlore.dev>
-In-Reply-To: <371819@nixpkgs.nixlore.dev>
-References: <371819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protoc-gen-dart: 3.1.0 -> 21.1.2
+Date: Tue, 07 Jan 2025 15:06:27 +0000
+Message-ID: <371758.c2575529007@nixpkgs.nixlore.dev>
+In-Reply-To: <371758@nixpkgs.nixlore.dev>
+References: <371758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371819#issuecomment-2575528128
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371758#issuecomment-2575529007
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Webcord usually doesn't play nicely with the latest electron version, but since 31 is EOL soon switching to at least electron 32 would be nice.
+## `nixpkgs-review` result
 
-I'm sorry, I can't understand: in the `pkgs/top-level/all-packages.nix` electron already corresponds to version 32. What should I do?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371758`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- discourse
+- discourseAllPlugins
+
+  :white_check_mark: 19 packages built:
+
+- dart-sass
+- dart-sass.pubcache
+- gitlab
+- gitlab-ee
+- homer
+- jekyll
+- jsonnet
+- jsonnet.doc
+- multipass
+- protoc-gen-dart
+- protoc-gen-dart.pubcache
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- shopware-cli
+- voicevox

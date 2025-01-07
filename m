@@ -1,35 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doh-server: init
-Date: Tue, 07 Jan 2025 11:00:38 +0000
-Message-ID: <371075.rc1905283055@nixpkgs.nixlore.dev>
-In-Reply-To: <371075.rc1905175612@nixpkgs.nixlore.dev>
-References: <371075@nixpkgs.nixlore.dev> <371075.rc1905175612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swt: 4.33 -> 4.34
+Date: Tue, 07 Jan 2025 11:05:25 +0000
+Message-ID: <371498.c2575006473@nixpkgs.nixlore.dev>
+In-Reply-To: <371498@nixpkgs.nixlore.dev>
+References: <371498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#discussion_r1905283055
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371498#issuecomment-2575006473
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/doh-server.md b/nixos/modules/services/networking/doh-server.md
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +```nix
-> +services.doh-server = {
-> +  enable = true;
-> +  settings = {
-> +    listen = [ ":443" ];
-> +    upstream = [ "udp:1.1.1.1:53" ];
-> +    cert = "/path/to/cert.crt";
+> No build regressions and tuxguitar still opens.
 
-> Maybe `systemd.services.doh-server` should configure `requires` and `after` instead of `requiredBy` and `before`?
-
-It's probably should be
-```
-wants = [ "acme-finished-${domain}.target" ]
-after = [ "acme-${domain}.service" ];
-```
-
-See https://github.com/NixOS/nixpkgs/blob/8f3e1f807051e32d8c95cd12b9b421623850a34d/nixos/modules/services/web-servers/caddy/default.nix#L416
+Thanks for the review. Removed `swt_jdk8` and will merge when CI is green.

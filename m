@@ -1,15 +1,15 @@
-From: "v-kat" <v-kat@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_netlify-cli_12.2.4_=E2=86=92_17.10.1?=
-Date: Sat, 28 Dec 2024 01:56:52 +0000
-Message-ID: <273812.closed.1735351012@nixpkgs.nixlore.dev>
-In-Reply-To: <273812@nixpkgs.nixlore.dev>
-References: <273812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
+Date: Tue, 07 Jan 2025 23:14:26 +0000
+Message-ID: <274052.c2576405266@nixpkgs.nixlore.dev>
+In-Reply-To: <274052@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273812
-X-GitHub-Login: v-kat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#issuecomment-2576405266
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@FliegendeWurst uncertain what redirects are or why I need them? There's nothing to redirect from?

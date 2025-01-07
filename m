@@ -1,39 +1,33 @@
 From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/34] openbsd.getent: init, set as default on OpenBSD
-Date: Tue, 07 Jan 2025 06:32:13 +0000
-Message-ID: <371699.patch.6560f2359d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/34] openbsd.shutdown: init
+Date: Tue, 07 Jan 2025 06:32:14 +0000
+Message-ID: <371699.patch.b5cacdcc0e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <371699@nixpkgs.nixlore.dev>
 References: <371699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371699/commits/6560f2359d6ee05369d12a6c389b5141ad8ad202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371699/commits/b5cacdcc0e4e39cffeaf10f0664ebd93ae12a652
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/openbsd/pkgs/getent.nix | 1 +
- pkgs/top-level/unixtools.nix                 | 1 +
- 2 files changed, 2 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/getent.nix
+ pkgs/os-specific/bsd/openbsd/pkgs/shutdown.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/shutdown.nix
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/getent.nix b/pkgs/os-specific/bsd/openbsd/pkgs/getent.nix
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/shutdown.nix b/pkgs/os-specific/bsd/openbsd/pkgs/shutdown.nix
 new file mode 100644
-index 000000000000..4d812f506b4d
+index 000000000000..15c602455866
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/getent.nix
-@@ -0,0 +1 @@
-+{ mkDerivation }: mkDerivation { path = "usr.bin/getent"; }
-diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
-index 93bb34bba20d..ad308da838b7 100644
---- a/pkgs/top-level/unixtools.nix
-+++ b/pkgs/top-level/unixtools.nix
-@@ -88,6 +88,7 @@ let
-               else pkgs.netbsd.getent;
-       darwin = pkgs.netbsd.getent;
-       freebsd = pkgs.freebsd.getent;
-+      openbsd = pkgs.openbsd.getent;
-     };
-     getopt = {
-       linux = pkgs.util-linux;
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/shutdown.nix
+@@ -0,0 +1,8 @@
++{ mkDerivation }:
++mkDerivation {
++  path = "sbin/shutdown";
++
++  preBuild = ''
++    sed -i 's/4550/0550/' Makefile
++  '';
++}

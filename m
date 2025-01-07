@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimerjs: remove
-Date: Tue, 07 Jan 2025 10:58:51 +0000
-Message-ID: <371637.merged.1736247531@nixpkgs.nixlore.dev>
-In-Reply-To: <371637@nixpkgs.nixlore.dev>
-References: <371637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.27.0 -> 5.27.1
+Date: Tue, 07 Jan 2025 11:07:28 +0000
+Message-ID: <371635.merged.1736248048@nixpkgs.nixlore.dev>
+In-Reply-To: <371635@nixpkgs.nixlore.dev>
+References: <371635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371637
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371635
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff21010b04f305ef51db7eacb23a78e56566152e.
+Merged into master as 27b26e3e93b3f15a7511b6691b44a734ccd0bc75.

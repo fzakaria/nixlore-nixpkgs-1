@@ -1,20 +1,48 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phase-cli: init at 1.18.6
-Date: Tue, 07 Jan 2025 16:01:14 +0000
-Message-ID: <370308.c2575656849@nixpkgs.nixlore.dev>
-In-Reply-To: <370308@nixpkgs.nixlore.dev>
-References: <370308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pycrdt: 0.10.9 -> 0.12.8
+Date: Tue, 07 Jan 2025 16:02:56 +0000
+Message-ID: <370369.c2575660823@nixpkgs.nixlore.dev>
+In-Reply-To: <370369@nixpkgs.nixlore.dev>
+References: <370369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370308#issuecomment-2575656849
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370369#issuecomment-2575660823
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @genga898 Thanks for taking this on, really appreciate it! Great job building it from source too. 🦾
-> 
-> Curious - any specific reason only the `x86_64-linux` is selected in the PR description as the target platform? I believe this PR should cover all the targets.
+## `nixpkgs-review` result
 
-I tick the machine that I have used to package it, most of the time ofborg will build for all platforms and let me know if it doesn't work on any, you can test it out on a mac 
-`nix build github:genga898/nixpkgs/cd464e4736d8be4c328273eb02a4997c951e59b5#phase-cli`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370369`
+
+---
+### `x86_64-linux`
+
+  :x: 16 packages failed to build:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist

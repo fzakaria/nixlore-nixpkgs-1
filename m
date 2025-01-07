@@ -1,48 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nimish-ks" <nimish-ks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pycrdt: 0.10.9 -> 0.12.8
-Date: Tue, 07 Jan 2025 16:02:56 +0000
-Message-ID: <370369.c2575660823@nixpkgs.nixlore.dev>
-In-Reply-To: <370369@nixpkgs.nixlore.dev>
-References: <370369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phase-cli: init at 1.18.6
+Date: Tue, 07 Jan 2025 16:11:06 +0000
+Message-ID: <370308.c2575681703@nixpkgs.nixlore.dev>
+In-Reply-To: <370308@nixpkgs.nixlore.dev>
+References: <370308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370369#issuecomment-2575660823
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370308#issuecomment-2575681703
+X-GitHub-Login: nimish-ks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > @genga898 Thanks for taking this on, really appreciate it! Great job building it from source too. 🦾
+> > Curious - any specific reason only the `x86_64-linux` is selected in the PR description as the target platform? I believe this PR should cover all the targets.
+> 
+> I tick the machine that I have used to package it, most of the time ofborg will build for all platforms and let me know if it doesn't work on any, you can test it out on a mac `nix build github:genga898/nixpkgs/7234911925e12b90ecc959742102475ea5c21b7a#phase-cli`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370369`
-
----
-### `x86_64-linux`
-
-  :x: 16 packages failed to build:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-- python313Packages.pycrdt.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pycrdt
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python312Packages.pycrdt.dist
+Makes sense. Cheers.

@@ -1,29 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.runstats: init at 2.0.0
-Date: Tue, 07 Jan 2025 16:18:24 +0000
-Message-ID: <371277.c2575703938@nixpkgs.nixlore.dev>
-In-Reply-To: <371277@nixpkgs.nixlore.dev>
-References: <371277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doh-server: init
+Date: Tue, 07 Jan 2025 16:20:54 +0000
+Message-ID: <371075.r2534834294@nixpkgs.nixlore.dev>
+In-Reply-To: <371075@nixpkgs.nixlore.dev>
+References: <371075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371277#issuecomment-2575703938
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#pullrequestreview-2534834294
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks perfect!
 
-Command: `nixpkgs-review pr 371277`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.runstats
-- python312Packages.runstats.dist
-- python313Packages.runstats
-- python313Packages.runstats.dist
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

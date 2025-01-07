@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AstroSnail" <AstroSnail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opnborg: 0.1.51 -> 0.1.54
-Date: Tue, 07 Jan 2025 06:26:07 +0000
-Message-ID: <371698.patch.c64526f7d438@nixpkgs.nixlore.dev>
-In-Reply-To: <371698@nixpkgs.nixlore.dev>
-References: <371698@nixpkgs.nixlore.dev>
+Subject: Re: #365711 causes EGL to break in sway when using nvidia
+Date: Tue, 07 Jan 2025 06:26:08 +0000
+Message-ID: <371697.c2574481705@nixpkgs.nixlore.dev>
+In-Reply-To: <371697@nixpkgs.nixlore.dev>
+References: <371697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371698/commits/c64526f7d438a6309623a77d5d1260e58a70fddf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371697#issuecomment-2574481705
+X-GitHub-Login: AstroSnail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opnborg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@FliegendeWurst I don't have another (current) nvidia gpu to test, so I can't be certain. My non-expert suspicion is that it affects all sway+nvidia users who accidentally relied on nvidia stable being aliased to latest instead of production. (as was my case)
 
-diff --git a/pkgs/by-name/op/opnborg/package.nix b/pkgs/by-name/op/opnborg/package.nix
-index 3adf8953bc38..f683f27711ca 100644
---- a/pkgs/by-name/op/opnborg/package.nix
-+++ b/pkgs/by-name/op/opnborg/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "opnborg";
--  version = "0.1.51";
-+  version = "0.1.54";
- 
-   src = fetchFromGitHub {
-     owner = "paepckehh";
-     repo = "opnborg";
-     rev = "v${version}";
--    hash = "sha256-HcQl5R+xzk5HUVBUecI7KsrCfz/WK80hZ4oCOSHOGs8=";
-+    hash = "sha256-N6tZqHyL3bOkXJrn4qMVpUR3tQHa8DiurRqy6BJnK+Y=";
-   };
- 
-   vendorHash = "sha256-REXJryUcu+/AdVx1aK0nJ98Wq/EdhrZqL24kC1wK6mc=";
+@NklsCh I'm sure bisecting is very common for a nixos developer, but it's upsetting for a non-developer nixos-user. I don't want my normal daily usage of nixos to involve rebooting 10 times to find an issue that suddenly arose.
+
+As I said, I don't disagree with the change, but I wonder if there's some kind of communication channel where users can be notified of this change.

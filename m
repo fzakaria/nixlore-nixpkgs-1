@@ -1,129 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dotnet: default to source-built sdk/runtimes
-Date: Tue, 07 Jan 2025 17:39:00 +0000
-Message-ID: <363008.c2575876997@nixpkgs.nixlore.dev>
-In-Reply-To: <363008@nixpkgs.nixlore.dev>
-References: <363008@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 17:39:38 +0000
+Message-ID: <363008.rc1905833993@nixpkgs.nixlore.dev>
+In-Reply-To: <363008.patch.07271da986a0@nixpkgs.nixlore.dev>
+References: <363008@nixpkgs.nixlore.dev> <363008.patch.07271da986a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363008#issuecomment-2575876997
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363008#discussion_r1905833993
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -26,7 +26,15 @@ buildDotnetModule rec {
+> [...]
+> +  dotnetInstallFlags = [
+> +    "--framework"
+> +    "net8.0"
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace ${projectFile} ${testProjectFile} \
+> +      --replace-fail '<TargetFrameworks>net8.0;net462' '<TargetFrameworks>net8.0'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363008`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 104 packages built:
-
-- ArchiSteamFarm
-- alcom
-- alttpr-opentracker
-- am2rlauncher
-- avalonia-ilspy
-- avdump3
-- azure-artifacts-credprovider
-- bicep
-- blendfarm
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- clps2c-compiler
-- cyclonedx-cli
-- dafny
-- denaro
-- dependency-track
-- depotdownloader
-- discordchatexporter-cli
-- discordchatexporter-desktop
-- dotnet-aspnetcore
-- dotnet-aspnetcore.man
-- dotnet-aspnetcore_9
-- dotnet-aspnetcore_9.man
-- dotnet-outdated
-- dotnet-repl
-- dotnet-runtime
-- dotnet-runtime.man
-- dotnet-runtime_9
-- dotnet-runtime_9.man
-- dotnet-sdk_9
-- dotnet-sdk_9.man
-- dotnetCorePackages.aspnetcore_8_0-bin
-- dotnetCorePackages.aspnetcore_9_0-bin
-- dotnetCorePackages.runtime_8_0-bin
-- dotnetCorePackages.runtime_9_0-bin
-- dotnetCorePackages.sdk_8_0-bin
-- dotnetCorePackages.sdk_8_0_1xx-bin
-- dotnetCorePackages.sdk_8_0_3xx-bin
-- dotnetCorePackages.sdk_9_0-bin
-- famistudio
-- formula
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- ilspycmd
-- imewlconverter
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.clion
-- jetbrains.rider
-- juniper
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lidarr
-- lubelogger
-- lumafly
-- marksman
-- mesen
-- mqttmultimeter
-- msbuild-structured-log-viewer
-- msgraph-cli
-- nbxplorer
-- nexusmods-app
-- nexusmods-app-unfree
-- opentabletdriver
-- openutau
-- osu-lazer
-- parabolic
-- pinta
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- radarr
-- readarr
-- recyclarr
-- renode
-- renode-unstable
-- retrospy
-- ryujinx
-- ryujinx-greemdev
-- scarab
-- seq-cli
-- skeditor
-- slskd
-- smtp4dev
-- space-station-14-launcher
-- tagger
-- technitium-dns-server
-- technitium-dns-server-library
-- torrentstream
-- v2rayn
-- vrcadvert
-- whisparr
-- wiseunpacker
-- xivlauncher
-- yafc-ce
+Might want to add the ending tag to ensure we don't let any other SDKs pass?

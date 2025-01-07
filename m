@@ -1,20 +1,26 @@
-From: "S-K-Tiger" <S-K-Tiger@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add S-K-Tiger
-Date: Tue, 07 Jan 2025 18:03:58 +0000
-Message-ID: <371782.c2575922713@nixpkgs.nixlore.dev>
-In-Reply-To: <371782@nixpkgs.nixlore.dev>
-References: <371782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rutorrent: modernize, add `meta.changelog`
+Date: Tue, 07 Jan 2025 18:05:17 +0000
+Message-ID: <371869.c2575924950@nixpkgs.nixlore.dev>
+In-Reply-To: <371869@nixpkgs.nixlore.dev>
+References: <371869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371782#issuecomment-2575922713
-X-GitHub-Login: S-K-Tiger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371869#issuecomment-2575924950
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @S-K-Tiger, you don't need to create a separate pull request to add yourself to the maintainers list. In the comment you are referring to I just wanted to point out that adding yourself to the maintainers list and creating a new package should happen in two different _commits_ (that can still be part of the same pull request).
+## `nixpkgs-review` result
 
-For some reason I had the positions of "commits" and "merge requests" the wrong way around in my previous comment.
-It seems after my reading of the guidelines and requirements on how to properly contribute I ended up forgetting to proof read my own comments.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-My apologies for the confusion.
+Command: `nixpkgs-review pr 371869`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rutorrent

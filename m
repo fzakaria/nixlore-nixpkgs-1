@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "thohlt" <thohlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat: 4.4.4 -> 4.5.1
-Date: Tue, 07 Jan 2025 10:35:45 +0000
-Message-ID: <365341.merged.1736246145@nixpkgs.nixlore.dev>
-In-Reply-To: <365341@nixpkgs.nixlore.dev>
-References: <365341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
+Date: Tue, 07 Jan 2025 18:58:56 +0000
+Message-ID: <365218.c2576016519@nixpkgs.nixlore.dev>
+In-Reply-To: <365218@nixpkgs.nixlore.dev>
+References: <365218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365341
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#issuecomment-2576016519
+X-GitHub-Login: thohlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00895525b966419a68f6e686672b20b64e5f8af0.
+I have also tested all the functionality again using the given steps and using a local setup in the repository, see https://github.com/archtika/archtika/blob/main/nix/module.nix

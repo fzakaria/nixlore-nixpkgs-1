@@ -1,15 +1,15 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: #365711 causes EGL to break in sway when using nvidia
-Date: Tue, 07 Jan 2025 06:14:07 +0000
-Message-ID: <371697.c2574468498@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 06:14:41 +0000
+Message-ID: <371697.c2574469106@nixpkgs.nixlore.dev>
 In-Reply-To: <371697@nixpkgs.nixlore.dev>
 References: <371697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371697#issuecomment-2574468498
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371697#issuecomment-2574469106
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Respectfully, I don't understand your problem bisecting the nix repo is quite the common behaviour 😅
+I suppose we could change the default for that combination of options, if it affects all sway+nvidia users. Or does it rather depend on the GPU you have?

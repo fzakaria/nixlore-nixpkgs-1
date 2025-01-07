@@ -1,125 +1,77 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "Bohreromir" <Bohreromir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] casadi: unpin LLVM17
-Date: Tue, 07 Jan 2025 09:15:56 +0000
-Message-ID: <371734.patch.eb3709c112eb@nixpkgs.nixlore.dev>
-In-Reply-To: <371734@nixpkgs.nixlore.dev>
-References: <371734@nixpkgs.nixlore.dev>
+Subject: Failing rclone remount due to non existing flag --remount
+Date: Tue, 07 Jan 2025 09:22:22 +0000
+Message-ID: <371735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371734/commits/eb3709c112eb57f0040af373b9b8838b4c4627d7
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371735
+X-GitHub-Login: Bohreromir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/casadi/clang-19.diff | 35 ++++++++++++++++++++++++++++
- pkgs/by-name/ca/casadi/package.nix   | 17 +++++++++-----
- 2 files changed, 46 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ca/casadi/clang-19.diff
+## Describe the bug
 
-diff --git a/pkgs/by-name/ca/casadi/clang-19.diff b/pkgs/by-name/ca/casadi/clang-19.diff
-new file mode 100644
-index 000000000000..e7706cb320ba
---- /dev/null
-+++ b/pkgs/by-name/ca/casadi/clang-19.diff
-@@ -0,0 +1,35 @@
-+diff --git a/casadi/interfaces/clang/clang_compiler.hpp b/casadi/interfaces/clang/clang_compiler.hpp
-+index 7f54853..9f8d4b1 100644
-+--- a/casadi/interfaces/clang/clang_compiler.hpp
-++++ b/casadi/interfaces/clang/clang_compiler.hpp
-+@@ -52,7 +52,7 @@
-+ #include "llvm/IR/LLVMContext.h"
-+ //#include "llvm/IR/Verifier.h"
-+ #include <llvm/Support/FileSystem.h>
-+-#include <llvm/Support/Host.h>
-++#include <llvm/TargetParser/Host.h>
-+ #include <llvm/Support/ManagedStatic.h>
-+ #include <llvm/Support/Path.h>
-+ #include <llvm/Support/TargetSelect.h>
-+diff --git a/cmake/FindCLANG.cmake b/cmake/FindCLANG.cmake
-+index 4edf60b..f23a348 100644
-+--- a/cmake/FindCLANG.cmake
-++++ b/cmake/FindCLANG.cmake
-+@@ -16,7 +16,7 @@ set(CLANG_CXX_FLAGS "-fPIC -fvisibility-inlines-hidden -ffunction-sections -fdat
-+ set(CLANG_INCLUDE_DIR ${LLVM_INSTALL_PREFIX}/include)
-+ 
-+ # All clang libraries
-+-set(CLANG_DEP clangFrontend clangDriver clangCodeGen clangRewriteFrontend clangSerialization clangParse clangSema clangAnalysis clangEdit clangAST clangLex clangBasic ${LLVM_DEP})
-++set(CLANG_DEP clangFrontend clangDriver clangCodeGen clangRewriteFrontend clangSerialization clangParse clangSema clangAPINotes clangAnalysis clangEdit clangAST clangLex clangBasic ${LLVM_DEP})
-+ 
-+ # Get libraries
-+ set(CLANG_LIBRARIES)
-+@@ -86,7 +86,7 @@ set(CLANG_INCLUDE_DIR ${CLANG_LLVM_INCLUDE_DIR})
-+ 
-+ # All clang libraries
-+ set(CLANG_DEP clangFrontend clangDriver clangCodeGen clangRewriteFrontend clangSerialization
-+-              clangParse clangSema clangAnalysis clangEdit clangAST clangLex clangBasic)
-++              clangParse clangSema clangAPINotes clangAnalysis clangEdit clangAST clangLex clangBasic)
-+ 
-+ # Get libraries
-+ foreach(D ${CLANG_DEP})
-diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
-index 37bd4b1f567e..c8a33978313b 100644
---- a/pkgs/by-name/ca/casadi/package.nix
-+++ b/pkgs/by-name/ca/casadi/package.nix
-@@ -17,8 +17,9 @@
-   lib,
-   ipopt,
-   lapack,
--  llvmPackages_17, # llvm/Support/Host.h required by casadi 3.6.5 and not available in llvm 18
-+  llvmPackages,
-   mumps,
-+  ninja,
-   osqp,
-   pkg-config,
-   pythonSupport ? false,
-@@ -52,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/casadi/casadi/pull/3899/commits/274f4b23f73e60c5302bec0479fe1e92682b63d2.patch";
-       hash = "sha256-3GWEWlN8dKLD6htpnOQLChldcT3hE09JWLeuCfAhY+4=";
-     })
-+    # update include file path and link with clangAPINotes
-+    # https://github.com/casadi/casadi/issues/3969
-+    ./clang-19.diff
-   ];
- 
-   postPatch =
-@@ -64,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # nix provide lib/clang headers in libclang, not in llvm.
-       substituteInPlace casadi/interfaces/clang/CMakeLists.txt --replace-fail \
-         '$'{CLANG_LLVM_LIB_DIR} \
--        ${lib.getLib llvmPackages_17.libclang}/lib
-+        ${lib.getLib llvmPackages.libclang}/lib
- 
-       # help casadi find its own libs
-       substituteInPlace casadi/core/casadi_os.cpp --replace-fail \
-@@ -101,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
-+    ninja
-     pkg-config
-   ];
- 
-@@ -118,9 +123,9 @@ stdenv.mkDerivation (finalAttrs: {
-       hpipm
-       ipopt
-       lapack
--      llvmPackages_17.clang
--      llvmPackages_17.libclang
--      llvmPackages_17.llvm
-+      llvmPackages.clang
-+      llvmPackages.libclang
-+      llvmPackages.llvm
-       mumps
-       osqp
-       proxsuite
-@@ -140,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
-       python3Packages.numpy
-       python3Packages.python
-     ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages_17.openmp ];
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ];
- 
-   cmakeFlags = [
-     (lib.cmakeBool "WITH_PYTHON" pythonSupport)
+When mounting a rclone mount and switching config. rclone breaks, because nix is using the non existing flag "--remount"
+```shell
+Jan 07 10:04:58 hostname systemd[1]: Reloading /mnt/onedrive...
+Jan 07 10:04:58 hostname systemd[1]: Reload failed for /mnt/onedrive.
+Jan 07 10:04:58 hostname mount[16639]: Error: unknown flag: --remount
+Jan 07 10:04:58 hostname mount[16638]: Error: unknown flag: --remount
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. install rclone
+2. create config
+3. add mount to config
+```nix
+    fileSystems = {
+      "/mnt/onedrive" = {
+        device = "onedrive:";
+        fsType = "rclone";
+        options = [
+          "nodev"
+          "nofail"
+          "allow_other"
+          "args2env"
+          "config=/etc/rclone-mnt.conf"
+        ];
+      };
+   };
+```
+4. switch to new config
+5. switch again
+
+## Expected behavior
+
+Systemconfig switches to the new one, mounts are accessible.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.61, NixOS, 25.05 (Warbler), 25.05.20241115.5e4fbfb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/hfz1qqd0z8amlgn8qwich1dvkmldik36-source`
+
+## Notify maintainers
+
+@SuperSandro2000
+@tomfitzhenry
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371735

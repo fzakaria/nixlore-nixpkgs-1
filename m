@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flow-editor: init at 0.2.1
-Date: Tue, 07 Jan 2025 16:01:26 +0000
-Message-ID: <367866.rc1905680135@nixpkgs.nixlore.dev>
-In-Reply-To: <367866.patch.dcd0629aa1ce@nixpkgs.nixlore.dev>
-References: <367866@nixpkgs.nixlore.dev> <367866.patch.dcd0629aa1ce@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 16:07:17 +0000
+Message-ID: <367866.rc1905688223@nixpkgs.nixlore.dev>
+In-Reply-To: <367866.rc1905680135@nixpkgs.nixlore.dev>
+References: <367866@nixpkgs.nixlore.dev> <367866.rc1905680135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#discussion_r1905680135
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#discussion_r1905688223
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    ln -s ${callPackage ./build.zig.zon.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
 
-This fails the `nixpkgs-vet` check. I am not sure how to go around it though.
+All zig builds I referenced in nixpkgs all link the cache through the above method.

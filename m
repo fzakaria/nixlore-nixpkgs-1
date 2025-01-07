@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faust2jack: fix strictDeps build, magnetophonDSP.VoiceOfFaust: disable PIE hardening
-Date: Tue, 07 Jan 2025 09:49:01 +0000
-Message-ID: <370993.c2574843490@nixpkgs.nixlore.dev>
-In-Reply-To: <370993@nixpkgs.nixlore.dev>
-References: <370993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.mkdocstrings-python: 1.12.2 -> 1.13.0
+Date: Tue, 07 Jan 2025 11:03:11 +0000
+Message-ID: <370989.r2534036943@nixpkgs.nixlore.dev>
+In-Reply-To: <370989@nixpkgs.nixlore.dev>
+References: <370989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370993#issuecomment-2574843490
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370989#pullrequestreview-2534036943
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build of `magnetophonDSP.VoiceOfFaust` might depend on #370582 or some other PR. It works for me.
+Approved.
+
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>

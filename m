@@ -1,50 +1,40 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symcc: unpin LLVM17
-Date: Tue, 07 Jan 2025 12:57:29 +0000
-Message-ID: <371790.patch.6ca5e99a09c3@nixpkgs.nixlore.dev>
-In-Reply-To: <371790@nixpkgs.nixlore.dev>
-References: <371790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pypy39Packages: properly remove
+Date: Tue, 07 Jan 2025 12:58:08 +0000
+Message-ID: <371791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371790/commits/6ca5e99a09c30401f7b2fe4bcdafdabac11e85a5
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371791
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/symcc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Not sure why this wasn't caught by CI in the original PR.
 
-diff --git a/pkgs/by-name/sy/symcc/package.nix b/pkgs/by-name/sy/symcc/package.nix
-index fca634adcad8..a6e97cdd8f0b 100644
---- a/pkgs/by-name/sy/symcc/package.nix
-+++ b/pkgs/by-name/sy/symcc/package.nix
-@@ -4,8 +4,8 @@
-   fetchFromGitHub,
-   cmake,
-   ninja,
--  llvm_17,
--  clang_17,
-+  llvm,
-+  clang,
-   z3,
-   makeWrapper,
- }:
-@@ -48,13 +48,13 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    llvm_17
--    clang_17
-+    llvm
-+    clang
-     makeWrapper
-   ];
- 
-   buildInputs = [
--    llvm_17
-+    llvm
-     z3
-   ];
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371791
+base-commit: 0eae8eb5a8911b1326687f22410d55b9bf2db6b2

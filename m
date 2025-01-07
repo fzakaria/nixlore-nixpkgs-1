@@ -1,26 +1,27 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rc-9front: introduce package tests & do not assume /usr/bin/env and import from coreutils
-Date: Tue, 07 Jan 2025 18:46:10 +0000
-Message-ID: <279676.rc1905902643@nixpkgs.nixlore.dev>
-In-Reply-To: <279676.rc1521845218@nixpkgs.nixlore.dev>
-References: <279676@nixpkgs.nixlore.dev> <279676.rc1521845218@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 23:01:23 +0000
+Message-ID: <279676.rc1906137730@nixpkgs.nixlore.dev>
+In-Reply-To: <279676.patch.3e4621e5d917@nixpkgs.nixlore.dev>
+References: <279676@nixpkgs.nixlore.dev> <279676.patch.3e4621e5d917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279676#discussion_r1905902643
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279676#discussion_r1906137730
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/rc-9front/default.nix b/pkgs/shells/rc-9front/default.nix
-> @@ -38,6 +48,19 @@ stdenv.mkDerivation {
->    passthru = {
->      shellPath = "/bin/rc";
->      updateScript = unstableGitUpdater { shallowClone = false; };
-> +    tests = {
-> +      simple = runCommand "rc-test" { } ''
-> +        ${rc-9front}/bin/rc -c 'nl=`{echo} && \
-> +          res=`$nl{for(i in `{seq 1 10}) echo $i} && \
-> +          echo -n $res' >$out
+> diff --git a/pkgs/by-name/rc/rc-9front/package.nix b/pkgs/by-name/rc/rc-9front/package.nix
+> @@ -42,6 +52,19 @@ stdenv.mkDerivation {
+> [...]
+> +      path = runCommand "rc-path" { } ''
+> +        PATH='${coreutils}/bin:/a:/b:/c' ${rc-9front}/bin/rc -c 'echo $path(2-)' >$out
+> +        [ '/a /b /c' = "$(cat $out)" ]
+> +      '';
+> +    };
+>    };
+> 
+>    meta = with lib; {
 
-I tried this another time just to double check but it still doesn't seem like adding nawk to nativeBuildInputs makes it available within the tests, so I'm going to mark this as resolved.
+Can you get rid of `with lib;` here ?

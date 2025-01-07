@@ -1,26 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maskprocessor: init at 0.73
-Date: Tue, 07 Jan 2025 17:14:13 +0000
-Message-ID: <371349.c2575829919@nixpkgs.nixlore.dev>
-In-Reply-To: <371349@nixpkgs.nixlore.dev>
-References: <371349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-{gc,optimise}: make `dates` parameter more consistent
+Date: Tue, 07 Jan 2025 17:18:35 +0000
+Message-ID: <371483.c2575838336@nixpkgs.nixlore.dev>
+In-Reply-To: <371483@nixpkgs.nixlore.dev>
+References: <371483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371349#issuecomment-2575829919
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371483#issuecomment-2575838336
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ah, I didn't even know about that issue. If we can decide on the "correct" way I don't mind extending this PR to include autoUpgrade.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371349`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- maskprocessor
+In my implementation I chose to make gc/optimise more relaxed about their inputs rather than deprecate something. Personally I am content if I can at least use a consistent format in my config, I don't mind which one it is.

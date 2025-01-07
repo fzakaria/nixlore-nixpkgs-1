@@ -1,15 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mipmip" <mipmip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulky: 3.5 -> 3.6
-Date: Tue, 07 Jan 2025 11:12:44 +0000
-Message-ID: <371642.merged.1736248364@nixpkgs.nixlore.dev>
-In-Reply-To: <371642@nixpkgs.nixlore.dev>
-References: <371642@nixpkgs.nixlore.dev>
+Subject: zammad: service can't be configured without a locally running progresql
+Date: Tue, 07 Jan 2025 11:26:00 +0000
+Message-ID: <371757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371642
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371757
+X-GitHub-Login: mipmip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e591a7ae1ea2f3ebaf4d212e1997278bc4d79cc.
+There is no check for `services.zammad.database.createLocally` and there for systemd service failes because no local postgres service is running.
+
+https://github.com/NixOS/nixpkgs/blob/cbd8ec4de4469333c82ff40d057350c30e9f7d36/nixos/modules/services/development/zammad.nix#L304
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371757

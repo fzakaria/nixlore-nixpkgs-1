@@ -1,29 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: init lib.stringsWithDeps.textClosureList
-Date: Tue, 07 Jan 2025 07:21:48 +0000
-Message-ID: <369776.rc1905006361@nixpkgs.nixlore.dev>
-In-Reply-To: <369776.patch.adbc2b154804@nixpkgs.nixlore.dev>
-References: <369776@nixpkgs.nixlore.dev> <369776.patch.adbc2b154804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix gcc14
+Date: Tue, 07 Jan 2025 07:40:03 +0000
+Message-ID: <369729.c2574579453@nixpkgs.nixlore.dev>
+In-Reply-To: <369729@nixpkgs.nixlore.dev>
+References: <369729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369776#discussion_r1905006361
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369729#issuecomment-2574579453
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
-> @@ -52,10 +52,81 @@ let
-> [...]
-> +    ```
-> +    :::
-> +
-> +    Common real world usages are:
-> +    - Ordering the dependent phases of `system.activationScripts`
-> +    - Ordering the dependent phases of `system.userActivationScripts`
-> +
-> +    For further examples see: [NixOS activation script)(https://nixos.org/manual/nixos/stable/#sec-activation-script)
+What the status : 
+- build work great
+- gcc14 issue fixed
+- boost issue fixed
+- but in 24.11 when you running the software is crashing after 5-10sec (have remove my profile to test but is same)
+So i think if anyone can build this app in 25.05 to see if is running without issue ?
+I think this is only issue on 24.11.
+if all is ok this PR just would be not backport to 24.11
 
-```suggestion
-    For further examples see: [NixOS activation script](https://nixos.org/manual/nixos/stable/#sec-activation-script)
-```
+Best Regards

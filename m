@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swt: 4.33 -> 4.34
-Date: Tue, 07 Jan 2025 08:17:19 +0000
-Message-ID: <371498.r2533645377@nixpkgs.nixlore.dev>
-In-Reply-To: <371498@nixpkgs.nixlore.dev>
-References: <371498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: remove `oniguruma` build input
+Date: Tue, 07 Jan 2025 08:23:11 +0000
+Message-ID: <371536.c2574660611@nixpkgs.nixlore.dev>
+In-Reply-To: <371536@nixpkgs.nixlore.dev>
+References: <371536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371498#pullrequestreview-2533645377
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371536#issuecomment-2574660611
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Need to remove `oniguruma` from the top of the file. [`nixd`](https://github.com/nix-community/nixd) can catch unused attributes for you
 
-No build regressions and tuxguitar still opens.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Whoops, thank you.

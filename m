@@ -1,43 +1,130 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.holidays: 0.63 -> 0.64
-Date: Tue, 07 Jan 2025 00:40:59 +0000
-Message-ID: <371618.patch.5faa4a1a72d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cc-wrapper hardeningFlags tests: add tests for pacret & shadowstack
+Date: Tue, 07 Jan 2025 00:41:00 +0000
+Message-ID: <371618.patch.a41bbf5d55d8@nixpkgs.nixlore.dev>
 In-Reply-To: <371618@nixpkgs.nixlore.dev>
 References: <371618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371618/commits/5faa4a1a72d84c2aa3aa409684fbec1e4ebf11d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371618/commits/a41bbf5d55d8519f25159232b0baca6eb3fa5e13
 X-GitHub-Login: Tyler-Hardin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vacanza/python-holidays/compare/refs/tags/v0.63...v0.64
-
-Changelog: https://github.com/vacanza/python-holidays/releases/tag/v0.64
 ---
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/test/cc-wrapper/hardening.nix | 75 ++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 110efb4f5f4a..6bca170e3825 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/test/cc-wrapper/hardening.nix b/pkgs/test/cc-wrapper/hardening.nix
+index fb30d17841e3..8e2a77cf0ef1 100644
+--- a/pkgs/test/cc-wrapper/hardening.nix
++++ b/pkgs/test/cc-wrapper/hardening.nix
+@@ -3,6 +3,7 @@
+ , runCommand
+ , runCommandWith
+ , runCommandCC
++, bintools
+ , hello
+ , debian-devscripts
+ }:
+@@ -130,6 +131,56 @@ let
+   '';
  
- buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.63";
-+  version = "0.64";
-   pyproject = true;
+   brokenIf = cond: drv: if cond then drv.overrideAttrs (old: { meta = old.meta or {} // { broken = true; }; }) else drv;
++  overridePlatforms = platforms: drv: drv.overrideAttrs (old: { meta = old.meta or {} // { inherit platforms; }; });
++
++  instructionPresenceTest = label: mnemonicPattern: testBin: expectFailure: runCommand "${label}-instr-test" {
++    nativeBuildInputs = [
++      bintools
++    ];
++    buildInputs = [
++      testBin
++    ];
++  } ''
++    touch $out
++    if $OBJDUMP -d \
++      --no-addresses \
++      --no-show-raw-insn \
++      "$(PATH=$HOST_PATH type -P test-bin)" \
++      | grep -E '${mnemonicPattern}' > /dev/null ; then
++      echo "Found ${label} instructions" >&2
++      ${lib.optionalString expectFailure "exit 1"}
++    else
++      echo "Did not find ${label} instructions" >&2
++      ${lib.optionalString (!expectFailure) "exit 1"}
++    fi
++  '';
++
++  pacRetTest = testBin: expectFailure: overridePlatforms [ "aarch64-linux" ] (
++    instructionPresenceTest "pacret" "\\bpaciasp\\b" testBin expectFailure
++  );
++
++  elfNoteTest = label: pattern: testBin: expectFailure: runCommand "${label}-elf-note-test" {
++    nativeBuildInputs = [
++      bintools
++    ];
++    buildInputs = [
++      testBin
++    ];
++  } ''
++    touch $out
++    if $READELF -n "$(PATH=$HOST_PATH type -P test-bin)" \
++      | grep -E '${pattern}' > /dev/null ; then
++      echo "Found ${label} note" >&2
++      ${lib.optionalString expectFailure "exit 1"}
++    else
++      echo "Did not find ${label} note" >&2
++      ${lib.optionalString (!expectFailure) "exit 1"}
++    fi
++  '';
++
++  shadowStackTest = testBin: expectFailure: brokenIf stdenv.hostPlatform.isMusl (overridePlatforms [ "x86_64-linux" ] (
++    elfNoteTest "shadowstack" "\\bSHSTK\\b" testBin expectFailure
++  ));
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "vacanza";
-     repo = "python-holidays";
-     tag = "v${version}";
--    hash = "sha256-XA6XvxWHttt+ic5027Q/3VGqrFYznYCiExSFBHU7qcY=";
-+    hash = "sha256-rPQr7nyouBepTi4tW0+wrbROYyWo92KkZUI6ff5jl7I=";
+ in nameDrvAfterAttrName ({
+   bindNowExplicitEnabled = brokenIf stdenv.hostPlatform.isStatic (checkTestBin (f2exampleWithStdEnv stdenv {
+@@ -204,6 +255,14 @@ in nameDrvAfterAttrName ({
+     ignoreStackClashProtection = false;
+   });
+ 
++  pacRetExplicitEnabled = pacRetTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "pacret" ];
++  }) false;
++
++  shadowStackExplicitEnabled = shadowStackTest (f1exampleWithStdEnv stdenv {
++    hardeningEnable = [ "shadowstack" ];
++  }) false;
++
+   bindNowExplicitDisabled = checkTestBin (f2exampleWithStdEnv stdenv {
+     hardeningDisable = [ "bindnow" ];
+   }) {
+@@ -271,6 +330,14 @@ in nameDrvAfterAttrName ({
+     expectFailure = true;
    };
  
-   build-system = [
++  pacRetExplicitDisabled = pacRetTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "pacret" ];
++  }) true;
++
++  shadowStackExplicitDisabled = shadowStackTest (f1exampleWithStdEnv stdenv {
++    hardeningDisable = [ "shadowstack" ];
++  }) true;
++
+   # most flags can't be "unsupported" by compiler alone and
+   # binutils doesn't have an accessible hardeningUnsupportedFlags
+   # mechanism, so can only test a couple of flags through altered
+@@ -472,4 +539,12 @@ in {
+     ignoreStackClashProtection = false;
+     expectFailure = true;
+   };
++
++  allExplicitDisabledPacRet = pacRetTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "all" ];
++  }) true;
++
++  allExplicitDisabledShadowStack = shadowStackTest (f1exampleWithStdEnv stdenv {
++    hardeningDisable = [ "all" ];
++  }) true;
+ }))

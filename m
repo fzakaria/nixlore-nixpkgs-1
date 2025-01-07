@@ -1,17 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: foundationdb
-Date: Tue, 07 Jan 2025 17:27:12 +0000
-Message-ID: <370345.c2575855319@nixpkgs.nixlore.dev>
-In-Reply-To: <370345@nixpkgs.nixlore.dev>
-References: <370345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
+Date: Tue, 07 Jan 2025 17:31:14 +0000
+Message-ID: <370162.c2575862520@nixpkgs.nixlore.dev>
+In-Reply-To: <370162@nixpkgs.nixlore.dev>
+References: <370162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370345#issuecomment-2575855319
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#issuecomment-2575862520
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the error from the log:
-`Error copying file "/build/source/build/bindings/python/fdb/fdboptions.py" to "/build/source/build/bindingtester/tests/python/fdb/fdboptions.py".`
-Not sure how that is related to the GCC bump, it looks more like /build is out of disk space (somewhat unlikely given the failure is reproducible though)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370162`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hcp

@@ -1,45 +1,105 @@
-From: "nealfennimore" <nealfennimore@users.noreply.github.com>
+From: "Neal Fennimore" <hi@neal.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant-custom-components.frigate: 5.3.0 -> 5.6.0
-Date: Tue, 07 Jan 2025 17:38:11 +0000
-Message-ID: <371866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.hass-web-proxy-lib: init at 0.0.7
+Date: Tue, 07 Jan 2025 17:38:12 +0000
+Message-ID: <371866.patch.02599cffa667@nixpkgs.nixlore.dev>
+In-Reply-To: <371866@nixpkgs.nixlore.dev>
+References: <371866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371866/commits/02599cffa667c3112aee76749586f9387d5b4728
 X-GitHub-Login: nealfennimore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hass-web-proxy-lib/default.nix            | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hass-web-proxy-lib/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371866
-base-commit: e2ba90f2c80f658c9837a1687d54e8a4e020d852
+diff --git a/pkgs/development/python-modules/hass-web-proxy-lib/default.nix b/pkgs/development/python-modules/hass-web-proxy-lib/default.nix
+new file mode 100644
+index 000000000000..bc2584004681
+--- /dev/null
++++ b/pkgs/development/python-modules/hass-web-proxy-lib/default.nix
+@@ -0,0 +1,66 @@
++{
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  freezegun,
++  home-assistant,
++  lib,
++  mypy,
++  poetry-core,
++  pytest-aiohttp,
++  pytest-asyncio,
++  pytest-cov,
++  pytest-homeassistant-custom-component,
++  pytest-socket,
++  pytest-timeout,
++  pytest,
++  requests-mock,
++  respx,
++  syrupy,
++  toPythonModule,
++}:
++
++buildPythonPackage {
++  pname = "hass-web-proxy-lib";
++  version = "0.0.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dermotduffy";
++    repo = "hass-web-proxy-lib";
++    rev = "f96dfdec6e24275dc83b462a3471d89509f3d42a";
++    hash = "sha256-RJ7XUkgutgnbwZnmV7jtt+Hit7ZM/08hNZWTTEARlNc=";
++  };
++
++  build-system = [ poetry-core ];
++
++  meta = {
++    description = "Home Assistant Web Proxy Library ";
++    homepage = "https://github.com/dermotduffy/hass-web-proxy-lib";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nealfennimore ];
++  };
++
++  buildInputs = [
++    (toPythonModule home-assistant)
++    aiohttp
++    freezegun
++    mypy
++    pytest
++    pytest-aiohttp
++    pytest-asyncio
++    pytest-cov
++    pytest-homeassistant-custom-component
++    pytest-socket
++    pytest-timeout
++    requests-mock
++    respx
++    syrupy
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    ${pytest}/bin/pytest -p no:sugar
++    runHook postCheck
++  '';
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e66c96daec59..8d3015413cdc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5794,6 +5794,8 @@ self: super: with self; {
+ 
+   hass-splunk = callPackage ../development/python-modules/hass-splunk { };
+ 
++  hass-web-proxy-lib = callPackage ../development/python-modules/hass-web-proxy-lib { };
++
+   hassil = callPackage ../development/python-modules/hassil { };
+ 
+   hatasmota = callPackage ../development/python-modules/hatasmota { };

@@ -1,30 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyaussiebb: 0.1.4 -> 0.1.5
-Date: Tue, 07 Jan 2025 09:06:32 +0000
-Message-ID: <371727.c2574752038@nixpkgs.nixlore.dev>
-In-Reply-To: <371727@nixpkgs.nixlore.dev>
-References: <371727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.init: set mainProgram
+Date: Tue, 07 Jan 2025 09:06:55 +0000
+Message-ID: <371715.r2533759862@nixpkgs.nixlore.dev>
+In-Reply-To: <371715@nixpkgs.nixlore.dev>
+References: <371715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371727#issuecomment-2574752038
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371715#pullrequestreview-2533759862
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Could you reformat it with nixfmt-rfc-style? 
 
-Command: `nixpkgs-review pr 371727`
+And just curious, why does this and other freebsd only packages use mkDerivation instead of stdenv.mkDerivation?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.aussie_broadband
-- python312Packages.pyaussiebb
-- python312Packages.pyaussiebb.dist
-- python313Packages.pyaussiebb
-- python313Packages.pyaussiebb.dist
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

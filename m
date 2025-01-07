@@ -1,27 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maskprocessor: init at 0.73
-Date: Tue, 07 Jan 2025 15:31:13 +0000
-Message-ID: <371349.rc1905631939@nixpkgs.nixlore.dev>
-In-Reply-To: <371349.patch.d4b5a6b19cba@nixpkgs.nixlore.dev>
-References: <371349@nixpkgs.nixlore.dev> <371349.patch.d4b5a6b19cba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-{gc,optimise}: make `dates` parameter more consistent
+Date: Tue, 07 Jan 2025 15:32:17 +0000
+Message-ID: <371483.rc1905634463@nixpkgs.nixlore.dev>
+In-Reply-To: <371483.patch.66af7af1fcc0@nixpkgs.nixlore.dev>
+References: <371483@nixpkgs.nixlore.dev> <371483.patch.66af7af1fcc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371349#discussion_r1905631939
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371483#discussion_r1905634463
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maskprocessor/package.nix b/pkgs/by-name/ma/maskprocessor/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  checkPhase = ''
-> +    $out/bin/mp --help > /dev/null
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp mp64.bin $out/bin/mp
-> +  '';
+> diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
+> @@ -86,7 +86,7 @@ in
+>        description = "Nix Garbage Collector";
+>        script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
+>        serviceConfig.Type = "oneshot";
+> -      startAt = lib.optional cfg.automatic cfg.dates;
+> +      startAt = lib.optionals cfg.automatic cfg.dates;
 
-Use the `install` command.
+I don't think we want a potentially nested list here

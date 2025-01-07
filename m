@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hunabku94" <hunabku94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ark can't password protect zip files
-Date: Sun, 05 Jan 2025 19:24:41 +0000
-Message-ID: <285694.closed.1736105081@nixpkgs.nixlore.dev>
-In-Reply-To: <285694@nixpkgs.nixlore.dev>
-References: <285694@nixpkgs.nixlore.dev>
+Subject: Re: Bug on Floorp browser (no translation available, KDE theme break)
+Date: Tue, 07 Jan 2025 08:30:12 +0000
+Message-ID: <286009.c2574674826@nixpkgs.nixlore.dev>
+In-Reply-To: <286009@nixpkgs.nixlore.dev>
+References: <286009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285694
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286009#issuecomment-2574674826
+X-GitHub-Login: hunabku94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I have the same issue in 24.11 and unstable.
+
+On whatever Desktop Environment

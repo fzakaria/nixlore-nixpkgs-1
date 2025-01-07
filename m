@@ -1,49 +1,161 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openbsd.{sys,stand}: Pin clang18 & make useful running out of a nix store
-Date: Tue, 07 Jan 2025 06:02:48 +0000
-Message-ID: <371695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openbsd.sys: pin compiler to clang 18
+Date: Tue, 07 Jan 2025 06:02:49 +0000
+Message-ID: <371695.patch.5d3564ed4c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <371695@nixpkgs.nixlore.dev>
+References: <371695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371695/commits/5d3564ed4c4bb0fb84f251643e1b011b379be9f4
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Clang19 build is broken so pinned to clang18 - self-explanatory
-- Make useful running out of a nix store - openbsd hardcodes the /sbin/init path which is super unhelpful for booting a nixos system. This adds a boot parameter that can be passed through the bootloader and into the kernel specifying which init binary to use. This patch will assuredly not be accepted upstream but is very relevant to nixpkgs.
+Otherwise (clang 19), it fails to compile:
 
-## Things done
+> --- locore.o ---
+> /build/locore-e779a9.s:692:9: error: invalid number of bytes
+>  .space (.Liretq_swapgs - XUsyscall_meltdown) - (. - Xsyscall_meltdown), 0xcc
+>         ^
+> *** [locore.o] Error code 1
+>
+> make: stopped in /build/sys-openbsd-filtered-src/sys/arch/amd64/compile/GENERIC/obj
+> 1 error
+>
+> make: stopped in /build/sys-openbsd-filtered-src/sys/arch/amd64/compile/GENERIC/obj
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-openbsd (cross)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Eventually, OpenBSD will fix this upstream. For now they are stuck on
+clang 16.
 ---
+ pkgs/os-specific/bsd/openbsd/pkgs/sys.nix | 108 ++++++++++++----------
+ 1 file changed, 57 insertions(+), 51 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371695
-base-commit: bb70c0f45a5903713965217391f90d6221b45528
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/sys.nix b/pkgs/os-specific/bsd/openbsd/pkgs/sys.nix
+index 58f1a0be8430..ec91e20fed50 100644
+--- a/pkgs/os-specific/bsd/openbsd/pkgs/sys.nix
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/sys.nix
+@@ -1,66 +1,72 @@
+ {
++  buildPackages,
++  stdenvNoLibc,
++  overrideCC,
+   mkDerivation,
+   boot-config,
+   pkgsBuildTarget,
+   baseConfig ? "GENERIC",
+ }:
+-mkDerivation {
+-  path = "sys/arch/amd64";
+-  pname = "sys";
+-  extraPaths = [ "sys" ];
+-  noLibc = true;
++(mkDerivation.override {
++  stdenvNoLibc = overrideCC stdenvNoLibc buildPackages.llvmPackages_18.clangNoLibc;
++})
++  {
++    path = "sys/arch/amd64";
++    pname = "sys";
++    extraPaths = [ "sys" ];
++    noLibc = true;
+ 
+-  extraNativeBuildInputs = [
+-    boot-config
+-  ];
++    extraNativeBuildInputs = [
++      boot-config
++    ];
+ 
+-  postPatch =
+-    # The in-kernel debugger (DDB) requires compiler flags not supported by clang, disable it
+-    ''
+-      sed -E -i -e '/DDB/d' $BSDSRCDIR/sys/conf/GENERIC
+-      sed -E -i -e '/pseudo-device\tdt/d' $BSDSRCDIR/sys/arch/amd64/conf/GENERIC
+-    ''
+-    +
+-      # Clang flags compatibility
++    postPatch =
++      # The in-kernel debugger (DDB) requires compiler flags not supported by clang, disable it
+       ''
+-        find $BSDSRCDIR -name 'Makefile*' -exec sed -E -i -e 's/-fno-ret-protector/-fno-stack-protector/g' -e 's/-nopie/-no-pie/g' {} +
+-        sed -E -i -e 's_^\tinstall.*$_\tinstall bsd ''${out}/bsd_' -e s/update-link// $BSDSRCDIR/sys/arch/*/conf/Makefile.*
++        sed -E -i -e '/DDB/d' $BSDSRCDIR/sys/conf/GENERIC
++        sed -E -i -e '/pseudo-device\tdt/d' $BSDSRCDIR/sys/arch/amd64/conf/GENERIC
+       ''
+-    +
+-      # Remove randomness in build
+-      ''
+-        sed -E -i -e 's/^PAGE_SIZE=.*$/PAGE_SIZE=4096/g' -e '/^random_uniform/a echo 0; return 0;' $BSDSRCDIR/sys/conf/makegap.sh
+-        sed -E -i -e 's/^v=.*$/v=0 u=nixpkgs h=nixpkgs t=`date -d @1`/g' $BSDSRCDIR/sys/conf/newvers.sh
+-      '';
++      +
++        # Clang flags compatibility
++        ''
++          find $BSDSRCDIR -name 'Makefile*' -exec sed -E -i -e 's/-fno-ret-protector/-fno-stack-protector/g' -e 's/-nopie/-no-pie/g' {} +
++          sed -E -i -e 's_^\tinstall.*$_\tinstall bsd ''${out}/bsd_' -e s/update-link// $BSDSRCDIR/sys/arch/*/conf/Makefile.*
++        ''
++      +
++        # Remove randomness in build
++        ''
++          sed -E -i -e 's/^PAGE_SIZE=.*$/PAGE_SIZE=4096/g' -e '/^random_uniform/a echo 0; return 0;' $BSDSRCDIR/sys/conf/makegap.sh
++          sed -E -i -e 's/^v=.*$/v=0 u=nixpkgs h=nixpkgs t=`date -d @1`/g' $BSDSRCDIR/sys/conf/newvers.sh
++        '';
+ 
+-  postConfigure = ''
+-    export BSDOBJDIR=$TMP/obj
+-    mkdir $BSDOBJDIR
+-    make obj
++    postConfigure = ''
++      export BSDOBJDIR=$TMP/obj
++      mkdir $BSDOBJDIR
++      make obj
+ 
+-    cd conf
+-    config ${baseConfig}
+-    cd -
+-  '';
++      cd conf
++      config ${baseConfig}
++      cd -
++    '';
+ 
+-  preBuild =
+-    # A lot of files insist on calling unprefixed GNU `ld` and `objdump`.
+-    # It's easier to add them to PATH than patch and substitute.
+-    ''
+-      mkdir $TMP/bin
+-      export PATH=$TMP/bin:$PATH
+-      ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objdump $TMP/bin/objdump
+-      ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}ld $TMP/bin/ld
+-    ''
+-    +
+-      # The Makefile claims it needs includes, but it really doesn't.
+-      # Tell it includes aren't real and can't hurt it.
++    preBuild =
++      # A lot of files insist on calling unprefixed GNU `ld` and `objdump`.
++      # It's easier to add them to PATH than patch and substitute.
++      ''
++        mkdir $TMP/bin
++        export PATH=$TMP/bin:$PATH
++        ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objdump $TMP/bin/objdump
++        ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}ld $TMP/bin/ld
+       ''
+-        cd compile/${baseConfig}/obj
+-        echo 'includes:' >>Makefile
+-      '';
++      +
++        # The Makefile claims it needs includes, but it really doesn't.
++        # Tell it includes aren't real and can't hurt it.
++        ''
++          cd compile/${baseConfig}/obj
++          echo 'includes:' >>Makefile
++        '';
+ 
+-  # stand is in a separate package
+-  env.SKIPDIR = "stand";
+-  env.NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument -Wno-visibility";
+-}
++    # stand is in a separate package
++    env.SKIPDIR = "stand";
++    env.NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument -Wno-visibility";
++  }

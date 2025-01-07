@@ -1,47 +1,36 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kimai: ensure that our local.yaml is valid on init time
-Date: Tue, 07 Jan 2025 21:26:32 +0000
-Message-ID: <371919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kimai: ensure that our local.yaml is valid on init time
+Date: Tue, 07 Jan 2025 21:26:33 +0000
+Message-ID: <371919.patch.bd57044a6004@nixpkgs.nixlore.dev>
+In-Reply-To: <371919@nixpkgs.nixlore.dev>
+References: <371919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371919/commits/bd57044a6004aeaef4c4a30b4f09ecba6e2c2412
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is normally done by kimai:reload command (which also include cache clearing and warming up). But because we skip that command, run config linting ourselves.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is normally done by kimai:reload command (which also include cache
+clearing and warming up). But because we skip that command, run config
+linting ourselves.
 ---
+ nixos/modules/services/web-apps/kimai.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371919
-base-commit: b4047da3b4f077c63dcab41532c3fc49668e061d
+diff --git a/nixos/modules/services/web-apps/kimai.nix b/nixos/modules/services/web-apps/kimai.nix
+index 91735b282fcc..1f3041206209 100644
+--- a/nixos/modules/services/web-apps/kimai.nix
++++ b/nixos/modules/services/web-apps/kimai.nix
+@@ -320,6 +320,10 @@ in
+ 
+                 umask $oldUmask
+ 
++                # Ensure that our local.yaml is valid (see kimai:reload command).
++                ${pkg hostName cfg}/bin/console lint:yaml --parse-tags \
++                  ${pkg hostName cfg}/share/php/kimai/config
++
+                 # Run kimai:install to ensure database is created or updated.
+                 # Note that kimai:update is an alias to kimai:install.
+                 ${pkg hostName cfg}/bin/console kimai:install

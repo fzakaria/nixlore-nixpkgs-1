@@ -1,23 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: drop dependency on git
-Date: Tue, 07 Jan 2025 15:37:12 +0000
-Message-ID: <371835.rc1905644127@nixpkgs.nixlore.dev>
-In-Reply-To: <371835.patch.cb4072b1842e@nixpkgs.nixlore.dev>
-References: <371835@nixpkgs.nixlore.dev> <371835.patch.cb4072b1842e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: fix test errors
+Date: Tue, 07 Jan 2025 15:39:31 +0000
+Message-ID: <371815.r2534671382@nixpkgs.nixlore.dev>
+In-Reply-To: <371815@nixpkgs.nixlore.dev>
+References: <371815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371835#discussion_r1905644127
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371815#pullrequestreview-2534671382
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-option/package.nix b/pkgs/by-name/ni/nixos-option/package.nix
-> @@ -57,7 +57,7 @@ stdenvNoCC.mkDerivation {
->        --prefix PATH : ${
->          lib.makeBinPath [
->            coreutils
-> -          git
-> +          gitMinimal
+Approved.
 
-Another option would be to remove `git` from here and add a check in the script if we have `git` installed otherwise fail (it is only used for the `--flake` case). This may be a better option because no tooling in Nix brings `git` as a dependency (e.g.: `nixos-rebuild`).
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

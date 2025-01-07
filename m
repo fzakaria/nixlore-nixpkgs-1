@@ -1,34 +1,43 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Tue, 07 Jan 2025 16:07:50 +0000
-Message-ID: <371541.rc1905689013@nixpkgs.nixlore.dev>
-In-Reply-To: <371541.rc1905622419@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev> <371541.rc1905622419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.nia{aml,arm,class,net,py}: fix Numpy 2 upgrade
+Date: Tue, 07 Jan 2025 16:08:25 +0000
+Message-ID: <371234.c2575674647@nixpkgs.nixlore.dev>
+In-Reply-To: <371234@nixpkgs.nixlore.dev>
+References: <371234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1905689013
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371234#issuecomment-2575674647
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fava/package.nix b/pkgs/by-name/fa/fava/package.nix
-> @@ -1,17 +1,20 @@
->  {
->    lib,
-> -  python3Packages,
->    fetchPypi,
-> +  python3Packages,
+## `nixpkgs-review` result
 
-~Would it help if, instead of accepting python3Packages, the package accepted beancount dependency directly?~ I think this wouldn't work since package uses `buildPythonApplication`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It is possible to build Fava either with v2 or v3, but as far as I understand depending on version used Fava uses different approach for importers under the hood
+Command: `nixpkgs-review pr 371234`
 
-https://github.com/beancount/fava/blob/main/CHANGES
-```
-For importers, this sticks to beancount.ingest on v2 and used beangulp for v3.
-Due to changes related to duplicate detection, duplicate detection is not
-automatically done by Fava here but can still be manually specified as hooks.
-``` 
+---
+### `x86_64-linux`
 
-Also, I'm not sure if it is a good idea to mix-match beancount version between different packages (fava, beanprice, beanquery, beangulp, etc.).
+  :white_check_mark: 18 packages built:
+
+- python312Packages.niaaml
+- python312Packages.niaaml.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.niaclass
+- python312Packages.niaclass.dist
+- python312Packages.nianet
+- python312Packages.nianet.dist
+- python312Packages.niapy
+- python312Packages.niapy.dist
+- python313Packages.niaaml
+- python313Packages.niaaml.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.niaclass
+- python313Packages.niaclass.dist
+- python313Packages.niapy
+- python313Packages.niapy.dist

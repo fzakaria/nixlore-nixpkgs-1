@@ -1,27 +1,129 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dotnet: default to source-built sdk/runtimes
-Date: Tue, 07 Jan 2025 17:35:38 +0000
-Message-ID: <363008.rc1905829465@nixpkgs.nixlore.dev>
-In-Reply-To: <363008.rc1895131627@nixpkgs.nixlore.dev>
-References: <363008@nixpkgs.nixlore.dev> <363008.rc1895131627@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 17:39:00 +0000
+Message-ID: <363008.c2575876997@nixpkgs.nixlore.dev>
+In-Reply-To: <363008@nixpkgs.nixlore.dev>
+References: <363008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363008#discussion_r1905829465
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363008#issuecomment-2575876997
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-> @@ -48,7 +52,19 @@ makeScopeWithSplicing' {
-> [...]
-> +        sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
-> +        sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
-> +        sdk_3_1 = throw "Dotnet SDK 3.1 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
-> +        sdk_5_0 = throw "Dotnet SDK 5.0 is EOL, please use 8.0 (LTS) or 9.0 (Current)";
-> +      }
-> +      // dotnet-bin
-> +    )
-> +    // lib.mapAttrs' (k: v: lib.nameValuePair "${k}-bin" v) dotnet-bin
+## `nixpkgs-review` result
 
-I meant more whenever a non`-bin` package is used, but any warnings or traces we add will invariably make hydra mark the build as a failure, so I don't think there's anything we can do unless documenting this in the release notes as a breaking change.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363008`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 104 packages built:
+
+- ArchiSteamFarm
+- alcom
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- avdump3
+- azure-artifacts-credprovider
+- bicep
+- blendfarm
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- clps2c-compiler
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- dotnet-aspnetcore
+- dotnet-aspnetcore.man
+- dotnet-aspnetcore_9
+- dotnet-aspnetcore_9.man
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime
+- dotnet-runtime.man
+- dotnet-runtime_9
+- dotnet-runtime_9.man
+- dotnet-sdk_9
+- dotnet-sdk_9.man
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_8_0-bin
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_8_0_3xx-bin
+- dotnetCorePackages.sdk_9_0-bin
+- famistudio
+- formula
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- ilspycmd
+- imewlconverter
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.clion
+- jetbrains.rider
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mesen
+- mqttmultimeter
+- msbuild-structured-log-viewer
+- msgraph-cli
+- nbxplorer
+- nexusmods-app
+- nexusmods-app-unfree
+- opentabletdriver
+- openutau
+- osu-lazer
+- parabolic
+- pinta
+- prowlarr
+- ps3-disc-dumper
+- pupdate
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-unstable
+- retrospy
+- ryujinx
+- ryujinx-greemdev
+- scarab
+- seq-cli
+- skeditor
+- slskd
+- smtp4dev
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- torrentstream
+- v2rayn
+- vrcadvert
+- whisparr
+- wiseunpacker
+- xivlauncher
+- yafc-ce

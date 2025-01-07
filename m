@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
-Date: Tue, 07 Jan 2025 05:35:21 +0000
-Message-ID: <370162.r2533418453@nixpkgs.nixlore.dev>
-In-Reply-To: <370162@nixpkgs.nixlore.dev>
-References: <370162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mypaint: disable tests
+Date: Tue, 07 Jan 2025 07:07:00 +0000
+Message-ID: <370433.r2533525954@nixpkgs.nixlore.dev>
+In-Reply-To: <370433@nixpkgs.nixlore.dev>
+References: <370433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#pullrequestreview-2533418453
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370433#pullrequestreview-2533525954
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

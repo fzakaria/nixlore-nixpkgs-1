@@ -1,47 +1,60 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dashy-ui: Pin nodejs to a supported version
-Date: Tue, 07 Jan 2025 21:27:50 +0000
-Message-ID: <371920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dashy-ui: Pin nodejs to a supported version
+Date: Tue, 07 Jan 2025 21:27:51 +0000
+Message-ID: <371920.patch.a586f499ab36@nixpkgs.nixlore.dev>
+In-Reply-To: <371920@nixpkgs.nixlore.dev>
+References: <371920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371920/commits/a586f499ab36413182a1ead3e31a54b948df733a
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Pinned the version of NodeJS to `nodejs_20`, the latest LTS supported by `dashy`. Resolves #370453.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/da/dashy-ui/package.nix | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371920
-base-commit: d9f2cb4a9e01792d457b0b954deab3c8993016be
+diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
+index d7245ad19b33..d5fcbff2a4f2 100644
+--- a/pkgs/by-name/da/dashy-ui/package.nix
++++ b/pkgs/by-name/da/dashy-ui/package.nix
+@@ -5,7 +5,11 @@
+   fetchYarnDeps,
+   yarnConfigHook,
+   yarnBuildHook,
+-  nodejs,
++  yarn,
++  fixup-yarn-lock,
++  prefetch-yarn-deps,
++  nodejs_20,
++  nodejs-slim_20,
+   yq-go,
+   settings ? { },
+ }:
+@@ -41,9 +45,22 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   nativeBuildInputs = [
+-    yarnConfigHook
++    # This is required to fully pin the NodeJS version, since yarn*Hooks pull in the latest LTS in nixpkgs
++    # The yarn override is the only one technically required (fixup-yarn-lock and prefetch-yarn-deps' node version doesn't affect the end result),
++    # but they've been overridden for the sake of consistency/in case future updates to dashy/node would cause issues with differing major versions
++    (yarnConfigHook.override {
++      fixup-yarn-lock = fixup-yarn-lock.override {
++        nodejs-slim = nodejs-slim_20;
++      };
++      prefetch-yarn-deps = prefetch-yarn-deps.override {
++        nodejs-slim = nodejs-slim_20;
++      };
++      yarn = yarn.override {
++        nodejs = nodejs_20;
++      };
++    })
+     yarnBuildHook
+-    nodejs
++    nodejs_20
+     # For yaml parsing
+     yq-go
+   ];

@@ -1,15 +1,26 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakefmt: init at 0.10.2
-Date: Tue, 07 Jan 2025 13:25:45 +0000
-Message-ID: <371774.c2575293209@nixpkgs.nixlore.dev>
-In-Reply-To: <371774@nixpkgs.nixlore.dev>
-References: <371774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pmix: fix cross build
+Date: Tue, 07 Jan 2025 13:29:17 +0000
+Message-ID: <371804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371774#issuecomment-2575293209
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371804
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars Please rebase your branch and split your changes into two commits: `maintainers: add jolars` and `snakefmt: init at 0.10.2` (see contributing guide)
+Did not test whether the cross build actually works.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371804
+base-commit: 57892028874ab3c48d1d20272afcc19a1b568503

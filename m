@@ -1,17 +1,33 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: build from source
-Date: Tue, 07 Jan 2025 12:12:03 +0000
-Message-ID: <368138.c2575131466@nixpkgs.nixlore.dev>
-In-Reply-To: <368138@nixpkgs.nixlore.dev>
-References: <368138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suyu: init at 0.0.4
+Date: Tue, 07 Jan 2025 16:26:31 +0000
+Message-ID: <368117.c2575726346@nixpkgs.nixlore.dev>
+In-Reply-To: <368117@nixpkgs.nixlore.dev>
+References: <368117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368138#issuecomment-2575131466
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368117#issuecomment-2575726346
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If legacy is not working please just remove it.
+## `nixpkgs-review` result
 
-I blame Nvidia, but it might be useful for someone else
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368117`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- suyu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- suyu

@@ -1,43 +1,46 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debootstrap: move to gnupg
-Date: Tue, 07 Jan 2025 20:19:58 +0000
-Message-ID: <371910.patch.26d37cd508b0@nixpkgs.nixlore.dev>
-In-Reply-To: <371910@nixpkgs.nixlore.dev>
-References: <371910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 24.7.17 -> 26.0.4
+Date: Tue, 07 Jan 2025 20:20:51 +0000
+Message-ID: <371911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371910/commits/26d37cd508b012cf6a7f45bdf2efb5f4f31e9314
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371911
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian is also using gnupg2 so we have no good reason to stay on
-gnupg1.
-https://packages.debian.org/fr/sid/gpgv
----
- pkgs/by-name/de/debootstrap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update drawio to the [latest version](https://github.com/jgraph/drawio-desktop/releases/tag/v26.0.4)
 
-diff --git a/pkgs/by-name/de/debootstrap/package.nix b/pkgs/by-name/de/debootstrap/package.nix
-index 09c5c65c6f19..520fd3f97b46 100644
---- a/pkgs/by-name/de/debootstrap/package.nix
-+++ b/pkgs/by-name/de/debootstrap/package.nix
-@@ -11,7 +11,7 @@
-   coreutils,
-   util-linux,
-   gnugrep,
--  gnupg1,
-+  gnupg,
-   gnutar,
-   gnused,
-   gzip,
-@@ -32,7 +32,7 @@ let
-     dpkg
-     gawk
-     gnugrep
--    gnupg1
-+    gnupg
-     gnused
-     gnutar
-     gzip
+Fix #371895
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [pull requests you find important](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371911
+base-commit: 4831e8deffeea5e52b6ad99904f4504865898514

@@ -1,36 +1,27 @@
-From: "pfmephisto" <pfmephisto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: crater
-Date: Tue, 07 Jan 2025 15:32:21 +0000
-Message-ID: <371834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: init at 1.9.1
+Date: Tue, 07 Jan 2025 15:32:45 +0000
+Message-ID: <371658.rc1905635672@nixpkgs.nixlore.dev>
+In-Reply-To: <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
+References: <371658@nixpkgs.nixlore.dev> <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371834
-X-GitHub-Login: pfmephisto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371658#discussion_r1905635672
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-Crater is an open-source web & mobile app that helps you track expenses, payments & create professional invoices & estimates.
+> diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    rev = version;
+> +    hash = "sha256-BYCRqb27QWOo74w3O6tfZGEDF3UInsgshsIm9uxOm+8=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace index.php \
+> +      --replace "define('ENVIRONMENT', 'development');" "define('ENVIRONMENT', 'production');"
+> +  '';
 
-## Metadata
-
-* homepage URL: 
-    - https://docs.craterapp.com/ 
-    - https://crater.financial/
-* source URL: https://github.com/crater-invoice-inc/crater
-* license: AGPL-3.0 
-* platforms: linux
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371834
+Doesn't upstream provide some official installation mechanism handling this?

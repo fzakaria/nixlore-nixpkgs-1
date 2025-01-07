@@ -1,35 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.adb-shell: skip tests on 3.13 for now
-Date: Tue, 07 Jan 2025 14:00:31 +0000
-Message-ID: <371204.c2575363693@nixpkgs.nixlore.dev>
-In-Reply-To: <371204@nixpkgs.nixlore.dev>
-References: <371204@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hwinfo on raspberry pi 4 (due to libx86emu-3.5)
+Date: Tue, 07 Jan 2025 14:03:17 +0000
+Message-ID: <371187.c2575369499@nixpkgs.nixlore.dev>
+In-Reply-To: <371187@nixpkgs.nixlore.dev>
+References: <371187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371204#issuecomment-2575363693
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371187#issuecomment-2575369499
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
-index b37440c51c8b..70d7f12e2e23 100644
---- a/pkgs/development/python-modules/adb-shell/default.nix
-+++ b/pkgs/development/python-modules/adb-shell/default.nix
-@@ -50,6 +50,13 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "adb_shell" ];
- 
-+  preCheck = ''
-+    # ignore Python 3.13 warning
-+    # FutureWarning: functools.partial will be a method descriptor in future Python versions
-+    substituteInPlace tests/async_wrapper.py \
-+      --replace-fail 'if warns:' 'if False:'
-+  '';
-+
-   meta = with lib; {
-     description = "Python implementation of ADB with shell and FileSync functionality";
-     homepage = "https://github.com/JeffLIrion/adb_shell";
-```
-would have been sufficient
+I believe it was fixed in https://github.com/NixOS/nixpkgs/pull/370181 but it's not available yet in unstable https://nixpk.gs/pr-tracker.html?pr=370181.

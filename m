@@ -1,27 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tivars: init at 0.9.2
-Date: Tue, 07 Jan 2025 23:28:42 +0000
-Message-ID: <371840.rc1906154557@nixpkgs.nixlore.dev>
-In-Reply-To: <371840.rc1906105755@nixpkgs.nixlore.dev>
-References: <371840@nixpkgs.nixlore.dev> <371840.rc1906105755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.0.0 -> 1.0.1
+Date: Tue, 07 Jan 2025 23:30:25 +0000
+Message-ID: <371951.r2535562935@nixpkgs.nixlore.dev>
+In-Reply-To: <371951@nixpkgs.nixlore.dev>
+References: <371951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371840#discussion_r1906154557
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371951#pullrequestreview-2535562935
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tivars/default.nix b/pkgs/development/python-modules/tivars/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  pythonImportsCheck = [ "tivars" ];
-> +
-> +  meta = {
-> +    description = "A Python library for interacting with TI-(e)z80 (82/83/84 series) calculator files";
+Approved.
 
-Fixed.
+Builds and works as expected!
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

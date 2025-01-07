@@ -1,40 +1,38 @@
-From: "hw-lunemann" <hw-lunemann@users.noreply.github.com>
+From: "hw-lunemann" <hw.lunemann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: 0.22.1177 -> 0.22.1213
-Date: Tue, 07 Jan 2025 22:05:08 +0000
-Message-ID: <371933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.22.1177 -> 0.22.1213
+Date: Tue, 07 Jan 2025 22:05:09 +0000
+Message-ID: <371933.patch.1414df0d8b83@nixpkgs.nixlore.dev>
+In-Reply-To: <371933@nixpkgs.nixlore.dev>
+References: <371933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371933/commits/1414df0d8b8374e4080dda95657abcf1ddf7e44a
 X-GitHub-Login: hw-lunemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to: https://github.com/Jackett/Jackett/releases/tag/v0.22.1213
-
-## Things done
-
-- Built on platform(s)
-  - [ x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/371933
-base-commit: ab84748075f1ee255688205e7694d123160e1c19
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index 8d5b2885b867..6dddd2f7a5d7 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "jackett";
+-  version = "0.22.1177";
++  version = "0.22.1213";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha512-C4fwh47IDsJmmXPY9Rb7LKdXvFlEVQE8ycHu1s26A9ZBP69eVP+ai08ibCJDDk13DCQYk2BCO7cRtWq2PC1P8w==";
++    hash = "sha512-cXwc/QALl9rBpx/jZ8a5BUfhsNrDJeOtm5O+Zi4gNAvvEEQANJ4qX9JkYVNl9V6NKLlcyiZx9n2Nky3qtpHtEg==";
+   };
+ 
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";

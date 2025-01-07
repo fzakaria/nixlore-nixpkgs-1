@@ -1,16 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
-Date: Tue, 07 Jan 2025 20:39:57 +0000
-Message-ID: <370444.c2576180459@nixpkgs.nixlore.dev>
-In-Reply-To: <370444@nixpkgs.nixlore.dev>
-References: <370444@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dashy-ui: The engine "node" is incompatible with this module.
+Date: Tue, 07 Jan 2025 21:46:10 +0000
+Message-ID: <370453.c2576283955@nixpkgs.nixlore.dev>
+In-Reply-To: <370453@nixpkgs.nixlore.dev>
+References: <370453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#issuecomment-2576180459
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370453#issuecomment-2576283955
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alright, removed some features to make the first implementation easier.
-Some things are still missing in the on-machine backend like dependencies and prompts. but the rough shape should be more clear now :)
+@doronbehar As it turns out, the primary issue came from `yarn` rather than the hooks themselves - [this](https://github.com/NixOS/nixpkgs/pull/371920/files#diff-275b744474ce14e4d8b8bf52c4207a41bd941e94171148167461bb8f59216c34R55-R57) is what actually fixed the problem. And as you guessed, it is indeed possible to override the derivation despite it being in `pkgs/build-support/`. 
+
+The only other question I can think of is whether or not the `yarn*Hooks` should be changed to make pinning a node version easier, or if this issue is niche enough that it isn't worth doing - this only happens when upstream doesn't update their node version stipulations often.

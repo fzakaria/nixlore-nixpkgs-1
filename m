@@ -1,17 +1,17 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wsjtz: init at 2.7.0-rc7-1.43
-Date: Tue, 07 Jan 2025 16:52:27 +0000
-Message-ID: <367971.r2534916225@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 17:04:36 +0000
+Message-ID: <367971.c2575810514@nixpkgs.nixlore.dev>
 In-Reply-To: <367971@nixpkgs.nixlore.dev>
 References: <367971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367971#pullrequestreview-2534916225
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367971#issuecomment-2575810514
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GaetanLepage The commit is already named that but I updated the PR name
 
-Please re-order the commits per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#Commit%20conventions. Specifically, the commit adding you as maintainer should come before changes to the package.
+@l1npengtul Are they not already in this order? My `git log` shows the maintainer commit before the package commit

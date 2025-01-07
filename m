@@ -1,73 +1,58 @@
-From: "Defelo" <mail@defelo.de>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wofi-power-menu: init at 0.2.5
-Date: Tue, 07 Jan 2025 01:14:28 +0000
-Message-ID: <371630.patch.15a59ed1c47c@nixpkgs.nixlore.dev>
-In-Reply-To: <371630@nixpkgs.nixlore.dev>
-References: <371630@nixpkgs.nixlore.dev>
+Subject: mediawiki-init.service from mediawiki module always fails
+Date: Tue, 07 Jan 2025 01:14:37 +0000
+Message-ID: <371631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371630/commits/15a59ed1c47ce08e4ac8f6f986745c7f10917ab7
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371631
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wofi-power-menu/package.nix | 48 +++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/wo/wofi-power-menu/package.nix
+## Describe the bug
 
-diff --git a/pkgs/by-name/wo/wofi-power-menu/package.nix b/pkgs/by-name/wo/wofi-power-menu/package.nix
-new file mode 100644
-index 000000000000..a792ca678e4c
---- /dev/null
-+++ b/pkgs/by-name/wo/wofi-power-menu/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  wofi,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "wofi-power-menu";
-+  version = "0.2.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "szaffarano";
-+    repo = "wofi-power-menu";
-+    tag = "v${version}";
-+    hash = "sha256-V1aN8jkWmZz+ynVzZlDE/WYSBnt8XpPEb6NImd6OA4g=";
-+  };
-+
-+  cargoHash = "sha256-KWpPyuI963v4D5uLUBNoLWU29lM1PD46uSR1LAUI+Es=";
-+
-+  postPatch = ''
-+    sed -i 's/^version = .*/version = "${version}"/' Cargo.toml
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/wofi-power-menu \
-+      --prefix PATH : ${lib.makeBinPath [ wofi ]}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Highly configurable power menu using the wofi launcher power-menu";
-+    homepage = "https://github.com/szaffarano/wofi-power-menu";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ defelo ];
-+    mainProgram = "wofi-power-menu";
-+  };
-+}
+An out of date lockfile in the mediawiki package makes the mediawiki-init.service fails every time:
+```
+Error: your composer.lock file is not up to date. Run "composer update --no-dev" to install newer dependencies
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. enable mediawiki module in your nixos config
+2. nixos-rebuild switch
+
+## Expected behavior
+
+the service does not fail to start.
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.66, NixOS, 25.05 (Warbler), 25.05.20250102.6df2492`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/apfqvr9kddcl6fscjvb92p4xdrqzcwk0-source`
+```
+## Notify maintainers
+
+@astro
+@SuperSandro2000
+@tanneberger
+@gshipunov
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371631

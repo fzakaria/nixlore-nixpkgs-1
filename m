@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
-Date: Tue, 07 Jan 2025 06:32:59 +0000
-Message-ID: <361759.rc1904967113@nixpkgs.nixlore.dev>
-In-Reply-To: <361759.rc1901671512@nixpkgs.nixlore.dev>
-References: <361759@nixpkgs.nixlore.dev> <361759.rc1901671512@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 07:35:01 +0000
+Message-ID: <361759.rc1905018190@nixpkgs.nixlore.dev>
+In-Reply-To: <361759.rc1904966693@nixpkgs.nixlore.dev>
+References: <361759@nixpkgs.nixlore.dev> <361759.rc1904966693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1904967113
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1905018190
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/monitoring/glpi-agent.nix b/nixos/modules/services/monitoring/glpi-agent.nix
-> @@ -0,0 +1,118 @@
+> @@ -0,0 +1,66 @@
 > [...]
+> +    systemd.services.glpi-agent = {
+> +      description = "GLPI Agent";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
 > +
-> +      extraConfig = lib.mkOption {
-> +        type = lib.types.lines;
-> +        default = "";
-> +        description = ''
-> +          Configuration options that will be written to the configuration file.
-> +        '';
-> +        example = ''
+> +      serviceConfig = {
+> +        ExecStartPre = [
+> +          "+${pkgs.coreutils}/bin/mkdir -p /var/lib/glpi-agent/var"
 
-How is this resolved?
+That the folder used by default i need to check with a dev if is not a problem to change.

@@ -1,17 +1,35 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us on nix-os unstable won't launch and maxes out system memory usage
-Date: Tue, 07 Jan 2025 13:51:01 +0000
-Message-ID: <371488.c2575344341@nixpkgs.nixlore.dev>
-In-Reply-To: <371488@nixpkgs.nixlore.dev>
-References: <371488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.adb-shell: skip tests on 3.13 for now
+Date: Tue, 07 Jan 2025 14:00:31 +0000
+Message-ID: <371204.c2575363693@nixpkgs.nixlore.dev>
+In-Reply-To: <371204@nixpkgs.nixlore.dev>
+References: <371204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371488#issuecomment-2575344341
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371204#issuecomment-2575363693
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be a problem with both Zoom for Linux versions `6.3.1.5673` and `6.3.5.6065`. Is it a NixOS specific issue?
-
-Zoom `6.2.10.43047` works but SSO login fails (nothing happens actually and it keeps asking to Sign in) .
+```diff
+diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+index b37440c51c8b..70d7f12e2e23 100644
+--- a/pkgs/development/python-modules/adb-shell/default.nix
++++ b/pkgs/development/python-modules/adb-shell/default.nix
+@@ -50,6 +50,13 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "adb_shell" ];
+ 
++  preCheck = ''
++    # ignore Python 3.13 warning
++    # FutureWarning: functools.partial will be a method descriptor in future Python versions
++    substituteInPlace tests/async_wrapper.py \
++      --replace-fail 'if warns:' 'if False:'
++  '';
++
+   meta = with lib; {
+     description = "Python implementation of ADB with shell and FileSync functionality";
+     homepage = "https://github.com/JeffLIrion/adb_shell";
+```
+would have been sufficient

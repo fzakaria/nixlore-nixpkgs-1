@@ -1,167 +1,68 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] separate base
-Date: Tue, 07 Jan 2025 00:17:55 +0000
-Message-ID: <371613.patch.696e2e48b516@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] refactor more stuff
+Date: Tue, 07 Jan 2025 00:17:56 +0000
+Message-ID: <371613.patch.27950a36b3ce@nixpkgs.nixlore.dev>
 In-Reply-To: <371613@nixpkgs.nixlore.dev>
 References: <371613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371613/commits/696e2e48b5162148086575a08f8113faf255092f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371613/commits/27950a36b3ce0311061783650181a49d698d77c6
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/poc/mk-base-derivation.nix | 111 +++++++++++++++++++++++++++
- pkgs/poc/mk-derivation-2.nix    | 130 +++-----------------------------
- pkgs/top-level/all-packages.nix |   1 +
- 3 files changed, 123 insertions(+), 119 deletions(-)
- create mode 100644 pkgs/poc/mk-base-derivation.nix
+ pkgs/by-name/ui/uiua/package.nix |  2 -
+ pkgs/poc/keypunch/package.nix    |  1 -
+ pkgs/poc/mk-base-derivation.nix  | 85 ++++++++++----------------------
+ pkgs/poc/mk-derivation-2.nix     | 44 +++++++++++++++--
+ 4 files changed, 67 insertions(+), 65 deletions(-)
 
-diff --git a/pkgs/poc/mk-base-derivation.nix b/pkgs/poc/mk-base-derivation.nix
-new file mode 100644
-index 000000000000..c9a2f0091d10
---- /dev/null
-+++ b/pkgs/poc/mk-base-derivation.nix
-@@ -0,0 +1,111 @@
-+{ lib, ... }@defaultPkgs:
-+
-+# opinion:
-+# stdenv.*Platform should probably not be part of stdenv, but part of pkgs
-+# perhaps something like pkgs.platforms.{build,host,target}
-+
-+let
-+  # Based on lib.makeExtensible, with modifications:
-+  mkBaseDerivationExtensible =
-+    rattrs:
-+    let
-+      overrideAttrs = f0: mkBaseDerivationExtensible (lib.extends (lib.toExtension f0) rattrs);
-+
-+      helperAttrs = {
-+        inherit finalPackage;
-+        __pkgs = defaultPkgs;
-+      };
-+
-+      # NOTE: The following is a hint that will be printed by the Nix cli when
-+      # encountering an infinite recursion. It must not be formatted into
-+      # separate lines, because Nix would only show the last line of the comment.
-+
-+      # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
-+      args = rattrs (args // helperAttrs);
-+      #              ^^^^
-+      # TODO: should overrideAttrs come before or after args?
-+      finalPackage = mkBaseDerivationSimple ({ inherit overrideAttrs; } // args);
-+    in
-+    finalPackage;
-+
-+  # removes the non-essential attributes from all outputs of a plain derivation and overlays the extraAttrs attrset instead
-+  populatePlainDerivation =
-+    drv: extraAttrs:
-+    let
-+      stripDrv = drv: {
-+        inherit (drv)
-+          name
-+          outputs
-+          system
-+          drvPath
-+          outPath
-+          outputName
-+          drvAttrs
-+          type
-+          ;
-+      };
-+
-+      outputToAttrListElement = outputName: {
-+        name = outputName;
-+        value =
-+          commonAttrs
-+          // stripDrv drv.${outputName}
-+          // {
-+            outputSpecified = true; # used by lib.getOutput
-+          }
-+          //
-+            # TODO: give the derivation control over the outputs.
-+            #       `overrideAttrs` may not be the only attribute that needs
-+            #       updating when switching outputs.
-+            lib.optionalAttrs (extraAttrs ? overrideAttrs) {
-+              # TODO: also add overrideAttrs when overrideAttrs is not custom, e.g. when not splicing.
-+              overrideAttrs = f: (extraAttrs.overrideAttrs f).${outputName};
-+            };
-+      };
-+
-+      outputsAttrset = lib.listToAttrs (map outputToAttrListElement drv.outputs);
-+      commonAttrs = outputsAttrset // { all = builtins.attrValues outputsAttrset; } // extraAttrs;
-+    in
-+    commonAttrs
-+    // stripDrv drv
-+    // {
-+      outputSpecified = false; # unneeded, but maybe keep
-+    };
-+
-+  mkBaseDerivationSimple =
-+    inputAttrs':
-+
-+    let
-+      inputAttrs =
-+        assert true; # TODO: assert envVars only contains string, bool, number or derivation
-+        inputAttrs';
-+
-+      mkAttrsForPlainDrv =
-+        {
-+          name,
-+          outputs,
-+          shellVars,
-+          envVars,
-+          stdenv,
-+          realBuilder,
-+          args,
-+          ...
-+        }:
-+
-+        ## TODO: don't allow special values in shellVars or envVars
-+        {
-+          __structuredAttrs = false; # TODO
-+          inherit name outputs;
-+          inherit (stdenv.buildPlatform) system; # don't get from stdenv
-+          builder = realBuilder;
-+          inherit args;
-+        }
-+        // shellVars # whould we filter name ?
-+        // envVars # TODO: __structuredAttrs
-+      ;
-+
-+      plainDrv = derivation (mkAttrsForPlainDrv inputAttrs);
-+    in
-+    populatePlainDerivation plainDrv inputAttrs;
-+in
-+mkBaseDerivationExtensible
-diff --git a/pkgs/poc/mk-derivation-2.nix b/pkgs/poc/mk-derivation-2.nix
-index 94c5573677d3..a98c1d5a0558 100644
---- a/pkgs/poc/mk-derivation-2.nix
-+++ b/pkgs/poc/mk-derivation-2.nix
-@@ -1,8 +1,4 @@
--{ lib, ... }@defaultPkgs: # this should be pkgs aka. pkgsHostTarget
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index 19c3e0716d9e..b0a59ab2cab7 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -57,8 +57,6 @@ lib.fix (
+       touch $out
+     '';
+ 
+-    asd = libffi;
 -
+     meta = {
+       changelog = "https://github.com/uiua-lang/uiua/blob/${src.rev}/changelog.md";
+       description = "Stack-oriented array programming language with a focus on simplicity, beauty, and tacit code";
+diff --git a/pkgs/poc/keypunch/package.nix b/pkgs/poc/keypunch/package.nix
+index b8c9614c28a6..da04da982ad4 100644
+--- a/pkgs/poc/keypunch/package.nix
++++ b/pkgs/poc/keypunch/package.nix
+@@ -5,7 +5,6 @@
+ }:
+ 
+ mkDerivation2 (finalAttrs: {
+-  name = "${finalAttrs.pname}-${finalAttrs.version}"; # TODO: construct automatically
+   pname = "keypunch";
+   version = "5.1";
+ 
+diff --git a/pkgs/poc/mk-base-derivation.nix b/pkgs/poc/mk-base-derivation.nix
+index c9a2f0091d10..a665e9a34030 100644
+--- a/pkgs/poc/mk-base-derivation.nix
++++ b/pkgs/poc/mk-base-derivation.nix
+@@ -1,39 +1,17 @@
+ { lib, ... }@defaultPkgs:
+ 
 -# opinion:
 -# stdenv.*Platform should probably not be part of stdenv, but part of pkgs
 -# perhaps something like pkgs.platforms.{build,host,target}
-+{ lib, mkBaseDerivation, ... }:
- 
+-
  let
-   # similar to lib.extends, but we don't `//` on top of prevAttrs
-@@ -12,128 +8,25 @@ let
-       prevAttrs = rattrs finalAttrs;
-     in
-     transformation finalAttrs prevAttrs;
--
--in
--
--let
 -  # Based on lib.makeExtensible, with modifications:
 -  mkBaseDerivationExtensible =
 -    rattrs:
--    let
++  # pass argsForRealDrv to derivation, but remove non-essential attrNames, and overlay the extraAttrs attrset instead
++  mkBaseDerivationSimple =
++    argsForRealDrv: extraAttrs:
+     let
 -      overrideAttrs = f0: mkBaseDerivationExtensible (lib.extends (lib.toExtension f0) rattrs);
 -
 -      helperAttrs = {
@@ -178,63 +79,39 @@ index 94c5573677d3..a98c1d5a0558 100644
 -      #              ^^^^
 -      # TODO: should overrideAttrs come before or after args?
 -      finalPackage = mkBaseDerivationSimple ({ inherit overrideAttrs; } // args);
--    in
++      drv = derivation argsForRealDrv; # TODO: maybe pass drv in instead of just the args
+     in
 -    finalPackage;
--
+ 
 -  # removes the non-essential attributes from all outputs of a plain derivation and overlays the extraAttrs attrset instead
 -  populatePlainDerivation =
 -    drv: extraAttrs:
--    let
+     let
 -      stripDrv = drv: {
 -        inherit (drv)
--          name
--          outputs
--          builder # maybe don't keep (part of drvAttrs)
--          args # maybe don't keep (part of drvAttrs)
--          system
--          drvPath
--          outPath
--          outputName
--          drvAttrs
--          type
--          ;
--      };
--
--      outputToAttrListElement = outputName: {
--        name = outputName;
--        value =
--          commonAttrs
--          // stripDrv drv.${outputName}
--          // {
--            outputSpecified = true; # used by lib.getOutput
--          }
--          //
--            # TODO: give the derivation control over the outputs.
--            #       `overrideAttrs` may not be the only attribute that needs
--            #       updating when switching outputs.
--            lib.optionalAttrs (extraAttrs ? overrideAttrs) {
--              # TODO: also add overrideAttrs when overrideAttrs is not custom, e.g. when not splicing.
--              overrideAttrs = f: (extraAttrs.overrideAttrs f).${outputName};
--            };
--      };
--
--      outputsAttrset = lib.listToAttrs (map outputToAttrListElement drv.outputs);
--      commonAttrs = outputsAttrset // { all = builtins.attrValues outputsAttrset; } // extraAttrs;
--    in
--    commonAttrs
--    // stripDrv drv
--    // {
--      outputSpecified = false; # unneeded, but maybe keep
--    };
--
++
++      stripDrv = drvOutput: {
++        inherit (drvOutput)
+           name
+           outputs
+           system
+@@ -72,40 +50,29 @@ let
+       outputSpecified = false; # unneeded, but maybe keep
+     };
+ 
 -  mkBaseDerivationSimple =
 -    inputAttrs':
 -
--    let
++  # Based on lib.makeExtensible, with modifications:
++  mkBaseDerivationExtensible =
++    mkArgsForRealDrv: rattrs:
+     let
 -      inputAttrs =
 -        assert true; # TODO: assert envVars only contains string, bool, number or derivation
 -        inputAttrs';
--
++      overrideAttrs =
++        f0: mkBaseDerivationExtensible mkArgsForRealDrv (lib.extends (lib.toExtension f0) rattrs);
+ 
 -      mkAttrsForPlainDrv =
 -        {
 -          name,
@@ -242,69 +119,108 @@ index 94c5573677d3..a98c1d5a0558 100644
 -          shellVars,
 -          envVars,
 -          stdenv,
+-          realBuilder,
+-          args,
 -          ...
--        }@attrs:
--
+-        }:
++      helperAttrs = {
++        inherit finalPackage overrideAttrs;
++        __pkgs = defaultPkgs;
++      };
+ 
 -        ## TODO: don't allow special values in shellVars or envVars
 -        {
 -          __structuredAttrs = false; # TODO
 -          inherit name outputs;
--          inherit (stdenv.buildPlatform) system;
--          builder = attrs.realBuilder or attrs.stdenv.shell;
--          args =
--            attrs.args or [
--              "-e"
--              (attrs.builder or ../stdenv/generic/default-builder.sh)
--            ];
+-          inherit (stdenv.buildPlatform) system; # don't get from stdenv
+-          builder = realBuilder;
+-          inherit args;
 -        }
--        // shellVars
+-        // shellVars # whould we filter name ?
 -        // envVars # TODO: __structuredAttrs
 -      ;
--
++      # NOTE: The following is a hint that will be printed by the Nix cli when
++      # encountering an infinite recursion. It must not be formatted into
++      # separate lines, because Nix would only show the last line of the comment.
+ 
 -      plainDrv = derivation (mkAttrsForPlainDrv inputAttrs);
--    in
++      # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
++      args = (rattrs args) // helperAttrs;
++      #              ^^^^
++
++      # TODO: the infrec marker above is no longer near the front of the error stack
++      finalPackage = mkBaseDerivationSimple (mkArgsForRealDrv args) args;
+     in
 -    populatePlainDerivation plainDrv inputAttrs;
++    finalPackage;
+ in
+ mkBaseDerivationExtensible
+diff --git a/pkgs/poc/mk-derivation-2.nix b/pkgs/poc/mk-derivation-2.nix
+index a98c1d5a0558..2f1111de1833 100644
+--- a/pkgs/poc/mk-derivation-2.nix
++++ b/pkgs/poc/mk-derivation-2.nix
+@@ -11,13 +11,41 @@ let
  in
  
  let
--
++
++  # opinion:
++  # stdenv.*Platform should probably not be part of stdenv, but part of pkgs
++  # perhaps something like pkgs.platforms.{build,host,target}
++
++  # takes in the finalAttrs of a package and outputs what the inputs of `derivation` should be
++  mkAttrsForRealDrv =
++    {
++      name,
++      outputs,
++      shellVars,
++      stdenv,
++      realBuilder,
++      args,
++      ...
++    }:
++
++    ## TODO: don't allow special values in shellVars or envVars
++    {
++      __structuredAttrs = false; # TODO
++      inherit name outputs;
++      inherit (stdenv.buildPlatform) system; # don't get from stdenv
++      builder = realBuilder;
++      inherit args;
++    }
++    // shellVars; # TODO: __structuredAttrs & .env
++
    # all builder-wrappers should implement something similar to this: transform attributes that will be passed to the builder one step below
    transformAttrs =
      finalAttrs: prevAttrs:
      {
--      inherit (finalAttrs.__pkgs) stdenv;
++      # TODO: perhaps these kinds of default values have unoptimal error messages
++      name = "${finalAttrs.pname}-${finalAttrs.version}";
        outputs = [ "out" ];
        doCheck = finalAttrs.stdenv.buildPlatform.canExecute finalAttrs.stdenv.hostPlatform;
-       envVars = { };
-+
-+      realBuilder = finalAttrs.stdenv.shell;
-+      builder = ../stdenv/generic/default-builder.sh;
-+      inherit (finalAttrs.__pkgs) stdenv;
-+
-+      args = [
-+        "-e"
-+        finalAttrs.builder
-+      ];
-     }
+-      envVars = { };
+ 
+       realBuilder = finalAttrs.stdenv.shell;
+       builder = ../stdenv/generic/default-builder.sh;
+@@ -31,9 +59,19 @@ let
      // prevAttrs
      // {
-@@ -142,6 +35,5 @@ let
+       shellVars = prevAttrs.shellVars // {
+-        inherit (finalAttrs) name stdenv;
++        inherit (finalAttrs) stdenv;
        };
      };
  
--  mkDerivation = rattrs: mkBaseDerivationExtensible (transforms transformAttrs rattrs);
  in
--mkDerivation
-+rattrs: mkBaseDerivation (transforms transformAttrs rattrs)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35466aa28241..f6c200620ef7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -109,6 +109,7 @@ with pkgs;
- 
-   tests = callPackages ../test { };
- 
-+  mkBaseDerivation = import ../poc/mk-base-derivation.nix pkgs;
-   mkDerivation2 = import ../poc/mk-derivation-2.nix pkgs;
- 
-   poc-foo = import ../poc/foo/package.nix pkgs;
+-rattrs: mkBaseDerivation (transforms transformAttrs rattrs)
++
++let
++  mkDerivation2 =
++    rattrs:
++    let
++      rattrs' = transforms transformAttrs rattrs;
++    in
++    mkBaseDerivation mkAttrsForRealDrv rattrs';
++in
++
++mkDerivation2

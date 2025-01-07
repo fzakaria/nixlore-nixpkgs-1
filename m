@@ -1,49 +1,77 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] premake5: 5.0.0-beta2 -> 5.0.0-beta4
-Date: Tue, 07 Jan 2025 16:18:57 +0000
-Message-ID: <371846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] premake5: 5.0.0-beta2 -> 5.0.0-beta4
+Date: Tue, 07 Jan 2025 16:18:58 +0000
+Message-ID: <371846.patch.efc2a28afa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <371846@nixpkgs.nixlore.dev>
+References: <371846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371846/commits/efc2a28afa4d55bdfd03b46fdff85f030f466ea8
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
 The patch needed a small update to apply.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/369802 ("Build failure: premake5")
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/premake/5.nix            | 4 ++--
+ pkgs/development/tools/misc/premake/no-curl-ca.patch | 8 +++++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371846
-base-commit: 0efc013f28aed0b5e5b151957c97936b5d72c5ae
+diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+index 3821dc5f385a..6ab724089453 100644
+--- a/pkgs/development/tools/misc/premake/5.nix
++++ b/pkgs/development/tools/misc/premake/5.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "premake5";
+-  version = "5.0.0-beta2";
++  version = "5.0.0-beta4";
+ 
+   src = fetchFromGitHub {
+     owner = "premake";
+     repo = "premake-core";
+     rev = "v${version}";
+-    sha256 = "sha256-2R5gq4jaQsp8Ny1oGuIYkef0kn2UG9jMf20vq0714oY=";
++    sha256 = "sha256-sNLCyIHWDW/8jIrMFCZAqtWsh4SRugqtPR4HaoW/Vzk=";
+   };
+ 
+   buildInputs =
+diff --git a/pkgs/development/tools/misc/premake/no-curl-ca.patch b/pkgs/development/tools/misc/premake/no-curl-ca.patch
+index a1c9c1cfa18e..3004faa90c3f 100644
+--- a/pkgs/development/tools/misc/premake/no-curl-ca.patch
++++ b/pkgs/development/tools/misc/premake/no-curl-ca.patch
+@@ -11,25 +11,27 @@ diff --git a/contrib/curl/premake5.lua b/contrib/curl/premake5.lua
+ index 474f5cfa..553bbd02 100644
+ --- a/contrib/curl/premake5.lua
+ +++ b/contrib/curl/premake5.lua
+-@@ -32,19 +32,6 @@ project "curl-lib"
++@@ -36,21 +36,6 @@ project "curl-lib"
+  
+  		-- find the location of the ca bundle
+  		local ca = nil
+ -		for _, f in ipairs {
+ -			"/etc/ssl/certs/ca-certificates.crt",
++-			"/etc/openssl/certs/ca-certificates.crt",
+ -			"/etc/pki/tls/certs/ca-bundle.crt",
+ -			"/usr/share/ssl/certs/ca-bundle.crt",
+ -			"/usr/local/share/certs/ca-root.crt",
+ -			"/usr/local/share/certs/ca-root-nss.crt",
+ -			"/etc/certs/ca-certificates.crt",
+--			"/etc/ssl/cert.pem" } do
++-			"/etc/ssl/cert.pem",
++-			"/boot/system/data/ssl/CARootCertificates.pem" } do
+ -			if os.isfile(f) then
+ -				ca = f
+ -				break
+ -			end
+ -		end
+  		if ca then
+- 			defines { 'CURL_CA_BUNDLE="' .. ca .. '"' }
++ 			defines { 'CURL_CA_BUNDLE="' .. ca .. '"', 'CURL_CA_PATH="' .. path.getdirectory(ca) .. '"' }
+  		end
+ -- 
+ 2.37.2

@@ -1,15 +1,27 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "jbbjarnason" <jbbjarnason@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Tue, 07 Jan 2025 11:06:02 +0000
-Message-ID: <371541.c2575007664@nixpkgs.nixlore.dev>
-In-Reply-To: <371541@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zerotier desktop UI
+Date: Tue, 07 Jan 2025 11:06:27 +0000
+Message-ID: <371419.rc1905290041@nixpkgs.nixlore.dev>
+In-Reply-To: <371419.rc1904180989@nixpkgs.nixlore.dev>
+References: <371419@nixpkgs.nixlore.dev> <371419.rc1904180989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#issuecomment-2575007664
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#discussion_r1905290041
+X-GitHub-Login: jbbjarnason
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not using v3 currently. How is it working with existing tools now?
+> diff --git a/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix b/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +      --replace "/usr/share/zerotier/ZeroTierIcon.png" "$out/share/zerotier/ZeroTierIcon.png"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/zerotier/DesktopUI";
+> +    description = "ZeroTier Desktop UI";
+> +    license = licenses.mpl20;
+> +    platforms = platforms.linux;
+
+libappindicator is not currently supported on darwin in nixpkgs, will add to badPlatforms

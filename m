@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 24.07 -> 25.01
-Date: Tue, 07 Jan 2025 06:48:40 +0000
-Message-ID: <370713.rc1904980309@nixpkgs.nixlore.dev>
-In-Reply-To: <370713.rc1902169004@nixpkgs.nixlore.dev>
-References: <370713@nixpkgs.nixlore.dev> <370713.rc1902169004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curseofwar-sdl: set mainProgram
+Date: Tue, 07 Jan 2025 06:55:48 +0000
+Message-ID: <370730.r2533511582@nixpkgs.nixlore.dev>
+In-Reply-To: <370730@nixpkgs.nixlore.dev>
+References: <370730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370713#discussion_r1904980309
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370730#pullrequestreview-2533511582
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-> @@ -39,12 +41,28 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
-> -  meta = with lib; {
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  # `hx --version` outputs 25.1 instead of 25.01
-> +  preVersionCheck = ''
-> +    export version=${lib.replaceStrings [ "0" ] [ "" ] version}
+Approved.
 
-Thanks @arunoruto !
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

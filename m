@@ -1,32 +1,23 @@
-From: "LucasFA" <23667494+LucasFA@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qc71_laptop: fix license
-Date: Tue, 07 Jan 2025 17:03:37 +0000
-Message-ID: <371856.patch.558ad2bca8eb@nixpkgs.nixlore.dev>
-In-Reply-To: <371856@nixpkgs.nixlore.dev>
-References: <371856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/caddy: Fix default log file for http:// hostnames
+Date: Tue, 07 Jan 2025 17:04:37 +0000
+Message-ID: <371802.rc1905792913@nixpkgs.nixlore.dev>
+In-Reply-To: <371802.rc1905679773@nixpkgs.nixlore.dev>
+References: <371802@nixpkgs.nixlore.dev> <371802.rc1905679773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371856/commits/558ad2bca8eb89a05c86a8890ee56cd873ca1135
-X-GitHub-Login: LucasFA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371802#discussion_r1905792913
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream repo is GPL2 only
----
- pkgs/os-specific/linux/qc71_laptop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-servers/caddy/vhost-options.nix b/nixos/modules/services/web-servers/caddy/vhost-options.nix
+> @@ -58,7 +58,7 @@ in
+>      logFormat = mkOption {
+>        type = types.lines;
+>        default = ''
+> -        output file ${cfg.logDir}/access-${config.hostName}.log
+> +        output file ${cfg.logDir}/access-${lib.replaceStrings [ "/" ] [ "_" ] config.hostName}.log
 
-diff --git a/pkgs/os-specific/linux/qc71_laptop/default.nix b/pkgs/os-specific/linux/qc71_laptop/default.nix
-index effd8ed5818e..952337ef282b 100644
---- a/pkgs/os-specific/linux/qc71_laptop/default.nix
-+++ b/pkgs/os-specific/linux/qc71_laptop/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Linux driver for QC71 laptop";
-     homepage = "https://github.com/pobrn/qc71_laptop/";
--    license = licenses.gpl2Plus;
-+    license = licenses.gpl2Only;
-     maintainers = with maintainers; [ aacebedo ];
-     platforms = platforms.linux;
-   };
+Let's go with the current version. Could you also fix the hash mismatch and see if the test runs?

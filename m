@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.xiaomi_miot: 1.0.7 -> 1.0.8
-Date: Tue, 07 Jan 2025 19:31:21 +0000
-Message-ID: <371894.patch.9cae18285d96@nixpkgs.nixlore.dev>
-In-Reply-To: <371894@nixpkgs.nixlore.dev>
-References: <371894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_drawio_24.7.17_=E2=86=92_26.0.4?=
+Date: Tue, 07 Jan 2025 19:36:10 +0000
+Message-ID: <371895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371894/commits/9cae18285d96eb8861d679682936926a2e7d3cf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371895
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-index 3c5243386135..58a5fae706d7 100644
---- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "al-one";
-   domain = "xiaomi_miot";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "al-one";
-     repo = "hass-xiaomi-miot";
-     rev = "v${version}";
--    hash = "sha256-V7GPxyRPeyHXJErW/q9o7a+kbhrE46nDjYiSKvEMKnw=";
-+    hash = "sha256-DTIXhs5gPN96C/fWz3s7ZTOybp7Mx+/NbNGXIOGyMmk=";
-   };
- 
-   dependencies = [
+- Package name: drawio
+- Latest released version: 26.0.4
+- Current version on the unstable channel: 24.7.17
+- Current version on the stable/release channel: 24.7.17
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@darkonion0
+
+---
+
+#### Also, the project seems to have an Apache license again, so it's not unfree now
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/371895

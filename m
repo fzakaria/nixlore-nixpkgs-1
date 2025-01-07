@@ -1,21 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.wandb: skip failing tests
-Date: Tue, 07 Jan 2025 21:48:51 +0000
-Message-ID: <371094.c2576288514@nixpkgs.nixlore.dev>
-In-Reply-To: <371094@nixpkgs.nixlore.dev>
-References: <371094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
+Date: Tue, 07 Jan 2025 22:16:41 +0000
+Message-ID: <371260.c2576334278@nixpkgs.nixlore.dev>
+In-Reply-To: <371260@nixpkgs.nixlore.dev>
+References: <371260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371094#issuecomment-2576288514
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#issuecomment-2576334278
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why did you merge this?
+> Hi Alex, just checking in. I assume school has you busy. I'll be here when you want to continue work on this.
 
-Because I didn't want to wait for another merge conflict to occur.
+Hi, 
+Yes, sorry. I can work on it incrementally. I want to continue until this merges =) 
 
-> there are still unaddressed review comments
-
-Which one? I added the explanation you asked for.
+I'm reading your previous message to fully comprehend.

@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] indilib: remove with lib in meta
-Date: Tue, 07 Jan 2025 17:59:20 +0000
-Message-ID: <371870.patch.961866a87f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] tmux-plugins: remove with lib in meta
+Date: Tue, 07 Jan 2025 17:59:21 +0000
+Message-ID: <371870.patch.e759ab61e1ae@nixpkgs.nixlore.dev>
 In-Reply-To: <371870@nixpkgs.nixlore.dev>
 References: <371870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/961866a87f82db9e8af7c41eae1f7ead7571c2b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/e759ab61e1ae224a071d49e8daee087cfbbbae5c
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,362 +14,228 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../astronomy/indilib/indi-3rdparty.nix       | 138 +++++++++---------
- 1 file changed, 69 insertions(+), 69 deletions(-)
+ pkgs/misc/tmux-plugins/default.nix | 96 +++++++++++++++---------------
+ 1 file changed, 48 insertions(+), 48 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-index f009aef6d5d4..4c965589baf7 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-@@ -109,13 +109,13 @@ let
-             homepage = "https://www.indilib.org/";
-             description = "Third party drivers for the INDI astronomical software suite";
-             changelog = "https://github.com/indilib/indi-3rdparty/releases/tag/v${version}";
--            license = licenses.lgpl2Plus;
--            maintainers = with maintainers; [
-+            license = lib.licenses.lgpl2Plus;
-+            maintainers = with lib.maintainers; [
-               hjones2199
-               sheepforce
-               returntoreality
-             ];
--            platforms = platforms.linux;
-+            platforms = lib.platforms.linux;
-           }
-           // meta;
-       }
-@@ -123,9 +123,9 @@ let
- 
-   libahp-gt = buildIndi3rdParty {
-     pname = "libahp-gt";
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 74b201bc133c..c617ced0516e 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -101,12 +101,12 @@ in rec {
+     postInstall = ''
+       sed -i -e 's|''${PLUGIN_DIR}/catppuccin-selected-theme.tmuxtheme|''${TMUX_TMPDIR}/catppuccin-selected-theme.tmuxtheme|g' $target/catppuccin.tmux
+     '';
 -    meta = with lib; {
--      license = licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ i686 ++ arm;
 +    meta = {
-+      license = lib.licenses.unfreeRedistributable;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ i686 ++ arm;
+       homepage = "https://github.com/catppuccin/tmux";
+       description = "Soothing pastel theme for Tmux!";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ jnsgruk ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ jnsgruk ];
      };
    };
  
-@@ -137,8 +137,8 @@ let
-       urjtag
-       libftdi1
-     ];
--    meta = with lib; {
--      license = licenses.unfreeRedistributable;
-+    meta = {
-+      license = lib.licenses.unfreeRedistributable;
-       broken = true;
-       platforms = [ ];
+@@ -204,12 +204,12 @@ in rec {
+       rev = "v${version}";
+       hash = "sha256-VY4PyaQRwTc6LWhPJg4inrQf5K8+bp0+eqRhR7+Iexk=";
      };
-@@ -146,9 +146,9 @@ let
- 
-   libaltaircam = buildIndi3rdParty {
-     pname = "libaltaircam";
 -    meta = with lib; {
--      license = licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
 +    meta = {
-+      license = lib.licenses.unfreeRedistributable;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
+       homepage = "https://draculatheme.com/tmux";
+       description = "Feature packed Dracula theme for tmux!";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ ethancedwards8 ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ ethancedwards8 ];
      };
    };
  
-@@ -161,9 +161,9 @@ let
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
-     cmakeFlags = [ "-DCONF_DIR=etc/" ];
+@@ -295,11 +295,11 @@ in rec {
+       rev = "28ed7ce3c73a328d8463d4f4aaa6ccb851e520fa";
+       hash = "sha256-tl0SjG/CeolrN7OIHj6MgkB9lFmFgEuJevsSuwVs+78=";
+     };
 -    meta = with lib; {
--      license = licenses.mpl20;
--      platforms = platforms.linux;
 +    meta = {
-+      license = lib.licenses.mpl20;
-+      platforms = lib.platforms.linux;
+       homepage = "https://github.com/wfxr/tmux-fzf-url";
+       description = "Quickly open urls on your terminal screen!";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
      };
    };
  
-@@ -181,9 +181,9 @@ let
-       (lib.getLib stdenv.cc.cc)
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
+@@ -328,12 +328,12 @@ in rec {
+     postInstall = ''
+       sed -i -e 's|ruby|${pkgs.ruby}/bin/ruby|g' $target/scripts/tmux-jump.sh
+     '';
 -    meta = with lib; {
--      license = licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ i686 ++ arm;
 +    meta = {
-+      license = lib.licenses.unfreeRedistributable;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ i686 ++ arm;
+       homepage = "https://github.com/schasse/tmux-jump";
+       description = "Vimium/Easymotion like navigation for tmux";
+-      license = licenses.gpl3;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ arnarg ];
++      license = lib.licenses.gpl3;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ arnarg ];
      };
    };
  
-@@ -191,9 +191,9 @@ let
-     pname = "libastroasis";
-     buildInputs = [ (lib.getLib stdenv.cc.cc) ];
-     nativeBuildInputs = [ autoPatchelfHook ];
+@@ -357,12 +357,12 @@ in rec {
+       rev = "11520829210a34dc9c7e5be9dead152eaf3a4423";
+       sha256 = "sha256-hlhBKC6UzkpUrCanJehs2FxK5SoYBoiGiioXdx6trC4=";
+     };
 -    meta = with lib; {
--      license = licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
 +    meta = {
-+      license = lib.licenses.unfreeRedistributable;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
+       homepage = "https://github.com/MunifTanjim/tmux-mode-indicator";
+       description = "Plugin that displays prompt indicating currently active Tmux mode";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ aacebedo ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ aacebedo ];
      };
    };
  
-@@ -206,18 +206,18 @@ let
-       libdc1394
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
--      license = licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ i686 ++ arm;
-+    meta = {
-+      license = lib.licenses.unfreeRedistributable;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ i686 ++ arm;
-     };
-   };
+@@ -480,10 +480,10 @@ in rec {
+         ] )}
+     '';
  
-   libbressercam = buildIndi3rdParty {
-     pname = "libbressercam";
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
--      license = licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+    meta = {
-+      license = lib.licenses.unfreeRedistributable;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
-     };
-   };
- 
-@@ -233,9 +233,9 @@ let
-       libusb1
-     ];
- 
--    meta = with lib; {
--      license = licenses.bsd2;
--      platforms = platforms.linux;
-+    meta = {
-+      license = lib.licenses.bsd2;
-+      platforms = lib.platforms.linux;
-     };
-   };
- 
-@@ -245,9 +245,9 @@ let
-       indilib
-       libusb1
-     ];
--    meta = with lib; {
--      license = licenses.bsd2;
--      platforms = platforms.linux;
-+    meta = {
-+      license = lib.licenses.bsd2;
-+      platforms = lib.platforms.linux;
-     };
-   };
- 
-@@ -258,27 +258,27 @@ let
-       libusb1
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
 -    meta = with lib; {
 +    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm ++ i686;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm ++ i686;
-     };
-   };
- 
-   libmallincam = buildIndi3rdParty {
-     pname = "libmallincam";
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
-     };
-   };
- 
-   libmeadecam = buildIndi3rdParty {
-     pname = "libmeadecam";
-     buildInputs = [ libusb1 ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.lgpl21Only;
--      platforms = platforms.linux;
-+      platforms = lib.platforms.linux;
-     };
-   };
- 
-@@ -286,36 +286,36 @@ let
-     pname = "libmicam";
-     buildInputs = [ libusb1 ];
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm ++ i686;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm ++ i686;
-     };
-   };
- 
-   libnncam = buildIndi3rdParty {
-     pname = "libnncam";
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
-     };
-   };
- 
-   libogmacam = buildIndi3rdParty {
-     pname = "libogmacam";
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
-     };
-   };
- 
-   libomegonprocam = buildIndi3rdParty {
-     pname = "libomegonprocam";
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
-     };
-   };
- 
-@@ -323,8 +323,8 @@ let
-   libpigpiod = buildIndi3rdParty {
-     pname = "libpigpiod";
-     buildInputs = [ indilib ];
--    meta = with lib; {
+       description = "Password-store browser using fzf in tmux";
+       homepage = "https://github.com/rafi/tmux-pass";
 -      license = licenses.unlicense;
-+    meta = {
 +      license = lib.licenses.unlicense;
-       broken = true;
-       platforms = [ ];
-     };
-@@ -340,9 +340,9 @@ let
- 
-     buildInputs = [ indilib ];
- 
--    meta = with lib; {
--      license = licenses.lgpl3Plus;
--      platforms = platforms.linux;
-+    meta = {
-+      license = lib.licenses.lgpl3Plus;
-+      platforms = lib.platforms.linux;
      };
    };
  
-@@ -360,9 +360,9 @@ let
-       systemd
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
+@@ -511,11 +511,11 @@ in rec {
+       rev = "16bbde801378a70512059541d104c5ae35be32b9";
+       hash = "sha256-IyYQyIONMnVBwhhcI3anOPxKpv2TfI2KZgJ5o5JtZ8I=";
+     };
 -    meta = with lib; {
 +    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
+       description = "Tmux powerline theme";
+       homepage = "https://github.com/wfxr/tmux-power";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
      };
    };
  
-@@ -389,9 +389,9 @@ let
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
+@@ -608,7 +608,7 @@ in rec {
+       rev = "V${version}";
+       sha256 = "sha256-mLpZQSo8nildawsPxGwkcETNwlRq6O1pfy/VusMNMaw=";
+     };
+-    meta = with lib; {
++    meta = {
+       homepage = "https://github.com/27medkamal/tmux-session-wizard";
+       description = "Tmux plugin for creating and switching between sessions based on recently accessed directories";
+       longDescription = ''
+@@ -618,9 +618,9 @@ in rec {
+         * Switching sessions
+         * Viewing current or creating new sessions in one popup
+       '';
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ mandos ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ mandos ];
+     };
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+     postInstall = ''
+@@ -676,12 +676,12 @@ in rec {
+       sha256 = "wP3c+p/DM6ve7GUhi0QEzggct7NS4XUa78sVQFSKrfo=";
+     };
  
 -    meta = with lib; {
 +    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
+       homepage = "https://github.com/jabirali/tmux-tilish";
+       description = "Plugin which makes tmux work and feel like i3wm";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ arnarg ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ arnarg ];
      };
    };
  
-@@ -402,9 +402,9 @@ let
-       indilib
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
+@@ -695,12 +695,12 @@ in rec {
+       rev = "d34f1487b4a644b13d8b2e9a2ee854ae62cc8d0e";
+       hash = "sha256-3rMYYzzSS2jaAMLjcQoKreE0oo4VWF9dZgDtABCUOtY=";
+     };
 -    meta = with lib; {
 +    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = platforms.linux;
-+      platforms = lib.platforms.linux;
+       homepage = "https://github.com/janoamaral/tokyo-night-tmux";
+       description = "A clean, dark Tmux theme that celebrates the lights of Downtown Tokyo at night.";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ redyf ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ redyf ];
      };
    };
  
-@@ -415,9 +415,9 @@ let
-       libusb1
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ i686 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ i686 ++ arm;
+@@ -841,12 +841,12 @@ in rec {
+       sha256 = "130l73v18md95djkc4s9d0fr018f8f183sjcgy7dgldwdaxlqdi1";
      };
-   };
- 
-@@ -436,18 +436,18 @@ let
-     buildInputs = [ libusb1 ];
-     nativeBuildInputs = [ autoPatchelfHook ];
  
 -    meta = with lib; {
 +    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
+       homepage = "https://github.com/tmux-plugins/vim-tmux-focus-events";
+       description = "Makes FocusGained and FocusLost autocommand events work in vim when using tmux";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ ronanmacf ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ ronanmacf ];
      };
    };
  
-   libstarshootg = buildIndi3rdParty {
-     pname = "libstarshootg";
-     nativeBuildInputs = [ autoPatchelfHook ];
+@@ -873,12 +873,12 @@ in rec {
+       hash = "sha256-of9E/npEsF1JVc9ttwrbC5WkIAwCNBJAgTfExfj79i4=";
+     };
+ 
 -    meta = with lib; {
 +    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
+       homepage = "https://github.com/xamut/tmux-weather";
+       description = "Shows weather in the status line";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ jfvillablanca ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ jfvillablanca ];
      };
    };
  
-@@ -458,27 +458,27 @@ let
-       libusb1
-     ];
-     nativeBuildInputs = [ autoPatchelfHook ];
+@@ -903,12 +903,12 @@ in rec {
+       rev = "v${version}";
+       sha256 = "16llz3nlyw88lyd8mmj27i0ncyhpfjj5c1yikngf7nxcqsbjmcnh";
+     };
 -    meta = with lib; {
 +    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm ++ i686;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm ++ i686;
+       homepage = "https://github.com/o0th/tmux-nova";
+       description = "tmux-nova theme";
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ o0th ];
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ o0th ];
      };
    };
- 
-   libtoupcam = buildIndi3rdParty {
-     pname = "libtoupcam";
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
-     };
-   };
- 
-   libtscam = buildIndi3rdParty {
-     pname = "libtscam";
-     nativeBuildInputs = [ autoPatchelfHook ];
--    meta = with lib; {
-+    meta = {
-       license = lib.licenses.unfreeRedistributable;
--      platforms = with platforms; x86_64 ++ aarch64 ++ arm;
-+      platforms = with lib.platforms; x86_64 ++ aarch64 ++ arm;
-     };
-   };
- 
+ } // lib.optionalAttrs config.allowAliases {

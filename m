@@ -1,44 +1,41 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libedit: run autoreconfHook
-Date: Tue, 07 Jan 2025 08:19:31 +0000
-Message-ID: <371722.patch.07cee321f1c6@nixpkgs.nixlore.dev>
-In-Reply-To: <371722@nixpkgs.nixlore.dev>
-References: <371722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.dominate: disable failing tests on Python 3.13
+Date: Tue, 07 Jan 2025 08:21:46 +0000
+Message-ID: <371716.c2574658147@nixpkgs.nixlore.dev>
+In-Reply-To: <371716@nixpkgs.nixlore.dev>
+References: <371716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371722/commits/07cee321f1c6ea241e46a599caa12a1b5dee40eb
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371716#issuecomment-2574658147
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generated configure script will not generate dynamic libriares
-on OpenBSD when building cross. Run autoreconfHook to give us dynamic
-libraires on OpenBSD
----
- pkgs/by-name/li/libedit/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libedit/package.nix b/pkgs/by-name/li/libedit/package.nix
-index 92248a806d25..12bd2e966a1e 100644
---- a/pkgs/by-name/li/libedit/package.nix
-+++ b/pkgs/by-name/li/libedit/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   ncurses,
-+  autoreconfHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -24,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
-     ./01-cygwin.patch
-   ];
- 
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-   propagatedBuildInputs = [
-     ncurses
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371716`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python313Packages.alectryon
+- python313Packages.alectryon.dist
+- python313Packages.dominate
+- python313Packages.dominate.dist
+- python313Packages.flask-bootstrap
+- python313Packages.flask-bootstrap.dist
+- python313Packages.papis
+- python313Packages.papis.dist
+- python313Packages.pytablewriter
+- python313Packages.pytablewriter.dist
+- python313Packages.pytest-md-report
+- python313Packages.pytest-md-report.dist
+- python313Packages.riscof
+- python313Packages.riscof.dist
+- python313Packages.riscv-isac
+- python313Packages.riscv-isac.dist

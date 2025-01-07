@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ios: 1.0.166 -> 1.0.168
-Date: Tue, 07 Jan 2025 23:35:50 +0000
-Message-ID: <371953.patch.90c197ba4b45@nixpkgs.nixlore.dev>
-In-Reply-To: <371953@nixpkgs.nixlore.dev>
-References: <371953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: support lockfile v4 escaping
+Date: Tue, 07 Jan 2025 23:37:19 +0000
+Message-ID: <371795.r2535569073@nixpkgs.nixlore.dev>
+In-Reply-To: <371795@nixpkgs.nixlore.dev>
+References: <371795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371953/commits/90c197ba4b453ecfd5b4afc3cddcf31991bd052a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795#pullrequestreview-2535569073
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-ios/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/go-ios/package.nix b/pkgs/by-name/go/go-ios/package.nix
-index ea494cf1b8e9..d297854794eb 100644
---- a/pkgs/by-name/go/go-ios/package.nix
-+++ b/pkgs/by-name/go/go-ios/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "go-ios";
--  version = "1.0.166";
-+  version = "1.0.168";
- 
-   src = fetchFromGitHub {
-     owner = "danielpaulus";
-     repo = "go-ios";
-     rev = "v${version}";
--    sha256 = "sha256-Lao7cK7ZWeU0WXa9qDHlc+NuE9Ktl7k3mJXxIIfbROk=";
-+    sha256 = "sha256-BaJFFaNPPpPvDc8bMl89SfGYglvx9TwpoDQUEr0mqYM=";
-   };
- 
-   proxyVendor = true;
+I also verified with the reproducer from above. The following builds:
+
+```nix
+with (import (builtins.fetchTarball {
+  url = "https://github.com/TomaSajt/nixpkgs/archive/cd183949171cd4eaed4cd19e38bd52b74c36ecbd.tar.gz";
+  sha256 = "sha256:0a5csv2ln3bcd84x9afml2hihwa86cs5qfrmimfbcz02wqxlin35";
+}) { });
+
+let
+  src = fetchFromGitHub {
+    owner = "jsoo1";
+    repo = "cargo-vendor-reproducer";
+    rev = "main";
+    hash = "sha256-7ubp31NkdfUgOv613ZCq+JzwixtoCPXw5oh7w2evxMo=";
+  };
+in
+
+rustPlatform.buildRustPackage {
+  name = "cargo-vendor-reproducer";
+  version = "0.1.0";
+
+  inherit src;
+
+  cargoLock = {
+    lockFile = "${src}/Cargo.lock";
+    outputHashes."tap-1.0.1" = "sha256-n+jLAQKNTi1S1kJMjTjyvnrPpC378Ohh+R6UyvxUluU=";
+  };
+}
+```
+
+Reviewed-by: jsoo1 <jsoo1@users.noreply.github.com>

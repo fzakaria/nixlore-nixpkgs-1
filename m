@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.folium: 0.19.2 -> 0.19.4
-Date: Tue, 07 Jan 2025 09:11:44 +0000
-Message-ID: <371688.r2533773412@nixpkgs.nixlore.dev>
-In-Reply-To: <371688@nixpkgs.nixlore.dev>
-References: <371688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 396 -> 397
+Date: Tue, 07 Jan 2025 09:12:16 +0000
+Message-ID: <371701.merged.1736241136@nixpkgs.nixlore.dev>
+In-Reply-To: <371701@nixpkgs.nixlore.dev>
+References: <371701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371688#pullrequestreview-2533773412
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371701
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff is good nixpkgs-review is passing.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into staging as e94b3c9718c194c91067e1557cfbb2653e8b98ff.

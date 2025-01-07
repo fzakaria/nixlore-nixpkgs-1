@@ -1,27 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcdiag: init at 0.5.5
-Date: Tue, 07 Jan 2025 15:35:04 +0000
-Message-ID: <371689.rc1905641149@nixpkgs.nixlore.dev>
-In-Reply-To: <371689.patch.fe075cbcc161@nixpkgs.nixlore.dev>
-References: <371689@nixpkgs.nixlore.dev> <371689.patch.fe075cbcc161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: drop dependency on git
+Date: Tue, 07 Jan 2025 15:37:12 +0000
+Message-ID: <371835.rc1905644127@nixpkgs.nixlore.dev>
+In-Reply-To: <371835.patch.cb4072b1842e@nixpkgs.nixlore.dev>
+References: <371835@nixpkgs.nixlore.dev> <371835.patch.cb4072b1842e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371689#discussion_r1905641149
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371835#discussion_r1905644127
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hc/hcdiag/package.nix b/pkgs/by-name/hc/hcdiag/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-ZzSGBw7DRh/VSDtXoMgJpGWVmJUF2G2yZaae+fKklMc=";
-> +  };
-> +
-> +  vendorHash = "sha256-MJg6mqG1bn941LqIr0TQhcgWBCwUtfujdpqf4rgCrWM=";
-> +
-> +  meta = with lib; {
-> +    description = "hcdiag collects and bundles product and platform diagnostics supporting Consul, Nomad, TFE, and Vault.";
+> diff --git a/pkgs/by-name/ni/nixos-option/package.nix b/pkgs/by-name/ni/nixos-option/package.nix
+> @@ -57,7 +57,7 @@ stdenvNoCC.mkDerivation {
+>        --prefix PATH : ${
+>          lib.makeBinPath [
+>            coreutils
+> -          git
+> +          gitMinimal
 
-Please read `pkgs/README.md` for guidelines on description.
+Another option would be to remove `git` from here and add a check in the script if we have `git` installed otherwise fail (it is only used for the `--flake` case). This may be a better option because no tooling in Nix brings `git` as a dependency (e.g.: `nixos-rebuild`).

@@ -1,23 +1,39 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mlterm: unbreak
-Date: Tue, 07 Jan 2025 17:04:34 +0000
-Message-ID: <370949.c2575810452@nixpkgs.nixlore.dev>
-In-Reply-To: <370949@nixpkgs.nixlore.dev>
-References: <370949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile-server: fix broken build on GCC 14
+Date: Tue, 07 Jan 2025 17:25:51 +0000
+Message-ID: <370753.c2575852929@nixpkgs.nixlore.dev>
+In-Reply-To: <370753@nixpkgs.nixlore.dev>
+References: <370753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370949#issuecomment-2575810452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#issuecomment-2575852929
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lucasew please don't request changes based on personal preference, not technical merit.
-> 
-> Doubly please don't request changes on lines that were not changed. Nothing you commented about had even the slightest thing to do with this PR's intention.
-> 
-> I still plan to respond to @emilazy.
+## `nixpkgs-review` result
 
-OK. I am working in parallel in a treewide solution for this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I need to setup some CI tho.
+Command: `nixpkgs-review pr 370753`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 9 packages marked as broken and skipped:
+
+- python312Packages.djangosaml2
+- python312Packages.djangosaml2.dist
+- python312Packages.pysaml2
+- python312Packages.pysaml2.dist
+- python313Packages.djangosaml2
+- python313Packages.djangosaml2.dist
+- python313Packages.pysaml2
+- python313Packages.pysaml2.dist
+- seahub
+
+  :white_check_mark: 2 packages built:
+
+- seafile-server (python312Packages.seaserv)
+- python313Packages.seaserv

@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.clarifai: 10.11.1 -> 11.0.0
-Date: Tue, 07 Jan 2025 18:53:59 +0000
-Message-ID: <371884.patch.68dfe1c993e8@nixpkgs.nixlore.dev>
-In-Reply-To: <371884@nixpkgs.nixlore.dev>
-References: <371884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] curseofwar-sdl: set mainProgram
+Date: Tue, 07 Jan 2025 18:57:45 +0000
+Message-ID: <371885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371884/commits/68dfe1c993e827bdd2ae4745ea89f005cca3f688
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371885
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clarifai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #370730.
 
-diff --git a/pkgs/development/python-modules/clarifai/default.nix b/pkgs/development/python-modules/clarifai/default.nix
-index 911a92ea5479..09b54dfc6084 100644
---- a/pkgs/development/python-modules/clarifai/default.nix
-+++ b/pkgs/development/python-modules/clarifai/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai";
--  version = "10.11.1";
-+  version = "11.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "Clarifai";
-     repo = "clarifai-python";
-     tag = version;
--    hash = "sha256-dXsEYHkt4Z2YldqbCorNPG7rVSLfU8shYdk6lzFBz/M=";
-+    hash = "sha256-TJXgcoa8s22fEyXER1C+MxFrvDt5DzY/k5T5fKE4Rec=";
-   };
- 
-   pythonRelaxDeps = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371885
+base-commit: cab1ebb09c8263602cd87bd1b1013625fbf3f49a

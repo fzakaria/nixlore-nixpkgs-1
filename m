@@ -1,48 +1,39 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/34] openbsd: many new small packages
-Date: Tue, 07 Jan 2025 06:32:12 +0000
-Message-ID: <371699@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/34] openbsd.getent: init, set as default on OpenBSD
+Date: Tue, 07 Jan 2025 06:32:13 +0000
+Message-ID: <371699.patch.6560f2359d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <371699@nixpkgs.nixlore.dev>
+References: <371699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371699/commits/6560f2359d6ee05369d12a6c389b5141ad8ad202
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of these packages are necessary for an OpenBSD system to boot.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-openbsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/bsd/openbsd/pkgs/getent.nix | 1 +
+ pkgs/top-level/unixtools.nix                 | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/getent.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371699
-base-commit: 66ca9869c7588aaf8077e454674877c382b91451
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/getent.nix b/pkgs/os-specific/bsd/openbsd/pkgs/getent.nix
+new file mode 100644
+index 000000000000..4d812f506b4d
+--- /dev/null
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/getent.nix
+@@ -0,0 +1 @@
++{ mkDerivation }: mkDerivation { path = "usr.bin/getent"; }
+diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
+index 93bb34bba20d..ad308da838b7 100644
+--- a/pkgs/top-level/unixtools.nix
++++ b/pkgs/top-level/unixtools.nix
+@@ -88,6 +88,7 @@ let
+               else pkgs.netbsd.getent;
+       darwin = pkgs.netbsd.getent;
+       freebsd = pkgs.freebsd.getent;
++      openbsd = pkgs.openbsd.getent;
+     };
+     getopt = {
+       linux = pkgs.util-linux;

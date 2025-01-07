@@ -1,31 +1,29 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pretalx: fix eval
-Date: Tue, 07 Jan 2025 18:44:49 +0000
-Message-ID: <371881.patch.3e01e22b135d@nixpkgs.nixlore.dev>
-In-Reply-To: <371881@nixpkgs.nixlore.dev>
-References: <371881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: skip failing tests
+Date: Tue, 07 Jan 2025 18:44:54 +0000
+Message-ID: <371743.rc1905901462@nixpkgs.nixlore.dev>
+In-Reply-To: <371743.rc1905894544@nixpkgs.nixlore.dev>
+References: <371743@nixpkgs.nixlore.dev> <371743.rc1905894544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371881/commits/3e01e22b135d25b152af0bb56117301f0b3ab730
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371743#discussion_r1905901462
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pretalx/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
+> @@ -74,6 +74,19 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV21::test_license_expression"
+> +    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV22::test_all"
+> +    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV22::test_license_expression"
+> +    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV23::test_all"
+> +    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV23::test_license_expression"
+> +    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV23::test_license_files"
+> +    "--deselect=tests/backend/metadata/test_spec.py::TestProjectMetadataFromCoreMetadata::test_license_files"
+> +  ];
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index fa61f5c90ddd..28596726fba5 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -17,7 +17,7 @@ let
-       django-bootstrap4 = prev.django-bootstrap4.overridePythonAttrs (oldAttrs: rec {
-         version = "3.0.0";
-         src = oldAttrs.src.override {
--          rev = "v${version}";
-+          tag = "v${version}";
-           hash = "sha256-a8BopUwZjmvxOzBVqs4fTo0SY8sEEloGUw90daYWfz8=";
-         };
- 
+Yes, I use this approach because I don't want to either
+- use `disabledTestPaths` and disable the full file even though only a few tests fail
+- blacklist very common test names such as `test_all` (`disabledTests`)

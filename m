@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDicts.ar: init at 3.7
-Date: Tue, 07 Jan 2025 02:42:28 +0000
-Message-ID: <371073.c2574284958@nixpkgs.nixlore.dev>
-In-Reply-To: <371073@nixpkgs.nixlore.dev>
-References: <371073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: add ftp.gnu.org mirror for src
+Date: Tue, 07 Jan 2025 02:43:40 +0000
+Message-ID: <371160.c2574285912@nixpkgs.nixlore.dev>
+In-Reply-To: <371160@nixpkgs.nixlore.dev>
+References: <371160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371073#issuecomment-2574284958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371160#issuecomment-2574285912
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 371073`
+Command: `nixpkgs-review pr 371160`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 3 packages built:
 
-- hunspellDicts.ar
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.testers.runCommand.bork

@@ -1,19 +1,20 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 17.6.2 -> 17.7.1
-Date: Tue, 07 Jan 2025 16:31:54 +0000
-Message-ID: <371838.r2534869708@nixpkgs.nixlore.dev>
-In-Reply-To: <371838@nixpkgs.nixlore.dev>
-References: <371838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] glpi-agent: fix ip
+Date: Tue, 07 Jan 2025 16:32:16 +0000
+Message-ID: <371847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371838#pullrequestreview-2534869708
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371847
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #371820.
 
-The diff itself LGTM, let's wait until the nixosTest passes.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371847
+base-commit: 8ffafc0c888c7bf991d50b3cf07c5f91480e1e98

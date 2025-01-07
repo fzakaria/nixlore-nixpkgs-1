@@ -1,49 +1,70 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] loopwm: 1.1.1 -> 1.2.0
-Date: Tue, 07 Jan 2025 09:09:58 +0000
-Message-ID: <371732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] loopwm: 1.1.1 -> 1.2.0
+Date: Tue, 07 Jan 2025 09:09:59 +0000
+Message-ID: <371732.patch.d5f1d13dc22b@nixpkgs.nixlore.dev>
+In-Reply-To: <371732@nixpkgs.nixlore.dev>
+References: <371732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371732/commits/d5f1d13dc22b9866a57512959f6b713cd19c339c
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/MrKai77/Loop/releases/tag/1.2.0
-
-Also, disabled automatic updates thanks to this PR from upstream: https://github.com/MrKai77/Loop/pull/676.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/loopwm/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371732
-base-commit: 3c6c229eb23c75e38cbd2b7740d75d77835411d3
+diff --git a/pkgs/by-name/lo/loopwm/package.nix b/pkgs/by-name/lo/loopwm/package.nix
+index 60976d6ae63b..b030fc537445 100644
+--- a/pkgs/by-name/lo/loopwm/package.nix
++++ b/pkgs/by-name/lo/loopwm/package.nix
+@@ -3,20 +3,24 @@
+   lib,
+   fetchurl,
+   unzip,
++  makeWrapper,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "loopwm";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/MrKai77/Loop/releases/download/${finalAttrs.version}/Loop.zip";
+-    hash = "sha256-eF8B4rmkyTtT0vWTcjdaNaWCHWSlPfS4uVV29L+wXiM=";
++    hash = "sha256-MofFucp/GUquU7Bx4gePIWSSrAqFUf0q59IM8MgJIPs=";
+   };
+ 
+   sourceRoot = ".";
+ 
+-  nativeBuildInputs = [ unzip ];
++  nativeBuildInputs = [
++    unzip
++    makeWrapper
++  ];
+ 
+   dontPatch = true;
+   dontConfigure = true;
+@@ -24,8 +28,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p $out/Applications
++    mkdir -p $out/{Applications,bin}
+     cp -r Loop.app $out/Applications
++    makeWrapper $out/Applications/Loop.app/Contents/MacOS/Loop $out/bin/loopwm \
++      --set LOOP_SKIP_UPDATE_CHECK 1
+     runHook postInstall
+   '';
+ 
+@@ -38,6 +44,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/MrKai77/Loop";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ matteopacini ];
++    mainProgram = "loopwm";
+     platforms = lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };

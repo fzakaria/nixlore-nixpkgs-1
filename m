@@ -1,15 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] amdvlk: 2024.Q4.2 -> 2024.Q4.3
-Date: Tue, 07 Jan 2025 16:24:05 +0000
-Message-ID: <371841.merged.1736267045@nixpkgs.nixlore.dev>
-In-Reply-To: <371841@nixpkgs.nixlore.dev>
-References: <371841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premake5: 5.0.0-beta2 -> 5.0.0-beta4
+Date: Tue, 07 Jan 2025 16:24:41 +0000
+Message-ID: <371846.c2575722487@nixpkgs.nixlore.dev>
+In-Reply-To: <371846@nixpkgs.nixlore.dev>
+References: <371846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371841
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371846#issuecomment-2575722487
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8ffafc0c888c7bf991d50b3cf07c5f91480e1e98.
+Result of `nixpkgs-review pr 371846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- otfcc
+- yojimbo
+
+  2 packages built:
+
+- edopro
+- premake5

@@ -1,13 +1,13 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luci-go: init at 0-unstable-2024-10-31
-Date: Mon, 06 Jan 2025 20:19:37 +0000
-Message-ID: <362006.rc1904598314@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 02:45:06 +0000
+Message-ID: <362006.rc1904838730@nixpkgs.nixlore.dev>
 In-Reply-To: <362006.rc1870924252@nixpkgs.nixlore.dev>
 References: <362006@nixpkgs.nixlore.dev> <362006.rc1870924252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362006#discussion_r1904598314
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362006#discussion_r1904838730
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.all;
 > +    maintainers = with maintainers; [ gm6k ];
 
-@SigmaSquadron I tagged you by accident due to accessing labels on this PR. My apologies for that.
+The tree-wide changes that are supposed to remove this pattern haven't been merged yet; a lot of work still has to be done to ensure removing `with lib;` from packages doesn't break evaluation. Still, it's good to prevent new additions.
 
-Anyway, thanks a lot for clearing this up, which has confused me for a while. I'm pretty sure it wasn't you suggesting the opposite, but I did see such suggestions in reviews for other PRs.
-
-Quantitatively, the phasing out of "meta = with lib" seems rather marginal, so it might reduce confusion to document that decision somewhere:
-
-![plot](https://github.com/user-attachments/assets/dc7b8c27-3b8d-4ace-87df-ebcdb5cfe31e)
+This pattern is technically documented on [nix.dev](https://nix.dev/guides/best-practices.html#with-scopes).

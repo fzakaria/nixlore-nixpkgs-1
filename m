@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: build from source
-Date: Tue, 07 Jan 2025 17:51:38 +0000
-Message-ID: <368138.c2575900993@nixpkgs.nixlore.dev>
-In-Reply-To: <368138@nixpkgs.nixlore.dev>
-References: <368138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suyu: init at 0.0.4
+Date: Tue, 07 Jan 2025 17:54:46 +0000
+Message-ID: <368117.merged.1736272486@nixpkgs.nixlore.dev>
+In-Reply-To: <368117@nixpkgs.nixlore.dev>
+References: <368117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368138#issuecomment-2575900993
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368117
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if there is a change that only affects one version you would need to only change that version.
-
-The problem is that upstream has never showed any evidence that this will ever happen, so right now this would be just duplicating work. If it happens, it is easy enough to just fork the derivation
+Merged into master as 335a1ff8dcaa73ab92437b7444f0bddc543197b0.

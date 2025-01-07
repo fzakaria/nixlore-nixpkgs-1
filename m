@@ -1,27 +1,27 @@
 From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
-Date: Tue, 07 Jan 2025 19:08:43 +0000
-Message-ID: <371449.rc1905925073@nixpkgs.nixlore.dev>
-In-Reply-To: <371449.rc1905920017@nixpkgs.nixlore.dev>
-References: <371449@nixpkgs.nixlore.dev> <371449.rc1905920017@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 19:14:11 +0000
+Message-ID: <371449.rc1905930168@nixpkgs.nixlore.dev>
+In-Reply-To: <371449.rc1905917963@nixpkgs.nixlore.dev>
+References: <371449@nixpkgs.nixlore.dev> <371449.rc1905917963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1905925073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1905930168
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/biosppy/default.nix b/pkgs/development/python-modules/biosppy/default.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +    shortuuid
-> +    six
-> +    joblib
-> +    pywavelets
-> +  ];
+> +    substituteInPlace setup.py \
+> +      --replace-fail '"pytest-runner"' '"pytest"'
+> +  '';
 > +
-> +  nativeCheckInputs = [
-> +    mock
+> +  build-system = [
+> +    setuptools
+> +    wheel
+> +    pytest_7
 
-It does not have tests and also `mock` is a dependency
+Pytest is required by `setuptools` else it fails

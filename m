@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 2024120400 -> 2024123000
-Date: Tue, 07 Jan 2025 14:37:57 +0000
-Message-ID: <371503.merged.1736260677@nixpkgs.nixlore.dev>
-In-Reply-To: <371503@nixpkgs.nixlore.dev>
-References: <371503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doh-server: init
+Date: Tue, 07 Jan 2025 14:38:12 +0000
+Message-ID: <371075.rc1905551295@nixpkgs.nixlore.dev>
+In-Reply-To: <371075.patch.ac6178baa2b7@nixpkgs.nixlore.dev>
+References: <371075@nixpkgs.nixlore.dev> <371075.patch.ac6178baa2b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371503
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371075#discussion_r1905551295
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6dfae53eadf16a9bcc9ccc494d80fb85e6bc0ac.
+> diff --git a/nixos/modules/services/networking/doh-server.md b/nixos/modules/services/networking/doh-server.md
+> @@ -0,0 +1,77 @@
+> +# DNS-over-HTTPS Server {#module-service-doh-server}
+> +
+> +[DNS-over-HTTPS](https://github.com/m13253/dns-over-https) is a high performance DNS over HTTPS client & server. This module enables its server part (`doh-server`).
+> +
+> +## Quick Start {#module-service-doh-server-quick-start}
+> +
+> +Setup with Nginx + ACME (recommanded):
+
+A typo...
+```suggestion
+Setup with Nginx + ACME (recommended):
+```

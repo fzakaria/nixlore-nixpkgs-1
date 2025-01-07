@@ -1,47 +1,118 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: support lockfile v4 escaping
-Date: Tue, 07 Jan 2025 13:01:41 +0000
-Message-ID: <371795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustPlatform.fetchCargoVendor: support lockfile v4 escaping
+Date: Tue, 07 Jan 2025 13:01:42 +0000
+Message-ID: <371795.patch.1db27e939416@nixpkgs.nixlore.dev>
+In-Reply-To: <371795@nixpkgs.nixlore.dev>
+References: <371795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795/commits/1db27e9394165ef0b15b35cbfadedb35a3f1cda8
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/371692
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../rust/fetch-cargo-vendor-util.py           | 37 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371795
-base-commit: 224fa5b0828c94a021b6887ef1d1aa3410baed20
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+index 697387f292ba..bb70a559fe96 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
++++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+@@ -9,6 +9,7 @@ import sys
+ import tomllib
+ from pathlib import Path
+ from typing import Any, TypedDict, cast
++from urllib.parse import unquote
+ 
+ import requests
+ from requests.adapters import HTTPAdapter, Retry
+@@ -21,6 +22,15 @@ def load_toml(path: Path) -> dict[str, Any]:
+         return tomllib.load(f)
+ 
+ 
++def get_lockfile_version(cargo_lock_toml: dict[str, Any]) -> int:
++    # lockfile v1 and v2 don't have the `version` key, so assume v2
++    version = cargo_lock_toml.get("version", 2)
++
++    # TODO: add logic for differentiating between v1 and v2
++
++    return version
++
++
+ def download_file_with_checksum(url: str, destination_path: Path) -> str:
+     retries = Retry(
+         total=5,
+@@ -93,20 +103,29 @@ class GitSourceInfo(TypedDict):
+     git_sha_rev: str
+ 
+ 
+-def parse_git_source(source: str) -> GitSourceInfo:
++def parse_git_source(source: str, lockfile_version: int) -> GitSourceInfo:
+     match = GIT_SOURCE_REGEX.match(source)
+     if match is None:
+         raise Exception(f"Unable to process git source: {source}.")
+-    return cast(GitSourceInfo, match.groupdict(default=None))
++
++    source_info = cast(GitSourceInfo, match.groupdict(default=None))
++
++    # the source URL is URL-encoded in lockfile_version >=4
++    # since we just used regex to parse it we have to manually decode the escaped branch/tag name
++    if lockfile_version >= 4 and source_info["value"] is not None:
++        source_info["value"] = unquote(source_info["value"])
++
++    return source_info
+ 
+ 
+ def create_vendor_staging(lockfile_path: Path, out_dir: Path) -> None:
+-    cargo_toml = load_toml(lockfile_path)
++    cargo_lock_toml = load_toml(lockfile_path)
++    lockfile_version = get_lockfile_version(cargo_lock_toml)
+ 
+     git_packages: list[dict[str, Any]] = []
+     registry_packages: list[dict[str, Any]] = []
+ 
+-    for pkg in cargo_toml["package"]:
++    for pkg in cargo_lock_toml["package"]:
+         # ignore local dependenices
+         if "source" not in pkg.keys():
+             eprint(f"Skipping local dependency: {pkg["name"]}")
+@@ -122,7 +141,7 @@ def create_vendor_staging(lockfile_path: Path, out_dir: Path) -> None:
+ 
+     git_sha_rev_to_url: dict[str, str] = {}
+     for pkg in git_packages:
+-        source_info = parse_git_source(pkg["source"])
++        source_info = parse_git_source(pkg["source"], lockfile_version)
+         git_sha_rev_to_url[source_info["git_sha_rev"]] = source_info["url"]
+ 
+     out_dir.mkdir(exist_ok=True)
+@@ -207,7 +226,8 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
+     out_dir.mkdir(exist_ok=True)
+     shutil.copy(lockfile_path, out_dir / "Cargo.lock")
+ 
+-    cargo_toml = load_toml(lockfile_path)
++    cargo_lock_toml = load_toml(lockfile_path)
++    lockfile_version = get_lockfile_version(cargo_lock_toml)
+ 
+     config_lines = [
+         '[source.vendored-sources]',
+@@ -217,7 +237,7 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
+     ]
+ 
+     seen_source_keys = set()
+-    for pkg in cargo_toml["package"]:
++    for pkg in cargo_lock_toml["package"]:
+ 
+         # ignore local dependenices
+         if "source" not in pkg.keys():
+@@ -230,7 +250,8 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
+ 
+         if source.startswith("git+"):
+ 
+-            source_info = parse_git_source(pkg["source"])
++            source_info = parse_git_source(pkg["source"], lockfile_version)
++
+             git_sha_rev = source_info["git_sha_rev"]
+             git_tree = vendor_staging_dir / "git" / git_sha_rev
+ 

@@ -1,72 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "peteringram0" <peteringram0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hatch: skip failing tests
-Date: Tue, 07 Jan 2025 09:50:32 +0000
-Message-ID: <371743.patch.6829fef9d491@nixpkgs.nixlore.dev>
-In-Reply-To: <371743@nixpkgs.nixlore.dev>
-References: <371743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fixes teams install issue - Darwin
+Date: Tue, 07 Jan 2025 09:51:10 +0000
+Message-ID: <371744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371743/commits/6829fef9d491acd18e3a6b66f7de5a515121ac70
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371744
+X-GitHub-Login: peteringram0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hatch/package.nix | 36 ++++++++++++++++++++++++-------
- 1 file changed, 28 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ha/hatch/package.nix b/pkgs/by-name/ha/hatch/package.nix
-index 91efa9f93ed6..5481f4f62aef 100644
---- a/pkgs/by-name/ha/hatch/package.nix
-+++ b/pkgs/by-name/ha/hatch/package.nix
-@@ -74,6 +74,19 @@ python3Packages.buildPythonApplication rec {
-     export HOME=$(mktemp -d);
-   '';
- 
-+  pytestFlagsArray = [
-+    # AssertionError on the version metadata
-+    # https://github.com/pypa/hatch/issues/1877
-+    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV21::test_all"
-+    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV21::test_license_expression"
-+    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV22::test_all"
-+    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV22::test_license_expression"
-+    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV23::test_all"
-+    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV23::test_license_expression"
-+    "--deselect=tests/backend/metadata/test_spec.py::TestCoreMetadataV23::test_license_files"
-+    "--deselect=tests/backend/metadata/test_spec.py::TestProjectMetadataFromCoreMetadata::test_license_files"
-+  ];
-+
-   disabledTests =
-     [
-       # AssertionError: assert (1980, 1, 2, 0, 0, 0) == (2020, 2, 2, 0, 0, 0)
-@@ -117,14 +130,21 @@ python3Packages.buildPythonApplication rec {
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "test_resolve" ];
- 
--  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
--    # AssertionError: assert [call('test h...2p32/bin/sh')] == [call('test h..., shell=True)]
--    # At index 0 diff:
--    #    call('test hatch-test.py3.10', shell=True, executable='/nix/store/b34ianga4diikh0kymkpqwmvba0mmzf7-bash-5.2p32/bin/sh')
--    # != call('test hatch-test.py3.10', shell=True)
--    "tests/cli/fmt/test_fmt.py"
--    "tests/cli/test/test_test.py"
--  ];
-+  disabledTestPaths =
-+    [
-+      # ModuleNotFoundError: No module named 'hatchling.licenses.parse'
-+      # https://github.com/pypa/hatch/issues/1850
-+      "tests/backend/licenses/test_parse.py"
-+      "tests/backend/licenses/test_supported.py"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # AssertionError: assert [call('test h...2p32/bin/sh')] == [call('test h..., shell=True)]
-+      # At index 0 diff:
-+      #    call('test hatch-test.py3.10', shell=True, executable='/nix/store/b34ianga4diikh0kymkpqwmvba0mmzf7-bash-5.2p32/bin/sh')
-+      # != call('test hatch-test.py3.10', shell=True)
-+      "tests/cli/fmt/test_fmt.py"
-+      "tests/cli/test/test_test.py"
-+    ];
- 
-   passthru = {
-     updateScript = nix-update-script {
+Fixes the following issue:
+```
+error: builder for '/nix/store/0dl9rccwrgj2n5np9ww7kyfax5k6a2gp-teams-1.6.00.4464.drv' failed with exit code 1;
+       last 3 log lines:
+       > Running phase: unpackPhase
+       > 959142 blocks
+       > chmod: cannot access 'Microsoft\ Teams.app': No such file or directory
+       For full logs, run 'nix log /nix/store/0dl9rccwrgj2n5np9ww7kyfax5k6a2gp-teams-1.6.00.4464.drv'.
+```
+
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371744
+base-commit: 8bcd7d056d69e2e6c47ddf40c2c401cb173c0d67

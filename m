@@ -1,15 +1,15 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zizmor: remove unneeded `openssl` from the `buildInputs`
-Date: Tue, 07 Jan 2025 23:24:08 +0000
-Message-ID: <371946.c2576414934@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 23:24:09 +0000
+Message-ID: <371946.closed.1736292249@nixpkgs.nixlore.dev>
 In-Reply-To: <371946@nixpkgs.nixlore.dev>
 References: <371946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371946#issuecomment-2576414934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371946
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of #371951.
+Closed without merging.

@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] eclipse: remove with lib in meta
-Date: Tue, 07 Jan 2025 17:59:16 +0000
-Message-ID: <371870.patch.c169308100c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] octoprint: remove with lib in meta
+Date: Tue, 07 Jan 2025 17:59:17 +0000
+Message-ID: <371870.patch.c02991aac38d@nixpkgs.nixlore.dev>
 In-Reply-To: <371870@nixpkgs.nixlore.dev>
 References: <371870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/c169308100c5c53e629ac83334e30d4473bfc968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371870/commits/c02991aac38de8564945c7f94c3b3671ec2edb48
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,515 +14,475 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/applications/editors/eclipse/plugins.nix | 240 +++++++++---------
- 1 file changed, 120 insertions(+), 120 deletions(-)
+ pkgs/by-name/oc/octoprint/plugins.nix | 186 +++++++++++++-------------
+ 1 file changed, 93 insertions(+), 93 deletions(-)
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index 3ab4107eb206..e5d2251c022d 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -130,12 +130,12 @@ rec {
-       sha256 = "1cn64xj2bm69vnn9db2xxh6kq148v83w5nx3183mrqb59ym3v9kf";
+diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
+index 2dd462d4a487..1809a0339f6a 100644
+--- a/pkgs/by-name/oc/octoprint/plugins.nix
++++ b/pkgs/by-name/oc/octoprint/plugins.nix
+@@ -30,11 +30,11 @@ in
+       sha256 = "1w6h4hia286lbz2gy33rslq02iypx067yqn413xcipb07ivhvdq7";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://github.com/tobiasmelcher/EclipseAceJump";
-       description = "Provides fast jumps to text based on initial letter";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+       description = "Changes the \"Motors off\" button in octoprint's control tab to issue an M84 command to allow compatibility with Repetier firmware Resources";
+       homepage = "https://github.com/ntoff/OctoPrint-M84MotOff";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ stunkymonkey ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ stunkymonkey ];
+     };
+   };
+ 
+@@ -50,11 +50,11 @@ in
+       sha256 = "0ij3rvdwya1sbymwm5swlh2j4jagb6fal945g88zrzh5xf26hzjh";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Marlin auto bed leveling control, mesh correction, and z probe handling";
+       homepage = "https://framagit.org/razer/Octoprint_ABL_Expert/";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ WhittlesJr ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ WhittlesJr ];
+     };
+   };
+ 
+@@ -69,11 +69,11 @@ in
+       sha256 = "sha256-6JcYvYgEmphp5zz4xZi4G0yTo4FCIR6Yh+MXYK7H7+w=";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Displays 3D mesh of bed topography report";
+       homepage = "https://github.com/jneilliii/OctoPrint-BedLevelVisualizer";
 -      license = licenses.mit;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-      maintainers = with maintainers; [ lovesegfault ];
 +      license = lib.licenses.mit;
-+      platforms = lib.platforms.all;
++      maintainers = with lib.maintainers; [ lovesegfault ];
      };
    };
  
-@@ -153,12 +153,12 @@ rec {
-       sha256 = "1j42l0xxzs89shqkyn91lb0gia10mifzy0i73c3n7gj7sv2ddbjq";
+@@ -88,11 +88,11 @@ in
+       sha256 = "sha256-04OPa/RpM8WehUmOp195ocsAjAvKdVY7iD5ybzQO7Dg=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://mihai-nita.net/java/#ePluginAEC";
-       description = "Adds support for ANSI escape sequences in the Eclipse console";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.asl20;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.all;
+       description = "Plugin to display the estimated print cost for the loaded model";
+       homepage = "https://github.com/OllisGit/OctoPrint-CostEstimation";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ stunkymonkey ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ stunkymonkey ];
      };
    };
  
-@@ -176,12 +176,12 @@ rec {
-       cp -v $src $dropinDir/${name}.jar
+@@ -107,11 +107,11 @@ in
+       sha256 = "sha256-54siSmzgPlnCRpkpZhXU9theNQ3hqL3j+Ip4Ie2w2vA=";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Plugin for slicing via Cura Legacy from within OctoPrint";
+       homepage = "https://github.com/OctoPrint/OctoPrint-CuraEngineLegacy";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ gebner ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ gebner ];
+     };
+   };
+ 
+@@ -126,11 +126,11 @@ in
+       sha256 = "080prvfwggl4vkzyi369vxh1n8231hrl8a44f399laqah3dn5qw4";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Displays the job progress on the printer's display";
+       homepage = "https://github.com/OctoPrint/OctoPrint-DisplayProgress";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ stunkymonkey ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ stunkymonkey ];
+     };
+   };
+ 
+@@ -145,11 +145,11 @@ in
+       sha256 = "sha256-hhHc2SPixZCPJzCP8enMMWNYaYbNZAU0lNSx1B0d++4=";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "OctoPrint-Plugin that sends the current progress of a print via M117 command";
+       homepage = "https://github.com/OllisGit/OctoPrint-DisplayLayerProgress";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ j0hax ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ j0hax ];
+     };
+   };
+ 
+@@ -164,11 +164,11 @@ in
+       sha256 = "03bc2zbffw4ksk8if90kxhs3179nbhb4xikp4f0adm3lrnvxkd3s";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Fixes the double temperature reporting from the Creality Ender-3 v2 printer";
+       homepage = "https://github.com/SimplyPrint/OctoPrint-Creality2xTemperatureReportingFix";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ illustris ];
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ illustris ];
+     };
+   };
+ 
+@@ -185,11 +185,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ pyserial  ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Printer Firmware Updater";
+       homepage = "https://github.com/OctoPrint/OctoPrint-FirmwareUpdater";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -204,11 +204,11 @@ in
+       sha256 = "sha256-Z8twpj+gqgbiWWxNd9I9qflEAln5Obpb3cn34KwSc5A=";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Open webcam in fullscreen mode";
+       homepage = "https://github.com/BillyBlaze/OctoPrint-FullScreen";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -223,11 +223,11 @@ in
+       sha256 = "sha256-1Sk2ri3DKW8q8VJ/scFjpRsz65Pwt8OEURP1k70aydE=";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Edit gcode on OctoPrint";
+       homepage = "https://github.com/ieatacid/OctoPrint-GcodeEditor";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ WhittlesJr ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ WhittlesJr ];
+     };
+   };
+ 
+@@ -242,11 +242,11 @@ in
+       sha256 = "sha256-3ay6iCxZk8QkFM/2Y14VTpPoxr6NXq14BFSHofn3q7I=";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Displays GCode documentation for Marlin in the Octoprint terminal command line";
+       homepage = "https://github.com/costas-basdekis/MarlinGcodeDocumentation";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ lovesegfault ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ lovesegfault ];
+     };
+   };
+ 
+@@ -263,11 +263,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ paho-mqtt ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Publish printer status MQTT";
+       homepage = "https://github.com/OctoPrint/OctoPrint-MQTT";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ peterhoeg ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ peterhoeg ];
+     };
+   };
+ 
+@@ -284,11 +284,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ jsonpath-ng ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Enables Chamber temperature reporting via subscribing to an MQTT topic";
+       homepage = "https://github.com/synman/OctoPrint-MqttChamberTemperature";
+-      license = licenses.wtfpl;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.wtfpl;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -303,11 +303,11 @@ in
+       sha256 = "sha256-ZPpTx+AadRffUb53sZbMUbCZa7xYGQW/5si7UB8mnVI=";
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Displays temperatures on navbar";
+       homepage = "https://github.com/imrahil/OctoPrint-NavbarTemp";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -329,11 +329,11 @@ in
+       distro
+     ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Monitor Octoprint-connected printers with Obico";
+       homepage = "https://www.obico.io/";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -350,11 +350,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ pillow ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "OctoPod extension for OctoPrint";
+       homepage = "https://github.com/gdombiak/OctoPrint-OctoPod";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -380,11 +380,11 @@ in
+       sed 's@"{}.{}".format(binary_base_name, machine)@"${marlin-calc}/bin/marlin-calc"@' -i */analyzers/analyze_progress.py
      '';
  
 -    meta = with lib; {
 +    meta = {
-       description = "Powerful parser generator for processing structured text or binary files";
-       homepage = "https://www.antlr.org/";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.bsd3;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.bsd3;
-+      platforms = lib.platforms.all;
+       description = "Better print time estimation for OctoPrint";
+       homepage = "https://github.com/eyal0/OctoPrint-PrintTimeGenius";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ gebner ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ gebner ];
      };
    };
  
-@@ -199,12 +199,12 @@ rec {
-       cp -v $src $dropinDir/${name}.jar
+@@ -401,11 +401,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ psutil  ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Plugin that extracts thumbnails from uploaded gcode files sliced by PrusaSlicer";
+       homepage = "https://github.com/jneilliii/OctoPrint-PrusaSlicerThumbnails";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -429,11 +429,11 @@ in
+       sed /RPi.GPIO/d -i requirements.txt
      '';
  
 -    meta = with lib; {
 +    meta = {
-       description = "Powerful parser generator for processing structured text or binary files";
-       homepage = "https://www.antlr.org/";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.bsd3;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.bsd3;
-+      platforms = lib.platforms.all;
+       description = "OctoPrint plugin to control ATX/AUX power supply";
+       homepage = "https://github.com/kantlivelong/OctoPrint-PSUControl";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ gebner ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ gebner ];
      };
    };
  
-@@ -222,12 +222,12 @@ rec {
-       sha256 = "1ip8dk92ka7bczw1bkbs3zkclmwr28ds5q1wrzh525wb70x8v6fi";
+@@ -450,11 +450,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ psutil  ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Plugin to view the current CPU and RAM usage on your system";
+       homepage = "https://github.com/Renaud11232/OctoPrint-Resource-Monitor";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ tri-ler ];
+     };
+   };
+ 
+@@ -469,11 +469,11 @@ in
+       sha256 = "sha256-MbP3cKa9FPElQ/M8ykYh9kVXl8hNvmGiCHDvjgWvm9k=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://github.com/iloveeclipse/plugins";
-       description = "Adds new tools to the context menu of text-based editors";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
+       description = "Simple plugin that add an emergency stop buton on NavBar of OctoPrint";
+       homepage = "https://github.com/Sebclem/OctoPrint-SimpleEmergencyStop";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ WhittlesJr ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ WhittlesJr ];
      };
    };
  
-@@ -245,12 +245,12 @@ rec {
-       sha256 = "1n2rzybfcwp3ss2qi0fhd8vm38vdwav8j837lqiqlfcnvzwsk86m";
+@@ -488,11 +488,11 @@ in
+       sha256 = "sha256-S7zjEbyo59OJpa7INCv1o4ybQ+Sy6a3EJ5AJ6wiBe1Y=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://github.com/cypher256/eclipse-encoding-plugin";
-       description = "Show file encoding and line ending for the active editor in the eclipse status bar";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
+       description = "Simple stl viewer tab for OctoPrint";
+       homepage = "https://github.com/jneilliii/Octoprint-STLViewer";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ abbradar ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ abbradar ];
      };
    };
  
-@@ -268,12 +268,12 @@ rec {
-       sha256 = "1bx860k4haqcnhy8825kn4df0pyzd680qbnvjmxfrlxrqhr66fbb";
+@@ -509,11 +509,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ pillow ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Plugin to send status messages and receive commands via Telegram messenger";
+       homepage = "https://github.com/fabianonline/OctoPrint-Telegram";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ stunkymonkey ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ stunkymonkey ];
+     };
+   };
+ 
+@@ -528,11 +528,11 @@ in
+       sha256 = "sha256-om9IUSmxU8y0x8DrodW1EU/pilAN3+PbtYck6KfROEg=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://github.com/iloveeclipse/plugins";
-       description = "Shows disassembled bytecode of current java editor or class file";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.bsd2;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.bsd2;
-+      platforms = lib.platforms.all;
+       description = "Beautiful themes for OctoPrint";
+       homepage = "https://github.com/birkbjo/OctoPrint-Themeify";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ lovesegfault ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ lovesegfault ];
      };
    };
  
-@@ -288,13 +288,13 @@ rec {
-       hash = "sha256-39AoB5cKRQMFpRaOlrTEsyEKZYVqdTp1tMtlaDjjZ84=";
+@@ -547,11 +547,11 @@ in
+       sha256 = "sha256-XS4m4KByScGTPfVE4kuRLw829gNE2CdM0RyhRqGGxyw=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://eclipse.org/cdt/";
-       description = "C/C++ development tooling";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
--      maintainers = [ maintainers.bjornfor ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.bjornfor ];
+       description = "Automatically deletes timelapses that are older than configured timeframe";
+       homepage = "https://github.com/jneilliii/OctoPrint-TimelapsePurger";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ tri-ler ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ tri-ler ];
      };
    };
  
-@@ -308,12 +308,12 @@ rec {
-       sha256 = "07fymk705x4mwq7vh2i6frsf67jql4bzrkdzhb4n74zb0g1dib60";
+@@ -566,11 +566,11 @@ in
+       sha256 = "10nxjrixg0i6n6x8ghc1ndshm25c97bvkcis5j9kmlkkzs36i2c6";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://eclipse-cs.sourceforge.net/";
-       description = "Checkstyle integration into the Eclipse IDE";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.lgpl21;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.lgpl21;
-+      platforms = lib.platforms.all;
+       description = "Show printers status in window title";
+       homepage = "https://github.com/MoonshineSG/OctoPrint-TitleStatus";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ abbradar ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ abbradar ];
      };
- 
    };
-@@ -332,12 +332,12 @@ rec {
-       sha256 = "0wz61909bhqwzpqwll27ia0cn3anyp81haqx3rj1iq42cbl42h0y";
+ 
+@@ -585,11 +585,11 @@ in
+       sha256 = "sha256-PNDCjY7FhfnwK7Nd86el9ZQ00G4uMANH2Sk080iMYXw=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "http://eclipsecolorthemes.org/";
-       description = "Plugin to switch color themes conveniently and without side effects";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
+       description = "Touch friendly interface for a small TFT module or phone for OctoPrint";
+       homepage = "https://github.com/BillyBlaze/OctoPrint-TouchUI";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ gebner ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ gebner ];
      };
    };
  
-@@ -365,12 +365,12 @@ rec {
- 
-     propagatedBuildInputs = [ zest ];
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "http://www2.cs.tum.edu/projects/cup/eclipse.php";
-       description = "IDE for developing CUP based parsers";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      platforms = platforms.all;
--      maintainers = [ maintainers.romildo ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.romildo ];
-     };
-   };
- 
-@@ -391,11 +391,11 @@ rec {
-       '';
+@@ -604,11 +604,11 @@ in
+       sha256 = "sha256-6r5jJDSR0DxlDQ/XWmQgYUgeL1otNNBnwurX7bbcThg=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://www.drools.org/";
-       description = "Drools is a Business Rules Management System (BRMS) solution";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.asl20;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.asl20;
+       description = "Plugin for a better integration of Klipper into OctoPrint";
+       homepage = "https://github.com/AliceGrey/OctoprintKlipperPlugin";
+-      license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ lovesegfault ];
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ lovesegfault ];
      };
    };
  
-@@ -409,12 +409,12 @@ rec {
-       sha256 = "0w1kwcjh45p7msv5vpc8i6dsqwrnfmjama6vavpnxlji56jd3c43";
+@@ -637,11 +637,11 @@ in
+ 
+     propagatedBuildInputs = with super; [ awesome-slugify setuptools pillow sarge six pillow psutil file-read-backwards ];
+ 
+-    meta = with lib; {
++    meta = {
+       description = "Stabilized timelapses for Octoprint";
+       homepage = "https://github.com/FormerLurker/OctoLapse";
+-      license = licenses.agpl3Plus;
+-      maintainers = with maintainers; [ illustris j0hax ];
++      license = lib.licenses.agpl3Plus;
++      maintainers = with lib.maintainers; [ illustris j0hax ];
+       # requires pillow >=6.2.0,<7.0.0
+       broken = true;
+     };
+@@ -658,11 +658,11 @@ in
+       sha256 = "sha256-hLHT3Uze/6PlOCEICVZ2ieFTyXgcqCvgHOlIIEquujg=";
      };
  
 -    meta = with lib; {
 +    meta = {
-       homepage = "https://www.eclemma.org/";
-       description = "EclEmma is a free Java code coverage tool for Eclipse";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
+       description = "Dashboard for Octoprint";
+       homepage = "https://github.com/StefanCohen/OctoPrint-Dashboard";
+-      license = licenses.agpl3Plus;
+-      maintainers = with maintainers; [ j0hax ];
++      license = lib.licenses.agpl3Plus;
++      maintainers = with lib.maintainers; [ j0hax ];
      };
    };
- 
-@@ -432,12 +432,12 @@ rec {
-       sha256 = "10p3mrbp9wi6jhlmmc23qv7frh605a23pqsc7w96569bsfb5wa8q";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "http://findbugs.sourceforge.net/";
-       description = "Plugin that uses static analysis to look for bugs in Java code";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -451,10 +451,10 @@ rec {
-       stripRoot = false;
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://github.com/ddekany/jbosstools-freemarker";
-       description = "Plugin that provides an editor for Apache FreeMarker files";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     };
-   };
- 
-@@ -468,13 +468,13 @@ rec {
-       sha256 = "sha256-0wHRIls48NGDQzD+wuX79Thgiax+VVYVPJw2Z6NEzsg=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://github.com/eclipse-embed-cdt/eclipse-plugins";
-       description = "Embedded C/C++ Development Tools (formerly GNU MCU/ARM Eclipse)";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl20;
--      platforms = platforms.all;
--      maintainers = [ maintainers.bjornfor ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl20;
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.bjornfor ];
-     };
-   };
-   gnuarmeclipse = embed-cdt; # backward compat alias, added 2022-11-04
-@@ -530,12 +530,12 @@ rec {
- 
-     propagatedBuildInputs = [ antlr-runtime_4_7 ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Adds support for JSON files to Eclipse";
-       homepage = "https://github.com/boothen/Json-Eclipse-Plugin";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -553,12 +553,12 @@ rec {
-       sha256 = "0qdzlqcjcm2i4mwhmcdml0am83z1dayrcmf37ji7vmw6iwdk1xmp";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://github.com/angelozerr/jdt-codemining";
-       description = "Provides JDT Java CodeMining";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -578,12 +578,12 @@ rec {
-       '';
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://github.com/RustDT";
-       description = "Rust development tooling";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -596,12 +596,12 @@ rec {
-       sha256 = "13xgx2rwlll0l4bs0g6gyvrx5gcc0125vzn501fdj0wv2fqxn5lw";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "http://scala-ide.org/";
-       description = "Scala IDE for Eclipse";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.bsd3;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.bsd3;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -615,12 +615,12 @@ rec {
-       sha256 = "0aanqwx3gy1arpbkqd846381hiy6272lzwhfjl94x8jhfykpqqbj";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://spotbugs.github.io/";
-       description = "Plugin that uses static analysis to look for bugs in Java code";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.lgpl21;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.lgpl21;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -638,12 +638,12 @@ rec {
-       sha256 = "1j4zw6392q3q6z3pcy803k3g0p220gk1x19fs99p0rmmdz83lc8d";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://testng.org/doc/";
-       description = "Eclipse plugin for the TestNG testing framework";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.asl20;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -660,13 +660,13 @@ rec {
-       sha256 = "0nyirf6km97q211cxfy01kidxac20m8ba3kk9xj73ykrhsk3cxjp";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://github.com/vrapper/vrapper";
-       description = "Wrapper to provide a Vim-like input scheme for moving around and editing text";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.gpl3;
--      platforms = platforms.all;
--      maintainers = [ maintainers.stumoss ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.gpl3;
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.stumoss ];
-     };
-   };
- 
-@@ -684,12 +684,12 @@ rec {
-       sha256 = "1wpyw4z28ka60z36f8m71kz1giajcm26wb9bpv18sjiqwdgx9v0z";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://github.com/oyse/yedit";
-       description = "YAML editor plugin for Eclipse";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.epl10;
--      platforms = platforms.all;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.epl10;
-+      platforms = lib.platforms.all;
-     };
-   };
- 
-@@ -702,12 +702,12 @@ rec {
-       sha256 = "01scn7cmcrjcp387spjm8ifgwrwwi77ypildandbisfvhj3qqs7m";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://www.eclipse.org/gef/zest/";
-       description = "Eclipse Visualization Toolkit";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      platforms = platforms.all;
--      maintainers = [ maintainers.romildo ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.romildo ];
-     };
-   };
- 
-@@ -725,13 +725,13 @@ rec {
-       hash = "sha256-lhwFwdMDwCIUrQjdWfe5ZSutCIsKtZSBT6FWthUipdk=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://ant.apache.org/ivy/ivyde/index.html";
-       description = "Plugin which integrates Apache Ivy's dependency management";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.asl20;
--      platforms = platforms.all;
--      maintainers = [ maintainers.r3dl3g ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.r3dl3g ];
-     };
-   };
- 
-@@ -749,17 +749,17 @@ rec {
-       hash = "sha256-qjTvn1j7viSfzLkWnYjyS9Pj2ExqsiFGLzot3+oB0Tw=";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://ant.apache.org/ivy/ivyde/index.html";
-       description = "Graph viewer of the resolved dependencies";
-       longDescription = ''
-         Apache IvyDE Resolve Visualizer is an optional dependency of Apache IvyDE since
-         it requires additional plugins to be installed (Zest).
-       '';
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.asl20;
--      platforms = platforms.all;
--      maintainers = [ maintainers.r3dl3g ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.r3dl3g ];
-     };
-   };
- 
-@@ -777,13 +777,13 @@ rec {
-       sha256 = "9e8ea20480cf73d0f0f3fb032d263c7536b24fd2eef71beb7d62af4e065f9ab5";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://ant.apache.org/ivy/index.html";
-       description = "Popular dependency manager focusing on flexibility and simplicity";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.asl20;
--      platforms = platforms.all;
--      maintainers = [ maintainers.r3dl3g ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.r3dl3g ];
-     };
-   };
- 
-@@ -801,13 +801,13 @@ rec {
-       sha256 = "9e8ea20480cf73d0f0f3fb032d263c7536b24fd2eef71beb7d62af4e065f9ab5";
-     };
- 
--    meta = with lib; {
-+    meta = {
-       homepage = "https://ant.apache.org/ivy/ivyde/index.html";
-       description = "Ant Tasks integrated into Eclipse's Ant runtime";
--      sourceProvenance = with sourceTypes; [ binaryBytecode ];
--      license = licenses.asl20;
--      platforms = platforms.all;
--      maintainers = [ maintainers.r3dl3g ];
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.all;
-+      maintainers = [ lib.maintainers.r3dl3g ];
-     };
-   };
- }
+ } // lib.optionalAttrs config.allowAliases {

@@ -1,43 +1,45 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freebsd.init: set mainProgram
-Date: Tue, 07 Jan 2025 07:55:15 +0000
-Message-ID: <371715.patch.acbbc3ec7e86@nixpkgs.nixlore.dev>
-In-Reply-To: <371715@nixpkgs.nixlore.dev>
-References: <371715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.dominate: disable failing tests on Python 3.13
+Date: Tue, 07 Jan 2025 08:01:35 +0000
+Message-ID: <371716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371715/commits/acbbc3ec7e860643d873c2bcf1c2537ff2f5ce8a
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371716
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
----
- pkgs/os-specific/bsd/freebsd/pkgs/init.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/init.nix b/pkgs/os-specific/bsd/freebsd/pkgs/init.nix
-index d02642c712ab..842bc80461fd 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/init.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/init.nix
-@@ -1,9 +1,17 @@
--{ mkDerivation, stdenv }:
-+{
-+  mkDerivation,
-+  stdenv,
-+  lib,
-+}:
- mkDerivation {
-   path = "sbin/init";
-   extraPaths = [ "sbin/mount" ];
-   NO_FSCHG = "yes";
-   MK_TESTS = "no";
- 
--  meta.broken = !stdenv.hostPlatform.isStatic;
-+  meta = {
-+    broken = !stdenv.hostPlatform.isStatic;
-+    platforms = lib.platforms.freebsd;
-+    mainProgram = "init";
-+  };
- }
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371716
+base-commit: 4a3807f4440723165bd458fc6cfec9c8f8b31dac

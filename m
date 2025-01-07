@@ -1,62 +1,47 @@
-From: "Viktor Illmer" <1476338+v-ji@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dinish: init at 4.005
-Date: Tue, 07 Jan 2025 16:12:15 +0000
-Message-ID: <371842.patch.0cf0f7ca9fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <371842@nixpkgs.nixlore.dev>
-References: <371842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [release-24.11] Firefox: 133.0.3 -> 134.0; 128.5.2esr -> 128.6.0esr
+Date: Tue, 07 Jan 2025 16:12:43 +0000
+Message-ID: <371843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371842/commits/0cf0f7ca9fa726a4fef2a39c18951af8d6edd433
-X-GitHub-Login: v-ji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371843
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dinish/package.nix | 37 ++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/di/dinish/package.nix
+Backport #371577
 
-diff --git a/pkgs/by-name/di/dinish/package.nix b/pkgs/by-name/di/dinish/package.nix
-new file mode 100644
-index 000000000000..7e316fc56e1a
---- /dev/null
-+++ b/pkgs/by-name/di/dinish/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "dinish";
-+  version = "4.005";
-+
-+  src = fetchzip {
-+    url = "https://github.com/playbeing/dinish/releases/download/v${version}/dinish-ttf.zip";
-+    stripRoot = false;
-+    hash = "sha256-K4JzqzlxOpy4rIF9kdrQlCIyrykDhnF1p1Q8CDMWBqg=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 *.ttf -t $out/share/fonts/truetype
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/playbeing/dinish";
-+    changelog = "https://github.com/playbeing/dinish/blob/v${version}/FONTLOG.txt";
-+    description = "Modern computer font inspired by DIN 1451";
-+    longDescription = "DINish is one of many modern computer fonts that were inspired by the lettering of the German Autobahn road signs. It is professionally designed, and usable for body text and captions, even spreadsheets. Its unadorned style is easy to read, and although it is close to a century old maintains a fresh look.";
-+    license = licenses.ofl;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ vji ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371843
+base-commit: e4c0b4e18e754cde689d57a1f2c16548839ad953

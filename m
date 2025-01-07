@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vedantmgoyal9" <vedantmgoyal9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.88.0 -> 3.88.1
-Date: Tue, 07 Jan 2025 09:15:27 +0000
-Message-ID: <371602.merged.1736241327@nixpkgs.nixlore.dev>
-In-Reply-To: <371602@nixpkgs.nixlore.dev>
-References: <371602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliae: 0.24.1 -> 0.26.4
+Date: Tue, 07 Jan 2025 09:15:40 +0000
+Message-ID: <371585.c2574770041@nixpkgs.nixlore.dev>
+In-Reply-To: <371585@nixpkgs.nixlore.dev>
+References: <371585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371602
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371585#issuecomment-2574770041
+X-GitHub-Login: vedantmgoyal9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2242c55b51e467ba85be0e9330df61e784145c3e.
+@NixOS/nixpkgs-merge-bot merge

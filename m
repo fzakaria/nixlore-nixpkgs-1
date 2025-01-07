@@ -1,15 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kivy: 2.3.0 -> 2.3.1
-Date: Tue, 07 Jan 2025 15:26:19 +0000
-Message-ID: <371099.merged.1736263579@nixpkgs.nixlore.dev>
-In-Reply-To: <371099@nixpkgs.nixlore.dev>
-References: <371099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluelog: init at 1.1.2
+Date: Tue, 07 Jan 2025 15:26:38 +0000
+Message-ID: <371343.rc1905624142@nixpkgs.nixlore.dev>
+In-Reply-To: <371343.patch.e0182f1cb8a4@nixpkgs.nixlore.dev>
+References: <371343@nixpkgs.nixlore.dev> <371343.patch.e0182f1cb8a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371099
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371343#discussion_r1905624142
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 003867e810e810d0ea8f392767af6c0a5af50a4e.
+> diff --git a/pkgs/by-name/bl/bluelog/package.nix b/pkgs/by-name/bl/bluelog/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  checkPhase = ''
+> +    $out/bin/bluelog -h > /dev/null
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp bluelog $out/bin/bluelog
+> +  '';
+
+Can't we use the upstream makefile install target?

@@ -1,50 +1,70 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "l1npengtul" <l1npengtul@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oxefmsynth: fix possible vst2sdk license violation
-Date: Tue, 07 Jan 2025 12:07:02 +0000
-Message-ID: <371766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oxefmsynth: fix license violation vstsdk, fix antipatterns
+Date: Tue, 07 Jan 2025 12:07:03 +0000
+Message-ID: <371766.patch.110bf9d6338b@nixpkgs.nixlore.dev>
+In-Reply-To: <371766@nixpkgs.nixlore.dev>
+References: <371766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371766/commits/110bf9d6338b64618e24cbc5275947f86406ee74
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see: https://github.com/NixOS/nixpkgs/issues/145607. VST2 SDK is not open source and can not be redistributed under a GPL license.
-
-This updates the license so it is indicated as an `unfree` package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ox/oxefmsynth/package.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-cc: maintainer @hirenashah for review.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371766
-base-commit: dfc2a331f2acbcecae02739a68b9a33e61a03a9b
+diff --git a/pkgs/by-name/ox/oxefmsynth/package.nix b/pkgs/by-name/ox/oxefmsynth/package.nix
+index b569dccb8723..850f6c7c8492 100644
+--- a/pkgs/by-name/ox/oxefmsynth/package.nix
++++ b/pkgs/by-name/ox/oxefmsynth/package.nix
+@@ -8,23 +8,24 @@
+ 
+ let
+ 
+-  vst-sdk = stdenv.mkDerivation rec {
++  vst-sdk = stdenv.mkDerivation {
+     name = "vstsdk3610_11_06_2018_build_37";
+     src = fetchzip {
+-      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
++      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/vstsdk3610_11_06_2018_build_37.zip";
+       sha256 = "0da16iwac590wphz2sm5afrfj42jrsnkr1bxcy93lj7a369ildkj";
+     };
+     installPhase = "cp -r . $out";
+-  };
+ 
++  };
++  version = "1.3.5";
+ in
+ stdenv.mkDerivation rec {
+   pname = "oxefmsynth";
+-  version = "1.3.5";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "oxesoft";
+-    repo = pname;
++    repo = "oxefmsynth";
+     rev = "v${version}";
+     sha256 = "1rk71ls33a38wx8i22plsi7d89cqqxrfxknq5i4f9igsw1ipm4gn";
+   };
+@@ -40,11 +41,14 @@ stdenv.mkDerivation rec {
+     install -Dm644 oxevst64.so -t $out/lib/lxvst
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/oxesoft/oxefmsynth";
+     description = "Open source VST 2.4 instrument plugin";
+-    maintainers = [ maintainers.hirenashah ];
++    maintainers = [ lib.maintainers.hirenashah ];
+     platforms = [ "x86_64-linux" ];
+-    license = licenses.gpl3Only;
++    license = [
++      lib.licenses.gpl3Only
++      lib.licenses.unfree
++    ];
+   };
+ }

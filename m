@@ -1,71 +1,46 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <greyrol@kiosc.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] frankenphp: 1.2.5 -> 1.4.0
-Date: Tue, 07 Jan 2025 08:28:51 +0000
-Message-ID: <371724.patch.a41d00738329@nixpkgs.nixlore.dev>
-In-Reply-To: <371724@nixpkgs.nixlore.dev>
-References: <371724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: Build on OpenBSD without PAM
+Date: Tue, 07 Jan 2025 08:28:54 +0000
+Message-ID: <371725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371724/commits/a41d007383293f5eb25e026edc8cfdca4681a618
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371725
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frankenphp/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index d4ad0287e797..22ee2678e321 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   php,
-   brotli,
-+  watcher,
-   testers,
-   frankenphp,
-   cctools,
-@@ -30,13 +31,13 @@ let
- in
- buildGoModule rec {
-   pname = "frankenphp";
--  version = "1.2.5";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "dunglas";
-     repo = "frankenphp";
--    rev = "v${version}";
--    hash = "sha256-X6lWbxgqj0wis/cljoNSh7AsH1zY30GTjSOAGXzUIek=";
-+    tag = "v${version}";
-+    hash = "sha256-DxKNem7U5DD2l34vIwE6s3TIM1PSixq2J/5jufk1JUc=";
-   };
- 
-   sourceRoot = "${src.name}/caddy";
-@@ -44,11 +45,12 @@ buildGoModule rec {
-   # frankenphp requires C code that would be removed with `go mod tidy`
-   # https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-U2B0ok6TgqUPMwlnkzpPkJLG22S3VpoU80bWwZAeaJo=";
-+  vendorHash = "sha256-KlWRyQz//sR24IJj9RvRtPQG0N0FjVSL6Yrq0Nhgi/A=";
- 
-   buildInputs = [
-     phpUnwrapped
-     brotli
-+    watcher
-   ] ++ phpUnwrapped.buildInputs;
-   nativeBuildInputs =
-     [ makeBinaryWrapper ]
-@@ -65,6 +67,9 @@ buildGoModule rec {
-     "netgo"
-     "ousergo"
-     "static_build"
-+    "nobadger"
-+    "nomysql"
-+    "nopgx"
-   ];
- 
-   ldflags = [
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-openbsd (cross)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371725
+base-commit: dff21050d5730b8344383e905de0c6b5a01d99a4

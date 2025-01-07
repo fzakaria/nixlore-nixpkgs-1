@@ -1,24 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
-Date: Tue, 07 Jan 2025 15:25:33 +0000
-Message-ID: <370838.rc1905622548@nixpkgs.nixlore.dev>
-In-Reply-To: <370838.rc1903197329@nixpkgs.nixlore.dev>
-References: <370838@nixpkgs.nixlore.dev> <370838.rc1903197329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile-server: fix broken build on GCC 14
+Date: Tue, 07 Jan 2025 15:29:34 +0000
+Message-ID: <370753.rc1905628359@nixpkgs.nixlore.dev>
+In-Reply-To: <370753@nixpkgs.nixlore.dev>
+References: <370753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370838#discussion_r1905622548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#discussion_r1905628359
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-> @@ -189,8 +154,9 @@ rustPlatform.buildRustPackage rec {
->      license = licenses.mit;
->      mainProgram = "wezterm";
->      maintainers = with maintainers; [
-> -      SuperSandro2000
->        mimame
-> +      SuperSandro2000
+> diff --git a/pkgs/development/python-modules/pysaml2/default.nix b/pkgs/development/python-modules/pysaml2/default.nix
 
-That's new to me. I always thought the first person is kinda the "main" one and the others are secondaries but good to know! I try to remember that for the future.
+Can you please rebase on master? I think we need to do some changes to pysaml2 as it got marked broken in #369859

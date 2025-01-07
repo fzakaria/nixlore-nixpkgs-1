@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.rq: 1.16.2 -> 2.1
-Date: Tue, 07 Jan 2025 21:50:30 +0000
-Message-ID: <371929.patch.25575671f904@nixpkgs.nixlore.dev>
-In-Reply-To: <371929@nixpkgs.nixlore.dev>
-References: <371929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: add separate Nixpkgs release notes
+Date: Tue, 07 Jan 2025 21:51:28 +0000
+Message-ID: <371930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371929/commits/25575671f904b57c62d63c61000912ab92ff7180
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371930
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+the initial change was already made ad hoc in 10a75ab5b2c237e3c30556d65de3ee49ff4b6830, in response to the recently introduced enforced redirects mapping that is supposed to keep stable URLs.
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index 0774d4e05925..4d65aa6855dc 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -20,16 +20,16 @@
- 
- buildPythonPackage rec {
-   pname = "rq";
--  version = "1.16.2";
-+  version = "2.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "rq";
-     repo = "rq";
-     tag = "v${version}";
--    hash = "sha256-8uhCV4aJNbY273jOa9D5OlgEG1w3hXVncClKQTO9Pyk=";
-+    hash = "sha256-J3ftABqm+5lH37LiBskEXOb6MszvDKO2271s+CEk0ls=";
-   };
- 
-   build-system = [ hatchling ];
+due to the redirect mechanism's current limitation to locations within
+the same site (that is, either the Nixpkgs xor the NixOS manual), and
+the observation that noteworthy Nixpkgs changes tend to be
+self-contained, it seemed reasonable to introduce a seperate release
+notes document. it also has the advantage that users of only Nixpkgs
+don't have to deal with release notes that are only relevant for NixOS.
+
+the original change was already lossless for NixOS users, since the
+Nixpkgs release notes are appended to the NixOS release notes.
+
+this change moves the pre-existing Nixpkgs notes to the new dedicated page.
+
+thanks @infinisil for pointing out in https://github.com/NixOS/nixpkgs/pull/363755#discussion_r1904209339 that we didn't leave a paper trail!
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371930
+base-commit: b4047da3b4f077c63dcab41532c3fc49668e061d

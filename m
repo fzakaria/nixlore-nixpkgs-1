@@ -1,27 +1,27 @@
 From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Tue, 07 Jan 2025 22:05:18 +0000
-Message-ID: <369283.rc1906095778@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.rc1905308466@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.rc1905308466@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 22:12:42 +0000
+Message-ID: <369283.rc1906101972@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.rc1905523517@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.rc1905523517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1906095778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1906101972
 X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/typst-packages/cetz.nix b/pkgs/development/typst-packages/cetz.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
+> @@ -0,0 +1,19 @@
 > [...]
-> +    perl
-> +  ];
+> +    name = "typst-package-${pname}-${version}";
 > +
-> +  prePatch = ''
-> +    patchShebangs --build scripts/package
-> +  '';
-> +
-> +  buildPhase = ''
+> +    installPhase =
+> +      let
+> +        outDir = "$out/${pname}/${version}";
+> +      in
+> +      ''
+> +        runHook preInstall
 
-For `buildPhase`? Mind if I ask why? Is it to make sure build injection from dependent packages still work?
+Good point, we should definitely do that! Will fix it as long as I got time (no spare time in 2 days). Also feel free to patch it if you want to

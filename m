@@ -1,8 +1,8 @@
 From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: planka
-Date: Tue, 07 Jan 2025 07:01:53 +0000
-Message-ID: <351566.closed.1736233313@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2025 07:02:13 +0000
+Message-ID: <351566.closed.1736233333@nixpkgs.nixlore.dev>
 In-Reply-To: <351566@nixpkgs.nixlore.dev>
 References: <351566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

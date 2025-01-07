@@ -1,10 +1,12 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imhex: unpin LLVM17; darwin cleanup
-Date: Tue, 07 Jan 2025 08:17:07 +0000
-Message-ID: <371721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imhex: unpin LLVM17; darwin cleanup
+Date: Tue, 07 Jan 2025 08:17:08 +0000
+Message-ID: <371721.patch.a85713897060@nixpkgs.nixlore.dev>
+In-Reply-To: <371721@nixpkgs.nixlore.dev>
+References: <371721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371721/commits/a85713897060ba8e2f3ed65d0fdce1b6776dd6d5
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 default llvm is now llvm 19
 default darwin sdk on all platforms is 11.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/im/imhex/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371721
-base-commit: a03004127c0cdf2ab8236cd183347aa67b69dd9b
+diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+index 5f18c1ec4bf0..b9ab55fc993b 100644
+--- a/pkgs/by-name/im/imhex/package.nix
++++ b/pkgs/by-name/im/imhex/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   cmake,
+-  llvmPackages_17,
++  llvm,
+   fetchFromGitHub,
+   mbedtls,
+   gtk3,
+@@ -24,21 +24,12 @@
+   nix-update-script,
+   autoPatchelfHook,
+   makeWrapper,
+-  overrideSDK,
+ }:
+ 
+ let
+   version = "1.36.2";
+   patterns_version = "1.36.2";
+ 
+-  llvmPackages = llvmPackages_17;
+-
+-  stdenv' =
+-    let
+-      baseStdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
+-    in
+-    if stdenv.hostPlatform.isDarwin then overrideSDK baseStdenv "11.0" else baseStdenv;
+-
+   patterns_src = fetchFromGitHub {
+     name = "ImHex-Patterns-source-${patterns_version}";
+     owner = "WerWolv";
+@@ -48,7 +39,7 @@ let
+   };
+ 
+ in
+-stdenv'.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "imhex";
+   inherit version;
+ 
+@@ -65,7 +56,7 @@ stdenv'.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cmake
+-    llvmPackages.llvm
++    llvm
+     python3
+     perl
+     pkg-config

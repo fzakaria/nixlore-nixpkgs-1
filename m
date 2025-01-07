@@ -1,49 +1,39 @@
-From: "fridtjof" <fridtjof@users.noreply.github.com>
+From: "fridtjof" <fridtjof@das-labor.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tt-rss: update feed-icons handling
-Date: Tue, 07 Jan 2025 11:37:01 +0000
-Message-ID: <371761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tt-rss: update feed-icons handling
+Date: Tue, 07 Jan 2025 11:37:02 +0000
+Message-ID: <371761.patch.f5fcdcae0a69@nixpkgs.nixlore.dev>
+In-Reply-To: <371761@nixpkgs.nixlore.dev>
+References: <371761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371761/commits/f5fcdcae0a691ab16ea329182ee19aaa3547b037
 X-GitHub-Login: fridtjof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was changed to go through the same cache system as everything else in 2022 [1]. Some clients still try to access the icons directly, so I've added a compatibility rewrite.
+This was changed over to go through the same cache system as everything else in 2022 [1].
+Some clients still try to access them the old way, so I've added a compatibility rewrite.
 
 [1] https://community.tt-rss.org/t/favicons-cache-implementation-overhaul/5698
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/tt-rss.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371761
-base-commit: c2f7d86e1000272f41a0b20c96dede3ab3ee8a80
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index c937e69b9c76..e8fa85e99caf 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -619,8 +619,10 @@ in
+             index = "index.php";
+           };
+ 
+-          locations."^~ /feed-icons" = {
+-            root = "${cfg.root}";
++          # some clients might still access this old path directly, forward them to the API instead
++          # e.g. https://apps.apple.com/de/app/tiny-reader-rss/id689519762 at version 2.2.0
++          locations."~* /feed-icons/(\\d+)\\.ico" = {
++            return = "301 /public.php?op=feed_icon&id=$1";
+           };
+ 
+           locations."~ \\.php$" = {

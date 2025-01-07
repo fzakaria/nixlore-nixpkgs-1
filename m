@@ -1,15 +1,15 @@
-From: "Voklen" <Voklen@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: Update openssh option in docs
-Date: Tue, 07 Jan 2025 17:39:10 +0000
-Message-ID: <371398.c2575877249@nixpkgs.nixlore.dev>
-In-Reply-To: <371398@nixpkgs.nixlore.dev>
-References: <371398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK31, wxGTK32: drop setfile stub
+Date: Tue, 07 Jan 2025 17:56:27 +0000
+Message-ID: <371435.merged.1736272587@nixpkgs.nixlore.dev>
+In-Reply-To: <371435@nixpkgs.nixlore.dev>
+References: <371435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371398#issuecomment-2575877249
-X-GitHub-Login: Voklen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371435
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, what is the `{option}\`OPTION\`` vs `[](#opt-OPTION)` syntax and is there any resource with documentation on it? Is it a move from DocBook to Markdown?
+Merged into master as 9b3c5b756991b9cf63b4a59d201be8248ae5454e.

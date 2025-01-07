@@ -1,15 +1,26 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Luciole typeface
-Date: Tue, 07 Jan 2025 02:53:27 +0000
-Message-ID: <370276.c2574293497@nixpkgs.nixlore.dev>
-In-Reply-To: <370276@nixpkgs.nixlore.dev>
-References: <370276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hcp: init at 0.8.0
+Date: Tue, 07 Jan 2025 05:04:13 +0000
+Message-ID: <370162.c2574400067@nixpkgs.nixlore.dev>
+In-Reply-To: <370162@nixpkgs.nixlore.dev>
+References: <370162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370276#issuecomment-2574293497
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370162#issuecomment-2574400067
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got a reply. Version is 1.0, but they'll be redesigning the website soon and the download link may change. I'll wait for the redesign, but if you need the fonts right now, feel free to `callPackage` the file above.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370162`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hcp

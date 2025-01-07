@@ -1,17 +1,19 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-oauth: 0.13.4 -> 0.14.0
-Date: Tue, 07 Jan 2025 05:27:20 +0000
-Message-ID: <371647.r2533411042@nixpkgs.nixlore.dev>
-In-Reply-To: <371647@nixpkgs.nixlore.dev>
-References: <371647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Tue, 07 Jan 2025 05:29:48 +0000
+Message-ID: <371565.r2533413355@nixpkgs.nixlore.dev>
+In-Reply-To: <371565@nixpkgs.nixlore.dev>
+References: <371565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371647#pullrequestreview-2533411042
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371565#pullrequestreview-2533413355
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Builds successfully
+
+Reviewed-by: honnip <honnip@users.noreply.github.com>

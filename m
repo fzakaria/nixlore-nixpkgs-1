@@ -1,28 +1,25 @@
-From: "jbbjarnason" <jbbjarnason@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add zerotier desktop UI
-Date: Tue, 07 Jan 2025 10:44:02 +0000
-Message-ID: <371419.rc1905263103@nixpkgs.nixlore.dev>
-In-Reply-To: <371419.rc1904163986@nixpkgs.nixlore.dev>
-References: <371419@nixpkgs.nixlore.dev> <371419.rc1904163986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: add a disableUnshare option
+Date: Tue, 07 Jan 2025 10:46:29 +0000
+Message-ID: <371387.rc1905266093@nixpkgs.nixlore.dev>
+In-Reply-To: <371387.rc1904470861@nixpkgs.nixlore.dev>
+References: <371387@nixpkgs.nixlore.dev> <371387.rc1904470861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371419#discussion_r1905263103
-X-GitHub-Login: jbbjarnason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371387#discussion_r1905266093
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix b/pkgs/by-name/ze/zerotierone-desktop-ui/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    make clean
-> +    make zt_lib
-> +    cd ..
-> +  '';
+> diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+> @@ -29,6 +29,10 @@
+>    bubblewrap,
+>    autoconf,
+>    gnupg,
 > +
-> +  buildPhase = ''
-> +    cargo build --release
-> +  '';
+> +  # Disable the unshare RPM plugin, which can be useful if
+> +  # RPM is ran within the Nix sandbox.
+> +  disableUnshare ? false,
 
-I don't know why but when I skip this the resulting binary is stored in `target/x86_...linux/zerotier_desktop_ui` its easier to find it in `target/release/zerotier_desktop_ui` instead for architecture compatibility.
-Maybe some rust flag can be used I am not sure.
+After consideration with @katexochen, we decided to disable it by default.

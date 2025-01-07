@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hilbish: 2.3.3 -> 2.3.4
-Date: Tue, 07 Jan 2025 14:49:49 +0000
-Message-ID: <371614.r2534534040@nixpkgs.nixlore.dev>
-In-Reply-To: <371614@nixpkgs.nixlore.dev>
-References: <371614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: support lockfile v4 escaping
+Date: Tue, 07 Jan 2025 14:50:24 +0000
+Message-ID: <371795.c2575488647@nixpkgs.nixlore.dev>
+In-Reply-To: <371795@nixpkgs.nixlore.dev>
+References: <371795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371614#pullrequestreview-2534534040
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795#issuecomment-2575488647
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I wonder which package causes this many rebuilds....

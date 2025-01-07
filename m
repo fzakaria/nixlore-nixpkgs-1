@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "peteringram0" <peteringram0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cobang: 0.14.1 -> 0.15.0
-Date: Tue, 07 Jan 2025 10:01:21 +0000
-Message-ID: <371745.patch.5ede4649baca@nixpkgs.nixlore.dev>
-In-Reply-To: <371745@nixpkgs.nixlore.dev>
-References: <371745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes teams install issue - Darwin
+Date: Tue, 07 Jan 2025 10:08:33 +0000
+Message-ID: <371744.closed.1736244513@nixpkgs.nixlore.dev>
+In-Reply-To: <371744@nixpkgs.nixlore.dev>
+References: <371744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371745/commits/5ede4649bacac6690a566928036b964830c03ee6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371744
+X-GitHub-Login: peteringram0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cobang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/cobang/package.nix b/pkgs/by-name/co/cobang/package.nix
-index 6d1c76f17c49..dac40f8c7851 100644
---- a/pkgs/by-name/co/cobang/package.nix
-+++ b/pkgs/by-name/co/cobang/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "cobang";
--  version = "0.14.1";
-+  version = "0.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hongquan";
-     repo = "CoBang";
-     tag = "v${version}";
--    hash = "sha256-/8JtDoXFQGlM7tlwKd+WRIKpnKCD6OnMmbvElg7LbzU=";
-+    hash = "sha256-ozHmGpRx+Ts6yrDXwm4OHXTArunQbJOlA/7zJvRNQio=";
-   };
- 
-   postPatch = ''
+Closed without merging.

@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update cursor to 0.44.11, add multi-platform support, modify update sh
-Date: Tue, 07 Jan 2025 19:04:45 +0000
-Message-ID: <371260.c2576026161@nixpkgs.nixlore.dev>
-In-Reply-To: <371260@nixpkgs.nixlore.dev>
-References: <371260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
+Date: Tue, 07 Jan 2025 19:08:43 +0000
+Message-ID: <371449.rc1905925073@nixpkgs.nixlore.dev>
+In-Reply-To: <371449.rc1905920017@nixpkgs.nixlore.dev>
+References: <371449@nixpkgs.nixlore.dev> <371449.rc1905920017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371260#issuecomment-2576026161
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1905925073
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Alex, just checking in. I assume school has you busy. I'll be here when you want to continue work on this.
+> diff --git a/pkgs/development/python-modules/biosppy/default.nix b/pkgs/development/python-modules/biosppy/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    shortuuid
+> +    six
+> +    joblib
+> +    pywavelets
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    mock
+
+It does not have tests and also `mock` is a dependency

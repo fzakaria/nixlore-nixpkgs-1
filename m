@@ -1,49 +1,50 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "Samuel Rounce" <me@samuelrounce.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kicad: Add `withJava` option
-Date: Tue, 07 Jan 2025 18:53:20 +0000
-Message-ID: <371883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kicad: Add `withJava` option
+Date: Tue, 07 Jan 2025 18:53:21 +0000
+Message-ID: <371883.patch.95ef00ea69bc@nixpkgs.nixlore.dev>
+In-Reply-To: <371883@nixpkgs.nixlore.dev>
+References: <371883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371883/commits/95ef00ea69bcfd32f2a7af486fe277990f0236a3
 X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Allows plugins (such as Freerouting) run Java applications as part of their functionality.
-
-I set the option to be off by default but perhaps others have some thoughts on what would be the sanest default setting here.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Allows plugins (such as Freerouting) run Java applications as part of
+  their functionality.
 ---
+ pkgs/applications/science/electronics/kicad/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371883
-base-commit: 1ab1a748611ef46d802cc2dbfa9d3f5d80615980
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index 534bbbacae86..284c39c69cb4 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -28,6 +28,8 @@
+   libngspice,
+   withScripting ? true,
+   python3,
++  withJava ? false,
++  jre,
+   addons ? [ ],
+   debug ? false,
+   sanitizeAddress ? false,
+@@ -204,6 +206,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ makeWrapper ] ++ optionals withScripting [ python.pkgs.wrapPython ];
+ 
++  buildInputs = optionals withJava [ jre ];
++
+   # KICAD7_TEMPLATE_DIR only works with a single path (it does not handle : separated paths)
+   # but it's used to find both the templates and the symbol/footprint library tables
+   # https://gitlab.com/kicad/code/kicad/-/issues/14792
+@@ -285,6 +289,7 @@ stdenv.mkDerivation rec {
+         tool:
+         "makeWrapper ${base}/${bin}/${tool} $out/bin/${tool} $makeWrapperArgs"
+         + optionalString withScripting " --set PYTHONPATH \"$program_PYTHONPATH\""
++        + optionalString withJava " --set JAVA_HOME \"${jre}\""
+       ) tools)
+ 
+       # link in the CLI utils

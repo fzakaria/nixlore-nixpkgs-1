@@ -1,15 +1,15 @@
-From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
+From: "r17x" <r17x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocmPackages.llvm.libc
-Date: Tue, 07 Jan 2025 03:30:31 +0000
-Message-ID: <368672.c2574324279@nixpkgs.nixlore.dev>
-In-Reply-To: <368672@nixpkgs.nixlore.dev>
-References: <368672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.raylib: init at 1.4.0
+Date: Tue, 07 Jan 2025 03:31:57 +0000
+Message-ID: <368926.c2574325369@nixpkgs.nixlore.dev>
+In-Reply-To: <368926@nixpkgs.nixlore.dev>
+References: <368926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368672#issuecomment-2574324279
-X-GitHub-Login: rjpcasalino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368926#issuecomment-2574325369
+X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, it works! many thanks
+@vbgl I think in linux need X11 lib?

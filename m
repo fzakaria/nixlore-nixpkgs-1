@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mono: fix build on gcc 14
-Date: Tue, 07 Jan 2025 13:12:16 +0000
-Message-ID: <370711.merged.1736255536@nixpkgs.nixlore.dev>
-In-Reply-To: <370711@nixpkgs.nixlore.dev>
-References: <370711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bleak-esphome: 1.1.1 -> 2.0.0
+Date: Tue, 07 Jan 2025 13:27:36 +0000
+Message-ID: <370947.merged.1736256456@nixpkgs.nixlore.dev>
+In-Reply-To: <370947@nixpkgs.nixlore.dev>
+References: <370947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370711
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370947
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0abbc2fce628bb78976ec47619c9dfa91bcc6145.
+Merged into home-assistant as 733a111b84a7c69c551dc714a65f9865a1c7293e.

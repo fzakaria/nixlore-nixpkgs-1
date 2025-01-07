@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: support lockfile v4 escaping
-Date: Tue, 07 Jan 2025 14:05:47 +0000
-Message-ID: <371795.c2575375211@nixpkgs.nixlore.dev>
-In-Reply-To: <371795@nixpkgs.nixlore.dev>
-References: <371795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove with lib in meta, will be dismembered later
+Date: Tue, 07 Jan 2025 14:06:31 +0000
+Message-ID: <371665.c2575376641@nixpkgs.nixlore.dev>
+In-Reply-To: <371665@nixpkgs.nixlore.dev>
+References: <371665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795#issuecomment-2575375211
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371665#issuecomment-2575376641
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @jsoo1 @baloo for testing
-
-Also looks like a thousand rebuild, let's just Hydra eat it on master. Most Rust packages are leaf anyway.
+I'm confused, where is the CI check? Why did you start by doing the change instead of enforcing it first into CI for new files?

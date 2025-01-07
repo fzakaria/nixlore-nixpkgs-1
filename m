@@ -1,30 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maskprocessor: init at 0.73
-Date: Tue, 07 Jan 2025 19:46:35 +0000
-Message-ID: <371349.rc1905962477@nixpkgs.nixlore.dev>
-In-Reply-To: <371349.patch.d4b5a6b19cba@nixpkgs.nixlore.dev>
-References: <371349@nixpkgs.nixlore.dev> <371349.patch.d4b5a6b19cba@nixpkgs.nixlore.dev>
+Subject: Re: pyfa: Add desktop file
+Date: Tue, 07 Jan 2025 19:50:10 +0000
+Message-ID: <371185.c2576104808@nixpkgs.nixlore.dev>
+In-Reply-To: <371185@nixpkgs.nixlore.dev>
+References: <371185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371349#discussion_r1905962477
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371185#issuecomment-2576104808
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maskprocessor/package.nix b/pkgs/by-name/ma/maskprocessor/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/hashcat/maskprocessor";
-> +    description = "High-Performance word generator with a per-position configureable charset.";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.unix;
-> +    changelog = "https://github.com/hashcat/maskprocessor/releases/tag/v${version}";
-> +    maintainers = with lib.maintainers; [ ethancedwards8 ];
+It could be as simple as this 
 
-```suggestion
-    maintainers = with lib.maintainers; [ ethancedwards8 ];
-    mainProgram = "maskprocessor";
-```
+https://github.com/NixOS/nixpkgs/blob/6a25f33c843a45b8d67ba782b6782973a7265774/pkgs/games/qzdl/default.nix#L47
+let me try that really quick

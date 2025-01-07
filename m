@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3Packages.tivars
-Date: Tue, 07 Jan 2025 15:18:09 +0000
-Message-ID: <371547.c2575554968@nixpkgs.nixlore.dev>
-In-Reply-To: <371547@nixpkgs.nixlore.dev>
-References: <371547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] descent3-unwrapped: 1.5.0-beta-unstable-2024-12-20 -> 1.5.0-beta-unstable-2025-01-01
+Date: Tue, 07 Jan 2025 15:19:32 +0000
+Message-ID: <371386.merged.1736263172@nixpkgs.nixlore.dev>
+In-Reply-To: <371386@nixpkgs.nixlore.dev>
+References: <371386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371547#issuecomment-2575554968
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371386
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, this would be useful for me. I'll take a crack at it.
+Merged into master as d4584585d6b50c888b68589eacac0d17016e3219.

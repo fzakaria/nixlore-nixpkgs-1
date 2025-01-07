@@ -1,15 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.folium: 0.19.2 -> 0.19.4
-Date: Tue, 07 Jan 2025 13:17:02 +0000
-Message-ID: <371688.merged.1736255822@nixpkgs.nixlore.dev>
-In-Reply-To: <371688@nixpkgs.nixlore.dev>
-References: <371688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snakefmt: init at 0.10.2
+Date: Tue, 07 Jan 2025 13:17:15 +0000
+Message-ID: <371774.rc1905442157@nixpkgs.nixlore.dev>
+In-Reply-To: <371774.rc1905418453@nixpkgs.nixlore.dev>
+References: <371774@nixpkgs.nixlore.dev> <371774.rc1905418453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371688
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371774#discussion_r1905442157
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6901bfb9d060884c6a8919844818601670929c0.
+> diff --git a/pkgs/by-name/sn/snakefmt/package.nix b/pkgs/by-name/sn/snakefmt/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    black
+> +    click
+> +    importlib-metadata
+> +    toml
+> +  ];
+> +
+> +  pythonImportsCheck = [ "snakefmt" ];
+> +
+
+Thanks! Added our suggestions. I was worried that it was a problem if `--version` printed more info than just the version, but I guess not?

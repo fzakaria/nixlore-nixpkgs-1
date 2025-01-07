@@ -1,48 +1,199 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbsd.rc: init
-Date: Tue, 07 Jan 2025 07:02:38 +0000
-Message-ID: <371705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbsd.rc: init
+Date: Tue, 07 Jan 2025 07:02:39 +0000
+Message-ID: <371705.patch.3c8536f7ee1b@nixpkgs.nixlore.dev>
+In-Reply-To: <371705@nixpkgs.nixlore.dev>
+References: <371705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371705/commits/3c8536f7ee1b9418978f9b4ec97647a3af59335a
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenBSD's rc is supremely, supremely uncooperative when it comes to customization and configuration, providing exactly two places to inject services (pkg_scripts from rc.conf and /etc/rc.local), which are very much not useful for configuring more intimate parts of the boot process. This package includes a patch which pulls the scripts to start at various injection points from /etc/rc.order. The patch also removes some of the parts of the boot script which are inappropriate for a nix-based system, for example, re-linking code objects and setting PATH.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-openbsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This includes a somewhat substantial patch for nixpkgs-appropriatness.
+See patch file for details.
 ---
+ .../bsd/openbsd/pkgs/rc/boot-phases.patch     | 146 ++++++++++++++++++
+ .../bsd/openbsd/pkgs/rc/package.nix           |  18 +++
+ 2 files changed, 164 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/rc/boot-phases.patch
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371705
-base-commit: c95a8ce2a5bbfad1e3b179b1a9e6f6b512129f84
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/rc/boot-phases.patch b/pkgs/os-specific/bsd/openbsd/pkgs/rc/boot-phases.patch
+new file mode 100644
+index 000000000000..5838905273a4
+--- /dev/null
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/rc/boot-phases.patch
+@@ -0,0 +1,146 @@
++OpenBSD's rc is supremely, supremely uncooperative when it comes to
++customization and configuration, providing exactly two places to inject
++services (pkg_scripts from rc.conf and /etc/rc.local), which are very much not
++useful for configuring more intimate parts of the boot process. This patch
++pulls the scripts to start at various injection points from /etc/rc.order. It
++also removes some of the parts of the boot script which are inappropriate for a
++nix-based system, for example, re-linking code objects and setting PATH.
++
++diff --git a/etc/rc b/etc/rc
++index 9d87fac8caf..581c1e3f4ab 100644
++--- a/etc/rc
+++++ b/etc/rc
++@@ -9,6 +9,10 @@ set +o sh
++ 
++ # Subroutines (have to come first).
++ 
+++daemon_phase() {
+++	. /etc/rc.order/$1
+++}
+++
++ # Strip in- and whole-line comments from a file.
++ # Strip leading and trailing whitespace if IFS is set.
++ # Usage: stripcom /path/to/file
++@@ -337,7 +341,6 @@ trap : 3	# Shouldn't be needed.
++ 
++ export HOME=/
++ export INRC=1
++-export PATH=/sbin:/bin:/usr/sbin:/usr/bin
++ 
++ # /etc/myname contains my symbolic name.
++ if [[ -f /etc/myname ]]; then
++@@ -413,17 +416,12 @@ fi
++ # From now on, allow user to interrupt (^C) the boot process.
++ trap "echo 'Boot interrupted.'; exit 1" 3
++ 
++-# Unmount all filesystems except root.
++-umount -a >/dev/null 2>&1
++-
++ # Mount all filesystems except those of type NFS and VND.
++ mount -a -t nonfs,vnd
++ 
++ # Re-mount the root filesystem read/writeable. (root on nfs requires this,
++ # others aren't hurt.)
++ mount -uw /
++-chmod og-rwx /bsd
++-ln -fh /bsd /bsd.booted
++ 
++ rm -f /fastboot
++ 
++@@ -483,9 +481,9 @@ mount -s /var >/dev/null 2>&1		# cannot be on NFS
++ mount -s /var/log >/dev/null 2>&1	# cannot be on NFS
++ mount -s /usr >/dev/null 2>&1		# if NFS, fstab must use IP address
++ 
++-reorder_libs 2>&1 |&
+++daemon_phase 10
++ 
++-start_daemon slaacd dhcpleased resolvd >/dev/null 2>&1
+++daemon_phase 20
++ 
++ echo 'starting network'
++ 
++@@ -495,12 +493,10 @@ ifconfig -g carp carpdemote 128
++ 
++ sh /etc/netstart
++ 
++-start_daemon unwind >/dev/null 2>&1
+++daemon_phase 30
++ 
++ random_seed
++ 
++-wait_reorder_libs
++-
++ # Load pf rules and bring up pfsync interface.
++ if [[ $pf != NO ]]; then
++ 	if [[ -f /etc/pf.conf ]]; then
++@@ -522,8 +518,7 @@ dmesg >/var/run/dmesg.boot
++ make_keys
++ 
++ echo -n 'starting early daemons:'
++-start_daemon syslogd ldattach pflogd nsd unbound ntpd
++-start_daemon iscsid isakmpd iked sasyncd ldapd npppd
+++daemon_phase 40
++ echo '.'
++ 
++ # Load IPsec rules.
++@@ -532,11 +527,7 @@ if [[ $ipsec != NO && -f /etc/ipsec.conf ]]; then
++ fi
++ 
++ echo -n 'starting RPC daemons:'
++-start_daemon portmap
++-if [[ -n $(domainname) ]]; then
++-	start_daemon ypldap ypserv ypbind
++-fi
++-start_daemon mountd nfsd lockd statd amd
+++daemon_phase 50
++ echo '.'
++ 
++ # Check and mount remaining file systems and enable additional swap.
++@@ -626,43 +617,24 @@ echo 'preserving editor files.'; /usr/libexec/vi.recover
++ run_upgrade_script sysmerge
++ 
++ echo -n 'starting network daemons:'
++-start_daemon ldomd sshd snmpd ldpd ripd ospfd ospf6d bgpd ifstated
++-start_daemon relayd dhcpd dhcrelay mrouted dvmrpd radiusd eigrpd route6d
++-start_daemon rad hostapd lpd smtpd slowcgi bgplgd httpd ftpd
++-start_daemon ftpproxy ftpproxy6 tftpd tftpproxy identd inetd rarpd bootparamd
++-start_daemon rbootd mopd vmd spamd spamlogd sndiod
+++daemon_phase 60
++ echo '.'
++ 
++ # If rc.firsttime exists, run it just once, and make sure it is deleted.
++ run_upgrade_script firsttime
++ 
++-# Run rc.d(8) scripts from packages.
++-if [[ -n $pkg_scripts ]]; then
++-	echo -n 'starting package daemons:'
++-	for _daemon in $pkg_scripts; do
++-		if [[ -x /etc/rc.d/$_daemon ]]; then
++-			start_daemon $_daemon
++-		else
++-			echo -n " ${_daemon}(absent)"
++-		fi
++-	done
++-	echo '.'
++-fi
++-
++ [[ -f /etc/rc.local ]] && sh /etc/rc.local
++ 
+++daemon_phase 70
+++
++ # Disable carp interlock.
++ ifconfig -g carp -carpdemote 128
++ 
++ mixerctl_conf
++ 
++ echo -n 'starting local daemons:'
++-start_daemon apmd sensorsd hotplugd watchdogd cron wsmoused xenodm
+++daemon_phase 80
++ echo '.'
++ 
++-# Re-link the kernel, placing the objects in a random order.
++-# Replace current with relinked kernel and inform root about it.
++-/usr/libexec/reorder_kernel &
++-
++ date
++ exit 0
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix
+new file mode 100644
+index 000000000000..2baf4be5923c
+--- /dev/null
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix
+@@ -0,0 +1,18 @@
++{
++  mkDerivation,
++}:
++mkDerivation {
++  pname = "rc";
++  path = "etc";
++
++  patches = [ ./boot-phases.patch ];
++
++  buildPhase = ":";
++
++  installPhase = ''
++    mkdir -p $out/etc/rc.d
++    cp rc $out/etc
++    cp rc.d/rc.subr $out/etc/rc.d
++    chmod +x $out/etc/rc
++  '';
++}

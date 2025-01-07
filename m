@@ -1,26 +1,21 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "macaquinyho" <macaquinyho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Tue, 07 Jan 2025 01:47:45 +0000
-Message-ID: <360893.c2574236491@nixpkgs.nixlore.dev>
-In-Reply-To: <360893@nixpkgs.nixlore.dev>
-References: <360893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
+Date: Tue, 07 Jan 2025 11:50:49 +0000
+Message-ID: <360835.c2575093328@nixpkgs.nixlore.dev>
+In-Reply-To: <360835@nixpkgs.nixlore.dev>
+References: <360835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2574236491
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#issuecomment-2575093328
+X-GitHub-Login: macaquinyho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been playing around with https://github.com/NixOS/nixpkgs/pull/367695, and I've managed to successfully run adaptivecpp on my AMD GPU (with the generic target afaict).
+> ┃ > Checking runtime dependencies for huawei_solar-2.3.0-py3-none-any.whl ┃ > - pymodbus<3.7,>=3.6.8 not satisfied by version 3.8.1
+>
+> Looks like we're on a newer pymodbus version now. 🫣
 
-With the newer ROCm 6.3.1 in place (just merging the two PRs branches), all that's needed is a merged ROCm derivation with the wrapped hipcc, and telling CMake about the ROCm path.
+The author of the component says that when 2025.2 is available it will support pymodbus 3.8.X, and the new huawei_solar beta only works with pymodbus >=3.8.2 https://github.com/wlcrs/huawei_solar/releases/tag/1.5.0b2.
 
-Along the way, I've also updated to the 24.10 version.
-
-@yboettcher Originally, the package used `darwin.apple_sdk_11_0.callPackage`, do you recall why? nixpkgs-vet was asking for the entire callPackage to be removed, which I did for now.
-
-@tdavidcl, could you verify the updated version still plays nice with NVIDIA?
-
-If NVIDIA works, I'd maintain that this can be merged as is. Once the ROCm update lands, this package should get working ROCm automatically. Maybe mark it as `broken = rocmSupport` until then?
-Also, I'm not sure if the test suite should stay included. Thoughts?
+Could we backport this to 24.11? It works as is, but your builder changes are not in 24.11.

@@ -1,27 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluelog: init at 1.1.2
-Date: Tue, 07 Jan 2025 19:01:48 +0000
-Message-ID: <371343.rc1905918643@nixpkgs.nixlore.dev>
-In-Reply-To: <371343.rc1905624142@nixpkgs.nixlore.dev>
-References: <371343@nixpkgs.nixlore.dev> <371343.rc1905624142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
+Date: Tue, 07 Jan 2025 19:03:10 +0000
+Message-ID: <371449.rc1905920017@nixpkgs.nixlore.dev>
+In-Reply-To: <371449.patch.62c7468dbf17@nixpkgs.nixlore.dev>
+References: <371449@nixpkgs.nixlore.dev> <371449.patch.62c7468dbf17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371343#discussion_r1905918643
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1905920017
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bluelog/package.nix b/pkgs/by-name/bl/bluelog/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/biosppy/default.nix b/pkgs/development/python-modules/biosppy/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +  checkPhase = ''
-> +    $out/bin/bluelog -h > /dev/null
-> +  '';
+> +    shortuuid
+> +    six
+> +    joblib
+> +    pywavelets
+> +  ];
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp bluelog $out/bin/bluelog
-> +  '';
+> +  nativeCheckInputs = [
+> +    mock
 
-It is trying to move the files to `/usr/share` obviously, it can't. How do I force it to move to $out instead?
+Without adding pytestCheckHook, unlikely the tests are actually run (also pytestCheckHook helpfully errors in the situation of no tests running)?

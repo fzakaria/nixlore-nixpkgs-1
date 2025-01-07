@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Firefox: 133.0.3 -> 134.0; 128.5.2esr -> 128.6.0esr
-Date: Tue, 07 Jan 2025 15:55:48 +0000
-Message-ID: <371577.c2575644009@nixpkgs.nixlore.dev>
-In-Reply-To: <371577@nixpkgs.nixlore.dev>
-References: <371577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: drop dependency on git
+Date: Tue, 07 Jan 2025 15:56:17 +0000
+Message-ID: <371835.rc1905672781@nixpkgs.nixlore.dev>
+In-Reply-To: <371835.rc1905644127@nixpkgs.nixlore.dev>
+References: <371835@nixpkgs.nixlore.dev> <371835.rc1905644127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371577#issuecomment-2575644009
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371835#discussion_r1905672781
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ni/nixos-option/package.nix b/pkgs/by-name/ni/nixos-option/package.nix
+> @@ -57,7 +57,7 @@ stdenvNoCC.mkDerivation {
+>        --prefix PATH : ${
+>          lib.makeBinPath [
+>            coreutils
+> -          git
+> +          gitMinimal
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-371577-to-release-24.11 origin/release-24.11
-cd .worktree/backport-371577-to-release-24.11
-git switch --create backport-371577-to-release-24.11
-git cherry-pick -x 0a5a1828de91ae1090e1e0eef783b7a933fc961f d962c3599758a9d9800da54f6a20e7a21037190c e40b0a5732962db5bb15d79b45a052e20d179017 0b2c6188e588505b9f2c6d9ced70df38b44ae649 fee3a7e80b7227b6c7962b975cc4b49f6c6a8deb
-```
+> how much do we need git for anyway? just checking if it's a git repo at all or?
+
+Yes.
+
+> glancing quickly at the code, i think we can safely reimplement "is it a git repo at all" in bash.
+
+Not sure if it is worth it. The user need to have `git` installed anyway if they're using a Flake inside a git repository. This is why I think just adding the check for `git` and failing if not installed would be better to do.

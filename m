@@ -1,27 +1,52 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pypy{27,310}: 7.3.12 -> 7.3.17
-Date: Tue, 07 Jan 2025 12:58:21 +0000
-Message-ID: <370527.rc1905420339@nixpkgs.nixlore.dev>
-In-Reply-To: <370527.rc1905395419@nixpkgs.nixlore.dev>
-References: <370527@nixpkgs.nixlore.dev> <370527.rc1905395419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pycrdt: 0.10.9 -> 0.12.8
+Date: Tue, 07 Jan 2025 13:01:18 +0000
+Message-ID: <370369.r2534283153@nixpkgs.nixlore.dev>
+In-Reply-To: <370369@nixpkgs.nixlore.dev>
+References: <370369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370527#discussion_r1905420339
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370369#pullrequestreview-2534283153
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-> @@ -139,71 +139,67 @@ in {
-> [...]
-> +      x86_64-darwin = "sha256-gtRgQhRmyBraSh2Z3y3xuLNTQbOXyF///lGkwwItCDM=";
->      }.${stdenv.system};
->      pythonVersion = "2.7";
->      inherit passthruFun;
->    };
->  
-> -  pypy39_prebuilt = callPackage ./pypy/prebuilt.nix {
-> +  pypy39_prebuilt = throw "pypy 3.9 has been removed, use pypy 3.10 instead"; # Added 2025-01-03
+Approved.
 
-Fix: #371791
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370369`
+
+---
+### `x86_64-linux`
+
+  :x: 16 packages failed to build:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,47 +1,79 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyfa: add desktop-item
-Date: Tue, 07 Jan 2025 20:28:38 +0000
-Message-ID: <371912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyfa: add desktop-item
+Date: Tue, 07 Jan 2025 20:28:39 +0000
+Message-ID: <371912.patch.59d9636bdf08@nixpkgs.nixlore.dev>
+In-Reply-To: <371912@nixpkgs.nixlore.dev>
+References: <371912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371912/commits/59d9636bdf0829af4becd4c7776fc153a5d3eded
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a desktop item to pyfa so non rofi users can also open it without need for the terminal
+put copydesktopItems in the right spot and add icon to required path
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+make sure copyDesktopItems actually runs
 ---
+ pkgs/by-name/py/pyfa/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371912
-base-commit: 33690250601d8d7c51fc3eac9ba0a0608dfbe1ef
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+index 2822e743b09f..16a5d2ace96d 100644
+--- a/pkgs/by-name/py/pyfa/package.nix
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -6,6 +6,8 @@
+   adwaita-icon-theme,
+   wrapGAppsHook3,
+   gdk-pixbuf,
++  makeDesktopItem,
++  copyDesktopItems,
+ }:
+ let
+   version = "2.61.3";
+@@ -22,6 +24,17 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-i8NcRTn817gqwQP6j0RPUJkq09eTI4nfe3EVqYnWRpo=";
+   };
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = "${pname} %U";
++      icon = "pyfa";
++      desktopName = pname;
++      genericName = "Python fitting assistant for Eve Online";
++      categories = [ "Game" ];
++    })
++  ];
++
+   build-system = [ python3Packages.setuptools ];
+   dependencies = with python3Packages; [
+     wxpython
+@@ -50,6 +63,7 @@ python3Packages.buildPythonApplication rec {
+   nativeBuildInputs = [
+     python3Packages.pyinstaller
+     wrapGAppsHook3
++    copyDesktopItems
+   ];
+ 
+   #
+@@ -90,12 +104,18 @@ python3Packages.buildPythonApplication rec {
+   # exposing the innards of pyfa to the rest of the env.
+   #
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     mkdir -p $out/share/pixmaps
++    mkdir -p $out/share/icons/hicolor/64x64/apps/
+ 
+     cp -r dist/pyfa $out/share/
+     cp imgs/gui/pyfa64.png $out/share/pixmaps/pyfa.png
++    cp imgs/gui/pyfa64.png $out/share/icons/hicolor/64x64/apps/${pname}.png
+     ln -sf $out/share/pyfa/pyfa $out/bin/pyfa
++
++    runHook postInstall
+   '';
+ 
+   fixupPhase = ''

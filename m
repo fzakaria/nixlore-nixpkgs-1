@@ -1,25 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] premake5: 5.0.0-beta2 -> 5.0.0-beta4
-Date: Tue, 07 Jan 2025 16:24:41 +0000
-Message-ID: <371846.c2575722487@nixpkgs.nixlore.dev>
-In-Reply-To: <371846@nixpkgs.nixlore.dev>
-References: <371846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox: 133.0.3 -> 134.0; 128.5.2esr -> 128.6.0esr
+Date: Tue, 07 Jan 2025 16:25:03 +0000
+Message-ID: <371577.c2575723276@nixpkgs.nixlore.dev>
+In-Reply-To: <371577@nixpkgs.nixlore.dev>
+References: <371577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371846#issuecomment-2575722487
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371577#issuecomment-2575723276
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 371846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- otfcc
-- yojimbo
-
-  2 packages built:
-
-- edopro
-- premake5
+https://www.mozilla.org/security/advisories/mfsa2025-01
+https://www.mozilla.org/security/advisories/mfsa2025-02

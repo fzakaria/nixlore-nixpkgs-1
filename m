@@ -1,26 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maskprocessor: init at 0.73
-Date: Tue, 07 Jan 2025 14:42:19 +0000
-Message-ID: <371349.c2575468999@nixpkgs.nixlore.dev>
-In-Reply-To: <371349@nixpkgs.nixlore.dev>
-References: <371349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcem: fix GCC 14 build
+Date: Tue, 07 Jan 2025 14:43:54 +0000
+Message-ID: <371552.r2534519736@nixpkgs.nixlore.dev>
+In-Reply-To: <371552@nixpkgs.nixlore.dev>
+References: <371552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371349#issuecomment-2575468999
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371552#pullrequestreview-2534519736
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371349`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- maskprocessor
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

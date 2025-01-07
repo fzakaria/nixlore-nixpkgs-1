@@ -1,51 +1,34 @@
-From: "tris203" <tris203@users.noreply.github.com>
+From: "tris203" <admin@snappeh.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
-Date: Tue, 07 Jan 2025 21:37:17 +0000
-Message-ID: <371923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tris203
+Date: Tue, 07 Jan 2025 21:37:18 +0000
+Message-ID: <371923.patch.2f649b564b12@nixpkgs.nixlore.dev>
+In-Reply-To: <371923@nixpkgs.nixlore.dev>
+References: <371923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371923/commits/2f649b564b120da70f9348c4394c6fd1afdc6181
 X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces a derivation for building rzls (the Razor Language Server) from the dotnet/razor repository. While the C# plugin for VS Code bundles rzls for use within the editor, this derivation makes it accessible for other editors by building it separately.
-
-Currently, the versioning process is manual due to Microsoft's build practices. There is an open issue in their repo about improving version tags to enable automated updates in the future.
-
-Fix #369979
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371923
-base-commit: 3b1c80939d45a98eaf88a7731ad4f6bf558b6521
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6ac51d6214de..400dc22a5509 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23216,6 +23216,11 @@
+     githubId = 9870613;
+     name = "Hubert Mühlhans";
+   };
++  tris203 = {
++    email = "admin@snappeh.com";
++    github = "tris203";
++    githubId = 18444302;
++  };
+   trishtzy = {
+     github = "trishtzy";
+     githubId = 5356506;

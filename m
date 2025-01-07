@@ -1,62 +1,47 @@
-From: "Emily" <vcs@emily.moe>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_16/16]_watchman:_add_patch_for_glog_=E2=89=A5_0.7.0?=
-Date: Mon, 06 Jan 2025 23:59:10 +0000
-Message-ID: <371610.patch.e9e5260a6e4e@nixpkgs.nixlore.dev>
-In-Reply-To: <371610@nixpkgs.nixlore.dev>
-References: <371610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fritzing: fix ngspice path
+Date: Tue, 07 Jan 2025 00:03:48 +0000
+Message-ID: <371611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371610/commits/e9e5260a6e4eff03f68f6d9045f52adc2c60360b
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371611
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/watchman/glog-0.7.patch | 21 +++++++++++++++++++++
- pkgs/by-name/wa/watchman/package.nix    |  4 ++++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/wa/watchman/glog-0.7.patch
+Fix #371554
 
-diff --git a/pkgs/by-name/wa/watchman/glog-0.7.patch b/pkgs/by-name/wa/watchman/glog-0.7.patch
-new file mode 100644
-index 000000000000..30eaa67b424e
---- /dev/null
-+++ b/pkgs/by-name/wa/watchman/glog-0.7.patch
-@@ -0,0 +1,21 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index dd6eec3320..ee74ab0008 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -333,7 +333,7 @@
-+ find_package(Gflags REQUIRED)
-+ include_directories(SYSTEM ${GFLAGS_INCLUDE_DIR})
-+ 
-+-find_package(Glog REQUIRED)
-++find_package(Glog CONFIG REQUIRED)
-+ add_compile_definitions(GLOG_NO_ABBREVIATED_SEVERITIES)
-+ 
-+ # We indirectly depend on boost.  This logic needs to match
-+@@ -479,7 +479,6 @@
-+ )
-+ target_include_directories(third_party_deps INTERFACE
-+   ${FOLLY_INCLUDE_DIR}
-+-  ${GLOG_INCLUDE_DIR}
-+   ${GFLAGS_INCLUDE_DIR}
-+   ${Boost_INCLUDE_DIRS}
-+ )
-diff --git a/pkgs/by-name/wa/watchman/package.nix b/pkgs/by-name/wa/watchman/package.nix
-index 6f8eb1050632..50d155809a40 100644
---- a/pkgs/by-name/wa/watchman/package.nix
-+++ b/pkgs/by-name/wa/watchman/package.nix
-@@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-W37+xs+Fj2yL9KzR9CugfgbFl+g3f+2Dx+xL9MpQEQ4=";
-   };
- 
-+  patches = [
-+    ./glog-0.7.patch
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/371611
+base-commit: df4f2989a8f89e14bb94d73d93d159756c7766fe

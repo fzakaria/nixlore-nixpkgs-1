@@ -1,45 +1,86 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wownero: 0.11.0.1 -> 0.11.3.0
-Date: Tue, 07 Jan 2025 03:46:32 +0000
-Message-ID: <371670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wownero: 0.11.0.1 -> 0.11.3.0
+Date: Tue, 07 Jan 2025 03:46:33 +0000
+Message-ID: <371670.patch.2e6b296ba3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <371670@nixpkgs.nixlore.dev>
+References: <371670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371670/commits/2e6b296ba3eef76ad58f1147c3b7f309dc18cf04
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wo/wownero/package.nix | 36 ++++++++++++++---------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371670
-base-commit: 6296d4cba80256e43e709f8d4d3260ca42184a20
+diff --git a/pkgs/by-name/wo/wownero/package.nix b/pkgs/by-name/wo/wownero/package.nix
+index 04efa59e6d43..9b658084b87b 100644
+--- a/pkgs/by-name/wo/wownero/package.nix
++++ b/pkgs/by-name/wo/wownero/package.nix
+@@ -2,8 +2,9 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
++  fetchFromGitea,
+   cmake,
++  python3,
+   boost,
+   libsodium,
+   openssl,
+@@ -28,36 +29,35 @@ let
+     rev = "633500ad8c8759995049ccd022107d1fa8a1bbc9";
+     hash = "sha256-26UmESotSWnQ21VbAYEappLpkEMyl0jiuCaezRYd/sE=";
+   };
+-  randomwow = fetchFromGitHub {
+-    owner = "wownero-project";
++  randomwow = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "wownero";
+     repo = "RandomWOW";
+-    rev = "607bad48f3687c2490d90f8c55efa2dcd7cbc195";
+-    hash = "sha256-CJv96TbPv1k/C7MQWEntE6khIRX1iIEiF9wEdsQGiFQ=";
++    rev = "27b099b6dd6fef6e17f58c6dfe00009e9c5df587";
++    hash = "sha256-imiXr4irXeKiQ6VMd6f3MJ46zvdvymnRdHGgnEvkT+o=";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "wownero";
+-  version = "0.11.0.1";
++  version = "0.11.3.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "wownero-project";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "wownero";
+     repo = "wownero";
+-    rev = "v${version}";
+-    fetchSubmodules = false;
+-    hash = "sha256-zmGsSbPpVwL0AhCQkdMKORruM5kYrrLe/BYfMphph8c=";
++    tag = "v${version}";
++    hash = "sha256-EioXFfUQ+CV6+Ipef1wbmc+taKI98I420J7eqzz15Ss=";
+   };
+ 
+-  patches = [
+-    # Fix gcc-13 build due to missing <cstdint> neaders
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://git.wownero.com/wownero/wownero/commit/f983ac77805a494ea4a05a00398c553e1359aefd.patch";
+-      hash = "sha256-9acQ4bHAKFR+lMgrpQyBmb+9YZYi1ywHoo1jBcIgmGs=";
+-    })
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=cast-user-defined"
++    "-Wno-error=implicit-function-declaration"
++    "-Wno-error=int-conversion"
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
++    python3
+   ];
+ 
+   buildInputs =

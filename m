@@ -1,12 +1,12 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmetronome: 0.3.4 -> 0.4.1
-Date: Tue, 07 Jan 2025 12:05:33 +0000
-Message-ID: <371622.r2534171520@nixpkgs.nixlore.dev>
-In-Reply-To: <371622@nixpkgs.nixlore.dev>
-References: <371622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutemaze: 1.3.3 -> 1.3.4
+Date: Tue, 07 Jan 2025 12:06:46 +0000
+Message-ID: <371620.r2534173757@nixpkgs.nixlore.dev>
+In-Reply-To: <371620@nixpkgs.nixlore.dev>
+References: <371620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371622#pullrequestreview-2534171520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371620#pullrequestreview-2534173757
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

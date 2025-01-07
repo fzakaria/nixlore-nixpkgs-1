@@ -1,36 +1,20 @@
-From: "Palmer Cox" <p@lmercox.com>
+From: "S-K-Tiger" <S-K-Tiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rabbitmq-server: Allow local networking on Darwin
-Date: Tue, 07 Jan 2025 18:03:34 +0000
-Message-ID: <371871.patch.2bf89d383cbd@nixpkgs.nixlore.dev>
-In-Reply-To: <371871@nixpkgs.nixlore.dev>
-References: <371871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add S-K-Tiger
+Date: Tue, 07 Jan 2025 18:03:58 +0000
+Message-ID: <371782.c2575922713@nixpkgs.nixlore.dev>
+In-Reply-To: <371782@nixpkgs.nixlore.dev>
+References: <371782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371871/commits/2bf89d383cbdc6bba91b34e7ef73e66e2954c1e0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371782#issuecomment-2575922713
+X-GitHub-Login: S-K-Tiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required to allow the installCheckPhase to work on Darwin with
-the sandbox on.
+> Hi @S-K-Tiger, you don't need to create a separate pull request to add yourself to the maintainers list. In the comment you are referring to I just wanted to point out that adding yourself to the maintainers list and creating a new package should happen in two different _commits_ (that can still be part of the same pull request).
 
-(cherry picked from commit 836e2c3afdecb91acd0f036d3fd436f1cc16502c)
----
- pkgs/servers/amqp/rabbitmq-server/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+For some reason I had the positions of "commits" and "merge requests" the wrong way around in my previous comment.
+It seems after my reading of the guidelines and requirements on how to properly contribute I ended up forgetting to proof read my own comments.
 
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index 7bd05c978507..2153e492dd59 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -127,6 +127,9 @@ stdenv.mkDerivation rec {
-     runHook postInstallCheck
-   '';
- 
-+  # Needed for the check in installCheckPhase
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru.tests = {
-     vm-test = nixosTests.rabbitmq;
-   };
+My apologies for the confusion.

@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcdiag: init at 0.5.5
-Date: Tue, 07 Jan 2025 15:53:33 +0000
-Message-ID: <371689.rc1905668704@nixpkgs.nixlore.dev>
-In-Reply-To: <371689.rc1905638171@nixpkgs.nixlore.dev>
-References: <371689@nixpkgs.nixlore.dev> <371689.rc1905638171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.init: set mainProgram
+Date: Tue, 07 Jan 2025 15:53:52 +0000
+Message-ID: <371715.merged.1736265232@nixpkgs.nixlore.dev>
+In-Reply-To: <371715@nixpkgs.nixlore.dev>
+References: <371715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371689#discussion_r1905668704
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371715
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hc/hcdiag/package.nix b/pkgs/by-name/hc/hcdiag/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "hcdiag";
-> +  version = "0.5.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "hashicorp";
-> +    repo = pname;
-
-Why not share pname and hcdiag?
+Merged into master as d57a6c192e9e35055e8d8c7977bae75f5ba67d1c.

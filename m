@@ -1,19 +1,27 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "GnRlLeclerc" <GnRlLeclerc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.9.0 -> 0.10.0
-Date: Tue, 07 Jan 2025 17:35:39 +0000
-Message-ID: <371833.r2535005755@nixpkgs.nixlore.dev>
-In-Reply-To: <371833@nixpkgs.nixlore.dev>
-References: <371833@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.sentence-transformers
+Date: Tue, 07 Jan 2025 17:35:41 +0000
+Message-ID: <371864.c2575870784@nixpkgs.nixlore.dev>
+In-Reply-To: <371864@nixpkgs.nixlore.dev>
+References: <371864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371833#pullrequestreview-2535005755
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371864#issuecomment-2575870784
+X-GitHub-Login: GnRlLeclerc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It is caused by a missing `pythonPackages312.pillow` dependency. I was able to fix it with the following overlay:
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+```nix
+(final: prev: {
+  python312 = prev.python312.override {
+    packageOverrides = finalPy: prevPy: {
+      sentence-transformers = prevPy.sentence-transformers.overridePythonAttrs (old: {
+        dependencies = old.dependencies ++ [ finalPy.pillow ];
+      });
+    };
+  };
+})
+```

@@ -1,18 +1,15 @@
-From: "mipmip" <mipmip@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zammad: service can't be configured without a locally running progresql
-Date: Tue, 07 Jan 2025 11:26:00 +0000
-Message-ID: <371757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241225 -> 1.0.2.20250107
+Date: Tue, 07 Jan 2025 11:27:13 +0000
+Message-ID: <371733.merged.1736249233@nixpkgs.nixlore.dev>
+In-Reply-To: <371733@nixpkgs.nixlore.dev>
+References: <371733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371757
-X-GitHub-Login: mipmip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371733
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no check for `services.zammad.database.createLocally` and there for systemd service failes because no local postgres service is running.
-
-https://github.com/NixOS/nixpkgs/blob/cbd8ec4de4469333c82ff40d057350c30e9f7d36/nixos/modules/services/development/zammad.nix#L304
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/371757
+Merged into master as dded63d722fd2ee64bf519badf527c2e1216cf51.

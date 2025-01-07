@@ -1,47 +1,95 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.poetry-core: 1.9.1 -> 2.0.0
-Date: Tue, 07 Jan 2025 15:19:50 +0000
-Message-ID: <371828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.poetry-core: 1.9.1 -> 2.0.0
+Date: Tue, 07 Jan 2025 15:19:51 +0000
+Message-ID: <371828.patch.9b05b87c8adf@nixpkgs.nixlore.dev>
+In-Reply-To: <371828@nixpkgs.nixlore.dev>
+References: <371828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371828/commits/9b05b87c8adff2826d63eedfe45470e5e795d3d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/python-poetry/poetry-core/blob/refs/tags/2.0.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/poetry-core/default.nix    | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371828
-base-commit: 67eb5fcba7b2ca471e2876c52ccc7bd16b15ffdc
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index 62dfdcb3918c..8f66d7fe70dc 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -6,55 +6,64 @@
+   pythonOlder,
+   build,
+   git,
++  pytest-cov-stub,
+   pytest-mock,
+   pytestCheckHook,
+   setuptools,
+   tomli-w,
++  trove-classifiers,
+   virtualenv,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "poetry-core";
+-  version = "1.9.1";
++  version = "2.0.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "python-poetry";
+     repo = "poetry-core";
+     tag = version;
+-    hash = "sha256-L8lR9sUdRYqjkDCQ0XHXZm5X6xD40t1gxlGiovvb/+8=";
++    hash = "sha256-3dmvFn2rxtR0SK8oiEHIVJhpJpX4Mm/6kZnIYNSDv90=";
+   };
+ 
+   nativeCheckInputs = [
+     build
+     git
+     pytest-mock
++    pytest-cov-stub
+     pytestCheckHook
+     setuptools
+     tomli-w
++    trove-classifiers
+     virtualenv
+   ];
+ 
+-  # Requires git history to work correctly
+   disabledTests = [
++    # Requires git history to work correctly
+     "default_with_excluded_data"
+     "default_src_with_excluded_data"
++    "test_package_with_include"
++    # Distribution timestamp mismatches, as we operate on 1980-01-02
++    "test_sdist_mtime_zero"
++    "test_sdist_members_mtime_default"
++    "test_dist_info_date_time_default_value"
+   ];
+ 
+   pythonImportsCheck = [ "poetry.core" ];
+ 
+-  # Allow for package to use pep420's native namespaces
++  # Allow for packages to use PEP420's native namespace
+   pythonNamespaces = [ "poetry" ];
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-int-conversion";
+ 
+   meta = with lib; {
+     changelog = "https://github.com/python-poetry/poetry-core/blob/${src.rev}/CHANGELOG.md";
+-    description = "Core utilities for Poetry";
++    description = "Poetry PEP 517 Build Backend";
+     homepage = "https://github.com/python-poetry/poetry-core/";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = teams.python.members;
+   };
+ }

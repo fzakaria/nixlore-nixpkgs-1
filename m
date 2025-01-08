@@ -1,15 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: passthru clang when stdenv.cc.isClang
-Date: Wed, 08 Jan 2025 22:24:01 +0000
-Message-ID: <370969.c2578786912@nixpkgs.nixlore.dev>
-In-Reply-To: <370969@nixpkgs.nixlore.dev>
-References: <370969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
+Date: Wed, 08 Jan 2025 22:24:38 +0000
+Message-ID: <370858.c2578787705@nixpkgs.nixlore.dev>
+In-Reply-To: <370858@nixpkgs.nixlore.dev>
+References: <370858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370969#issuecomment-2578786912
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858#issuecomment-2578787705
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hraban well, needing `cc` at runtime is not a common enough ask for `stdenv` to make it completely easy.
+Result of `nixpkgs-review pr 370858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist

@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Tue, 07 Jan 2025 17:40:31 +0000
-Message-ID: <347194.c2575879546@nixpkgs.nixlore.dev>
-In-Reply-To: <347194@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phosh: 0.41.1 -> 0.44.0, phoc: 0.41.0 -> 0.44.0, squeekboard: 1.41.0 -> 1.43.1
+Date: Wed, 08 Jan 2025 02:56:32 +0000
+Message-ID: <347307.c2576605872@nixpkgs.nixlore.dev>
+In-Reply-To: <347307@nixpkgs.nixlore.dev>
+References: <347307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#issuecomment-2575879546
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347307#issuecomment-2576605872
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTR: I built conda and tensorflow successfully on x86_64-linux, when applying this set of patches on master. Let's fix the nits / docs / merge-conflict and merge this, I'd say.
+Tests now pass. `phosh-mobile-settings` can be updated later.
+
+```rust
+nixpkgs on phosh-0.42.0 [$] took 19s >>> git revert 9673dfc9770257cc8b48fed660fda689fd7c1bd2
+Auto-merging pkgs/by-name/se/seatd/package.nix
+[phosh-0.42.0 2526d27c25fa] Revert "seatd: 0.8.0 -> 0.9.1"
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+nixpkgs on phosh-0.42.0 [$?] took 5s >>> nix build .#nixosTests.phosh
+nixpkgs on phosh-0.42.0 [$] took 3m29s >>> 
+```

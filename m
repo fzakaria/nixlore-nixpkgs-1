@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
-Date: Wed, 08 Jan 2025 13:08:49 +0000
-Message-ID: <371943.c2577633950@nixpkgs.nixlore.dev>
-In-Reply-To: <371943@nixpkgs.nixlore.dev>
-References: <371943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: Add `withJava` option
+Date: Wed, 08 Jan 2025 13:08:50 +0000
+Message-ID: <371883.c2577633985@nixpkgs.nixlore.dev>
+In-Reply-To: <371883@nixpkgs.nixlore.dev>
+References: <371883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#issuecomment-2577633950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371883#issuecomment-2577633985
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] povray: fix build
-Date: Wed, 08 Jan 2025 20:52:54 +0000
-Message-ID: <371983.c2578643906@nixpkgs.nixlore.dev>
-In-Reply-To: <371983@nixpkgs.nixlore.dev>
-References: <371983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] haskellPackages.nspace: disable tests
+Date: Wed, 08 Jan 2025 20:59:35 +0000
+Message-ID: <371891.c2578655291@nixpkgs.nixlore.dev>
+In-Reply-To: <371891@nixpkgs.nixlore.dev>
+References: <371891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371983#issuecomment-2578643906
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371891#issuecomment-2578655291
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5061
+Why not do this for master?

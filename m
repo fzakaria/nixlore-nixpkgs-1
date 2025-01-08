@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] More string fixes
-Date: Wed, 08 Jan 2025 19:12:26 +0000
-Message-ID: <367757.merged.1736363546@nixpkgs.nixlore.dev>
-In-Reply-To: <367757@nixpkgs.nixlore.dev>
-References: <367757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] netbox: 4.1.3 -> 4.1.10
+Date: Wed, 08 Jan 2025 21:21:33 +0000
+Message-ID: <368036.c2578692831@nixpkgs.nixlore.dev>
+In-Reply-To: <368036@nixpkgs.nixlore.dev>
+References: <368036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367757
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368036#issuecomment-2578692831
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31777a589c25d346f182c0386f30f9766282d5b2.
+I'd normally say that packaging 4.1.10 is still useful to backport to 24.11, but it seems even 4.1.10 might prove difficult to backport…

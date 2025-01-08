@@ -1,15 +1,18 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lesspipe: 2.14 -> 2.17
-Date: Wed, 08 Jan 2025 17:27:21 +0000
-Message-ID: <371214.c2578227050@nixpkgs.nixlore.dev>
-In-Reply-To: <371214@nixpkgs.nixlore.dev>
-References: <371214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isa-l: 2.31.0-unstable-2024-04-25 -> 2.31.1
+Date: Wed, 08 Jan 2025 17:29:15 +0000
+Message-ID: <371486.c2578230817@nixpkgs.nixlore.dev>
+In-Reply-To: <371486@nixpkgs.nixlore.dev>
+References: <371486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371214#issuecomment-2578227050
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371486#issuecomment-2578230817
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sersorrel sorry for the delay! I was just looking over this as the merge was happening :laughing: excited to see it in! Hopefully it gets into 24.11 (although looks like we're still stuck on 2.11 there).
+> Build failures should be investigated.
+
+I am pretty sure that they are not regressions. Also this PR fixes currently broken packages on `darwin`, so it is a net gain anyway.
+I would argue for merging this PR and tackling failures in a follow up one.

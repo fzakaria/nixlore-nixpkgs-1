@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/periodic-merges: use nix-backport app's token when merging
-Date: Wed, 08 Jan 2025 09:06:21 +0000
-Message-ID: <372041.rc1906845241@nixpkgs.nixlore.dev>
-In-Reply-To: <372041.rc1906771307@nixpkgs.nixlore.dev>
-References: <372041@nixpkgs.nixlore.dev> <372041.rc1906771307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
+Date: Wed, 08 Jan 2025 09:08:11 +0000
+Message-ID: <371923.rc1906847560@nixpkgs.nixlore.dev>
+In-Reply-To: <371923.rc1906151036@nixpkgs.nixlore.dev>
+References: <371923@nixpkgs.nixlore.dev> <371923.rc1906151036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372041#discussion_r1906845241
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371923#discussion_r1906847560
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/periodic-merge-haskell-updates.yml b/.github/workflows/periodic-merge-haskell-updates.yml
-> @@ -22,13 +22,19 @@ permissions:
+> diff --git a/pkgs/by-name/rz/rzls/package.nix b/pkgs/by-name/rz/rzls/package.nix
+> @@ -0,0 +1,98 @@
 > [...]
->      steps:
-> +      # Use a GitHub App to create the PR so that CI gets triggered
-> +      # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
-> +      # Same app as in backport.yml
-> +      - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
-> +        id: app-token
-> +        with:
-> +          app-id: ${{ vars.BACKPORT_APP_ID }}
+> +        ''${dotnetFlags[@]}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/dotnet/vscode-csharp";
+> +    description = ''
 
-Yes. I am not worried about security here. I think the name should just reflect where it's being used and this key is after this change no longer limited to just backport actions.
+Please see https://nixos.org/manual/nixpkgs/stable/#var-meta-description
+
+In particular,
+- "Not end with a period (or any punctuation for that matter)."
+- "Be short, just one sentence."

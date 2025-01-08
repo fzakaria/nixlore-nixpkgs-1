@@ -1,26 +1,94 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 05.01.01 -> 05.02.01
-Date: Wed, 08 Jan 2025 08:56:14 +0000
-Message-ID: <368389.c2577126377@nixpkgs.nixlore.dev>
-In-Reply-To: <368389@nixpkgs.nixlore.dev>
-References: <368389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-engineio: 4.10.1 -> 4.11.1
+Date: Wed, 08 Jan 2025 09:28:27 +0000
+Message-ID: <368215.c2577196451@nixpkgs.nixlore.dev>
+In-Reply-To: <368215@nixpkgs.nixlore.dev>
+References: <368215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368389#issuecomment-2577126377
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368215#issuecomment-2577196451
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KoviRobi given that the [upstream fix](https://git.skoll.ca/Skollsoft-Public/Remind/commit/ffa3b134379968ea40d3d2fea832238e7dbeff6a) is from 2 years ago I did not try to apply it as it is already contained in the source archive.
+## `nixpkgs-review` result
 
-I'm logging build output using: `nix build -L .#remind` and see
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-…
-remind> checking whether clang supports -flto=auto... yes
-remind> checking whether clang supports -ffat-lto-objects... yes
-…
-```
+Command: `nixpkgs-review pr 368215`
 
-I'm leaning towards creating a new PR that contains the proposed workaround above and updates remind to the recently published version [5.02.02](https://salsa.debian.org/dskoll/remind/-/tags/05.02.02). Would you agree that that is a viable path forward?
+---
+### `x86_64-linux`
+
+  :x: 10 packages failed to build:
+
+- python312Packages.nicegui
+- python312Packages.nicegui-highcharts
+- python312Packages.nicegui-highcharts.dist
+- python312Packages.nicegui.dist
+- python313Packages.nicegui
+- python313Packages.nicegui-highcharts
+- python313Packages.nicegui-highcharts.dist
+- python313Packages.nicegui.dist
+- python313Packages.reflex
+- python313Packages.reflex.dist
+
+  :white_check_mark: 56 packages built:
+
+- appdaemon
+- appdaemon.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- gdbgui
+- gdbgui.dist
+- home-assistant-component-tests.ambient_network
+- home-assistant-component-tests.ambient_station
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yale
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- open-webui
+- open-webui.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- powerhub
+- powerhub.dist
+- python312Packages.aioambient
+- python312Packages.aioambient.dist
+- python312Packages.flask-socketio
+- python312Packages.flask-socketio.dist
+- python312Packages.python-engineio
+- python312Packages.python-engineio.dist
+- python312Packages.python-socketio
+- python312Packages.python-socketio.dist
+- python312Packages.reflex
+- python312Packages.reflex.dist
+- python312Packages.tago
+- python312Packages.tago.dist
+- python312Packages.tagoio-sdk
+- python312Packages.tagoio-sdk.dist
+- python312Packages.uptime-kuma-api
+- python312Packages.uptime-kuma-api.dist
+- python312Packages.yalexs
+- python312Packages.yalexs.dist
+- python313Packages.aioambient
+- python313Packages.aioambient.dist
+- python313Packages.flask-socketio
+- python313Packages.flask-socketio.dist
+- python313Packages.python-engineio
+- python313Packages.python-engineio.dist
+- python313Packages.python-socketio
+- python313Packages.python-socketio.dist
+- python313Packages.tago
+- python313Packages.tago.dist
+- python313Packages.tagoio-sdk
+- python313Packages.tagoio-sdk.dist
+- python313Packages.uptime-kuma-api
+- python313Packages.uptime-kuma-api.dist
+- python313Packages.yalexs
+- python313Packages.yalexs.dist

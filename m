@@ -1,34 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pygerber: init at 2.4.2, pytest-lsp: init at 0.4.3
-Date: Mon, 06 Jan 2025 17:52:13 +0000
-Message-ID: <359437.rc1904459958@nixpkgs.nixlore.dev>
-In-Reply-To: <359437.patch.a7229e079357@nixpkgs.nixlore.dev>
-References: <359437@nixpkgs.nixlore.dev> <359437.patch.a7229e079357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] image/images: Adapt remaining images to system.build.image & normalized filenames,
+Date: Wed, 08 Jan 2025 07:04:46 +0000
+Message-ID: <359345.c2576892449@nixpkgs.nixlore.dev>
+In-Reply-To: <359345@nixpkgs.nixlore.dev>
+References: <359345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359437#discussion_r1904459958
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359345#issuecomment-2576892449
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygerber/default.nix b/pkgs/development/python-modules/pygerber/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +    dulwich
-> +    filelock
-> +  ];
-> +
-> +  disabledTestPaths = [
-> +    "test/gerberx3/test_assets.py"
-> +    "test/gerberx3/test_language_server/tests.py"
-> +  ];
+I believe that the normalization of file names broke the `nixos-unstable` channel.
 
-```suggestion
-  disabledTestPaths = [
-    # require network access
-    "test/gerberx3/test_assets.py"
-    "test/gerberx3/test_language_server/tests.py"
-  ];
-```
-Always good to explain why certain tests are disabled.
+At a quick glance we copy the files while keeping their names.  So now they clash in the output and the script detects something is wrong and channel update fails.  Here's a previous release directory example: https://releases.nixos.org/nixos/unstable/nixos-25.05beta733374.8f3e1f807051

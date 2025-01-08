@@ -1,37 +1,20 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: Fix cross-OS build
-Date: Wed, 08 Jan 2025 00:10:14 +0000
-Message-ID: <371960.patch.65580eea00b4@nixpkgs.nixlore.dev>
-In-Reply-To: <371960@nixpkgs.nixlore.dev>
-References: <371960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] television: 0.8.5 -> 0.8.6
+Date: Wed, 08 Jan 2025 00:12:10 +0000
+Message-ID: <371961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371960/commits/65580eea00b47b4171b68dba52ade898d139dd85
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371961
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nginx uses uname to find the target platform by default.
-This works fine when building locally or when building on the same OS
-for most architectures, but breaks when building e.g. Linux to BSD.
+Bot-based backport to `release-24.11`, triggered by a label in #370506.
 
-Explicitly tell the target to the configure script instead.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/servers/http/nginx/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 3f4933500f7b..bc35c18bf402 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -170,6 +170,9 @@ stdenv.mkDerivation {
-       [ "--with-http_geoip_module" ] ++ lib.optional withStream "--with-stream_geoip_module"
-     )
-     ++ lib.optional (with stdenv.hostPlatform; isLinux || isFreeBSD) "--with-file-aio"
-+    ++ lib.optional (
-+      stdenv.buildPlatform != stdenv.hostPlatform
-+    ) "--crossbuild=${stdenv.hostPlatform.uname.system}::${stdenv.hostPlatform.uname.processor}"
-     ++ configureFlags
-     ++ map (mod: "--add-module=${mod.src}") modules;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/371961
+base-commit: 91d6eafe761e330614b54d749ec28bf36b4462b6

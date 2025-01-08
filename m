@@ -1,47 +1,123 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "Friedrich Altheide" <friedrich.altheide@w34you.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird: Add languagePacks option
-Date: Wed, 08 Jan 2025 14:45:01 +0000
-Message-ID: <372156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird: add languagePacks option
+Date: Wed, 08 Jan 2025 14:45:02 +0000
+Message-ID: <372156.patch.ca521eb5db8d@nixpkgs.nixlore.dev>
+In-Reply-To: <372156@nixpkgs.nixlore.dev>
+References: <372156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372156/commits/ca521eb5db8d694dfbd25c94c696515ce64119fb
 X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a languagePacks option to the thunderbird module. The option definition was copied from the firefox module.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/thunderbird.nix | 87 ++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372156
-base-commit: 50ceb1411145c702ed91bbfdb47279eb073fc831
+diff --git a/nixos/modules/programs/thunderbird.nix b/nixos/modules/programs/thunderbird.nix
+index b15c1df60943..b31619f6af9a 100644
+--- a/nixos/modules/programs/thunderbird.nix
++++ b/nixos/modules/programs/thunderbird.nix
+@@ -65,6 +65,84 @@ in
+         - `"clear"`: Value has no effect. Resets to factory defaults on each startup.
+       '';
+     };
++
++    languagePacks = lib.mkOption {
++      # Available languages can be found in https://releases.mozilla.org/pub/thunderbird/releases/${cfg.package.version}/linux-x86_64/xpi/
++      type = lib.types.listOf (
++        lib.types.enum ([
++          "af"
++          "ar"
++          "ast"
++          "be"
++          "bg"
++          "br"
++          "ca"
++          "cak"
++          "cs"
++          "cy"
++          "da"
++          "de"
++          "dsb"
++          "el"
++          "en-CA"
++          "en-GB"
++          "en-US"
++          "es-AR"
++          "es-ES"
++          "es-MX"
++          "et"
++          "eu"
++          "fi"
++          "fr"
++          "fy-NL"
++          "ga-IE"
++          "gd"
++          "gl"
++          "he"
++          "hr"
++          "hsb"
++          "hu"
++          "hy-AM"
++          "id"
++          "is"
++          "it"
++          "ja"
++          "ka"
++          "kab"
++          "kk"
++          "ko"
++          "lt"
++          "lv"
++          "ms"
++          "nb-NO"
++          "nl"
++          "nn-NO"
++          "pa-IN"
++          "pl"
++          "pt-BR"
++          "pt-PT"
++          "rm"
++          "ro"
++          "ru"
++          "sk"
++          "sl"
++          "sq"
++          "sr"
++          "sv-SE"
++          "th"
++          "tr"
++          "uk"
++          "uz"
++          "vi"
++          "zh-CN"
++          "zh-TW"
++        ])
++      );
++      default = [ ];
++      description = ''
++        The language packs to install.
++      '';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -82,6 +160,15 @@ in
+         Value = value;
+         Status = cfg.preferencesStatus;
+       }) cfg.preferences;
++      ExtensionSettings = builtins.listToAttrs (
++        builtins.map (
++          lang:
++          lib.attrsets.nameValuePair "langpack-${lang}@thunderbird.mozilla.org" {
++            installation_mode = "normal_installed";
++            install_url = "https://releases.mozilla.org/pub/thunderbird/releases/${cfg.package.version}/linux-x86_64/xpi/${lang}.xpi";
++          }
++        ) cfg.languagePacks
++      );
+     };
+   };
+ 

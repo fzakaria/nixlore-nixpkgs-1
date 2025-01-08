@@ -1,27 +1,15 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
-Date: Wed, 08 Jan 2025 15:00:46 +0000
-Message-ID: <371943.rc1907320856@nixpkgs.nixlore.dev>
-In-Reply-To: <371943.rc1907221330@nixpkgs.nixlore.dev>
-References: <371943@nixpkgs.nixlore.dev> <371943.rc1907221330@nixpkgs.nixlore.dev>
+Subject: Re: PostgreSQL hardening option invalid when `dataDir` is set to `/var/lib/postgresql`
+Date: Wed, 08 Jan 2025 15:02:53 +0000
+Message-ID: <371680.c2577891328@nixpkgs.nixlore.dev>
+In-Reply-To: <371680@nixpkgs.nixlore.dev>
+References: <371680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#discussion_r1907320856
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371680#issuecomment-2577891328
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freerouting/package.nix b/pkgs/by-name/fr/freerouting/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "freerouting";
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "freerouting";
-> +    repo = "freerouting";
-> +    tag = "v${version}";
-
-I changed it to use `finalAttrs` after I'd put in the version declaration and forgot to change it. Good catch, thanks.
+Right, we are only configuring the `StateDirectory` when you are keeping the default, otherwise we expect you to provide your own data directory. This falls short, when you are using `/var/lib/postgresql`, because we don't configure `ReadWritePaths` for it. But that check is not sensible at all, since it should be the `else` case to the default check below.

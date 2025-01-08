@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lime3ds: fix build with newer boost
-Date: Wed, 08 Jan 2025 17:19:47 +0000
-Message-ID: <371590.rc1907535586@nixpkgs.nixlore.dev>
-In-Reply-To: <371590.patch.6ff1354793be@nixpkgs.nixlore.dev>
-References: <371590@nixpkgs.nixlore.dev> <371590.patch.6ff1354793be@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 17:20:31 +0000
+Message-ID: <371590.rc1907536442@nixpkgs.nixlore.dev>
+In-Reply-To: <371590.rc1907535586@nixpkgs.nixlore.dev>
+References: <371590@nixpkgs.nixlore.dev> <371590.rc1907535586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371590#discussion_r1907535586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371590#discussion_r1907536442
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-XJogqvQE7I5lVHtvQja0woVlO40blhFOqnoYftIQwJs=";
 > +    })
 
-please link to relevant PR if this is not already merged ustream
+oh wait, I misread the URL

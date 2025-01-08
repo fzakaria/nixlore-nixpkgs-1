@@ -1,13 +1,13 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] splitcode: add update script; 0.30.0 -> 0.31.2
-Date: Wed, 08 Jan 2025 13:49:19 +0000
-Message-ID: <370167.rc1907212655@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 13:52:22 +0000
+Message-ID: <370167.rc1907218652@nixpkgs.nixlore.dev>
 In-Reply-To: <370167.rc1907204510@nixpkgs.nixlore.dev>
 References: <370167@nixpkgs.nixlore.dev> <370167.rc1907204510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#discussion_r1907212655
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#discussion_r1907218652
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Test hangs indefinitely. See https://github.com/pachterlab/splitcode/issues/31
 > +      "aarch64-linux"
 
-the test itself it fine  (it passes on other platforms) as the tests are really only some test data with known good results.
+Well, one of the upstream devs already replied (https://github.com/pachterlab/splitcode/issues/31), so we will probably get a patch soon anyway.

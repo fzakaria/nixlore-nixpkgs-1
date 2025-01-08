@@ -1,15 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: add a disableUnshare option
-Date: Wed, 08 Jan 2025 09:53:03 +0000
-Message-ID: <371387.merged.1736329983@nixpkgs.nixlore.dev>
-In-Reply-To: <371387@nixpkgs.nixlore.dev>
-References: <371387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.nia{aml,arm,class,net,py}: fix Numpy 2 upgrade
+Date: Wed, 08 Jan 2025 09:53:48 +0000
+Message-ID: <371234.r2536688498@nixpkgs.nixlore.dev>
+In-Reply-To: <371234@nixpkgs.nixlore.dev>
+References: <371234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371387
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371234#pullrequestreview-2536688498
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 764919ccaaa0fe41e923945f0d4f679b8fbf38d6.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

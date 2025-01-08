@@ -1,31 +1,26 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsend-rs: init at 1.4.9
-Date: Wed, 08 Jan 2025 18:45:10 +0000
-Message-ID: <372189.rc1907642536@nixpkgs.nixlore.dev>
-In-Reply-To: <372189.patch.86d2439b0952@nixpkgs.nixlore.dev>
-References: <372189@nixpkgs.nixlore.dev> <372189.patch.86d2439b0952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Don't stop systemd-{networkd,resolved,udevd} on config switch
+Date: Wed, 08 Jan 2025 18:47:54 +0000
+Message-ID: <372196.c2578380948@nixpkgs.nixlore.dev>
+In-Reply-To: <372196@nixpkgs.nixlore.dev>
+References: <372196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372189#discussion_r1907642536
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372196#issuecomment-2578380948
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/windsend-rs/package.nix b/pkgs/by-name/wi/windsend-rs/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +        lib.makeLibraryPath [
-> +          libayatana-appindicator
-> +        ]
-> +      }
-> +
-> +    runHook postFixup
-> +  '';
-> +
-
-```suggestion
-
-  passthru.updateScript = nix-update-script { };
+Built a system configuration to test it, and here's the pertinent dry-activate lines:
 
 ```
+would stop the following units: atuin.service, buildbot-master.service, [...], systemd-tmpfiles-resetup.service
+would NOT stop the following changed units: libvirt-guests.service, libvirtd.service, virtlogd.service
+would activate the configuration...
+would reload the following units: buildbot-worker.service, dbus.service
+would restart the following units: nix-daemon.service, polkit.service, systemd-networkd.service, systemd-resolved.service, systemd-udevd.service
+would start the following units: atuin.service, buildbot-master.service, [...], systemd-tmpfiles-resetup.service
+```
+
+Notice the restart of networkd and resolved! Think we are on the winning path (:

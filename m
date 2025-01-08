@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanillatd: cleaning
-Date: Wed, 08 Jan 2025 13:06:32 +0000
-Message-ID: <372053.rc1907155076@nixpkgs.nixlore.dev>
-In-Reply-To: <372053.rc1907058970@nixpkgs.nixlore.dev>
-References: <372053@nixpkgs.nixlore.dev> <372053.rc1907058970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
+Date: Wed, 08 Jan 2025 13:08:49 +0000
+Message-ID: <371943.c2577633950@nixpkgs.nixlore.dev>
+In-Reply-To: <371943@nixpkgs.nixlore.dev>
+References: <371943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372053#discussion_r1907155076
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#issuecomment-2577633950
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
-> @@ -1,23 +1,30 @@
->  {
->    lib,
->    stdenv,
-> +  appName,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Is this something you want me to change here ?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5057

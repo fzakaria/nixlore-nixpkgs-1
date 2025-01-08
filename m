@@ -1,15 +1,32 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] seagoat: init at 0.50.1
-Date: Wed, 08 Jan 2025 11:22:18 +0000
-Message-ID: <325545.c2577431806@nixpkgs.nixlore.dev>
-In-Reply-To: <325545@nixpkgs.nixlore.dev>
-References: <325545@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 11:35:10 +0000
+Message-ID: <325545.rc1907046134@nixpkgs.nixlore.dev>
+In-Reply-To: <325545.patch.5a2a28b60963@nixpkgs.nixlore.dev>
+References: <325545@nixpkgs.nixlore.dev> <325545.patch.5a2a28b60963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#issuecomment-2577431806
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#discussion_r1907046134
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also change the PR title to be the same version as the package? Aside from this, everything looks good to me.
+> diff --git a/pkgs/by-name/se/seagoat/package.nix b/pkgs/by-name/se/seagoat/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    stop-words
+> +  ];
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-WFAtMmRcoDMoy7TdbenXX4plzihmm7j4dc3yNszMGrM=";
+> +  };
+> +
+
+```suggestion
+  nativeCheckInputs = with python3Packages; [
+    pytestCheckHook
+  ];
+```
+To run the tests.

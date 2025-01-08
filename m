@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.nia{aml,arm,class,net,py}: fix Numpy 2 upgrade
-Date: Wed, 08 Jan 2025 09:53:57 +0000
-Message-ID: <371234.merged.1736330037@nixpkgs.nixlore.dev>
-In-Reply-To: <371234@nixpkgs.nixlore.dev>
-References: <371234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-{gc,optimise}: make `dates` parameter more consistent
+Date: Wed, 08 Jan 2025 11:21:29 +0000
+Message-ID: <371483.c2577430452@nixpkgs.nixlore.dev>
+In-Reply-To: <371483@nixpkgs.nixlore.dev>
+References: <371483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371234
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371483#issuecomment-2577430452
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de325a530aee86f339f036e68f6363aebc6af44d.
+To be honest, I was looking to scale back my nixpkgs time a bit this year and I just wanted to fix some personal annoyances. I don't think I'm the right person to spearhead this PR if the scope blows up so much.

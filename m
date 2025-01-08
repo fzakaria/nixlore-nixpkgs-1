@@ -1,15 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "docbobo" <docbobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-sid: init at 1.1.0
-Date: Wed, 08 Jan 2025 20:39:08 +0000
-Message-ID: <372081.c2578617569@nixpkgs.nixlore.dev>
-In-Reply-To: <372081@nixpkgs.nixlore.dev>
-References: <372081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
+Date: Wed, 08 Jan 2025 20:40:29 +0000
+Message-ID: <372184.rc1907841571@nixpkgs.nixlore.dev>
+In-Reply-To: <372184.rc1907831714@nixpkgs.nixlore.dev>
+References: <372184@nixpkgs.nixlore.dev> <372184.rc1907831714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372081#issuecomment-2578617569
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#discussion_r1907841571
+X-GitHub-Login: docbobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In ardour the vst3 has no audio out!
+> diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
+> @@ -2,46 +2,47 @@
+> [...]
+>    postPatch = ''
+>      patchShebangs scripts/update-readme-help.sh
+>    '';
+>  
+> -  nativeBuildInputs = [ autoPatchelfHook ];
+> +  buildInputs = [
+> +    (lib.getLib stdenv.cc.cc)
+> +    SDL2
+
+Help me out here - why do you think those two additions are required?

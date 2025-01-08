@@ -1,67 +1,47 @@
-From: "Chris Marchesi" <chrism@vancluevertech.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lesspipe: 2.11 -> 2.14
-Date: Wed, 08 Jan 2025 21:14:47 +0000
-Message-ID: <372222.patch.94afd46eef42@nixpkgs.nixlore.dev>
-In-Reply-To: <372222@nixpkgs.nixlore.dev>
-References: <372222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: 29.2 -> 29.3
+Date: Wed, 08 Jan 2025 21:15:33 +0000
+Message-ID: <372223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372222/commits/94afd46eef42894d7e30ddc1acfe967eb1bfb5a2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372223
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25a67472e183b4e62a051f637b302d3f2a9dcd0a)
----
- pkgs/by-name/le/lesspipe/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/le/lesspipe/package.nix b/pkgs/by-name/le/lesspipe/package.nix
-index f3eeed022c62..3124d58d20fc 100644
---- a/pkgs/by-name/le/lesspipe/package.nix
-+++ b/pkgs/by-name/le/lesspipe/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lesspipe";
--  version = "2.11";
-+  version = "2.14";
- 
-   src = fetchFromGitHub {
-     owner = "wofr06";
-     repo = "lesspipe";
-     rev = "v${version}";
--    hash = "sha256-jJrKiRdrargk0JzcPWxBZGyOpMfTIONHG8HNRecazVo=";
-+    hash = "sha256-SEFyiKxfKC2Rx5tQ2OK8zEiCBFex2kZUY/vnnDsdCoc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -121,6 +121,7 @@ stdenv.mkDerivation rec {
-             "lynx"
-             "elinks"
-             "html2text"
-+            "xmq"
-             "dtc"
-             "pdftotext"
-             "pdftohtml"
-@@ -137,7 +138,6 @@ stdenv.mkDerivation rec {
-             "xlscat"
-             "odt2txt"
-             "wvText"
--            "antiword"
-             "catdoc"
-             "broken_catppt"
-             "sxw2txt"
-@@ -157,9 +157,11 @@ stdenv.mkDerivation rec {
-             "plutil"
-             "id3v2"
-             "csvlook"
-+            "csvtable"
-             "jq"
-             "zlib-flate"
-             "lessfilter"
-+            "snap"
-           ]
-           ++ lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD) [
-             # resholve only identifies this on darwin/bsd
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v29.3
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372223
+base-commit: ee95856b16319e1ef272185d2ee6d93e689f25c0

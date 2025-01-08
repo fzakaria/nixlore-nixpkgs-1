@@ -1,50 +1,176 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kphotoalbum: 5.11.0 -> 6.0.1
-Date: Wed, 08 Jan 2025 13:44:12 +0000
-Message-ID: <372141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kphotoalbum: 5.11.0 -> 6.0.1
+Date: Wed, 08 Jan 2025 13:44:13 +0000
+Message-ID: <372141.patch.7486cb92ba47@nixpkgs.nixlore.dev>
+In-Reply-To: <372141@nixpkgs.nixlore.dev>
+References: <372141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372141/commits/7486cb92ba472d85b0761c7a5b5736e3e9ce00c2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump as well as
-  1. qt5 -> qt6
-  2. rec -> finalAttrs
-  3. move to `pkgs/by-name`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/kphotoalbum/default.nix          | 72 -------------------
+ pkgs/by-name/kp/kphotoalbum/package.nix       | 57 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 57 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/kphotoalbum/default.nix
+ create mode 100644 pkgs/by-name/kp/kphotoalbum/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372141
-base-commit: 3a91516f1652f753cb4ebefe47c895629a444e39
+diff --git a/pkgs/applications/graphics/kphotoalbum/default.nix b/pkgs/applications/graphics/kphotoalbum/default.nix
+deleted file mode 100644
+index 6af9d69f5574..000000000000
+--- a/pkgs/applications/graphics/kphotoalbum/default.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{
+-  mkDerivation,
+-  fetchpatch,
+-  fetchurl,
+-  lib,
+-  extra-cmake-modules,
+-  kdoctools,
+-  wrapGAppsHook3,
+-  exiv2,
+-  ffmpeg,
+-  libkdcraw,
+-  phonon,
+-  libvlc,
+-  kconfig,
+-  kiconthemes,
+-  kio,
+-  kinit,
+-  kpurpose,
+-}:
+-
+-mkDerivation rec {
+-  pname = "kphotoalbum";
+-  version = "5.11.0";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-NWtOIHJXtc8PlltYbbp2YwDf/3QI3MdHNDX7WVQMig4=";
+-  };
+-
+-  # Fix build against exiv2 0.28.1
+-  patches = [
+-    (fetchpatch {
+-      url = "https://invent.kde.org/graphics/kphotoalbum/-/commit/1ceb1ae37f3f95aa290b0846969af4b26f616760.patch";
+-      hash = "sha256-SfBJHyJZcysvemc/F09GPczBjcofxGomgjJ814PSU+c=";
+-    })
+-  ];
+-
+-  # not sure if we really need phonon when we have vlc, but on KDE it's bound to
+-  # be on the system anyway, so there is no real harm including it
+-  buildInputs = [
+-    exiv2
+-    phonon
+-    libvlc
+-  ];
+-
+-  nativeBuildInputs = [
+-    extra-cmake-modules
+-    kdoctools
+-    wrapGAppsHook3
+-  ];
+-
+-  propagatedBuildInputs = [
+-    kconfig
+-    kiconthemes
+-    kio
+-    kinit
+-    kpurpose
+-    libkdcraw
+-  ];
+-
+-  qtWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Efficient image organization and indexing";
+-    homepage = "https://www.kphotoalbum.org/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ peterhoeg ];
+-    inherit (kconfig.meta) platforms;
+-  };
+-}
+diff --git a/pkgs/by-name/kp/kphotoalbum/package.nix b/pkgs/by-name/kp/kphotoalbum/package.nix
+new file mode 100644
+index 000000000000..41792f04b475
+--- /dev/null
++++ b/pkgs/by-name/kp/kphotoalbum/package.nix
+@@ -0,0 +1,57 @@
++{
++  stdenv,
++  fetchurl,
++  lib,
++  extra-cmake-modules,
++  exiv2,
++  ffmpeg,
++  libvlc,
++  kdePackages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kphotoalbum";
++  version = "6.0.1";
++
++  src = fetchurl {
++    url = "mirror://kde/stable/kphotoalbum/${finalAttrs.version}/kphotoalbum-${finalAttrs.version}.tar.xz";
++    hash = "sha256-LLsQ66wKDg77nZUIxjcfzvC3AwLOtojuuDgkJm2dsww=";
++  };
++
++  env.LANG = "C.UTF-8";
++
++  buildInputs = [
++    kdePackages.qtbase
++    exiv2
++    libvlc
++  ];
++
++  nativeBuildInputs = [
++    extra-cmake-modules
++    kdePackages.wrapQtAppsHook
++  ];
++
++  # not sure if we really need phonon when we have vlc, but on KDE it's bound to
++  # be on the system anyway, so there is no real harm including it
++  propagatedBuildInputs = with kdePackages; [
++    kconfig
++    kiconthemes
++    kio
++    kxmlgui
++    phonon
++    purpose
++    libkdcraw
++  ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}"
++  ];
++
++  meta = with lib; {
++    description = "Efficient image organization and indexing";
++    homepage = "https://www.kphotoalbum.org/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ peterhoeg ];
++    inherit (kdePackages.kconfig.meta) platforms;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6673f2f0f2df..6dc5d8e4d1fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3917,8 +3917,6 @@ with pkgs;
+ 
+   kio-fuse = libsForQt5.callPackage ../tools/filesystems/kio-fuse { };
+ 
+-  kphotoalbum = libsForQt5.callPackage ../applications/graphics/kphotoalbum { };
+-
+   krename = libsForQt5.callPackage ../applications/misc/krename { };
+ 
+   krunner-pass = libsForQt5.callPackage ../tools/security/krunner-pass { };

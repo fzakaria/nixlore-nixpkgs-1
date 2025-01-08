@@ -1,26 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rssguard: 4.5.3 -> 4.8.1
-Date: Tue, 07 Jan 2025 17:41:14 +0000
-Message-ID: <367224.c2575880779@nixpkgs.nixlore.dev>
-In-Reply-To: <367224@nixpkgs.nixlore.dev>
-References: <367224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] color-scheme-generator: init at 0.9.2.1
+Date: Wed, 08 Jan 2025 10:30:51 +0000
+Message-ID: <367239.rc1906965928@nixpkgs.nixlore.dev>
+In-Reply-To: <367239.rc1894995320@nixpkgs.nixlore.dev>
+References: <367239@nixpkgs.nixlore.dev> <367239.rc1894995320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367224#issuecomment-2575880779
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367239#discussion_r1906965928
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/co/color-scheme-generator/package.nix b/pkgs/by-name/co/color-scheme-generator/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    openssl
+> +    sqlite
+> +  ];
+> +
+> +  env = {
+> +    OPENSSL_NO_VENDOR = 1;
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367224`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rssguard
+The git updater doesn't update cargoHash. Probably nix-update-script would be better.

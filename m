@@ -1,15 +1,26 @@
-From: "nulladmin1" <nulladmin1@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Merge branch 'NixOS:master' into ingrid_core
-Date: Wed, 08 Jan 2025 03:25:25 +0000
-Message-ID: <372015.patch.b7be4b682f22@nixpkgs.nixlore.dev>
-In-Reply-To: <372015@nixpkgs.nixlore.dev>
-References: <372015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.6.1 -> 0.8.0
+Date: Wed, 08 Jan 2025 03:25:55 +0000
+Message-ID: <371811.rc1906333934@nixpkgs.nixlore.dev>
+In-Reply-To: <371811.patch.e12eb3ea24df@nixpkgs.nixlore.dev>
+References: <371811@nixpkgs.nixlore.dev> <371811.patch.e12eb3ea24df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372015/commits/b7be4b682f227c3ae763464447f55063db504b52
-X-GitHub-Login: nulladmin1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371811#discussion_r1906333934
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b7be4b682f227c3ae763464447f55063db504b52 is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
+> @@ -5,14 +5,14 @@
+>  }:
+>  rustPlatform.buildRustPackage rec {
+>    pname = "vault-tasks";
+> -  version = "0.6.1";
+> +  version = "0.8.0";
+
+Since you tag your releases, you can make this auto-update with 
+ ```
+  passthru.updateScript = nix-update-script { };
+```

@@ -1,73 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.instructor: 1.6.4 -> 1.7.2
-Date: Wed, 08 Jan 2025 09:13:58 +0000
-Message-ID: <372075.patch.4e8d1afd23dd@nixpkgs.nixlore.dev>
-In-Reply-To: <372075@nixpkgs.nixlore.dev>
-References: <372075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pyicloud: update list of dependencies + fix py313 build
+Date: Wed, 08 Jan 2025 09:15:54 +0000
+Message-ID: <372076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372075/commits/4e8d1afd23dd3f476b6cec99f17a3e96c983ec8c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372076
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jxnl/instructor/releases/tag/1.7.2
----
- .../python-modules/instructor/default.nix     | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/instructor/default.nix b/pkgs/development/python-modules/instructor/default.nix
-index e2427cec22a3..ee3ae0d6ede3 100644
---- a/pkgs/development/python-modules/instructor/default.nix
-+++ b/pkgs/development/python-modules/instructor/default.nix
-@@ -2,9 +2,10 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonOlder,
- 
-   # build-system
--  poetry-core,
-+  hatchling,
- 
-   # dependencies
-   aiohttp,
-@@ -30,24 +31,19 @@
- 
- buildPythonPackage rec {
-   pname = "instructor";
--  version = "1.6.4";
-+  version = "1.7.2";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.9";
-+
-   src = fetchFromGitHub {
-     owner = "jxnl";
-     repo = "instructor";
-     tag = version;
--    hash = "sha256-iPTZFXypcpO+PkcJHTdpkpiIU589XPcy+aNO/JqASCQ=";
-+    hash = "sha256-65qNalbcg9MR5QhUJeutp3Y2Uox7cKX+ffo21LACeXE=";
-   };
- 
--  pythonRelaxDeps = [
--    "docstring-parser"
--    "jiter"
--    "pydantic"
--    "tenacity"
--  ];
--
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     aiohttp
-@@ -91,7 +87,6 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    broken = lib.versionOlder pydantic.version "2"; # ImportError: cannot import name 'TypeAdapter' from 'pydantic'
-     description = "Structured outputs for llm";
-     homepage = "https://github.com/jxnl/instructor";
-     changelog = "https://github.com/jxnl/instructor/releases/tag/${version}";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372076
+base-commit: 6d88f20bcb844caf77526163b5f66bc5e1bd87e5

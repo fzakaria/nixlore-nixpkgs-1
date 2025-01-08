@@ -1,31 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.vbuild: disable failing tests on Python 3.13
-Date: Wed, 08 Jan 2025 16:55:41 +0000
-Message-ID: <372177.c2578163357@nixpkgs.nixlore.dev>
-In-Reply-To: <372177@nixpkgs.nixlore.dev>
-References: <372177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] eartag: 0.6.3 -> 0.6.4
+Date: Wed, 08 Jan 2025 17:02:50 +0000
+Message-ID: <372183.r2537711337@nixpkgs.nixlore.dev>
+In-Reply-To: <372183@nixpkgs.nixlore.dev>
+References: <372183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372177#issuecomment-2578163357
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372183#pullrequestreview-2537711337
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372177`
+Command: `nixpkgs-review pr 372183`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.nicegui
-- python313Packages.nicegui-highcharts
-- python313Packages.nicegui-highcharts.dist
-- python313Packages.nicegui.dist
-- python313Packages.vbuild
-- python313Packages.vbuild.dist
+- eartag
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

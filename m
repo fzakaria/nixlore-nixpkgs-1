@@ -1,19 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.python-telegram-bot: 21.7 -> 21.9
-Date: Wed, 08 Jan 2025 14:56:10 +0000
-Message-ID: <372155.r2537373422@nixpkgs.nixlore.dev>
-In-Reply-To: <372155@nixpkgs.nixlore.dev>
-References: <372155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphone: symlink sounds
+Date: Wed, 08 Jan 2025 14:58:26 +0000
+Message-ID: <372140.c2577880481@nixpkgs.nixlore.dev>
+In-Reply-To: <372140@nixpkgs.nixlore.dev>
+References: <372140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372155#pullrequestreview-2537373422
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372140#issuecomment-2577880481
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks! I haven't really used Linphone in a long time (or almost at all). Does this PR fix some issue with the current packaging? For instance, without this PR, sounds in Linphone don't work at all?
 
-Should be fine to backport, but I'd be happy to hear another opinion first. 21.8 added support for the Bot API 8.0, 21.9 added support for the Bot API 8.1.
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+This closed issue is probably related, maybe this PR fixes that: https://github.com/NixOS/nixpkgs/issues/219555

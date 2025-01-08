@@ -1,23 +1,30 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "philippmd" <philippmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/klipper: preserve SAVE_CONFIG for nixos-managed config
-Date: Wed, 08 Jan 2025 15:10:39 +0000
-Message-ID: <370704.c2577911851@nixpkgs.nixlore.dev>
-In-Reply-To: <370704@nixpkgs.nixlore.dev>
-References: <370704@nixpkgs.nixlore.dev>
+Subject: Re: DuckDB Extensions
+Date: Wed, 08 Jan 2025 15:20:19 +0000
+Message-ID: <370630.c2577937998@nixpkgs.nixlore.dev>
+In-Reply-To: <370630@nixpkgs.nixlore.dev>
+References: <370630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370704#issuecomment-2577911851
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370630#issuecomment-2577937998
+X-GitHub-Login: philippmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I do want to have a default config!
+Thanks! I forgot about extension signing so you're right - that won't be possible.
 
-I'm not really sure what you mean by that, I think there might be a misunderstanding? With this PR, what I mentioned would still allow for a default config.
+For now I took your command and created an overlay:
+```
+  nixpkgs.overlays = [
+    (final: prev: {
+      duckdb = prev.duckdb.overrideAttrs (oldAttrs: {
+        postInstall = oldAttrs.postInstall or "" + ''
+          install_name_tool -change $(otool -L $out/bin/duckdb | awk '/libc\+\+/{ print $1 }') /usr/lib/libc++.1.dylib $out/bin/duckdb
+        '';
+      });
+    })
+  ];
+```
 
-> Maybe this should just replace immutable config instead, as it basically retains the same semantics, yet fixing the SAVE_CONFIG problem?
-
-I think this PR already does this? (but I feel unclear on what you meant earlier, so I might be missing something)
-
-You got me thinking though, maybe it would be simpler to patch klipper to automatically include `/etc/printer.cfg` as a default config? That way we wouldn't have to do this weird workaround to merge an immutable config into a mutable one.
+is that how to do things in `nix`? :)

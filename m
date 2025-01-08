@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ente-auth: 4.2.2 -> 4.2.3
-Date: Wed, 08 Jan 2025 09:50:17 +0000
-Message-ID: <372085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ente-auth: 4.2.2 -> 4.2.3
+Date: Wed, 08 Jan 2025 09:50:18 +0000
+Message-ID: <372085.patch.534248a10fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <372085@nixpkgs.nixlore.dev>
+References: <372085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372085/commits/534248a10fd9fa3bf893c6510ae86a512b2ffbc4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #371861.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c7ade74095791cb632683e81640044460f24eb0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/372085
-base-commit: aedc34a0abc375a413d16802ee5172b4247d20db
+ pkgs/by-name/en/ente-auth/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
+index 076988abcd08..1f06ca0e389d 100644
+--- a/pkgs/by-name/en/ente-auth/package.nix
++++ b/pkgs/by-name/en/ente-auth/package.nix
+@@ -18,14 +18,14 @@ let
+ in
+ flutter324.buildFlutterApplication rec {
+   pname = "ente-auth";
+-  version = "4.2.2";
++  version = "4.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "ente-io";
+     repo = "ente";
+     sparseCheckout = [ "auth" ];
+     tag = "auth-v${version}";
+-    hash = "sha256-pg2ivtTsMtDRNmxp2SQwI2n94qg60q8JfIWoO/rEUJE=";
++    hash = "sha256-G+uSEEJUD8mq8d7FJRKSHjpcFsILZJmtpgBmtpQYP58=";
+   };
+ 
+   sourceRoot = "${src.name}/auth";

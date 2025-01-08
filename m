@@ -1,24 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edencommon: skip flaky test everywhere
-Date: Wed, 08 Jan 2025 11:10:30 +0000
-Message-ID: <372055.r2536860313@nixpkgs.nixlore.dev>
-In-Reply-To: <372055@nixpkgs.nixlore.dev>
-References: <372055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.17.0 -> 1.18.0
+Date: Wed, 08 Jan 2025 11:36:45 +0000
+Message-ID: <372002.c2577458397@nixpkgs.nixlore.dev>
+In-Reply-To: <372002@nixpkgs.nixlore.dev>
+References: <372002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372055#pullrequestreview-2536860313
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372002#issuecomment-2577458397
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-```json
-{
-  "darwin": 12,
-  "linux": 3165
-}
-```
-
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

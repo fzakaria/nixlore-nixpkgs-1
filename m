@@ -1,34 +1,30 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] refine: init at 0.4.0
-Date: Tue, 07 Jan 2025 11:32:25 +0000
-Message-ID: <370574.r2534109915@nixpkgs.nixlore.dev>
-In-Reply-To: <370574@nixpkgs.nixlore.dev>
-References: <370574@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 17:04:23 +0000
+Message-ID: <370574.rc1907517118@nixpkgs.nixlore.dev>
+In-Reply-To: <370574.patch.e93a0ea58aaf@nixpkgs.nixlore.dev>
+References: <370574@nixpkgs.nixlore.dev> <370574.patch.e93a0ea58aaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370574#pullrequestreview-2534109915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370574#discussion_r1907517118
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/refine/package.nix b/pkgs/by-name/re/refine/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  appstream,
+> +  gtk4,
+> +  glib,
+> +}:
+> +
+> +let
+> +  libadwaita' = libadwaita.overrideAttrs (
+> +    finalAttrs: oldAttrs: {
 
-I'd like to leave this open for a few days to get feedback on us vendoring libadwaita
-
-Otherwise LGTM and works as expected
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 370574`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- refine
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+```suggestion
+    oldAttrs: {
+```
+Nitpick, but realized we don't this since we aren't re-using any variables we have overriden

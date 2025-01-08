@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flow-editor: init at 0.2.1
-Date: Wed, 08 Jan 2025 07:02:48 +0000
-Message-ID: <367866.c2576889962@nixpkgs.nixlore.dev>
-In-Reply-To: <367866@nixpkgs.nixlore.dev>
-References: <367866@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 12:02:31 +0000
+Message-ID: <367866.rc1907077357@nixpkgs.nixlore.dev>
+In-Reply-To: <367866.rc1905680135@nixpkgs.nixlore.dev>
+References: <367866@nixpkgs.nixlore.dev> <367866.rc1905680135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#issuecomment-2576889962
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#discussion_r1907077357
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What could be the issue, not really familiar with the merge process
+> diff --git a/pkgs/by-name/fl/flow-editor/package.nix b/pkgs/by-name/fl/flow-editor/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "neurocyte";
+> +    repo = "flow";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-dXWqxV66BwtjOvmreq4+u5+xBI+1v1PAep8RQBK3rlA=";
+> +  };
+> +  postPatch = ''
+> +    ln -s ${callPackage ./build.zig.zon.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
 
-I think that your commit is a merge-commit. Maybe try to recommit your changes in a clean, normal commit.
+Yeah @DimitarNestorov's got it, needs to be addressed, otherwise it will break master

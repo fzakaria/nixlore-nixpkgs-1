@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.mathcomp: 2.2.0 -> 2.3.0
-Date: Wed, 08 Jan 2025 11:55:42 +0000
-Message-ID: <371472.merged.1736337342@nixpkgs.nixlore.dev>
-In-Reply-To: <371472@nixpkgs.nixlore.dev>
-References: <371472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: expose the webui as passthru
+Date: Wed, 08 Jan 2025 12:02:44 +0000
+Message-ID: <371246.c2577505228@nixpkgs.nixlore.dev>
+In-Reply-To: <371246@nixpkgs.nixlore.dev>
+References: <371246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371472
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371246#issuecomment-2577505228
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac8941d77fc7945fd5addc021fe9a93f1a27d09c.
+Ok i get it now. Good idea with no downsides, so happy to approve it right away!

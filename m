@@ -1,27 +1,15 @@
-From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Tue, 07 Jan 2025 22:12:42 +0000
-Message-ID: <369283.rc1906101972@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.rc1905523517@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.rc1905523517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edencommon: skip flaky test on darwin
+Date: Wed, 08 Jan 2025 00:13:12 +0000
+Message-ID: <369477.merged.1736295192@nixpkgs.nixlore.dev>
+In-Reply-To: <369477@nixpkgs.nixlore.dev>
+References: <369477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1906101972
-X-GitHub-Login: cherrypiejam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369477
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +    name = "typst-package-${pname}-${version}";
-> +
-> +    installPhase =
-> +      let
-> +        outDir = "$out/${pname}/${version}";
-> +      in
-> +      ''
-> +        runHook preInstall
-
-Good point, we should definitely do that! Will fix it as long as I got time (no spare time in 2 days). Also feel free to patch it if you want to
+Merged into staging-next as 60d28a092a8a09195e4e6fb9f32b4345db72bf95.

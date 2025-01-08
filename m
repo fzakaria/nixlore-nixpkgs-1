@@ -1,167 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llm-ollama: move to pythonPackages as it is not an application
-Date: Wed, 08 Jan 2025 15:39:49 +0000
-Message-ID: <372171.patch.c9672dbeb433@nixpkgs.nixlore.dev>
-In-Reply-To: <372171@nixpkgs.nixlore.dev>
-References: <372171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caddy: 2.9.0 -> 2.9.1
+Date: Wed, 08 Jan 2025 15:41:36 +0000
+Message-ID: <372172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372171/commits/c9672dbeb433e0575a4998df94b645150fb477f7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372172
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llm-ollama/package.nix        | 54 ---------------
- .../python-modules/llm-ollama/default.nix     | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 68 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/by-name/ll/llm-ollama/package.nix
- create mode 100644 pkgs/development/python-modules/llm-ollama/default.nix
+Diff: https://github.com/caddyserver/caddy/compare/refs/tags/v2.9.0...v2.9.1
 
-diff --git a/pkgs/by-name/ll/llm-ollama/package.nix b/pkgs/by-name/ll/llm-ollama/package.nix
-deleted file mode 100644
-index 2ab3d8023509..000000000000
---- a/pkgs/by-name/ll/llm-ollama/package.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "llm-ollama";
--  version = "0.8.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "taketwo";
--    repo = "llm-ollama";
--    tag = version;
--    hash = "sha256-9AgHX2FJRXSKZOLt7JR/9Fg4i2HGNQY2vSsJa4+2BGQ=";
--  };
--
--  build-system = with python3Packages; [
--    setuptools
--    # Follows the reasoning from https://github.com/NixOS/nixpkgs/pull/327800#discussion_r1681586659 about including llm in build-system
--    llm
--  ];
--
--  dependencies = with python3Packages; [
--    click
--    ollama
--    pydantic
--  ];
--
--  nativeCheckInputs = [
--    python3Packages.pytestCheckHook
--  ];
--
--  # These tests try to access the filesystem and fail
--  disabledTests = [
--    "test_registered_model"
--    "test_registered_chat_models"
--    "test_registered_embedding_models"
--    "test_registered_models_when_ollama_is_down"
--  ];
--
--  pythonImportCheck = [
--    "llm_ollama"
--  ];
--
--  meta = {
--    description = "LLM plugin providing access to Ollama models using HTTP API";
--    homepage = "https://github.com/taketwo/llm-ollama";
--    changelog = "https://github.com/taketwo/llm-ollama/releases/tag/${version}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ erethon ];
--  };
--}
-diff --git a/pkgs/development/python-modules/llm-ollama/default.nix b/pkgs/development/python-modules/llm-ollama/default.nix
-new file mode 100644
-index 000000000000..23760ce6f9d9
---- /dev/null
-+++ b/pkgs/development/python-modules/llm-ollama/default.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+  llm,
-+
-+  # dependencies
-+  click,
-+  ollama,
-+  pydantic,
-+
-+  # tests
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "llm-ollama";
-+  version = "0.8.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "taketwo";
-+    repo = "llm-ollama";
-+    tag = version;
-+    hash = "sha256-9AgHX2FJRXSKZOLt7JR/9Fg4i2HGNQY2vSsJa4+2BGQ=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    # Follows the reasoning from https://github.com/NixOS/nixpkgs/pull/327800#discussion_r1681586659 about including llm in build-system
-+    llm
-+  ];
-+
-+  dependencies = [
-+    click
-+    ollama
-+    pydantic
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  # These tests try to access the filesystem and fail
-+  disabledTests = [
-+    "test_registered_model"
-+    "test_registered_chat_models"
-+    "test_registered_embedding_models"
-+    "test_registered_models_when_ollama_is_down"
-+  ];
-+
-+  pythonImportCheck = [
-+    "llm_ollama"
-+  ];
-+
-+  meta = {
-+    description = "LLM plugin providing access to Ollama models using HTTP API";
-+    homepage = "https://github.com/taketwo/llm-ollama";
-+    changelog = "https://github.com/taketwo/llm-ollama/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ erethon ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 219366808473..93bc9bfecaa0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7621,6 +7621,8 @@ self: super: with self; {
- 
-   llm-gguf = callPackage ../development/python-modules/llm-gguf { };
- 
-+  llm-ollama = callPackage ../development/python-modules/llm-ollama { };
-+
-   llmx = callPackage ../development/python-modules/llmx { };
- 
-   llvmlite = callPackage ../development/python-modules/llvmlite {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372172
+base-commit: ff181dcf3e164124aa145e5053b9a31c0cae3566

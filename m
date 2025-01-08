@@ -1,15 +1,51 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustPlatform.buildRustPackage: lockFile does not escape git branches as expected
-Date: Wed, 08 Jan 2025 13:30:10 +0000
-Message-ID: <371692.closed.1736343010@nixpkgs.nixlore.dev>
-In-Reply-To: <371692@nixpkgs.nixlore.dev>
-References: <371692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanillatd: cleaning
+Date: Wed, 08 Jan 2025 13:30:39 +0000
+Message-ID: <372053.c2577678620@nixpkgs.nixlore.dev>
+In-Reply-To: <372053@nixpkgs.nixlore.dev>
+References: <372053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371692
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372053#issuecomment-2577678620
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372053`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd

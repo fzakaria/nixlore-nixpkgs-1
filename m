@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] _7zz: 24.08 -> 24.09
-Date: Wed, 08 Jan 2025 12:26:40 +0000
-Message-ID: <372116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _7zz: 24.08 -> 24.09 (#360699)
+Date: Wed, 08 Jan 2025 12:26:41 +0000
+Message-ID: <372116.patch.5291faace6bb@nixpkgs.nixlore.dev>
+In-Reply-To: <372116@nixpkgs.nixlore.dev>
+References: <372116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372116/commits/5291faace6bb96b57f35057094b60cde7762cc93
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #360699.
+_7zz: 24.08 -> 24.09
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3ab766775d37c0b6f39506db6319d87260e81906)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/372116
-base-commit: aedc34a0abc375a413d16802ee5172b4247d20db
+ pkgs/tools/archivers/7zz/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+index d23ec4af02ee..db6c8883c000 100644
+--- a/pkgs/tools/archivers/7zz/default.nix
++++ b/pkgs/tools/archivers/7zz/default.nix
+@@ -25,13 +25,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "7zz";
+-  version = "24.08";
++  version = "24.09";
+ 
+   src = fetchzip {
+     url = "https://7-zip.org/a/7z${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}-src.tar.xz";
+     hash = {
+-      free = "sha256-2lv2Z4rrjmawD6aI8TmrACgo62StD720WQWOa0/u7KE=";
+-      unfree = "sha256-f6hibHeTlF6RRnFiC7tOZ/A+IQdjhIrxYq6JrDVhnYI=";
++      free = "sha256-iQJ2m2OZrdkzf2sDIbKuyu0wIUktfvySTpsGFSLDZOM=";
++      unfree = "sha256-HVSu5GvdCY3lVXLUkHxaXco22WO52J2ldkGgfsyMVVg=";
+     }.${if enableUnfree then "unfree" else "free"};
+     stripRoot = false;
+     # remove the unRAR related code from the src drv

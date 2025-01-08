@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeol: 0.10.1 -> 0.10.2
-Date: Wed, 08 Jan 2025 01:32:38 +0000
-Message-ID: <371990.patch.301266db991e@nixpkgs.nixlore.dev>
-In-Reply-To: <371990@nixpkgs.nixlore.dev>
-References: <371990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pretalx: fix eval
+Date: Wed, 08 Jan 2025 01:33:20 +0000
+Message-ID: <371881.merged.1736300000@nixpkgs.nixlore.dev>
+In-Reply-To: <371881@nixpkgs.nixlore.dev>
+References: <371881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371990/commits/301266db991e291c1bc37b5587cfa14b17f4b0d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371881
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xeol/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/xe/xeol/package.nix b/pkgs/by-name/xe/xeol/package.nix
-index 884bcfcecea1..c091b51820c0 100644
---- a/pkgs/by-name/xe/xeol/package.nix
-+++ b/pkgs/by-name/xe/xeol/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "xeol";
--  version = "0.10.1";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "xeol-io";
-     repo = "xeol";
-     tag = "v${version}";
--    hash = "sha256-4fMH07XKMnpX54mS9pAuTBiHcP6nXj8vpuk3f/3ik+k=";
-+    hash = "sha256-4+3/k46HvNZ+hl6oYAWaRewzz4sPEfO5Tb/vCZyXGkI=";
-   };
- 
--  vendorHash = "sha256-MLNUmJOpgKkIe5NUWYMA5avVvt6QLit0i4hpoaadcrs=";
-+  vendorHash = "sha256-OsUsWd5AvNjAJzrC68Ed4+ZAnMY0JLB0d43eUI0Eivg=";
- 
-   proxyVendor = true;
- 
+Merged into master as 880c12e20e52be330be887d5749d7b5323b1d533.

@@ -1,31 +1,27 @@
-From: "tris203" <tris203@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
-Date: Wed, 08 Jan 2025 09:04:28 +0000
-Message-ID: <371923.rc1906842551@nixpkgs.nixlore.dev>
-In-Reply-To: <371923.patch.9c4e6fa05f00@nixpkgs.nixlore.dev>
-References: <371923@nixpkgs.nixlore.dev> <371923.patch.9c4e6fa05f00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/periodic-merges: use nix-backport app's token when merging
+Date: Wed, 08 Jan 2025 09:06:21 +0000
+Message-ID: <372041.rc1906845241@nixpkgs.nixlore.dev>
+In-Reply-To: <372041.rc1906771307@nixpkgs.nixlore.dev>
+References: <372041@nixpkgs.nixlore.dev> <372041.rc1906771307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371923#discussion_r1906842551
-X-GitHub-Login: tris203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372041#discussion_r1906845241
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rz/rzls/package.nix b/pkgs/by-name/rz/rzls/package.nix
-> @@ -0,0 +1,98 @@
+> diff --git a/.github/workflows/periodic-merge-haskell-updates.yml b/.github/workflows/periodic-merge-haskell-updates.yml
+> @@ -22,13 +22,19 @@ permissions:
 > [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/dotnet/vscode-csharp";
-> +    description = ''
-> +      Razor is a markup syntax for adding server-side logic to web pages. This package
-> +            contains a Razor language server.'';
+>      steps:
+> +      # Use a GitHub App to create the PR so that CI gets triggered
+> +      # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+> +      # Same app as in backport.yml
+> +      - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+> +        id: app-token
+> +        with:
+> +          app-id: ${{ vars.BACKPORT_APP_ID }}
 
-```suggestion
-      Language server for Razor markup syntax to add C# server-side logic to web pages'';
-```
-
-Would this be better?
+Yes. I am not worried about security here. I think the name should just reflect where it's being used and this key is after this change no longer limited to just backport actions.

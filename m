@@ -1,27 +1,15 @@
-From: "oystercafe" <oystercafe@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upcloud-cli: init at 3.14.0
-Date: Wed, 08 Jan 2025 18:12:10 +0000
-Message-ID: <368124.rc1907599485@nixpkgs.nixlore.dev>
-In-Reply-To: <368124.rc1907479584@nixpkgs.nixlore.dev>
-References: <368124@nixpkgs.nixlore.dev> <368124.rc1907479584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtklock-userinfo-module: Fix segfault on login
+Date: Wed, 08 Jan 2025 18:42:11 +0000
+Message-ID: <368322.c2578371422@nixpkgs.nixlore.dev>
+In-Reply-To: <368322@nixpkgs.nixlore.dev>
+References: <368322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#discussion_r1907599485
-X-GitHub-Login: oystercafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368322#issuecomment-2578371422
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upcloud-cli/package.nix b/pkgs/by-name/up/upcloud-cli/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  pname = "upcloud-cli";
-> +  version = "3.13.0";
-> +  tag = "refs/tags/v${version}";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "UpCloudLtd";
-> +    repo = "upcloud-cli";
-> +    rev = "5bd0752a71b00f436e4a1e5a1eb0d35c1dadff8d";
-
-okay done, thanks!
+Superseded by #368460, which bumped to package to a release that includes the fix.

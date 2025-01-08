@@ -1,27 +1,31 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow-editor: init at 0.2.1
-Date: Wed, 08 Jan 2025 12:49:47 +0000
-Message-ID: <367866.rc1907135082@nixpkgs.nixlore.dev>
-In-Reply-To: <367866.rc1905680135@nixpkgs.nixlore.dev>
-References: <367866@nixpkgs.nixlore.dev> <367866.rc1905680135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] More string fixes
+Date: Wed, 08 Jan 2025 13:18:50 +0000
+Message-ID: <367757.rc1907170793@nixpkgs.nixlore.dev>
+In-Reply-To: <367757.rc1900123624@nixpkgs.nixlore.dev>
+References: <367757@nixpkgs.nixlore.dev> <367757.rc1900123624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#discussion_r1907135082
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367757#discussion_r1907170793
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flow-editor/package.nix b/pkgs/by-name/fl/flow-editor/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "neurocyte";
-> +    repo = "flow";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-dXWqxV66BwtjOvmreq4+u5+xBI+1v1PAep8RQBK3rlA=";
-> +  };
-> +  postPatch = ''
-> +    ln -s ${callPackage ./build.zig.zon.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
+> diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+> @@ -105,27 +105,27 @@ in
+>          virtualHosts.${cfg.hostname} = {
+>            locations = {
+>              # /etc/nginx/includes/ds-docservice.conf
+> -            "~ ^(\/[\d]+\.[\d]+\.[\d]+[\.|-][\d]+)?\/(web-apps\/apps\/api\/documents\/api\.js)$".extraConfig =
+> +            "~ ^(\\/[\\d]+\\.[\\d]+\\.[\\d]+[\\.|-][\\d]+)?\\/(web-apps\\/apps\\/api\\/documents\\/api\\.js)$".extraConfig =
 
-I hadn't seen his comment, thanks @DimitarNestorov. I removed it manually, I'll add an update script a bit later.
+Apparently that's how it is in the source, see `$(nix-build '<nixpkgs>' -A onlyoffice-documentserver)/etc/nginx/includes/ds-docservice.conf`:
+```nginx
+#disable caching for api.js
+location ~ ^(\/[\d]+\.[\d]+\.[\d]+[\.|-][\d]+)?\/(web-apps\/apps\/api\/documents\/api\.js)$ {
+  expires -1;
+  # gzip_static on;
+  alias  /var/www/onlyoffice/documentserver/$2;
+}
+```

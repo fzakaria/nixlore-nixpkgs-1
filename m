@@ -1,24 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sollya: fix cross build
-Date: Wed, 08 Jan 2025 18:13:25 +0000
-Message-ID: <372167.rc1907600933@nixpkgs.nixlore.dev>
-In-Reply-To: <372167.rc1907598648@nixpkgs.nixlore.dev>
-References: <372167@nixpkgs.nixlore.dev> <372167.rc1907598648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixi: 0.38.0 -> 0.39.5
+Date: Wed, 08 Jan 2025 18:16:05 +0000
+Message-ID: <372173.rc1907603755@nixpkgs.nixlore.dev>
+In-Reply-To: <372173.rc1907446520@nixpkgs.nixlore.dev>
+References: <372173@nixpkgs.nixlore.dev> <372173.rc1907446520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372167#discussion_r1907600933
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372173#discussion_r1907603755
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sollya/package.nix b/pkgs/by-name/so/sollya/package.nix
-> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
->      fplll
->    ];
->  
-> +  configureFlags = [
-> +    "--with-xml2-config=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
-> +  ];
+> diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+> @@ -7,36 +7,28 @@
+> [...]
+> -    hash = "sha256-F15GDw6zolaa4IheKyJ9kdmdiLazUiDUhnUM8gH/hgk=";
+> +    # TODO: when update to 0.39.6, update change rev to `tag = "v${version}";`
+> +    # COMMIT: chore: make sure we only build one version of version-ranges
+> +    # https://github.com/prefix-dev/pixi/commit/82fc219be3f5d1499922e89a5c458b7c154a7b8e
+> +    # PARENT COMMIT: chore: version to 0.39.5 (#2840)
+> +    # https://github.com/prefix-dev/pixi/commit/b60c2c47c5cebd857f0813fa565b7ffe53563b91
+> +    rev = "82fc219be3f5d1499922e89a5c458b7c154a7b8e";
+> +    hash = "sha256-c84HiGPkZ0ItXmtmS973EyNseAkDGsm94cw1F51eJZs=";
 
-It does, but it will give you the wrong output. For example the native `xml2-config --libs`: `-L/nix/store/shg1vgcjxghqxhl0sifwgr0g2zg6bbv7-libxml2-2.13.4/lib`
+Thank you for your guidance. I have finished the fix.

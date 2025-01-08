@@ -1,39 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Wed, 08 Jan 2025 20:49:32 +0000
-Message-ID: <372184.rc1907850665@nixpkgs.nixlore.dev>
-In-Reply-To: <372184.rc1907831714@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev> <372184.rc1907831714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storj-uplink: 1.119.8 -> 1.119.15
+Date: Wed, 08 Jan 2025 20:52:48 +0000
+Message-ID: <372175.r2538273974@nixpkgs.nixlore.dev>
+In-Reply-To: <372175@nixpkgs.nixlore.dev>
+References: <372175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#discussion_r1907850665
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372175#pullrequestreview-2538273974
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-> @@ -2,46 +2,47 @@
-> [...]
->    postPatch = ''
->      patchShebangs scripts/update-readme-help.sh
->    '';
->  
-> -  nativeBuildInputs = [ autoPatchelfHook ];
-> +  buildInputs = [
-> +    (lib.getLib stdenv.cc.cc)
-> +    SDL2
+Approved.
 
-We can add them just for Linux if it works fine for Darwin:
-
-```nix
-buildInputs =
-  [
-    (lib.getLib stdenv.cc.cc)
-    SDL2
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    libuv
-    lz4
-  ];
-```
+Reviewed-by: felipeqq2 <felipeqq2@users.noreply.github.com>

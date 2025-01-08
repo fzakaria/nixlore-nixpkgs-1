@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmaxminddb: 1.11.0 -> 1.12.2
-Date: Wed, 08 Jan 2025 01:34:18 +0000
-Message-ID: <371991.patch.f53e20736f23@nixpkgs.nixlore.dev>
-In-Reply-To: <371991@nixpkgs.nixlore.dev>
-References: <371991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: add darwin version
+Date: Wed, 08 Jan 2025 01:39:40 +0000
+Message-ID: <371984.c2576538911@nixpkgs.nixlore.dev>
+In-Reply-To: <371984@nixpkgs.nixlore.dev>
+References: <371984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371991/commits/f53e20736f23e243c14a8ea6c0e3fa0a0b34ca1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371984#issuecomment-2576538911
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmaxminddb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libmaxminddb/package.nix b/pkgs/by-name/li/libmaxminddb/package.nix
-index 539fa33d2c54..ee2d191d7239 100644
---- a/pkgs/by-name/li/libmaxminddb/package.nix
-+++ b/pkgs/by-name/li/libmaxminddb/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmaxminddb";
--  version = "1.11.0";
-+  version = "1.12.2";
- 
-   src = fetchurl {
-     url = meta.homepage + "/releases/download/${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-su6nmpb+13rU1sOew0/tg9Rfy3WjHFiVaBPVjc8wsZ8=";
-+    sha256 = "sha256-G/v477o+1kYuBOIlkGrVzl/pWKo9YmoSNbKiJT1gB0M=";
-   };
- 
-   meta = with lib; {
+This does not fix the fundamental problem that the Ghostty app is a signed binary release and thus we can't apply any patches in case of a critical security vulnerability and has an auto-updater that can't be disabled. Until Ghostty can be fully built from source on nix-darwin I don't think that this has a place here.

@@ -1,22 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chntpw: patch to build with gcc14
-Date: Wed, 08 Jan 2025 18:28:40 +0000
-Message-ID: <370154.c2578347821@nixpkgs.nixlore.dev>
-In-Reply-To: <370154@nixpkgs.nixlore.dev>
-References: <370154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-install: suppress error of missing local index
+Date: Wed, 08 Jan 2025 21:51:03 +0000
+Message-ID: <370128.merged.1736373063@nixpkgs.nixlore.dev>
+In-Reply-To: <370128@nixpkgs.nixlore.dev>
+References: <370128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370154#issuecomment-2578347821
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370128
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-building '/nix/store/6l7c73vlbhzzlrs186gdpg35c9aaygq4-17_hexdump-pointer-type.patch.drv'...
-error: hash mismatch in fixed-output derivation '/nix/store/6l7c73vlbhzzlrs186gdpg35c9aaygq4-17_hexdump-pointer-type.patch.drv':
-        likely URL: https://git.launchpad.net/ubuntu/+source/chntpw/plain/debian/patches/17_hexdump-pointer-type.patch?id=aed501c87499f403293e7b9f505277567c2f3b52
-         specified: sha256-QHaTNYIyouPSGRjoNsLdfWM0YJCjnIS3+9Cq4MAZWss=
-            got:    sha256-ir9LFl8FJq141OwF5SbyVMtjQ1kTMH1NXlHl0XZq7m8=
-error: 1 dependencies of derivation '/nix/store/8wv28p3nvdl8nj8jqjjk4f59piva0j73-chntpw-140201.drv' failed to build
-```
+Merged into master as a0b2ae3e0f05192e2e25f90856e690e6185d105f.

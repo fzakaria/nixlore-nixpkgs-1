@@ -1,30 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tandoor-recipes: add changelog to meta
-Date: Wed, 08 Jan 2025 06:21:42 +0000
-Message-ID: <372040.patch.49fd995d973e@nixpkgs.nixlore.dev>
-In-Reply-To: <372040@nixpkgs.nixlore.dev>
-References: <372040@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_paho-mqtt-c:_1.3.13_->_1.3.14,_paho-mqtt-cpp:_1?= =?utf-8?q?.4.1_=E2=86=92_1.5.1?=
+Date: Wed, 08 Jan 2025 06:27:08 +0000
+Message-ID: <371999.c2576847379@nixpkgs.nixlore.dev>
+In-Reply-To: <371999@nixpkgs.nixlore.dev>
+References: <371999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372040/commits/49fd995d973e48be07df913575e846efc8a1d81b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371999#issuecomment-2576847379
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tandoor-recipes/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/tandoor-recipes/common.nix b/pkgs/applications/misc/tandoor-recipes/common.nix
-index e1a96acb3dd3..4c9f11357220 100644
---- a/pkgs/applications/misc/tandoor-recipes/common.nix
-+++ b/pkgs/applications/misc/tandoor-recipes/common.nix
-@@ -13,6 +13,7 @@ rec {
- 
-   meta = with lib; {
-     homepage = "https://tandoor.dev/";
-+    changelog = "https://github.com/TandoorRecipes/recipes/releases/tag/${version}";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ jvanbruegge ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371999`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- paho-mqtt-cpp
+
+  :white_check_mark: 1 package built:
+
+- paho-mqtt-c

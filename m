@@ -1,94 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-engineio: 4.10.1 -> 4.11.1
-Date: Wed, 08 Jan 2025 09:28:27 +0000
-Message-ID: <368215.c2577196451@nixpkgs.nixlore.dev>
-In-Reply-To: <368215@nixpkgs.nixlore.dev>
-References: <368215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.devialet: 1.4.5 -> 1.5.0
+Date: Wed, 08 Jan 2025 09:36:19 +0000
+Message-ID: <368192.closed.1736328979@nixpkgs.nixlore.dev>
+In-Reply-To: <368192@nixpkgs.nixlore.dev>
+References: <368192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368215#issuecomment-2577196451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368192
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368215`
-
----
-### `x86_64-linux`
-
-  :x: 10 packages failed to build:
-
-- python312Packages.nicegui
-- python312Packages.nicegui-highcharts
-- python312Packages.nicegui-highcharts.dist
-- python312Packages.nicegui.dist
-- python313Packages.nicegui
-- python313Packages.nicegui-highcharts
-- python313Packages.nicegui-highcharts.dist
-- python313Packages.nicegui.dist
-- python313Packages.reflex
-- python313Packages.reflex.dist
-
-  :white_check_mark: 56 packages built:
-
-- appdaemon
-- appdaemon.dist
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gdbgui
-- gdbgui.dist
-- home-assistant-component-tests.ambient_network
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.august
-- home-assistant-component-tests.yale
-- onionshare
-- onionshare-gui
-- onionshare-gui.dist
-- onionshare.dist
-- open-webui
-- open-webui.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- powerhub
-- powerhub.dist
-- python312Packages.aioambient
-- python312Packages.aioambient.dist
-- python312Packages.flask-socketio
-- python312Packages.flask-socketio.dist
-- python312Packages.python-engineio
-- python312Packages.python-engineio.dist
-- python312Packages.python-socketio
-- python312Packages.python-socketio.dist
-- python312Packages.reflex
-- python312Packages.reflex.dist
-- python312Packages.tago
-- python312Packages.tago.dist
-- python312Packages.tagoio-sdk
-- python312Packages.tagoio-sdk.dist
-- python312Packages.uptime-kuma-api
-- python312Packages.uptime-kuma-api.dist
-- python312Packages.yalexs
-- python312Packages.yalexs.dist
-- python313Packages.aioambient
-- python313Packages.aioambient.dist
-- python313Packages.flask-socketio
-- python313Packages.flask-socketio.dist
-- python313Packages.python-engineio
-- python313Packages.python-engineio.dist
-- python313Packages.python-socketio
-- python313Packages.python-socketio.dist
-- python313Packages.tago
-- python313Packages.tago.dist
-- python313Packages.tagoio-sdk
-- python313Packages.tagoio-sdk.dist
-- python313Packages.uptime-kuma-api
-- python313Packages.uptime-kuma-api.dist
-- python313Packages.yalexs
-- python313Packages.yalexs.dist
+Closed without merging.

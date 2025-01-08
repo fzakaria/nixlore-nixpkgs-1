@@ -1,31 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
-Date: Wed, 08 Jan 2025 22:29:08 +0000
-Message-ID: <370858.rc1907935571@nixpkgs.nixlore.dev>
-In-Reply-To: <370858.patch.c89f023b8dcb@nixpkgs.nixlore.dev>
-References: <370858@nixpkgs.nixlore.dev> <370858.patch.c89f023b8dcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zipline: init module
+Date: Wed, 08 Jan 2025 22:29:18 +0000
+Message-ID: <370878.c2578800297@nixpkgs.nixlore.dev>
+In-Reply-To: <370878@nixpkgs.nixlore.dev>
+References: <370878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858#discussion_r1907935571
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370878#issuecomment-2578800297
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastjet/default.nix b/pkgs/development/python-modules/fastjet/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  ];
-> +
-> +  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  meta = with lib; {
-> +    description = "Jet-finding in the Scikit-HEP ecosystem";
-> +    homepage = "https://github.com/scikit-hep/fastjet";
-> +    license = licenses.bsd3;
+## `nixpkgs-review` result
 
-```suggestion
-    homepage = "https://github.com/scikit-hep/fastjet";
-    changelog = "https://github.com/scikit-hep/fastjet/releases/tag/v${version}";
-    license = licenses.bsd3;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370878`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- zipline
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- zipline

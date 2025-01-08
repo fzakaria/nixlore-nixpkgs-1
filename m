@@ -1,62 +1,47 @@
-From: "bobrippling" <bobrippling@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant: Support for Python 3.12.8 is being removed
-Date: Wed, 08 Jan 2025 18:05:26 +0000
-Message-ID: <372194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.167.2 -> 0.168.2
+Date: Wed, 08 Jan 2025 18:08:59 +0000
+Message-ID: <372195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372194
-X-GitHub-Login: bobrippling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372195
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+https://github.com/zed-industries/zed/releases/tag/v0.168.2
 
-When started, home assistant produces a notification with these contents:
+## Things done
 
-> Support for Python 3.12.8 is being removed
-> :warning: This stops working in version 2025.2. Please address before upgrading.
-> Support for running Home Assistant in the current used Python version 3.12.8 is deprecated and will be removed in Home Assistant 2025.2. Please upgrade Python to 3.13 to prevent your Home Assistant instance from breaking.
-
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Install HA
-2. Run and view warning in HA's web interface's settings
-
-## Expected behavior
-
-No python deprecation warning shown
-
-## Screenshots
-
-![image](https://github.com/user-attachments/assets/a458952e-1b69-4bd9-9958-d727896cff49)
-
-## Metadata
-
-`nix-shell -p nix-info --run "nix-info -m"`:
-
-```
- - system: `"aarch64-linux"`
- - host os: `Linux 6.6.69, NixOS, 25.05 (Warbler), 25.05beta733374.8f3e1f807051`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-## Additional comments
-
-I don't understand nix well enough to know if this is the root of it:
-
-https://github.com/NixOS/nixpkgs/blob/76ee9e9d24c302671dbe743f3cc58248b29aa583/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix#L24
-
-## Notify maintainers
-
-@fabaff @Mic92
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/372194
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372195
+base-commit: b7051feb3035b858ad96ed6caa1226ff527518f4

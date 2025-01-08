@@ -1,41 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/9]_libshumate:_1.3.0_=E2=86=92_1.3.1?=
-Date: Wed, 08 Jan 2025 09:36:51 +0000
-Message-ID: <372080.patch.784a71bab5f8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_8/9]_meld:_3.22.2_=E2=86=92_3.22.3?=
+Date: Wed, 08 Jan 2025 09:36:52 +0000
+Message-ID: <372080.patch.ef6d8cb6bd76@nixpkgs.nixlore.dev>
 In-Reply-To: <372080@nixpkgs.nixlore.dev>
 References: <372080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372080/commits/784a71bab5f85cb7d66693f26879c3f38991e1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372080/commits/ef6d8cb6bd764c285226b6cb730c80881423baeb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.3.0...1.3.1
+https://gitlab.gnome.org/GNOME/meld/-/compare/3.22.2...3.22.3
 ---
- pkgs/by-name/li/libshumate/package.nix | 4 ++--
+ pkgs/by-name/me/meld/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libshumate/package.nix b/pkgs/by-name/li/libshumate/package.nix
-index b0e25af9cffd..0c4e1f3af4d4 100644
---- a/pkgs/by-name/li/libshumate/package.nix
-+++ b/pkgs/by-name/li/libshumate/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/me/meld/package.nix b/pkgs/by-name/me/meld/package.nix
+index 9312917f008c..47889a88c2dc 100644
+--- a/pkgs/by-name/me/meld/package.nix
++++ b/pkgs/by-name/me/meld/package.nix
+@@ -22,13 +22,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libshumate";
--  version = "1.3.0";
-+  version = "1.3.1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meld";
+-  version = "3.22.2";
++  version = "3.22.3";
  
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libshumate/${lib.versions.majorMinor finalAttrs.version}/libshumate-${finalAttrs.version}.tar.xz";
--    hash = "sha256-giem6Cgc3hIjKJT++Ddg1E+maznvAzxh7ZNKhsbcddQ=";
-+    hash = "sha256-bv6TUtkXRIItQerUcUoqtLN4SBqGoiBLe+xAgt/8G4s=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-RqCnE/vNGxU7N3oeB1fIziVcmCJGdljqz72JsekjFu8=";
++    sha256 = "sha256-N/fynrH/D+xNiwiNVIPFVt4QifbQGP5tSBmTyvJJnYQ=";
    };
  
-   depsBuildBuild = [
+   nativeBuildInputs = [

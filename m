@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Wed, 08 Jan 2025 18:22:39 +0000
-Message-ID: <372184.c2578337815@nixpkgs.nixlore.dev>
-In-Reply-To: <372184@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.4.0 -> 2.5.0
+Date: Wed, 08 Jan 2025 18:22:50 +0000
+Message-ID: <372142.merged.1736360570@nixpkgs.nixlore.dev>
+In-Reply-To: <372142@nixpkgs.nixlore.dev>
+References: <372142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#issuecomment-2578337815
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372142
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please format this with [nixfmt-rfc-style](https://search.nixos.org/packages?channel=unstable&show=nixfmt-rfc-style&from=0&size=50&sort=relevance&type=packages&query=nixfmt).
+Merged into master as c184f860ec6075e584fbcd15ba88e7d58f700086.

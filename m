@@ -1,26 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsend-rs: init at 1.4.9
-Date: Wed, 08 Jan 2025 18:52:15 +0000
-Message-ID: <372189.c2578388403@nixpkgs.nixlore.dev>
-In-Reply-To: <372189@nixpkgs.nixlore.dev>
-References: <372189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Don't stop systemd-{networkd,resolved,udevd} on config switch
+Date: Wed, 08 Jan 2025 18:55:39 +0000
+Message-ID: <372196.merged.1736362539@nixpkgs.nixlore.dev>
+In-Reply-To: <372196@nixpkgs.nixlore.dev>
+References: <372196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372189#issuecomment-2578388403
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372196
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372189`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- windsend-rs
+Merged into master as 84d88b44c721b43e644df6687a8ae8919b168c48.

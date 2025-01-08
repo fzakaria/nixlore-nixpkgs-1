@@ -1,16 +1,17 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.10.2 -> 4.10.3
-Date: Wed, 08 Jan 2025 13:36:58 +0000
-Message-ID: <371819.c2577691641@nixpkgs.nixlore.dev>
-In-Reply-To: <371819@nixpkgs.nixlore.dev>
-References: <371819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanillatd: cleaning
+Date: Wed, 08 Jan 2025 13:45:03 +0000
+Message-ID: <372053.r2537185233@nixpkgs.nixlore.dev>
+In-Reply-To: <372053@nixpkgs.nixlore.dev>
+References: <372053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371819#issuecomment-2577691641
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372053#pullrequestreview-2537185233
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NotAShelf It seems to work without any problems.
-I just bumped the electron version :)
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

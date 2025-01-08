@@ -1,15 +1,46 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1297 -> 3.0.1298
-Date: Wed, 08 Jan 2025 09:22:15 +0000
-Message-ID: <372058.merged.1736328135@nixpkgs.nixlore.dev>
-In-Reply-To: <372058@nixpkgs.nixlore.dev>
-References: <372058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.environs: 11.2.1 -> 14.0.0
+Date: Wed, 08 Jan 2025 09:22:30 +0000
+Message-ID: <372063.c2577184679@nixpkgs.nixlore.dev>
+In-Reply-To: <372063@nixpkgs.nixlore.dev>
+References: <372063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372063#issuecomment-2577184679
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9b60aca550e7d10933930f4efe721d48f8d6eae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372063`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :white_check_mark: 16 packages built:
+
+- ansible-doctor
+- ansible-doctor.dist
+- open-webui
+- open-webui.dist
+- python312Packages.deezer-python
+- python312Packages.deezer-python.dist
+- python312Packages.environs
+- python312Packages.environs.dist
+- python312Packages.pymilvus
+- python312Packages.pymilvus.dist
+- python313Packages.deezer-python
+- python313Packages.deezer-python.dist
+- python313Packages.environs
+- python313Packages.environs.dist
+- python313Packages.pymilvus
+- python313Packages.pymilvus.dist

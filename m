@@ -1,27 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanillatd: cleaning
-Date: Wed, 08 Jan 2025 11:44:39 +0000
-Message-ID: <372053.rc1907056530@nixpkgs.nixlore.dev>
-In-Reply-To: <372053.rc1906692853@nixpkgs.nixlore.dev>
-References: <372053@nixpkgs.nixlore.dev> <372053.rc1906692853@nixpkgs.nixlore.dev>
+Subject: Re: KDE partition manager refuses to touch bcachefs and exfat partitions
+Date: Wed, 08 Jan 2025 11:45:07 +0000
+Message-ID: <371936.c2577473563@nixpkgs.nixlore.dev>
+In-Reply-To: <371936@nixpkgs.nixlore.dev>
+References: <371936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372053#discussion_r1907056530
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371936#issuecomment-2577473563
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
-> @@ -112,6 +120,51 @@ stdenv.mkDerivation (finalAttrs: {
->      })
->    ];
->  
-> +  passthru =
-> +    let
-> +      packages = callPackage ./passthru-packages.nix { inherit appName; };
-
-I add `.packages` to `passthru` because I want this be allowd
-```nix
-vanillara.withPackages ([ vanillara.packages.demo, otherExtensionCreatedByUser ])"
-```
+They need to be added here: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/kde/gear/kpmcore/default.nix#L27-L52

@@ -1,37 +1,28 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc865Binary: fix eval of some pkgs using fake llvm
-Date: Wed, 08 Jan 2025 21:22:50 +0000
-Message-ID: <372225.patch.0dd8d629c373@nixpkgs.nixlore.dev>
-In-Reply-To: <372225@nixpkgs.nixlore.dev>
-References: <372225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] lesspipe: 2.11 -> 2.14
+Date: Wed, 08 Jan 2025 21:22:54 +0000
+Message-ID: <372222.c2578695140@nixpkgs.nixlore.dev>
+In-Reply-To: <372222@nixpkgs.nixlore.dev>
+References: <372222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372225/commits/0dd8d629c3738d444e5eab38f950a5c890104baa
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372222#issuecomment-2578695140
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-ghc-8.6.x.nix           | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+This needs merging so that #371214, with a security fix, can be backported too. (I could also do the cherrypicks in a single PR by hand, but that's more annoying than clicking around on GitHub...)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 8d0f1fabb151..a0c2b9e1583d 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -8,8 +8,12 @@ in
- 
- self: super: {
- 
--  # Should be llvmPackages_6 which has been removed from nixpkgs
--  llvmPackages = null;
-+  # Should be llvmPackages_6 which has been removed from nixpkgs,
-+  # create attribute set to prevent eval errors.
-+  llvmPackages = {
-+    llvm = null;
-+    clang = null;
-+  };
- 
-   # Disable GHC 8.6.x core libraries.
-   array = null;
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372222`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lesspipe

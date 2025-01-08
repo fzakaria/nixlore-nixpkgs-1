@@ -1,19 +1,38 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqbit: expose the webui as passthru
-Date: Wed, 08 Jan 2025 04:57:37 +0000
-Message-ID: <371246.r2536002116@nixpkgs.nixlore.dev>
-In-Reply-To: <371246@nixpkgs.nixlore.dev>
-References: <371246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mrpeach: fix GCC 14 build
+Date: Wed, 08 Jan 2025 05:44:46 +0000
+Message-ID: <371495.c2576801223@nixpkgs.nixlore.dev>
+In-Reply-To: <371495@nixpkgs.nixlore.dev>
+References: <371495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371246#pullrequestreview-2536002116
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371495#issuecomment-2576801223
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I think this is probably a good idea, but committers, please don't merge this before co-maintainer toasteruwu agrees as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+Command: `nixpkgs-review pr 371495`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- cyclone
+
+  :white_check_mark: 9 packages built:
+
+- gem
+- helmholtz
+- magnetophonDSP.VoiceOfFaust
+- maxlib
+- mrpeach
+- puredata
+- puremapping
+- timbreid
+- zexy

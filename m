@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pilipalax: 1.0.22-beta.12+174 -> 1.1.0-beta.5
-Date: Wed, 08 Jan 2025 03:04:33 +0000
-Message-ID: <367631.c2576616004@nixpkgs.nixlore.dev>
-In-Reply-To: <367631@nixpkgs.nixlore.dev>
-References: <367631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2rayn: 7.4.1 -> 7.6.2
+Date: Wed, 08 Jan 2025 03:04:34 +0000
+Message-ID: <367858.c2576616024@nixpkgs.nixlore.dev>
+In-Reply-To: <367858@nixpkgs.nixlore.dev>
+References: <367858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367631#issuecomment-2576616004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367858#issuecomment-2576616024
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,26 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.23.0 -> 0.27.1
-Date: Wed, 08 Jan 2025 06:55:58 +0000
-Message-ID: <371886.c2576881005@nixpkgs.nixlore.dev>
-In-Reply-To: <371886@nixpkgs.nixlore.dev>
-References: <371886@nixpkgs.nixlore.dev>
+Subject: Re: `programs.sway.enable` and `programs.niri.enable` conflict
+Date: Wed, 08 Jan 2025 06:57:36 +0000
+Message-ID: <372034.c2576882973@nixpkgs.nixlore.dev>
+In-Reply-To: <372034@nixpkgs.nixlore.dev>
+References: <372034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371886#issuecomment-2576881005
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372034#issuecomment-2576882973
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+You can use:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+xdg.portal.wlr.enable = lib.mkForce true;
+```
 
-Command: `nixpkgs-review pr 371886`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-dist
+as a workaround.

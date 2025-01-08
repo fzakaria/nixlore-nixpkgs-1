@@ -1,42 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pytest-codspeed: 3.1.0 -> 3.1.1
-Date: Wed, 08 Jan 2025 08:35:25 +0000
-Message-ID: <372064.patch.4aad3f0cee4f@nixpkgs.nixlore.dev>
-In-Reply-To: <372064@nixpkgs.nixlore.dev>
-References: <372064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.deprecated: 1.2.14 -> 1.2.15, python313Packages.pyvicare: 2.39.1 -> 2.40.0
+Date: Wed, 08 Jan 2025 08:35:49 +0000
+Message-ID: <372065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372064/commits/4aad3f0cee4f5d57a274cd34c0e95375716d0019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372065
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CodSpeedHQ/pytest-codspeed/compare/refs/tags/v3.1.0...v3.1.1
+## Things done
 
-Changelog: https://github.com/CodSpeedHQ/pytest-codspeed/releases/tag/v3.1.1
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pytest-codspeed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-codspeed/default.nix b/pkgs/development/python-modules/pytest-codspeed/default.nix
-index fa51231c2f37..2c16d9998837 100644
---- a/pkgs/development/python-modules/pytest-codspeed/default.nix
-+++ b/pkgs/development/python-modules/pytest-codspeed/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-codspeed";
--  version = "3.1.0";
-+  version = "3.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CodSpeedHQ";
-     repo = "pytest-codspeed";
-     tag = "v${version}";
--    hash = "sha256-A8H8gx+g2Fcf+aapahnAiVBt5vUzPc1SW4scOmSjI0g=";
-+    hash = "sha256-JmOKIuSL2xRubMeBlA6Wx+3Oer8jVubA+9UYhaRcYWs=";
-   };
- 
-   build-system = [ hatchling ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372065
+base-commit: 4cdd05ec050cb66ac5cf792bfb6f958b6a822e22

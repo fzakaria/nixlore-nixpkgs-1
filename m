@@ -1,56 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.vbuild: disable failing tests on Python 3.13
-Date: Wed, 08 Jan 2025 16:16:55 +0000
-Message-ID: <372177.patch.da0c36db08ee@nixpkgs.nixlore.dev>
-In-Reply-To: <372177@nixpkgs.nixlore.dev>
-References: <372177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixi: 0.38.0 -> 0.39.5
+Date: Wed, 08 Jan 2025 16:17:40 +0000
+Message-ID: <372173.rc1907446520@nixpkgs.nixlore.dev>
+In-Reply-To: <372173.patch.3bd3235995df@nixpkgs.nixlore.dev>
+References: <372173@nixpkgs.nixlore.dev> <372173.patch.3bd3235995df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372177/commits/da0c36db08eebe43b69f8303deca8f3d544f2c60
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372173#discussion_r1907446520
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vbuild/default.nix         | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+> @@ -7,36 +7,28 @@
+> [...]
+> -    hash = "sha256-F15GDw6zolaa4IheKyJ9kdmdiLazUiDUhnUM8gH/hgk=";
+> +    # TODO: when update to 0.39.6, update change rev to `tag = "v${version}";`
+> +    # COMMIT: chore: make sure we only build one version of version-ranges
+> +    # https://github.com/prefix-dev/pixi/commit/82fc219be3f5d1499922e89a5c458b7c154a7b8e
+> +    # PARENT COMMIT: chore: version to 0.39.5 (#2840)
+> +    # https://github.com/prefix-dev/pixi/commit/b60c2c47c5cebd857f0813fa565b7ffe53563b91
+> +    rev = "82fc219be3f5d1499922e89a5c458b7c154a7b8e";
+> +    hash = "sha256-c84HiGPkZ0ItXmtmS973EyNseAkDGsm94cw1F51eJZs=";
 
-diff --git a/pkgs/development/python-modules/vbuild/default.nix b/pkgs/development/python-modules/vbuild/default.nix
-index 12358ac9c3d6..4ed92013e018 100644
---- a/pkgs/development/python-modules/vbuild/default.nix
-+++ b/pkgs/development/python-modules/vbuild/default.nix
-@@ -5,6 +5,7 @@
-   poetry-core,
-   pscript,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
- }:
- 
-@@ -38,10 +39,21 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "vbuild" ];
- 
--  disabledTests = [
--    # Tests require network access
--    "test_min"
--    "test_pycomp_onlineClosurable"
-+  disabledTests =
-+    [
-+      # Tests require network access
-+      "test_min"
-+      "test_pycomp_onlineClosurable"
-+    ]
-+    ++ lib.optionals (pythonAtLeast "3.13") [
-+      "test_ok"
-+    ];
-+
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.13") [
-+    # https://github.com/manatlan/vbuild/issues/13
-+    "tests/test_py2js.py"
-+    "tests/test_PyStdLibIncludeOrNot.py"
-+    "test_py_comp.py"
-   ];
- 
-   meta = {
+Why not using the [0.39.5 tag](https://github.com/prefix-dev/pixi/releases/tag/v0.39.5) ?
+Is this a fresher commit ?
+If so, you need to change the `version` to `0.39.5-unstable-2025-mm-yy`.

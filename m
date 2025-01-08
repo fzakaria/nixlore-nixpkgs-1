@@ -1,26 +1,17 @@
-From: "versality" <versality@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keylight-cli: init at 1.0.0
-Date: Wed, 08 Jan 2025 10:17:26 +0000
-Message-ID: <371935.c2577305877@nixpkgs.nixlore.dev>
-In-Reply-To: <371935@nixpkgs.nixlore.dev>
-References: <371935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] airwin2rack: init at 2.13.0
+Date: Wed, 08 Jan 2025 10:32:11 +0000
+Message-ID: <371759.c2577335482@nixpkgs.nixlore.dev>
+In-Reply-To: <371759@nixpkgs.nixlore.dev>
+References: <371759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371935#issuecomment-2577305877
-X-GitHub-Login: versality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371759#issuecomment-2577335482
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Btw: do you mind reviewing my other PRs? (I'm planning to package many more FOSS audio plugins) I currently have an open > PR for airwindows (the vst version) and socalabs-sid.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keylight-cli
+I can't promise anything, but you are more than welcome to ping me if you want a new audio pkg tested.

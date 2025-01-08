@@ -1,15 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xournalpp - pdf annotation tool can't export pdf (cairo error)
-Date: Wed, 08 Jan 2025 10:47:33 +0000
-Message-ID: <365575.c2577365784@nixpkgs.nixlore.dev>
-In-Reply-To: <365575@nixpkgs.nixlore.dev>
-References: <365575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
+Date: Wed, 08 Jan 2025 17:56:41 +0000
+Message-ID: <365690.rc1907582388@nixpkgs.nixlore.dev>
+In-Reply-To: <365690.patch.9a02ca1c76e6@nixpkgs.nixlore.dev>
+References: <365690@nixpkgs.nixlore.dev> <365690.patch.9a02ca1c76e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365575#issuecomment-2577365784
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1907582388
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a temporary workaround, you can use the xournalpp from 24.05. I can confirm it can export a PDF that the latest version can't: `nix shell -f channel:nixos-24.05 xournalpp`.
+> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  versionCheckProgram = "${placeholder "out"}/bin/${mainProgram}";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "A tool to simulate Amazon EC2 instance metadata";
+
+```suggestion
+    description = "Tool to simulate Amazon EC2 instance metadata";
+```

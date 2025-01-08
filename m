@@ -1,27 +1,43 @@
-From: "jonhoo" <jonhoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_cargo-hakari:_0.9.33_=E2=86=92_0.9.35?=
-Date: Wed, 08 Jan 2025 07:50:32 +0000
-Message-ID: <371399.rc1906639665@nixpkgs.nixlore.dev>
-In-Reply-To: <371399.rc1905554584@nixpkgs.nixlore.dev>
-References: <371399@nixpkgs.nixlore.dev> <371399.rc1905554584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.nia{aml,arm,class,net,py}: fix Numpy 2 upgrade
+Date: Wed, 08 Jan 2025 08:15:52 +0000
+Message-ID: <371234.c2577017894@nixpkgs.nixlore.dev>
+In-Reply-To: <371234@nixpkgs.nixlore.dev>
+References: <371234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371399#discussion_r1906639665
-X-GitHub-Login: jonhoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371234#issuecomment-2577017894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-hakari/package.nix b/pkgs/by-name/ca/cargo-hakari/package.nix
-> @@ -6,16 +6,16 @@
-> [...]
-> +  version = "0.9.35";
->  
->    src = fetchFromGitHub {
->      owner = "guppy-rs";
->      repo = "guppy";
->      rev = "cargo-hakari-${version}";
-> -    sha256 = "sha256-oJZiGXsOl00Bim/olYYSqt/p3j6dTw25IURcwdXYrAo=";
-> +    sha256 = "sha256-xMgNk82U32AtMeZJ8v2M0faHLAPkXrdIJHwOJcqE9m8=";
+## `nixpkgs-review` result
 
-@Rishik-Y would you mind adding this suggestion so we can get the change in?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371234`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.niaaml
+- python312Packages.niaaml.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.niaclass
+- python312Packages.niaclass.dist
+- python312Packages.nianet
+- python312Packages.nianet.dist
+- python312Packages.niapy
+- python312Packages.niapy.dist
+- python313Packages.niaaml
+- python313Packages.niaaml.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.niaclass
+- python313Packages.niaclass.dist
+- python313Packages.niapy
+- python313Packages.niapy.dist

@@ -1,47 +1,62 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxterminal: unbreak with patch adapted from upstream
-Date: Wed, 08 Jan 2025 00:33:26 +0000
-Message-ID: <371963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxterminal: unbreak with patch adapted from upstream
+Date: Wed, 08 Jan 2025 00:33:27 +0000
+Message-ID: <371963.patch.2c5332067c06@nixpkgs.nixlore.dev>
+In-Reply-To: <371963@nixpkgs.nixlore.dev>
+References: <371963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371963/commits/2c5332067c06fee7653f9c4cdf9d789b9f05a306
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/371831 by adapting https://github.com/lxde/lxterminal/pull/122 to v0.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lx/lxterminal/fix-gcc14-pr122.patch       | 24 +++++++++++++++++++
+ pkgs/by-name/lx/lxterminal/package.nix        |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/lx/lxterminal/fix-gcc14-pr122.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371963
-base-commit: c45cf01ad93e0ba6676ed44501ed3d755d30298b
+diff --git a/pkgs/by-name/lx/lxterminal/fix-gcc14-pr122.patch b/pkgs/by-name/lx/lxterminal/fix-gcc14-pr122.patch
+new file mode 100644
+index 000000000000..57c58ac9255f
+--- /dev/null
++++ b/pkgs/by-name/lx/lxterminal/fix-gcc14-pr122.patch
+@@ -0,0 +1,24 @@
++diff --git a/src/lxterminal.c b/src/lxterminal.c
++index 015f5e4..32e3b68 100644
++--- a/src/lxterminal.c
+++++ b/src/lxterminal.c
++@@ -1210,6 +1210,8 @@ static Term * terminal_new(LXTerminal * terminal, const gchar * label, const gch
++     vte_terminal_match_set_cursor_type(VTE_TERMINAL(term->vte), ret, GDK_HAND2);
++     ret = vte_terminal_match_add_regex(VTE_TERMINAL(term->vte), dingus2, 0);
++     vte_terminal_match_set_cursor_type(VTE_TERMINAL(term->vte), ret, GDK_HAND2);
+++    vte_regex_unref(dingus1);
+++    vte_regex_unref(dingus2);
++ #else
++     GRegex * dingus1 = g_regex_new(DINGUS1, G_REGEX_OPTIMIZE, 0, NULL);
++     GRegex * dingus2 = g_regex_new(DINGUS2, G_REGEX_OPTIMIZE, 0, NULL);
++@@ -1217,9 +1219,9 @@ static Term * terminal_new(LXTerminal * terminal, const gchar * label, const gch
++     vte_terminal_match_set_cursor_type(VTE_TERMINAL(term->vte), ret, GDK_HAND2);
++     ret = vte_terminal_match_add_gregex(VTE_TERMINAL(term->vte), dingus2, 0);
++     vte_terminal_match_set_cursor_type(VTE_TERMINAL(term->vte), ret, GDK_HAND2);
++-#endif
++     g_regex_unref(dingus1);
++     g_regex_unref(dingus2);
+++#endif
++ 
++     /* Create a horizontal box inside an event box as the toplevel for the tab label. */
++     term->tab = gtk_event_box_new();
+diff --git a/pkgs/by-name/lx/lxterminal/package.nix b/pkgs/by-name/lx/lxterminal/package.nix
+index 3643e58d1447..956d3e3b121a 100644
+--- a/pkgs/by-name/lx/lxterminal/package.nix
++++ b/pkgs/by-name/lx/lxterminal/package.nix
+@@ -54,6 +54,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   patches = [
++    ./fix-gcc14-pr122.patch # manual port of https://github.com/lxde/lxterminal/pull/122
+     ./respect-xml-catalog-files-var.patch
+   ];
+ 

@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: support lockfile v4 escaping
-Date: Wed, 08 Jan 2025 15:19:47 +0000
-Message-ID: <371795.c2577936584@nixpkgs.nixlore.dev>
-In-Reply-To: <371795@nixpkgs.nixlore.dev>
-References: <371795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
+Date: Wed, 08 Jan 2025 15:21:10 +0000
+Message-ID: <371923.rc1907363226@nixpkgs.nixlore.dev>
+In-Reply-To: <371923.rc1906842551@nixpkgs.nixlore.dev>
+References: <371923@nixpkgs.nixlore.dev> <371923.rc1906842551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795#issuecomment-2577936584
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371923#discussion_r1907363226
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did this fix anything urgent or unbreak failing builds on `-next`? In general we don’t merge large rebuilds for things other than fixes for `staging-next` problems into the branch without coordination in the Matrix room unless it’s early enough in the cycle that it’s not throwing away any builds; see [the contributor documentation](https://github.com/NixOS/nixpkgs/blob/3b1c80939d45a98eaf88a7731ad4f6bf558b6521/CONTRIBUTING.md#staging).
+> diff --git a/pkgs/by-name/rz/rzls/package.nix b/pkgs/by-name/rz/rzls/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/dotnet/vscode-csharp";
+> +    description = ''
+> +      Razor is a markup syntax for adding server-side logic to web pages. This package
+> +            contains a Razor language server.'';
 
-(~6k rebuilds at this stage in the cycle is probably small enough that this isn’t a big problem, to be clear; I just want to check you’re aware of the general procedures here to ward off any future mass‐rebuild problems.)
+updated

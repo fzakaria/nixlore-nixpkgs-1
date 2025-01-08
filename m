@@ -1,15 +1,15 @@
-From: "4ever2" <4ever2@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.ssprove:_0.2.2_=E2=86=92_0.2.3?=
-Date: Wed, 08 Jan 2025 13:40:45 +0000
-Message-ID: <371452.closed.1736343645@nixpkgs.nixlore.dev>
-In-Reply-To: <371452@nixpkgs.nixlore.dev>
-References: <371452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2026-01-02
+Date: Wed, 08 Jan 2025 13:56:44 +0000
+Message-ID: <371380.merged.1736344604@nixpkgs.nixlore.dev>
+In-Reply-To: <371380@nixpkgs.nixlore.dev>
+References: <371380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371452
-X-GitHub-Login: 4ever2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371380
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-24.11 as 4dbf4eca6ae8b69d71dcb43295c57bbb2542bb7c.

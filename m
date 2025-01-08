@@ -1,30 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_paho-mqtt-c:_1.3.13_->_1.3.14,_paho-mqtt-cpp:_1?= =?utf-8?q?.4.1_=E2=86=92_1.5.1?=
-Date: Wed, 08 Jan 2025 06:27:08 +0000
-Message-ID: <371999.c2576847379@nixpkgs.nixlore.dev>
-In-Reply-To: <371999@nixpkgs.nixlore.dev>
-References: <371999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/periodic-merges: use nix-backport app's token when merging
+Date: Wed, 08 Jan 2025 06:27:59 +0000
+Message-ID: <372041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371999#issuecomment-2576847379
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372041
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This will allow GitHub to run actions on those commits, specifically Eval action. Currently as these merges are commited by `github-actions`, Eval doesn't run on the commits. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+ie, https://github.com/NixOS/nixpkgs/actions/runs/12646467735/job/35237397411?pr=371701 Processing failed due to https://github.com/NixOS/nixpkgs/commit/fa2d66f36366a6f04bdd3beec4936001f9a623ad commit was done by github-actions.
 
-Command: `nixpkgs-review pr 371999`
+With this every periodic merge will be authored and commited by the nix-backports bot. We can reuse the bot here as it has the perms (https://github.com/NixOS/org/issues/38) required here.
 
 ---
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- paho-mqtt-cpp
-
-  :white_check_mark: 1 package built:
-
-- paho-mqtt-c
+GitHub: https://github.com/NixOS/nixpkgs/pull/372041
+base-commit: ca8c65a44c03560b706dc2938f1978e2859f3abb

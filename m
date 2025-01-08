@@ -1,32 +1,19 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyml,polyml{56,57}: fix build
-Date: Wed, 08 Jan 2025 19:06:14 +0000
-Message-ID: <372200.c2578421594@nixpkgs.nixlore.dev>
-In-Reply-To: <372200@nixpkgs.nixlore.dev>
-References: <372200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphone: symlink sounds
+Date: Wed, 08 Jan 2025 19:09:47 +0000
+Message-ID: <372140.r2537985168@nixpkgs.nixlore.dev>
+In-Reply-To: <372140@nixpkgs.nixlore.dev>
+References: <372140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372200#issuecomment-2578421594
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372140#pullrequestreview-2537985168
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I wasn't able to log into my Linphone account, so I couldn't now easily test this. Anyway, looks good to me. :+1: Thanks!
 
-Command: `nixpkgs-review pr 372200`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- hol
-- isabelle
-- isabelle-components.isabelle-linter
-- polyml
-- polyml56
-- polyml57
-- tlaps
+Reviewed-by: jluttine <jluttine@users.noreply.github.com>

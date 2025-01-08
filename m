@@ -1,15 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chore(maintainer): updated my gpg key and email
-Date: Wed, 08 Jan 2025 04:47:45 +0000
-Message-ID: <372027.merged.1736311665@nixpkgs.nixlore.dev>
-In-Reply-To: <372027@nixpkgs.nixlore.dev>
-References: <372027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: Pin nodejs to a supported version
+Date: Wed, 08 Jan 2025 04:48:16 +0000
+Message-ID: <371920.c2576745844@nixpkgs.nixlore.dev>
+In-Reply-To: <371920@nixpkgs.nixlore.dev>
+References: <371920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372027
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371920#issuecomment-2576745844
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfc2a331f2acbcecae02739a68b9a33e61a03a9b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371920`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dashy-ui

@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] splitcode: add update script; 0.30.0 -> 0.31.2
-Date: Wed, 08 Jan 2025 13:43:54 +0000
-Message-ID: <370167.rc1907204510@nixpkgs.nixlore.dev>
-In-Reply-To: <370167.patch.653c1f69c373@nixpkgs.nixlore.dev>
-References: <370167@nixpkgs.nixlore.dev> <370167.patch.653c1f69c373@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 13:45:35 +0000
+Message-ID: <370167.rc1907206952@nixpkgs.nixlore.dev>
+In-Reply-To: <370167.rc1907204510@nixpkgs.nixlore.dev>
+References: <370167@nixpkgs.nixlore.dev> <370167.rc1907204510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#discussion_r1907204510
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#discussion_r1907206952
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Test hangs indefinitely. See https://github.com/pachterlab/splitcode/issues/31
 > +      "aarch64-linux"
 
-can we just disable checking on `aarch64-linux` altogether to allow it to build?
+i don't think shipping binaries with known broken functionality is a good practice.

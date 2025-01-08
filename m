@@ -1,26 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.9.0 -> 0.10.0
-Date: Wed, 08 Jan 2025 09:57:11 +0000
-Message-ID: <371833.c2577259436@nixpkgs.nixlore.dev>
-In-Reply-To: <371833@nixpkgs.nixlore.dev>
-References: <371833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eartag: 0.6.3 -> 0.6.4
+Date: Wed, 08 Jan 2025 09:59:05 +0000
+Message-ID: <372033.r2536701174@nixpkgs.nixlore.dev>
+In-Reply-To: <372033@nixpkgs.nixlore.dev>
+References: <372033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371833#issuecomment-2577259436
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372033#pullrequestreview-2536701174
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+works for me on x86_64-linux
 
-Command: `nixpkgs-review pr 371833`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-spice
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

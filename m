@@ -1,24 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: deno-2.1.4
-Date: Wed, 08 Jan 2025 12:15:40 +0000
-Message-ID: <367962.c2577530043@nixpkgs.nixlore.dev>
-In-Reply-To: <367962@nixpkgs.nixlore.dev>
-References: <367962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow-editor: init at 0.2.1
+Date: Wed, 08 Jan 2025 12:49:47 +0000
+Message-ID: <367866.rc1907135082@nixpkgs.nixlore.dev>
+In-Reply-To: <367866.rc1905680135@nixpkgs.nixlore.dev>
+References: <367866@nixpkgs.nixlore.dev> <367866.rc1905680135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367962#issuecomment-2577530043
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367866#discussion_r1907135082
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for raising @khaneliman
-Just for future reference maintainer names within the nix codebase don't relate 1-to-1 with github so I wasn't aware of this issue.
+> diff --git a/pkgs/by-name/fl/flow-editor/package.nix b/pkgs/by-name/fl/flow-editor/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "neurocyte";
+> +    repo = "flow";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-dXWqxV66BwtjOvmreq4+u5+xBI+1v1PAep8RQBK3rlA=";
+> +  };
+> +  postPatch = ''
+> +    ln -s ${callPackage ./build.zig.zon.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
 
-To get a maintainer's GH @ you can go via search.nixos.org
-
-![image](https://github.com/user-attachments/assets/80d61129-e0b2-4046-b34f-d58d3102a77a)
-
-Or if you have nixpkgs open in a terminal you can use `./maintainers/scripts/get-maintainer.sh`
-
-Cheers
+I hadn't seen his comment, thanks @DimitarNestorov. I removed it manually, I'll add an update script a bit later.

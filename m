@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.environs: 11.2.1 -> 14.0.0
-Date: Wed, 08 Jan 2025 09:22:30 +0000
-Message-ID: <372063.c2577184679@nixpkgs.nixlore.dev>
-In-Reply-To: <372063@nixpkgs.nixlore.dev>
-References: <372063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.model-bakery: 1.20.0 -> 1.20.1
+Date: Wed, 08 Jan 2025 09:23:07 +0000
+Message-ID: <372062.c2577185884@nixpkgs.nixlore.dev>
+In-Reply-To: <372062@nixpkgs.nixlore.dev>
+References: <372062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372063#issuecomment-2577184679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372062#issuecomment-2577185884
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372063`
+Command: `nixpkgs-review pr 372062`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 4 packages built:
 
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-
-  :white_check_mark: 16 packages built:
-
-- ansible-doctor
-- ansible-doctor.dist
-- open-webui
-- open-webui.dist
-- python312Packages.deezer-python
-- python312Packages.deezer-python.dist
-- python312Packages.environs
-- python312Packages.environs.dist
-- python312Packages.pymilvus
-- python312Packages.pymilvus.dist
-- python313Packages.deezer-python
-- python313Packages.deezer-python.dist
-- python313Packages.environs
-- python313Packages.environs.dist
-- python313Packages.pymilvus
-- python313Packages.pymilvus.dist
+- python312Packages.model-bakery
+- python312Packages.model-bakery.dist
+- python313Packages.model-bakery
+- python313Packages.model-bakery.dist

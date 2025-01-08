@@ -1,26 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radio-cli: add Darwin support
-Date: Wed, 08 Jan 2025 02:50:55 +0000
-Message-ID: <371973.c2576599984@nixpkgs.nixlore.dev>
-In-Reply-To: <371973@nixpkgs.nixlore.dev>
-References: <371973@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Tutanota
+Date: Wed, 08 Jan 2025 02:51:14 +0000
+Message-ID: <371997.c2576600240@nixpkgs.nixlore.dev>
+In-Reply-To: <371997@nixpkgs.nixlore.dev>
+References: <371997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371973#issuecomment-2576599984
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371997#issuecomment-2576600240
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371973`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- radio-cli
+See https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request

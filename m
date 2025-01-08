@@ -1,27 +1,15 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
-Date: Wed, 08 Jan 2025 15:51:19 +0000
-Message-ID: <371943.rc1907408392@nixpkgs.nixlore.dev>
-In-Reply-To: <371943.rc1907396403@nixpkgs.nixlore.dev>
-References: <371943@nixpkgs.nixlore.dev> <371943.rc1907396403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] snipe-it: 7.0.13 -> 7.1.15
+Date: Wed, 08 Jan 2025 15:51:40 +0000
+Message-ID: <371880.merged.1736351500@nixpkgs.nixlore.dev>
+In-Reply-To: <371880@nixpkgs.nixlore.dev>
+References: <371880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#discussion_r1907408392
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371880
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freerouting/package.nix b/pkgs/by-name/fr/freerouting/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +      Freerouting is an advanced autorouter for all PCB programs that support
-> +      the standard Specctra or Electra DSN interface. '';
-> +    license = lib.licenses.gpl3;
-> +    maintainers = with lib.maintainers; [ srounce ];
-> +    platforms = with lib.platforms; [
-> +      linux
-> +      darwin
-> +    ];
-
-Nice one thanks!
+Merged into release-24.11 as b75c5698ddcbbd3f6e2340db312d99b80120cad6.

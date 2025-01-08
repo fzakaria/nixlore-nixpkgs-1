@@ -1,13 +1,13 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] seafile-server: fix broken build on GCC 14
-Date: Wed, 08 Jan 2025 00:28:14 +0000
-Message-ID: <370753.rc1906187552@nixpkgs.nixlore.dev>
-In-Reply-To: <370753@nixpkgs.nixlore.dev>
-References: <370753@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 00:30:27 +0000
+Message-ID: <370753.rc1906188702@nixpkgs.nixlore.dev>
+In-Reply-To: <370753.rc1906187552@nixpkgs.nixlore.dev>
+References: <370753@nixpkgs.nixlore.dev> <370753.rc1906187552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#discussion_r1906187552
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#discussion_r1906188702
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "test_validate_cert_chains"
 > +    "test_validate_with_root_cert"
 
-Probably better not to skip the pysaml2 tests, that package is actually broken independently of seafile-server. See https://github.com/NixOS/nixpkgs/issues/367976#issuecomment-2564061461
+it's marked as broken already, so it should be fine to do the minimum to make it build, no? I don't think it can be removed as a dependency for seafile-server, even if it's not actually used.

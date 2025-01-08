@@ -1,18 +1,16 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: build from source
-Date: Wed, 08 Jan 2025 14:44:35 +0000
-Message-ID: <368138.c2577847803@nixpkgs.nixlore.dev>
-In-Reply-To: <368138@nixpkgs.nixlore.dev>
-References: <368138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-telegram-bot: 21.7 -> 21.9
+Date: Wed, 08 Jan 2025 14:45:00 +0000
+Message-ID: <368217.c2577848779@nixpkgs.nixlore.dev>
+In-Reply-To: <368217@nixpkgs.nixlore.dev>
+References: <368217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368138#issuecomment-2577847803
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368217#issuecomment-2577848779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's wait to see if ofborg builds correctly then. Wouldn't be the first time that I see those kind of hash issues. I think pnpm fetcher is introducing some impurities.
-
-Ofborg is dead
-https://discourse.nixos.org/t/infrastructure-announcement-the-future-of-ofborg-your-help-needed/56025
+Successfully created backport PR for `release-24.11`:
+- #372155

@@ -1,29 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
-Date: Wed, 08 Jan 2025 18:27:34 +0000
-Message-ID: <371337.rc1907618432@nixpkgs.nixlore.dev>
-In-Reply-To: <371337.rc1904505321@nixpkgs.nixlore.dev>
-References: <371337@nixpkgs.nixlore.dev> <371337.rc1904505321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [haskell-updates] haskellPackages: LTS 22.43 -> LTS 23.3; ghc: 9.6.6 -> 9.8.3
+Date: Wed, 08 Jan 2025 18:30:11 +0000
+Message-ID: <371195.merged.1736361011@nixpkgs.nixlore.dev>
+In-Reply-To: <371195@nixpkgs.nixlore.dev>
+References: <371195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1907618432
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371195
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/expect-failure.sh b/pkgs/build-support/testers/expect-failure.sh
-> @@ -35,7 +35,28 @@ echo "testBuildFailure: Original builder produced exit code: $r"
->  # -----------------------------------------
->  # Write the build log to the default output
->  #
-> -# # from stdenv setup.sh
-> +# # based on stdenv setup.sh
-
-> Unfortunately, `setup.sh` will run arbitrary code from the "wrapped" derivation - primarily `postHook` and `userHook`. These may well have side effects [...]
-
-Gotcha, makes sense. I've removed sourceing the setup script. Instead, I'm passing in the ordered `outputs` list from the drv-args using `replaceVars` and `toShellVars`.
-
-> Should've been a test case.
-
-Added. I can verify the test fails when sourcing `setup`.
+Merged into haskell-updates as 4c0634c6333f600a40cba015599ffd6ff3d3dbd8.

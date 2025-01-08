@@ -1,15 +1,17 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
-Date: Wed, 08 Jan 2025 16:04:40 +0000
-Message-ID: <371943.c2578048245@nixpkgs.nixlore.dev>
-In-Reply-To: <371943@nixpkgs.nixlore.dev>
-References: <371943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ios: 1.0.166 -> 1.0.168
+Date: Wed, 08 Jan 2025 16:06:36 +0000
+Message-ID: <371953.r2537572684@nixpkgs.nixlore.dev>
+In-Reply-To: <371953@nixpkgs.nixlore.dev>
+References: <371953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#issuecomment-2578048245
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371953#pullrequestreview-2537572684
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Time to get the Macbook back out, it built and ran fine yesterday but I'll have another look.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

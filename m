@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos-lsp: 0.1.32 -> 0.1.33
-Date: Wed, 08 Jan 2025 16:30:32 +0000
-Message-ID: <372181.patch.1f8c054e8259@nixpkgs.nixlore.dev>
-In-Reply-To: <372181@nixpkgs.nixlore.dev>
-References: <372181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixi: 0.38.0 -> 0.39.5
+Date: Wed, 08 Jan 2025 16:32:45 +0000
+Message-ID: <372173.rc1907469125@nixpkgs.nixlore.dev>
+In-Reply-To: <372173.rc1907446520@nixpkgs.nixlore.dev>
+References: <372173@nixpkgs.nixlore.dev> <372173.rc1907446520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372181/commits/1f8c054e8259755d8d3fe5b007e01e9ddb4b3610
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372173#discussion_r1907469125
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typos-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+> @@ -7,36 +7,28 @@
+> [...]
+> -    hash = "sha256-F15GDw6zolaa4IheKyJ9kdmdiLazUiDUhnUM8gH/hgk=";
+> +    # TODO: when update to 0.39.6, update change rev to `tag = "v${version}";`
+> +    # COMMIT: chore: make sure we only build one version of version-ranges
+> +    # https://github.com/prefix-dev/pixi/commit/82fc219be3f5d1499922e89a5c458b7c154a7b8e
+> +    # PARENT COMMIT: chore: version to 0.39.5 (#2840)
+> +    # https://github.com/prefix-dev/pixi/commit/b60c2c47c5cebd857f0813fa565b7ffe53563b91
+> +    rev = "82fc219be3f5d1499922e89a5c458b7c154a7b8e";
+> +    hash = "sha256-c84HiGPkZ0ItXmtmS973EyNseAkDGsm94cw1F51eJZs=";
 
-diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
-index db9eb9b42e0f..b020629712c9 100644
---- a/pkgs/by-name/ty/typos-lsp/package.nix
-+++ b/pkgs/by-name/ty/typos-lsp/package.nix
-@@ -6,16 +6,16 @@ rustPlatform.buildRustPackage rec {
-   pname = "typos-lsp";
-   # Please update the corresponding VSCode extension too.
-   # See pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
--  version = "0.1.32";
-+  version = "0.1.33";
- 
-   src = fetchFromGitHub {
-     owner = "tekumara";
-     repo = "typos-lsp";
-     tag = "v${version}";
--    hash = "sha256-ezRyitmdcOki/thQGJ11+UYMIG2fYJ9HMcvD++s/ewM=";
-+    hash = "sha256-FunbE4HxDmugLmR2XwFFAjvNBTVbLAhiHtacxuPXMVE=";
-   };
- 
--  cargoHash = "sha256-J1XbhCP2EMFIHs2U9kTtNNdGF4UnZWNgIO7L3YlYkqo=";
-+  cargoHash = "sha256-hmKm8mPIZlEDcAPuvyUUQZUpIy51mSksahcRknMnMW0=";
- 
-   # fix for compilation on aarch64
-   # see https://github.com/NixOS/nixpkgs/issues/145726
+So, you have two choices here:
+1. Use a commit more recent than the last version tag (0.39.5). In this case, set `rev = COMMIT_HASH` as you did, but also change the `version` attribute to `0.39.5-unstable-2025-mm-dd` where `0.39.5` is the last stable release and `2025-mm-dd` is the date of the commit you chose.
+2. Use `fetchpatch` to only backport the necessary commit. In this case, you don't have to change the version.
+
+Both solutions are fine. If 2. is possible, I would prefer it, but at this point, it's down to personal preference.

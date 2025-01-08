@@ -1,29 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "diamond-deluxe" <diamond-deluxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Wed, 08 Jan 2025 18:21:13 +0000
-Message-ID: <372184.rc1907610645@nixpkgs.nixlore.dev>
-In-Reply-To: <372184.patch.f8172fad4641@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev> <372184.patch.f8172fad4641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.4.0 -> 2.5.0
+Date: Wed, 08 Jan 2025 18:21:57 +0000
+Message-ID: <372142.c2578336699@nixpkgs.nixlore.dev>
+In-Reply-To: <372142@nixpkgs.nixlore.dev>
+References: <372142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#discussion_r1907610645
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372142#issuecomment-2578336699
+X-GitHub-Login: diamond-deluxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-> @@ -1,47 +1,35 @@
-> [...]
-> +      "Video game ROM collection manager to help filter, sort, patch, archive, and report on collections on any OS";
->      mainProgram = "igir";
->      homepage = "https://igir.io";
->      changelog = "https://github.com/emmercm/igir/releases/tag/${src.rev}";
->      license = licenses.gpl3Plus;
->      maintainers = with maintainers; [ ];
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.darwin;
-
-```suggestion
-    platforms = with lib.platforms; linux ++ darwin;
-```
+Everything looks good to me, all seems to work as expected

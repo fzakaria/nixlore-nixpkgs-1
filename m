@@ -1,15 +1,51 @@
-From: "heyimnova" <heyimnova@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickgui: fix build error
-Date: Wed, 08 Jan 2025 07:25:23 +0000
-Message-ID: <372045.c2576920416@nixpkgs.nixlore.dev>
-In-Reply-To: <372045@nixpkgs.nixlore.dev>
-References: <372045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.9.3 -> 0.10.0
+Date: Wed, 08 Jan 2025 07:26:51 +0000
+Message-ID: <372019.c2576922283@nixpkgs.nixlore.dev>
+In-Reply-To: <372019@nixpkgs.nixlore.dev>
+References: <372019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372045#issuecomment-2576920416
-X-GitHub-Login: heyimnova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372019#issuecomment-2576922283
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is very low contrast for buttons in quickgui in this build however I don't know if that is due to theming on my system. Someone else should build this and check, thanks.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372019`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater

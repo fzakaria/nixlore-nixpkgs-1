@@ -1,27 +1,17 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
-Date: Wed, 08 Jan 2025 15:12:46 +0000
-Message-ID: <371943.rc1907349134@nixpkgs.nixlore.dev>
-In-Reply-To: <371943.rc1907218569@nixpkgs.nixlore.dev>
-References: <371943@nixpkgs.nixlore.dev> <371943.rc1907218569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add missing include for libxml2 to gnucobol
+Date: Wed, 08 Jan 2025 15:14:15 +0000
+Message-ID: <371974.r2537438729@nixpkgs.nixlore.dev>
+In-Reply-To: <371974@nixpkgs.nixlore.dev>
+References: <371974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#discussion_r1907349134
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371974#pullrequestreview-2537438729
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freerouting/package.nix b/pkgs/by-name/fr/freerouting/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share/freerouting}
-> +    cp build/libs/freerouting-executable.jar $out/share/freerouting
-> +
-> +    makeWrapper ${jre}/bin/java $out/bin/freerouting \
+Approved.
 
-:+1:  Thanks good suggestion, have added it.
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>

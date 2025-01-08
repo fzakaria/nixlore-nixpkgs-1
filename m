@@ -1,10 +1,12 @@
-From: "robdaemon" <robdaemon@users.noreply.github.com>
+From: "Robert Roland" <rob@retronauts.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add missing include for libxml2 to gnucobol
-Date: Wed, 08 Jan 2025 01:01:02 +0000
-Message-ID: <371974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add missing include for libxml2 to gnucobol
+Date: Wed, 08 Jan 2025 01:01:03 +0000
+Message-ID: <371974.patch.5f224ecea266@nixpkgs.nixlore.dev>
+In-Reply-To: <371974@nixpkgs.nixlore.dev>
+References: <371974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371974/commits/5f224ecea266a3c04717d512fee2bd851ef69084
 X-GitHub-Login: robdaemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,46 @@ Content-Transfer-Encoding: 8bit
 Fixes compilation error:
 
     error: implicit declaration of function 'xmlCleanupParser'
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gn/gnucobol/fix-libxml2-include.patch        | 16 ++++++++++++++++
+ pkgs/by-name/gn/gnucobol/package.nix             |  4 ++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnucobol/fix-libxml2-include.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/371974
-base-commit: da76b6311eb169eb526de6feeae7492283fe1f8b
+diff --git a/pkgs/by-name/gn/gnucobol/fix-libxml2-include.patch b/pkgs/by-name/gn/gnucobol/fix-libxml2-include.patch
+new file mode 100644
+index 000000000000..5e43ddc96961
+--- /dev/null
++++ b/pkgs/by-name/gn/gnucobol/fix-libxml2-include.patch
+@@ -0,0 +1,16 @@
++libcob: Fix include for xmlCleanupParser
++
++common.c uses xmlCleanupParser, which is defined in libxml/parser.h.
++---
++
++--- a/libcob/common.c	2025-01-01 03:03:49.762316279 +0100
+++++ b/libcob/common.c	2025-01-01 03:01:56.632597306 +0100
++@@ -136,6 +136,7 @@
++ #if defined (WITH_XML2)
++ #include <libxml/xmlversion.h>
++ #include <libxml/xmlwriter.h>
+++#include <libxml/parser.h>
++ #endif
++ 
++ #if defined (WITH_CJSON)
++
+diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
+index 75341f91bbb9..ef165c8e45f7 100644
+--- a/pkgs/by-name/gn/gnucobol/package.nix
++++ b/pkgs/by-name/gn/gnucobol/package.nix
+@@ -63,6 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # XXX: Without this, we get a cycle between bin and dev
+   propagatedBuildOutputs = [ ];
+ 
++  patches = [
++    ./fix-libxml2-include.patch
++  ];
++
+   # Skips a broken test
+   postPatch = ''
+     sed -i '/^AT_CHECK.*crud\.cob/i AT_SKIP_IF([true])' tests/testsuite.src/listings.at

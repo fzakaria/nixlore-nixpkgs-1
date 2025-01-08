@@ -1,34 +1,35 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Kilian Braun" <hello@kilianbraun.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add additional key for ethancedwards8 (#371344)
-Date: Wed, 08 Jan 2025 18:37:56 +0000
-Message-ID: <372202.patch.e42a6d870c0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add kggx
+Date: Wed, 08 Jan 2025 18:37:57 +0000
+Message-ID: <372202.patch.505fb05f47ef@nixpkgs.nixlore.dev>
 In-Reply-To: <372202@nixpkgs.nixlore.dev>
 References: <372202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202/commits/e42a6d870c0a6aca64b3026c75ea9ea1ad7c0e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372202/commits/505fb05f47ef4eb2a739e009b34eb4a0881e7b92
 X-GitHub-Login: kggx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 77493c7f1090..edb71c74ff8d 100644
+index edb71c74ff8d..bfb98ece155e 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -7010,7 +7010,10 @@
-     github = "ethancedwards8";
-     githubId = 60861925;
-     name = "Ethan Carter Edwards";
--    keys = [ { fingerprint = "0E69 0F46 3457 D812 3387  C978 F93D DAFA 26EF 2458"; } ];
-+    keys = [
-+      { fingerprint = "0E69 0F46 3457 D812 3387  C978 F93D DAFA 26EF 2458"; }
-+      { fingerprint = "2E51 F618 39D1 FA94 7A73  00C2 34C0 4305 D581 DBFE"; }
-+    ];
+@@ -11864,6 +11864,12 @@
+     githubId = 546087;
+     name = "Kristoffer K. Føllesdal";
    };
-   ethercrow = {
-     email = "ethercrow@gmail.com";
++  kggx = {
++    name = "Kilian Braun";
++    email = "hello@kilianbraun.de";
++    github = "kggx";
++    githubId = 31655619;
++  };
+   kgtkr = {
+     email = "contact@kgtkr.net";
+     github = "kgtkr";

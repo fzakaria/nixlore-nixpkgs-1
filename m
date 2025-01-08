@@ -1,17 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.23.0 -> 0.27.1
-Date: Wed, 08 Jan 2025 06:53:22 +0000
-Message-ID: <371886.r2536150224@nixpkgs.nixlore.dev>
-In-Reply-To: <371886@nixpkgs.nixlore.dev>
-References: <371886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bundle-licenses: 1.3.0 -> 2.1.1
+Date: Wed, 08 Jan 2025 06:54:03 +0000
+Message-ID: <371967.r2536151330@nixpkgs.nixlore.dev>
+In-Reply-To: <371967@nixpkgs.nixlore.dev>
+References: <371967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371886#pullrequestreview-2536150224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371967#pullrequestreview-2536151330
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
+
+@NixOS/nixpkgs-merge-bot merge
 
 Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

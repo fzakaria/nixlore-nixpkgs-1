@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lesspipe: 2.14 -> 2.17
-Date: Wed, 08 Jan 2025 18:06:23 +0000
-Message-ID: <371214.rc1907592947@nixpkgs.nixlore.dev>
-In-Reply-To: <371214.patch.7233b53e3c3d@nixpkgs.nixlore.dev>
-References: <371214@nixpkgs.nixlore.dev> <371214.patch.7233b53e3c3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ronin: 2.0.5 -> 2.1.0
+Date: Wed, 08 Jan 2025 18:11:01 +0000
+Message-ID: <371132.c2578316768@nixpkgs.nixlore.dev>
+In-Reply-To: <371132@nixpkgs.nixlore.dev>
+References: <371132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371214#discussion_r1907592947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371132#issuecomment-2578316768
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lesspipe/package.nix b/pkgs/by-name/le/lesspipe/package.nix
-> @@ -85,89 +85,84 @@ stdenv.mkDerivation rec {
->        ];
->        fake = {
->          # script guards usage behind has_cmd test function, it's safe to leave these external and optional
-> -        external =
-
-This is nothing you can fix but this behaviour by the new formatter is really dumb.
+could you please add `version` to the `name`, or split `name` into `pname`+`version` if supported?

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmox-backup-client: use tag
-Date: Wed, 08 Jan 2025 15:56:16 +0000
-Message-ID: <371858.merged.1736351776@nixpkgs.nixlore.dev>
-In-Reply-To: <371858@nixpkgs.nixlore.dev>
-References: <371858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: support lockfile v4 escaping
+Date: Wed, 08 Jan 2025 15:56:30 +0000
+Message-ID: <371795.c2578028285@nixpkgs.nixlore.dev>
+In-Reply-To: <371795@nixpkgs.nixlore.dev>
+References: <371795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371858
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795#issuecomment-2578028285
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fd6eb5fac37c5a41c948db3360ea95b57e01b54.
+Will keep that in mind, thanks.

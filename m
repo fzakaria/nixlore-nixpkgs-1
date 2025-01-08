@@ -1,17 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linking issue with clang++
-Date: Wed, 08 Jan 2025 17:10:50 +0000
-Message-ID: <371540.c2578194352@nixpkgs.nixlore.dev>
-In-Reply-To: <371540@nixpkgs.nixlore.dev>
-References: <371540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lesspipe: 2.14 -> 2.17
+Date: Wed, 08 Jan 2025 17:19:01 +0000
+Message-ID: <371214.merged.1736356741@nixpkgs.nixlore.dev>
+In-Reply-To: <371214@nixpkgs.nixlore.dev>
+References: <371214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371540#issuecomment-2578194352
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371214
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on llvmPackages_18 instead of llvmPackages (19) and it builds just fine.
-
-I think it might be related to: https://github.com/llvm/llvm-project/pull/115711
+Merged into master as ac221687f39ee53a3679fea750ed659f9beb7924.

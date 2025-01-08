@@ -1,42 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: 5.10.0 -> 5.10.2
-Date: Wed, 08 Jan 2025 20:25:52 +0000
-Message-ID: <372217.patch.f0095db2c762@nixpkgs.nixlore.dev>
-In-Reply-To: <372217@nixpkgs.nixlore.dev>
-References: <372217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsend: init at 1.4.9
+Date: Wed, 08 Jan 2025 20:26:55 +0000
+Message-ID: <372180.rc1907824873@nixpkgs.nixlore.dev>
+In-Reply-To: <372180.patch.7b09be17f503@nixpkgs.nixlore.dev>
+References: <372180@nixpkgs.nixlore.dev> <372180.patch.7b09be17f503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372217/commits/f0095db2c762ca222852f72602e8f31fcf1a6120
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372180#discussion_r1907824873
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.10.0...v5.10.2
+> diff --git a/pkgs/by-name/wi/windsend/package.nix b/pkgs/by-name/wi/windsend/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  postInstall = ''
+> +    install -Dm644 ../../app_icon/web/icon-512.png $out/share/pixmaps/windsend.png
+> +  '';
+> +
+> +  meta = {
+> +    description = "Quickly and securely sync clipboard, transfer files and directories between devices";
+> +    homepage = "https://github.com/doraemonkeys/WindSend";
+> +    mainProgram = "WindSend";
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.10.2
----
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 33a78c5ebeba..62baa1666be5 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.10.0";
-+  version = "5.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-gkwu28VWelUhjkvcosBnGuT1J0MLykOufcsn9jl7vqU=";
-+    hash = "sha256-uVXBQPUz1eSJkHk5q7MK2JOT4R7sbtJjTxXBt9WsUzI=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+This doesn't line up with the `exec`field in `makeDesktopItem`

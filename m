@@ -1,21 +1,32 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
-Date: Wed, 08 Jan 2025 08:23:13 +0000
-Message-ID: <371449.c2577036376@nixpkgs.nixlore.dev>
-In-Reply-To: <371449@nixpkgs.nixlore.dev>
-References: <371449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
+Date: Wed, 08 Jan 2025 08:26:44 +0000
+Message-ID: <371337.rc1906732336@nixpkgs.nixlore.dev>
+In-Reply-To: <371337.rc1904505321@nixpkgs.nixlore.dev>
+References: <371337@nixpkgs.nixlore.dev> <371337.rc1904505321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#issuecomment-2577036376
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337#discussion_r1906732336
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Typo in PR title: should be `neurokit2`.
-> 
-> After addressing these remaining issues, lease rewrite your commits so that one addresses biosppy and one addresses neurokit2.
-> 
-> I think it should be possible to enable the neurokit2 tests, potentially disabling one if it's hanging, although `mne` is broken right now; see #370107.
+> diff --git a/pkgs/build-support/testers/expect-failure.sh b/pkgs/build-support/testers/expect-failure.sh
+> @@ -35,7 +35,28 @@ echo "testBuildFailure: Original builder produced exit code: $r"
+>  # -----------------------------------------
+>  # Write the build log to the default output
+>  #
+> -# # from stdenv setup.sh
+> +# # based on stdenv setup.sh
 
-I got the tests to work by disabling the failing ones and the one that was causing it to get stuck, the one's that pass do not meet the 50% mark, only at 22% meaning the build still fails
+The goal is to keep the general environment as pristine as possible when entering the script, and avoid any side effects.
+Unfortunately, `setup.sh` will run arbitrary code from the "wrapped" derivation - primarily `postHook` and `userHook`. These may well have side effects that affect more than the subshell variables.
+Construed example:
+```nix
+postHook = ''
+  [[ ! -e poison ]]
+  touch poison
+'';
+```
+Should've been a test case.

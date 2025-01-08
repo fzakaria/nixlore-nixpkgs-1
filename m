@@ -1,29 +1,75 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.connexion: 3.1.0 -> 3.2.0
-Date: Wed, 08 Jan 2025 12:36:24 +0000
-Message-ID: <372115.rc1907119261@nixpkgs.nixlore.dev>
-In-Reply-To: <372115.patch.4fdc071afb67@nixpkgs.nixlore.dev>
-References: <372115@nixpkgs.nixlore.dev> <372115.patch.4fdc071afb67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpyro: reduce number of pytest parallel workers to reduce RAM usage
+Date: Wed, 08 Jan 2025 12:39:07 +0000
+Message-ID: <372111.c2577576693@nixpkgs.nixlore.dev>
+In-Reply-To: <372111@nixpkgs.nixlore.dev>
+References: <372111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372115#discussion_r1907119261
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372111#issuecomment-2577576693
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
-> @@ -44,14 +44,9 @@ buildPythonPackage rec {
-> [...]
->      tag = version;
-> -    hash = "sha256-rngQDU9kXw/Z+Al0SCVnWN8xnphueTtZ0+xPBR5MbEM=";
-> +    hash = "sha256-ruwpA2yd7FRME1FvYrZh0EOnhmQ26YVouXzpVD9ph6g=";
->    };
->  
-> -  patches = [
-> -    # A really small Part of https://github.com/spec-first/connexion/pull/1992 Will fix check on newest dependencies
-> -    ./0001-Part-of-1992.patch
+## `nixpkgs-review` result
 
-It is not merged. If it can be built, ignore me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-UPD: build successfully.
+Command: `nixpkgs-review pr 372111`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist

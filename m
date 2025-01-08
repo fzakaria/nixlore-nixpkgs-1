@@ -1,21 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove with lib in meta, will be dismembered later
-Date: Wed, 08 Jan 2025 18:34:30 +0000
-Message-ID: <371665.c2578358364@nixpkgs.nixlore.dev>
-In-Reply-To: <371665@nixpkgs.nixlore.dev>
-References: <371665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: don't specify spirv2dxil output if it's not built
+Date: Wed, 08 Jan 2025 18:39:23 +0000
+Message-ID: <371771.r2537915878@nixpkgs.nixlore.dev>
+In-Reply-To: <371771@nixpkgs.nixlore.dev>
+References: <371771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371665#issuecomment-2578358364
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371771#pullrequestreview-2537915878
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Remove with lib in meta, proactively, in the whole repo, once and for all
+Approved.
 
-What even is the problem?
+Noticed this when updating asahi mesa to latest from Nixpkgs as well.
 
-My impression is that people religiously chase every single `with lib` they encounter even though some have its uses and we still don't have a better language construct.
-
-Because to be clear, writing out `lib.maintainers.x` is just visual noise that I dislike far more than `meta = with lib;`, a usage where the `with` is still pretty constrained.
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

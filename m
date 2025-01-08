@@ -1,43 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p7zip: 17.05 -> 17.06
-Date: Wed, 08 Jan 2025 06:45:57 +0000
-Message-ID: <372044.patch.e9eac4632799@nixpkgs.nixlore.dev>
-In-Reply-To: <372044@nixpkgs.nixlore.dev>
-References: <372044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.23.0 -> 0.27.1
+Date: Wed, 08 Jan 2025 06:53:22 +0000
+Message-ID: <371886.r2536150224@nixpkgs.nixlore.dev>
+In-Reply-To: <371886@nixpkgs.nixlore.dev>
+References: <371886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372044/commits/e9eac46327999f0ff5f22eec5a8501550fde5527
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371886#pullrequestreview-2536150224
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/p7zip-project/p7zip/compare/v17.05...v17.06
----
- pkgs/tools/archivers/p7zip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
-index 7faa76e01ee8..4dc99c56b0a0 100644
---- a/pkgs/tools/archivers/p7zip/default.nix
-+++ b/pkgs/tools/archivers/p7zip/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "p7zip";
--  version = "17.05";
-+  version = "17.06";
- 
-   src = fetchFromGitHub {
-     owner = "p7zip-project";
-@@ -15,8 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
-     rev = "v${finalAttrs.version}";
-     sha256 =
-       {
--        free = "sha256-5r7M9BVcAryZNTkqJ/BfHnSSWov1PwoZhUnLBwEbJoA=";
--        unfree = "sha256-z3qXgv/TkNRbb85Ew1OcJNxoyssfzHShc0b0/4NZOb0=";
-+        free = "sha256-NHlacZFal4xMYyFMshibeAw86cS1RXXyXweXKFHQAT8=";
-+        unfree = "sha256-kSJHgnuUxO9DJwSOE1hffp9PfU39V+VE87I3CpeRGiY=";
-       }
-       .${if enableUnfree then "unfree" else "free"};
-     # remove the unRAR related code from the src drv
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

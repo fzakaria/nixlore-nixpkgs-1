@@ -1,59 +1,47 @@
-From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.ImageMagick: use same version as main imagemagick package
-Date: Wed, 08 Jan 2025 21:43:35 +0000
-Message-ID: <372231.patch.f3973017dce6@nixpkgs.nixlore.dev>
-In-Reply-To: <372231@nixpkgs.nixlore.dev>
-References: <372231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-skyline: init at 0.1.3
+Date: Wed, 08 Jan 2025 21:44:43 +0000
+Message-ID: <372227.c2578726119@nixpkgs.nixlore.dev>
+In-Reply-To: <372227@nixpkgs.nixlore.dev>
+References: <372227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372231/commits/f3973017dce6332ff5bdb3716dbba3c668517a06
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372227#issuecomment-2578726119
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A recent update to ImageMagick fixed handling of Macintosh PICT files,
-and updated the PerlMagick test files to match. The PerlMagick package
-here was still using an old version, however, so its checkPhase was
-failing. This change makes it use the `version` and `src` of imagemagick.
+## `nixpkgs-review` result
 
-The new `preConfigure` command runs ImageMagick's top-level `./configure`
-to create `Makefile.PL` from `Makefile.PL.in`, then does
-`make perl-quantum-sources` to generate the appropriate module for the
-ImageMagick configuration being used (Q16HDRI for now). The old `sed`
-command for include paths seems to no longer be necessary.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Fixes #371857.
+Command: `nixpkgs-review pr 372227`
 
-Co-authored-by: Michal Sojka <michal.sojka@cvut.cz>
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 94923ff13f68..2cf8e0f3a55c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -20764,15 +20764,16 @@ with self; {
-   PerlMagick = ImageMagick; # added 2021-08-02
-   ImageMagick = buildPerlPackage rec {
-     pname = "Image-Magick";
--    version = "7.1.1-20";
--    src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JC/JCRISTY/Image-Magick-${version}.tar.gz";
--      hash = "sha256-oMAwXQBxuV2FgPHBhUi+toNFPVnRLNjZqdP2q+ki6jg=";
--    };
-+    inherit (pkgs.imagemagick) version src;
-+    sourceRoot = "${src.name}/PerlMagick";
-     buildInputs = [ pkgs.imagemagick ];
-     preConfigure =
-       ''
--        sed -i -e 's|my \$INC_magick = .*|my $INC_magick = "-I${pkgs.imagemagick.dev}/include/ImageMagick";|' Makefile.PL
-+        pushd ..
-+        chmod -R +rwX .
-+        ./configure --with-perl
-+        make perl-quantum-sources
-+        popd
-       '';
-     meta = {
-       description = "Objected-oriented Perl interface to ImageMagick. Use it to read, manipulate, or write an image or image sequence from within a Perl script";
+  :white_check_mark: 1 package built:
+
+- gh-skyline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gh-skyline
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gh-skyline
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gh-skyline

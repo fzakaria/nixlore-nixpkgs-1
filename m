@@ -1,56 +1,73 @@
 From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] phosh-mobile-settings: 0.41.0 -> 0.44.0
-Date: Wed, 08 Jan 2025 02:31:33 +0000
-Message-ID: <372008.patch.424a782c03a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] phosh-mobile-settings: cleanup
+Date: Wed, 08 Jan 2025 02:31:34 +0000
+Message-ID: <372008.patch.5b2f865c67bf@nixpkgs.nixlore.dev>
 In-Reply-To: <372008@nixpkgs.nixlore.dev>
 References: <372008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372008/commits/424a782c03a970ad067ed456bac6c97fb80c14bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372008/commits/5b2f865c67bfcf019ba647c4462034a20b9aae1c
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/phosh/phosh-mobile-settings.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../phosh/phosh-mobile-settings.nix           | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-index 00a71e457e1d..d7acf3e46a3d 100644
+index d7acf3e46a3d..7a037e6fc056 100644
 --- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
 +++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-@@ -10,6 +10,7 @@
- , wrapGAppsHook4
- , desktop-file-utils
- , feedbackd
-+, gnome-desktop
- , gtk4
- , libadwaita
- , lm_sensors
-@@ -23,7 +24,7 @@
+@@ -22,7 +22,7 @@
+ , gmobile
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "phosh-mobile-settings";
--  version = "0.41.0";
-+  version = "0.44.0";
+   version = "0.44.0";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     group = "World";
      owner = "Phosh";
      repo = "phosh-mobile-settings";
-     rev = "v${version}";
--    hash = "sha256-t5qngjQcjPltUGbcZ+CF5FbZtZkV/cD3xUhuApQbKHo=";
-+    hash = "sha256-ysQ0lwCS1bQLRQg2aoauyAYnhAqM5B7c3neKJvqcsjw=";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-ysQ0lwCS1bQLRQg2aoauyAYnhAqM5B7c3neKJvqcsjw=";
    };
  
-   nativeBuildInputs = [
-@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     desktop-file-utils
-     feedbackd
-+    gnome-desktop
-     gtk4
-     libadwaita
-     lm_sensors
+@@ -58,12 +58,6 @@ stdenv.mkDerivation rec {
+     gmobile
+   ];
+ 
+-  postPatch = ''
+-    # There are no schemas to compile.
+-    substituteInPlace meson.build \
+-      --replace 'glib_compile_schemas: true' 'glib_compile_schemas: false'
+-  '';
+-
+   postInstall = ''
+     # this is optional, but without it phosh-mobile-settings won't know about lock screen plugins
+     ln -s '${phosh}/lib/phosh' "$out/lib/phosh"
+@@ -74,13 +68,13 @@ stdenv.mkDerivation rec {
+     updateScript = directoryListingUpdater { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Settings app for mobile specific things";
+     mainProgram = "phosh-mobile-settings";
+     homepage = "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings";
+-    changelog = "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/blob/v${version}/debian/changelog";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ rvl ];
+-    platforms = platforms.linux;
++    changelog = "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/blob/v${finalAttrs.version}/debian/changelog";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ rvl ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

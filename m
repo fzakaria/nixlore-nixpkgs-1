@@ -1,15 +1,17 @@
-From: "emgre" <emgre@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PostgreSQL hardening option invalid when `dataDir` is set to `/var/lib/postgresql`
-Date: Wed, 08 Jan 2025 15:45:29 +0000
-Message-ID: <371680.c2578000647@nixpkgs.nixlore.dev>
-In-Reply-To: <371680@nixpkgs.nixlore.dev>
-References: <371680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.9.0 -> 0.10.0
+Date: Wed, 08 Jan 2025 15:48:18 +0000
+Message-ID: <371833.r2537526418@nixpkgs.nixlore.dev>
+In-Reply-To: <371833@nixpkgs.nixlore.dev>
+References: <371833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371680#issuecomment-2578000647
-X-GitHub-Login: emgre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371833#pullrequestreview-2537526418
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think your fix is good. Thanks!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

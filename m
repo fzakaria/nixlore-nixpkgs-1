@@ -1,47 +1,42 @@
-From: "Rider128" <Rider128@users.noreply.github.com>
+From: "Matthieu Daniel-Thomas" <matthieu.daniel-thomas@cea.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlclient: 4.17.0-3543 -> 4.18.0-3768
-Date: Wed, 08 Jan 2025 09:51:40 +0000
-Message-ID: <372086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlclient: 4.17.0-3543 -> 4.18.0-3768
+Date: Wed, 08 Jan 2025 09:51:41 +0000
+Message-ID: <372086.patch.4218d272b85b@nixpkgs.nixlore.dev>
+In-Reply-To: <372086@nixpkgs.nixlore.dev>
+References: <372086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372086/commits/4218d272b85b10d13f4fb78caa3e6ecf3b2b91da
 X-GitHub-Login: Rider128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tl/tlclient/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc @felixalbrigtsen
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372086
-base-commit: ec30e246581d85eb6ae1f364cc21e593bada606f
+diff --git a/pkgs/by-name/tl/tlclient/package.nix b/pkgs/by-name/tl/tlclient/package.nix
+index 04dc61b4e703..36bfa0d2e956 100644
+--- a/pkgs/by-name/tl/tlclient/package.nix
++++ b/pkgs/by-name/tl/tlclient/package.nix
+@@ -12,8 +12,8 @@
+ stdenv.mkDerivation (
+   finalAttrs:
+   let
+-    version = "4.17.0";
+-    buildNum = "3543";
++    version = "4.18.0";
++    buildNum = "3768";
+   in
+   {
+     pname = "tlclient";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (
+ 
+     src = fetchurl {
+       url = "https://www.cendio.com/downloads/clients/tl-${finalAttrs.version}-client-linux-dynamic-x86_64.tar.gz";
+-      hash = "sha256-7pl97xGNFwSDpWMpBvkz/bfMsWquVsJVGB+feWJvRQY=";
++      hash = "sha256-fTezGhn0UESEQRPrHYVZNcplV48wb5X/xqplIfLRLAA=";
+     };
+ 
+     nativeBuildInputs = [

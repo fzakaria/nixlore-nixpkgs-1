@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-skyline: init at 0.1.3
-Date: Wed, 08 Jan 2025 21:35:51 +0000
-Message-ID: <372227.c2578713615@nixpkgs.nixlore.dev>
-In-Reply-To: <372227@nixpkgs.nixlore.dev>
-References: <372227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libcdr: add missing zlib dependency
+Date: Wed, 08 Jan 2025 21:39:13 +0000
+Message-ID: <372228.c2578718319@nixpkgs.nixlore.dev>
+In-Reply-To: <372228@nixpkgs.nixlore.dev>
+References: <372228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372227#issuecomment-2578713615
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372228#issuecomment-2578718319
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right, `nix-init` did this PR lol
+https://github.com/NixOS/nixpkgs/pull/372207

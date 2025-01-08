@@ -1,47 +1,35 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs.formats: add documentation entry for CDN
-Date: Wed, 08 Jan 2025 13:04:35 +0000
-Message-ID: <372128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs.formats: add documentation entry for CDN
+Date: Wed, 08 Jan 2025 13:04:36 +0000
+Message-ID: <372128.patch.ccfeb0ac5b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <372128@nixpkgs.nixlore.dev>
+References: <372128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372128/commits/ccfeb0ac5b7d6a0a43f4e2ec955b3c239c63a4aa
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup of #357556, adds forgotten documentation entry in the manual.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/development/settings-options.section.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372128
-base-commit: d94395b828b121f8c56f527b17d7f8655f4a5cd7
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+index b37cd1d34525..aa136ba8e9cb 100644
+--- a/nixos/doc/manual/development/settings-options.section.md
++++ b/nixos/doc/manual/development/settings-options.section.md
+@@ -343,6 +343,12 @@ have a predefined type and string generator already declared under
+     and returning a set with TOML-specific attributes `type` and
+     `generate` as specified [below](#pkgs-formats-result).
+ 
++`pkgs.formats.cdn` { }
++
++:   A function taking an empty attribute set (for future extensibility)
++    and returning a set with [CDN](https://github.com/dzikoysk/cdn)-specific
++    attributes `type` and `generate` as specified [below](#pkgs-formats-result).
++
+ `pkgs.formats.elixirConf { elixir ? pkgs.elixir }`
+ 
+ :   A function taking an attribute set with values

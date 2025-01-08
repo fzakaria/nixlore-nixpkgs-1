@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] splitcode: add update script; 0.30.0 -> 0.31.2
-Date: Wed, 08 Jan 2025 13:47:15 +0000
-Message-ID: <370167.rc1907209245@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 13:48:45 +0000
+Message-ID: <370167.rc1907211836@nixpkgs.nixlore.dev>
 In-Reply-To: <370167.rc1907204510@nixpkgs.nixlore.dev>
 References: <370167@nixpkgs.nixlore.dev> <370167.rc1907204510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#discussion_r1907209245
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#discussion_r1907211836
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Test hangs indefinitely. See https://github.com/pachterlab/splitcode/issues/31
 > +      "aarch64-linux"
 
-I thought the test "itself" was broken not the package, but fair enough
+Well, I have no idea if it's the test or the package that is broken.

@@ -1,15 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.huaweicloud: 1.71.2 -> 1.72.0
+Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
 Date: Wed, 08 Jan 2025 16:00:06 +0000
-Message-ID: <371922.merged.1736352006@nixpkgs.nixlore.dev>
-In-Reply-To: <371922@nixpkgs.nixlore.dev>
-References: <371922@nixpkgs.nixlore.dev>
+Message-ID: <371943.c2578036965@nixpkgs.nixlore.dev>
+In-Reply-To: <371943@nixpkgs.nixlore.dev>
+References: <371943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371922
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#issuecomment-2578036965
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb1239b536d8793f24a710cc61580e0784bcfaec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371943`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freerouting
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freerouting
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- freerouting
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- freerouting

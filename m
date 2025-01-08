@@ -1,43 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cleanlab: fix build by patching numpy2 incompatibilities
-Date: Wed, 08 Jan 2025 09:11:32 +0000
-Message-ID: <372059.c2577160690@nixpkgs.nixlore.dev>
-In-Reply-To: <372059@nixpkgs.nixlore.dev>
-References: <372059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simg2img: fix GCC 14 build
+Date: Wed, 08 Jan 2025 09:12:15 +0000
+Message-ID: <372073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372059#issuecomment-2577160690
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372073
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ref. #356812
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 372059`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/372073
+base-commit: 20df05eeb52865506037800c4c5eac43de269bd9

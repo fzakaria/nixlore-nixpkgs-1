@@ -1,37 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerouting: init at 2.1.0
-Date: Wed, 08 Jan 2025 13:54:14 +0000
-Message-ID: <371943.rc1907221330@nixpkgs.nixlore.dev>
-In-Reply-To: <371943.patch.c344ec670a3e@nixpkgs.nixlore.dev>
-References: <371943@nixpkgs.nixlore.dev> <371943.patch.c344ec670a3e@nixpkgs.nixlore.dev>
+Subject: Re: PostgreSQL hardening option invalid when `dataDir` is set to `/var/lib/postgresql`
+Date: Wed, 08 Jan 2025 14:03:16 +0000
+Message-ID: <371680.c2577750518@nixpkgs.nixlore.dev>
+In-Reply-To: <371680@nixpkgs.nixlore.dev>
+References: <371680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371943#discussion_r1907221330
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371680#issuecomment-2577750518
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freerouting/package.nix b/pkgs/by-name/fr/freerouting/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "freerouting";
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "freerouting";
-> +    repo = "freerouting";
-> +    tag = "v${version}";
+I think the condition was supposed to match, when you left the `StateDirectory`. So I'd imagine we'd need the following
 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-  pname = "freerouting";
-  version = "2.0.1";
-
-  src = fetchFromGitHub {
-    owner = "freerouting";
-    repo = "freerouting";
-    tag = "v${finalAttrs.version}";
 ```
-Is there a reason I missed for not using the `finalAttrs` pattern here ?
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 59fef3824d85..9ccd074f3548 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -733,7 +733,7 @@ in
+           ] ++ lib.optionals (any extensionInstalled [ "plv8" ]) [ "@pkey" ];
+           UMask = if groupAccessAvailable then "0027" else "0077";
+         }
+-        (mkIf (cfg.dataDir != "/var/lib/postgresql") {
++        (mkIf (!lib.hasPrefix "/var/lib/postgresql" cfg.dataDir) {
+           ReadWritePaths = [ cfg.dataDir ];
+         })
+         (mkIf (cfg.dataDir == "/var/lib/postgresql/${cfg.package.psqlSchema}") {
+```

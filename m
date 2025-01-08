@@ -1,43 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pontos: 24.12.4 -> 25.1.0
-Date: Wed, 08 Jan 2025 08:34:52 +0000
-Message-ID: <372060.patch.f9aaf88e7a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] troubadix: relax pontos
+Date: Wed, 08 Jan 2025 08:34:53 +0000
+Message-ID: <372060.patch.b405106c05fe@nixpkgs.nixlore.dev>
 In-Reply-To: <372060@nixpkgs.nixlore.dev>
 References: <372060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372060/commits/f9aaf88e7a76bcff7e1b34d468dc5ce3e8572d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372060/commits/b405106c05feef222571f531243f2ca1c9c06b38
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/greenbone/pontos/compare/refs/tags/v24.12.4...v25.1.0
-
-Changelog: https://github.com/greenbone/pontos/releases/tag/v25.1.0
 ---
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/troubadix/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index e8b431d34abe..b3b3a4e2af43 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/tr/troubadix/package.nix b/pkgs/by-name/tr/troubadix/package.nix
+index c46c3b4c1892..699f0cbe3142 100644
+--- a/pkgs/by-name/tr/troubadix/package.nix
++++ b/pkgs/by-name/tr/troubadix/package.nix
+@@ -7,17 +7,20 @@
  
- buildPythonPackage rec {
-   pname = "pontos";
--  version = "24.12.4";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "troubadix";
+-  version = "24.11.0";
 +  version = "25.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "greenbone";
-     repo = "pontos";
+     repo = "troubadix";
      tag = "v${version}";
--    hash = "sha256-Ri5MtUfIHE0s3Csaf08RZjGvl5HYxZJSn/JwNkkXvRA=";
-+    hash = "sha256-Aw5PU3YfWH/YxOWkJcrUwhio71ASasZzyAsnjztOm5o=";
+-    hash = "sha256-N+XZXXGIoZ9wN4GU0iHEEY8D/buFQ/5om86FTgAyvyw=";
++    hash = "sha256-cb9U1xxN5pUVRiB8JKCWd4XtnkH72XH7QnvFATXaPgY=";
    };
  
-   build-system = [ poetry-core ];
+-  pythonRelaxDeps = [ "validators" ];
++  pythonRelaxDeps = [
++    "pontos"
++    "validators"
++  ];
+ 
+   build-system = with python3.pkgs; [ poetry-core ];
+ 

@@ -1,17 +1,61 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linphone: symlink sounds
-Date: Wed, 08 Jan 2025 14:58:26 +0000
-Message-ID: <372140.c2577880481@nixpkgs.nixlore.dev>
-In-Reply-To: <372140@nixpkgs.nixlore.dev>
-References: <372140@nixpkgs.nixlore.dev>
+Subject: Build failure: `pkgsi686Linux.nodejs`
+Date: Wed, 08 Jan 2025 14:59:35 +0000
+Message-ID: <372160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372140#issuecomment-2577880481
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372160
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I haven't really used Linphone in a long time (or almost at all). Does this PR fix some issue with the current packaging? For instance, without this PR, sounds in Linphone don't work at all?
+## Steps To Reproduce
 
-This closed issue is probably related, maybe this PR fixes that: https://github.com/NixOS/nixpkgs/issues/219555
+Steps to reproduce the behavior:
+
+1. Make sure that you have a local clone of the Nixpkgs repo.
+
+2. Change directory into your clone of the Nixpkgs repo by running this command:
+
+    ```
+    cd <path-to-nixpkgs-repo>
+    ```
+3. Try to build `pkgsi686Linux.nodejs` by running this command:
+
+    ```
+    nix-build -A pkgsi686Linux.nodejs
+    ```
+## Build log
+
+The build log is too long for me to paste in a GitHub comment, so [I uploaded it as a gist](https://gist.github.com/Jayman2000/fdec793b58426bc9e9f418cf7f6ff7c6).
+
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.8, NixOS, 24.11 (Vicuna), 24.11.712512.3f0a8ac25fb6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+## Notify maintainers
+
+@aduh95
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372160

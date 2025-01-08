@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtklock-userinfo-module: Fix segfault on login
-Date: Wed, 08 Jan 2025 18:42:11 +0000
-Message-ID: <368322.closed.1736361731@nixpkgs.nixlore.dev>
-In-Reply-To: <368322@nixpkgs.nixlore.dev>
-References: <368322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny: use rustls
+Date: Wed, 08 Jan 2025 20:20:49 +0000
+Message-ID: <368241.c2578580239@nixpkgs.nixlore.dev>
+In-Reply-To: <368241@nixpkgs.nixlore.dev>
+References: <368241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368322
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368241#issuecomment-2578580239
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5060

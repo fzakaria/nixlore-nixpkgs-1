@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2026-01-02
-Date: Wed, 08 Jan 2025 13:56:44 +0000
-Message-ID: <371380.merged.1736344604@nixpkgs.nixlore.dev>
-In-Reply-To: <371380@nixpkgs.nixlore.dev>
-References: <371380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-{gc,optimise}: make `dates` parameter more consistent
+Date: Wed, 08 Jan 2025 13:57:19 +0000
+Message-ID: <371483.c2577735757@nixpkgs.nixlore.dev>
+In-Reply-To: <371483@nixpkgs.nixlore.dev>
+References: <371483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371380
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371483#issuecomment-2577735757
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4dbf4eca6ae8b69d71dcb43295c57bbb2542bb7c.
+Totally fine! I can make a future PR, then. I'll put my vote in for standardizing on a string. It breaks the least people's workflows, and matches the systemd standard.

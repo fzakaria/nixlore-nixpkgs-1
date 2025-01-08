@@ -1,47 +1,59 @@
-From: "atagen" <atagen@users.noreply.github.com>
+From: "atagen" <atagen@boss.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocaml-systemd: init at 1.3
-Date: Wed, 08 Jan 2025 05:51:25 +0000
-Message-ID: <372037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocaml-systemd: init at 1.3
+Date: Wed, 08 Jan 2025 05:51:26 +0000
+Message-ID: <372037.patch.a28461436923@nixpkgs.nixlore.dev>
+In-Reply-To: <372037@nixpkgs.nixlore.dev>
+References: <372037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372037/commits/a2846143692374dc6128ce0c75274dcf7acb8bbe
 X-GitHub-Login: atagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- ocaml-systemd: init at 1.3
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+squash
 ---
+ .../ocaml-modules/systemd/default.nix         | 19 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/systemd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372037
-base-commit: 9f044318532c9e80c40a1a7e3a16c1ca9e56e629
+diff --git a/pkgs/development/ocaml-modules/systemd/default.nix b/pkgs/development/ocaml-modules/systemd/default.nix
+new file mode 100644
+index 000000000000..7046f1b9429e
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/systemd/default.nix
+@@ -0,0 +1,19 @@
++{ lib, buildDunePackage, fetchFromGitHub, systemdLibs, }:
++buildDunePackage {
++  pname = "systemd";
++  version = "1.3";
++  src = fetchFromGitHub {
++    owner = "juergenhoetzel";
++    repo = "ocaml-systemd";
++    rev = "1.3";
++    hash = "sha256-/FV+mFhuB3mEZv34XZrA4gO6+QIYssXqurnvkNBTJ2o=";
++  };
++  minimalOCamlVersion = "4.06";
++  propagatedBuildInputs = [ systemdLibs ];
++  meta = {
++    platform = lib.platforms.linux;
++    description = "OCaml module for native access to the systemd facilities";
++    license = lib.licenses.lgpl3Only;
++    maintainers = [ lib.maintainers.atagen ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 093a0638c8c7..2105704520f8 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1819,6 +1819,8 @@ let
+ 
+     syslog-message = callPackage ../development/ocaml-modules/syslog-message { };
+ 
++    systemd = callPackage ../development/ocaml-modules/systemd { };
++
+     ### T ###
+ 
+     taglib = callPackage ../development/ocaml-modules/taglib {

@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.140.1 -> 0.140.2
-Date: Wed, 08 Jan 2025 09:57:05 +0000
-Message-ID: <372078.c2577259229@nixpkgs.nixlore.dev>
-In-Reply-To: <372078@nixpkgs.nixlore.dev>
-References: <372078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.56.0 -> 2.57.0
+Date: Wed, 08 Jan 2025 09:57:06 +0000
+Message-ID: <372077.c2577259260@nixpkgs.nixlore.dev>
+In-Reply-To: <372077@nixpkgs.nixlore.dev>
+References: <372077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372078#issuecomment-2577259229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372077#issuecomment-2577259260
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372078`
+Command: `nixpkgs-review pr 372077`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- hugo
+- chezmoi

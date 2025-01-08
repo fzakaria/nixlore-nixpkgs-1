@@ -1,47 +1,56 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] phosh-mobile-settings: 0.41.0 -> 0.44.0
-Date: Wed, 08 Jan 2025 02:31:32 +0000
-Message-ID: <372008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] phosh-mobile-settings: 0.41.0 -> 0.44.0
+Date: Wed, 08 Jan 2025 02:31:33 +0000
+Message-ID: <372008.patch.424a782c03a9@nixpkgs.nixlore.dev>
+In-Reply-To: <372008@nixpkgs.nixlore.dev>
+References: <372008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372008/commits/424a782c03a970ad067ed456bac6c97fb80c14bf
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note for reviewer: Need patch to fix https://github.com/NixOS/nixpkgs/pull/347307#issuecomment-2571742076
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/phosh/phosh-mobile-settings.nix         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372008
-base-commit: d7d3f1b52838e997732722024153aac2ea4a45c2
+diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+index 00a71e457e1d..d7acf3e46a3d 100644
+--- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
++++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+@@ -10,6 +10,7 @@
+ , wrapGAppsHook4
+ , desktop-file-utils
+ , feedbackd
++, gnome-desktop
+ , gtk4
+ , libadwaita
+ , lm_sensors
+@@ -23,7 +24,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "phosh-mobile-settings";
+-  version = "0.41.0";
++  version = "0.44.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+     owner = "Phosh";
+     repo = "phosh-mobile-settings";
+     rev = "v${version}";
+-    hash = "sha256-t5qngjQcjPltUGbcZ+CF5FbZtZkV/cD3xUhuApQbKHo=";
++    hash = "sha256-ysQ0lwCS1bQLRQg2aoauyAYnhAqM5B7c3neKJvqcsjw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     desktop-file-utils
+     feedbackd
++    gnome-desktop
+     gtk4
+     libadwaita
+     lm_sensors

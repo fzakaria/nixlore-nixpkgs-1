@@ -1,17 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] airwin2rack: init at 2.13.0
-Date: Wed, 08 Jan 2025 10:32:11 +0000
-Message-ID: <371759.c2577335482@nixpkgs.nixlore.dev>
-In-Reply-To: <371759@nixpkgs.nixlore.dev>
-References: <371759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edencommon: skip flaky test everywhere
+Date: Wed, 08 Jan 2025 11:10:30 +0000
+Message-ID: <372055.r2536860313@nixpkgs.nixlore.dev>
+In-Reply-To: <372055@nixpkgs.nixlore.dev>
+References: <372055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371759#issuecomment-2577335482
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372055#pullrequestreview-2536860313
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw: do you mind reviewing my other PRs? (I'm planning to package many more FOSS audio plugins) I currently have an open > PR for airwindows (the vst version) and socalabs-sid.
+Approved.
 
-I can't promise anything, but you are more than welcome to ping me if you want a new audio pkg tested.
+```json
+{
+  "darwin": 12,
+  "linux": 3165
+}
+```
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

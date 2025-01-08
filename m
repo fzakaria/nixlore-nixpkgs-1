@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bastibe" <bastibe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.9.0 -> 0.10.0
-Date: Wed, 08 Jan 2025 15:48:27 +0000
-Message-ID: <371833.merged.1736351307@nixpkgs.nixlore.dev>
-In-Reply-To: <371833@nixpkgs.nixlore.dev>
-References: <371833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soundfile: 0.12.1 -> 0.13.1
+Date: Wed, 08 Jan 2025 15:50:08 +0000
+Message-ID: <371712.c2578011715@nixpkgs.nixlore.dev>
+In-Reply-To: <371712@nixpkgs.nixlore.dev>
+References: <371712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371833
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371712#issuecomment-2578011715
+X-GitHub-Login: bastibe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edd8014f01372dd06ac48375521c60d848d72375.
+This may be related to a bugfix in soundfile, which was merged in v0.13.0: https://github.com/bastibe/python-soundfile/pull/446

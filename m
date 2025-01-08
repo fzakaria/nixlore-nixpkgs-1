@@ -1,15 +1,17 @@
-From: "66Ton99" <66Ton99@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qownnotes
-Date: Mon, 06 Jan 2025 23:38:30 +0000
-Message-ID: <334720.c2574113989@nixpkgs.nixlore.dev>
-In-Reply-To: <334720@nixpkgs.nixlore.dev>
-References: <334720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 11.1.2 -> 11.1.3, build from source
+Date: Wed, 08 Jan 2025 20:52:53 +0000
+Message-ID: <334933.c2578643851@nixpkgs.nixlore.dev>
+In-Reply-To: <334933@nixpkgs.nixlore.dev>
+References: <334933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334720#issuecomment-2574113989
-X-GitHub-Login: 66Ton99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334933#issuecomment-2578643851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[XQuartz](https://www.xquartz.org/) runs more or less OK under M4
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5061

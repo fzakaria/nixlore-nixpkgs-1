@@ -1,47 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-skyline: init at 0.1.3
-Date: Wed, 08 Jan 2025 21:44:43 +0000
-Message-ID: <372227.c2578726119@nixpkgs.nixlore.dev>
-In-Reply-To: <372227@nixpkgs.nixlore.dev>
-References: <372227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.lukko: fix ofd locking on 32bit Linux platforms
+Date: Wed, 08 Jan 2025 21:46:20 +0000
+Message-ID: <372218.merged.1736372780@nixpkgs.nixlore.dev>
+In-Reply-To: <372218@nixpkgs.nixlore.dev>
+References: <372218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372227#issuecomment-2578726119
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372218
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372227`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gh-skyline
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gh-skyline
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gh-skyline
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gh-skyline
+Merged into master as b0f9842abe8ddcdabf8246c0e917b94fd40cf2e9.

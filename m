@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubie: 0.24.0 -> 0.24.1
-Date: Wed, 08 Jan 2025 17:08:09 +0000
-Message-ID: <372120.merged.1736356089@nixpkgs.nixlore.dev>
-In-Reply-To: <372120@nixpkgs.nixlore.dev>
-References: <372120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphone: symlink sounds
+Date: Wed, 08 Jan 2025 17:08:25 +0000
+Message-ID: <372140.c2578189630@nixpkgs.nixlore.dev>
+In-Reply-To: <372140@nixpkgs.nixlore.dev>
+References: <372140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372120
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372140#issuecomment-2578189630
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76ee9e9d24c302671dbe743f3cc58248b29aa583.
+Yes this PR should be a fix for https://github.com/NixOS/nixpkgs/issues/219555

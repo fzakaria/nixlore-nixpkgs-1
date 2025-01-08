@@ -1,13 +1,13 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] seafile-server: fix broken build on GCC 14
-Date: Wed, 08 Jan 2025 04:21:32 +0000
-Message-ID: <370753.rc1906449729@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 04:24:41 +0000
+Message-ID: <370753.rc1906451317@nixpkgs.nixlore.dev>
 In-Reply-To: <370753.rc1906187552@nixpkgs.nixlore.dev>
 References: <370753@nixpkgs.nixlore.dev> <370753.rc1906187552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#discussion_r1906449729
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370753#discussion_r1906451317
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    "test_validate_cert_chains"
 > +    "test_validate_with_root_cert"
 
-I'm sorry, I noticed I'm lost. If my comment doesn't make sense feel free to ignore it, but it appears seafile-server doesn't depend on pysaml2 at all? `nix build github:NixOS/nixpkgs/3d8dc15ab30b5fa6f20e42c357817e337ee0ba3a#seafile-server` (i.e. skipping the second commit of your PR) seems to build just fine.
+oops, that's my mistake -- it's seahub that depends on it. I'd cherry-picked this from the update PR because it's necessary to pass the nixos test, but the commit isn't strictly required for fixing just the build.
+
+I guess it doesn't really belong in this commit.

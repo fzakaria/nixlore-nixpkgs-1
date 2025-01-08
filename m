@@ -1,15 +1,51 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-tasks: 0.6.1 -> 0.8.0
-Date: Wed, 08 Jan 2025 08:13:54 +0000
-Message-ID: <371811.c2577013156@nixpkgs.nixlore.dev>
-In-Reply-To: <371811@nixpkgs.nixlore.dev>
-References: <371811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vanillatd: cleaning
+Date: Wed, 08 Jan 2025 08:14:39 +0000
+Message-ID: <372053.c2577015254@nixpkgs.nixlore.dev>
+In-Reply-To: <372053@nixpkgs.nixlore.dev>
+References: <372053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371811#issuecomment-2577013156
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372053#issuecomment-2577015254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, since @r-ryantm does open PRs to update the package, what does ` passthru.updateScript = nix-update-script { };` bring ?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372053`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vanillara
+- vanillatd

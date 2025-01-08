@@ -1,15 +1,15 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: add darwin version
-Date: Wed, 08 Jan 2025 05:09:14 +0000
-Message-ID: <371984.c2576766121@nixpkgs.nixlore.dev>
-In-Reply-To: <371984@nixpkgs.nixlore.dev>
-References: <371984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: support lockfile v4 escaping
+Date: Wed, 08 Jan 2025 05:18:45 +0000
+Message-ID: <371795.r2536027923@nixpkgs.nixlore.dev>
+In-Reply-To: <371795@nixpkgs.nixlore.dev>
+References: <371795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371984#issuecomment-2576766121
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371795#pullrequestreview-2536027923
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until then you can use my derivation in NUR: `nur.repos.DimitarNestorov.ghostty`
+6119 rebuild now, welp need staging/staging-next.

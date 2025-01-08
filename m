@@ -1,21 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
-Date: Wed, 08 Jan 2025 01:13:32 +0000
-Message-ID: <371449.r2535628139@nixpkgs.nixlore.dev>
-In-Reply-To: <371449@nixpkgs.nixlore.dev>
-References: <371449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: expose the webui as passthru
+Date: Wed, 08 Jan 2025 01:40:45 +0000
+Message-ID: <371246.c2576539759@nixpkgs.nixlore.dev>
+In-Reply-To: <371246@nixpkgs.nixlore.dev>
+References: <371246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#pullrequestreview-2535628139
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371246#issuecomment-2576539759
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@gdamjan Thanks for the PR! Happy to see another person care about this!
 
-Typo in PR title: should be `neurokit2`.
-
-After addressing these remaining issues, lease rewrite your commits so that one addresses biosppy and one addresses neurokit2.
-
-I think it should be possible to enable the neurokit2 tests, potentially disabling one if it's hanging, although `mne` is broken right now; see #370107.
+Im not familiar with this concept. Mind explaining it a bit more in detail? What it does, how it does it TLDR, how that is useful, etc

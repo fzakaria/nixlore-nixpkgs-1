@@ -1,39 +1,15 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] snips-sh: link nixos test
-Date: Wed, 08 Jan 2025 04:46:27 +0000
-Message-ID: <372029.patch.834edf5115eb@nixpkgs.nixlore.dev>
-In-Reply-To: <372029@nixpkgs.nixlore.dev>
-References: <372029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chore(maintainer): updated my gpg key and email
+Date: Wed, 08 Jan 2025 04:47:45 +0000
+Message-ID: <372027.merged.1736311665@nixpkgs.nixlore.dev>
+In-Reply-To: <372027@nixpkgs.nixlore.dev>
+References: <372027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372029/commits/834edf5115eb3cc4204462836b81261d4768a57b
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372027
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snips-sh/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/sn/snips-sh/package.nix b/pkgs/by-name/sn/snips-sh/package.nix
-index 93931e2bc4e7..0ecf744e4d07 100644
---- a/pkgs/by-name/sn/snips-sh/package.nix
-+++ b/pkgs/by-name/sn/snips-sh/package.nix
-@@ -5,6 +5,7 @@
-   sqlite,
-   libtensorflow,
-   withTensorflow ? false,
-+  nixosTests,
- }:
- buildGoModule rec {
-   pname = "snips-sh";
-@@ -22,6 +23,8 @@ buildGoModule rec {
- 
-   buildInputs = [ sqlite ] ++ (lib.optional withTensorflow libtensorflow);
- 
-+  passthru.tests = nixosTests.snips-sh;
-+
-   meta = {
-     description = "passwordless, anonymous SSH-powered pastebin with a human-friendly TUI and web UI";
-     license = lib.licenses.mit;
+Merged into master as dfc2a331f2acbcecae02739a68b9a33e61a03a9b.

@@ -1,29 +1,17 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_cargo-hakari:_0.9.33_=E2=86=92_0.9.35?=
-Date: Wed, 08 Jan 2025 19:00:41 +0000
-Message-ID: <371399.rc1907667627@nixpkgs.nixlore.dev>
-In-Reply-To: <371399.patch.3833a4ca0988@nixpkgs.nixlore.dev>
-References: <371399@nixpkgs.nixlore.dev> <371399.patch.3833a4ca0988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inori: init at 0.2.1
+Date: Wed, 08 Jan 2025 19:03:32 +0000
+Message-ID: <371494.c2578417180@nixpkgs.nixlore.dev>
+In-Reply-To: <371494@nixpkgs.nixlore.dev>
+References: <371494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371399#discussion_r1907667627
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371494#issuecomment-2578417180
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-hakari/package.nix b/pkgs/by-name/ca/cargo-hakari/package.nix
-> @@ -6,16 +6,16 @@
-> [...]
->    pname = "cargo-hakari";
-> -  version = "0.9.33";
-> +  version = "0.9.35";
->  
->    src = fetchFromGitHub {
->      owner = "guppy-rs";
->      repo = "guppy";
->      rev = "cargo-hakari-${version}";
+> Note: There is another PR #371762 which has the upstream developer in it.
 
-```suggestion
-    tag = "cargo-hakari-${version}";
-```
+noted, closing

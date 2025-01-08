@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
-Date: Wed, 08 Jan 2025 17:20:06 +0000
-Message-ID: <345554.rc1907535990@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 17:20:28 +0000
+Message-ID: <345554.rc1907536360@nixpkgs.nixlore.dev>
 In-Reply-To: <345554.rc1907517325@nixpkgs.nixlore.dev>
 References: <345554@nixpkgs.nixlore.dev> <345554.rc1907517325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1907535990
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1907536360
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-h9fr5H6hfi9SqKK9T7dvHiLK3wRKnsxkczwS71Ubh/g=";
 > +    })
 
-That is indeed the correct action, if they are merged in the upstream repository.
-Right now I can force push to my branch, and all the patches would disappear.
+Never mind, cherry-picked that patch instead.

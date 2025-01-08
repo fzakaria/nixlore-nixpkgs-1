@@ -1,19 +1,26 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-tasks: 0.6.1 -> 0.8.0
-Date: Wed, 08 Jan 2025 08:16:52 +0000
-Message-ID: <371811.c2577020564@nixpkgs.nixlore.dev>
-In-Reply-To: <371811@nixpkgs.nixlore.dev>
-References: <371811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edencommon: skip flaky test everywhere
+Date: Wed, 08 Jan 2025 08:18:44 +0000
+Message-ID: <372055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371811#issuecomment-2577020564
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372055
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw, since @r-ryantm does open PRs to update the package, what does ` passthru.updateScript = nix-update-script { };` bring ?
+Follow-up to https://github.com/NixOS/nixpkgs/pull/369477#pullrequestreview-2526544827. The same test fails on Linux
 
-When an update is detected/requested, the update to the new version can be automated (and thus merged automatically with approval from the package maintainer). 
+## Things done
 
-It also simplifies the update process in the case of a manual update.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372055
+base-commit: f2830e4ae2f2540882b4b833b47f0d1c80608add

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: 5.13 -> 6.0-alpha.3
-Date: Wed, 08 Jan 2025 11:39:00 +0000
-Message-ID: <370839.c2577462537@nixpkgs.nixlore.dev>
-In-Reply-To: <370839@nixpkgs.nixlore.dev>
-References: <370839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] faust2: fix cross / strictDeps build
+Date: Wed, 08 Jan 2025 11:48:21 +0000
+Message-ID: <370582.c2577479377@nixpkgs.nixlore.dev>
+In-Reply-To: <370582@nixpkgs.nixlore.dev>
+References: <370582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370839#issuecomment-2577462537
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370582#issuecomment-2577479377
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the reason to update to alpha version ?
+@NixOS/nixpkgs-merge-bot merge

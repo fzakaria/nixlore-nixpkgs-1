@@ -1,57 +1,95 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustPlatform.importCargoLock: support lockfile v4 escaping
-Date: Wed, 08 Jan 2025 09:28:35 +0000
-Message-ID: <372079.patch.31df9b6b1232@nixpkgs.nixlore.dev>
-In-Reply-To: <372079@nixpkgs.nixlore.dev>
-References: <372079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.instructor: 1.6.4 -> 1.7.2
+Date: Wed, 08 Jan 2025 09:35:23 +0000
+Message-ID: <372075.c2577210924@nixpkgs.nixlore.dev>
+In-Reply-To: <372075@nixpkgs.nixlore.dev>
+References: <372075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372079/commits/31df9b6b12329027521e673b11ec775802d94986
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372075#issuecomment-2577210924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0bfdb03af347712c4e110174f64f92313e3d84e0)
----
- pkgs/build-support/rust/import-cargo-lock.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-index e88931d0f383..b39b56f4ccb5 100644
---- a/pkgs/build-support/rust/import-cargo-lock.nix
-+++ b/pkgs/build-support/rust/import-cargo-lock.nix
-@@ -49,6 +49,10 @@ let
- 
-   parsedLockFile = builtins.fromTOML lockFileContents;
- 
-+  # lockfile v1 and v2 don't have the `version` key, so assume v2
-+  # we can implement more fine-grained detection later, if needed
-+  lockFileVersion = parsedLockFile.version or 2;
-+
-   packages = parsedLockFile.package;
- 
-   # There is no source attribute for the source package itself. But
-@@ -202,11 +206,20 @@ let
-         # Cargo is happy with empty metadata.
-         printf '{"files":{},"package":null}' > "$out/.cargo-checksum.json"
- 
-+        ${lib.optionalString (gitParts ? type) ''
-+          gitPartsValue=${lib.escapeShellArg gitParts.value}
-+          # starting with lockfile version v4 the git source url contains encoded query parameters
-+          # our regex parser does not know how to unescape them to get the actual value, so we do it here
-+          ${lib.optionalString (lockFileVersion >= 4) ''
-+            gitPartsValue=$(${lib.getExe python3Packages.python} -c "import sys, urllib.parse; print(urllib.parse.unquote(sys.argv[1]))" "$gitPartsValue")
-+          ''}
-+        ''}
-+
-         # Set up configuration for the vendor directory.
-         cat > $out/.cargo-config <<EOF
--        [source."${gitParts.url}${lib.optionalString (gitParts ? type) "?${gitParts.type}=${gitParts.value}"}"]
-+        [source."${pkg.source}"]
-         git = "${gitParts.url}"
--        ${lib.optionalString (gitParts ? type) "${gitParts.type} = \"${gitParts.value}\""}
-+        ${lib.optionalString (gitParts ? type) "${gitParts.type} = \"$gitPartsValue\""}
-         replace-with = "vendored-sources"
-         EOF
-       ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372075`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  :x: 8 packages failed to build:
+
+- dbx
+- dbx.dist
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+
+  :white_check_mark: 54 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- shell-gpt
+- shell-gpt.dist

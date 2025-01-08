@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat: 4.4.4 -> 4.5.1
-Date: Tue, 07 Jan 2025 19:40:04 +0000
-Message-ID: <365341.c2576088115@nixpkgs.nixlore.dev>
-In-Reply-To: <365341@nixpkgs.nixlore.dev>
-References: <365341@nixpkgs.nixlore.dev>
+Subject: Re: limo: certain icons are missing
+Date: Wed, 08 Jan 2025 18:37:54 +0000
+Message-ID: <365287.c2578363934@nixpkgs.nixlore.dev>
+In-Reply-To: <365287@nixpkgs.nixlore.dev>
+References: <365287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365341#issuecomment-2576088115
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365287#issuecomment-2578363934
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging, @donovanglover, much appreciated! 👍
+> I was able to fix it by setting my `QT_QPA_PLATFORMTHEME` to `gtk2` or `gtk3`. I'm on Sway.
+
+Interesting. We could set that in the wrapper script. However I'm unsure if we'd want the value to be conditional, maybe DE-specific? :thinking:

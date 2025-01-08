@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/zipline: init module
-Date: Wed, 08 Jan 2025 22:04:11 +0000
-Message-ID: <370878.c2578756780@nixpkgs.nixlore.dev>
-In-Reply-To: <370878@nixpkgs.nixlore.dev>
-References: <370878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: passthru clang when stdenv.cc.isClang
+Date: Wed, 08 Jan 2025 22:24:01 +0000
+Message-ID: <370969.c2578786912@nixpkgs.nixlore.dev>
+In-Reply-To: <370969@nixpkgs.nixlore.dev>
+References: <370969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370878#issuecomment-2578756780
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370969#issuecomment-2578786912
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to [v3.7.11](https://github.com/diced/zipline/releases/tag/v3.7.11)
+@hraban well, needing `cc` at runtime is not a common enough ask for `stdenv` to make it completely easy.

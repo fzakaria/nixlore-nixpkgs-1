@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] treewide: drop `darwinMinVersionHook` for macOS < 11
-Date: Wed, 08 Jan 2025 20:03:08 +0000
-Message-ID: <370693.merged.1736366588@nixpkgs.nixlore.dev>
-In-Reply-To: <370693@nixpkgs.nixlore.dev>
-References: <370693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: passthru clang when stdenv.cc.isClang
+Date: Wed, 08 Jan 2025 20:59:26 +0000
+Message-ID: <370969.c2578655048@nixpkgs.nixlore.dev>
+In-Reply-To: <370969@nixpkgs.nixlore.dev>
+References: <370969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370693
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370969#issuecomment-2578655048
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 481c7ead0aafb3d6dfa863ae87e3fdd6badc0b28.
+Purely for what it's worth: I'm surprised this needs such special handling, I would have thought there would be some kind of generic way to specify the compiler through an envvar. Naively I even hoped it would just pick it up from "whatever stdenv is".
+
+Thanks for the patch, anyway 👍

@@ -1,26 +1,25 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] splitcode: add update script; 0.30.0 -> 0.31.2
-Date: Wed, 08 Jan 2025 04:03:11 +0000
-Message-ID: <370167.c2576699375@nixpkgs.nixlore.dev>
-In-Reply-To: <370167@nixpkgs.nixlore.dev>
-References: <370167@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 06:45:56 +0000
+Message-ID: <370167.rc1906556386@nixpkgs.nixlore.dev>
+In-Reply-To: <370167.patch.653c1f69c373@nixpkgs.nixlore.dev>
+References: <370167@nixpkgs.nixlore.dev> <370167.patch.653c1f69c373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#issuecomment-2576699375
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#discussion_r1906556386
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/splitcode/package.nix b/pkgs/by-name/sp/splitcode/package.nix
+> @@ -17,11 +18,9 @@ stdenv.mkDerivation {
+>      owner = "pachterlab";
+>      repo = "splitcode";
+>      rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+    tag = "v${version}";
+```
 
-Command: `nixpkgs-review pr 370167`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- splitcode
+If you don't mind, can you switch to the new `tag` argument please ?

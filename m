@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pscript: disable failing test
-Date: Wed, 08 Jan 2025 13:26:33 +0000
-Message-ID: <372088.c2577670090@nixpkgs.nixlore.dev>
-In-Reply-To: <372088@nixpkgs.nixlore.dev>
-References: <372088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.python-mimeparse: 1.6.0 -> 2.0.0
+Date: Wed, 08 Jan 2025 13:27:28 +0000
+Message-ID: <372091.c2577672032@nixpkgs.nixlore.dev>
+In-Reply-To: <372091@nixpkgs.nixlore.dev>
+References: <372091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372088#issuecomment-2577670090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372091#issuecomment-2577672032
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,34 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372088`
+Command: `nixpkgs-review pr 372091`
 
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- python313Packages.nicegui
-- python313Packages.nicegui-highcharts
-- python313Packages.nicegui-highcharts.dist
-- python313Packages.nicegui.dist
-- python313Packages.vbuild
-- python313Packages.vbuild.dist
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
 
-  :white_check_mark: 15 packages built:
+  :x: 2 packages failed to build:
 
-- python312Packages.nicegui
-- python312Packages.nicegui-highcharts
-- python312Packages.nicegui-highcharts.dist
-- python312Packages.nicegui.dist
-- python312Packages.pscript
-- python312Packages.pscript.dist
-- python312Packages.timetagger
-- python312Packages.timetagger.dist
-- python312Packages.vbuild
-- python312Packages.vbuild.dist
-- python313Packages.pscript
-- python313Packages.pscript.dist
-- python313Packages.timetagger
-- python313Packages.timetagger.dist
-- timetagger
+- python313Packages.pylint-django
+- python313Packages.pylint-django.dist
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.django-tastypie
+- python312Packages.django-tastypie.dist
+- python312Packages.pylint-django
+- python312Packages.pylint-django.dist
+- python312Packages.python-mimeparse
+- python312Packages.python-mimeparse.dist
+- python313Packages.django-tastypie
+- python313Packages.django-tastypie.dist
+- python313Packages.python-mimeparse
+- python313Packages.python-mimeparse.dist

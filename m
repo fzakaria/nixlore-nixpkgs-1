@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stringzilla: 3.11.1 -> 3.11.3
-Date: Wed, 08 Jan 2025 07:40:43 +0000
-Message-ID: <372039.merged.1736322043@nixpkgs.nixlore.dev>
-In-Reply-To: <372039@nixpkgs.nixlore.dev>
-References: <372039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetryPlugins.poetry-plugin-shell: 1.0.0 -> 1.0.1
+Date: Wed, 08 Jan 2025 07:41:34 +0000
+Message-ID: <371972.merged.1736322094@nixpkgs.nixlore.dev>
+In-Reply-To: <371972@nixpkgs.nixlore.dev>
+References: <371972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371972
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a57a7dd208d5d0b50219b66bd2e0807393c7e4b3.
+Merged into master as 0d1fff1c4d35188b415de5a47a9fe67546911cc7.

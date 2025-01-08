@@ -1,420 +1,226 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] ghostunnel.services.default: init
-Date: Wed, 08 Jan 2025 15:34:34 +0000
-Message-ID: <372170.patch.53f97deb26d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] nixos/doc: Add modular services section
+Date: Wed, 08 Jan 2025 15:34:35 +0000
+Message-ID: <372170.patch.b7ded190104f@nixpkgs.nixlore.dev>
 In-Reply-To: <372170@nixpkgs.nixlore.dev>
 References: <372170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170/commits/53f97deb26d3defe67bbe1223efd2c5c4b9def1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170/commits/b7ded190104f8b8af63d10355377b094dbc032f1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix              |   1 +
- nixos/tests/ghostunnel-modular.nix     | 120 +++++++++++++
- pkgs/by-name/gh/ghostunnel/package.nix |   6 +
- pkgs/by-name/gh/ghostunnel/service.nix | 229 +++++++++++++++++++++++++
- 4 files changed, 356 insertions(+)
- create mode 100644 nixos/tests/ghostunnel-modular.nix
- create mode 100644 pkgs/by-name/gh/ghostunnel/service.nix
+ nixos/doc/manual/default.nix                  | 34 +++++++
+ nixos/doc/manual/development/development.md   |  1 +
+ .../manual/development/modular-services.md    | 91 +++++++++++++++++++
+ nixos/doc/manual/redirects.json               | 18 ++++
+ .../src/nixos_render_docs/redirects.py        |  2 +-
+ 5 files changed, 145 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/doc/manual/development/modular-services.md
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index bbd98618e3e7..7bb31005ff41 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -599,6 +599,7 @@ in
-   gerrit = runTest ./gerrit.nix;
-   geth = runTest ./geth.nix;
-   ghostunnel = runTest ./ghostunnel.nix;
-+  ghostunnel-modular = runTest ./ghostunnel-modular.nix;
-   gitdaemon = runTest ./gitdaemon.nix;
-   gitea = handleTest ./gitea.nix { giteaPackage = pkgs.gitea; };
-   github-runner = runTest ./github-runner.nix;
-diff --git a/nixos/tests/ghostunnel-modular.nix b/nixos/tests/ghostunnel-modular.nix
-new file mode 100644
-index 000000000000..a1f17bc03400
---- /dev/null
-+++ b/nixos/tests/ghostunnel-modular.nix
-@@ -0,0 +1,120 @@
-+{ hostPkgs, lib, ... }:
-+{
-+  _class = "nixosTest";
-+  name = "ghostunnel";
-+  nodes = {
-+    backend =
-+      { pkgs, ... }:
-+      {
-+        services.nginx.enable = true;
-+        services.nginx.virtualHosts."backend".root = pkgs.runCommand "webroot" { } ''
-+          mkdir $out
-+          echo hi >$out/hi.txt
-+        '';
-+        networking.firewall.allowedTCPPorts = [ 80 ];
-+      };
-+    service =
-+      { pkgs, ... }:
-+      {
-+        system.services."ghostunnel-plain-old" = {
-+          imports = [ pkgs.ghostunnel.services.default ];
-+          ghostunnel = {
-+            listen = "0.0.0.0:443";
-+            cert = "/root/service-cert.pem";
-+            key = "/root/service-key.pem";
-+            disableAuthentication = true;
-+            target = "backend:80";
-+            unsafeTarget = true;
-+          };
-+        };
-+        system.services."ghostunnel-client-cert" = {
-+          imports = [ pkgs.ghostunnel.services.default ];
-+          ghostunnel = {
-+            listen = "0.0.0.0:1443";
-+            cert = "/root/service-cert.pem";
-+            key = "/root/service-key.pem";
-+            cacert = "/root/ca.pem";
-+            target = "backend:80";
-+            allowCN = [ "client" ];
-+            unsafeTarget = true;
-+          };
-+        };
-+        networking.firewall.allowedTCPPorts = [
-+          443
-+          1443
-+        ];
-+      };
-+    client =
-+      { pkgs, ... }:
-+      {
-+        environment.systemPackages = [
-+          pkgs.curl
-+        ];
-+      };
-+  };
-+
-+  testScript = ''
-+
-+    # prepare certificates
-+
-+    def cmd(command):
-+      print(f"+{command}")
-+      r = os.system(command)
-+      if r != 0:
-+        raise Exception(f"Command {command} failed with exit code {r}")
-+
-+    # Create CA
-+    cmd("${hostPkgs.openssl}/bin/openssl genrsa -out ca-key.pem 4096")
-+    cmd("${hostPkgs.openssl}/bin/openssl req -new -x509 -days 365 -key ca-key.pem -sha256 -subj '/C=NL/ST=Zuid-Holland/L=The Hague/O=Stevige Balken en Planken B.V./OU=OpSec/CN=Certificate Authority' -out ca.pem")
-+
-+    # Create service
-+    cmd("${hostPkgs.openssl}/bin/openssl genrsa -out service-key.pem 4096")
-+    cmd("${hostPkgs.openssl}/bin/openssl req -subj '/CN=service' -sha256 -new -key service-key.pem -out service.csr")
-+    cmd("echo subjectAltName = DNS:service,IP:127.0.0.1 >> extfile.cnf")
-+    cmd("echo extendedKeyUsage = serverAuth >> extfile.cnf")
-+    cmd("${hostPkgs.openssl}/bin/openssl x509 -req -days 365 -sha256 -in service.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -out service-cert.pem -extfile extfile.cnf")
-+
-+    # Create client
-+    cmd("${hostPkgs.openssl}/bin/openssl genrsa -out client-key.pem 4096")
-+    cmd("${hostPkgs.openssl}/bin/openssl req -subj '/CN=client' -new -key client-key.pem -out client.csr")
-+    cmd("echo extendedKeyUsage = clientAuth > extfile-client.cnf")
-+    cmd("${hostPkgs.openssl}/bin/openssl x509 -req -days 365 -sha256 -in client.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -out client-cert.pem -extfile extfile-client.cnf")
-+
-+    cmd("ls -al")
-+
-+    start_all()
-+
-+    # Configuration
-+    service.copy_from_host("ca.pem", "/root/ca.pem")
-+    service.copy_from_host("service-cert.pem", "/root/service-cert.pem")
-+    service.copy_from_host("service-key.pem", "/root/service-key.pem")
-+    client.copy_from_host("ca.pem", "/root/ca.pem")
-+    client.copy_from_host("service-cert.pem", "/root/service-cert.pem")
-+    client.copy_from_host("client-cert.pem", "/root/client-cert.pem")
-+    client.copy_from_host("client-key.pem", "/root/client-key.pem")
-+
-+    backend.wait_for_unit("nginx.service")
-+    service.wait_for_unit("multi-user.target")
-+    service.wait_for_unit("multi-user.target")
-+    client.wait_for_unit("multi-user.target")
-+
-+    # Check assumptions before the real test
-+    client.succeed("bash -c 'diff <(curl -v --no-progress-meter http://backend/hi.txt) <(echo hi)'")
-+
-+    # Plain old simple TLS can connect, ignoring cert
-+    client.succeed("bash -c 'diff <(curl -v --no-progress-meter --insecure https://service/hi.txt) <(echo hi)'")
-+
-+    # Plain old simple TLS provides correct signature with its cert
-+    client.succeed("bash -c 'diff <(curl -v --no-progress-meter --cacert /root/ca.pem https://service/hi.txt) <(echo hi)'")
-+
-+    # Client can authenticate with certificate
-+    client.succeed("bash -c 'diff <(curl -v --no-progress-meter --cert /root/client-cert.pem --key /root/client-key.pem --cacert /root/ca.pem https://service:1443/hi.txt) <(echo hi)'")
-+
-+    # Client must authenticate with certificate
-+    client.fail("bash -c 'diff <(curl -v --no-progress-meter --cacert /root/ca.pem https://service:1443/hi.txt) <(echo hi)'")
-+  '';
-+
-+  meta.maintainers = with lib.maintainers; [
-+    roberth
-+  ];
-+}
-diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
-index f99f296c8bbc..a057dd263d39 100644
---- a/pkgs/by-name/gh/ghostunnel/package.nix
-+++ b/pkgs/by-name/gh/ghostunnel/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   lib,
-   nixosTests,
-+  ghostunnel,
-   apple-sdk_12,
-   darwinMinVersionHook,
- }:
-@@ -39,6 +40,11 @@ buildGoModule rec {
-     podman = nixosTests.podman-tls-ghostunnel;
-   };
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index cd452d761b9c..33a2e250f0a3 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -15,6 +15,7 @@ let
+   inherit (pkgs) buildPackages runCommand docbook_xsl_ns;
  
-+  passthru.services.default = {
-+    imports = [ ./service.nix ];
-+    ghostunnel.package = ghostunnel; # FIXME: finalAttrs.finalPackage
+   inherit (pkgs.lib)
++    evalModules
+     hasPrefix
+     removePrefix
+     flip
+@@ -117,8 +118,41 @@ let
+         ${testOptionsDoc.optionsJSON}/${common.outputPath}/options.json
+     sed -e '/@PYTHON_MACHINE_METHODS@/ {' -e 'r ${testDriverMachineDocstrings}/machine-methods.md' -e 'd' -e '}' \
+       -i ./development/writing-nixos-tests.section.md
++    substituteInPlace ./development/modular-services.md \
++      --replace-fail \
++        '@PORTABLE_SERVICE_OPTIONS@' \
++        ${portableServiceOptions.optionsJSON}/${common.outputPath}/options.json
++    substituteInPlace ./development/modular-services.md \
++      --replace-fail \
++        '@SYSTEMD_SERVICE_OPTIONS@' \
++        ${systemdServiceOptions.optionsJSON}/${common.outputPath}/options.json
+   '';
+ 
++  portableServiceOptions = buildPackages.nixosOptionsDoc {
++    inherit (evalModules { modules = [ ../../modules/system/service/portable/service.nix ]; }) options;
++    inherit revision warningsAreErrors;
++    transformOptions =
++      opt:
++      opt
++      // {
++        # Clean up declaration sites to not refer to the NixOS source tree.
++        declarations = map stripAnyPrefixes opt.declarations;
++      };
 +  };
 +
-   meta = {
-     description = "TLS proxy with mutual authentication support for securing non-TLS backend applications";
-     homepage = "https://github.com/ghostunnel/ghostunnel#readme";
-diff --git a/pkgs/by-name/gh/ghostunnel/service.nix b/pkgs/by-name/gh/ghostunnel/service.nix
++  systemdServiceOptions = buildPackages.nixosOptionsDoc {
++    inherit (evalModules { modules = [ ../../modules/system/service/systemd/service.nix ]; }) options;
++    # TODO: filter out options that are not systemd-specific, maybe also change option prefix to just `service-opt-`?
++    inherit revision warningsAreErrors;
++    transformOptions =
++      opt:
++      opt
++      // {
++        # Clean up declaration sites to not refer to the NixOS source tree.
++        declarations = map stripAnyPrefixes opt.declarations;
++      };
++  };
++
+ in
+ rec {
+   inherit (optionsDoc) optionsJSON optionsNix optionsDocBook;
+diff --git a/nixos/doc/manual/development/development.md b/nixos/doc/manual/development/development.md
+index 76f405c3b29c..37762afb41da 100644
+--- a/nixos/doc/manual/development/development.md
++++ b/nixos/doc/manual/development/development.md
+@@ -12,4 +12,5 @@ writing-documentation.chapter.md
+ nixos-tests.chapter.md
+ developing-the-test-driver.chapter.md
+ testing-installer.chapter.md
++modular-services.md
+ ```
+diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
 new file mode 100644
-index 000000000000..dbc49478a6cb
+index 000000000000..e0b9a1d9c3f8
 --- /dev/null
-+++ b/pkgs/by-name/gh/ghostunnel/service.nix
-@@ -0,0 +1,229 @@
++++ b/nixos/doc/manual/development/modular-services.md
+@@ -0,0 +1,91 @@
++
++# Modular Services {#modular-services}
++
++Status: in development. This functionality is new in NixOS 25.05, and significant changes should be expected. We'd love to hear your feedback in <https://github.com/NixOS/nixpkgs/pull/372170>
++
++Traditionally, NixOS services were defined using sets of options *in* modules, not *as* modules. This made them non-modular, resulting in problems with composability, reuse, and portability.
++
++A *modular service* is a [module] that defines values for a core set of options, including which program to run.
++
++NixOS provides two options into which such modules can be plugged:
++
++- `system.services.<name>`
++- an option for user services (TBD)
++
++Crucially, these options have the type [`attrsOf`] [`submodule`].
++The name of the service is the attribute name corresponding to `attrsOf`.
++<!-- ^ This is how composition is *always* provided, instead of a difficult thing (but this is reference docs, not a changelog) -->
++The `submodule` is pre-loaded with two modules:
++- a generic module that is intended to be portable
++- a module with systemd-specific options, whose values or defaults derive from the generic module's option values.
++
++So note that the default value of `system.services.<name>` is not a complete service. It requires that the user provide a value, and this is typically done by importing a module. For example:
++
++<!-- Not using typical example syntax, because reading this is *not* optional, and should it should not be folded closed. -->
++```nix
 +{
-+  lib,
-+  config,
-+  options,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    concatStringsSep
-+    escapeShellArg
-+    mkDefault
-+    mkIf
-+    mkOption
-+    optional
-+    types
-+    ;
-+  cfg = config.ghostunnel;
-+
-+in
-+{
-+  # https://nixos.org/manual/nixos/unstable/#modular-services
-+  _class = "service";
-+  options = {
-+    ghostunnel = {
-+      package = mkOption {
-+        description = "Package to use for ghostunnel";
-+        type = types.package;
-+      };
-+
-+      listen = mkOption {
-+        description = ''
-+          Address and port to listen on (can be HOST:PORT, unix:PATH).
-+        '';
-+        type = types.str;
-+      };
-+
-+      target = mkOption {
-+        description = ''
-+          Address to forward connections to (can be HOST:PORT or unix:PATH).
-+        '';
-+        type = types.str;
-+      };
-+
-+      keystore = mkOption {
-+        description = ''
-+          Path to keystore (combined PEM with cert/key, or PKCS12 keystore).
-+
-+          NB: storepass is not supported because it would expose credentials via `/proc/*/cmdline`.
-+
-+          Specify this or `cert` and `key`.
-+        '';
-+        type = types.nullOr types.str;
-+        default = null;
-+      };
-+
-+      cert = mkOption {
-+        description = ''
-+          Path to certificate (PEM with certificate chain).
-+
-+          Not required if `keystore` is set.
-+        '';
-+        type = types.nullOr types.str;
-+        default = null;
-+      };
-+
-+      key = mkOption {
-+        description = ''
-+          Path to certificate private key (PEM with private key).
-+
-+          Not required if `keystore` is set.
-+        '';
-+        type = types.nullOr types.str;
-+        default = null;
-+      };
-+
-+      cacert = mkOption {
-+        description = ''
-+          Path to CA bundle file (PEM/X509). Uses system trust store if `null`.
-+        '';
-+        type = types.nullOr types.str;
-+      };
-+
-+      disableAuthentication = mkOption {
-+        description = ''
-+          Disable client authentication, no client certificate will be required.
-+        '';
-+        type = types.bool;
-+        default = false;
-+      };
-+
-+      allowAll = mkOption {
-+        description = ''
-+          If true, allow all clients, do not check client cert subject.
-+        '';
-+        type = types.bool;
-+        default = false;
-+      };
-+
-+      allowCN = mkOption {
-+        description = ''
-+          Allow client if common name appears in the list.
-+        '';
-+        type = types.listOf types.str;
-+        default = [ ];
-+      };
-+
-+      allowOU = mkOption {
-+        description = ''
-+          Allow client if organizational unit name appears in the list.
-+        '';
-+        type = types.listOf types.str;
-+        default = [ ];
-+      };
-+
-+      allowDNS = mkOption {
-+        description = ''
-+          Allow client if DNS subject alternative name appears in the list.
-+        '';
-+        type = types.listOf types.str;
-+        default = [ ];
-+      };
-+
-+      allowURI = mkOption {
-+        description = ''
-+          Allow client if URI subject alternative name appears in the list.
-+        '';
-+        type = types.listOf types.str;
-+        default = [ ];
-+      };
-+
-+      extraArguments = mkOption {
-+        description = "Extra arguments to pass to `ghostunnel server` (shell syntax)";
-+        type = types.separatedString " ";
-+        default = "";
-+      };
-+
-+      unsafeTarget = mkOption {
-+        description = ''
-+          If set, does not limit target to localhost, 127.0.0.1, [::1], or UNIX sockets.
-+
-+          This is meant to protect against accidental unencrypted traffic on
-+          untrusted networks.
-+        '';
-+        type = types.bool;
-+        default = false;
-+      };
-+    };
-+  };
-+
-+  config = {
-+    assertions = [
-+      {
-+        message = ''
-+          At least one access control flag is required.
-+          Set at least one of:
-+            - ${options.ghostunnel.disableAuthentication}
-+            - ${options.ghostunnel.allowAll}
-+            - ${options.ghostunnel.allowCN}
-+            - ${options.ghostunnel.allowOU}
-+            - ${options.ghostunnel.allowDNS}
-+            - ${options.ghostunnel.allowURI}
-+        '';
-+        assertion =
-+          cfg.disableAuthentication
-+          || cfg.allowAll
-+          || cfg.allowCN != [ ]
-+          || cfg.allowOU != [ ]
-+          || cfg.allowDNS != [ ]
-+          || cfg.allowURI != [ ];
-+      }
-+    ];
-+
-+    ghostunnel = {
-+      # Clients should not be authenticated with the public root certificates
-+      # (afaict, it doesn't make sense), so we only provide that default when
-+      # client cert auth is disabled.
-+      cacert = mkIf cfg.disableAuthentication (mkDefault null);
-+    };
-+
-+    # TODO assertions
-+
-+    process = {
-+      executable = pkgs.writeScriptBin "run-ghostunnel" ''
-+        #!${pkgs.runtimeShell}
-+        exec ${lib.getExe cfg.package} ${
-+          concatStringsSep " " (
-+            optional (cfg.keystore != null) "--keystore=$CREDENTIALS_DIRECTORY/keystore"
-+            ++ optional (cfg.cert != null) "--cert=$CREDENTIALS_DIRECTORY/cert"
-+            ++ optional (cfg.key != null) "--key=$CREDENTIALS_DIRECTORY/key"
-+            ++ optional (cfg.cacert != null) "--cacert=$CREDENTIALS_DIRECTORY/cacert"
-+            ++ [
-+              "server"
-+              "--listen"
-+              cfg.listen
-+              "--target"
-+              cfg.target
-+            ]
-+            ++ optional cfg.allowAll "--allow-all"
-+            ++ map (v: "--allow-cn=${escapeShellArg v}") cfg.allowCN
-+            ++ map (v: "--allow-ou=${escapeShellArg v}") cfg.allowOU
-+            ++ map (v: "--allow-dns=${escapeShellArg v}") cfg.allowDNS
-+            ++ map (v: "--allow-uri=${escapeShellArg v}") cfg.allowURI
-+            ++ optional cfg.disableAuthentication "--disable-authentication"
-+            ++ optional cfg.unsafeTarget "--unsafe-target"
-+            ++ [ cfg.extraArguments ]
-+          )
-+        }
-+      '';
-+    };
-+
-+    # refine the service
-+    systemd.service = {
-+      after = [ "network.target" ];
-+      wants = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Restart = "always";
-+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-+        DynamicUser = true;
-+        LoadCredential =
-+          optional (cfg.keystore != null) "keystore:${cfg.keystore}"
-+          ++ optional (cfg.cert != null) "cert:${cfg.cert}"
-+          ++ optional (cfg.key != null) "key:${cfg.key}"
-+          ++ optional (cfg.cacert != null) "cacert:${cfg.cacert}";
-+      };
++  system.services.httpd = {
++    imports = [ nixpkgs.modules.services.foo ];
++    foo.settings = {
++      # ...
 +    };
 +  };
 +}
++```
++
++## Portability {#modular-service-portability}
++
++It is possible to write service modules that are portable. This is done by either avoiding the `systemd` option tree, or by defining process-manager-specific definitions in an optional way:
++
++```nix
++{ config, options, lib, ... }: {
++  _class = "service";
++  config = {
++    process.executable = "${lib.getExe config.foo.program}";
++  } // lib.optionalAttrs (options?systemd) {
++    # ... systemd-specific definitions ...
++  };
++}
++```
++
++This way, the module can be loaded into a configuration manager that does not use systemd, and the `systemd` definitions will be ignored.
++Similarly, other configuration managers can declare their own options for services to customize.
++
++## Composition and Ownership {#modular-service-composition}
++
++Compared to traditional services, modular services are inherently more composable, by virtue of being modules and receiving a user-provided name when imported.
++However, composition can not end there, because services need to be able to interact with each other.
++This can be achieved in two ways:
++1. Users can link services together by providing the necessary NixOS configuration.
++2. Services can be compositions of other services.
++
++These aren't mutually exclusive. In fact, it is a good practice when developing services to first write them as individual services, and then compose them into a higher-level composition. Each of these services is a valid modular service, including their composition.
++
++## Migration {#modular-service-migration}
++
++Many services could be migrated to the modular service system, but even when the modular service system is mature, it is not necessary to migrate all services.
++For instance, many system-wide services are a mandatory part of a desktop system, and it doesn't make sense to have multiple instances of them.
++Moving their logic into separate Nix files may still be beneficial for the efficient evaluation of configurations that don't use those services, but that is a rather minor benefit, unless modular services potentially become the standard way to define services.
++
++<!-- TODO example of a single-instance service -->
++
++## Portable Service Options {#modular-service-options-portable}
++
++```{=include=} options
++id-prefix: service-opt-
++list-id: service-options
++source: @PORTABLE_SERVICE_OPTIONS@
++```
++
++## Systemd-specific Service Options {#modular-service-options-systemd}
++
++```{=include=} options
++id-prefix: systemd-service-opt-
++list-id: systemd-service-options
++source: @SYSTEMD_SERVICE_OPTIONS@
++```
++
++[module]: https://nixos.org/manual/nixpkgs/stable/index.html#module-system
++<!-- TODO: more anchors -->
++[`attrsOf`]: #sec-option-types-composed
++[`submodule`]: #sec-option-types-submodule
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index e08b4d31c36c..d15121c50b0a 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -11,6 +11,24 @@
+   "book-nixos-manual": [
+     "index.html#book-nixos-manual"
+   ],
++  "modular-service-composition": [
++    "index.html#modular-service-composition"
++  ],
++  "modular-service-migration": [
++    "index.html#modular-service-migration"
++  ],
++  "modular-service-options-portable": [
++    "index.html#modular-service-options-portable"
++  ],
++  "modular-service-options-systemd": [
++    "index.html#modular-service-options-systemd"
++  ],
++  "modular-service-portability": [
++    "index.html#modular-service-portability"
++  ],
++  "modular-services": [
++    "index.html#modular-services"
++  ],
+   "module-services-anubis": [
+     "index.html#module-services-anubis"
+   ],
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
+index ba338edeb17a..a9e082c4c370 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
+@@ -94,7 +94,7 @@ class Redirects:
+           - The first element of an identifier's redirects list must denote its current location.
+         """
+         xref_targets = {}
+-        ignored_identifier_patterns = ("opt-", "auto-generated-", "function-library-")
++        ignored_identifier_patterns = ("opt-", "auto-generated-", "function-library-", "service-opt-", "systemd-service-opt")
+         for id, target in initial_xref_targets.items():
+             # filter out automatically generated identifiers from module options and library documentation
+             if id.startswith(ignored_identifier_patterns):

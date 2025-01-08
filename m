@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slicer3d: init at 5.6.2
-Date: Wed, 08 Jan 2025 08:49:16 +0000
-Message-ID: <355116.rc1906805218@nixpkgs.nixlore.dev>
-In-Reply-To: <355116.rc1879007825@nixpkgs.nixlore.dev>
-References: <355116@nixpkgs.nixlore.dev> <355116.rc1879007825@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 08:49:53 +0000
+Message-ID: <355116.rc1906806507@nixpkgs.nixlore.dev>
+In-Reply-To: <355116.patch.1338049e989e@nixpkgs.nixlore.dev>
+References: <355116@nixpkgs.nixlore.dev> <355116.patch.1338049e989e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#discussion_r1906805218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#discussion_r1906806507
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sl/slicer3d/package.nix b/pkgs/by-name/sl/slicer3d/package.nix
 > @@ -0,0 +1,133 @@
 > [...]
-> +        sha256 = "sha256-OUMzGEJI1jyycIqXblfwUzfQO7UMM6owl/9cWnSoUWQ=";
-> +      };
-> +    }
-> +  );
+> +  desktopItems = [
+> +    desktopItem
+> +  ];
 > +
-> +  desktopItem = makeDesktopItem {
-> +    name = "Slicer3D";
-> +    exec = "../Slicer";
+> +  meta = {
+> +    description = "Multi-platform, free open source software for visualization and image computing";
+> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+> +    mainProgram = "Slicer";
 
-Yes, this should always be set to the name of a file in `$out/bin`.
+```suggestion
+    mainProgram = "SlicerApp-real";
+```
+`$out/bin/$mainProgram` must exist.

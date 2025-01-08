@@ -1,17 +1,17 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: create subvols automatically
-Date: Wed, 08 Jan 2025 10:09:12 +0000
-Message-ID: <368449.r2536725651@nixpkgs.nixlore.dev>
-In-Reply-To: <368449@nixpkgs.nixlore.dev>
-References: <368449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pinact: 1.0.0 -> 1.1.2 and set CGO_ENABLED=0
+Date: Wed, 08 Jan 2025 10:29:07 +0000
+Message-ID: <368078.c2577329423@nixpkgs.nixlore.dev>
+In-Reply-To: <368078@nixpkgs.nixlore.dev>
+References: <368078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#pullrequestreview-2536725651
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368078#issuecomment-2577329423
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for pointing out! Bumping to version 1.1.2 unexpectedly added the file under `bin/`. I apologize for overlooking it. 🙇
 
-Reviewed-by: Djabx <Djabx@users.noreply.github.com>
+https://github.com/suzuki-shunsuke/pinact/releases/tag/v1.1.2

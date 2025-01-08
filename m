@@ -1,50 +1,35 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry@lahoda.pro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lsh: init at 1.3.3
-Date: Wed, 08 Jan 2025 15:28:14 +0000
-Message-ID: <372168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dzmitry-lahoda
+Date: Wed, 08 Jan 2025 15:28:15 +0000
+Message-ID: <372168.patch.783dd575e799@nixpkgs.nixlore.dev>
+In-Reply-To: <372168@nixpkgs.nixlore.dev>
+References: <372168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372168/commits/783dd575e799fc6528a5dbb49dde0f75fd55e550
 X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added command line line binary for https://www.latitude.sh/ bare metal provider from https://github.com/latitudesh/lsh
-
-One important question. Binary and package name is same as deprecated `lsh` shell.
-Should I change package name to avoid confusion?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372168
-base-commit: b1ae34c536af78619c44de5a85f07cad0177ea91
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0072f5ab6826..d8f7e361c8eb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6421,6 +6421,12 @@
+     githubId = 15128988;
+     name = "Maksim Dzabraev";
+   };
++  dzmitry-lahoda = {
++    email = "dzmitry@lahoda.pro";
++    github = "dzmitry-lahoda";
++    githubId = 757125;
++    name = "Dzmitry Lahoda";
++  };
+   e1mo = {
+     email = "nixpkgs@e1mo.de";
+     matrix = "@e1mo:chaos.jetzt";

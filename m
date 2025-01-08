@@ -1,15 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwm: add extraSessionCommands option
-Date: Fri, 03 Jan 2025 05:01:56 +0000
-Message-ID: <267471.merged.1735880516@nixpkgs.nixlore.dev>
-In-Reply-To: <267471@nixpkgs.nixlore.dev>
-References: <267471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init Modular Portable Service Layer, proof of concept
+Date: Wed, 08 Jan 2025 22:27:38 +0000
+Message-ID: <267111.c2578795292@nixpkgs.nixlore.dev>
+In-Reply-To: <267111@nixpkgs.nixlore.dev>
+References: <267111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267471
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267111#issuecomment-2578795292
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a1c9891175d1b78c920c58ed62560547017792c.
+I've used this to make a more minimal version incorporating feedback, with docs and tests, over at
+- https://github.com/NixOS/nixpkgs/pull/372170

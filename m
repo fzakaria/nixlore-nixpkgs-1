@@ -1,19 +1,18 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: 7.11.0 -> 7.11.3
-Date: Wed, 08 Jan 2025 12:31:15 +0000
-Message-ID: <372105.r2537026099@nixpkgs.nixlore.dev>
-In-Reply-To: <372105@nixpkgs.nixlore.dev>
-References: <372105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.connexion: 3.1.0 -> 3.2.0
+Date: Wed, 08 Jan 2025 12:35:29 +0000
+Message-ID: <372115.c2577569961@nixpkgs.nixlore.dev>
+In-Reply-To: <372115@nixpkgs.nixlore.dev>
+References: <372115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372105#pullrequestreview-2537026099
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372115#issuecomment-2577569961
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow started
 
-Ran tests locally, all good
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/12670677734
+**Extra args**: ``

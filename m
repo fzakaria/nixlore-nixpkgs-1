@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
-Date: Tue, 07 Jan 2025 15:35:05 +0000
-Message-ID: <361759.rc1905641174@nixpkgs.nixlore.dev>
-In-Reply-To: <361759.patch.6a5dff7af0e7@nixpkgs.nixlore.dev>
-References: <361759@nixpkgs.nixlore.dev> <361759.patch.6a5dff7af0e7@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 09:58:11 +0000
+Message-ID: <361759.rc1906920461@nixpkgs.nixlore.dev>
+In-Reply-To: <361759.rc1905641174@nixpkgs.nixlore.dev>
+References: <361759@nixpkgs.nixlore.dev> <361759.rc1905641174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1905641174
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1906920461
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +        StateDirectory = "glpi-agent";
 > +        WorkingDirectory = "/var/lib/glpi-agent";
 
-Is this also necessary?
+Hi,
+
+Can you explain more what option is a problem for you ? (For my understanding) 
+
+- User = "root"; (Needed for correct right)
+- Restart = "on-failure"; (You probably speak about this ? Why you want to remove ?)
+- StateDirectory = "glpi-agent"; (Needed need for run correctly)
+- WorkingDirectory = "/var/lib/glpi-agent"; (Needed for the folder)
+
+Best Regards

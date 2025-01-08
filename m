@@ -1,28 +1,27 @@
-From: "dantefromhell" <dantefromhell@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: 0.10.7 -> 0.11.1; stalwart-mail.webadmin: 0.1.20 -> 0.1.21
-Date: Wed, 08 Jan 2025 21:54:30 +0000
-Message-ID: <371532.c2578740202@nixpkgs.nixlore.dev>
-In-Reply-To: <371532@nixpkgs.nixlore.dev>
-References: <371532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
+Date: Wed, 08 Jan 2025 22:31:58 +0000
+Message-ID: <371449.rc1907937502@nixpkgs.nixlore.dev>
+In-Reply-To: <371449.rc1905917963@nixpkgs.nixlore.dev>
+References: <371449@nixpkgs.nixlore.dev> <371449.rc1905917963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371532#issuecomment-2578740202
-X-GitHub-Login: dantefromhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1907937502
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build fails for me with:
-```
-    Finished `release` profile [optimized] target(s) in 36m 07s
-Executing cargoInstallPostBuildHook
-Finished cargoInstallPostBuildHook
-Finished cargoBuildHook
-buildPhase completed in 36 minutes 10 seconds
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-Executing cargoInstallHook
-cp: cannot stat 'resources/config/spamfilter': No such file or directory
-```
+> diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    substituteInPlace setup.py \
+> +      --replace-fail '"pytest-runner"' '"pytest"'
+> +  '';
+> +
+> +  build-system = [
+> +    setuptools
+> +    wheel
+> +    pytest_7
 
-The `resources/config/spamfilter` folder has been removed upstream as it got ported from sieve to rust, see https://github.com/stalwartlabs/mail-server/commits/main/resources/config
+Again, I think `pytest_7` should be replaced with pytest - I don't see any reason it's necessary to use this old version of pytest?

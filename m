@@ -1,41 +1,28 @@
-From: "Marvin Vogt" <m@rvinvogt.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hanko: add updateScript
-Date: Wed, 08 Jan 2025 22:22:35 +0000
-Message-ID: <372233.patch.5ed39c27f28c@nixpkgs.nixlore.dev>
-In-Reply-To: <372233@nixpkgs.nixlore.dev>
-References: <372233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Modular services
+Date: Wed, 08 Jan 2025 22:25:11 +0000
+Message-ID: <372170.c2578788352@nixpkgs.nixlore.dev>
+In-Reply-To: <372170@nixpkgs.nixlore.dev>
+References: <372170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372233/commits/5ed39c27f28c3a0a60c810b98ce80a21e5329a7d
-X-GitHub-Login: marvinvogt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2578788352
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hanko/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> I understand the nesting of services but I'm not sure to understand the use in practice. Would this be used to provide opinionated coupling between services? For example there would be a service grouping Nextcloud and Postgres and others to provide an out-of-the-box experience? And this would allow to split that big module into multiple ones?
 
-diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
-index 4b9eff1b10dc..3cc546a630ad 100644
---- a/pkgs/by-name/ha/hanko/package.nix
-+++ b/pkgs/by-name/ha/hanko/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   rustPlatform,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage rec {
-   };
-   cargoHash = "sha256-rlKFS1ppUoyZ1X2PeG8tEB44Ysqi7kCLqR+ECVIdPjs=";
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   postInstall = ''
+This can be used for groupings of multiple "off-the-shelf" services into a common configuration, or for non-trivial services that consist of multiple executables, such as apache cassandra, or even a mix, such as pulsar.
+
+I think the distinguishing factor is that when a sub-service is an off the shelf one, such as a database, admins may prefer to have a single db service with multiple apps that consume it. @ibizaman this is where I think the ideas you've worked out apply.
+This could be a configurable thing as well - a boolean in the "parent" service that controls whether sub-services are generated to fill the requests.
+
+> I'd love to get your input
+
+Of course! I will have a look soon-ish.
+
+> a few [...] questions
+
+Happy to help :)

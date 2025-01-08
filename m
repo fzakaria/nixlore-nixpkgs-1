@@ -1,27 +1,29 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
-Date: Wed, 08 Jan 2025 09:08:42 +0000
-Message-ID: <371923.rc1906848166@nixpkgs.nixlore.dev>
-In-Reply-To: <371923.rc1906842551@nixpkgs.nixlore.dev>
-References: <371923@nixpkgs.nixlore.dev> <371923.rc1906842551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: Pin nodejs to a supported version
+Date: Wed, 08 Jan 2025 09:12:13 +0000
+Message-ID: <371920.rc1906852860@nixpkgs.nixlore.dev>
+In-Reply-To: <371920.rc1906065125@nixpkgs.nixlore.dev>
+References: <371920@nixpkgs.nixlore.dev> <371920.rc1906065125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371923#discussion_r1906848166
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371920#discussion_r1906852860
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rz/rzls/package.nix b/pkgs/by-name/rz/rzls/package.nix
-> @@ -0,0 +1,98 @@
+> diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
+> @@ -41,9 +45,19 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/dotnet/vscode-csharp";
-> +    description = ''
-> +      Razor is a markup syntax for adding server-side logic to web pages. This package
-> +            contains a Razor language server.'';
+> -    yarnConfigHook
+> +    (yarnConfigHook.override {
+> +      fixup-yarn-lock = fixup-yarn-lock.override {
+> +        nodejs-slim = nodejs-slim_20;
+> +      };
+> +      prefetch-yarn-deps = prefetch-yarn-deps.override {
+> +        nodejs-slim = nodejs-slim_20;
+> +      };
 
-This is good.
+> `fixup-yarn-lock` and `prefetch-yarn-deps` don't technically need to be pinned to `nodejs-slim_20` (I tried omitting that part and the resulting files were identical), but I figure it's probably better to stick to one major node version in case future updates (be it to `dashy` or `nodejs`) are problematic with mixed node versions.
+
+Please put a code comment for that instead of a PR review :).

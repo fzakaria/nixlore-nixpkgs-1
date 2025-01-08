@@ -1,13 +1,13 @@
-From: "docbobo" <docbobo@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Wed, 08 Jan 2025 20:46:39 +0000
-Message-ID: <372184.rc1907848006@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 20:49:32 +0000
+Message-ID: <372184.rc1907850665@nixpkgs.nixlore.dev>
 In-Reply-To: <372184.rc1907831714@nixpkgs.nixlore.dev>
 References: <372184@nixpkgs.nixlore.dev> <372184.rc1907831714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#discussion_r1907848006
-X-GitHub-Login: docbobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#discussion_r1907850665
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,16 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.getLib stdenv.cc.cc)
 > +    SDL2
 
-Interesting. It does not do that on aarch64. Will add those dependencies then.
+We can add them just for Linux if it works fine for Darwin:
+
+```nix
+buildInputs =
+  [
+    (lib.getLib stdenv.cc.cc)
+    SDL2
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    libuv
+    lz4
+  ];
+```

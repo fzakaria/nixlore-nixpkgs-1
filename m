@@ -1,17 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.meraki: 1.53.0 -> 1.54.0
-Date: Wed, 08 Jan 2025 21:17:04 +0000
-Message-ID: <372185.r2538310701@nixpkgs.nixlore.dev>
-In-Reply-To: <372185@nixpkgs.nixlore.dev>
-References: <372185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.waste_collection_schedule: 2.5.0 -> 2.6.0
+Date: Wed, 08 Jan 2025 21:18:39 +0000
+Message-ID: <372192.merged.1736371119@nixpkgs.nixlore.dev>
+In-Reply-To: <372192@nixpkgs.nixlore.dev>
+References: <372192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372185#pullrequestreview-2538310701
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372192
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dylanmtaylor <dylanmtaylor@users.noreply.github.com>
+Merged into master as 0bada71884a39e8c39c36c31cc91cf1884389ec6.

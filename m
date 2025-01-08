@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vanillatd: cleaning
-Date: Wed, 08 Jan 2025 08:14:39 +0000
-Message-ID: <372053.c2577015254@nixpkgs.nixlore.dev>
-In-Reply-To: <372053@nixpkgs.nixlore.dev>
-References: <372053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oterm: 0.6.9 -> 0.7.3
+Date: Wed, 08 Jan 2025 08:15:24 +0000
+Message-ID: <372048.r2536362918@nixpkgs.nixlore.dev>
+In-Reply-To: <372048@nixpkgs.nixlore.dev>
+References: <372048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372053#issuecomment-2577015254
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372048#pullrequestreview-2536362918
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 372053`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vanillara
-- vanillatd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vanillara
-- vanillatd
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vanillara
-- vanillatd
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vanillara
-- vanillatd
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oterm: 0.6.9 -> 0.7.3
-Date: Wed, 08 Jan 2025 08:15:31 +0000
-Message-ID: <372048.merged.1736324131@nixpkgs.nixlore.dev>
-In-Reply-To: <372048@nixpkgs.nixlore.dev>
-References: <372048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.6.1 -> 0.8.0
+Date: Wed, 08 Jan 2025 08:15:52 +0000
+Message-ID: <371811.r2536364024@nixpkgs.nixlore.dev>
+In-Reply-To: <371811@nixpkgs.nixlore.dev>
+References: <371811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372048
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371811#pullrequestreview-2536364024
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83524314561b411a64c6c41d5cec0bd658746f9f.
+Approved.
+
+Reviewed-by: l1npengfih <l1npengfih@users.noreply.github.com>

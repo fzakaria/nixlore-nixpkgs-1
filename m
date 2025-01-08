@@ -1,19 +1,26 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] splitcode: add update script; 0.30.0 -> 0.31.2
-Date: Wed, 08 Jan 2025 04:02:15 +0000
-Message-ID: <370167.r2535933763@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jan 2025 04:03:11 +0000
+Message-ID: <370167.c2576699375@nixpkgs.nixlore.dev>
 In-Reply-To: <370167@nixpkgs.nixlore.dev>
 References: <370167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#pullrequestreview-2535933763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370167#issuecomment-2576699375
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 370167`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- splitcode

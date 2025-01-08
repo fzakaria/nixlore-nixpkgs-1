@@ -1,15 +1,17 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linphone: symlink sounds
-Date: Wed, 08 Jan 2025 17:08:25 +0000
-Message-ID: <372140.c2578189630@nixpkgs.nixlore.dev>
-In-Reply-To: <372140@nixpkgs.nixlore.dev>
-References: <372140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20250106 -> 20250107
+Date: Wed, 08 Jan 2025 17:08:29 +0000
+Message-ID: <372117.r2537723362@nixpkgs.nixlore.dev>
+In-Reply-To: <372117@nixpkgs.nixlore.dev>
+References: <372117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372140#issuecomment-2578189630
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372117#pullrequestreview-2537723362
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes this PR should be a fix for https://github.com/NixOS/nixpkgs/issues/219555
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

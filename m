@@ -1,43 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.nia{aml,arm,class,net,py}: fix Numpy 2 upgrade
-Date: Wed, 08 Jan 2025 08:15:52 +0000
-Message-ID: <371234.c2577017894@nixpkgs.nixlore.dev>
-In-Reply-To: <371234@nixpkgs.nixlore.dev>
-References: <371234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.mathcomp: 2.2.0 -> 2.3.0
+Date: Wed, 08 Jan 2025 08:21:47 +0000
+Message-ID: <371472.c2577033371@nixpkgs.nixlore.dev>
+In-Reply-To: <371472@nixpkgs.nixlore.dev>
+References: <371472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371234#issuecomment-2577017894
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371472#issuecomment-2577033371
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371234`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- python312Packages.niaaml
-- python312Packages.niaaml.dist
-- python312Packages.niaarm
-- python312Packages.niaarm.dist
-- python312Packages.niaclass
-- python312Packages.niaclass.dist
-- python312Packages.nianet
-- python312Packages.nianet.dist
-- python312Packages.niapy
-- python312Packages.niapy.dist
-- python313Packages.niaaml
-- python313Packages.niaaml.dist
-- python313Packages.niaarm
-- python313Packages.niaarm.dist
-- python313Packages.niaclass
-- python313Packages.niaclass.dist
-- python313Packages.niapy
-- python313Packages.niapy.dist
+@vbgl CI green both here (except the jobs that are still pending for 2 days but should be redundant with the toolbox CI) and on the nix toolbox https://github.com/coq-community/coq-nix-toolbox/pull/292

@@ -1,17 +1,28 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.mathcomp: 2.2.0 -> 2.3.0
-Date: Wed, 08 Jan 2025 08:47:12 +0000
-Message-ID: <371472.r2536503421@nixpkgs.nixlore.dev>
-In-Reply-To: <371472@nixpkgs.nixlore.dev>
-References: <371472@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_cargo-hakari:_0.9.33_=E2=86=92_0.9.35?=
+Date: Wed, 08 Jan 2025 08:48:45 +0000
+Message-ID: <371399.rc1906802808@nixpkgs.nixlore.dev>
+In-Reply-To: <371399.rc1905554584@nixpkgs.nixlore.dev>
+References: <371399@nixpkgs.nixlore.dev> <371399.rc1905554584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371472#pullrequestreview-2536503421
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371399#discussion_r1906802808
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/cargo-hakari/package.nix b/pkgs/by-name/ca/cargo-hakari/package.nix
+> @@ -6,16 +6,16 @@
+> [...]
+> +  version = "0.9.35";
+>  
+>    src = fetchFromGitHub {
+>      owner = "guppy-rs";
+>      repo = "guppy";
+>      rev = "cargo-hakari-${version}";
+> -    sha256 = "sha256-oJZiGXsOl00Bim/olYYSqt/p3j6dTw25IURcwdXYrAo=";
+> +    sha256 = "sha256-xMgNk82U32AtMeZJ8v2M0faHLAPkXrdIJHwOJcqE9m8=";
 
-Reviewed-by: CohenCyril <CohenCyril@users.noreply.github.com>
+Sure!
+@jonhoo  I have `commited suggestion` it!

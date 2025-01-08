@@ -1,37 +1,52 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hamlib_4: 4.5.5 -> 4.6
-Date: Wed, 08 Jan 2025 21:43:03 +0000
-Message-ID: <372230.patch.e006d7717422@nixpkgs.nixlore.dev>
-In-Reply-To: <372230@nixpkgs.nixlore.dev>
-References: <372230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.ImageMagick: use same version as main imagemagick package
+Date: Wed, 08 Jan 2025 21:43:34 +0000
+Message-ID: <372231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372230/commits/e006d77174229e53a48a000261c4c4fb19c72032
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372231
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hamlib/4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+A recent update to ImageMagick fixed handling of Macintosh PICT files, and updated the PerlMagick test files to match. The PerlMagick package here was still using an old version, however, so its checkPhase was failing. This change makes it use the `version` and `src` of imagemagick.
 
-diff --git a/pkgs/development/libraries/hamlib/4.nix b/pkgs/development/libraries/hamlib/4.nix
-index 1773620a6097..9ca78f90fb60 100644
---- a/pkgs/development/libraries/hamlib/4.nix
-+++ b/pkgs/development/libraries/hamlib/4.nix
-@@ -22,11 +22,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "hamlib";
--  version = "4.5.5";
-+  version = "4.6";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-YByJ8y7SJelSet49ZNDQXSMgLAWuIf+nflnXDuRZf80=";
-+    url = "mirror://sourceforge/hamlib/hamlib-${version}.tar.gz";
-+    hash = "sha256-b4c1ebxODvTlQDE+wqzU8Zi1UQ192Tl6SuaP6P8g0Wc=";
-   };
- 
-   strictDeps = true;
+The new `preConfigure` command runs ImageMagick's top-level `./configure` to create `Makefile.PL` from `Makefile.PL.in`, then does `make perl-quantum-sources` to generate the appropriate module for the ImageMagick configuration being used (Q16HDRI for now). The old `sed` command for include paths seems to no longer be necessary.
+
+Fixes #371857.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+	- No executables, but tested the Perl module with [a basic PerlMagick script](https://xyne.dev/scripts/graphics/konify/) ([derivation here](https://github.com/Rhys-T/nur-packages/blob/master/pkgs/konify/default.nix)).
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372231
+base-commit: f9aff72b1ebe0c6ea9b2d23a2610875242d81159

@@ -1,39 +1,29 @@
-From: "Raagh" <Raagh@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Rose-Pine GTK] Update package to better support gtk4
-Date: Thu, 09 Jan 2025 17:08:39 +0000
-Message-ID: <372431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parseable: init at 1.7.1
+Date: Thu, 09 Jan 2025 17:09:26 +0000
+Message-ID: <372346.rc1909179728@nixpkgs.nixlore.dev>
+In-Reply-To: <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
+References: <372346@nixpkgs.nixlore.dev> <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372431
-X-GitHub-Login: Raagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372346#discussion_r1909179728
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+> diff --git a/pkgs/by-name/pa/parseable/package.nix b/pkgs/by-name/pa/parseable/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "parseable";
+> +  version = "1.7.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "parseablehq";
+> +    repo = "parseable";
+> +    rev = "v${version}";
 
-- Package name: rose-pine-gtk-theme
-- Latest released version: v2.2.0 https://github.com/rose-pine/gtk/releases/tag/v2.2.0
-- Current version on the unstable channel: unstable-2021-02-22, rev 9cd2dd449f911973ec549231a57a070d256da9fd
-- Current version on the stable/release channel: unstable-2021-02-22, rev 9cd2dd449f911973ec549231a57a070d256da9fd
-
-## Checklist
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-@the-argus
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/372431
+```suggestion
+    tag = "v${version}";
+```

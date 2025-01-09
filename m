@@ -1,33 +1,49 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "bb4242" <bb4242@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake.nix: relax checks after shellcheck filter
-Date: Thu, 09 Jan 2025 02:29:53 +0000
-Message-ID: <372270.patch.12cdd04306bc@nixpkgs.nixlore.dev>
-In-Reply-To: <372270@nixpkgs.nixlore.dev>
-References: <372270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix: add Zabbix 7.2 version
+Date: Thu, 09 Jan 2025 02:33:23 +0000
+Message-ID: <372271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372270/commits/12cdd04306bccb5c4bc9ea3e8848e99757c88118
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372271
+X-GitHub-Login: bb4242
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- flake.nix | 4 ----
- 1 file changed, 4 deletions(-)
+This is a simple change that adds a new Zabbix version, 7.2.  [Release notes are here](https://www.zabbix.com/rn/rn7.2.0).
 
-diff --git a/flake.nix b/flake.nix
-index 9873c1c94971..8510ce7e69bd 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -85,10 +85,6 @@
-           self.legacyPackages.${system}.stdenv.hostPlatform.isLinux
-           # Exclude power64 due to "libressl is not available on the requested hostPlatform" with hostPlatform being power64
-           && !self.legacyPackages.${system}.targetPlatform.isPower64
--          # Exclude armv6l-linux due to "cannot bootstrap GHC on this platform ('armv6l-linux' with libc 'defaultLibc')"
--          && system != "armv6l-linux"
--          # Exclude riscv64-linux due to "cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')"
--          && system != "riscv64-linux"
-         )
-       {
-         # Test that ensures that the nixosSystem function can accept a lib argument
+I've verified that the server, web frontend, and agents function correctly by deploying the new packages in a simple homelab setup.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372271
+base-commit: ee3ed524eebc350f5f33d8cec75e57e5f9a83ad4

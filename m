@@ -1,15 +1,17 @@
-From: "M1N0RM1N3R" <M1N0RM1N3R@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [osu-lazer-bin] File picker can't access any files or home directories
-Date: Thu, 09 Jan 2025 20:09:47 +0000
-Message-ID: <372467.c2581160242@nixpkgs.nixlore.dev>
-In-Reply-To: <372467@nixpkgs.nixlore.dev>
-References: <372467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rose-pine-gtk-theme: unstable-2022-09-01 -> 2.2.0
+Date: Thu, 09 Jan 2025 20:12:03 +0000
+Message-ID: <372450.r2540839296@nixpkgs.nixlore.dev>
+In-Reply-To: <372450@nixpkgs.nixlore.dev>
+References: <372450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372467#issuecomment-2581160242
-X-GitHub-Login: M1N0RM1N3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372450#pullrequestreview-2540839296
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried @fufexan's rendition from [his own flake](https://github.com/fufexan/nix-gaming) with `nix run github:fufexan/nix-gaming#osu-lazer-bin --no-write-lock-file`, and after a flurry of admin password prompts, I got in game, and...same story.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

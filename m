@@ -1,47 +1,54 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <jolars@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.clangd_extensions-nvim: update upstream source
-Date: Thu, 09 Jan 2025 08:11:51 +0000
-Message-ID: <372309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.clangd_extensions-nvim: update upstream source
+Date: Thu, 09 Jan 2025 08:11:52 +0000
+Message-ID: <372309.patch.5848e8baff35@nixpkgs.nixlore.dev>
+In-Reply-To: <372309@nixpkgs.nixlore.dev>
+References: <372309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372309/commits/5848e8baff35b94961b5dd90f0820ac30216009e
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Development has moved to sourcehut for this plugin. This commit updates the vim plugins list and generated.nix to account for this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Development has moved to sourcehut.
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix    | 7 +++----
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372309
-base-commit: 79b7a17d293cd247f0dbbc29205ee16cbc456a30
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c9d6a47ffdd9..d692cdebaae5 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1641,13 +1641,12 @@ final: prev:
+   clangd_extensions-nvim = buildVimPlugin {
+     pname = "clangd_extensions.nvim";
+     version = "2024-10-05";
+-    src = fetchFromGitHub {
+-      owner = "p00f";
+-      repo = "clangd_extensions.nvim";
++    src = fetchgit {
++      url = "https://git.sr.ht/~p00f/clangd_extensions.nvim";
+       rev = "8f7b72100883e0e34400d9518d40a03f21e4d0a6";
+       sha256 = "1rlw3h9f9cnbniqqpv9fv2s63g7s4p8ag4n15xja1r4scfxhyrip";
+     };
+-    meta.homepage = "https://github.com/p00f/clangd_extensions.nvim/";
++    meta.homepage = "https://git.sr.ht/~p00f/clangd_extensions.nvim";
+   };
+ 
+   clever-f-vim = buildVimPlugin {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c21f5536c49b..1397eb1365bb 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -134,7 +134,7 @@ https://github.com/declancm/cinnamon.nvim/,HEAD,
+ https://github.com/projekt0n/circles.nvim/,,
+ https://github.com/zootedb0t/citruszest.nvim/,,
+ https://github.com/xavierd/clang_complete/,,
+-https://github.com/p00f/clangd_extensions.nvim/,HEAD,
++https://git.sr.ht/~p00f/clangd_extensions.nvim,HEAD,
+ https://github.com/rhysd/clever-f.vim/,,
+ https://github.com/bbchung/clighter8/,,
+ https://github.com/ekickx/clipboard-image.nvim/,,

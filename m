@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magento-cloud: init at 1.46.1
-Date: Thu, 09 Jan 2025 17:54:37 +0000
-Message-ID: <372239.rc1909231287@nixpkgs.nixlore.dev>
-In-Reply-To: <372239.rc1909198001@nixpkgs.nixlore.dev>
-References: <372239@nixpkgs.nixlore.dev> <372239.rc1909198001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.immutabledict: disable flaky test
+Date: Thu, 09 Jan 2025 17:57:57 +0000
+Message-ID: <372443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372239#discussion_r1909231287
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372443
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magento-cloud/package.nix b/pkgs/by-name/ma/magento-cloud/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +
-> +  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
-> +  # Don't use versionCheckHook for this package. It cannot inject environment variables.
-> +  installCheckPhase = ''
-> +    if [[ "$(HOME="$(mktemp -d)" "$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
+This test fails randomly if the builder is oversubscribed. https://paste.fliegendewurst.eu/W1NRec.log
 
-If my MR https://github.com/NixOS/nixpkgs/pull/370869 had been merged, this would have been as easy as adding a new dependency in `nativeCheckInputs` !
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372443
+base-commit: 269d8608343bfedf649232491a3ac3f73b359a15

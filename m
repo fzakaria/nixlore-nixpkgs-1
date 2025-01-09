@@ -1,23 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: remove with lib from meta
-Date: Thu, 09 Jan 2025 00:34:41 +0000
-Message-ID: <371862.c2578953876@nixpkgs.nixlore.dev>
-In-Reply-To: <371862@nixpkgs.nixlore.dev>
-References: <371862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: init at 1.9.1
+Date: Thu, 09 Jan 2025 00:34:47 +0000
+Message-ID: <371658.rc1908030717@nixpkgs.nixlore.dev>
+In-Reply-To: <371658.rc1908015915@nixpkgs.nixlore.dev>
+References: <371658@nixpkgs.nixlore.dev> <371658.rc1908015915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371862#issuecomment-2578953876
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371658#discussion_r1908030717
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about using `with lib.maintainers;` for the meta.maintainers list?
+> diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-BYCRqb27QWOo74w3O6tfZGEDF3UInsgshsIm9uxOm+8=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir $out/
+> +    cp -R ./* $out
 
-For these trivial cases where you use with to define a list it's fine.
-
-The problem is when you add basically a with with an attrset inside, or with nested structures (that's how I am modeling the lint rule until I can think on something better.
-
-BTW the chungus PR is not meant to be merged at once but be dismembered into small PRs that anyone can use the chungus to have a starting point and tweak possible issues.
-
-The chungus approach was much simpler to flow through the process. I can in one hour edit like thousands of files and use substitution (I copypasted substituteInPlace to my bashrc-like scheme) for some simple replacement scenarios.
+You're totally right. Thanks.

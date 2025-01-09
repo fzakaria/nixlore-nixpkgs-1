@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/perlless: disable NixOS documentation
-Date: Wed, 08 Jan 2025 16:25:26 +0000
-Message-ID: <364544.c2578095969@nixpkgs.nixlore.dev>
-In-Reply-To: <364544@nixpkgs.nixlore.dev>
-References: <364544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neo4j: add advertisedAddress options
+Date: Thu, 09 Jan 2025 18:24:27 +0000
+Message-ID: <364250.c2580984376@nixpkgs.nixlore.dev>
+In-Reply-To: <364250@nixpkgs.nixlore.dev>
+References: <364250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364544#issuecomment-2578095969
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364250#issuecomment-2580984376
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source is probably https://github.com/NixOS/nixpkgs/blob/e6914ee14cc9ef2221e9ac323c59cab1ae029684/nixos/modules/misc/documentation.nix#L155
+Does a change like this warrant a comment in the release notes that the interface of the module is changing?

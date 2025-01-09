@@ -1,19 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.48.0 -> 1.49.0
-Date: Thu, 09 Jan 2025 13:58:17 +0000
-Message-ID: <372035.c2580261432@nixpkgs.nixlore.dev>
-In-Reply-To: <372035@nixpkgs.nixlore.dev>
-References: <372035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: init at 1.9.1
+Date: Thu, 09 Jan 2025 13:59:31 +0000
+Message-ID: <371658.rc1908854460@nixpkgs.nixlore.dev>
+In-Reply-To: <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
+References: <371658@nixpkgs.nixlore.dev> <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372035#issuecomment-2580261432
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371658#discussion_r1908854460
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@aaronjheng merge failed:
-```
-405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-```
+> diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = pname;
+> +    tag = version;
+> +    hash = "sha256-BYCRqb27QWOo74w3O6tfZGEDF3UInsgshsIm9uxOm+8=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out
+> +    cp -R . $out
+
+this will have the same issue as the ln approach, the problem is the mkdir

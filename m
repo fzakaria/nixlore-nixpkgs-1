@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-compute-runtime: 24.48.31907.7 -> 24.52.32224.5
-Date: Thu, 09 Jan 2025 13:34:56 +0000
-Message-ID: <372376.patch.d2d61f18a4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <372376@nixpkgs.nixlore.dev>
-References: <372376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.zotcite: init at 2024-11-21
+Date: Thu, 09 Jan 2025 13:35:07 +0000
+Message-ID: <372370.c2580174019@nixpkgs.nixlore.dev>
+In-Reply-To: <372370@nixpkgs.nixlore.dev>
+References: <372370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372376/commits/d2d61f18a4f855e0be22acea320a7f81f90f07f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372370#issuecomment-2580174019
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-compute-runtime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
-index 94e34d40423d..e23cab5ffb20 100644
---- a/pkgs/by-name/in/intel-compute-runtime/package.nix
-+++ b/pkgs/by-name/in/intel-compute-runtime/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-compute-runtime";
--  version = "24.48.31907.7";
-+  version = "24.52.32224.5";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     rev = version;
--    hash = "sha256-1YWPCVvG4jjEIDrkAfljhnXYlW0TTiPBCp2mhInuOfY=";
-+    hash = "sha256-Unoh33bZFsMCqJ2hWEYVEdMF2V/aSIDynThz1pUyM7Q=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372370`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.zotcite
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.zotcite
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.zotcite
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.zotcite
+- vimPluginsUpdater

@@ -1,38 +1,39 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Raagh" <Raagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] virglrenderer: trim dependencies on darwin
-Date: Thu, 09 Jan 2025 17:02:43 +0000
-Message-ID: <372430.patch.7d88b09df75c@nixpkgs.nixlore.dev>
-In-Reply-To: <372430@nixpkgs.nixlore.dev>
-References: <372430@nixpkgs.nixlore.dev>
+Subject: [Rose-Pine GTK] Update package to better support gtk4
+Date: Thu, 09 Jan 2025 17:08:39 +0000
+Message-ID: <372431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372430/commits/7d88b09df75c88d66a6f1d8597436a31b4c859c5
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372431
+X-GitHub-Login: Raagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
----
- pkgs/by-name/vi/virglrenderer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
-index cc23647d5fed..fc9f165f6369 100644
---- a/pkgs/by-name/vi/virglrenderer/package.nix
-+++ b/pkgs/by-name/vi/virglrenderer/package.nix
-@@ -29,12 +29,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs =
-     [
--      libGLU
-       libepoxy
--      libX11
-     ]
-     ++ lib.optionals vaapiSupport [ libva ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      libGLU
-+      libX11
-       libdrm
-       libgbm
-     ];
+- Package name: rose-pine-gtk-theme
+- Latest released version: v2.2.0 https://github.com/rose-pine/gtk/releases/tag/v2.2.0
+- Current version on the unstable channel: unstable-2021-02-22, rev 9cd2dd449f911973ec549231a57a070d256da9fd
+- Current version on the stable/release channel: unstable-2021-02-22, rev 9cd2dd449f911973ec549231a57a070d256da9fd
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+@the-argus
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372431

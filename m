@@ -1,17 +1,23 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyxt: drop dependency on notify-osd
-Date: Thu, 09 Jan 2025 18:55:44 +0000
-Message-ID: <369018.r2540708152@nixpkgs.nixlore.dev>
-In-Reply-To: <369018@nixpkgs.nixlore.dev>
-References: <369018@nixpkgs.nixlore.dev>
+Subject: Re: Showing "No space left on device" even though clearly having enough space
+Date: Thu, 09 Jan 2025 18:58:29 +0000
+Message-ID: <368739.c2581042827@nixpkgs.nixlore.dev>
+In-Reply-To: <368739@nixpkgs.nixlore.dev>
+References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369018#pullrequestreview-2540708152
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2581042827
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do you never find the need to recover files?
 
-Reviewed-by: Uthar <Uthar@users.noreply.github.com>
+I usually pick larger drives over faster drives, and the less often there is a cleanup pressure, the fewer mistaken deletions there are.
+
+(Things created via direct user input often live either under version control or under «no removal ever» rules)
+
+And features helping against misguided intentional removal won't remove the need for setting up backups…
+
+(Separately, most of file management I do goes through CLI tooling, and the options for soft-deletion there are probably different than for GUI)

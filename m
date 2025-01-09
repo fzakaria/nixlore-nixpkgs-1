@@ -1,43 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cleanlab: fix build by patching numpy2 incompatibilities
-Date: Thu, 09 Jan 2025 14:21:41 +0000
-Message-ID: <372059.c2580348135@nixpkgs.nixlore.dev>
-In-Reply-To: <372059@nixpkgs.nixlore.dev>
-References: <372059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpulsar: 3.6.0 -> 3.7.0
+Date: Thu, 09 Jan 2025 14:22:05 +0000
+Message-ID: <372378.r2540058055@nixpkgs.nixlore.dev>
+In-Reply-To: <372378@nixpkgs.nixlore.dev>
+References: <372378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372059#issuecomment-2580348135
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372378#pullrequestreview-2540058055
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372059`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
+Reviewed-by: gaelreyrol <gaelreyrol@users.noreply.github.com>

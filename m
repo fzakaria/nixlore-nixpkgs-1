@@ -1,159 +1,59 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "mastermines1" <mastermines1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gping: move to pkgs/by-name
-Date: Thu, 09 Jan 2025 00:53:50 +0000
-Message-ID: <372259.patch.41cf2b03a58a@nixpkgs.nixlore.dev>
-In-Reply-To: <372259@nixpkgs.nixlore.dev>
-References: <372259@nixpkgs.nixlore.dev>
+Subject: Spotify-cli-linux. Tuple index out of range.
+Date: Thu, 09 Jan 2025 00:55:30 +0000
+Message-ID: <372260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372259/commits/41cf2b03a58aa938d47e14c1d87d11bb2fc3558e
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372260
+X-GitHub-Login: mastermines1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gping/package.nix       | 56 +++++++++++++++++++++++++
- pkgs/tools/networking/gping/default.nix | 56 -------------------------
- pkgs/top-level/all-packages.nix         |  2 -
- 3 files changed, 56 insertions(+), 58 deletions(-)
- create mode 100644 pkgs/by-name/gp/gping/package.nix
- delete mode 100644 pkgs/tools/networking/gping/default.nix
+## Describe the bug
 
-diff --git a/pkgs/by-name/gp/gping/package.nix b/pkgs/by-name/gp/gping/package.nix
-new file mode 100644
-index 000000000000..62c36d0b1db7
---- /dev/null
-+++ b/pkgs/by-name/gp/gping/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  iputils,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gping";
-+  version = "1.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "orf";
-+    repo = "gping";
-+    tag = "gping-v${version}";
-+    hash = "sha256-RTjYgsi3PmmPufdTcxZr+Laipa32Kkq1M1eHSAJVWZQ=";
-+  };
-+
-+  cargoHash = "sha256-c1GCF7Nztv7EpnPGPMRKdAQmeauy6OfI97e0nZWXe7E=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [ iputils ];
-+
-+  postInstall = ''
-+    installManPage gping.1
-+  '';
-+
-+  # Requires internet access
-+  checkFlags = [
-+    "--skip=test::tests::test_integration_any"
-+    "--skip=test::tests::test_integration_ip6"
-+    "--skip=test::tests::test_integration_ipv4"
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Ping, but with a graph";
-+    homepage = "https://github.com/orf/gping";
-+    changelog = "https://github.com/orf/gping/releases/tag/gping-v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ cafkafk ];
-+    mainProgram = "gping";
-+  };
-+}
-diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
-deleted file mode 100644
-index 62c36d0b1db7..000000000000
---- a/pkgs/tools/networking/gping/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  stdenv,
--  rustPlatform,
--  fetchFromGitHub,
--  installShellFiles,
--  iputils,
--  versionCheckHook,
--  nix-update-script,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "gping";
--  version = "1.19.0";
--
--  src = fetchFromGitHub {
--    owner = "orf";
--    repo = "gping";
--    tag = "gping-v${version}";
--    hash = "sha256-RTjYgsi3PmmPufdTcxZr+Laipa32Kkq1M1eHSAJVWZQ=";
--  };
--
--  cargoHash = "sha256-c1GCF7Nztv7EpnPGPMRKdAQmeauy6OfI97e0nZWXe7E=";
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [ iputils ];
--
--  postInstall = ''
--    installManPage gping.1
--  '';
--
--  # Requires internet access
--  checkFlags = [
--    "--skip=test::tests::test_integration_any"
--    "--skip=test::tests::test_integration_ip6"
--    "--skip=test::tests::test_integration_ipv4"
--  ];
--
--  doInstallCheck = true;
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--
--  versionCheckProgramArg = [ "--version" ];
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "Ping, but with a graph";
--    homepage = "https://github.com/orf/gping";
--    changelog = "https://github.com/orf/gping/releases/tag/gping-v${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ cafkafk ];
--    mainProgram = "gping";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index feff714b2c7f..aafa7c850c29 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2328,8 +2328,6 @@ with pkgs;
-     inherit (darwin) libobjc libresolv;
-   };
- 
--  gping = callPackage ../tools/networking/gping { };
--
-   greg = callPackage ../applications/audio/greg {
-     pythonPackages = python3Packages;
-   };
+Spotify-cli-linux does not work as intended and always produces an error.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. nix run nixpkgs#spotify-cli-linux -- --pause 
+2. Observe error
+
+## Expected behavior
+
+Spotify to be pause/played as well as skipped.
+
+## Screenshots
+
+![image](https://github.com/user-attachments/assets/cccca954-7250-4194-807a-a29a0c48ea4e)
+
+
+## Metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.05 (Warbler), 25.05.20250104.8f3e1f8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/khbvilmsrv4l69nwd52h27j1mp44a0xi-source`
+
+## Notify maintainers
+
+@r-ryantm @Aleksanaa 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372260

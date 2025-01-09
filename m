@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tanka: 0.31.0 -> 0.31.1
-Date: Thu, 09 Jan 2025 17:48:48 +0000
-Message-ID: <372442.patch.bfe191ca75c5@nixpkgs.nixlore.dev>
-In-Reply-To: <372442@nixpkgs.nixlore.dev>
-References: <372442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magento-cloud: init at 1.46.1
+Date: Thu, 09 Jan 2025 17:54:37 +0000
+Message-ID: <372239.rc1909231287@nixpkgs.nixlore.dev>
+In-Reply-To: <372239.rc1909198001@nixpkgs.nixlore.dev>
+References: <372239@nixpkgs.nixlore.dev> <372239.rc1909198001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372442/commits/bfe191ca75c559b4dac32149db25ec5f9e63c4b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372239#discussion_r1909231287
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tanka/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/magento-cloud/package.nix b/pkgs/by-name/ma/magento-cloud/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +
+> +  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
+> +  # Don't use versionCheckHook for this package. It cannot inject environment variables.
+> +  installCheckPhase = ''
+> +    if [[ "$(HOME="$(mktemp -d)" "$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
 
-diff --git a/pkgs/by-name/ta/tanka/package.nix b/pkgs/by-name/ta/tanka/package.nix
-index 66db433fcfd8..79f2acbc612e 100644
---- a/pkgs/by-name/ta/tanka/package.nix
-+++ b/pkgs/by-name/ta/tanka/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tanka";
--  version = "0.31.0";
-+  version = "0.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-h7oIL9MWah5kEBj0N6Ro53P0T9fF0B8qdfv1031vLN8=";
-+    sha256 = "sha256-q/tIG+RS/guRcKLo1iXmXi8IcgXS2pfJNFEvn/jxFks=";
-   };
- 
-   vendorHash = "sha256-/8tPq/piCrguFoRigzGoAUSBJ2C1AY0ghyHosPE5n68=";
+If my MR https://github.com/NixOS/nixpkgs/pull/370869 had been merged, this would have been as easy as adding a new dependency in `nativeCheckInputs` !

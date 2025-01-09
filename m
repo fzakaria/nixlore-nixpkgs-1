@@ -1,59 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.nad-receiver: refactor
-Date: Thu, 09 Jan 2025 13:17:22 +0000
-Message-ID: <372368.patch.593d18f415a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.nad-receiver: add standard-telnetlib for Python 3.13
+Date: Thu, 09 Jan 2025 13:17:23 +0000
+Message-ID: <372368.patch.1c7a42f67817@nixpkgs.nixlore.dev>
 In-Reply-To: <372368@nixpkgs.nixlore.dev>
 References: <372368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372368/commits/593d18f415a69718c0b4e20f899a71905cade908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372368/commits/1c7a42f6781774fad70c7b57dee7c5a33d6ab9f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nad-receiver/default.nix           | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nad-receiver/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nad-receiver/default.nix b/pkgs/development/python-modules/nad-receiver/default.nix
-index 1eb1000f0259..5b8e4e0b6e9a 100644
+index 5b8e4e0b6e9a..35b6cacf54f8 100644
 --- a/pkgs/development/python-modules/nad-receiver/default.nix
 +++ b/pkgs/development/python-modules/nad-receiver/default.nix
-@@ -4,12 +4,14 @@
+@@ -1,11 +1,13 @@
+ {
+   lib,
+-  pyserial,
    buildPythonPackage,
    fetchFromGitHub,
++  pyserial,
    pytestCheckHook,
-+  pythonAtLeast,
-+  setuptools,
+   pythonAtLeast,
++  pythonOlder,
+   setuptools,
++  standard-telnetlib,
  }:
  
  buildPythonPackage rec {
-   pname = "nad-receiver";
+@@ -13,6 +15,8 @@ buildPythonPackage rec {
    version = "0.3.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  disabled = pythonOlder "3.7";
++
    src = fetchFromGitHub {
      owner = "joopert";
-@@ -18,7 +20,9 @@ buildPythonPackage rec {
-     hash = "sha256-jRMk/yMA48ei+g/33+mMYwfwixaKTMYcU/z/VOoJbvY=";
-   };
+     repo = "nad_receiver";
+@@ -22,7 +26,7 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = [ pyserial ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ pyserial ];
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ pyserial ];
++  dependencies = [ pyserial ] ++ lib.optionals (pythonAtLeast "3.13") [ standard-telnetlib ];
  
    nativeCheckInputs = [ pytestCheckHook ];
  
-@@ -27,7 +31,8 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python interface for NAD receivers";
-     homepage = "https://github.com/joopert/nad_receiver";
--    license = with licenses; [ mit ];
-+    changelog = "https://github.com/joopert/nad_receiver/releases/tag/${version}";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }

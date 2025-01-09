@@ -1,55 +1,38 @@
-From: "ElrohirGT" <ElrohirGT@users.noreply.github.com>
+From: "mistydemeo" <mistydemeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wezterm 20240203-110809-5046fc22: App starts but doesn't display text on the screen, instead everything is just squares
-Date: Thu, 09 Jan 2025 01:22:30 +0000
-Message-ID: <372263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-dist: 0.27.1 -> 0.28.0
+Date: Thu, 09 Jan 2025 01:24:36 +0000
+Message-ID: <372264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372263
-X-GitHub-Login: ElrohirGT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372264
+X-GitHub-Login: mistydemeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Things done
 
-I have a [NixOS setup](https://github.com/ElrohirGT/ConfigurationFiles) and I've been trying ghostty for a while now, decided to try out wezterm again and when I tried to run it, it can't display text for some reason! Instead the screen looks like this:
-
-![image](https://github.com/user-attachments/assets/07b0db91-6f7c-48c5-a9ce-b876ceb1ecd4)
-
-If I try to write something with the keyboard, it just keeps adding square characters. I previously installed it on my system and worked without issue but that was when I still had NixOS 23.11.
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Install wezterm from the stable NixOS 24.11
-2. Launch it
-
-## Expected behavior
-
-I expected the application to display the normal text when you enter the terminal.
-
-## Screenshots
-
-## Additional context
-
-I tried to install it from both, Home Manager and my Configuration.nix. Both deal the same result even after rebooting the system.
-
-## Metadata
-
-## Notify maintainers
-
-@mimame @SuperSandro2000
----
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/372263
+GitHub: https://github.com/NixOS/nixpkgs/pull/372264
+base-commit: c79c52d6ddeccbdfa7366d7cbd732d59ee33c36f

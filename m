@@ -1,86 +1,51 @@
-From: "NovaViper" <coder.nova99@mailbox.org>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tmuxPlugins.tmux-which-key: init at unstable-2024-06-08
-Date: Thu, 09 Jan 2025 18:49:27 +0000
-Message-ID: <372455.patch.d5bc05a4c961@nixpkgs.nixlore.dev>
-In-Reply-To: <372455@nixpkgs.nixlore.dev>
-References: <372455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.liquidctl: 1.13.0 -> 1.14.0
+Date: Thu, 09 Jan 2025 18:53:46 +0000
+Message-ID: <372456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455/commits/d5bc05a4c961f27e4400b3f15e26a7dc41b0ed84
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372456
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix            |  4 ++
- .../tmux-plugins/tmux-which-key/default.nix   | 45 +++++++++++++++++++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/misc/tmux-plugins/tmux-which-key/default.nix
+Bumped to current upstream version.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 39aabfb30332..70e994389e80 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -882,6 +882,10 @@ in rec {
-     };
-   };
- 
-+  tmux-which-key = pkgs.callPackage ./tmux-which-key {
-+    inherit mkTmuxPlugin;
-+  };
-+
-   yank = mkTmuxPlugin {
-     pluginName = "yank";
-     version = "unstable-2023-07-19";
-diff --git a/pkgs/misc/tmux-plugins/tmux-which-key/default.nix b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
-new file mode 100644
-index 000000000000..a86ffb6a0308
---- /dev/null
-+++ b/pkgs/misc/tmux-plugins/tmux-which-key/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  mkTmuxPlugin,
-+  fetchFromGitHub,
-+  lib,
-+  check-jsonschema,
-+  python3,
-+}:
-+mkTmuxPlugin {
-+  pluginName = "tmux-which-key";
-+  rtpFilePath = "plugin.sh.tmux";
-+  version = "0-unstable-2024-06-08";
-+  buildInputs = [
-+    check-jsonschema
-+    (python3.withPackages (ps: with ps; [ pyyaml ]))
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace plugin.sh.tmux --replace-fail \
-+      python3 "${lib.getExe (python3.withPackages (ps: with ps; [ pyyaml ]))}"
-+  '';
-+
-+  preInstall = ''
-+    rm -rf plugin/pyyaml
-+    ln -s ${python3.pkgs.pyyaml.src} plugin/pyyaml
-+  '';
-+
-+  postInstall = ''
-+    patchShebangs plugin.sh.tmux plugin/build.py
-+  '';
-+
-+  src = fetchFromGitHub {
-+    owner = "alexwforsythe";
-+    repo = "tmux-which-key";
-+    rev = "1f419775caf136a60aac8e3a269b51ad10b51eb6";
-+    hash = "sha256-X7FunHrAexDgAlZfN+JOUJvXFZeyVj9yu6WRnxMEA8E=";
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/alexwforsythe/tmux-which-key";
-+    description = "Tmux plugin that allows users to select actions from a customizable popup menu";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ novaviper ];
-+  };
-+}
+Removed now obsolete pillow compatibility patch on the way.
+
+Successfully ran basic tests standalone and with coolercontrol on available hardware (NZXT Kraken 2023).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372456
+base-commit: e9847f6a8b33cdad8647037c65379f16dd8a9284

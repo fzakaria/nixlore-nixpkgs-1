@@ -1,17 +1,41 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic: use qt6 version of kdialog
-Date: Thu, 09 Jan 2025 22:36:13 +0000
-Message-ID: <372495.r2541079349@nixpkgs.nixlore.dev>
-In-Reply-To: <372495@nixpkgs.nixlore.dev>
-References: <372495@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts due to dconf profile
+Date: Thu, 09 Jan 2025 22:38:38 +0000
+Message-ID: <372216.c2581377912@nixpkgs.nixlore.dev>
+In-Reply-To: <372216@nixpkgs.nixlore.dev>
+References: <372216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372495#pullrequestreview-2541079349
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-2581377912
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Are you setting `programs.dconf.profiles.user.databases` manually @eclairevoyant?
 
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+Yes, for GTK theming. And I have to resize the file-chooser to prevent crashes in some programs (~~some browser iirc?~~ EDIT - it's from https://github.com/NixOS/nixpkgs/issues/307095#issuecomment-2081611336 though I assume it's fixed now, perhaps I can remove that bit.)
+
+```nix
+    programs = {
+      dconf.profiles.user.databases = [
+        {
+          settings = {
+            "org/gnome/desktop/interface" = {
+              color-scheme = "prefer-dark";
+              icon-theme = cfg.icon.name;
+              gtk-theme = cfg.colors.name;
+            };
+            "org/gtk/settings/file-chooser" = {
+              # set a reasonable default to prevent crashes
+              window-size = "(-1, -1)";
+            };
+          };
+        }
+      ];
+    };
+```
+
+> What is $DCONF_PROFILE set to on your system and are you setting it yourself anywhere?
+
+It's unset.

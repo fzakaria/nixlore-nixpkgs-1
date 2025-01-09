@@ -1,19 +1,29 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docs: fix typo
-Date: Thu, 09 Jan 2025 17:00:31 +0000
-Message-ID: <372394.r2540470050@nixpkgs.nixlore.dev>
-In-Reply-To: <372394@nixpkgs.nixlore.dev>
-References: <372394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.8.8 -> 1.9.0
+Date: Thu, 09 Jan 2025 17:02:24 +0000
+Message-ID: <372424.rc1909170974@nixpkgs.nixlore.dev>
+In-Reply-To: <372424.patch.ee1d8d4d66c4@nixpkgs.nixlore.dev>
+References: <372424@nixpkgs.nixlore.dev> <372424.patch.ee1d8d4d66c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372394#pullrequestreview-2540470050
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372424#discussion_r1909170974
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+> @@ -15,16 +15,16 @@
+> [...]
+>      pname = "opentofu";
+> -    version = "1.8.8";
+> +    version = "1.9.0";
+>  
+>      src = fetchFromGitHub {
+>        owner = "opentofu";
+>        repo = "opentofu";
+>        rev = "v${version}";
 
-lgtm
-
-Reviewed-by: qxrein <qxrein@users.noreply.github.com>
+```suggestion
+      tag = "v${version}";
+```

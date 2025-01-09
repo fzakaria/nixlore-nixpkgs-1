@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.plugins: add several plugins
-Date: Sun, 05 Jan 2025 13:57:17 +0000
-Message-ID: <352979.rc1903276854@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 14:55:36 +0000
+Message-ID: <352979.rc1908958404@nixpkgs.nixlore.dev>
 In-Reply-To: <352979.rc1900084481@nixpkgs.nixlore.dev>
 References: <352979@nixpkgs.nixlore.dev> <352979.rc1900084481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979#discussion_r1903276854
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979#discussion_r1908958404
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "243.22562.187": null
 > +      },
 
-I also had a look, it seems that the plugin is unusable without at least one non-null value.
+I think this happens when there is no compatible version with any of the IDE versions we currently support. So I'd vote to drop this plugin.

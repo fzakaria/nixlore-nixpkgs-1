@@ -1,25 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bat: 0.24.0 -> 0.25.0
-Date: Thu, 09 Jan 2025 06:25:14 +0000
-Message-ID: <371913.rc1908226164@nixpkgs.nixlore.dev>
-In-Reply-To: <371913.patch.adf873d0ab27@nixpkgs.nixlore.dev>
-References: <371913@nixpkgs.nixlore.dev> <371913.patch.adf873d0ab27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: don't specify spirv2dxil output if it's not built
+Date: Thu, 09 Jan 2025 06:31:43 +0000
+Message-ID: <371771.c2579273578@nixpkgs.nixlore.dev>
+In-Reply-To: <371771@nixpkgs.nixlore.dev>
+References: <371771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371913#discussion_r1908226164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371771#issuecomment-2579273578
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
-> @@ -103,6 +103,7 @@ let
->        license = with licenses; [ mit ];
->        maintainers = with maintainers; [ bbigras ];
->        platforms = platforms.all;
-> +      broken = true;
+If you're trying to make a minimal mesa, you probably have to overrideAttrs a bunch of other stuff too, so maybe just fix it that way instead of adding this back?
 
-```suggestion
-      # not compatible with bat 0.25.0
-      broken = true;
+```nix
+let
+  pkgs = import ./. { };
+  inherit (pkgs) lib;
+in
+((pkgs.mesa.override {
+  galliumDrivers = [ "llvmpipe" ];
+  vulkanDrivers = [ "swrast" ];
+  libvdpau = null;
+}).overrideAttrs (old: {
+  outputs = lib.remove "spirv2dxil" old.outputs; # relevant line
+  mesonFlags = old.mesonFlags ++ [
+    (lib.mesonEnable "gallium-vdpau" false)
+    (lib.mesonEnable "gallium-va" false)
+    (lib.mesonEnable "gallium-xa" false)
+    (lib.mesonBool "gallium-nine" false)
+  ];
+})).drivers
 ```

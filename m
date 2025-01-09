@@ -1,40 +1,15 @@
-From: "DCsunset" <DCsunset@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi: 1.7.6 -> 1.7.7
-Date: Thu, 09 Jan 2025 18:42:13 +0000
-Message-ID: <372452.patch.7226b996d82c@nixpkgs.nixlore.dev>
-In-Reply-To: <372452@nixpkgs.nixlore.dev>
-References: <372452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernel updates for 2025-01-09
+Date: Thu, 09 Jan 2025 18:44:56 +0000
+Message-ID: <372451.merged.1736448296@nixpkgs.nixlore.dev>
+In-Reply-To: <372451@nixpkgs.nixlore.dev>
+References: <372451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372452/commits/7226b996d82ca3cfaf6c68282faa856accefe3d8
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372451
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/davatorium/rofi/compare/1.7.6...1.7.7
----
- pkgs/applications/misc/rofi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index 5d97aa99a513..77ba72aa871c 100644
---- a/pkgs/applications/misc/rofi/default.nix
-+++ b/pkgs/applications/misc/rofi/default.nix
-@@ -27,14 +27,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rofi-unwrapped";
--  version = "1.7.6";
-+  version = "1.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "davatorium";
-     repo = "rofi";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-hT9FMCAwY8hZx4y1l0vHfcReIJUBxSmixZJhKP8nRpw=";
-+    hash = "sha256-2rPEn+XotijqLYo2EcoiJbgdbRk4SCQ+D4jZ1gwpCQw=";
-   };
- 
-   preConfigure = ''
+Merged into master as e9847f6a8b33cdad8647037c65379f16dd8a9284.

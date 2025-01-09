@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wavelog: init at 1.9.1
-Date: Thu, 09 Jan 2025 00:27:24 +0000
-Message-ID: <371658.rc1908015915@nixpkgs.nixlore.dev>
-In-Reply-To: <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
-References: <371658@nixpkgs.nixlore.dev> <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 00:28:17 +0000
+Message-ID: <371658.rc1908016925@nixpkgs.nixlore.dev>
+In-Reply-To: <371658.rc1908015915@nixpkgs.nixlore.dev>
+References: <371658@nixpkgs.nixlore.dev> <371658.rc1908015915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371658#discussion_r1908015915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371658#discussion_r1908016925
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir $out/
 > +    cp -R ./* $out
 
-is there any hidden file required?
-
-like files that start with a dot
-
-this command would ignore that
+btw this looks like a trivial case where `ln -s $src $out` would solve

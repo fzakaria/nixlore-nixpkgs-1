@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beszel: 0.9.0 -> 0.9.1
-Date: Thu, 09 Jan 2025 00:56:24 +0000
-Message-ID: <372182.c2578980934@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 00:56:59 +0000
+Message-ID: <372182.c2578981683@nixpkgs.nixlore.dev>
 In-Reply-To: <372182@nixpkgs.nixlore.dev>
 References: <372182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372182#issuecomment-2578980934
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372182#issuecomment-2578981683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-372182-to-release-24.11 origin/release-24.11
+cd .worktree/backport-372182-to-release-24.11
+git switch --create backport-372182-to-release-24.11
+git cherry-pick -x ce764e08877172f90b12f9baea8bdce5cfc4fb1f
+```

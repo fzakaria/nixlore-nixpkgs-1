@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lacus: 1.10.0 -> 1.12.0
-Date: Thu, 09 Jan 2025 10:36:42 +0000
-Message-ID: <372327.merged.1736419002@nixpkgs.nixlore.dev>
-In-Reply-To: <372327@nixpkgs.nixlore.dev>
-References: <372327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.20.15 -> 0.20.16
+Date: Thu, 09 Jan 2025 10:37:40 +0000
+Message-ID: <372290.c2579780977@nixpkgs.nixlore.dev>
+In-Reply-To: <372290@nixpkgs.nixlore.dev>
+References: <372290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372327
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372290#issuecomment-2579780977
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b56387d0c0a64c7720b3c5eecf7a72a0972319d4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372290`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- eza
+- eza.man

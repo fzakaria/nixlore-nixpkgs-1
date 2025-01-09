@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic: use qt6 version of kdialog
-Date: Thu, 09 Jan 2025 22:47:20 +0000
-Message-ID: <372495.merged.1736462840@nixpkgs.nixlore.dev>
-In-Reply-To: <372495@nixpkgs.nixlore.dev>
-References: <372495@nixpkgs.nixlore.dev>
+Subject: Re: bsd games fish package overlap with fish-shell
+Date: Thu, 09 Jan 2025 22:48:38 +0000
+Message-ID: <372343.c2581390761@nixpkgs.nixlore.dev>
+In-Reply-To: <372343@nixpkgs.nixlore.dev>
+References: <372343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372495
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372343#issuecomment-2581390761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1712f9f9802ff6f5a4c8dc3b9ee51d4e181b6803.
+> Maybe use `hiPrio` for `fish` the shell?
+
+I still wanna play goFish!

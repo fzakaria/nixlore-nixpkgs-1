@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] vscode-extensions.ms-dotnettools: update C# and C# DevKit extensions
-Date: Thu, 09 Jan 2025 17:17:48 +0000
-Message-ID: <372402.merged.1736443068@nixpkgs.nixlore.dev>
-In-Reply-To: <372402@nixpkgs.nixlore.dev>
-References: <372402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.42 -> 1.1.43
+Date: Thu, 09 Jan 2025 17:18:33 +0000
+Message-ID: <372295.c2580858068@nixpkgs.nixlore.dev>
+In-Reply-To: <372295@nixpkgs.nixlore.dev>
+References: <372295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372402
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372295#issuecomment-2580858068
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 36de5c8b33aaedb28070d0d543657b8e21dbfeff.
+> Please refrain from pinging the maintainers, especially since this PR is not even half a day old.
+
+I'm sorry, github's CI/CD failed due to incident and I didn't knew I can rerun CI with force push, so I mentioned maintainers because CI can't request a review.

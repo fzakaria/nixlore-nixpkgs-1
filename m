@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: 2.31.0 -> 2.33.0
-Date: Thu, 09 Jan 2025 12:20:01 +0000
-Message-ID: <365685.merged.1736425201@nixpkgs.nixlore.dev>
-In-Reply-To: <365685@nixpkgs.nixlore.dev>
-References: <365685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hostapd: add passwordFile to structured SAE entries
+Date: Thu, 09 Jan 2025 22:10:16 +0000
+Message-ID: <365727.c2581336943@nixpkgs.nixlore.dev>
+In-Reply-To: <365727@nixpkgs.nixlore.dev>
+References: <365727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365685
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365727#issuecomment-2581336943
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d877f50763d0255c62b28bfed288b1192b39226.
+Your second commit message seems wrong, Also your logic for generating the line for each `saepasswordfile` entry seems wrong. Currently it generates a single line like this:
+`sae_password=<Password1>sae_password=<Password2>sae_passwolrd<Password3>`
+I have set the `vlan` option, which seems to be missing here.

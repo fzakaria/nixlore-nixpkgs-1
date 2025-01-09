@@ -1,63 +1,37 @@
 From: "Lukas Mertens" <git@lukas-mertens.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/nexus: upgrade jdk from 8 to 17
-Date: Thu, 09 Jan 2025 20:31:49 +0000
-Message-ID: <372472.patch.d4de3ca34868@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nexus: 3.70.1-02 -> 3.71.0-06
+Date: Thu, 09 Jan 2025 20:31:50 +0000
+Message-ID: <372472.patch.4adf21d91d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <372472@nixpkgs.nixlore.dev>
 References: <372472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372472/commits/d4de3ca34868e6bd266c41f89f2b7b1d0ccd8bdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372472/commits/4adf21d91d2d95c17b9d96d34300e595c2020d20
 X-GitHub-Login: lukas-mertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/nexus.nix | 4 +---
- pkgs/by-name/ne/nexus/package.nix         | 4 ++--
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/ne/nexus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
-index fdf42ace6b0e..1948e23aeb45 100644
---- a/nixos/modules/services/web-apps/nexus.nix
-+++ b/nixos/modules/services/web-apps/nexus.nix
-@@ -14,7 +14,7 @@ in
- 
-       package = lib.mkPackageOption pkgs "nexus" { };
- 
--      jdkPackage = lib.mkPackageOption pkgs "openjdk8" { };
-+      jdkPackage = lib.mkPackageOption pkgs "openjdk17" { };
- 
-       user = mkOption {
-         type = types.str;
-@@ -53,7 +53,6 @@ in
-           -Xmx1200M
-           -XX:MaxDirectMemorySize=2G
-           -XX:+UnlockDiagnosticVMOptions
--          -XX:+UnsyncloadClass
-           -XX:+LogVMOutput
-           -XX:LogFile=${cfg.home}/nexus3/log/jvm.log
-           -XX:-OmitStackTraceInFastThrow
-@@ -73,7 +72,6 @@ in
-             -Xmx1200M
-             -XX:MaxDirectMemorySize=2G
-             -XX:+UnlockDiagnosticVMOptions
--            -XX:+UnsyncloadClass
-             -XX:+LogVMOutput
-             -XX:LogFile=''${home}/nexus3/log/jvm.log
-             -XX:-OmitStackTraceInFastThrow
 diff --git a/pkgs/by-name/ne/nexus/package.nix b/pkgs/by-name/ne/nexus/package.nix
-index 401511fedd68..16df0d9eeddf 100644
+index 16df0d9eeddf..88ec877c2ab1 100644
 --- a/pkgs/by-name/ne/nexus/package.nix
 +++ b/pkgs/by-name/ne/nexus/package.nix
-@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
-   version = "3.70.1-02";
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nexus";
+-  version = "3.70.1-02";
++  version = "3.71.0-06";
  
    src = fetchurl {
--    url = "https://download.sonatype.com/nexus/3/nexus-${version}-unix.tar.gz";
--    hash = "sha256-oBappm8WRcgyD5HWqJKPbMHjlwCUo9y5+FtB2Kq1PCE=";
-+    url = "https://download.sonatype.com/nexus/3/nexus-${version}-java11-unix.tar.gz";
-+    hash = "sha256-OMb4HXjC9q5GH0kdkyHTbpj/Lhnu42UnDZvJI3fTZYg=";
+-    url = "https://download.sonatype.com/nexus/3/nexus-${version}-java11-unix.tar.gz";
+-    hash = "sha256-OMb4HXjC9q5GH0kdkyHTbpj/Lhnu42UnDZvJI3fTZYg=";
++    url = "https://download.sonatype.com/nexus/3/nexus-${version}-unix.tar.gz";
++    hash = "sha256-sCUodVgYRnf8IxA1yfXl5sxLwcr9dtE6BiM6TtCdCPY=";
    };
  
    preferLocalBuild = true;

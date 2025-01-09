@@ -1,19 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: allow specifying `executableName` explicitly
-Date: Thu, 09 Jan 2025 00:00:10 +0000
-Message-ID: <371770.r2538494728@nixpkgs.nixlore.dev>
-In-Reply-To: <371770@nixpkgs.nixlore.dev>
-References: <371770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: init at 1.9.1
+Date: Thu, 09 Jan 2025 00:26:42 +0000
+Message-ID: <371658.rc1908014654@nixpkgs.nixlore.dev>
+In-Reply-To: <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
+References: <371658@nixpkgs.nixlore.dev> <371658.patch.8d5473978aaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371770#pullrequestreview-2538494728
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371658#discussion_r1908014654
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    owner = "wavelog";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-BYCRqb27QWOo74w3O6tfZGEDF3UInsgshsIm9uxOm+8=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir $out/
 
-This is also something I wanted to do. Thank you.
-
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+mkdir -p $out

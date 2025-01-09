@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.9.0 -> 0.9.1
-Date: Thu, 09 Jan 2025 00:56:59 +0000
-Message-ID: <372182.c2578981683@nixpkgs.nixlore.dev>
-In-Reply-To: <372182@nixpkgs.nixlore.dev>
-References: <372182@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `pkgsi686Linux.nodejs`
+Date: Thu, 09 Jan 2025 00:59:34 +0000
+Message-ID: <372160.c2578983977@nixpkgs.nixlore.dev>
+In-Reply-To: <372160@nixpkgs.nixlore.dev>
+References: <372160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372182#issuecomment-2578981683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372160#issuecomment-2578983977
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> Node 22 on unstable builds. Probably specific to Node 20, or something else on stable.
+> 
+> I guess you could use `pkgsi686Linux.nodejs_22` instead if that works on stable too.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-372182-to-release-24.11 origin/release-24.11
-cd .worktree/backport-372182-to-release-24.11
-git switch --create backport-372182-to-release-24.11
-git cherry-pick -x ce764e08877172f90b12f9baea8bdce5cfc4fb1f
-```
+After I read this comment, I tried building `pkgsi686Linux.nodejs_22`, and it failed for me. I then tried building `pkgsi686Linux.nodejs` in a VM, and it succeeded.  My host system uses bcachefs, and the VM used ext4. It looks like this is a bcachefs bug, not a Nixpkgs bug. The bug is now reported to the bcachefs project here: koverstreet/bcachefs#813

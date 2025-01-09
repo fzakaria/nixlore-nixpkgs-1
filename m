@@ -1,53 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.filedepot: add legacy-cgi for Python 3.13
-Date: Thu, 09 Jan 2025 13:31:25 +0000
-Message-ID: <372373.patch.f57a3cbeb21c@nixpkgs.nixlore.dev>
-In-Reply-To: <372373@nixpkgs.nixlore.dev>
-References: <372373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.nad-receiver: add standard-telnetlib for Python 3.13
+Date: Thu, 09 Jan 2025 13:32:07 +0000
+Message-ID: <372368.c2580163590@nixpkgs.nixlore.dev>
+In-Reply-To: <372368@nixpkgs.nixlore.dev>
+References: <372368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372373/commits/f57a3cbeb21cc91e50b2996c0e2c8d512515c5ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372368#issuecomment-2580163590
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/filedepot/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/filedepot/default.nix b/pkgs/development/python-modules/filedepot/default.nix
-index 6c744b64c3c8..e733f308646e 100644
---- a/pkgs/development/python-modules/filedepot/default.nix
-+++ b/pkgs/development/python-modules/filedepot/default.nix
-@@ -5,10 +5,12 @@
-   fetchFromGitHub,
-   flaky,
-   google-cloud-storage,
-+  legacy-cgi,
-   mock,
-   pillow,
-   pymongo,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   requests,
-   setuptools,
-@@ -34,7 +36,7 @@ buildPythonPackage rec {
-   dependencies = [
-     anyascii
-     google-cloud-storage
--  ];
-+  ] ++ lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ];
- 
-   nativeCheckInputs = [
-     flaky
-@@ -56,6 +58,8 @@ buildPythonPackage rec {
-     "tests/test_wsgi_middleware.py"
-   ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.13") [ "test_notexisting" ];
-+
-   pythonImportsCheck = [ "depot" ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372368`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nad-receiver
+- python312Packages.nad-receiver.dist
+- python313Packages.nad-receiver
+- python313Packages.nad-receiver.dist

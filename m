@@ -1,35 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parseable: init at 1.7.1
-Date: Thu, 09 Jan 2025 17:32:14 +0000
-Message-ID: <372346.rc1909206652@nixpkgs.nixlore.dev>
-In-Reply-To: <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
-References: <372346@nixpkgs.nixlore.dev> <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector: 1.12.2 -> 1.12.3
+Date: Thu, 09 Jan 2025 17:33:05 +0000
+Message-ID: <372257.c2580888987@nixpkgs.nixlore.dev>
+In-Reply-To: <372257@nixpkgs.nixlore.dev>
+References: <372257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372346#discussion_r1909206652
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372257#issuecomment-2580888987
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parseable/package.nix b/pkgs/by-name/pa/parseable/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  cargoHash = "sha256-rT/ORTOPsOgYlS8VCMBXo/cjfSJYcCtJofcPEIlc/cI=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ rdkafka ];
-> +
-> +  buildFeatures = [ "rdkafka/dynamic-linking" ];
-> +
+According to the release notes, there is now a man page that we should install.
 
-```suggestion
-
-  nativeInstallCheckInputs = [ versionCheckHook ];
-  versionCheckProgramArg = "--version";
-  doInstallCheck = true;
-
-  passthru.updateScript = nix-update-script { };
-
-```
+Also, there is a new version which is functionally equivalent, but we might as well use it.

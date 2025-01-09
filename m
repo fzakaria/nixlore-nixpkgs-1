@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wat: 0.4.3 -> 0.4.4
-Date: Thu, 09 Jan 2025 14:59:39 +0000
-Message-ID: <372334.merged.1736434779@nixpkgs.nixlore.dev>
-In-Reply-To: <372334@nixpkgs.nixlore.dev>
-References: <372334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.{idea,pycharm}-community-src: update to 2024.3.1.1
+Date: Thu, 09 Jan 2025 15:00:22 +0000
+Message-ID: <372361.c2580497036@nixpkgs.nixlore.dev>
+In-Reply-To: <372361@nixpkgs.nixlore.dev>
+References: <372361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372334
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372361#issuecomment-2580497036
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18d5709c9bb767e827823adc2bcf66390472c89e.
+Can you please run the update script again, including plugin updates. Then we can merge this soon. Sorry for the conflict (context: #366290)

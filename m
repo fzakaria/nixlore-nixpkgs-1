@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages.consult-gh: ignore compilation error
-Date: Thu, 09 Jan 2025 02:34:28 +0000
-Message-ID: <371742.r2538627295@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 05:45:23 +0000
+Message-ID: <371742.merged.1736401523@nixpkgs.nixlore.dev>
 In-Reply-To: <371742@nixpkgs.nixlore.dev>
 References: <371742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371742#pullrequestreview-2538627295
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371742
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Merged into staging-next as a7f995b43a750ec19846cbac39ff61943b6d6f6f.

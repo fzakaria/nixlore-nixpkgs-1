@@ -1,27 +1,24 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "DavKBe" <DavKBe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
-Date: Mon, 06 Jan 2025 03:50:00 +0000
-Message-ID: <309327.rc1903622278@nixpkgs.nixlore.dev>
-In-Reply-To: <309327.rc1903326377@nixpkgs.nixlore.dev>
-References: <309327@nixpkgs.nixlore.dev> <309327.rc1903326377@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi could not find the Qt platform plugin "xcb" in ""
+Date: Thu, 09 Jan 2025 23:44:05 +0000
+Message-ID: <309056.c2581458710@nixpkgs.nixlore.dev>
+In-Reply-To: <309056@nixpkgs.nixlore.dev>
+References: <309056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#discussion_r1903622278
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309056#issuecomment-2581458710
+X-GitHub-Login: DavKBe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/olympus/package.nix b/pkgs/by-name/ol/olympus/package.nix
-> @@ -0,0 +1,153 @@
-> [...]
-> +    pname = "olympus-miniinstaller-fhs";
-> +    inherit version;
-> +    targetPkgs =
-> +      pkgs:
-> +      (with pkgs; [
-> +        icu
-> +        openssl
-> +        dotnet-runtime # Without this, MiniInstaller will install dotnet itself.
+@SyedAhkam 
 
-Ah, I see, but somehow the `piton-runtime` dir is still populated.
+your solution didn't work for me.
+
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+[0110/004139.992484:ERROR:elf_dynamic_array_reader.h(64)] tag not found
+[0110/004139.992913:ERROR:process_memory_range.cc(75)] read out of range
+Aborted (core dumped)

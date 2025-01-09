@@ -1,49 +1,82 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envision: add report-url.patch
-Date: Thu, 09 Jan 2025 03:57:56 +0000
-Message-ID: <372283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envision: add report-url.patch
+Date: Thu, 09 Jan 2025 03:57:57 +0000
+Message-ID: <372283.patch.f74d9a3c8ded@nixpkgs.nixlore.dev>
+In-Reply-To: <372283@nixpkgs.nixlore.dev>
+References: <372283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372283/commits/f74d9a3c8ded80a97785a8f4ddb4afeee67b5818
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @Scrumplex
-
-See https://github.com/NixOS/nixpkgs/issues/358664
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/en/envision-unwrapped/package.nix      |  6 ++++++
+ pkgs/by-name/en/envision-unwrapped/report-url.patch | 13 +++++++++++++
+ pkgs/by-name/en/envision/package.nix                |  6 +++++-
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/en/envision-unwrapped/report-url.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372283
-base-commit: 2b156fe2a970ec2f50383e8f58c1f8327894df54
+diff --git a/pkgs/by-name/en/envision-unwrapped/package.nix b/pkgs/by-name/en/envision-unwrapped/package.nix
+index 8f77829a7ea9..1f810cd00c69 100644
+--- a/pkgs/by-name/en/envision-unwrapped/package.nix
++++ b/pkgs/by-name/en/envision-unwrapped/package.nix
+@@ -29,6 +29,9 @@
+   versionCheckHook,
+   wrapGAppsHook4,
+   zlib,
++
++  # Patches to improve the user experience for the wrapper package.
++  withWrapperPatches ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -44,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./support-headless-cli.patch
++  ]
++  ++ lib.optionals withWrapperPatches [
++    ./report-url.patch
+   ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/by-name/en/envision-unwrapped/report-url.patch b/pkgs/by-name/en/envision-unwrapped/report-url.patch
+new file mode 100644
+index 000000000000..221b07fe08ba
+--- /dev/null
++++ b/pkgs/by-name/en/envision-unwrapped/report-url.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/ui/app.rs b/src/ui/app.rs
++index 77edeeb..4b598f6 100644
++--- a/src/ui/app.rs
+++++ b/src/ui/app.rs
++@@ -567,7 +567,7 @@ impl AsyncComponent for App {
++                             if install_missing_widget.is_some() {
++                                 "\n\nYou can install them with the following command:"
++                             } else {
++-                                ""
+++                                "\n\nPlease report this at https://github.com/NixOS/nixpkgs/issues/358664"
++                             }
++                         )),
++                         install_missing_widget.as_ref(),
+diff --git a/pkgs/by-name/en/envision/package.nix b/pkgs/by-name/en/envision/package.nix
+index 830615a493de..a6c0dc80b5ff 100644
+--- a/pkgs/by-name/en/envision/package.nix
++++ b/pkgs/by-name/en/envision/package.nix
+@@ -17,7 +17,11 @@ buildFHSEnv {
+   # TODO: I'm pretty suspicious of this list of additional required dependencies. Are they all really needed?
+   targetPkgs =
+     pkgs:
+-    [ pkgs.envision-unwrapped ]
++    [
++      (pkgs.envision-unwrapped.override {
++        withWrapperPatches = true;
++      })
++    ]
+     ++ (with pkgs; [
+       stdenv.cc.libc
+       gcc

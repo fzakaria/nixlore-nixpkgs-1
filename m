@@ -1,49 +1,47 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magento-cloud: init at 1.46.1
-Date: Thu, 09 Jan 2025 18:34:19 +0000
-Message-ID: <372239.rc1909276550@nixpkgs.nixlore.dev>
-In-Reply-To: <372239.rc1909198001@nixpkgs.nixlore.dev>
-References: <372239@nixpkgs.nixlore.dev> <372239.rc1909198001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Kernel updates for 2025-01-09
+Date: Thu, 09 Jan 2025 18:35:10 +0000
+Message-ID: <372451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372239#discussion_r1909276550
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372451
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magento-cloud/package.nix b/pkgs/by-name/ma/magento-cloud/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +
-> +  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
-> +  # Don't use versionCheckHook for this package. It cannot inject environment variables.
-> +  installCheckPhase = ''
-> +    if [[ "$(HOME="$(mktemp -d)" "$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
+Followup to https://github.com/NixOS/nixpkgs/pull/372387
 
-I could move adding home to preCheck as you mentioned:
+## Things done
 
-```
-  preInstallCheck = ''
-    export HOME=$TMPDIR
-  '';
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
-  # Don't use versionCheckHook for this package. It cannot inject environment variables.
-  installCheckPhase = ''
-    runHook preInstallCheck
+---
 
-    if [[ "$("$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
-      echo '${finalAttrs.pname} version check passed.'
-    else
-      echo '${finalAttrs.pname} version check failed.'
-      return 1
-    fi
+Add a :+1: [reaction] to [pull requests you find important].
 
-    runHook postInstallCheck
-  '';
-```
-If it makes it cleaner.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372451
+base-commit: 156eeac81bc295d151a080eb63e41ae4dc461064

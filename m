@@ -1,15 +1,16 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions.ms-dotnettools: update C# and C# DevKit extensions
-Date: Thu, 09 Jan 2025 15:16:29 +0000
-Message-ID: <363156.merged.1736435789@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 15:17:16 +0000
+Message-ID: <363156.c2580539443@nixpkgs.nixlore.dev>
 In-Reply-To: <363156@nixpkgs.nixlore.dev>
 References: <363156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363156
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363156#issuecomment-2580539443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12647005cb470dbb9a191bd55f4d3b736f07b80f.
+Successfully created backport PR for `release-24.11`:
+- #372402

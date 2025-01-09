@@ -1,26 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "zroug" <zroug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/alsa: rebirth from the ashes
-Date: Thu, 09 Jan 2025 13:38:30 +0000
-Message-ID: <337345.c2580187537@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 15:17:35 +0000
+Message-ID: <337345.c2580540203@nixpkgs.nixlore.dev>
 In-Reply-To: <337345@nixpkgs.nixlore.dev>
 References: <337345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337345#issuecomment-2580187537
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337345#issuecomment-2580540203
+X-GitHub-Login: zroug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Incidentally hardware.alsa.enablePersistence was removed without any warning.
+Hi, I'm using PipeWire, but I still needed to enable the `hardware.alsa.enablePersistence` option.
 
-Yes, sorry, I forgot about adding an `mkRemovedOptionModule` for it.
-However ALSA has been broken after 24.05 anyway.
+This is because I have a USB sound device that requires manual configuration with the following command:
 
-> However alsa is enabled along with the kernel regardless of this setting, am I wrong?
+```shell
+amixer -c MicroII sset Loudness off
+```
 
-`hardware.alsa.enable` implies `hardware.alsa.enablePersistence`, if that's what you mean.
+Without this adjustment, the sound quality is terrible. I searched extensively but couldn't find a way to apply this setting directly through PipeWire or PulseAudio. Additionally, they don't seems to restore this setting automatically, which is why I relied on `hardware.alsa.enablePersistence = true`.
 
-> This was a better naming in my opinion.
-
-For only enabling alsa-store.service? Yes, but I don't think it's necessary now: when would you configure alsa but not save the card state on shutdown?
+Now that this option is no longer available, do you have any ideas on how I can adjust my configuration?

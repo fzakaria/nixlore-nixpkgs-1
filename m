@@ -1,23 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsixel: fix CVE-2021-45340
-Date: Thu, 09 Jan 2025 13:46:55 +0000
-Message-ID: <372312.rc1908832740@nixpkgs.nixlore.dev>
-In-Reply-To: <372312.patch.7004da4cc01b@nixpkgs.nixlore.dev>
-References: <372312@nixpkgs.nixlore.dev> <372312.patch.7004da4cc01b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnvidia-container: include binaries from driver package
+Date: Thu, 09 Jan 2025 13:47:02 +0000
+Message-ID: <372320.c2580219475@nixpkgs.nixlore.dev>
+In-Reply-To: <372320@nixpkgs.nixlore.dev>
+References: <372320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372312#discussion_r1908832740
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372320#issuecomment-2580219475
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libsixel/package.nix b/pkgs/by-name/li/libsixel/package.nix
-> @@ -43,7 +48,7 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      description = "SIXEL library for console graphics, and converter programs";
->      homepage = "https://github.com/libsixel/libsixel";
-> -    maintainers = [ ];
-> +    maintainers = [ hzeller ];
-
-need to add with lib.maintainers;
+Tested this to work, also in conjunction with https://github.com/NixOS/nixpkgs/pull/372148

@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sourcegit: init at 2025.1
-Date: Thu, 09 Jan 2025 23:00:24 +0000
-Message-ID: <303865.rc1909564045@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 23:30:58 +0000
+Message-ID: <303865.rc1909583448@nixpkgs.nixlore.dev>
 In-Reply-To: <303865.rc1909435911@nixpkgs.nixlore.dev>
 References: <303865@nixpkgs.nixlore.dev> <303865.rc1909435911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#discussion_r1909564045
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#discussion_r1909583448
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    changelog = "https://github.com/sourcegit-scm/sourcegit/releases/tag/${finalAttrs.src.tag}";
 
-The same could be said for using `src.rev` as well, and that's pretty common
+> The same could be said for using `src.rev` as well, and that's pretty common
 
-IMO it's fine, since we're not evaling `meta` anyways.
+I've normally seen that done _without_ using `finalAttrs`, so it wouldn't be affected by overrides.
+
+I haven't managed to find any guidance on when we should use fixed vs overridable references to attrs.
+
+Instead, I usually see strong opinions banded around without any real explanation or justification 😥

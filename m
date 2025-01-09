@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsixel: fix CVE-2021-45340
-Date: Thu, 09 Jan 2025 16:23:26 +0000
-Message-ID: <372312.r2540383203@nixpkgs.nixlore.dev>
-In-Reply-To: <372312@nixpkgs.nixlore.dev>
-References: <372312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 257.1 -> 257.2
+Date: Thu, 09 Jan 2025 16:23:58 +0000
+Message-ID: <372292.c2580724449@nixpkgs.nixlore.dev>
+In-Reply-To: <372292@nixpkgs.nixlore.dev>
+References: <372292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372312#pullrequestreview-2540383203
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372292#issuecomment-2580724449
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+I'll force push for reactivate CI.

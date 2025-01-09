@@ -1,17 +1,17 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "misumisumi" <misumisumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/automx2: multi-domain support, service improvements, configurability
-Date: Thu, 09 Jan 2025 00:20:47 +0000
-Message-ID: <370074.rc1908009650@nixpkgs.nixlore.dev>
-In-Reply-To: <370074.rc1901414971@nixpkgs.nixlore.dev>
-References: <370074@nixpkgs.nixlore.dev> <370074.rc1901414971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chntpw: patch to build with gcc14
+Date: Thu, 09 Jan 2025 03:00:08 +0000
+Message-ID: <370154.c2579084137@nixpkgs.nixlore.dev>
+In-Reply-To: <370154@nixpkgs.nixlore.dev>
+References: <370154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370074#discussion_r1908009650
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370154#issuecomment-2579084137
+X-GitHub-Login: misumisumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/automx2.nix b/nixos/modules/services/mail/automx2.nix
-
-I think you referred to the commit which introduced sdnotify support, but since this one targeted the pkg and not the module, this shouldn't be done.
+Perhaps my local cache was the problem.
+A same error occurred when building in a container, but after changing to the appropriate hash, the error did not occur.
+Sorry for bothering you.

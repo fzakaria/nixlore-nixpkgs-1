@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.ohme: rename from ohmepy
-Date: Thu, 09 Jan 2025 12:22:29 +0000
-Message-ID: <372351.c2580025589@nixpkgs.nixlore.dev>
-In-Reply-To: <372351@nixpkgs.nixlore.dev>
-References: <372351@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts due to dconf profile
+Date: Thu, 09 Jan 2025 12:22:42 +0000
+Message-ID: <372216.c2580025983@nixpkgs.nixlore.dev>
+In-Reply-To: <372216@nixpkgs.nixlore.dev>
+References: <372216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372351#issuecomment-2580025589
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-2580025983
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The component test will keep failing until https://github.com/home-assistant/core/commit/c8276ec3254a2ac0dd14bd92fc2dd8d089059d6b lands in our version of Home Assistant.
+@eclairevoyant could you check whether temporarily unsetting dconf stuff has an impact on this issue?

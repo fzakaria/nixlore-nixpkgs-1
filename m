@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.5 -> 3.15.8
-Date: Thu, 09 Jan 2025 00:47:21 +0000
-Message-ID: <372042.c2578965649@nixpkgs.nixlore.dev>
-In-Reply-To: <372042@nixpkgs.nixlore.dev>
-References: <372042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mydumper: 0.17.0-1 -> 0.17.1-1
+Date: Thu, 09 Jan 2025 00:48:04 +0000
+Message-ID: <371781.merged.1736383684@nixpkgs.nixlore.dev>
+In-Reply-To: <371781@nixpkgs.nixlore.dev>
+References: <371781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372042#issuecomment-2578965649
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371781
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems tests are still going, waiting before merge.
+Merged into master as 1ee8e6f59f278fcd319370d0fbf72c74c2ad0d30.

@@ -1,39 +1,38 @@
 From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.yoto-api: 1.24.3 -> 1.24.4
-Date: Thu, 09 Jan 2025 22:02:16 +0000
-Message-ID: <372489.patch.285e0f1ba3df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.yoto_ha: 1.22.0 -> 1.22.4
+Date: Thu, 09 Jan 2025 22:02:17 +0000
+Message-ID: <372489.patch.e4aaec299ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <372489@nixpkgs.nixlore.dev>
 References: <372489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372489/commits/285e0f1ba3df08e7799a0910932bd91e4e54edb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372489/commits/e4aaec299ffd32c21de2303530620fa2b104c1ab
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yoto-api/default.nix | 4 ++--
+ .../home-assistant/custom-components/yoto_ha/package.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
-index b42bfa2615c4..b119a8902d60 100644
---- a/pkgs/development/python-modules/yoto-api/default.nix
-+++ b/pkgs/development/python-modules/yoto-api/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "yoto-api";
--  version = "1.24.3";
-+  version = "1.24.4";
-   pyproject = true;
+diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+index f005c0ecc365..7fc52d8ff0dd 100644
+--- a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "cdnninja";
+   domain = "yoto";
+-  version = "1.22.0";
++  version = "1.22.4";
  
    src = fetchFromGitHub {
      owner = "cdnninja";
-     repo = "yoto_api";
+     repo = "yoto_ha";
      tag = "v${version}";
--    hash = "sha256-C6pucQDM/iyGTaCy9t7vZLNc1EVMqQGAknJQ+nk9QZY=";
-+    hash = "sha256-CZz1zfNoxrySo0cUobk0Sjzk4QjuZxpUczK+FhMKXMU=";
+-    hash = "sha256-uaakUxuPxYqLnE2UK6ept91Lycvvhr0r9vZw44y1W4g=";
++    hash = "sha256-4OKiXwluatm/WRO77tK/VE+fnRn7Cvvh4et3SjANJWE=";
    };
  
-   build-system = [ setuptools ];
+   dependencies = [

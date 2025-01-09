@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.consult-gh: ignore compilation error
-Date: Thu, 09 Jan 2025 05:45:23 +0000
-Message-ID: <371742.merged.1736401523@nixpkgs.nixlore.dev>
-In-Reply-To: <371742@nixpkgs.nixlore.dev>
-References: <371742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: don't specify spirv2dxil output if it's not built
+Date: Thu, 09 Jan 2025 05:55:17 +0000
+Message-ID: <371771.c2579236103@nixpkgs.nixlore.dev>
+In-Reply-To: <371771@nixpkgs.nixlore.dev>
+References: <371771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371742
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371771#issuecomment-2579236103
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a7f995b43a750ec19846cbac39ff61943b6d6f6f.
+It used to be conditional, but was removed in #319047. It looks like the output may also be produced if microsoft-experimental" is in vulkanDrivers.

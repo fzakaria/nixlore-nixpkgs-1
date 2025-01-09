@@ -1,19 +1,21 @@
-From: "muggenhor" <muggenhor@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-stationeers-ic10: init at 2025-01-08
-Date: Thu, 09 Jan 2025 12:48:05 +0000
-Message-ID: <372338.c2580073725@nixpkgs.nixlore.dev>
-In-Reply-To: <372338@nixpkgs.nixlore.dev>
-References: <372338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcodesign: 0.28.0 -> 0.29.0, improve, fix build on darwin
+Date: Thu, 09 Jan 2025 12:49:05 +0000
+Message-ID: <372348.r2539834396@nixpkgs.nixlore.dev>
+In-Reply-To: <372348@nixpkgs.nixlore.dev>
+References: <372348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372338#issuecomment-2580073725
-X-GitHub-Login: muggenhor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372348#pullrequestreview-2539834396
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please run the updater again with some random plugin to fix the sorting
+Approved.
 
-I had to use `nix run '.#vimPluginsUpdater' ...` instead of `nix-shell -p vimPluginsUpdate --run 'vim-plugins-updater ...'` as the documentation suggests (because the script is different on the `master` branch than my Nix install). I'll create a follow-up PR to update the docs.
+LGTM!
 
-The older version appeared to sort on (the final component from?) the URL instead of the plugin's package name.
+Thank you for the various miscellaneous improvements to the package, all of them are very much appreciated!
+
+Reviewed-by: euank <euank@users.noreply.github.com>

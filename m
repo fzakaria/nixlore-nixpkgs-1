@@ -1,49 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages: make dead batteries null on incompatible releases
-Date: Thu, 09 Jan 2025 15:32:59 +0000
-Message-ID: <372406.patch.7a15743b54c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python313Packages.tensorboard: fix build
+Date: Thu, 09 Jan 2025 15:33:00 +0000
+Message-ID: <372406.patch.8f24cd47fc4f@nixpkgs.nixlore.dev>
 In-Reply-To: <372406@nixpkgs.nixlore.dev>
 References: <372406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372406/commits/7a15743b54c6ce1a6691d9b1699d37066fb88933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372406/commits/8f24cd47fc4f7f4f1bde0132be193a4465b98ead
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Provides the dead battery imghdr.
 ---
- pkgs/top-level/python-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/tensorboard/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64ad3a159d49..5646b264d9ba 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1004,7 +1004,7 @@ self: super: with self; {
- 
-   audio-metadata = callPackage ../development/python-modules/audio-metadata { };
- 
--  audioop-lts = callPackage ../development/python-modules/audioop-lts { };
-+  audioop-lts = if pythonAtLeast "3.13" then callPackage ../development/python-modules/audioop-lts { } else null;
- 
-   audioread = callPackage ../development/python-modules/audioread { };
- 
-@@ -15534,13 +15534,13 @@ self: super: with self; {
- 
-   stm32loader = callPackage ../development/python-modules/stm32loader { };
- 
--  standard-aifc = callPackage ../development/python-modules/standard-aifc { };
-+  standard-aifc = if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-aifc { } else null;
- 
--  standard-chunk = callPackage ../development/python-modules/standard-chunk { };
-+  standard-chunk = if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-chunk { } else null;
- 
--  standard-imghdr = callPackage ../development/python-modules/standard-imghdr { };
-+  standard-imghdr = if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-imghdr { } else null;
- 
--  standard-telnetlib = callPackage ../development/python-modules/standard-telnetlib { };
-+  standard-telnetlib = if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-telnetlib { } else null;
- 
-   stone = callPackage ../development/python-modules/stone { };
- 
+diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+index d6801aa6d629..685aba22686b 100644
+--- a/pkgs/development/python-modules/tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorboard/default.nix
+@@ -12,6 +12,7 @@
+   absl-py,
+   google-auth-oauthlib,
+   setuptools,
++  standard-imghdr,
+   tensorboard-data-server,
+   tensorboard-plugin-wit,
+   tensorboard-plugin-profile,
+@@ -47,6 +48,7 @@ buildPythonPackage rec {
+     numpy
+     protobuf
+     setuptools
++    standard-imghdr
+     tensorboard-data-server
+     tensorboard-plugin-profile
+     tensorboard-plugin-wit

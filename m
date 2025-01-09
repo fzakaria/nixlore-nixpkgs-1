@@ -1,15 +1,29 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptDES: fix build
-Date: Thu, 09 Jan 2025 11:29:21 +0000
-Message-ID: <369877.c2579914020@nixpkgs.nixlore.dev>
-In-Reply-To: <369877@nixpkgs.nixlore.dev>
-References: <369877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ohmepy: init at 1.2.3
+Date: Thu, 09 Jan 2025 12:14:11 +0000
+Message-ID: <369709.rc1908684406@nixpkgs.nixlore.dev>
+In-Reply-To: <369709.patch.3b2c5ddf974e@nixpkgs.nixlore.dev>
+References: <369709@nixpkgs.nixlore.dev> <369709.patch.3b2c5ddf974e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369877#issuecomment-2579914020
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369709#discussion_r1908684406
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW this will collide with #369129, which is now in staging (due to my mistake).
+> diff --git a/pkgs/development/python-modules/ohmepy/default.nix b/pkgs/development/python-modules/ohmepy/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  pythonOlder,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "ohmepy";
+
+```suggestion
+  pname = "ohme";
+```

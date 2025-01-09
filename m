@@ -1,48 +1,68 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flclash: 0.8.70 -> 0.8.72
-Date: Thu, 09 Jan 2025 18:25:57 +0000
-Message-ID: <372447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flclash: add update script
+Date: Thu, 09 Jan 2025 18:25:58 +0000
+Message-ID: <372447.patch.5b95da39def5@nixpkgs.nixlore.dev>
+In-Reply-To: <372447@nixpkgs.nixlore.dev>
+References: <372447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372447/commits/5b95da39def5284c1aea80d10af5f37df8552b60
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chen08209/FlClash/releases/tag/v0.8.71
-https://github.com/chen08209/FlClash/releases/tag/v0.8.72
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flclash/package.nix |  4 +++-
+ pkgs/by-name/fl/flclash/update.sh   | 20 ++++++++++++++++++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100755 pkgs/by-name/fl/flclash/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372447
-base-commit: 0345a58bc005d76df21d7713e241ed26bfa77a34
+diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
+index 3a8e6ce27861..2c45f47bac16 100644
+--- a/pkgs/by-name/fl/flclash/package.nix
++++ b/pkgs/by-name/fl/flclash/package.nix
+@@ -53,7 +53,7 @@ let
+   };
+ in
+ flutter324.buildFlutterApplication {
+-  inherit pname version src;
++  inherit pname version src libclash;
+ 
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+ 
+@@ -96,6 +96,8 @@ flutter324.buildFlutterApplication {
+     install -Dm644 ./assets/images/icon.png $out/share/pixmaps/flclash.png
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = {
+     description = "Multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free";
+     homepage = "https://github.com/chen08209/FlClash";
+diff --git a/pkgs/by-name/fl/flclash/update.sh b/pkgs/by-name/fl/flclash/update.sh
+new file mode 100755
+index 000000000000..b2fea37f8187
+--- /dev/null
++++ b/pkgs/by-name/fl/flclash/update.sh
+@@ -0,0 +1,20 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p curl gnused jq yq nix bash coreutils nix-update
++
++set -eou pipefail
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++
++latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/chen08209/FlClash/releases/latest | jq --raw-output .tag_name)
++latestVersion=$(echo "$latestTag" | sed 's/^v//')
++
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; flclash.version or (lib.getVersion flclash)" | tr -d '"')
++
++if [[ "$currentVersion" == "$latestVersion" ]]; then
++    echo "package is up-to-date: $currentVersion"
++    exit 0
++fi
++
++nix-update --subpackage libclash flclash
++
++curl https://raw.githubusercontent.com/chen08209/FlClash/${latestTag}/pubspec.lock | yq . >$ROOT/pubspec.lock.json

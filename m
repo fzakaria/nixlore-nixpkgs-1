@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.hyperv-daemons: Fix aarch64 builds on latest kernel
-Date: Thu, 09 Jan 2025 06:46:18 +0000
-Message-ID: <371583.c2579289476@nixpkgs.nixlore.dev>
-In-Reply-To: <371583@nixpkgs.nixlore.dev>
-References: <371583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
+Date: Thu, 09 Jan 2025 07:23:33 +0000
+Message-ID: <371569.r2538912852@nixpkgs.nixlore.dev>
+In-Reply-To: <371569@nixpkgs.nixlore.dev>
+References: <371569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371583#issuecomment-2579289476
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371569#pullrequestreview-2538912852
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5062
+Reviewed-by: tris203 <tris203@users.noreply.github.com>

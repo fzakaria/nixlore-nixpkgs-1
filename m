@@ -1,36 +1,36 @@
-From: "Picnoir" <picnoir@alternativebit.fr>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/pleroma: fix DB provision race condition
+Subject: [PATCH 1/1] prometheus-pve-exporter: 3.4.7 -> 3.5.1
 Date: Thu, 09 Jan 2025 10:00:11 +0000
-Message-ID: <372324.patch.6d892712cfab@nixpkgs.nixlore.dev>
-In-Reply-To: <372324@nixpkgs.nixlore.dev>
-References: <372324@nixpkgs.nixlore.dev>
+Message-ID: <372325.patch.ef3501569bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <372325@nixpkgs.nixlore.dev>
+References: <372325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372324/commits/6d892712cfab0bd59ff82d1491ee7b53f27e4a02
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372325/commits/ef3501569bc1aebc1b9908631a9900051b246085
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We originally used a systemd preStart command to provision the DB. We
-recently extracted this to a proper systemd unit (to go around the
-timeout issue). This created a race condition in the VM test.
-
-Restarting explicitely the db provision unit to make sure the
-migrations are applied.
 ---
- nixos/tests/pleroma.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/monitoring/prometheus/pve-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/pleroma.nix b/nixos/tests/pleroma.nix
-index 79746678206b..fa5f88068719 100644
---- a/nixos/tests/pleroma.nix
-+++ b/nixos/tests/pleroma.nix
-@@ -271,6 +271,7 @@ import ./make-test-python.nix (
-         pleroma.succeed("provision-db")
-         pleroma.wait_for_file("/var/lib/pleroma")
-         pleroma.succeed("provision-secrets")
-+        pleroma.systemctl("restart pleroma-migrations.service")
-         pleroma.systemctl("restart pleroma.service")
-         pleroma.wait_for_unit("pleroma.service")
-         pleroma.succeed("provision-user")
+diff --git a/pkgs/servers/monitoring/prometheus/pve-exporter.nix b/pkgs/servers/monitoring/prometheus/pve-exporter.nix
+index 6a33e1207129..61d673ceb9f0 100644
+--- a/pkgs/servers/monitoring/prometheus/pve-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/pve-exporter.nix
+@@ -7,11 +7,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "prometheus_pve_exporter";
+-  version = "3.4.7";
++  version = "3.5.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AxjtVgow1aV0vSuSre6s9c7Ru2/U6Q6knmq7B05YCnM=";
++    hash = "sha256-L5gSPBgip/eR2AxwYhu0BsSIZL64UosKG4DzcdZpzP0=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [

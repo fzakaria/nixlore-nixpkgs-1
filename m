@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2024.3 -> 2024.3.3
-Date: Thu, 09 Jan 2025 16:22:02 +0000
-Message-ID: <372070.closed.1736439722@nixpkgs.nixlore.dev>
-In-Reply-To: <372070@nixpkgs.nixlore.dev>
-References: <372070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.42 -> 1.1.43
+Date: Thu, 09 Jan 2025 16:23:05 +0000
+Message-ID: <372295.c2580721673@nixpkgs.nixlore.dev>
+In-Reply-To: <372295@nixpkgs.nixlore.dev>
+References: <372295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372070
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372295#issuecomment-2580721673
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'll force push for reactivate CI.

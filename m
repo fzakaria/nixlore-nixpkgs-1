@@ -1,47 +1,71 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clashtui: init at 0.2.3
-Date: Thu, 09 Jan 2025 23:05:42 +0000
-Message-ID: <372503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clashtui: init at 0.2.3
+Date: Thu, 09 Jan 2025 23:05:43 +0000
+Message-ID: <372503.patch.e3727e61964d@nixpkgs.nixlore.dev>
+In-Reply-To: <372503@nixpkgs.nixlore.dev>
+References: <372503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372503/commits/e3727e61964dc799ce24fc31f1a54af2b0cbdb6a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mihomo (Clash.Meta) TUI Client. https://github.com/JohanChane/clashtui
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clashtui/package.nix | 46 ++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clashtui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372503
-base-commit: 0345a58bc005d76df21d7713e241ed26bfa77a34
+diff --git a/pkgs/by-name/cl/clashtui/package.nix b/pkgs/by-name/cl/clashtui/package.nix
+new file mode 100644
+index 000000000000..d32108d6e2cc
+--- /dev/null
++++ b/pkgs/by-name/cl/clashtui/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "clashtui";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "JohanChane";
++    repo = "clashtui";
++    tag = "v${version}";
++    hash = "sha256-2iQVYZrqo55EO0ZGn6ktP/3Py5v+LiVgrSYTtaxYXyQ=";
++  };
++
++  sourceRoot = "${src.name}/clashtui";
++
++  cargoHash = "sha256-7quO1SlgfDZYDJtOspNWPVlhIaqP/loj19IiQWedIY0=";
++
++  cargoBuildFlags = [ "--all-features" ];
++
++  checkFlags = [
++    # need fhs
++    "--skip=utils::config::test::test_save_and_load"
++  ];
++
++  doInstallCheck = true;
++
++  versionCheckProgramArg = "--version";
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    description = "Mihomo (Clash.Meta) TUI Client";
++    homepage = "https://github.com/JohanChane/clashtui";
++    license = lib.licenses.mit;
++    mainProgram = "clashtui";
++    maintainers = with lib.maintainers; [ aucub ];
++    platforms = lib.platforms.linux;
++  };
++}

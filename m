@@ -1,21 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.scipy: 1.14.1 -> 1.15.1
-Date: Thu, 09 Jan 2025 12:56:39 +0000
-Message-ID: <370923.rc1908750916@nixpkgs.nixlore.dev>
-In-Reply-To: <370923.rc1908618101@nixpkgs.nixlore.dev>
-References: <370923@nixpkgs.nixlore.dev> <370923.rc1908618101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gccWithoutTargetLibc: enable langCC
+Date: Thu, 09 Jan 2025 17:08:13 +0000
+Message-ID: <370683.c2580838533@nixpkgs.nixlore.dev>
+In-Reply-To: <370683@nixpkgs.nixlore.dev>
+References: <370683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370923#discussion_r1908750916
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370683#issuecomment-2580838533
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -130,7 +125,7 @@ buildPythonPackage {
->    nativeCheckInputs = [
->      hypothesis
->      # Failed: DID NOT WARN. No warnings of type (<class 'DeprecationWarning'>, <class 'PendingDeprecationWarning'>, <class 'FutureWarning'>) were emitted.
-
-Thanks!
+This seems to introduce a regression when building `pkgsStatic.stdenvNoLibc.cc.cc`. libstdc++ linker tests fail because the tests assume there's a libc when there isn't. Not sure how to fix this.

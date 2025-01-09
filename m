@@ -1,46 +1,46 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ruff: 0.8.6 -> 0.9.0
-Date: Thu, 09 Jan 2025 14:30:17 +0000
-Message-ID: <372389.patch.cb663ae81ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos-test-driver: reformat with latest ruff
+Date: Thu, 09 Jan 2025 14:30:18 +0000
+Message-ID: <372389.patch.8711bcf71aae@nixpkgs.nixlore.dev>
 In-Reply-To: <372389@nixpkgs.nixlore.dev>
 References: <372389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372389/commits/cb663ae81ec2fb7e7336cd0cd6f1df73ef18b606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372389/commits/8711bcf71aae881c81a32a30b6992dee4ef74ec4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/refs/tags/0.8.6...0.9.0
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.9.0
 ---
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/lib/test-driver/src/test_driver/__init__.py | 2 +-
+ nixos/lib/test-driver/src/test_driver/machine.py  | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 223f777357c8..b9fd33fc1319 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -17,17 +17,17 @@
+diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+index 42b6d29b7671..1c0793aa75a5 100755
+--- a/nixos/lib/test-driver/src/test_driver/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/__init__.py
+@@ -145,7 +145,7 @@ def main() -> None:
+             tic = time.time()
+             driver.run_tests()
+             toc = time.time()
+-            logger.info(f"test script finished in {(toc-tic):.2f}s")
++            logger.info(f"test script finished in {(toc - tic):.2f}s")
  
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.8.6";
-+  version = "0.9.0";
  
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = version;
--    hash = "sha256-9YvHmNiKdf5hKqy9tToFSQZM2DNLoIiChcfjQay8wbU=";
-+    hash = "sha256-OAhjatPzwvLT3HyXYPzaL5pAC5CH75CyMmFo0c4726I=";
-   };
+ def generate_driver_symbols() -> None:
+diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
+index c423ad8a3fc0..b554f7316779 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine.py
++++ b/nixos/lib/test-driver/src/test_driver/machine.py
+@@ -702,8 +702,7 @@ class Machine:
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-aTzTCDCMhG4cKD9wFNHv6A3VBUifnKgI8a6kelc3bAM=";
-+  cargoHash = "sha256-vroKiwouk2E2WYB/B+8zszXqer5pENDYrxcrCQ17mF0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
+     def get_tty_text(self, tty: str) -> str:
+         status, output = self.execute(
+-            f"fold -w$(stty -F /dev/tty{tty} size | "
+-            f"awk '{{print $2}}') /dev/vcs{tty}"
++            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
+         )
+         return output
  

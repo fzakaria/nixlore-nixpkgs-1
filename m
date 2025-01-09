@@ -1,17 +1,31 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.42 -> 1.1.43
-Date: Thu, 09 Jan 2025 17:18:33 +0000
-Message-ID: <372295.c2580858068@nixpkgs.nixlore.dev>
-In-Reply-To: <372295@nixpkgs.nixlore.dev>
-References: <372295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/request-reviews: Fix code owner requests for filenames with spaces
+Date: Thu, 09 Jan 2025 17:19:24 +0000
+Message-ID: <372433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372295#issuecomment-2580858068
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372433
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please refrain from pinging the maintainers, especially since this PR is not even half a day old.
+Discovered in https://github.com/NixOS/nixpkgs/pull/368656#issuecomment-2564266513
 
-I'm sorry, github's CI/CD failed due to incident and I didn't knew I can rerun CI with force push, so I mentioned maintainers because CI can't request a review.
+Ping @SigmaSquadron 
+
+## Things done
+- [x] Tested `get-code-owners.sh` locally with a commit that changes a file with a filename that has a space
+
+---
+
+This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372433
+base-commit: ce3899414dab3297cf025bfa356dc2da426feefd

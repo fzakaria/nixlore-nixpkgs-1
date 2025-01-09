@@ -1,32 +1,36 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "umamaheshrouthu" <umamaheshrouthu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pam: fixup refactor
-Date: Thu, 09 Jan 2025 19:28:52 +0000
-Message-ID: <372462.patch.853b5da0f65b@nixpkgs.nixlore.dev>
-In-Reply-To: <372462@nixpkgs.nixlore.dev>
-References: <372462@nixpkgs.nixlore.dev>
+Subject: Package request: The things network Lorawan server
+Date: Thu, 09 Jan 2025 19:29:31 +0000
+Message-ID: <372463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372462/commits/853b5da0f65be8b301bf8984e87f9d5b9c4356b5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372463
+X-GitHub-Login: umamaheshrouthu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6fe803517cbfb476f0b72266133df54374d5862)
----
- nixos/modules/security/pam.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Project description
+Package for The things network Lorawan server
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index e50038ecbec9..bbf3730a7c3e 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -1191,7 +1191,7 @@ in
- 
-       control = lib.mkOption {
-         default = "sufficient";
--        type = lib.types.enum [ "required" "requisite" "sufficient" "lib.optional" ];
-+        type = lib.types.enum [ "required" "requisite" "sufficient" "optional" ];
-         description = ''
-           This option sets pam "control".
-           If you want to have multi factor authentication, use "required".
+The things network Lorawan server
+## Metadata
+
+* homepage URL:https://github.com/TheThingsNetwork/lorawan-stack
+* source URL:https://github.com/TheThingsNetwork/lorawan-stack
+* license: mit
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372463

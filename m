@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] Bump/jetbrains 2024.3.1.1
-Date: Thu, 09 Jan 2025 16:31:05 +0000
-Message-ID: <372421.merged.1736440265@nixpkgs.nixlore.dev>
-In-Reply-To: <372421@nixpkgs.nixlore.dev>
-References: <372421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.es-client: refactor tests
+Date: Thu, 09 Jan 2025 16:34:24 +0000
+Message-ID: <372344.merged.1736440464@nixpkgs.nixlore.dev>
+In-Reply-To: <372344@nixpkgs.nixlore.dev>
+References: <372344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372421
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ba0d152cb609fcf6666f7d753502db64b0c5db39.
+Merged into master as 1eb3bcde5c808aa49b52d2ebc5bbc48445b3e4f8.

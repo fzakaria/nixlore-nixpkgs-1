@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upcloud-cli: init at 3.14.0
-Date: Thu, 09 Jan 2025 00:38:41 +0000
-Message-ID: <368124.c2578957901@nixpkgs.nixlore.dev>
-In-Reply-To: <368124@nixpkgs.nixlore.dev>
-References: <368124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-engineio: 4.10.1 -> 4.11.1
+Date: Thu, 09 Jan 2025 08:26:22 +0000
+Message-ID: <368215.c2579427768@nixpkgs.nixlore.dev>
+In-Reply-To: <368215@nixpkgs.nixlore.dev>
+References: <368215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#issuecomment-2578957901
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368215#issuecomment-2579427768
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, please rename the commit to the same name as the PR
+Depends on https://github.com/NixOS/nixpkgs/pull/372075

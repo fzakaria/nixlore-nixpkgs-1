@@ -1,15 +1,15 @@
-From: "TakodaS" <TakodaS@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickgui: fix build error
-Date: Thu, 09 Jan 2025 13:13:48 +0000
-Message-ID: <372045.c2580125571@nixpkgs.nixlore.dev>
-In-Reply-To: <372045@nixpkgs.nixlore.dev>
-References: <372045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.48.0 -> 1.49.0
+Date: Thu, 09 Jan 2025 13:58:07 +0000
+Message-ID: <372035.c2580260854@nixpkgs.nixlore.dev>
+In-Reply-To: <372035@nixpkgs.nixlore.dev>
+References: <372035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372045#issuecomment-2580125571
-X-GitHub-Login: TakodaS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372035#issuecomment-2580260854
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both `nix run github:heyimnova/nixpkgs#quickgui` and using `NixOS/nixpkgs` gives me the same issue as in https://github.com/NixOS/nixpkgs/issues/341893#issuecomment-2576304081
+@NixOS/nixpkgs-merge-bot merge

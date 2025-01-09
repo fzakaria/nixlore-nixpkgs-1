@@ -1,27 +1,17 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
-Date: Thu, 09 Jan 2025 05:06:58 +0000
-Message-ID: <371449.rc1908173796@nixpkgs.nixlore.dev>
-In-Reply-To: <371449.rc1905917963@nixpkgs.nixlore.dev>
-References: <371449@nixpkgs.nixlore.dev> <371449.rc1905917963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport relase-24.11] wezterm: 20240203-110809-5046fc22 -> 0-unstable-2025-01-03
+Date: Thu, 09 Jan 2025 05:54:55 +0000
+Message-ID: <371391.r2538804003@nixpkgs.nixlore.dev>
+In-Reply-To: <371391@nixpkgs.nixlore.dev>
+References: <371391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1908173796
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371391#pullrequestreview-2538804003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    substituteInPlace setup.py \
-> +      --replace-fail '"pytest-runner"' '"pytest"'
-> +  '';
-> +
-> +  build-system = [
-> +    setuptools
-> +    wheel
-> +    pytest_7
+Approved.
 
-Ooh sorry for that I'll change the pytest version
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

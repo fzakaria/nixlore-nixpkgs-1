@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mtoohey31" <mtoohey31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 17.6.2 -> 17.7.1
-Date: Thu, 09 Jan 2025 15:57:26 +0000
-Message-ID: <371838.c2580638726@nixpkgs.nixlore.dev>
-In-Reply-To: <371838@nixpkgs.nixlore.dev>
-References: <371838@nixpkgs.nixlore.dev>
+Subject: Re: Headscale base_domain assertion is more strict than package's configuration check
+Date: Thu, 09 Jan 2025 16:02:16 +0000
+Message-ID: <371821.c2580652218@nixpkgs.nixlore.dev>
+In-Reply-To: <371821@nixpkgs.nixlore.dev>
+References: <371821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371838#issuecomment-2580638726
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371821#issuecomment-2580652218
+X-GitHub-Login: mtoohey31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works perfect on my instance, including CI. Also `gitlab-ee` builds fine. So I would like to merge this soon.
+:+1: I'll try to get to it at some point. If someone else has time before I do though, feel free to go ahead and do it.

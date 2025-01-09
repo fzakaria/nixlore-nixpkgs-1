@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [BACKPORT]hashes: 1.1.0 -> 1.1.1
-Date: Thu, 09 Jan 2025 16:00:27 +0000
-Message-ID: <371417.c2580646049@nixpkgs.nixlore.dev>
-In-Reply-To: <371417@nixpkgs.nixlore.dev>
-References: <371417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfreefare: fix build
+Date: Thu, 09 Jan 2025 16:00:28 +0000
+Message-ID: <371124.c2580646105@nixpkgs.nixlore.dev>
+In-Reply-To: <371124@nixpkgs.nixlore.dev>
+References: <371124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371417#issuecomment-2580646049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371124#issuecomment-2580646105
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

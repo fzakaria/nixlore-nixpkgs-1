@@ -1,46 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos-test-driver: reformat with latest ruff
-Date: Thu, 09 Jan 2025 14:30:18 +0000
-Message-ID: <372389.patch.8711bcf71aae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.ruff-lsp: 0.0.59 -> 0.0.60
+Date: Thu, 09 Jan 2025 14:30:19 +0000
+Message-ID: <372389.patch.a40c69bcd161@nixpkgs.nixlore.dev>
 In-Reply-To: <372389@nixpkgs.nixlore.dev>
 References: <372389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372389/commits/8711bcf71aae881c81a32a30b6992dee4ef74ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372389/commits/a40c69bcd1618b6bbd83d9cf87ac9d2e63993f66
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/src/test_driver/__init__.py | 2 +-
- nixos/lib/test-driver/src/test_driver/machine.py  | 3 +--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+Diff: https://github.com/astral-sh/ruff-lsp/compare/refs/tags/v0.0.59...v0.0.60
 
-diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-index 42b6d29b7671..1c0793aa75a5 100755
---- a/nixos/lib/test-driver/src/test_driver/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/__init__.py
-@@ -145,7 +145,7 @@ def main() -> None:
-             tic = time.time()
-             driver.run_tests()
-             toc = time.time()
--            logger.info(f"test script finished in {(toc-tic):.2f}s")
-+            logger.info(f"test script finished in {(toc - tic):.2f}s")
+Changelog: https://github.com/astral-sh/ruff-lsp/releases/tag/v0.0.60
+---
+ pkgs/by-name/ru/ruff-lsp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ru/ruff-lsp/package.nix b/pkgs/by-name/ru/ruff-lsp/package.nix
+index f6ecf43c84b4..7c65ab4336d8 100644
+--- a/pkgs/by-name/ru/ruff-lsp/package.nix
++++ b/pkgs/by-name/ru/ruff-lsp/package.nix
+@@ -12,14 +12,14 @@
  
+ python3Packages.buildPythonApplication rec {
+   pname = "ruff-lsp";
+-  version = "0.0.59";
++  version = "0.0.60";
+   pyproject = true;
  
- def generate_driver_symbols() -> None:
-diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
-index c423ad8a3fc0..b554f7316779 100644
---- a/nixos/lib/test-driver/src/test_driver/machine.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine.py
-@@ -702,8 +702,7 @@ class Machine:
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff-lsp";
+     tag = "v${version}";
+-    hash = "sha256-fMw93EmwO0wbIcGMr7csXkMRzgyQJNQzgLDZQqNB8Zc=";
++    hash = "sha256-Qo2pzDjdlhIpKfldPbL9VsO1AaSc1bW5t1i1Nqu7alA=";
+   };
  
-     def get_tty_text(self, tty: str) -> str:
-         status, output = self.execute(
--            f"fold -w$(stty -F /dev/tty{tty} size | "
--            f"awk '{{print $2}}') /dev/vcs{tty}"
-+            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
-         )
-         return output
- 
+   build-system = with python3Packages; [ hatchling ];

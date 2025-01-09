@@ -1,49 +1,31 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "arminius-smh" <armin@sprejz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-dock-hyprland: fix version
-Date: Thu, 09 Jan 2025 13:04:36 +0000
-Message-ID: <372364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-dock-hyprland: fix version
+Date: Thu, 09 Jan 2025 13:04:37 +0000
+Message-ID: <372364.patch.749be92f198a@nixpkgs.nixlore.dev>
+In-Reply-To: <372364@nixpkgs.nixlore.dev>
+References: <372364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372364/commits/749be92f198a307728d783443d31bfc26522b65c
 X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm terribly sorry, in my last pr that updated nwg-dock-hyprland: https://github.com/NixOS/nixpkgs/pull/370829 somehow I didn't include the updated version tag? I think after I re-did my branch to include the treewide change of rev = "refs/tags/..." to tag, I didn't update the version again, I don't know how I missed that, so trying to rebuild the system now gives a hash error, since it tries the new hash with the old version.
-
-Now the compilation works again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372364
-base-commit: aaff6cb108c1ea9d8368ca6c2db31248e7340d22
+diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+index 7a4a72c5794a..7473acb9ac14 100644
+--- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
++++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule rec {
+   pname = "nwg-dock-hyprland";
+-  version = "0.4.0";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";

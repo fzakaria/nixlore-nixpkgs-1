@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upower: Upgrade to 1.90.6 and extend CriticalPowerActions
-Date: Sun, 05 Jan 2025 04:35:08 +0000
-Message-ID: <341086.c2571498102@nixpkgs.nixlore.dev>
-In-Reply-To: <341086@nixpkgs.nixlore.dev>
-References: <341086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.gx-nvim: init at 2024-08-06
+Date: Thu, 09 Jan 2025 21:24:24 +0000
+Message-ID: <341240.c2581274360@nixpkgs.nixlore.dev>
+In-Reply-To: <341240@nixpkgs.nixlore.dev>
+References: <341240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341086#issuecomment-2571498102
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341240#issuecomment-2581274360
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank, any chance of getting this merged?
+I would like to see this implemented. Could you please make the required changes @chrishrb ? Otherwise, maybe we should close this PR and open a new one. Or maybe https://github.com/NixOS/nixpkgs/pull/345915 could be reopened.

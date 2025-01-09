@@ -1,23 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Thu, 09 Jan 2025 18:58:29 +0000
-Message-ID: <368739.c2581042827@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/homer: init
+Date: Thu, 09 Jan 2025 22:10:19 +0000
+Message-ID: <368594.rc1909488789@nixpkgs.nixlore.dev>
+In-Reply-To: <368594.rc1901004885@nixpkgs.nixlore.dev>
+References: <368594@nixpkgs.nixlore.dev> <368594.rc1901004885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2581042827
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368594#discussion_r1909488789
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you never find the need to recover files?
+> diff --git a/nixos/modules/services/web-apps/homer.nix b/nixos/modules/services/web-apps/homer.nix
+> @@ -0,0 +1,197 @@
+> [...]
+> +        then homerPackageWithConfig
+> +        else cfg.package;
+> +      '';
+> +      type = lib.types.package;
+> +      description = ''
+> +        Final derivation containing the fully built static files
+> +      '';
+> +    };
 
-I usually pick larger drives over faster drives, and the less often there is a cleanup pressure, the fewer mistaken deletions there are.
-
-(Things created via direct user input often live either under version control or under «no removal ever» rules)
-
-And features helping against misguided intentional removal won't remove the need for setting up backups…
-
-(Separately, most of file management I do goes through CLI tooling, and the options for soft-deletion there are probably different than for GUI)
+please look again

@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.kivy: fix build
-Date: Thu, 09 Jan 2025 07:24:06 +0000
-Message-ID: <372247.c2579333322@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 07:26:06 +0000
+Message-ID: <372247.c2579335739@nixpkgs.nixlore.dev>
 In-Reply-To: <372247@nixpkgs.nixlore.dev>
 References: <372247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372247#issuecomment-2579333322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372247#issuecomment-2579335739
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 372247`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 12 packages built:
 

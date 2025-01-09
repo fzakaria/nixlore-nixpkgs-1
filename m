@@ -1,28 +1,35 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
-Date: Thu, 09 Jan 2025 17:25:48 +0000
-Message-ID: <372432.rc1909199226@nixpkgs.nixlore.dev>
-In-Reply-To: <372432@nixpkgs.nixlore.dev>
-References: <372432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parseable: init at 1.7.1
+Date: Thu, 09 Jan 2025 17:32:14 +0000
+Message-ID: <372346.rc1909206652@nixpkgs.nixlore.dev>
+In-Reply-To: <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
+References: <372346@nixpkgs.nixlore.dev> <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#discussion_r1909199226
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372346#discussion_r1909206652
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xu/xunlei-bin/package.nix b/pkgs/by-name/xu/xunlei-bin/package.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/by-name/pa/parseable/package.nix b/pkgs/by-name/pa/parseable/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  xunlei = stdenv.mkDerivation rec {
-> +    pname = "xunlei";
-> +    version = "1.0.0.5";
+> +  cargoHash = "sha256-rT/ORTOPsOgYlS8VCMBXo/cjfSJYcCtJofcPEIlc/cI=";
 > +
-> +    src =
-> +      {
-> +        x86_64-linux = fetchurl {
-> +          url = "https://com-store-packages.uniontech.com/appstore/pool/appstore/c/com.xunlei.download/com.xunlei.download_${version}_amd64.deb";
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ rdkafka ];
+> +
+> +  buildFeatures = [ "rdkafka/dynamic-linking" ];
+> +
 
-Can you add `passthru.updateScript` for update this?
-Otherwise other maintainers don't know how to get this link from Xunlei's official homepage  https://www.xunlei.com .
+```suggestion
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
+
+```

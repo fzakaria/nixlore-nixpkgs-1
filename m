@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 11.1.2 -> 11.1.3, build from source
-Date: Wed, 08 Jan 2025 20:52:53 +0000
-Message-ID: <334933.c2578643851@nixpkgs.nixlore.dev>
-In-Reply-To: <334933@nixpkgs.nixlore.dev>
-References: <334933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
+Date: Thu, 09 Jan 2025 17:06:32 +0000
+Message-ID: <334680.rc1909176037@nixpkgs.nixlore.dev>
+In-Reply-To: <334680.rc1791680860@nixpkgs.nixlore.dev>
+References: <334680@nixpkgs.nixlore.dev> <334680.rc1791680860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334933#issuecomment-2578643851
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#discussion_r1909176037
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/types/record.nix b/lib/types/record.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +            fieldName: fieldDefs:
+> +            builtins.addErrorContext
+> +              "while evaluating the wildcard field `${fieldName}' of option `${showOption loc}'"
+> +              ((mergeDefinitions (loc ++ [ fieldName ]) wildcard.type fieldDefs).mergedValue)
+> +          ) extraData;
+> +      nestedTypes = fields' // {
+> +        # potential collision with `_wildcard` field
+> +        # TODO: should we prevent fields from having a wildcard?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5061
+The current `nestedTypes` is not returning the fields anymore, so this is no longer relevant.
+
+Not sure on that design decision... If we do want to expose fields via `nestedTypes`, it could be as a `nestedTypes.fields` set.

@@ -1,77 +1,66 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cherusk" <cherusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.env-canada: 0.7.2 -> 0.8.0
-Date: Thu, 09 Jan 2025 10:21:21 +0000
-Message-ID: <372331.patch.4bc4a96aa56a@nixpkgs.nixlore.dev>
-In-Reply-To: <372331@nixpkgs.nixlore.dev>
-References: <372331@nixpkgs.nixlore.dev>
+Subject: NixOS 24.11 - XMIND not starting - cannot load SWT library
+Date: Thu, 09 Jan 2025 10:27:23 +0000
+Message-ID: <372332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372331/commits/4bc4a96aa56aa011e4e02398ab556fadf8c99c2a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372332
+X-GitHub-Login: cherusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: michaeldavie/env_canada@refs/tags/v0.7.2...v0.8.0
+## Describe the bug
 
-Changelog: https://github.com/michaeldavie/env_canada/blob/v0.8.0/CHANGELOG.md
+
+NB: Have not done wrapping or overrides of the package.
+
+When launching XMind, following error occurs. 
+
+
+```
+!MESSAGE Application error
+!STACK 1
+java.lang.UnsatisfiedLinkError: Could not load SWT library. Reasons:
+	/home/user/.xmind/configuration-cathy_linux_64/org.eclipse.osgi/866/0/.cp/libswt-pi-gtk-4623.so: libgthread-2.0.so.0: cannot open shared object file: No such file or directory
+	no swt-pi-gtk in java.library.path
+	/home/user/.swt/lib/linux/x86_64/libswt-pi-gtk-4623.so: libgthread-2.0.so.0: cannot open shared object file: No such file or directory
+	Can't load library: /home/user/.swt/lib/linux/x86_64/libswt-pi-gtk.so
+```
+
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. install the xmind pkg under 24.11 release
+2. run XMind
+
+
+## Expected behavior
+
+Runs as did in 24.05 release.
+
+## Additional context
+
+Using sway/wayland.
+
+## Metadata
+
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.175, NixOS, 24.11 (Vicuna), 24.05`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(matthias): `"nixos-22.11"`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+## Notify maintainers
+
+
+@michalrus
+
 ---
- .../development/python-modules/env-canada/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index 50698a923abb..617ecdb8d7f9 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -2,11 +2,11 @@
-   lib,
-   aiohttp,
-   buildPythonPackage,
--  defusedxml,
-   fetchFromGitHub,
-   geopy,
-   imageio,
-   lxml,
-+  numpy,
-   pandas,
-   pillow,
-   pytestCheckHook,
-@@ -18,26 +18,26 @@
- 
- buildPythonPackage rec {
-   pname = "env-canada";
--  version = "0.7.2";
-+  version = "0.8.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     tag = "v${version}";
--    hash = "sha256-3SVpzWii9/ViJ7mbrqzKmN5FkOOYTeYdhJll6q/IseU=";
-+    hash = "sha256-4PztYdQmMH2n3dlV8arJ2UFGp08nkIK80L460UdNhV8=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     aiohttp
--    defusedxml
-     geopy
-     imageio
-     lxml
-+    numpy
-     pandas
-     pillow
-     python-dateutil
-@@ -57,6 +57,7 @@ buildPythonPackage rec {
-     "test_get_loop"
-     "test_get_ec_sites"
-     "test_ecradar"
-+    "test_historical_number_values"
-   ];
- 
-   pythonImportsCheck = [ "env_canada" ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/372332

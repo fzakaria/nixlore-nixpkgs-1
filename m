@@ -1,29 +1,48 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magento-cloud: init at 1.46.1
-Date: Thu, 09 Jan 2025 18:25:28 +0000
-Message-ID: <372239.rc1909267395@nixpkgs.nixlore.dev>
-In-Reply-To: <372239.rc1909198001@nixpkgs.nixlore.dev>
-References: <372239@nixpkgs.nixlore.dev> <372239.rc1909198001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flclash: 0.8.70 -> 0.8.72
+Date: Thu, 09 Jan 2025 18:25:57 +0000
+Message-ID: <372447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372239#discussion_r1909267395
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372447
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magento-cloud/package.nix b/pkgs/by-name/ma/magento-cloud/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +
-> +  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
-> +  # Don't use versionCheckHook for this package. It cannot inject environment variables.
-> +  installCheckPhase = ''
-> +    if [[ "$(HOME="$(mktemp -d)" "$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
+https://github.com/chen08209/FlClash/releases/tag/v0.8.71
+https://github.com/chen08209/FlClash/releases/tag/v0.8.72
 
-I still won't be able to use `versionCheckHook` because environment variables are not passed to it: https://github.com/NixOS/nixpkgs/blob/269d8608343bfedf649232491a3ac3f73b359a15/doc/hooks/versionCheckHook.section.md#versioncheckhook-versioncheckhook
+## Things done
 
-> It does so in a clean environment (using env --ignore-environment), and it checks for the ${version} string in both the stdout and the stderr of the command. It will report to you in the build log the output it received and it will fail the build if it failed to find ${version}.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372447
+base-commit: 0345a58bc005d76df21d7713e241ed26bfa77a34

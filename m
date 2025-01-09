@@ -1,45 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.es-client: refactor tests
-Date: Thu, 09 Jan 2025 11:31:47 +0000
-Message-ID: <372344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.es-client: refactor tests
+Date: Thu, 09 Jan 2025 11:31:48 +0000
+Message-ID: <372344.patch.de5e9a944c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <372344@nixpkgs.nixlore.dev>
+References: <372344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372344/commits/de5e9a944c3a1507d955994a7c4e4758cfbcaebb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/es-client/default.nix            | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372344
-base-commit: 67d39b38ad43310b5f87b17cd8c1dde60b845fa5
+diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
+index 3d7f73248b65..49a1f30051c4 100644
+--- a/pkgs/development/python-modules/es-client/default.nix
++++ b/pkgs/development/python-modules/es-client/default.nix
+@@ -59,20 +59,15 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "es_client" ];
+ 
+   disabledTests = [
+-    # Tests require network access
++    # Tests require local Elasticsearch instance
+     "test_bad_version_raises"
+     "test_basic_operation"
+-    "test_basic_operation"
+     "test_client_info"
+-    "test_logging_options_ecs"
+-    "test_logging_options_json"
++    "test_client_info"
++    "test_exit_if_not_master"
+     "test_multiple_hosts_raises"
+-    "test_non_dict_passed"
+     "test_skip_version_check"
+-    # Test wants to handle credentials
+-    "test_logging_options_from_config_file"
+-    # es_client.exceptions.ConfigurationError: Must populate both username and password, or leave both empty
+-    "test_exit_if_not_master "
++    "TestCLIExample"
+   ];
+ 
+   meta = with lib; {

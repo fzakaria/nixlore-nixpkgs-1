@@ -1,49 +1,33 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flake.nix: relax checks after shellcheck filter
-Date: Thu, 09 Jan 2025 02:29:52 +0000
-Message-ID: <372270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flake.nix: relax checks after shellcheck filter
+Date: Thu, 09 Jan 2025 02:29:53 +0000
+Message-ID: <372270.patch.12cdd04306bc@nixpkgs.nixlore.dev>
+In-Reply-To: <372270@nixpkgs.nixlore.dev>
+References: <372270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372270/commits/12cdd04306bccb5c4bc9ea3e8848e99757c88118
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-After #362868, we can relax the checks in `flake.nix`. To check this, evaluate `checks.armv6l-linux` and `checks.riscv64-linux`. They should no longer complain about GHC. We only do this for checks since `devShells` requires GHC for the default shell.
-
-CC @cole-h (I mentioned this to you earlier and we worked on this previously)
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ flake.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372270
-base-commit: 4c60359508e59643a94acdbb23febc94ebe6ce29
+diff --git a/flake.nix b/flake.nix
+index 9873c1c94971..8510ce7e69bd 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -85,10 +85,6 @@
+           self.legacyPackages.${system}.stdenv.hostPlatform.isLinux
+           # Exclude power64 due to "libressl is not available on the requested hostPlatform" with hostPlatform being power64
+           && !self.legacyPackages.${system}.targetPlatform.isPower64
+-          # Exclude armv6l-linux due to "cannot bootstrap GHC on this platform ('armv6l-linux' with libc 'defaultLibc')"
+-          && system != "armv6l-linux"
+-          # Exclude riscv64-linux due to "cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')"
+-          && system != "riscv64-linux"
+         )
+       {
+         # Test that ensures that the nixosSystem function can accept a lib argument

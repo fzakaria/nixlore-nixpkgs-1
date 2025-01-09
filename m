@@ -1,50 +1,173 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] uutils-coreutils: move to by-name, add versionCheckHook
-Date: Thu, 09 Jan 2025 10:57:43 +0000
-Message-ID: <372336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] uutils-coreutils: move to by-name
+Date: Thu, 09 Jan 2025 10:57:44 +0000
+Message-ID: <372336.patch.9f752d2c084c@nixpkgs.nixlore.dev>
+In-Reply-To: <372336@nixpkgs.nixlore.dev>
+References: <372336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372336/commits/9f752d2c084ce7cac5fbd29dde8999c00709452a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **uutils-coreutils: move to by-name**
-- **uutils-coreutils: add versionCheckHook**
-
-cc @siraben
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/uu/uutils-coreutils/package.nix | 58 +++++++++++++++++
+ pkgs/tools/misc/uutils-coreutils/default.nix | 65 --------------------
+ pkgs/top-level/all-packages.nix              |  5 --
+ 3 files changed, 58 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/uu/uutils-coreutils/package.nix
+ delete mode 100644 pkgs/tools/misc/uutils-coreutils/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372336
-base-commit: 1fe1d67fce8106774ab4173c8c0bbacc104c0ba3
+diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
+new file mode 100644
+index 000000000000..31bfa78779ae
+--- /dev/null
++++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  cargo,
++  python3Packages,
++  prefix ? "uutils-",
++  buildMulticallBinary ? true,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "uutils-coreutils";
++  version = "0.0.28";
++
++  src = fetchFromGitHub {
++    owner = "uutils";
++    repo = "coreutils";
++    tag = version;
++    hash = "sha256-Gwks+xTkwK5dgV9AkSthIrhBNwq/WvM9SNr0wR/SBSM=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "uutils-coreutils-${version}";
++    hash = "sha256-i7RvsgtmkH8og8lkRQURWLrzrhPkxans+KME2Ili0wM=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    python3Packages.sphinx
++  ];
++
++  makeFlags =
++    [
++      "CARGO=${lib.getExe cargo}"
++      "PREFIX=${placeholder "out"}"
++      "PROFILE=release"
++      "INSTALLDIR_MAN=${placeholder "out"}/share/man/man1"
++    ]
++    ++ lib.optionals (prefix != null) [ "PROG_PREFIX=${prefix}" ]
++    ++ lib.optionals buildMulticallBinary [ "MULTICALL=y" ];
++
++  # too many impure/platform-dependent tests
++  doCheck = false;
++
++  meta = {
++    description = "Cross-platform Rust rewrite of the GNU coreutils";
++    longDescription = ''
++      uutils is an attempt at writing universal (as in cross-platform)
++      CLI utils in Rust. This repo is to aggregate the GNU coreutils rewrites.
++    '';
++    homepage = "https://github.com/uutils/coreutils";
++    maintainers = with lib.maintainers; [ siraben ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+deleted file mode 100644
+index 3c0c6aa8738a..000000000000
+--- a/pkgs/tools/misc/uutils-coreutils/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  cargo,
+-  sphinx,
+-  Security,
+-  libiconv,
+-  prefix ? "uutils-",
+-  buildMulticallBinary ? true,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "uutils-coreutils";
+-  version = "0.0.28";
+-
+-  src = fetchFromGitHub {
+-    owner = "uutils";
+-    repo = "coreutils";
+-    tag = version;
+-    hash = "sha256-Gwks+xTkwK5dgV9AkSthIrhBNwq/WvM9SNr0wR/SBSM=";
+-  };
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "uutils-coreutils-${version}";
+-    hash = "sha256-i7RvsgtmkH8og8lkRQURWLrzrhPkxans+KME2Ili0wM=";
+-  };
+-
+-  nativeBuildInputs = [
+-    rustPlatform.cargoSetupHook
+-    sphinx
+-  ];
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    Security
+-    libiconv
+-  ];
+-
+-  makeFlags =
+-    [
+-      "CARGO=${cargo}/bin/cargo"
+-      "PREFIX=${placeholder "out"}"
+-      "PROFILE=release"
+-      "INSTALLDIR_MAN=${placeholder "out"}/share/man/man1"
+-    ]
+-    ++ lib.optionals (prefix != null) [ "PROG_PREFIX=${prefix}" ]
+-    ++ lib.optionals buildMulticallBinary [ "MULTICALL=y" ];
+-
+-  # too many impure/platform-dependent tests
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Cross-platform Rust rewrite of the GNU coreutils";
+-    longDescription = ''
+-      uutils is an attempt at writing universal (as in cross-platform)
+-      CLI utils in Rust. This repo is to aggregate the GNU coreutils rewrites.
+-    '';
+-    homepage = "https://github.com/uutils/coreutils";
+-    maintainers = with lib.maintainers; [ siraben ];
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 678148fc1606..574c84ca64e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3170,11 +3170,6 @@ with pkgs;
+ 
+   uusi = haskell.lib.compose.justStaticExecutables haskellPackages.uusi;
+ 
+-  uutils-coreutils = callPackage ../tools/misc/uutils-coreutils {
+-    inherit (python3Packages) sphinx;
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   uutils-coreutils-noprefix = uutils-coreutils.override { prefix = null; };
+ 
+   vorta = qt6Packages.callPackage ../applications/backup/vorta { };

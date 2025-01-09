@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoflann: 1.6.2 -> 1.6.3
-Date: Thu, 09 Jan 2025 11:30:23 +0000
-Message-ID: <371996.c2579916106@nixpkgs.nixlore.dev>
-In-Reply-To: <371996@nixpkgs.nixlore.dev>
-References: <371996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdb: fix -Werror messages
+Date: Thu, 09 Jan 2025 12:51:42 +0000
+Message-ID: <371873.merged.1736427102@nixpkgs.nixlore.dev>
+In-Reply-To: <371873@nixpkgs.nixlore.dev>
+References: <371873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371996#issuecomment-2579916106
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371873
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as aaff6cb108c1ea9d8368ca6c2db31248e7340d22.

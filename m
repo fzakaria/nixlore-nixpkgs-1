@@ -1,27 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch-ui: fix runtime crash
-Date: Thu, 09 Jan 2025 12:28:13 +0000
-Message-ID: <372352.c2580036013@nixpkgs.nixlore.dev>
-In-Reply-To: <372352@nixpkgs.nixlore.dev>
-References: <372352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "perlPackages.CryptDES: fix build"
+Date: Thu, 09 Jan 2025 12:29:24 +0000
+Message-ID: <372354.r2539795264@nixpkgs.nixlore.dev>
+In-Reply-To: <372354@nixpkgs.nixlore.dev>
+References: <372354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372352#issuecomment-2580036013
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372354#pullrequestreview-2539795264
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372352`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opensnitch-ui
-- opensnitch-ui.dist
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

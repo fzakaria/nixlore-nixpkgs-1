@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.351 -> 3.2.352
-Date: Thu, 09 Jan 2025 20:16:24 +0000
-Message-ID: <372465.c2581170399@nixpkgs.nixlore.dev>
-In-Reply-To: <372465@nixpkgs.nixlore.dev>
-References: <372465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix GO_NO_VENDOR_CHECKS for v1.23+
+Date: Thu, 09 Jan 2025 20:28:14 +0000
+Message-ID: <372367.r2540865147@nixpkgs.nixlore.dev>
+In-Reply-To: <372367@nixpkgs.nixlore.dev>
+References: <372367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372465#issuecomment-2581170399
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372367#pullrequestreview-2540865147
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372465`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>

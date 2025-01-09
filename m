@@ -1,33 +1,27 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/request-reviews: Fix code owner requests for filenames with spaces
-Date: Thu, 09 Jan 2025 17:19:25 +0000
-Message-ID: <372433.patch.33257a9d7c40@nixpkgs.nixlore.dev>
-In-Reply-To: <372433@nixpkgs.nixlore.dev>
-References: <372433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spade: 0.11.0 -> 0.12.0
+Date: Thu, 09 Jan 2025 17:20:02 +0000
+Message-ID: <372429.c2580860789@nixpkgs.nixlore.dev>
+In-Reply-To: <372429@nixpkgs.nixlore.dev>
+References: <372429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372433/commits/33257a9d7c400cef3ba7f0ee0b9b27ea30c31aae
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372429#issuecomment-2580860789
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discovered in https://github.com/NixOS/nixpkgs/pull/368656#issuecomment-2564266513
----
- ci/request-reviews/get-code-owners.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/ci/request-reviews/get-code-owners.sh b/ci/request-reviews/get-code-owners.sh
-index f447e2a7e597..13a377429b92 100755
---- a/ci/request-reviews/get-code-owners.sh
-+++ b/ci/request-reviews/get-code-owners.sh
-@@ -36,7 +36,8 @@ declare -A users=()
- for file in "${touchedFiles[@]}"; do
-     result=$(codeowners --file "$tmp"/codeowners "$file")
- 
--    read -r file owners <<< "$result"
-+    # Remove the file prefix and trim the surrounding spaces
-+    read -r owners <<< "${result#"$file"}"
-     if [[ "$owners" == "(unowned)" ]]; then
-         log "File $file is unowned"
-         continue
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372429`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- spade
+- swim

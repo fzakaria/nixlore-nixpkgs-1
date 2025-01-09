@@ -1,19 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rune-player: init at 1.1.0
-Date: Thu, 09 Jan 2025 02:31:21 +0000
-Message-ID: <371478.c2579054831@nixpkgs.nixlore.dev>
-In-Reply-To: <371478@nixpkgs.nixlore.dev>
-References: <371478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.neurokit2: init at 0.2.10 and python312Packages.biosppy: init at 2.2.2
+Date: Thu, 09 Jan 2025 05:06:58 +0000
+Message-ID: <371449.rc1908173796@nixpkgs.nixlore.dev>
+In-Reply-To: <371449.rc1905917963@nixpkgs.nixlore.dev>
+References: <371449@nixpkgs.nixlore.dev> <371449.rc1905917963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371478#issuecomment-2579054831
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371449#discussion_r1908173796
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Where does the included `pubspec.lock.json` come from? It diffs from the [upstream repository's `pubspec.lock.json`](https://github.com/Losses/rune/raw/refs/tags/v1.1.0-rc.1/pubspec.lock.json) (53KB vs 47KB).
-> 
-> Generate using yq. The version provided by upstream is 0.0.0-dev.7, and the version we package is 1.1.0-rc.1
+> diff --git a/pkgs/development/python-modules/neurokit2/default.nix b/pkgs/development/python-modules/neurokit2/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    substituteInPlace setup.py \
+> +      --replace-fail '"pytest-runner"' '"pytest"'
+> +  '';
+> +
+> +  build-system = [
+> +    setuptools
+> +    wheel
+> +    pytest_7
 
-Oh, so upstream's `pubspec.lock.json` and `pubspec.lock` are out-of-sync. `yq . pubspec.lock` does give the same result as in this PR. Maybe we could document the generating command somewhere.
+Ooh sorry for that I'll change the pytest version

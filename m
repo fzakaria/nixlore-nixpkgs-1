@@ -1,143 +1,81 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] freedv: reformat with nixfmt
-Date: Thu, 09 Jan 2025 20:48:35 +0000
-Message-ID: <372482.patch.ce23adb79103@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] freedv: use new apple sdk pattern
+Date: Thu, 09 Jan 2025 20:48:36 +0000
+Message-ID: <372482.patch.6635523f69ca@nixpkgs.nixlore.dev>
 In-Reply-To: <372482@nixpkgs.nixlore.dev>
 References: <372482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372482/commits/ce23adb791032c924dcec561900060574363d45b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372482/commits/6635523f69ca497e8a50cbdd586d9b466a49c558
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freedv/package.nix | 102 ++++++++++++++++-------------
- 1 file changed, 55 insertions(+), 47 deletions(-)
+ pkgs/by-name/fr/freedv/package.nix | 32 ++++++++++--------------------
+ pkgs/top-level/all-packages.nix    |  1 -
+ 2 files changed, 10 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/by-name/fr/freedv/package.nix b/pkgs/by-name/fr/freedv/package.nix
-index 678cc378ecc0..2db88792a3a8 100644
+index 2db88792a3a8..dce3838e2c2f 100644
 --- a/pkgs/by-name/fr/freedv/package.nix
 +++ b/pkgs/by-name/fr/freedv/package.nix
-@@ -1,26 +1,27 @@
--{ config
--, lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, macdylibbundler
--, makeWrapper
--, darwin
--, codec2
--, libpulseaudio
--, libsamplerate
--, libsndfile
--, lpcnetfreedv
--, portaudio
--, speexdsp
--, hamlib_4
--, wxGTK32
--, sioclient
--, pulseSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux
--, AppKit
--, AVFoundation
--, Cocoa
--, CoreMedia
-+{
-+  config,
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  macdylibbundler,
-+  makeWrapper,
-+  darwin,
-+  codec2,
-+  libpulseaudio,
-+  libsamplerate,
-+  libsndfile,
-+  lpcnetfreedv,
-+  portaudio,
-+  speexdsp,
-+  hamlib_4,
-+  wxGTK32,
-+  sioclient,
-+  pulseSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
-+  AppKit,
-+  AVFoundation,
-+  Cocoa,
-+  CoreMedia,
+@@ -18,10 +18,6 @@
+   wxGTK32,
+   sioclient,
+   pulseSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
+-  AppKit,
+-  AVFoundation,
+-  Cocoa,
+-  CoreMedia,
  }:
  
  stdenv.mkDerivation rec {
-@@ -42,30 +43,34 @@ stdenv.mkDerivation rec {
-     sed -i "/codesign/d;/hdiutil/d" src/CMakeLists.txt
-   '';
+@@ -53,24 +49,16 @@ stdenv.mkDerivation rec {
+       darwin.autoSignDarwinBinariesHook
+     ];
  
--  nativeBuildInputs = [
--    cmake
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    macdylibbundler
--    makeWrapper
--    darwin.autoSignDarwinBinariesHook
--  ];
-+  nativeBuildInputs =
-+    [
-+      cmake
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      macdylibbundler
-+      makeWrapper
-+      darwin.autoSignDarwinBinariesHook
-+    ];
- 
--  buildInputs = [
--    codec2
--    libsamplerate
--    libsndfile
--    lpcnetfreedv
--    speexdsp
--    hamlib_4
--    wxGTK32
--    sioclient
--  ] ++ (if pulseSupport then [ libpulseaudio ] else [ portaudio ])
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    AppKit
--    AVFoundation
--    Cocoa
--    CoreMedia
--  ];
-+  buildInputs =
-+    [
-+      codec2
-+      libsamplerate
-+      libsndfile
-+      lpcnetfreedv
-+      speexdsp
-+      hamlib_4
-+      wxGTK32
-+      sioclient
-+    ]
-+    ++ (if pulseSupport then [ libpulseaudio ] else [ portaudio ])
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      AppKit
-+      AVFoundation
-+      Cocoa
-+      CoreMedia
-+    ];
+-  buildInputs =
+-    [
+-      codec2
+-      libsamplerate
+-      libsndfile
+-      lpcnetfreedv
+-      speexdsp
+-      hamlib_4
+-      wxGTK32
+-      sioclient
+-    ]
+-    ++ (if pulseSupport then [ libpulseaudio ] else [ portaudio ])
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      AppKit
+-      AVFoundation
+-      Cocoa
+-      CoreMedia
+-    ];
++  buildInputs = [
++    codec2
++    libsamplerate
++    libsndfile
++    lpcnetfreedv
++    speexdsp
++    hamlib_4
++    wxGTK32
++    sioclient
++  ] ++ (if pulseSupport then [ libpulseaudio ] else [ portaudio ]);
  
    cmakeFlags = [
      "-DUSE_INTERNAL_CODEC2:BOOL=FALSE"
-@@ -86,7 +91,10 @@ stdenv.mkDerivation rec {
-     homepage = "https://freedv.org/";
-     description = "Digital voice for HF radio";
-     license = licenses.lgpl21;
--    maintainers = with maintainers; [ mvs wegank ];
-+    maintainers = with maintainers; [
-+      mvs
-+      wegank
-+    ];
-     platforms = platforms.unix;
-     mainProgram = "freedv";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f00f848ff953..93106351e6e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13649,7 +13649,6 @@ with pkgs;
    };
+ 
+   freedv = callPackage ../by-name/fr/freedv/package.nix {
+-    inherit (darwin.apple_sdk.frameworks) AppKit AVFoundation Cocoa CoreMedia;
+     codec2 = codec2.override {
+       freedvSupport = true;
+     };

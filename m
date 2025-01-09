@@ -1,19 +1,19 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fastfetch:_2.33.0_=E2=86=92_2.34.0?=
-Date: Thu, 09 Jan 2025 23:16:15 +0000
-Message-ID: <372438.r2541133957@nixpkgs.nixlore.dev>
-In-Reply-To: <372438@nixpkgs.nixlore.dev>
-References: <372438@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts due to dconf profile
+Date: Thu, 09 Jan 2025 23:16:32 +0000
+Message-ID: <372216.c2581428479@nixpkgs.nixlore.dev>
+In-Reply-To: <372216@nixpkgs.nixlore.dev>
+References: <372216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372438#pullrequestreview-2541133957
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-2581428479
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > I'm trying to recreate the error on my machine. I added programs.virt-manager.enable to my config, which created /etc/dconf/profile/user containing the same file-db line that was causing the error.
+> 
+> Yeah but you're probably running under COSMIC with a `DCONF_PROFILE` that's something other than `user`
 
-nixpkgs-review isn't working for me, but building it directly seems to work. lgtm.
-
-Reviewed-by: MithicSpirit <MithicSpirit@users.noreply.github.com>
+I was running it under Sway when I tested those, I made sure it was unset.

@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.idea-community: fix build
-Date: Thu, 09 Jan 2025 15:48:10 +0000
-Message-ID: <370350.c2580616821@nixpkgs.nixlore.dev>
-In-Reply-To: <370350@nixpkgs.nixlore.dev>
-References: <370350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.24.2 -> 1.25.0
+Date: Thu, 09 Jan 2025 18:07:45 +0000
+Message-ID: <370199.r2540616396@nixpkgs.nixlore.dev>
+In-Reply-To: <370199@nixpkgs.nixlore.dev>
+References: <370199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370350#issuecomment-2580616821
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370199#pullrequestreview-2540616396
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-370350-to-release-24.11 origin/release-24.11
-cd .worktree/backport-370350-to-release-24.11
-git switch --create backport-370350-to-release-24.11
-git cherry-pick -x 4909d74216e14f21f706d9ebf5a638327766a2d2 b73aee9fde619e974b4d6a3a1789ab680813ef56
-```
+Reviewed-by: devusb <devusb@users.noreply.github.com>

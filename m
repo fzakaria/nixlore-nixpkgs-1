@@ -1,17 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickgui: fix build error
-Date: Thu, 09 Jan 2025 16:48:21 +0000
-Message-ID: <372045.r2540442298@nixpkgs.nixlore.dev>
-In-Reply-To: <372045@nixpkgs.nixlore.dev>
-References: <372045@nixpkgs.nixlore.dev>
+Subject: Re: RSS Guard issues with adblock and NodeJS
+Date: Thu, 09 Jan 2025 17:19:24 +0000
+Message-ID: <371952.c2580859558@nixpkgs.nixlore.dev>
+In-Reply-To: <371952@nixpkgs.nixlore.dev>
+References: <371952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372045#pullrequestreview-2540442298
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371952#issuecomment-2580859558
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: llakala <llakala@users.noreply.github.com>
+I'm just trying to enable adblock and use reader mode. Nothing else

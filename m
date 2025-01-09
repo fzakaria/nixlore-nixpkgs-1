@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.5.15 -> 0.5.16
-Date: Thu, 09 Jan 2025 16:12:42 +0000
-Message-ID: <372294.c2580688820@nixpkgs.nixlore.dev>
-In-Reply-To: <372294@nixpkgs.nixlore.dev>
-References: <372294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] OWNERS: add leona to jetbrains
+Date: Thu, 09 Jan 2025 16:12:56 +0000
+Message-ID: <372416.merged.1736439176@nixpkgs.nixlore.dev>
+In-Reply-To: <372416@nixpkgs.nixlore.dev>
+References: <372416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372294#issuecomment-2580688820
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372416
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whis is CI completely failing ?
+Merged into release-24.11 as b3ae20b19898b8ba3035c4c2d93e21a12846dd33.

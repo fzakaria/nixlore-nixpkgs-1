@@ -1,17 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.20.15 -> 0.20.16
-Date: Thu, 09 Jan 2025 10:37:59 +0000
-Message-ID: <372290.r2539530442@nixpkgs.nixlore.dev>
-In-Reply-To: <372290@nixpkgs.nixlore.dev>
-References: <372290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ImageMagick: use same version as main imagemagick package
+Date: Thu, 09 Jan 2025 10:43:01 +0000
+Message-ID: <372231.r2539548729@nixpkgs.nixlore.dev>
+In-Reply-To: <372231@nixpkgs.nixlore.dev>
+References: <372231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372290#pullrequestreview-2539530442
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372231#pullrequestreview-2539548729
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Thanks, LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.24.2 -> 1.25.0
-Date: Thu, 09 Jan 2025 18:08:07 +0000
-Message-ID: <370199.c2580953492@nixpkgs.nixlore.dev>
-In-Reply-To: <370199@nixpkgs.nixlore.dev>
-References: <370199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-ga: fix missing 'passwd' executable
+Date: Thu, 09 Jan 2025 18:46:48 +0000
+Message-ID: <370546.r2540692469@nixpkgs.nixlore.dev>
+In-Reply-To: <370546@nixpkgs.nixlore.dev>
+References: <370546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370199#issuecomment-2580953492
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370546#pullrequestreview-2540692469
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@devusb merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+Changes requested.
+
+Shouldn't this be added to fix-qemu-ga.patch?  We don't want two different ways of fixing FHS paths in qemu-ga.

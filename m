@@ -1,47 +1,127 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.ohme: rename from ohmepy
-Date: Thu, 09 Jan 2025 12:19:51 +0000
-Message-ID: <372351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.ohme: rename from ohmepy
+Date: Thu, 09 Jan 2025 12:19:52 +0000
+Message-ID: <372351.patch.7a14e4369c6b@nixpkgs.nixlore.dev>
+In-Reply-To: <372351@nixpkgs.nixlore.dev>
+References: <372351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372351/commits/7a14e4369c6bff7e5ad1980eef09fb7b20279ade
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addresses https://github.com/NixOS/nixpkgs/pull/369709#pullrequestreview-2539765282
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ohme/default.nix           | 40 +++++++++++++++++++
+ .../python-modules/ohmepy/default.nix         | 40 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 41 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ohme/default.nix
+ delete mode 100644 pkgs/development/python-modules/ohmepy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372351
-base-commit: 7bffccf78e88b23d714551b103c76c68a22b925b
+diff --git a/pkgs/development/python-modules/ohme/default.nix b/pkgs/development/python-modules/ohme/default.nix
+new file mode 100644
+index 000000000000..c612dae29933
+--- /dev/null
++++ b/pkgs/development/python-modules/ohme/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "ohme";
++  version = "1.2.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "dan-r";
++    repo = "ohmepy";
++    tag = "v${version}";
++    hash = "sha256-hCwaB6YXtNHCNOyjRxDSonBdTpKqX9GmLwFMvrY9UpI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
++
++  pythonImportsCheck = [ "ohme" ];
++
++  # Module has no tests
++  doCheck = false;
++
++  meta = {
++    description = "Module for interacting with the Ohme API";
++    homepage = "https://github.com/dan-r/ohmepy";
++    changelog = "https://github.com/dan-r/ohmepy/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/development/python-modules/ohmepy/default.nix b/pkgs/development/python-modules/ohmepy/default.nix
+deleted file mode 100644
+index 4f2cc535ddeb..000000000000
+--- a/pkgs/development/python-modules/ohmepy/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  aiohttp,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pythonOlder,
+-  setuptools,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "ohmepy";
+-  version = "1.2.3";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "dan-r";
+-    repo = "ohmepy";
+-    tag = "v${version}";
+-    hash = "sha256-hCwaB6YXtNHCNOyjRxDSonBdTpKqX9GmLwFMvrY9UpI=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [ aiohttp ];
+-
+-  pythonImportsCheck = [ "ohme" ];
+-
+-  # Module has no tests
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Module for interacting with the Ohme API";
+-    homepage = "https://github.com/dan-r/ohmepy";
+-    changelog = "https://github.com/dan-r/ohmepy/releases/tag/v${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 429aa8ef9f85..cfd9305a2f53 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4886,7 +4886,7 @@ self: super: with self; {
+ 
+   oelint-parser = callPackage ../development/python-modules/oelint-parser { };
+ 
+-  ohmepy = callPackage ../development/python-modules/ohmepy { };
++  ohme = callPackage ../development/python-modules/ohme { };
+ 
+   openstep-parser = callPackage ../development/python-modules/openstep-parser { };
+ 

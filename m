@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.boto3-stubs: 1.35.94 -> 1.35.95, python313Packages.botocore-stubs: 1.35.94 -> 1.35.95
-Date: Thu, 09 Jan 2025 08:03:01 +0000
-Message-ID: <372253.c2579388350@nixpkgs.nixlore.dev>
-In-Reply-To: <372253@nixpkgs.nixlore.dev>
-References: <372253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 3.1.3 -> 3.1.4
+Date: Thu, 09 Jan 2025 08:03:30 +0000
+Message-ID: <372252.c2579389161@nixpkgs.nixlore.dev>
+In-Reply-To: <372252@nixpkgs.nixlore.dev>
+References: <372252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372253#issuecomment-2579388350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372252#issuecomment-2579389161
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372253`
+Command: `nixpkgs-review pr 372252`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 4 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist

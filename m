@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizip-ng: 4.0.7 -> 4.0.8
-Date: Thu, 09 Jan 2025 16:01:33 +0000
-Message-ID: <372280.merged.1736438493@nixpkgs.nixlore.dev>
-In-Reply-To: <372280@nixpkgs.nixlore.dev>
-References: <372280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] snac2: 2.67 -> 2.68
+Date: Thu, 09 Jan 2025 16:01:55 +0000
+Message-ID: <372415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372280
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372415
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87e59a435b73c9b1d9b9423ad0bf1770131b9778.
+Bot-based backport to `release-24.11`, triggered by a label in #372319.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372415
+base-commit: 5d042ded79eaeabf16fc6e3163d7f2b82937770e

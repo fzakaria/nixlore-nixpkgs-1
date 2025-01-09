@@ -1,27 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribus: 1.6.2 -> 1.6.3
-Date: Thu, 09 Jan 2025 15:33:32 +0000
-Message-ID: <372262.rc1909029027@nixpkgs.nixlore.dev>
-In-Reply-To: <372262.rc1908174821@nixpkgs.nixlore.dev>
-References: <372262@nixpkgs.nixlore.dev> <372262.rc1908174821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: support watergate component
+Date: Thu, 09 Jan 2025 15:33:56 +0000
+Message-ID: <372401.merged.1736436836@nixpkgs.nixlore.dev>
+In-Reply-To: <372401@nixpkgs.nixlore.dev>
+References: <372401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372262#discussion_r1909029027
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372401
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-> @@ -32,11 +32,11 @@ in
-> [...]
-> -  version = "1.6.2";
-> +  version = "1.6.3";
->  
->    src = fetchurl {
->      url = "mirror://sourceforge/scribus/scribus-devel/scribus-${finalAttrs.version}.tar.xz";
-> -    hash = "sha256-fv+bH0fjcuVrs2nx2+GP5JEBeJtea8/beJDgNGtkE4M=";
-> +    hash = "sha256-CuWM7UEBAegmVeO0wgoHDPF2cUWtojPc73wguLpr1Ic=";
->    };
-
-Can you elaborate?
+Merged into master as 430a3cd8a968538db346e9c9cff0b4b727054c68.

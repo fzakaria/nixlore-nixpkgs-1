@@ -1,17 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Thu, 09 Jan 2025 23:12:45 +0000
-Message-ID: <372184.r2541129152@nixpkgs.nixlore.dev>
-In-Reply-To: <372184@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fastfetch:_2.33.0_=E2=86=92_2.34.0?=
+Date: Thu, 09 Jan 2025 23:16:15 +0000
+Message-ID: <372438.r2541133957@nixpkgs.nixlore.dev>
+In-Reply-To: <372438@nixpkgs.nixlore.dev>
+References: <372438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#pullrequestreview-2541129152
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372438#pullrequestreview-2541133957
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+nixpkgs-review isn't working for me, but building it directly seems to work. lgtm.
+
+Reviewed-by: MithicSpirit <MithicSpirit@users.noreply.github.com>

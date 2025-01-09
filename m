@@ -1,40 +1,19 @@
-From: "toonn" <toonn@toonn.io>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wire-desktop: mac 3.37.5164 -> 3.39.5211
-Date: Thu, 09 Jan 2025 14:09:54 +0000
-Message-ID: <372383.patch.51cd7c86e8c6@nixpkgs.nixlore.dev>
-In-Reply-To: <372383@nixpkgs.nixlore.dev>
-References: <372383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ustreamer: 6.18 -> 6.21
+Date: Thu, 09 Jan 2025 14:10:58 +0000
+Message-ID: <372124.r2540029189@nixpkgs.nixlore.dev>
+In-Reply-To: <372124@nixpkgs.nixlore.dev>
+References: <372124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372383/commits/51cd7c86e8c60f29d96e83e25ca346acafc7cd80
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372124#pullrequestreview-2540029189
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wire-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wi/wire-desktop/package.nix b/pkgs/by-name/wi/wire-desktop/package.nix
-index 9a665a07184d..0f89a5bb4881 100644
---- a/pkgs/by-name/wi/wire-desktop/package.nix
-+++ b/pkgs/by-name/wi/wire-desktop/package.nix
-@@ -28,7 +28,7 @@ let
- 
-   version =
-     let
--      x86_64-darwin = "3.37.5164";
-+      x86_64-darwin = "3.39.5211";
-     in
-     {
-       inherit x86_64-darwin;
-@@ -39,7 +39,7 @@ let
- 
-   hash =
-     let
--      x86_64-darwin = "sha256-xQ6EaZFE6qdpgFj1Lom37wT8URd5FsRwG89YeM/+U7k=";
-+      x86_64-darwin = "sha256-k6CIqHt67AFL70zdK0/91aQcpbb00OIggk5TF7y1IOY=";
-     in
-     {
-       inherit x86_64-darwin;
+Works with my webcam.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

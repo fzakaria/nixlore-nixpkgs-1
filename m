@@ -1,50 +1,180 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <galkowskikasper@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stumpwm: 22.11 -> 24.11 + moved outside lisp-modules
-Date: Thu, 09 Jan 2025 19:45:16 +0000
-Message-ID: <372466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stumpwm: 22.11 -> 24.11
+Date: Thu, 09 Jan 2025 19:45:17 +0000
+Message-ID: <372466.patch.ecbc3c2a87d8@nixpkgs.nixlore.dev>
+In-Reply-To: <372466@nixpkgs.nixlore.dev>
+References: <372466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372466/commits/ecbc3c2a87d8f9850e4fd5f13469e6269be8bec4
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved outside lisp-modules to a separate package, so as to re-use its Makefile-based build-system and make a step in the direction of leaving just development libraries in lisp-modules.
-
-Continuing discussion from: [link](https://github.com/NixOS/nixpkgs/pull/369210
-)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Moved outside lisp-modules to a separate package, so as to re-use its
+Makefile-based build-system and make a step in the direction of leaving just
+development libraries in lisp-modules.
 ---
+ .../services/x11/window-managers/stumpwm.nix  |  5 ++-
+ .../window-managers/stumpwm/default.nix       | 41 +++++++++++++++++
+ pkgs/development/lisp-modules/packages.nix    | 44 +++----------------
+ pkgs/top-level/all-packages.nix               |  9 +++-
+ 4 files changed, 57 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/applications/window-managers/stumpwm/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372466
-base-commit: ff4c9da6f5b9849d17f7a876a57dad494532ae44
+diff --git a/nixos/modules/services/x11/window-managers/stumpwm.nix b/nixos/modules/services/x11/window-managers/stumpwm.nix
+index b97de030d7f6..8262d467c53b 100644
+--- a/nixos/modules/services/x11/window-managers/stumpwm.nix
++++ b/nixos/modules/services/x11/window-managers/stumpwm.nix
+@@ -14,16 +14,17 @@ in
+ {
+   options = {
+     services.xserver.windowManager.stumpwm.enable = mkEnableOption "stumpwm";
++    services.xserver.windowManager.stumpwm.package = mkPackageOption pkgs "stumpwm" { };
+   };
+ 
+   config = mkIf cfg.enable {
+     services.xserver.windowManager.session = singleton {
+       name = "stumpwm";
+       start = ''
+-        ${pkgs.sbclPackages.stumpwm}/bin/stumpwm &
++        ${cfg.package}/bin/stumpwm &
+         waitPID=$!
+       '';
+     };
+-    environment.systemPackages = [ pkgs.sbclPackages.stumpwm ];
++    environment.systemPackages = [ cfg.package ];
+   };
+ }
+diff --git a/pkgs/applications/window-managers/stumpwm/default.nix b/pkgs/applications/window-managers/stumpwm/default.nix
+new file mode 100644
+index 000000000000..be926cdc5a82
+--- /dev/null
++++ b/pkgs/applications/window-managers/stumpwm/default.nix
+@@ -0,0 +1,41 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  autoreconfHook,
++  sbcl,
++  texinfo,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "stumpwm";
++  version = "24.11";
++
++  src = fetchFromGitHub {
++    owner = "stumpwm";
++    repo = "stumpwm";
++    rev = "${finalAttrs.version}";
++    hash = "sha256-Ba2HcAmNcZvnqU0jpLTxsBe8L+4aHbO/oM4Bp/IYEC0=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    sbcl
++    texinfo
++  ];
++
++  doCheck = true;
++
++  postConfigure = ''
++    export ASDF_OUTPUT_TRANSLATIONS=$(pwd):$(pwd)
++  '';
++
++  meta = {
++    description = "Tiling, keyboard driven window manager";
++    homepage = "https://stumpwm.github.io/";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "stumpwm";
++    maintainers = lib.teams.lisp.members;
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+index 801fce5447cf..efb3e221fe05 100644
+--- a/pkgs/development/lisp-modules/packages.nix
++++ b/pkgs/development/lisp-modules/packages.nix
+@@ -190,45 +190,12 @@ let
+     lispLibs = super.mathkit.lispLibs ++ [ super.sb-cga ];
+   };
+ 
+-  stumpwm = super.stumpwm.overrideLispAttrs (o: rec {
+-    version = "22.11";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "stumpwm";
+-      repo = "stumpwm";
+-      rev = version;
+-      hash = "sha256-zXj17ucgyFhv7P0qEr4cYSVRPGrL1KEIofXWN2trr/M=";
++  stumpwm = super.stumpwm.overrideAttrs {
++    inherit (pkgs.stumpwm) src version;
++    meta = {
++      inherit (pkgs.stumpwm.meta) description license homepage;
+     };
+-    buildScript = pkgs.writeText "build-stumpwm.lisp" ''
+-      (load "${super.stumpwm.asdfFasl}/asdf.${super.stumpwm.faslExt}")
+-
+-      (asdf:load-system 'stumpwm)
+-
+-      ;; Prevents package conflict error
+-      (when (uiop:version<= "3.1.5" (asdf:asdf-version))
+-        (uiop:symbol-call '#:asdf '#:register-immutable-system :stumpwm)
+-        (dolist (system-name (uiop:symbol-call '#:asdf
+-                                               '#:system-depends-on
+-                                               (asdf:find-system :stumpwm)))
+-          (uiop:symbol-call '#:asdf '#:register-immutable-system system-name)))
+-
+-      ;; Prevents "cannot create /homeless-shelter" error
+-      (asdf:disable-output-translations)
+-
+-      (sb-ext:save-lisp-and-die
+-        "stumpwm"
+-        :executable t
+-        :purify t
+-        #+sb-core-compression :compression
+-        #+sb-core-compression t
+-        :toplevel #'stumpwm:stumpwm)
+-    '';
+-    installPhase = ''
+-      mkdir -p $out/bin
+-      cp -v stumpwm $out/bin
+-    '';
+-  });
+-
+-  stumpwm-unwrapped = super.stumpwm;
++  };
+ 
+   clfswm = super.clfswm.overrideAttrs (o: rec {
+     buildScript = pkgs.writeText "build-clfswm.lisp" ''
+@@ -471,6 +438,7 @@ let
+   } // optionalAttrs pkgs.config.allowAliases {
+     cl-glib_dot_gio = throw "cl-glib_dot_gio was replaced by cl-gio";
+     cl-gtk4_dot_webkit2 = throw "cl-gtk4_dot_webkit2 was replaced by cl-gtk4_dot_webkit";
++    stumpwm-unwrapped = throw "stumpwm-unwrapped is now just stumpwm";
+   });
+ 
+ in packages
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 13c8356e50ce..40adafd50c32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15323,9 +15323,14 @@ with pkgs;
+ 
+   inherit (ocaml-ng.ocamlPackages) stog;
+ 
+-  stumpwm = sbclPackages.stumpwm;
++  stumpwm = callPackage ../applications/window-managers/stumpwm {
++    stdenv = stdenvNoCC;
++    sbcl = sbcl.withPackages (ps: with ps; [
++      alexandria cl-ppcre clx fiasco
++    ]);
++  };
+ 
+-  stumpwm-unwrapped = sbclPackages.stumpwm-unwrapped;
++  stumpwm-unwrapped = sbclPackages.stumpwm;
+ 
+   sublime3Packages = recurseIntoAttrs (callPackage ../applications/editors/sublime/3/packages.nix { });
+ 

@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib25519: 20240321 -> 20241004, add update script, add version test script
-Date: Tue, 31 Dec 2024 14:32:14 +0000
-Message-ID: <350211.merged.1735655534@nixpkgs.nixlore.dev>
-In-Reply-To: <350211@nixpkgs.nixlore.dev>
-References: <350211@nixpkgs.nixlore.dev>
+Subject: Re: ProtonMail Bridge 3.14 fails to start on Nixos unstable with Qt 6.8
+Date: Thu, 09 Jan 2025 09:20:43 +0000
+Message-ID: <350165.c2579555274@nixpkgs.nixlore.dev>
+In-Reply-To: <350165@nixpkgs.nixlore.dev>
+References: <350165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350211
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350165#issuecomment-2579555274
+X-GitHub-Login: michelealbrigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc6fc25caf6400f46ea94d3d8aa6a71a464c99e4.
+Protonmail-bridge-gui now seems to be working fine on unstable, closing the issue.

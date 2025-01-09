@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vimPlugins.vim-stationeers-ic10: init at 2025-01-08
-Date: Thu, 09 Jan 2025 23:21:14 +0000
-Message-ID: <372420.merged.1736464874@nixpkgs.nixlore.dev>
-In-Reply-To: <372420@nixpkgs.nixlore.dev>
-References: <372420@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fastfetch:_2.33.0_=E2=86=92_2.34.0?=
+Date: Thu, 09 Jan 2025 23:21:17 +0000
+Message-ID: <372438.c2581433601@nixpkgs.nixlore.dev>
+In-Reply-To: <372438@nixpkgs.nixlore.dev>
+References: <372438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372420
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372438#issuecomment-2581433601
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 72b5f9dcf31105221f94550e3eb177646b2271c8.
+@Rishik-Y Please squash your two commits into one

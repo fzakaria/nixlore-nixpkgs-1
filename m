@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-desktop-schemas: 6.0.6 -> 6.0.7
-Date: Thu, 09 Jan 2025 06:18:28 +0000
-Message-ID: <372020.merged.1736403508@nixpkgs.nixlore.dev>
-In-Reply-To: <372020@nixpkgs.nixlore.dev>
-References: <372020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bat: 0.24.0 -> 0.25.0
+Date: Thu, 09 Jan 2025 06:23:28 +0000
+Message-ID: <371913.c2579265327@nixpkgs.nixlore.dev>
+In-Reply-To: <371913@nixpkgs.nixlore.dev>
+References: <371913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372020
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371913#issuecomment-2579265327
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ae1ddc5c8d291f8a68f43a39928889d11a1b297.
+The current approach works better with cross.

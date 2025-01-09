@@ -1,49 +1,57 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libnvidia-container: include binaries from driver package
-Date: Thu, 09 Jan 2025 09:24:52 +0000
-Message-ID: <372320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libnvidia-container: include binaries from driver package
+Date: Thu, 09 Jan 2025 09:24:53 +0000
+Message-ID: <372320.patch.d6ca551d31ab@nixpkgs.nixlore.dev>
+In-Reply-To: <372320@nixpkgs.nixlore.dev>
+References: <372320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372320/commits/d6ca551d31ab32764e29b6507abae054fa99f34a
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 There's really no reason to require the binaries from the nvidia driver package to be passed to libnvidia-container via the PATH. We do the same thing via driverLink for the libraries already, so let's be consistent here.
-
-This also fixes a segfault in the patch I wrote in https://github.com/NixOS/nixpkgs/pull/366855, which causes uninitialized memory to be written if binaries are mounted into the container. Thus, I scrap the complicated patch entirely here, going back to just including the binaries from the driver package and not via PATH.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0002-nvc-nvidia-docker-compatible-binary-lookups.patch    | 4 ++--
+ pkgs/by-name/li/libnvidia-container/package.nix               | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372320
-base-commit: f81eabd5dd7c9213516fa2d3fc1d108a751340d4
+diff --git a/pkgs/by-name/li/libnvidia-container/0002-nvc-nvidia-docker-compatible-binary-lookups.patch b/pkgs/by-name/li/libnvidia-container/0002-nvc-nvidia-docker-compatible-binary-lookups.patch
+index 2a52ad2bd240..11539da64733 100644
+--- a/pkgs/by-name/li/libnvidia-container/0002-nvc-nvidia-docker-compatible-binary-lookups.patch
++++ b/pkgs/by-name/li/libnvidia-container/0002-nvc-nvidia-docker-compatible-binary-lookups.patch
+@@ -9,7 +9,7 @@ This patch maintains compatibility with NixOS' `virtualisation.docker.enableNvid
+  1 file changed, 14 insertions(+), 2 deletions(-)
+ 
+ diff --git a/src/nvc_info.c b/src/nvc_info.c
+-index cf4b1905fd2127c28ee16649501be122d3be5261..2ab552860ef98879b76398a6f9be95f07b2c8a4a 100644
++index cf4b1905fd2127c28ee16649501be122d3be5261..a238fba3f4ff7786cd1a84b80b1f623553e2d377 100644
+ --- a/src/nvc_info.c
+ +++ b/src/nvc_info.c
+ @@ -243,16 +243,28 @@ static int
+@@ -31,7 +31,7 @@ index cf4b1905fd2127c28ee16649501be122d3be5261..2ab552860ef98879b76398a6f9be95f0
+ +
+ +        // TODO: Remove this patch once `virtualisation.docker.enableNvidia` is removed from NixOS.
+ +        // It only exists to maintain compatibility with the old nvidia-docker package.
+-+        int p_rv = snprintf(env, PATH_MAX, "/run/nvidia-docker/bin:/run/nvidia-docker/extras/bin:%s", os_path);
+++        int p_rv = snprintf(env, PATH_MAX, "/run/nvidia-docker/bin:/run/nvidia-docker/extras/bin:@driverLink@/bin:%s", os_path);
+ +        if (p_rv >= PATH_MAX) {
+ +                error_setx(err, "PATH environment variable too long");
+ +                return (-1);
+diff --git a/pkgs/by-name/li/libnvidia-container/package.nix b/pkgs/by-name/li/libnvidia-container/package.nix
+index 7f8e75e6ac9a..0dbad9f0145c 100644
+--- a/pkgs/by-name/li/libnvidia-container/package.nix
++++ b/pkgs/by-name/li/libnvidia-container/package.nix
+@@ -52,7 +52,9 @@ stdenv.mkDerivation rec {
+     # for binary lookups.
+     # TODO: Remove the legacy compatibility once nvidia-docker is removed
+     # from NixOS.
+-    ./0002-nvc-nvidia-docker-compatible-binary-lookups.patch
++    (replaceVars ./0002-nvc-nvidia-docker-compatible-binary-lookups.patch {
++      inherit (addDriverRunpath) driverLink;
++    })
+ 
+     # fix bogus struct declaration
+     ./0003-nvc-fix-struct-declaration.patch

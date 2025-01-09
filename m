@@ -1,27 +1,17 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eza: 0.20.15 -> 0.20.16
-Date: Thu, 09 Jan 2025 10:37:40 +0000
-Message-ID: <372290.c2579780977@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 10:37:59 +0000
+Message-ID: <372290.r2539530442@nixpkgs.nixlore.dev>
 In-Reply-To: <372290@nixpkgs.nixlore.dev>
 References: <372290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372290#issuecomment-2579780977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372290#pullrequestreview-2539530442
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372290`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- eza
-- eza.man
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

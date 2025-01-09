@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbclPackages.cl-project: add skeleton.asd to output
-Date: Wed, 08 Jan 2025 20:52:52 +0000
-Message-ID: <363325.c2578643807@nixpkgs.nixlore.dev>
-In-Reply-To: <363325@nixpkgs.nixlore.dev>
-References: <363325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-dotnettools: update C# and C# DevKit extensions
+Date: Thu, 09 Jan 2025 14:22:54 +0000
+Message-ID: <363156.r2540060264@nixpkgs.nixlore.dev>
+In-Reply-To: <363156@nixpkgs.nixlore.dev>
+References: <363156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363325#issuecomment-2578643807
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363156#pullrequestreview-2540060264
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5061
+Reviewed-by: corngood <corngood@users.noreply.github.com>

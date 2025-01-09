@@ -1,45 +1,47 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swim: 0.11.0 -> 0.12.0
-Date: Thu, 09 Jan 2025 16:56:37 +0000
-Message-ID: <372429.patch.3a34755a3408@nixpkgs.nixlore.dev>
-In-Reply-To: <372429@nixpkgs.nixlore.dev>
-References: <372429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixi: 0.38.0 -> 0.39.5
+Date: Thu, 09 Jan 2025 16:57:30 +0000
+Message-ID: <372173.c2580817083@nixpkgs.nixlore.dev>
+In-Reply-To: <372173@nixpkgs.nixlore.dev>
+References: <372173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372429/commits/3a34755a34085ccc7ba229d4e5b42378538bcf7a
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372173#issuecomment-2580817083
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/spade-lang/swim/-/compare/v0.11.0...v0.12.0
+## `nixpkgs-review` result
 
-Changelog: https://gitlab.com/spade-lang/swim/-/blob/v0.12.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372173`
+
 ---
- pkgs/by-name/sw/swim/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sw/swim/package.nix b/pkgs/by-name/sw/swim/package.nix
-index c22e773a8a24..7b7c68bfd58a 100644
---- a/pkgs/by-name/sw/swim/package.nix
-+++ b/pkgs/by-name/sw/swim/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "swim";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitLab {
-     owner = "spade-lang";
-     repo = "swim";
-     rev = "v${version}";
--    hash = "sha256-1F9C7robIe/8pWh9Dl/CdyvKEZhrFkLrp5/8QC9Z0X4=";
-+    hash = "sha256-GJQzz9o0QKbnE8l1MEjdW36S/rJo2GoaK02Qnl9dtEA=";
-   };
- 
--  cargoHash = "sha256-kY3eFnei70jfco+7TK9WS/YvbR/hf4JtrUbaRg7KN+8=";
-+  cargoHash = "sha256-OQpKy/TVsJV/AjqvvdqTnAnAc1+YhN83N1EyNfgF4qg=";
- 
-   preConfigure = ''
-     # de-vendor spade git submodule
+  :white_check_mark: 1 package built:
+
+- pixi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pixi
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pixi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pixi

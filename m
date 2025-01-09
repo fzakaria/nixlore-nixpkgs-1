@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isa-l: 2.31.0-unstable-2024-04-25 -> 2.31.1
-Date: Thu, 09 Jan 2025 16:14:10 +0000
-Message-ID: <371486.merged.1736439250@nixpkgs.nixlore.dev>
-In-Reply-To: <371486@nixpkgs.nixlore.dev>
-References: <371486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyxt: remove old dependency on notify-osd
+Date: Thu, 09 Jan 2025 16:30:55 +0000
+Message-ID: <371456.closed.1736440255@nixpkgs.nixlore.dev>
+In-Reply-To: <371456@nixpkgs.nixlore.dev>
+References: <371456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371486
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371456
+X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 671d4da0becb116479f90b1e53f1ff08a3fe44eb.
+Closed without merging.

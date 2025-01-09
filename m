@@ -1,51 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-upgrade: init at 1.22.2
-Date: Wed, 08 Jan 2025 12:25:18 +0000
-Message-ID: <358407.c2577548812@nixpkgs.nixlore.dev>
-In-Reply-To: <358407@nixpkgs.nixlore.dev>
-References: <358407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: backport BaseDomain and ServerURL checks
+Date: Thu, 09 Jan 2025 06:12:39 +0000
+Message-ID: <358255.rc1908216936@nixpkgs.nixlore.dev>
+In-Reply-To: <358255.patch.f1bdc1213bf0@nixpkgs.nixlore.dev>
+References: <358255@nixpkgs.nixlore.dev> <358255.patch.f1bdc1213bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358407#issuecomment-2577548812
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358255#discussion_r1908216936
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
+> @@ -16,6 +16,9 @@ buildGoModule rec {
+>      hash = "sha256-5tlnVNpn+hJayxHjTpbOO3kRInOYOFz0pe9pwjXZlBE=";
+>    };
+>  
+> +  # Merged post-v0.23.0, so should be removed with next release.
+> +  patches = [ ./patches/config-loosen-up-BaseDomain-and-ServerURL-checks.patch ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358407`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- django-upgrade
-- django-upgrade.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- django-upgrade
-- django-upgrade.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- django-upgrade
-- django-upgrade.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- django-upgrade
-- django-upgrade.dist
+patches don't need to be in a subdirectory

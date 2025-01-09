@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfreefare: fix build
-Date: Thu, 09 Jan 2025 16:00:28 +0000
-Message-ID: <371124.c2580646105@nixpkgs.nixlore.dev>
-In-Reply-To: <371124@nixpkgs.nixlore.dev>
-References: <371124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Net-FreeDB perl module: fix building with newer perl versions
+Date: Thu, 09 Jan 2025 16:11:52 +0000
+Message-ID: <371549.rc1909099407@nixpkgs.nixlore.dev>
+In-Reply-To: <371549.rc1908546130@nixpkgs.nixlore.dev>
+References: <371549@nixpkgs.nixlore.dev> <371549.rc1908546130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371124#issuecomment-2580646105
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371549#discussion_r1909099407
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -18833,6 +18833,13 @@ with self; {
+>      };
+>      buildInputs = [ TestDeep TestDifferences TestException TestMost TestWarn ];
+>      propagatedBuildInputs = [ CDDBFile Moo ];
+> +    patches = [
+> +      # https://rt.cpan.org/Public/Bug/Display.html?id=152242
+> +      (fetchpatch2 {
+> +        url = "https://salsa.debian.org/perl-team/modules/packages/libnet-freedb-perl/raw/master/debian/patches/implicit-function-declaration.patch";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5063
+Sorry.. did not realize that.
+
+I think this is a better source: https://sources.debian.org/data/main/libn/libnet-freedb-perl/0.10-5/debian/patches/implicit-function-declaration.patch as similar source is used in other pearl packages within this file.

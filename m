@@ -1,24 +1,24 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "mlncn" <mlncn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-sid: init at 1.1.0
-Date: Thu, 09 Jan 2025 22:01:20 +0000
-Message-ID: <372081.c2581325362@nixpkgs.nixlore.dev>
-In-Reply-To: <372081@nixpkgs.nixlore.dev>
-References: <372081@nixpkgs.nixlore.dev>
+Subject: Need to update PWAsForFirefox to latest release to be compatible with current Firefox in unstable
+Date: Thu, 09 Jan 2025 22:01:24 +0000
+Message-ID: <372488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372081#issuecomment-2581325362
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372488
+X-GitHub-Login: mlncn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This builds and runs for me, but the standalone doesn't seem to have midi input, or at least they don't show up in pipewire.
+[This](https://github.com/NixOS/nixpkgs/blob/bffc22eb12172e6db3c5dde9e3e5628f8e3e7912/pkgs/by-name/fi/firefoxpwa/package.nix#L31) needs to be updated to [2.13.2](https://github.com/filips123/PWAsForFirefox/releases/tag/v2.13.2)
 
-This is actually a bug in JUCE, and is present with many other JUCE plugins in nixpkgs! (surgeXT and odin2 were the ones I tested) 
-I've applied a custom patch that should fix this, and I'm wondering if I should go ahead and patch all the other packages to include this patch.
+(And uh whatever steps actually make that possible, i'm sorry i do not know)
 
-> In ardour the vst3 has no audio out!
+Needed to fix https://github.com/filips123/PWAsForFirefox/issues/600
 
-Fixed by changing from make to ninja. 
+CC @adamcstephens @camillemndn @pasqui23 
 
-Also: removed redundant LTO and CMake flags, and added libXext to LDFLAGS.
+Thank you!!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372488

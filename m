@@ -1,12 +1,12 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wire-desktop: linux 3.37.3607 -> 3.39.3653
-Date: Thu, 09 Jan 2025 14:09:53 +0000
-Message-ID: <372383.patch.5397e1bd3b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wire-desktop: mac 3.37.5164 -> 3.39.5211
+Date: Thu, 09 Jan 2025 14:09:54 +0000
+Message-ID: <372383.patch.51cd7c86e8c6@nixpkgs.nixlore.dev>
 In-Reply-To: <372383@nixpkgs.nixlore.dev>
 References: <372383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372383/commits/5397e1bd3b0d514992dab8ce36e7268acbeb4141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372383/commits/51cd7c86e8c60f29d96e83e25ca346acafc7cd80
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/wi/wire-desktop/package.nix b/pkgs/by-name/wi/wire-desktop/package.nix
-index ec93ba9600b1..9a665a07184d 100644
+index 9a665a07184d..0f89a5bb4881 100644
 --- a/pkgs/by-name/wi/wire-desktop/package.nix
 +++ b/pkgs/by-name/wi/wire-desktop/package.nix
-@@ -33,7 +33,7 @@ let
+@@ -28,7 +28,7 @@ let
+ 
+   version =
+     let
+-      x86_64-darwin = "3.37.5164";
++      x86_64-darwin = "3.39.5211";
+     in
      {
        inherit x86_64-darwin;
-       aarch64-darwin = x86_64-darwin;
--      x86_64-linux = "3.37.3607";
-+      x86_64-linux = "3.39.3653";
-     }
-     .${system} or throwSystem;
+@@ -39,7 +39,7 @@ let
  
-@@ -44,7 +44,7 @@ let
+   hash =
+     let
+-      x86_64-darwin = "sha256-xQ6EaZFE6qdpgFj1Lom37wT8URd5FsRwG89YeM/+U7k=";
++      x86_64-darwin = "sha256-k6CIqHt67AFL70zdK0/91aQcpbb00OIggk5TF7y1IOY=";
+     in
      {
        inherit x86_64-darwin;
-       aarch64-darwin = x86_64-darwin;
--      x86_64-linux = "sha256-mckFxxrWnxeVGgJ//efPTdtHt5nVII1lXu/BT61TKxE=";
-+      x86_64-linux = "sha256-BbY+7fGAWW5CR/z4GeoBl5aOewCRuWzQjpQX4x1rzls=";
-     }
-     .${system} or throwSystem;
- 

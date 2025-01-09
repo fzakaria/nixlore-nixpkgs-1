@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmix: 5.0.5 -> 5.0.6
-Date: Thu, 09 Jan 2025 09:51:49 +0000
-Message-ID: <371854.merged.1736416309@nixpkgs.nixlore.dev>
-In-Reply-To: <371854@nixpkgs.nixlore.dev>
-References: <371854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-core: 0.12.9 -> 0.12.9.post1
+Date: Thu, 09 Jan 2025 09:54:41 +0000
+Message-ID: <371956.r2539368942@nixpkgs.nixlore.dev>
+In-Reply-To: <371956@nixpkgs.nixlore.dev>
+References: <371956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371854
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371956#pullrequestreview-2539368942
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b0e824d14e60033534eb2879efceafc8616568f.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

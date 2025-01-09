@@ -1,10 +1,12 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/clevis: do not use systemd-udev-settle
-Date: Thu, 09 Jan 2025 13:33:05 +0000
-Message-ID: <372374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/clevis: do not use systemd-udev-settle
+Date: Thu, 09 Jan 2025 13:33:06 +0000
+Message-ID: <372374.patch.2b19079b862f@nixpkgs.nixlore.dev>
+In-Reply-To: <372374@nixpkgs.nixlore.dev>
+References: <372374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372374/commits/2b19079b862f5a8573b55ede595bf6088dc9e50a
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 See https://github.com/NixOS/nixpkgs/issues/73095 for motivations.
 In this case we can just use tpm2.target (available since systemd 256).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested via `clevis.tests` (broken on master?)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/luksroot.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372374
-base-commit: aaff6cb108c1ea9d8368ca6c2db31248e7340d22
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index c8dc81383d6e..da486dce5eb1 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -1115,8 +1115,8 @@ in
+               "initrd-switch-root.target"
+               "shutdown.target"
+             ];
+-            wants = [ "systemd-udev-settle.service" ] ++ optional clevis.useTang "network-online.target";
+-            after = [ "systemd-modules-load.service" "systemd-udev-settle.service" ] ++ optional clevis.useTang "network-online.target";
++            wants = optional clevis.useTang "network-online.target";
++            after = [ "systemd-modules-load.service" "tpm2.target" ] ++ optional clevis.useTang "network-online.target";
+             script = ''
+               mkdir -p /clevis-${name}
+               mount -t ramfs none /clevis-${name}

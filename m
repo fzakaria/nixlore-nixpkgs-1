@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alisthelper: init at 0.2.0-unstable-2025-01-04
-Date: Thu, 09 Jan 2025 19:53:30 +0000
-Message-ID: <371966.c2581134033@nixpkgs.nixlore.dev>
-In-Reply-To: <371966@nixpkgs.nixlore.dev>
-References: <371966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fritzing: fix ngspice path
+Date: Thu, 09 Jan 2025 19:53:32 +0000
+Message-ID: <371611.c2581134093@nixpkgs.nixlore.dev>
+In-Reply-To: <371611@nixpkgs.nixlore.dev>
+References: <371611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371966#issuecomment-2581134033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371611#issuecomment-2581134093
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

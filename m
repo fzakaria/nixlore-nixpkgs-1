@@ -1,51 +1,243 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs-lib.formats: add mkStructuredType
-Date: Thu, 09 Jan 2025 22:52:22 +0000
-Message-ID: <372501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs-lib.formats: add mkStructuredType
+Date: Thu, 09 Jan 2025 22:52:23 +0000
+Message-ID: <372501.patch.c5cdad7dd4cc@nixpkgs.nixlore.dev>
+In-Reply-To: <372501@nixpkgs.nixlore.dev>
+References: <372501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372501/commits/c5cdad7dd4ccc09f3cd42814ec973faa0da2f21a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently the types are pretty redundant. i hope to improve via MR.
-
-tested via `nix-build . -A tests.pkgs-lib.formats`
-
-not sure if this should be documented, because i see this more as an internal function.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/pkgs-lib/formats.nix | 161 ++++++++++----------------------------
+ 1 file changed, 41 insertions(+), 120 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372501
-base-commit: 5e1f5b623bd9942aef4357bfa087e2e4450f2dfa
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index f83a00b9e610..bbafa42f8ae6 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -126,27 +126,42 @@ optionalAttrs allowAliases aliases
+ 
+   php = (import ./formats/php/default.nix { inherit lib pkgs; }).format;
+ 
++  /*
++    Creates a structured value type suitable for serialization formats.
++
++    Parameters:
++    - typeName: String describing the format (e.g. "JSON", "YAML", "XML")
++
++    Returns a type suitable for structured data formats that supports:
++    - Basic types: boolean, integer, float, string, path
++    - Complex types: attribute sets and lists
++  */
++  mkStructuredType =
++    {
++      typeName,
++      nullable ? true,
++    }:
++    let
++      baseType = oneOf [
++        bool
++        int
++        float
++        str
++        path
++        (attrsOf valueType)
++        (listOf valueType)
++      ];
++      valueType = (if nullable then nullOr baseType else baseType) // {
++        description = "${typeName} value";
++      };
++    in
++    valueType;
++
+   json =
+     { }:
+     {
+ 
+-      type =
+-        let
+-          valueType =
+-            nullOr (oneOf [
+-              bool
+-              int
+-              float
+-              str
+-              path
+-              (attrsOf valueType)
+-              (listOf valueType)
+-            ])
+-            // {
+-              description = "JSON value";
+-            };
+-        in
+-        valueType;
++      type = mkStructuredType { typeName = "JSON"; };
+ 
+       generate =
+         name: value:
+@@ -160,7 +175,7 @@ optionalAttrs allowAliases aliases
+               preferLocalBuild = true;
+             }
+             ''
+-              jq . "$valuePath"> $out
++              jq . "$valuePath" > $out
+             ''
+         ) { };
+ 
+@@ -187,23 +202,7 @@ optionalAttrs allowAliases aliases
+             ''
+         ) { };
+ 
+-      type =
+-        let
+-          valueType =
+-            nullOr (oneOf [
+-              bool
+-              int
+-              float
+-              str
+-              path
+-              (attrsOf valueType)
+-              (listOf valueType)
+-            ])
+-            // {
+-              description = "YAML 1.1 value";
+-            };
+-        in
+-        valueType;
++      type = mkStructuredType { typeName = "YAML 1.1"; };
+ 
+     };
+ 
+@@ -226,23 +225,7 @@ optionalAttrs allowAliases aliases
+             ''
+         ) { };
+ 
+-      type =
+-        let
+-          valueType =
+-            nullOr (oneOf [
+-              bool
+-              int
+-              float
+-              str
+-              path
+-              (attrsOf valueType)
+-              (listOf valueType)
+-            ])
+-            // {
+-              description = "YAML 1.2 value";
+-            };
+-        in
+-        valueType;
++      type = mkStructuredType { typeName = "YAML 1.2"; };
+ 
+     };
+ 
+@@ -491,23 +474,7 @@ optionalAttrs allowAliases aliases
+     { }:
+     json { }
+     // {
+-      type =
+-        let
+-          valueType =
+-            oneOf [
+-              bool
+-              int
+-              float
+-              str
+-              path
+-              (attrsOf valueType)
+-              (listOf valueType)
+-            ]
+-            // {
+-              description = "TOML value";
+-            };
+-        in
+-        valueType;
++      type = mkStructuredType { typeName = "TOML"; };
+ 
+       generate =
+         name: value:
+@@ -540,23 +507,7 @@ optionalAttrs allowAliases aliases
+     { }:
+     json { }
+     // {
+-      type =
+-        let
+-          valueType =
+-            nullOr (oneOf [
+-              bool
+-              int
+-              float
+-              str
+-              path
+-              (attrsOf valueType)
+-              (listOf valueType)
+-            ])
+-            // {
+-              description = "CDN value";
+-            };
+-        in
+-        valueType;
++      type = mkStructuredType { typeName = "CDN"; };
+ 
+       generate =
+         name: value:
+@@ -971,23 +922,9 @@ optionalAttrs allowAliases aliases
+   pythonVars =
+     { }:
+     {
+-      type =
+-        let
+-          valueType =
+-            nullOr (oneOf [
+-              bool
+-              float
+-              int
+-              path
+-              str
+-              (attrsOf valueType)
+-              (listOf valueType)
+-            ])
+-            // {
+-              description = "Python value";
+-            };
+-        in
+-        attrsOf valueType;
++      type = attrsOf (mkStructuredType {
++        typeName = "Python";
++      });
+ 
+       lib = {
+         mkRaw = value: {
+@@ -1067,23 +1004,7 @@ optionalAttrs allowAliases aliases
+     }:
+     if format == "badgerfish" then
+       {
+-        type =
+-          let
+-            valueType =
+-              nullOr (oneOf [
+-                bool
+-                int
+-                float
+-                str
+-                path
+-                (attrsOf valueType)
+-                (listOf valueType)
+-              ])
+-              // {
+-                description = "XML value";
+-              };
+-          in
+-          valueType;
++        type = mkStructuredType { typeName = "XML"; };
+ 
+         generate =
+           name: value:

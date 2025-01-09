@@ -1,47 +1,63 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dssi: fix incompatible pointer type caused by #365887
-Date: Thu, 09 Jan 2025 08:01:34 +0000
-Message-ID: <372307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dssi: fix incompatible pointer type caused by #365887
+Date: Thu, 09 Jan 2025 08:01:35 +0000
+Message-ID: <372307.patch.767f9f149c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <372307@nixpkgs.nixlore.dev>
+References: <372307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372307/commits/767f9f149c3ede26506af1b24cb19d92de83d1ec
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #370694
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ds/dssi/dssi-liblo.patch | 22 ++++++++++++++++++++++
+ pkgs/by-name/ds/dssi/package.nix      |  4 ++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/ds/dssi/dssi-liblo.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372307
-base-commit: 00c24cc9cabab1bb8828311a670242ac80dd2ac5
+diff --git a/pkgs/by-name/ds/dssi/dssi-liblo.patch b/pkgs/by-name/ds/dssi/dssi-liblo.patch
+new file mode 100644
+index 000000000000..91ef71699b13
+--- /dev/null
++++ b/pkgs/by-name/ds/dssi/dssi-liblo.patch
+@@ -0,0 +1,22 @@
++diff --git a/jack-dssi-host/jack-dssi-host.c b/jack-dssi-host/jack-dssi-host.c
++index f32ae69..119fe5a 100644
++--- a/jack-dssi-host/jack-dssi-host.c
+++++ b/jack-dssi-host/jack-dssi-host.c
++@@ -119,7 +119,7 @@ LADSPA_Data get_port_default(const LADSPA_Descriptor *plugin, int port);
++ void osc_error(int num, const char *m, const char *path);
++ 
++ int osc_message_handler(const char *path, const char *types, lo_arg **argv, int
++-		      argc, void *data, void *user_data) ;
+++		      argc, struct lo_message_ *data, void *user_data) ;
++ int osc_debug_handler(const char *path, const char *types, lo_arg **argv, int
++ 		      argc, void *data, void *user_data) ;
++ 
++@@ -1919,7 +1919,7 @@ int osc_debug_handler(const char *path, const char *types, lo_arg **argv,
++ }
++ 
++ int osc_message_handler(const char *path, const char *types, lo_arg **argv,
++-                        int argc, void *data, void *user_data)
+++                        int argc, struct lo_message_ *data, void *user_data)
++ {
++     int i;
++     d3h_instance_t *instance = NULL;
+diff --git a/pkgs/by-name/ds/dssi/package.nix b/pkgs/by-name/ds/dssi/package.nix
+index 9e55c6f66a35..0e56190f1ac1 100644
+--- a/pkgs/by-name/ds/dssi/package.nix
++++ b/pkgs/by-name/ds/dssi/package.nix
+@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0kl1hzhb7cykzkrqcqgq1dk4xcgrcxv0jja251aq4z4l783jpj7j";
+   };
+ 
++  patches = [
++    ./dssi-liblo.patch
++  ];
++
+   nativeBuildInputs = [
+     autoconf
+     automake

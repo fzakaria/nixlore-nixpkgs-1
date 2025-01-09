@@ -1,36 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parseable: init at 1.7.1
-Date: Thu, 09 Jan 2025 17:11:36 +0000
-Message-ID: <372346.rc1909182647@nixpkgs.nixlore.dev>
-In-Reply-To: <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
-References: <372346@nixpkgs.nixlore.dev> <372346.patch.3ee5dbcd66bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limo: set withUnrar to false by default
+Date: Thu, 09 Jan 2025 17:16:11 +0000
+Message-ID: <372418.c2580853564@nixpkgs.nixlore.dev>
+In-Reply-To: <372418@nixpkgs.nixlore.dev>
+References: <372418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372346#discussion_r1909182647
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372418#issuecomment-2580853564
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parseable/package.nix b/pkgs/by-name/pa/parseable/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  buildFeatures = [ "rdkafka/dynamic-linking" ];
-> +
-> +  meta = with lib; {
-> +    description = "A disk less, cloud native database for logs, observability, security, and compliance.";
-> +    homepage = "https://www.parseable.com";
-> +    license = licenses.agpl3Only;
-> +    maintainers = with maintainers; [ ilyakooo0 ];
-> +  };
+For nexusmods-app, we added an `nexusmods-app-unfree = nexusmods-app.override { withUnrar = true; }` to `all-packages.nix` for convenience.
 
-```suggestion
-  meta = {
-    description = "Disk less, cloud native database for logs, observability, security, and compliance";
-    homepage = "https://www.parseable.com";
-    changelog = "https://github.com/parseablehq/parseable/releases/tag/v${version}";
-    license = lib.licenses.agpl3Only;
-    maintainers = with lib.maintainers; [ ilyakooo0 ];
-    mainProgram = "parseable";
-  };
-```
+Although this isn't strictly necessary, as most users should be capable of overriding a package arg.

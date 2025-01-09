@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cilium-cli: 0.16.22 -> 0.16.23
-Date: Thu, 09 Jan 2025 01:27:46 +0000
-Message-ID: <372266.patch.edad941e03cd@nixpkgs.nixlore.dev>
-In-Reply-To: <372266@nixpkgs.nixlore.dev>
-References: <372266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libmcrypt: fix build with gcc14; stegseek: mark broken on darwin, only test on x86_64-linux
+Date: Thu, 09 Jan 2025 02:00:56 +0000
+Message-ID: <372261.merged.1736388056@nixpkgs.nixlore.dev>
+In-Reply-To: <372261@nixpkgs.nixlore.dev>
+References: <372261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372266/commits/edad941e03cd7273503a603d584748f9241948f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372261
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cilium-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ci/cilium-cli/package.nix b/pkgs/by-name/ci/cilium-cli/package.nix
-index cd0054e9d4f5..c6dabec52841 100644
---- a/pkgs/by-name/ci/cilium-cli/package.nix
-+++ b/pkgs/by-name/ci/cilium-cli/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "cilium-cli";
--  version = "0.16.22";
-+  version = "0.16.23";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = "cilium-cli";
-     tag = "v${version}";
--    hash = "sha256-P4S+4N9f/m28lNwx7xzYcq99nvXelSvzX01QXDhfGM4=";
-+    hash = "sha256-8GD3VjYInPaxOFoPeJGWIDfOIUQ7+g3GgfVq/IS18Bw=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Merged into master as 5fb8b0a167224075b0f5afbac6c5e41d53a3e985.

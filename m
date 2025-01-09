@@ -1,24 +1,25 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "trading57" <trading57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docs: fix typo
-Date: Thu, 09 Jan 2025 14:52:55 +0000
-Message-ID: <372394.rc1908952993@nixpkgs.nixlore.dev>
-In-Reply-To: <372394.patch.9d2d70bea2f9@nixpkgs.nixlore.dev>
-References: <372394@nixpkgs.nixlore.dev> <372394.patch.9d2d70bea2f9@nixpkgs.nixlore.dev>
+Subject: Re: Package request: MOTIVEWAVE
+Date: Thu, 09 Jan 2025 14:53:11 +0000
+Message-ID: <372396.c2580476971@nixpkgs.nixlore.dev>
+In-Reply-To: <372396@nixpkgs.nixlore.dev>
+References: <372396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372394#discussion_r1908952993
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372396#issuecomment-2580476971
+X-GitHub-Login: trading57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
-> @@ -726,7 +726,7 @@ def tty_matches(last: bool) -> bool:
->              retry(tty_matches, timeout)
->  
->      def send_chars(self, chars: str, delay: float | None = 0.01) -> None:
-> -        """
-> +        r"""
+Hello,
 
-why do you think raw string docstring is needed here?
-tbh there's no need for this because docstring was already displaying `\n` correctly because it was inside backticks which preserve literal characters.
+I would like to use the NixOS distribution permanently because I really like it.
+However, I use MOTIVEWAVE software professionally which runs on my DEBIAN be
+cause its package is delivered in .deb.
+Would you have a solution for me?
+Thank you very much for taking the time to read me.
+
+Thank you very much,
+
+Styve

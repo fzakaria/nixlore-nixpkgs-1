@@ -1,17 +1,19 @@
-From: "wh0" <wh0@users.noreply.github.com>
+From: "kallisti-dev" <kallisti-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: use env shebang only on Darwin
-Date: Thu, 09 Jan 2025 21:04:52 +0000
-Message-ID: <372297.c2581244558@nixpkgs.nixlore.dev>
-In-Reply-To: <372297@nixpkgs.nixlore.dev>
-References: <372297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-rpc: patch with unreleased PR #387
+Date: Thu, 09 Jan 2025 21:08:01 +0000
+Message-ID: <372219.rc1909434431@nixpkgs.nixlore.dev>
+In-Reply-To: <372219.rc1908154753@nixpkgs.nixlore.dev>
+References: <372219@nixpkgs.nixlore.dev> <372219.rc1908154753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372297#issuecomment-2581244558
-X-GitHub-Login: wh0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372219#discussion_r1909434431
+X-GitHub-Login: kallisti-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> GitHub Actions has encountered an internal error when running your job.
+> diff --git a/pkgs/development/libraries/discord-rpc/0001-Update-.clang-format.patch b/pkgs/development/libraries/discord-rpc/0001-Update-.clang-format.patch
 
-I guess I'll try flipping the draft mode on and off
+> You don't need to vendor the patch if you are already fetching the patch using fetchpatch.
+
+Fixed

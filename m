@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncftp: 3.2.6 -> 3.2.7
-Date: Thu, 09 Jan 2025 10:57:07 +0000
-Message-ID: <370362.merged.1736420227@nixpkgs.nixlore.dev>
-In-Reply-To: <370362@nixpkgs.nixlore.dev>
-References: <370362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amarok: 3.1.1 -> 3.2.0
+Date: Thu, 09 Jan 2025 11:08:03 +0000
+Message-ID: <370492.c2579862914@nixpkgs.nixlore.dev>
+In-Reply-To: <370492@nixpkgs.nixlore.dev>
+References: <370492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370362
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370492#issuecomment-2579862914
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5032d16b29ab9b9085bcbac0624875f5c681c2a4.
+I'll see if I can understand it - if I can, I'll gladly do so.

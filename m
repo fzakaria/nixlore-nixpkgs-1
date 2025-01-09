@@ -1,53 +1,19 @@
-From: "Lukas Mertens" <git@lukas-mertens.de>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/nexus: fix missing jdk opts for java 17
-Date: Thu, 09 Jan 2025 20:31:51 +0000
-Message-ID: <372472.patch.fb5630908df6@nixpkgs.nixlore.dev>
-In-Reply-To: <372472@nixpkgs.nixlore.dev>
-References: <372472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.{idea,pycharm}-community-src: update to 2024.3.1.1
+Date: Thu, 09 Jan 2025 20:33:05 +0000
+Message-ID: <372361.r2540874168@nixpkgs.nixlore.dev>
+In-Reply-To: <372361@nixpkgs.nixlore.dev>
+References: <372361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372472/commits/fb5630908df69463dad185c6be1844e2ae36bd18
-X-GitHub-Login: lukas-mertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372361#pullrequestreview-2540874168
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nexus.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
-index 1948e23aeb45..ecae9b2a31bc 100644
---- a/nixos/modules/services/web-apps/nexus.nix
-+++ b/nixos/modules/services/web-apps/nexus.nix
-@@ -93,6 +93,22 @@ in
-           for further information.
-         '';
-       };
-+
-+      jdkOpts = mkOption {
-+        type = types.lines;
-+        default = ''
-+            --add-opens=java.base/java.util=ALL-UNNAMED
-+            --add-opens=java.base/java.net=ALL-UNNAMED
-+        '';
-+        defaultText = literalExpression ''
-+          '''
-+            --add-opens=java.base/java.util=ALL-UNNAMED
-+            --add-opens=java.base/java.net=ALL-UNNAMED
-+          '''
-+        '';
-+
-+        description = '' Options passed to JDK_JAVA_OPTIONS'';
-+      };
-     };
-   };
- 
-@@ -118,6 +134,7 @@ in
- 
-         INSTALL4J_JAVA_HOME = cfg.jdkPackage;
-         VM_OPTS_FILE = pkgs.writeText "nexus.vmoptions" cfg.jvmOpts;
-+        JDK_JAVA_OPTIONS = cfg.jdkOpts;
-       };
- 
-       preStart = ''
+Thank you!
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

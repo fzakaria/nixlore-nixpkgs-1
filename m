@@ -1,48 +1,85 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule: fix GO_NO_VENDOR_CHECKS for v1.23+
-Date: Thu, 09 Jan 2025 13:08:58 +0000
-Message-ID: <372365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: fix GO_NO_VENDOR_CHECKS for v1.23+
+Date: Thu, 09 Jan 2025 13:08:59 +0000
+Message-ID: <372365.patch.e90413c1357f@nixpkgs.nixlore.dev>
+In-Reply-To: <372365@nixpkgs.nixlore.dev>
+References: <372365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372365/commits/e90413c1357fc101cf8b23892e8da5b59d6315f0
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was an additional check added for vendor/modules.txt when loading packages, see
-https://github.com/golang/go/commit/38ee0c7630e999f97d96899ecf4e8d0230236cd6#diff-61fb6e44eac25bd4d6a8a64b3f38ee8a41faaefd1ef481170a011ecfc0f7c76bR344 The new version of the patch tries to also disable these checks.
+There was an additional check added for vendor/modules.txt
+when loading packages, see
+https://github.com/golang/go/commit/38ee0c7630e999f97d96899ecf4e8d0230236cd6#diff-61fb6e44eac25bd4d6a8a64b3f38ee8a41faaefd1ef481170a011ecfc0f7c76bR344
+The new version of the patch tries to also disable these checks.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/development/compilers/go/1.23.nix        |  2 +-
+ pkgs/development/compilers/go/1.24.nix        |  2 +-
+ .../go/go_no_vendor_checks-1.23.patch         | 26 +++++++++++++++++++
+ 3 files changed, 28 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/go/go_no_vendor_checks-1.23.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372365
-base-commit: aaff6cb108c1ea9d8368ca6c2db31248e7340d22
+diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
+index 388b10a02d02..71bb08b21741 100644
+--- a/pkgs/development/compilers/go/1.23.nix
++++ b/pkgs/development/compilers/go/1.23.nix
+@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit tzdata;
+     })
+     ./remove-tools-1.11.patch
+-    ./go_no_vendor_checks-1.22.patch
++    ./go_no_vendor_checks-1.23.patch
+   ];
+ 
+   GOOS = if stdenv.targetPlatform.isWasi then "wasip1" else stdenv.targetPlatform.parsed.kernel.name;
+diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
+index 7f95a41f14ed..06cea795f789 100644
+--- a/pkgs/development/compilers/go/1.24.nix
++++ b/pkgs/development/compilers/go/1.24.nix
+@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit tzdata;
+     })
+     ./remove-tools-1.11.patch
+-    ./go_no_vendor_checks-1.22.patch
++    ./go_no_vendor_checks-1.23.patch
+   ];
+ 
+   GOOS = if stdenv.targetPlatform.isWasi then "wasip1" else stdenv.targetPlatform.parsed.kernel.name;
+diff --git a/pkgs/development/compilers/go/go_no_vendor_checks-1.23.patch b/pkgs/development/compilers/go/go_no_vendor_checks-1.23.patch
+new file mode 100644
+index 000000000000..eaffb1bef648
+--- /dev/null
++++ b/pkgs/development/compilers/go/go_no_vendor_checks-1.23.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/cmd/go/internal/modload/import.go b/src/cmd/go/internal/modload/import.go
++index a3105b6b6d..0e10154a70 100644
++--- a/src/cmd/go/internal/modload/import.go
+++++ b/src/cmd/go/internal/modload/import.go
++@@ -345,7 +345,7 @@ func importFromModules(ctx context.Context, path string, rs *Requirements, mg *M
++ 				// vendor/modules.txt does not exist or the user manually added directories to the vendor directory.
++ 				// Go 1.23 and later require vendored packages to be present in modules.txt to be imported.
++ 				_, ok := vendorPkgModule[path]
++-				if ok || (gover.Compare(MainModules.GoVersion(), gover.ExplicitModulesTxtImportVersion) < 0) {
+++				if ok || (gover.Compare(MainModules.GoVersion(), gover.ExplicitModulesTxtImportVersion) < 0) || os.Getenv("GO_NO_VENDOR_CHECKS") == "1" {
++ 					mods = append(mods, vendorPkgModule[path])
++ 					dirs = append(dirs, dir)
++ 					roots = append(roots, vendorDir)
++diff --git a/src/cmd/go/internal/modload/vendor.go b/src/cmd/go/internal/modload/vendor.go
++index b2cb44100e..05bf3829d5 100644
++--- a/src/cmd/go/internal/modload/vendor.go
+++++ b/src/cmd/go/internal/modload/vendor.go
++@@ -159,7 +159,7 @@ func checkVendorConsistency(indexes []*modFileIndex, modFiles []*modfile.File, m
++ 			panic(fmt.Errorf("not in workspace mode but number of indexes is %v, not 1", len(indexes)))
++ 		}
++ 		index := indexes[0]
++-		if gover.Compare(index.goVersion, "1.14") < 0 {
+++		if gover.Compare(index.goVersion, "1.14") < 0 || (os.Getenv("GO_NO_VENDOR_CHECKS") == "1" && len(vendorMeta) == 0) {
++ 			// Go versions before 1.14 did not include enough information in
++ 			// vendor/modules.txt to check for consistency.
++ 			// If we know that we're on an earlier version, relax the consistency check.

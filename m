@@ -1,15 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.42 -> 1.1.43
-Date: Thu, 09 Jan 2025 16:23:05 +0000
-Message-ID: <372295.c2580721673@nixpkgs.nixlore.dev>
-In-Reply-To: <372295@nixpkgs.nixlore.dev>
-References: <372295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsixel: fix CVE-2021-45340
+Date: Thu, 09 Jan 2025 16:23:26 +0000
+Message-ID: <372312.r2540383203@nixpkgs.nixlore.dev>
+In-Reply-To: <372312@nixpkgs.nixlore.dev>
+References: <372312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372295#issuecomment-2580721673
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372312#pullrequestreview-2540383203
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll force push for reactivate CI.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

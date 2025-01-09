@@ -1,65 +1,38 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] virglrenderer: build on darwin
-Date: Thu, 09 Jan 2025 17:02:42 +0000
-Message-ID: <372430.patch.4c9f4acb2139@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] virglrenderer: trim dependencies on darwin
+Date: Thu, 09 Jan 2025 17:02:43 +0000
+Message-ID: <372430.patch.7d88b09df75c@nixpkgs.nixlore.dev>
 In-Reply-To: <372430@nixpkgs.nixlore.dev>
 References: <372430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372430/commits/4c9f4acb2139464457c75c31fe942fa7d3202cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372430/commits/7d88b09df75c88d66a6f1d8597436a31b4c859c5
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
- pkgs/by-name/vi/virglrenderer/package.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/by-name/vi/virglrenderer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
-index 79516f5ed487..cc23647d5fed 100644
+index cc23647d5fed..fc9f165f6369 100644
 --- a/pkgs/by-name/vi/virglrenderer/package.nix
 +++ b/pkgs/by-name/vi/virglrenderer/package.nix
-@@ -11,7 +11,7 @@
-   libX11,
-   libdrm,
-   libgbm,
--  vaapiSupport ? true,
-+  vaapiSupport ? !stdenv.hostPlatform.isDarwin,
-   libva,
-   gitUpdater,
- }:
-@@ -27,13 +27,17 @@ stdenv.mkDerivation rec {
+@@ -29,12 +29,12 @@ stdenv.mkDerivation rec {
  
-   separateDebugInfo = true;
- 
--  buildInputs = [
--    libGLU
--    libepoxy
--    libX11
--    libdrm
--    libgbm
--  ] ++ lib.optionals vaapiSupport [ libva ];
-+  buildInputs =
-+    [
+   buildInputs =
+     [
+-      libGLU
+       libepoxy
+-      libX11
+     ]
+     ++ lib.optionals vaapiSupport [ libva ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
 +      libGLU
-+      libepoxy
 +      libX11
-+    ]
-+    ++ lib.optionals vaapiSupport [ libva ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      libdrm
-+      libgbm
-+    ];
- 
-   nativeBuildInputs = [
-     meson
-@@ -58,7 +62,7 @@ stdenv.mkDerivation rec {
-     mainProgram = "virgl_test_server";
-     homepage = "https://virgil3d.github.io/";
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = [ maintainers.xeji ];
-   };
- }
+       libdrm
+       libgbm
+     ];

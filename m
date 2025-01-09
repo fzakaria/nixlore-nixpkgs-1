@@ -1,15 +1,20 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.42 -> 1.1.43
-Date: Thu, 09 Jan 2025 16:07:49 +0000
-Message-ID: <372295.c2580674861@nixpkgs.nixlore.dev>
-In-Reply-To: <372295@nixpkgs.nixlore.dev>
-References: <372295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vimPlugins.vim-stationeers-ic10: init at 2025-01-08
+Date: Thu, 09 Jan 2025 16:07:58 +0000
+Message-ID: <372420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372295#issuecomment-2580674861
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372420
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DAlperin @06kellyjac @diogomdp @thilobillerbeck @cdmistman
+Bot-based backport to `release-24.11`, triggered by a label in #372338.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372420
+base-commit: 5d042ded79eaeabf16fc6e3163d7f2b82937770e

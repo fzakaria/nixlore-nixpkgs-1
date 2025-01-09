@@ -1,21 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql with pythonSupport = true
-Date: Thu, 09 Jan 2025 18:34:02 +0000
-Message-ID: <372333.c2581001005@nixpkgs.nixlore.dev>
-In-Reply-To: <372333@nixpkgs.nixlore.dev>
-References: <372333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magento-cloud: init at 1.46.1
+Date: Thu, 09 Jan 2025 18:34:19 +0000
+Message-ID: <372239.rc1909276550@nixpkgs.nixlore.dev>
+In-Reply-To: <372239.rc1909198001@nixpkgs.nixlore.dev>
+References: <372239@nixpkgs.nixlore.dev> <372239.rc1909198001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372333#issuecomment-2581001005
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372239#discussion_r1909276550
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `mkDerivation` wouldn't do anything with it in `buildInputs`.
+> diff --git a/pkgs/by-name/ma/magento-cloud/package.nix b/pkgs/by-name/ma/magento-cloud/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +
+> +  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
+> +  # Don't use versionCheckHook for this package. It cannot inject environment variables.
+> +  installCheckPhase = ''
+> +    if [[ "$(HOME="$(mktemp -d)" "$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
 
-It would link to it. So for cross-compiling this is important, imho.
+I could move adding home to preCheck as you mentioned:
 
-Or to put it the other way around: The fact that putting python in nativeBuildInputs makes the build succeed is not because python is a build tool - it's because PostgreSQL's configure script is really bad at cross-compiling and detecting dependencies properly.
+```
+  preInstallCheck = ''
+    export HOME=$TMPDIR
+  '';
 
-PostgreSQL needs python at run-time for `plpython3u`. So it needs to link the hostPlatform's variant, not the buildPlatform's one.
+  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
+  # Don't use versionCheckHook for this package. It cannot inject environment variables.
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    if [[ "$("$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
+      echo '${finalAttrs.pname} version check passed.'
+    else
+      echo '${finalAttrs.pname} version check failed.'
+      return 1
+    fi
+
+    runHook postInstallCheck
+  '';
+```
+If it makes it cleaner.

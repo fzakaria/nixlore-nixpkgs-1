@@ -1,100 +1,109 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.aiolivisi: drop
-Date: Thu, 09 Jan 2025 11:48:46 +0000
-Message-ID: <372347.patch.0ecf2a6b3518@nixpkgs.nixlore.dev>
-In-Reply-To: <372347@nixpkgs.nixlore.dev>
-References: <372347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uutils-coreutils: move to by-name, add versionCheckHook
+Date: Thu, 09 Jan 2025 11:48:48 +0000
+Message-ID: <372336.c2579958436@nixpkgs.nixlore.dev>
+In-Reply-To: <372336@nixpkgs.nixlore.dev>
+References: <372336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372347/commits/0ecf2a6b3518d443060791eba377087604e4c803
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372336#issuecomment-2579958436
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiolivisi/default.nix      | 48 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 50 deletions(-)
- delete mode 100644 pkgs/development/python-modules/aiolivisi/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiolivisi/default.nix b/pkgs/development/python-modules/aiolivisi/default.nix
-deleted file mode 100644
-index 4f7e703b3d59..000000000000
---- a/pkgs/development/python-modules/aiolivisi/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{
--  lib,
--  aiohttp,
--  buildPythonPackage,
--  fetchPypi,
--  pydantic,
--  pythonOlder,
--  websockets,
--}:
--
--buildPythonPackage rec {
--  pname = "aiolivisi";
--  version = "0.0.19";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.8";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-eT/sqLykd4gQVt972646mH+QArf7p/XQH53/UtsuKRs=";
--  };
--
--  postPatch = ''
--    # https://github.com/StefanIacobLivisi/aiolivisi/pull/3
--    substituteInPlace setup.py \
--      --replace 'REQUIREMENTS = list(val.strip() for val in open("requirements.txt"))' "" \
--      --replace "REQUIREMENTS," "[],"
--  '';
--
--  propagatedBuildInputs = [
--    aiohttp
--    pydantic
--    websockets
--  ];
--
--  # Module has no tests
--  doCheck = false;
--
--  pythonImportsCheck = [ "aiolivisi" ];
--
--  meta = with lib; {
--    description = "Module to communicate with LIVISI Smart Home Controller";
--    homepage = "https://github.com/StefanIacobLivisi/aiolivisi";
--    changelog = "https://github.com/StefanIacobLivisi/aiolivisi/releases/tag/${version}";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 3e32d5aea390..136b433d9691 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -44,6 +44,7 @@ mapAliases ({
-   aiomysensors = throw "aiomysensors has been removed, as it was packaged for Home Assistant, which migrated to pymysensors."; # Added 2024-07-07
-   aioh2 = throw "aioh2 has been removed because it is abandoned and broken."; # Added 2022-03-30
-   aiolip = throw "aiolip has been removed because the upstream repository was archived in 2021"; # Added 2024-10-04
-+  aiolivisi = throw "aiolivisi was removed because Home Assistant switched to livisi"; # added 2025-01-09
-   aionotify = throw "aionotify has been removed because is unmaintained and incompatible with python3.11."; # Added 2023-10-27
-   aiosenseme = throw "aiosenseme has been removed, because it does no longer work with the latest firmware and has become unmaintained"; # Added 2023-07-05
-   aioquic-mitmproxy = throw "aioquic-mitmproxy has been removed because mitmproxy no longer uses it"; # Added 2024-01-16
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8887171941a0..a8d223b8bba3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -325,8 +325,6 @@ self: super: with self; {
- 
-   aiolimiter = callPackage ../development/python-modules/aiolimiter { };
- 
--  aiolivisi = callPackage ../development/python-modules/aiolivisi { };
--
-   aiolyric = callPackage ../development/python-modules/aiolyric { };
- 
-   aiomcache = callPackage ../development/python-modules/aiomcache { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372336`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- rcodesign
+
+  :white_check_mark: 2 packages built:
+
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `aarch64-darwin`
+
+  :x: 49 packages failed to build:
+
+- elmPackages.elm-coverage
+- elmPackages.elm-format
+- elmPackages.elm-instrument
+- elmPackages.elm-verify-examples
+- elmPackages.elmi-to-json
+- haskell.compiler.ghc810 (haskell.compiler.ghc8107)
+- haskell.compiler.ghc810.doc (haskell.compiler.ghc8107.doc)
+- haskell.compiler.ghc8107Binary
+- haskell.compiler.ghc90 (haskell.compiler.ghc902)
+- haskell.compiler.ghc90.doc (haskell.compiler.ghc902.doc)
+- haskell.compiler.ghc92 (haskell.compiler.ghc928)
+- haskell.compiler.ghc92.doc (haskell.compiler.ghc928.doc)
+- haskell.compiler.ghc925
+- haskell.compiler.ghc925.doc
+- haskell.compiler.ghc926
+- haskell.compiler.ghc926.doc
+- haskell.compiler.ghc927
+- haskell.compiler.ghc927.doc
+- haskell.compiler.ghc94 (haskell.compiler.ghc948)
+- haskell.compiler.ghc94.doc (haskell.compiler.ghc948.doc)
+- haskell.compiler.ghc945
+- haskell.compiler.ghc945.doc
+- haskell.compiler.ghc946
+- haskell.compiler.ghc946.doc
+- haskell.compiler.ghc947
+- haskell.compiler.ghc947.doc
+- haskell.compiler.integer-simple.ghc810 (haskell.compiler.integer-simple.ghc8107)
+- haskell.compiler.integer-simple.ghc810.doc (haskell.compiler.integer-simple.ghc8107.doc)
+- haskell.compiler.native-bignum.ghc90 (haskell.compiler.native-bignum.ghc902)
+- haskell.compiler.native-bignum.ghc90.doc (haskell.compiler.native-bignum.ghc902.doc)
+- haskell.compiler.native-bignum.ghc92 (haskell.compiler.native-bignum.ghc928)
+- haskell.compiler.native-bignum.ghc92.doc (haskell.compiler.native-bignum.ghc928.doc)
+- haskell.compiler.native-bignum.ghc925
+- haskell.compiler.native-bignum.ghc925.doc
+- haskell.compiler.native-bignum.ghc926
+- haskell.compiler.native-bignum.ghc926.doc
+- haskell.compiler.native-bignum.ghc927
+- haskell.compiler.native-bignum.ghc927.doc
+- haskell.compiler.native-bignum.ghc94 (haskell.compiler.native-bignum.ghc948)
+- haskell.compiler.native-bignum.ghc94.doc (haskell.compiler.native-bignum.ghc948.doc)
+- haskell.compiler.native-bignum.ghc945
+- haskell.compiler.native-bignum.ghc945.doc
+- haskell.compiler.native-bignum.ghc946
+- haskell.compiler.native-bignum.ghc946.doc
+- haskell.compiler.native-bignum.ghc947
+- haskell.compiler.native-bignum.ghc947.doc
+- haskell.packages.ghc92.haskell-language-server
+- haskell.packages.ghc94.haskell-language-server
+- rcodesign
+
+  :white_check_mark: 2 packages built:
+
+- uutils-coreutils
+- uutils-coreutils-noprefix

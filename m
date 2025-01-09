@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1298 -> 3.0.1299
-Date: Thu, 09 Jan 2025 12:25:36 +0000
-Message-ID: <372328.c2580031116@nixpkgs.nixlore.dev>
-In-Reply-To: <372328@nixpkgs.nixlore.dev>
-References: <372328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cago-hakari: 0.9.33 -> 0.9.35
+Date: Thu, 09 Jan 2025 12:25:38 +0000
+Message-ID: <372314.c2580031161@nixpkgs.nixlore.dev>
+In-Reply-To: <372314@nixpkgs.nixlore.dev>
+References: <372314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372328#issuecomment-2580031116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372314#issuecomment-2580031161
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372328`
+Command: `nixpkgs-review pr 372314`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+- cargo-hakari

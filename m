@@ -1,27 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magento-cloud: init at 1.46.1
-Date: Thu, 09 Jan 2025 17:24:49 +0000
-Message-ID: <372239.rc1909198001@nixpkgs.nixlore.dev>
-In-Reply-To: <372239.patch.e5aac1511b64@nixpkgs.nixlore.dev>
-References: <372239@nixpkgs.nixlore.dev> <372239.patch.e5aac1511b64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
+Date: Thu, 09 Jan 2025 17:25:48 +0000
+Message-ID: <372432.rc1909199226@nixpkgs.nixlore.dev>
+In-Reply-To: <372432@nixpkgs.nixlore.dev>
+References: <372432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372239#discussion_r1909198001
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#discussion_r1909199226
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magento-cloud/package.nix b/pkgs/by-name/ma/magento-cloud/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/xu/xunlei-bin/package.nix b/pkgs/by-name/xu/xunlei-bin/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  '';
+> +  xunlei = stdenv.mkDerivation rec {
+> +    pname = "xunlei";
+> +    version = "1.0.0.5";
 > +
-> +  doInstallCheck = true;
-> +
-> +  # Workaround for "Fatal error: Uncaught RuntimeException: Could not determine home directory"
-> +  # Don't use versionCheckHook for this package. It cannot inject environment variables.
-> +  installCheckPhase = ''
-> +    if [[ "$(HOME="$(mktemp -d)" "$out/bin/magento-cloud" --version)" =~ "${finalAttrs.version}" ]]; then
+> +    src =
+> +      {
+> +        x86_64-linux = fetchurl {
+> +          url = "https://com-store-packages.uniontech.com/appstore/pool/appstore/c/com.xunlei.download/com.xunlei.download_${version}_amd64.deb";
 
-You can override the `HOME` env. variable in a `preCheck` attribute. Look in `nixpkgs`, it's a common practice.
+Can you add `passthru.updateScript` for update this?
+Otherwise other maintainers don't know how to get this link from Xunlei's official homepage  https://www.xunlei.com .

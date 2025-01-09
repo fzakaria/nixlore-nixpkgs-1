@@ -1,15 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xournalpp - pdf annotation tool can't export pdf (cairo error)
-Date: Wed, 08 Jan 2025 22:58:02 +0000
-Message-ID: <365575.c2578838448@nixpkgs.nixlore.dev>
-In-Reply-To: <365575@nixpkgs.nixlore.dev>
-References: <365575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrooge: 2.31.0 -> 2.33.0
+Date: Thu, 09 Jan 2025 12:00:14 +0000
+Message-ID: <365685.c2579981987@nixpkgs.nixlore.dev>
+In-Reply-To: <365685@nixpkgs.nixlore.dev>
+References: <365685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365575#issuecomment-2578838448
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365685#issuecomment-2579981987
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Just in case — indeed, my annotations are usually freehand with at most a bit text,  for PNG or PDF or test-only I use pdftk, so my testing does not count as failure to reproduce the updated version of the bug)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365685`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skrooge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skrooge

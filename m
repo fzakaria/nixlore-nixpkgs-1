@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-fish: revert part of #269493
-Date: Sat, 04 Jan 2025 22:26:23 +0000
-Message-ID: <296959.closed.1736029583@nixpkgs.nixlore.dev>
-In-Reply-To: <296959@nixpkgs.nixlore.dev>
-References: <296959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sphinxcontrib-trio: init at 1.1.2
+Date: Thu, 09 Jan 2025 09:04:16 +0000
+Message-ID: <296880.c2579517386@nixpkgs.nixlore.dev>
+In-Reply-To: <296880@nixpkgs.nixlore.dev>
+References: <296880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296959
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296880#issuecomment-2579517386
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Build and test passes here. Please squash last two commits into the package commit, then I can merge.

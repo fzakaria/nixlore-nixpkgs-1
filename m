@@ -1,62 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bsd games fish package overlap with fish-shell
-Date: Thu, 09 Jan 2025 11:24:54 +0000
-Message-ID: <372343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.es-client: refactor tests
+Date: Thu, 09 Jan 2025 11:31:47 +0000
+Message-ID: <372344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372343
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Things done
 
-When i set fish to my shell to my suprise it opened the go fish game, this is because the pkg name overlaps with the fish shell package.
-
-## Steps To Reproduce
-```shell
-environment.systemPackages.pkgs.bsd-games
-```
-```shell
-programs.fish.enable = true;
-environment.shells =  [pkgs.fish pkgs.bash pkgs.zsh];
-users.users.unwary.shell = pkgs.fish;
-```
-```shell
-printenv SHELL
-/run/current-system/sw/bin/fish
-
-readlink /run/current-system/sw/bin/fish
-/nix/store/fmfqhv6mrpd82h784dy5dj0jn2yj83k4-bsd-games-2.17/bin/fish
-```
-## Expected behavior
-
-shell link should link to fish shell 
-
-Either fish should be renamed to fish-shell or it could be bsd-fish
-
-## Screenshots
-Haunting image of game pretending to be a shell 
-![image](https://github.com/user-attachments/assets/a4f46157-d0c4-4e6e-a4fd-6a3b927771f2)
-
-
-## Additional context
-
-I really like bsd games
-
-## Notify maintainers
-@7c6f434c 
-@globin 
-@AndersonTorres 
-@Bot-wxt1221
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/372343
+GitHub: https://github.com/NixOS/nixpkgs/pull/372344
+base-commit: 67d39b38ad43310b5f87b17cd8c1dde60b845fa5

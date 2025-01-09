@@ -1,19 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam no longer starts due to dconf profile
-Date: Thu, 09 Jan 2025 22:00:44 +0000
-Message-ID: <372216.c2581324509@nixpkgs.nixlore.dev>
-In-Reply-To: <372216@nixpkgs.nixlore.dev>
-References: <372216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-sid: init at 1.1.0
+Date: Thu, 09 Jan 2025 22:01:20 +0000
+Message-ID: <372081.c2581325362@nixpkgs.nixlore.dev>
+In-Reply-To: <372081@nixpkgs.nixlore.dev>
+References: <372081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-2581324509
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372081#issuecomment-2581325362
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `Unable to open '/etc/dconf/db/nix/store/h2ry75cvpm3alp485lcis72j58vrw8wb-dconf-db', specified in dconf profile`
+> This builds and runs for me, but the standalone doesn't seem to have midi input, or at least they don't show up in pipewire.
 
-This error message has not seemed to exist in dconf since version 0.13.0, released over 12.5 years ago at this point, and somewhat before `file-db` was even implemented
+This is actually a bug in JUCE, and is present with many other JUCE plugins in nixpkgs! (surgeXT and odin2 were the ones I tested) 
+I've applied a custom patch that should fix this, and I'm wondering if I should go ahead and patch all the other packages to include this patch.
 
-I checked Steam to see, and sure enough the runtime package downloaded from Valve has a GIO GSettings module for dconf based on version 0.12.0, which is likely to cause problems in any modern distros (Using `file-db` is not a NixOS exclusive, though it's possible Ubuntu and SteamOS avoid using anything other than `user-db` and `system-db` in provided default profiles)
+> In ardour the vst3 has no audio out!
+
+Fixed by changing from make to ninja. 
+
+Also: removed redundant LTO and CMake flags, and added libXext to LDFLAGS.

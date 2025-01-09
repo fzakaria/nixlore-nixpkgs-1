@@ -1,26 +1,27 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny: use rustls
-Date: Wed, 08 Jan 2025 20:28:15 +0000
-Message-ID: <368241.c2578594972@nixpkgs.nixlore.dev>
-In-Reply-To: <368241@nixpkgs.nixlore.dev>
-References: <368241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upcloud-cli: init at 3.14.0
+Date: Thu, 09 Jan 2025 00:36:45 +0000
+Message-ID: <368124.rc1908033279@nixpkgs.nixlore.dev>
+In-Reply-To: <368124.patch.438a86097ab7@nixpkgs.nixlore.dev>
+References: <368124@nixpkgs.nixlore.dev> <368124.patch.438a86097ab7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368241#issuecomment-2578594972
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#discussion_r1908033279
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/up/upcloud-cli/package.nix b/pkgs/by-name/up/upcloud-cli/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "upcloud-cli";
+> +  version = "3.13.0";
+> +  tag = "refs/tags/v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368241`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tiny
+remove this

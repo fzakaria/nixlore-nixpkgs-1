@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.19.0 -> 0.20.0
-Date: Thu, 09 Jan 2025 16:00:25 +0000
-Message-ID: <371436.c2580645993@nixpkgs.nixlore.dev>
-In-Reply-To: <371436@nixpkgs.nixlore.dev>
-References: <371436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mlxtend: fix build
+Date: Thu, 09 Jan 2025 16:00:26 +0000
+Message-ID: <371432.c2580646020@nixpkgs.nixlore.dev>
+In-Reply-To: <371432@nixpkgs.nixlore.dev>
+References: <371432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371436#issuecomment-2580645993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371432#issuecomment-2580646020
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Thu, 09 Jan 2025 18:44:58 +0000
-Message-ID: <287852.rc1909288129@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 18:46:23 +0000
+Message-ID: <287852.rc1909289774@nixpkgs.nixlore.dev>
 In-Reply-To: <287852.rc1908410090@nixpkgs.nixlore.dev>
 References: <287852@nixpkgs.nixlore.dev> <287852.rc1908410090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1909288129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1909289774
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    __structuredAttrs = true;
 
-Let's say if an application has `wrapMyAppsHook`, and that `wrapMyAppsHook` currently considers only the `__structuredAttrs = false` scenario, the application might fail to build / prone to errors, as `${warpMyAppsHook}/nix-support/setup-hook` will be sourced when building the application.
+> I think it's a good thing to only support structuredAttrs for new code - this way we have less code to refactor, because every new code introduced based on this PR, will already be ready for structuredAttrs.
+
+That makes sense. Just pointing out that such a design decision comes with a cost.

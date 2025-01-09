@@ -1,15 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fastjet: re-init at 3.4.2.1
-Date: Thu, 09 Jan 2025 00:28:39 +0000
-Message-ID: <370858.merged.1736382519@nixpkgs.nixlore.dev>
-In-Reply-To: <370858@nixpkgs.nixlore.dev>
-References: <370858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl-tests: 2.13.11 -> 2.14.1
+Date: Thu, 09 Jan 2025 01:14:43 +0000
+Message-ID: <370646.c2579001989@nixpkgs.nixlore.dev>
+In-Reply-To: <370646@nixpkgs.nixlore.dev>
+References: <370646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370858
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370646#issuecomment-2579001989
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c654b53c4eee2d44f5ac00950f91ae7431ee82e5.
+```
+broken = !config.cudaSupport || (mpiSupport && mpi == null);
+```
+so i think the broken warning is a false alarm

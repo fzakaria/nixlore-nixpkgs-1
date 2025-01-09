@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-index: 0.12.9 -> 0.12.9.post1
-Date: Thu, 09 Jan 2025 09:55:15 +0000
-Message-ID: <371957.merged.1736416515@nixpkgs.nixlore.dev>
-In-Reply-To: <371957@nixpkgs.nixlore.dev>
-References: <371957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.safetensors: 0.5.0 -> 0.5.2
+Date: Thu, 09 Jan 2025 10:41:55 +0000
+Message-ID: <371749.c2579797949@nixpkgs.nixlore.dev>
+In-Reply-To: <371749@nixpkgs.nixlore.dev>
+References: <371749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371749#issuecomment-2579797949
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a077d7e5c7ce0e0f69b2a7107a36e47619d5446f.
+@GaetanLepage PR title, commit message and diff all contain different versions

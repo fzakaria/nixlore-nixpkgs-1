@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Fri, 10 Jan 2025 07:29:26 +0000
-Message-ID: <331011.rc1909936070@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 07:31:15 +0000
+Message-ID: <331011.rc1909937424@nixpkgs.nixlore.dev>
 In-Reply-To: <331011.rc1903249265@nixpkgs.nixlore.dev>
 References: <331011@nixpkgs.nixlore.dev> <331011.rc1903249265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1909936070
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1909937424
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +    "0.13" = {
 
-same here
+Weird, readded

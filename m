@@ -1,30 +1,30 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] upscayl: add darwin maintainer
-Date: Fri, 10 Jan 2025 13:52:44 +0000
-Message-ID: <372657.patch.26a955e815e9@nixpkgs.nixlore.dev>
-In-Reply-To: <372657@nixpkgs.nixlore.dev>
-References: <372657@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitkraken:_10.5.0_=E2=86=92_10.6.0?=
+Date: Fri, 10 Jan 2025 13:53:37 +0000
+Message-ID: <372652.c2582761984@nixpkgs.nixlore.dev>
+In-Reply-To: <372652@nixpkgs.nixlore.dev>
+References: <372652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372657/commits/26a955e815e997af5e34e27deac4ce9b187cc45e
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372652#issuecomment-2582761984
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upscayl/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for the package update! Did it locally a few weeks ago but with Xmas and NYE I forgot to open a PR. Changes are the same as those I applied locally. LGTM.
 
-diff --git a/pkgs/by-name/up/upscayl/package.nix b/pkgs/by-name/up/upscayl/package.nix
-index 537f1dbd8bbe..9b12bf4a5245 100644
---- a/pkgs/by-name/up/upscayl/package.nix
-+++ b/pkgs/by-name/up/upscayl/package.nix
-@@ -24,6 +24,7 @@ let
-     homepage = "https://upscayl.github.io/";
-     maintainers = with lib.maintainers; [
-       icy-thought
-+      matteopacini
-     ];
-     license = lib.licenses.agpl3Plus;
-     platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
+Other reviewers, see [release notes](https://help.gitkraken.com/gitkraken-desktop/current/#version-10-6-0).
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372652`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitkraken

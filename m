@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "oystercafe" <oystercafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] upcloud-cli: init at 3.14.0
-Date: Fri, 10 Jan 2025 10:13:01 +0000
-Message-ID: <368124.rc1910145072@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 10:40:55 +0000
+Message-ID: <368124.rc1910188498@nixpkgs.nixlore.dev>
 In-Reply-To: <368124.rc1909561554@nixpkgs.nixlore.dev>
 References: <368124@nixpkgs.nixlore.dev> <368124.rc1909561554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#discussion_r1910145072
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#discussion_r1910188498
+X-GitHub-Login: oystercafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-Yes, I think it is still worth it.
+okie dokie, added it 👍

@@ -1,19 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lighttpd: 1.4.76 -> 1.4.77
-Date: Fri, 10 Jan 2025 16:39:21 +0000
-Message-ID: <372694.r2542936220@nixpkgs.nixlore.dev>
-In-Reply-To: <372694@nixpkgs.nixlore.dev>
-References: <372694@nixpkgs.nixlore.dev>
+Subject: Package request: Veloren on Darwin
+Date: Fri, 10 Jan 2025 16:39:55 +0000
+Message-ID: <372702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372694#pullrequestreview-2542936220
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372702
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Project description
 
-`nix-build -A lighttpd.tests` pass.
+Veloren is already packaged for nixpkgs but only with Linux support. I would love it if someone made the package able to run on Darwin. The project has official support for MacOS, its just a matter of getting it in nixpkgs.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372702

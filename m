@@ -1,47 +1,65 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsixel: 1.10.3 -> 1.10.5
-Date: Fri, 10 Jan 2025 02:24:28 +0000
-Message-ID: <372537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsixel: 1.10.3 -> 1.10.5
+Date: Fri, 10 Jan 2025 02:24:29 +0000
+Message-ID: <372537.patch.97c78583923b@nixpkgs.nixlore.dev>
+In-Reply-To: <372537@nixpkgs.nixlore.dev>
+References: <372537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372537/commits/97c78583923bcd16c0ab451e720b91bcb2cbf507
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contains the [upstreamed](https://github.com/libsixel/libsixel/commit/c8c7f1b1cab7bd556f54787a5e409d2ddf86ea9f) fix for CVE-2021-45340, so we don't need the local patch anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libsixel/fix-CVE-2021-45340.patch | 12 ------------
+ pkgs/by-name/li/libsixel/package.nix              |  9 ++-------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libsixel/fix-CVE-2021-45340.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372537
-base-commit: 33bbc2e957dbe575605d0d09daebe2fbfcd2b3b1
+diff --git a/pkgs/by-name/li/libsixel/fix-CVE-2021-45340.patch b/pkgs/by-name/li/libsixel/fix-CVE-2021-45340.patch
+deleted file mode 100644
+index 33e075700bb5..000000000000
+--- a/pkgs/by-name/li/libsixel/fix-CVE-2021-45340.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/src/stb_image.h b/src/stb_image.h
+-index f12c30b..526281c 100644
+---- a/src/stb_image.h
+-+++ b/src/stb_image.h
+-@@ -1534,6 +1534,7 @@ static unsigned char *stbi__convert_format(unsigned char *data, int img_n, int r
+-    int i,j;
+-    unsigned char *good;
+- 
+-+   if (data == NULL) return data;
+-    if (req_comp == img_n) return data;
+-    STBI_ASSERT(req_comp >= 1 && req_comp <= 4);
+- 
+diff --git a/pkgs/by-name/li/libsixel/package.nix b/pkgs/by-name/li/libsixel/package.nix
+index d9407b25e7d8..186920ccf282 100644
+--- a/pkgs/by-name/li/libsixel/package.nix
++++ b/pkgs/by-name/li/libsixel/package.nix
+@@ -10,20 +10,15 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "libsixel";
+-  version = "1.10.3";
++  version = "1.10.5";
+ 
+   src = fetchFromGitHub {
+     owner = "libsixel";
+     repo = "libsixel";
+     rev = "v${version}";
+-    sha256 = "1nny4295ipy4ajcxmmh04c796hcds0y7z7rv3qd17mj70y8j0r2d";
++    hash = "sha256-obzBZAknN3N7+Bvtd0+JHuXcemVb7wRv+Pt4VjS6Bck=";
+   };
+ 
+-  patches = [
+-    # https://github.com/NixOS/nixpkgs/issues/160670
+-    ./fix-CVE-2021-45340.patch
+-  ];
+-
+   buildInputs = [
+     gdk-pixbuf
+     gd

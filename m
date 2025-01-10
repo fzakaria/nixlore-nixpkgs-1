@@ -1,33 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [osu-lazer-bin] File picker can't access any files or home directories
-Date: Fri, 10 Jan 2025 10:47:52 +0000
-Message-ID: <372467.c2582405292@nixpkgs.nixlore.dev>
-In-Reply-To: <372467@nixpkgs.nixlore.dev>
-References: <372467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 3.0.22 -> 3.0.23
+Date: Fri, 10 Jan 2025 11:00:00 +0000
+Message-ID: <372539.c2582429856@nixpkgs.nixlore.dev>
+In-Reply-To: <372539@nixpkgs.nixlore.dev>
+References: <372539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372467#issuecomment-2582405292
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372539#issuecomment-2582429856
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit to add: Turns out I had some bugged filenames in my ~/Music folder. When mounting my backup from my previous system in Pika Backup / Vorta and just copying the main folders over with Dolphin, it created the folder structure OK, but gave up as soon as it ran into a file it couldn't copy. I tried copying individual subdirectories from backup, and it worked...
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-So you had a bunch of empty directories If I understand correctly.
-
-> ### From the root run (to render permissions irrelevant, but breaks libbass)
-
-> Request to https://api.github.com/repos/ppy/osu/releases/latest timed out after 10 seconds idle
-
-Seems like a lot of requests are timing out, it was probably fixed after you rebooted.
-
-Also running GUI apps with `sudo` is rarely recommended (you even get a notification in the game about it). Instead try fixing the permissions. (`chown $USER /path/to/music` and `chmod u+rw /path/to/musci`)
-
-> ### From a clean install (~/.local/share $ mv osu osu.bak) as myself from home-manager after a reboot (reverting the sudo nixos-rebuild test equivalent)
-
-This looks good, no exceptions.
-
-> I also tried running with my main data folder, and it works too now? Huh. Maybe it just needed a reboot or something? I don't know.
-
-Maybe you tinkered with networking and that was causing some issues? The last time I built my config on a clean NixOS system, it switched some low level networking thing to NetworkManager, and my ssh session dropped. Restarting it manually fixed the issue.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-372539-to-release-24.11 origin/release-24.11
+cd .worktree/backport-372539-to-release-24.11
+git switch --create backport-372539-to-release-24.11
+git cherry-pick -x 6d10d8adf8453a59c220d9c65fed6ea4a4956911
+```

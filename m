@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vvenc: 1.12.1 -> 1.13.0
-Date: Fri, 10 Jan 2025 14:50:53 +0000
-Message-ID: <372214.merged.1736520653@nixpkgs.nixlore.dev>
-In-Reply-To: <372214@nixpkgs.nixlore.dev>
-References: <372214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
+Date: Fri, 10 Jan 2025 14:52:26 +0000
+Message-ID: <372432.r2542639449@nixpkgs.nixlore.dev>
+In-Reply-To: <372432@nixpkgs.nixlore.dev>
+References: <372432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372214
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#pullrequestreview-2542639449
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eb8590c746338085572b82c18807d4065e1ab28.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>

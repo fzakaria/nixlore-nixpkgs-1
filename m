@@ -1,37 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.mypy-boto3-*: updates
+Subject: [PATCH 0/1] blas: fix static build
 Date: Fri, 10 Jan 2025 09:12:35 +0000
-Message-ID: <372598.c2582133634@nixpkgs.nixlore.dev>
-In-Reply-To: <372598@nixpkgs.nixlore.dev>
-References: <372598@nixpkgs.nixlore.dev>
+Message-ID: <372600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372598#issuecomment-2582133634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372600
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes #372554 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Probably it would be good to put the various conditionals and extension calculations in the let too. Did not yet test whether the static build really works.
 
-Command: `nixpkgs-review pr 372598`
+cc @axman6 for testing
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.mypy-boto3-codebuild
-- python312Packages.mypy-boto3-codebuild.dist
-- python312Packages.mypy-boto3-compute-optimizer
-- python312Packages.mypy-boto3-compute-optimizer.dist
-- python312Packages.mypy-boto3-fms
-- python312Packages.mypy-boto3-fms.dist
-- python313Packages.mypy-boto3-codebuild
-- python313Packages.mypy-boto3-codebuild.dist
-- python313Packages.mypy-boto3-compute-optimizer
-- python313Packages.mypy-boto3-compute-optimizer.dist
-- python313Packages.mypy-boto3-fms
-- python313Packages.mypy-boto3-fms.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/372600
+base-commit: 5b5e868e1532f36c8dc0543a1855e6edc2912181

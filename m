@@ -1,27 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rssguard: 4.5.3 -> 4.8.1
-Date: Thu, 09 Jan 2025 20:01:00 +0000
-Message-ID: <367224.rc1909367627@nixpkgs.nixlore.dev>
-In-Reply-To: <367224.rc1909011508@nixpkgs.nixlore.dev>
-References: <367224@nixpkgs.nixlore.dev> <367224.rc1909011508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
+Date: Fri, 10 Jan 2025 06:27:36 +0000
+Message-ID: <367107.c2581884073@nixpkgs.nixlore.dev>
+In-Reply-To: <367107@nixpkgs.nixlore.dev>
+References: <367107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367224#discussion_r1909367627
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#issuecomment-2581884073
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
-> @@ -3,33 +3,36 @@
-> [...]
-> -    wrapGAppsHook3
-> -    wrapQtAppsHook
-> +    wrapGAppsHook4
-> +    kdePackages.wrapQtAppsHook
->    ];
-> -  qmakeFlags = [ "CONFIG+=release" ];
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=\"Release\""
-
-got it sorted, it was `cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\""` instead of `cmakeFeature "CMAKE_BUILD_TYPE" "Release"`
+@felbinger if I did the rebase correctly than the last three commits should now be squashed with a proper commit message. You were retained as a co-author.

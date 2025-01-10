@@ -1,20 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "LinuxWhatA" <LinuxWhatA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 4.13.0-3.24577.4 -> 4.13.0-3.25051.1
-Date: Fri, 10 Jan 2025 09:35:34 +0000
-Message-ID: <372476.c2582188933@nixpkgs.nixlore.dev>
-In-Reply-To: <372476@nixpkgs.nixlore.dev>
-References: <372476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
+Date: Fri, 10 Jan 2025 09:36:17 +0000
+Message-ID: <372432.c2582190921@nixpkgs.nixlore.dev>
+In-Reply-To: <372432@nixpkgs.nixlore.dev>
+References: <372432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372476#issuecomment-2582188933
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#issuecomment-2582190921
+X-GitHub-Login: LinuxWhatA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> The dependency is still there, just hidden in deps.json.
-
-That does bother me, but since we have no mechanisms to currently detect whether a package is EOL or has a known vulnerability, it should be _fine_ (begrudgingly).
-
-This is more an issue of the dotnet infra that should be solved at a higher level.
+I see, will test the proposed changes later and revise the commit to `xunlei-uos`.

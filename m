@@ -1,66 +1,37 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking issue: support bundler 2.6 checksums / make gemset.nix obsolete
-Date: Fri, 10 Jan 2025 08:33:51 +0000
-Message-ID: <372597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.rns: 0.8.8 -> 0.8.9
+Date: Fri, 10 Jan 2025 08:41:02 +0000
+Message-ID: <372595.c2582067967@nixpkgs.nixlore.dev>
+In-Reply-To: <372595@nixpkgs.nixlore.dev>
+References: <372595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372597
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372595#issuecomment-2582067967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Tracking description
+## `nixpkgs-review` result
 
-Bundler supports writing checksums into the Gemfile.lock, therefore making the gemset.nix obsolete.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-#### Reference Issue(s)/PR(s)
-- https://github.com/rubygems/rubygems/issues/3379
-- https://github.com/rubygems/rubygems/pull/7217 (manual enablement through bundler 2.5)
-
-#### Additional context
-A first version of checksums (to enable manually) was published as part of bundler 2.5, the final version was introduced with bundler 2.6.
-
-Bundler supports writing checksums into the Gemfile.lock, therefore making the gemset.nix obsolete. The checksums are in the following format:
-
-```
-GEM
-  remote: https://rubygems.org/
-
-CHECKSUMS
-  ast (2.4.2) sha256=1e280232e6a33754cde542bc5ef85520b74db2aac73ec14acef453784447cc12
-  aws-eventstream (1.3.0) sha256=f1434cc03ab2248756eb02cfa45e900e59a061d7fbdc4a9fd82a5dd23d796d3f
-
-```
-
-If we take ast as an example, the hash is the same which is stored in gemset.nix
-```
-{
-  ast = {
-    groups = ["default" "test"];
-    platforms = [];
-    source = {
-      remotes = ["https://rubygems.org/"];
-      sha256 = "04nc8x27hlzlrr5c2gn7mar4vdr0apw5xg22wp6m8dx3wqr04a0y";
-      type = "gem";
-    };
-    version = "2.4.2";
-  };
-```
-```
-# nix hash to-base32 --type sha256 1e280232e6a33754cde542bc5ef85520b74db2aac73ec14acef453784447cc12
-04nc8x27hlzlrr5c2gn7mar4vdr0apw5xg22wp6m8dx3wqr04a0y
-```
-
-Can you please support this feature, so either gemset.nix can get obsolete or bundler-env / bundler-app / ... can work without gemset.nix once the CHECKSUMS section is present?
-
-@anthonyroussel @manveru @amarshall @jopejoe1 @sarcasticadmin
-
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 372595`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/372597
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.rns
+- python312Packages.rns.dist
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- python313Packages.rns
+- python313Packages.rns.dist

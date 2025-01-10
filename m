@@ -1,26 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorta: cleanup
-Date: Fri, 10 Jan 2025 07:49:56 +0000
-Message-ID: <372512.rc1909953880@nixpkgs.nixlore.dev>
-In-Reply-To: <372512.rc1909945953@nixpkgs.nixlore.dev>
-References: <372512@nixpkgs.nixlore.dev> <372512.rc1909945953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 4.13.0-3.24577.4 -> 4.13.0-3.25051.1
+Date: Fri, 10 Jan 2025 07:49:58 +0000
+Message-ID: <372476.c2581985981@nixpkgs.nixlore.dev>
+In-Reply-To: <372476@nixpkgs.nixlore.dev>
+References: <372476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372512#discussion_r1909953880
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372476#issuecomment-2581985981
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
-> @@ -72,7 +79,9 @@ python3Packages.buildPythonApplication rec {
->      ''
->        export HOME=$(mktemp -d)
->        export FONTCONFIG_FILE=${fontsConf};
-> -      # For tests/test_misc.py::test_autostart
-> +    ''
-> +    # For tests/test_misc.py::test_autostart
+> Hmm, the update is good, but do we really want to remove net6? The dependency is still there, just hidden in deps.json. WDYT @corngood @GGG-KILLER ?
 
-I was taking this opportunity to remove comments from nix strings. This helps preventing useless rebuilds when rewording/changing those comments.
+The main reason was that we weren't getting the update script passthru anymore due to it
+https://nixpkgs-update-logs.nix-community.org/roslyn-ls/
 
-If you prefer to keep it like this, I can revert this change.
+By (re)moving it, i think we will resolve that

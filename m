@@ -1,34 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fantomas: 6.3.16 -> 7.0.0
-Date: Fri, 10 Jan 2025 15:33:29 +0000
-Message-ID: <372685.patch.695d658add83@nixpkgs.nixlore.dev>
-In-Reply-To: <372685@nixpkgs.nixlore.dev>
-References: <372685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.ptest: 1.7.4 -> 2.0.3
+Date: Fri, 10 Jan 2025 15:34:29 +0000
+Message-ID: <372669.c2582975193@nixpkgs.nixlore.dev>
+In-Reply-To: <372669@nixpkgs.nixlore.dev>
+References: <372669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372685/commits/695d658add83720002d258c83ed3304748a77dec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372669#issuecomment-2582975193
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fantomas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fantomas/package.nix b/pkgs/by-name/fa/fantomas/package.nix
-index 050330f49fac..c0142b6ba85d 100644
---- a/pkgs/by-name/fa/fantomas/package.nix
-+++ b/pkgs/by-name/fa/fantomas/package.nix
-@@ -2,9 +2,9 @@
- 
- buildDotnetGlobalTool {
-   pname = "fantomas";
--  version = "6.3.16";
-+  version = "7.0.0";
- 
--  nugetHash = "sha256-4tRdYf+/Q1iedx+DDuIKVGlIWQdr6erM51VdKzZkhCs=";
-+  nugetHash = "sha256-v4bXmvjZOYxl5RSIHuqVfDzBQdRz5SrmzZtD6SeEYTY=";
- 
-   meta = with lib; {
-     description = "F# source code formatter";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372669`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.ptest
+- python313Packages.ptest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.ptest
+- python313Packages.ptest
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.ptest
+- python313Packages.ptest
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.ptest
+- python313Packages.ptest

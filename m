@@ -1,24 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.8.6 -> 0.9.0
-Date: Fri, 10 Jan 2025 07:37:30 +0000
-Message-ID: <372389.rc1909943336@nixpkgs.nixlore.dev>
-In-Reply-To: <372389.rc1909778657@nixpkgs.nixlore.dev>
-References: <372389@nixpkgs.nixlore.dev> <372389.rc1909778657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-require-check-hook: fix ignore directories
+Date: Fri, 10 Jan 2025 07:37:45 +0000
+Message-ID: <372551.r2541728423@nixpkgs.nixlore.dev>
+In-Reply-To: <372551@nixpkgs.nixlore.dev>
+References: <372551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372389#discussion_r1909943336
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372551#pullrequestreview-2541728423
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
-> @@ -702,8 +702,7 @@ def wait_for_qmp_event(
->  
->      def get_tty_text(self, tty: str) -> str:
->          status, output = self.execute(
-> -            f"fold -w$(stty -F /dev/tty{tty} size | "
-> -            f"awk '{{print $2}}') /dev/vcs{tty}"
-> +            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
+Approved.
 
-Ooooh OK !
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

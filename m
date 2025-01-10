@@ -1,22 +1,71 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Git: v2.47.1 -> v2.48.0
+Subject: =?utf-8?q?[PATCH_088/100]_fizz:_add_patch_for_glog_=E2=89=A5_0.7.0?=
 Date: Fri, 10 Jan 2025 23:23:46 +0000
-Message-ID: <372782.c2584793457@nixpkgs.nixlore.dev>
+Message-ID: <372782.patch.b47bfcac9407@nixpkgs.nixlore.dev>
 In-Reply-To: <372782@nixpkgs.nixlore.dev>
 References: <372782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782#issuecomment-2584793457
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782/commits/b47bfcac940720362115d2fb885447ff55dd10db
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 1092 commits from the staging branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the staging branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 3f14b8543b706eefcc086b69c744f3e0445806dc 008195f69b3a6f7d06c8c8b1df12c080261fcd79
-  git push --force-with-lease
-  ```
+---
+ pkgs/by-name/fi/fizz/glog-0.7.patch | 30 +++++++++++++++++++++++++++++
+ pkgs/by-name/fi/fizz/package.nix    |  4 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/fi/fizz/glog-0.7.patch
+
+diff --git a/pkgs/by-name/fi/fizz/glog-0.7.patch b/pkgs/by-name/fi/fizz/glog-0.7.patch
+new file mode 100644
+index 000000000000..263cce53baa9
+--- /dev/null
++++ b/pkgs/by-name/fi/fizz/glog-0.7.patch
+@@ -0,0 +1,30 @@
++diff --git a/fizz/CMakeLists.txt b/fizz/CMakeLists.txt
++index c60177c2b9..425326c529 100644
++--- a/fizz/CMakeLists.txt
+++++ b/fizz/CMakeLists.txt
++@@ -50,7 +50,7 @@
++ find_package(fmt CONFIG REQUIRED)
++ 
++ find_package(OpenSSL REQUIRED)
++-find_package(Glog REQUIRED)
+++find_package(Glog CONFIG REQUIRED)
++ find_package(Threads REQUIRED)
++ find_package(Zstd REQUIRED)
++ if (UNIX AND NOT APPLE)
++@@ -198,7 +198,6 @@
++     ${sodium_INCLUDE_DIR}
++     ${ZSTD_INCLUDE_DIR}
++   PRIVATE
++-    ${GLOG_INCLUDE_DIRS}
++     ${FIZZ_INCLUDE_DIRECTORIES}
++ )
++ 
++@@ -212,7 +211,7 @@
++     ZLIB::ZLIB
++     ${ZSTD_LIBRARY}
++   PRIVATE
++-    ${GLOG_LIBRARIES}
+++    glog::glog
++     ${GFLAGS_LIBRARIES}
++     ${FIZZ_LINK_LIBRARIES}
++     ${CMAKE_DL_LIBS}
+diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
+index 7079baf88e2a..3d09d856ef4f 100644
+--- a/pkgs/by-name/fi/fizz/package.nix
++++ b/pkgs/by-name/fi/fizz/package.nix
+@@ -41,6 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ENMWP4CkJHe6Z0qsRNkmgw8NcYQvduAs7jIZLwirsCs=";
+   };
+ 
++  patches = [
++    ./glog-0.7.patch
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     ninja

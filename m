@@ -1,12 +1,12 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi: 1.7.6 -> 1.7.7
-Date: Fri, 10 Jan 2025 23:18:28 +0000
-Message-ID: <372452.c2584769689@nixpkgs.nixlore.dev>
-In-Reply-To: <372452@nixpkgs.nixlore.dev>
-References: <372452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hamlib_4: 4.5.5 -> 4.6
+Date: Fri, 10 Jan 2025 23:31:24 +0000
+Message-ID: <372230.c2584829797@nixpkgs.nixlore.dev>
+In-Reply-To: <372230@nixpkgs.nixlore.dev>
+References: <372230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372452#issuecomment-2584769689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372230#issuecomment-2584829797
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372452`
+Command: `nixpkgs-review pr 372230`
 
 ---
 ### `x86_64-linux`
 
   :x: 1 package failed to build:
 
-- rofi-file-browser
+- grig
 
-  :white_check_mark: 21 packages built:
+  :white_check_mark: 11 packages built:
 
-- clerk
-- i3-layout-manager
-- pinentry-rofi
-- plasma-hud
-- rofi
-- rofi-blezz
-- rofi-calc
-- rofi-emoji
-- rofi-games
-- rofi-menugen
-- rofi-pass
-- rofi-pulse-select
-- rofi-screenshot
-- rofi-systemd
-- rofi-top
-- rofi-unwrapped
-- rofi-vpn
-- rofimoji
-- rofimoji.dist
-- todofi-sh
-- wl-mirror
+- cqrlog
+- direwolf
+- fldigi
+- freedv
+- gpredict
+- hamlib_4
+- jtdx
+- openwebrx
+- openwebrx.dist
+- wsjtx
+- wsjtz

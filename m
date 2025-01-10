@@ -1,17 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Modular services
-Date: Fri, 10 Jan 2025 04:38:30 +0000
-Message-ID: <372170.c2581726878@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cldr-annotations: 46.0 -> 46.1
+Date: Fri, 10 Jan 2025 04:38:50 +0000
+Message-ID: <372518.r2541530582@nixpkgs.nixlore.dev>
+In-Reply-To: <372518@nixpkgs.nixlore.dev>
+References: <372518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2581726878
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372518#pullrequestreview-2541530582
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So in our case we could have `system.units` ?
+Approved.
 
-Similar problem because we do have `systemd.units` :P
+LGTM
+
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

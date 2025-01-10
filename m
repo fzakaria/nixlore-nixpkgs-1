@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "parnavh" <parnavh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us on nix-os unstable won't launch and maxes out system memory usage
-Date: Thu, 09 Jan 2025 23:33:10 +0000
-Message-ID: <371488.c2581448550@nixpkgs.nixlore.dev>
-In-Reply-To: <371488@nixpkgs.nixlore.dev>
-References: <371488@nixpkgs.nixlore.dev>
+Subject: Re: kdeconnect: broken on sway
+Date: Fri, 10 Jan 2025 00:28:50 +0000
+Message-ID: <371475.c2581501753@nixpkgs.nixlore.dev>
+In-Reply-To: <371475@nixpkgs.nixlore.dev>
+References: <371475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371488#issuecomment-2581448550
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371475#issuecomment-2581501753
+X-GitHub-Login: parnavh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @philiptaron happy to. Though I've never contributed to this repo. I read over the contributing md file. Just to double check, I just fork, clone, create a new branch, make changes and push to my repo/fork, and create a pull request here?
+Right, using my shell to start kdeconnectd fixes the browser being recognized, Thank you!
 
-Quite so!
+The error notification and inability to send files properly remains, I saw a error in the logs though `kf.kio.widgets: Failed to check which JobView API is supported "The name org.kde.kuiserver was not provided by any .service files"` when I send the file from pc to mobile

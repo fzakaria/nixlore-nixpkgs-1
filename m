@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
-Date: Fri, 10 Jan 2025 12:57:51 +0000
-Message-ID: <361759.rc1910344172@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 12:58:15 +0000
+Message-ID: <361759.rc1910344581@nixpkgs.nixlore.dev>
 In-Reply-To: <361759.rc1910342790@nixpkgs.nixlore.dev>
 References: <361759@nixpkgs.nixlore.dev> <361759.rc1910342790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1910344172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1910344581
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      settings = lib.mkOption {
 > +        type = settingsType;
 
-Looks like it doesn't support arbitrary nesting?
+I do wonder if there's a way to reuse one of the existing writers for this though.

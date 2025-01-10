@@ -1,57 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloodhound-py: 1.7.2 -> 1.8.0
-Date: Fri, 10 Jan 2025 15:52:05 +0000
-Message-ID: <372665.c2583025688@nixpkgs.nixlore.dev>
-In-Reply-To: <372665@nixpkgs.nixlore.dev>
-References: <372665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport staging-24.11] treewide: handle *Phases variables __structuredAttrs-agnostically (round 2)
+Date: Fri, 10 Jan 2025 15:52:16 +0000
+Message-ID: <372688.c2583026039@nixpkgs.nixlore.dev>
+In-Reply-To: <372688@nixpkgs.nixlore.dev>
+References: <372688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372665#issuecomment-2583025688
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372688#issuecomment-2583026039
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372665`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bloodhound-py (python312Packages.bloodhound-py)
-- netexec
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bloodhound-py (python312Packages.bloodhound-py)
-- netexec
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netexec
-
-  :white_check_mark: 1 package built:
-
-- bloodhound-py (python312Packages.bloodhound-py)
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netexec
-
-  :white_check_mark: 1 package built:
-
-- bloodhound-py (python312Packages.bloodhound-py)
+Got it. Thank you for the feedback.

@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.meshtastic: 2.5.9 -> 2.5.10
-Date: Fri, 10 Jan 2025 18:17:36 +0000
-Message-ID: <372720.patch.98e85e3e8356@nixpkgs.nixlore.dev>
-In-Reply-To: <372720@nixpkgs.nixlore.dev>
-References: <372720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zgv: fix GCC 14 build
+Date: Fri, 10 Jan 2025 18:17:58 +0000
+Message-ID: <372721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372720/commits/98e85e3e835639f579ea7c18e03bc476c812c0a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372721
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meshtastic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ref. #356812
 
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index 6bb0c67f39a2..ac9d47f9c7b7 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -34,7 +34,7 @@
- 
- buildPythonPackage rec {
-   pname = "meshtastic";
--  version = "2.5.9";
-+  version = "2.5.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     owner = "meshtastic";
-     repo = "Meshtastic-python";
-     tag = version;
--    hash = "sha256-q5hGAe3kJk1E/u2l8uCMyHHVuQmlwODkyZDiqxFn3Bo=";
-+    hash = "sha256-uXyHblcV5qm/NJ/zYsPIr12lqI914n6KYxl4gun7XdM=";
-   };
- 
-   pythonRelaxDeps = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372721
+base-commit: ed264a8c48d8c2fe55e9d5a9bbb78c23bc07fc0b

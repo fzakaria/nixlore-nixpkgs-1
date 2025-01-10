@@ -1,16 +1,74 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Fri, 10 Jan 2025 11:44:18 +0000
-Message-ID: <331011.c2582515924@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 12:03:00 +0000
+Message-ID: <331011.c2582548407@nixpkgs.nixlore.dev>
 In-Reply-To: <331011@nixpkgs.nixlore.dev>
 References: <331011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#issuecomment-2582515924
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#issuecomment-2582548407
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it hurt if this pr includes a patch for [std.system.darwin.getSdk](https://ziglang.org/documentation/master/std/#std.zig.system.darwin.getSdk) or does a seperate pr need to be made?
-As this is causing issues to package ghostty on darwin.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 331011`
+
+---
+### `x86_64-linux`
+
+  :x: 10 packages failed to build:
+
+- backlight-auto
+- blackshades
+- cyber
+- dt
+- findup
+- zig_0_10
+- zig_0_10.doc
+- zig_0_11
+- zig_0_11.doc
+- zon2nix
+
+  :white_check_mark: 36 packages built:
+
+- arocc
+- aroccPackages.latest-unwrapped
+- aroccStdenv
+- cargo-lambda
+- cargo-zigbuild
+- clipbuzz
+- colorstorm
+- emacsPackages.zig-mode
+- flow-editor
+- ghostty
+- ghostty.man
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim
+- glsl_analyzer
+- linuxwave
+- ly
+- mepo
+- minizign
+- ncdu
+- poop
+- river
+- river.man
+- rivercarro
+- superhtml
+- waylock
+- wayprompt
+- zf
+- zig
+- zig.doc
+- zigStdenv
+- zig_0_12
+- zig_0_12.doc
+- zig_0_9
+- zls
+- ztags

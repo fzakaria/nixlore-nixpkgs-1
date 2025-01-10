@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pixel-font-knife: 0.0.10 -> 0.0.11
-Date: Fri, 10 Jan 2025 16:33:31 +0000
-Message-ID: <372497.merged.1736526811@nixpkgs.nixlore.dev>
-In-Reply-To: <372497@nixpkgs.nixlore.dev>
-References: <372497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: 0.18.1 -> 0.18.2
+Date: Fri, 10 Jan 2025 16:34:36 +0000
+Message-ID: <372486.r2542921103@nixpkgs.nixlore.dev>
+In-Reply-To: <372486@nixpkgs.nixlore.dev>
+References: <372486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372486#pullrequestreview-2542921103
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f25843e33fc2e3e435343574703788dd07736a62.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,47 +1,97 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aardwolf: 0.2.8 -> 0.2.11
-Date: Fri, 10 Jan 2025 10:44:24 +0000
-Message-ID: <372619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aardwolf: 0.2.8 -> 0.2.11
+Date: Fri, 10 Jan 2025 10:44:25 +0000
+Message-ID: <372619.patch.7a01f1455a98@nixpkgs.nixlore.dev>
+In-Reply-To: <372619@nixpkgs.nixlore.dev>
+References: <372619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372619/commits/7a01f1455a98fe1277a61c297996e1572c5e6c5a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/skelsec/aardwolf/compare/0.2.8...0586591e948977ca5945252c893ba8f766ff8d28
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aardwolf/default.nix       | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372619
-base-commit: 8cde48031da322bb1039740d72816fde20aea25f
+diff --git a/pkgs/development/python-modules/aardwolf/default.nix b/pkgs/development/python-modules/aardwolf/default.nix
+index c9c7c8b5bd5c..903ef62b62d2 100644
+--- a/pkgs/development/python-modules/aardwolf/default.nix
++++ b/pkgs/development/python-modules/aardwolf/default.nix
+@@ -11,61 +11,62 @@
+   colorama,
+   fetchFromGitHub,
+   iconv,
+-  minikerberos,
+   pillow,
+   pyperclip,
+   pythonOlder,
+   rustPlatform,
+   rustc,
++  setuptools,
+   setuptools-rust,
+   tqdm,
+   unicrypto,
+-  winsspi,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aardwolf";
+-  version = "0.2.8";
+-  format = "setuptools";
++  version = "0.2.11";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "skelsec";
+     repo = "aardwolf";
+-    tag = version;
+-    hash = "sha256-4kJsW0uwWfcgVruEdDw3QhbzfPDuLjmK+YvcLrgF4SI=";
++    rev = "0586591e948977ca5945252c893ba8f766ff8d28";
++    hash = "sha256-daDxkQ7N0+yS2JOLfXJq4jv+5VQNnwtqIMy2p8j+Sag=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "${src.name}/aardwolf/utils/rlers";
+     name = "${pname}-${version}";
+-    hash = "sha256-i7fmdWOseRQGdvdBnlGi+lgWvhC2WFI2FwXU9JywYsc=";
++    hash = "sha256-dGWPgyg8Ibyz3KcrMUI7xL7gTJ7iZ4sN0zOxFxcIrhM=";
+   };
+ 
+   cargoRoot = "aardwolf/utils/rlers";
+ 
++  build-system = [
++    setuptools
++    setuptools-rust
++  ];
++
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+-    setuptools-rust
+     cargo
+     rustc
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     arc4
+     asn1crypto
+     asn1tools
+     asyauth
+     asysocks
+     colorama
+-    minikerberos
+     pillow
+     pyperclip
+     tqdm
+     unicrypto
+-    winsspi
+   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ iconv ];
+ 
+   # Module doesn't have tests

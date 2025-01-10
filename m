@@ -1,49 +1,55 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <jolars@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quarto: add support for julia
-Date: Fri, 10 Jan 2025 12:28:22 +0000
-Message-ID: <372634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quarto: add support for julia
+Date: Fri, 10 Jan 2025 12:28:23 +0000
+Message-ID: <372634.patch.0270bffdd780@nixpkgs.nixlore.dev>
+In-Reply-To: <372634@nixpkgs.nixlore.dev>
+References: <372634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372634/commits/0270bffdd78078f4293e51fdcca925d129a5cbe4
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR sets up julia when using quarto similar to what we do for R and python.
-
-But I wonder if this is the best way to go about doing this since there are multiple different julia packages. Perhaps someone has a better suggestion?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/quarto/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372634
-base-commit: cb6b16cd3c744f3c893456453a6155382b18bd9f
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index 80f70bb7669a..a61b908c889e 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -15,6 +15,8 @@
+ , quarto
+ , extraPythonPackages ? ps: []
+ , sysctl
++, julia
++, extraJuliaPackages ? []
+ }:
+ stdenv.mkDerivation (final: {
+   pname = "quarto";
+@@ -43,7 +45,8 @@ stdenv.mkDerivation (final: {
+       --prefix QUARTO_DART_SASS : ${lib.getExe dart-sass} \
+       --prefix QUARTO_TYPST : ${lib.getExe typst} \
+       ${lib.optionalString (rWrapper != null) "--prefix QUARTO_R : ${rWrapper.override { packages = [ rPackages.rmarkdown ] ++ extraRPackages; }}/bin/R"} \
+-      ${lib.optionalString (python3 != null) "--prefix QUARTO_PYTHON : ${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3"}
++      ${lib.optionalString (python3 != null) "--prefix QUARTO_PYTHON : ${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3"} \
++      ${lib.optionalString (julia != null) "--prefix QUARTO_JULIA : ${julia.withPackages ([ "QuartoNotebookRunner" ] ++ extraJuliaPackages)}/bin/julia"}
+   '';
+ 
+   installPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd1a3db79f56..b1f6ffb9e56b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10435,7 +10435,7 @@ with pkgs;
+ 
+   quarto = callPackage ../development/libraries/quarto { };
+ 
+-  quartoMinimal = callPackage ../development/libraries/quarto { rWrapper = null; python3 = null; };
++  quartoMinimal = callPackage ../development/libraries/quarto { rWrapper = null; python3 = null; julia = null; };
+ 
+   qt5 = recurseIntoAttrs (makeOverridable
+     (import ../development/libraries/qt-5/5.15) {

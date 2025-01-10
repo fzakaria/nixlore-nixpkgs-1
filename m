@@ -1,42 +1,22 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/7]_nautilus:_47.0_=E2=86=92_47.1?=
-Date: Fri, 10 Jan 2025 22:39:35 +0000
-Message-ID: <372770.patch.40bf096dd550@nixpkgs.nixlore.dev>
-In-Reply-To: <372770@nixpkgs.nixlore.dev>
-References: <372770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-24.11] GNOME staging updates 2024-12-31
+Date: Fri, 10 Jan 2025 22:46:50 +0000
+Message-ID: <372771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770/commits/40bf096dd5504a3094a1fa19f5c4fd47a218d3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372771
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/47.0...47.1
-(cherry picked from commit d8285f30f2174ca32e2418841f5725f4e785e49d)
----
- pkgs/by-name/na/nautilus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-24.11`, triggered by a label in #369753.
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index 7052389a496f..3a1f30dfb909 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -40,7 +40,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
--  version = "47.0";
-+  version = "47.1";
- 
-   outputs = [
-     "out"
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    hash = "sha256-M0Jkzdntv9le57yq/kQuvtMazKPy2bkPPtow6s/QOHo=";
-+    hash = "sha256-FUUOvHqmHtL65jEwr567uuFM5walR/WUxmu4zKck10w=";
-   };
- 
-   patches = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+Removed `pango` bump since it is minor version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372771
+base-commit: b43949ad88960494d67542bb9f7d5fe17774bc97

@@ -1,47 +1,28 @@
-From: =?utf-8?q?Boris_Pr=C3=BC=C3=9Fmann?= <docbobo@pm.me>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmpc: enable auto update
-Date: Fri, 10 Jan 2025 14:02:24 +0000
-Message-ID: <372659.patch.d4074c84c8f6@nixpkgs.nixlore.dev>
-In-Reply-To: <372659@nixpkgs.nixlore.dev>
-References: <372659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] python312Packages.graphql-core: allow Poetry 2
+Date: Fri, 10 Jan 2025 14:03:36 +0000
+Message-ID: <372660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372659/commits/d4074c84c8f64cf43a3d0aa96434a20f86794088
-X-GitHub-Login: docbobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372660
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rm/rmpc/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ref. #371828
 
-diff --git a/pkgs/by-name/rm/rmpc/package.nix b/pkgs/by-name/rm/rmpc/package.nix
-index 25876498160a..59965bc6ef82 100644
---- a/pkgs/by-name/rm/rmpc/package.nix
-+++ b/pkgs/by-name/rm/rmpc/package.nix
-@@ -5,6 +5,7 @@
-   installShellFiles,
-   pkg-config,
-   cmake,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -37,6 +38,8 @@ rustPlatform.buildRustPackage rec {
-       --zsh target/completions/_rmpc
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/mierak/rmpc/releases/tag/${src.rev}";
-     description = "TUI music player client for MPD with album art support via kitty image protocol";
-@@ -53,6 +56,6 @@ rustPlatform.buildRustPackage rec {
-       bloxx12
-     ];
-     mainProgram = "rmpc";
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = with lib.platforms; linux ++ darwin;
-   };
- }
+Package still builds fine.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372660
+base-commit: bc9b250c6c2887ce3ebe4fe10a8ae5740d8e2986

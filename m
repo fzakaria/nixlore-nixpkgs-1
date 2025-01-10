@@ -1,23 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-11-25 -> 0-unstable-2025-01-10
-Date: Fri, 10 Jan 2025 22:12:38 +0000
-Message-ID: <372758.rc1911535696@nixpkgs.nixlore.dev>
-In-Reply-To: <372758.patch.0ffc8213d842@nixpkgs.nixlore.dev>
-References: <372758@nixpkgs.nixlore.dev> <372758.patch.0ffc8213d842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: move shellcheck validation to passthru.tests.shellcheck
+Date: Fri, 10 Jan 2025 22:13:28 +0000
+Message-ID: <372722.rc1911537032@nixpkgs.nixlore.dev>
+In-Reply-To: <372722.patch.7f3a5d09f6f8@nixpkgs.nixlore.dev>
+References: <372722@nixpkgs.nixlore.dev> <372722.patch.7f3a5d09f6f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372758#discussion_r1911535696
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372722#discussion_r1911537032
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-> @@ -8,13 +8,13 @@
->  python3.pkgs.toPythonModule (
->    python3.pkgs.buildPythonApplication rec {
->      pname = "searxng";
-> -    version = "0-unstable-2024-11-25";
-> +    version = "0-unstable-2024-01-10";
+> diff --git a/pkgs/by-name/ni/nixos-option/package.nix b/pkgs/by-name/ni/nixos-option/package.nix
+> @@ -8,9 +8,14 @@
+> [...]
+> +  stdenv,
+>    stdenvNoCC,
+>  }:
+> -
+> +let
+> +  shellcheckSupported =
+> +    lib.meta.availableOn stdenv.buildPlatform shellcheck.compiler
+> +    && (builtins.tryEval shellcheck.compiler.outPath).success;
 
-Can you double check the date? Isn't 2025 instead of 2024 ?
+tryEval is evil, can we consider not doing this if possible? e.g. ensuring that the ghc/shellcheck is marked unavailable as appropriate?

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rss-bridge: 2024-02-02 -> 2025-01-02
-Date: Fri, 10 Jan 2025 11:37:05 +0000
-Message-ID: <372627.patch.b73fcd836123@nixpkgs.nixlore.dev>
-In-Reply-To: <372627@nixpkgs.nixlore.dev>
-References: <372627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aardwolf: 0.2.8 -> 0.2.11
+Date: Fri, 10 Jan 2025 11:37:11 +0000
+Message-ID: <372619.c2582502916@nixpkgs.nixlore.dev>
+In-Reply-To: <372619@nixpkgs.nixlore.dev>
+References: <372619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372627/commits/b73fcd8361230da3d93a01ba4cae3049a92bdec1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372619#issuecomment-2582502916
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rss-bridge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rs/rss-bridge/package.nix b/pkgs/by-name/rs/rss-bridge/package.nix
-index 0db4808b502e..8593786f8bee 100644
---- a/pkgs/by-name/rs/rss-bridge/package.nix
-+++ b/pkgs/by-name/rs/rss-bridge/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rss-bridge";
--  version = "2024-02-02";
-+  version = "2025-01-02";
- 
-   src = fetchFromGitHub {
-     owner = "RSS-Bridge";
-     repo = "rss-bridge";
-     rev = version;
--    sha256 = "sha256-VycEgu7uHYwDnNE1eoVxgaWZAnC6mZLBxT8Le3PI4Rs=";
-+    sha256 = "sha256-6Ise+qptY2wLkNveT/mzL0nWrX6OhxAlOJkF2+BmSTE=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372619`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- netexec
+- netexec.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist

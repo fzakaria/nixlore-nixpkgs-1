@@ -1,49 +1,38 @@
-From: "Dreaming-Codes" <Dreaming-Codes@users.noreply.github.com>
+From: "DreamingCodes" <me@dreaming.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] btcpayserver: 1.13.7 -> 2.0.5
-Date: Fri, 10 Jan 2025 22:56:49 +0000
-Message-ID: <372775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fix nbxplorer update-common script
+Date: Fri, 10 Jan 2025 22:56:50 +0000
+Message-ID: <372775.patch.85a9042effe6@nixpkgs.nixlore.dev>
+In-Reply-To: <372775@nixpkgs.nixlore.dev>
+References: <372775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372775/commits/85a9042effe65ee3661bb37da9f59dc1ca719b38
 X-GitHub-Login: Dreaming-Codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btcpayserver changes list: https://github.com/btcpayserver/btcpayserver/compare/v1.7.4...v2.0.5
-nbxplorer changes list: https://github.com/dgarage/NBXplorer/compare/v2.5.16...v2.5.17
-
-## Things done
-- updated nbxplorer update script
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nb/nbxplorer/util/update-common.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372775
-base-commit: 61b77b92ab78c6c4eed66823ef619a1cbe0337c4
+diff --git a/pkgs/by-name/nb/nbxplorer/util/update-common.sh b/pkgs/by-name/nb/nbxplorer/util/update-common.sh
+index 1354588a7549..ac5aad6597ed 100755
+--- a/pkgs/by-name/nb/nbxplorer/util/update-common.sh
++++ b/pkgs/by-name/nb/nbxplorer/util/update-common.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_6 git gnupg nixFlakes
++#!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_8 git gnupg nixVersions.stable
+ set -euo pipefail
+ 
+ # This script uses the following env vars:
+@@ -50,6 +50,8 @@ repo=$tmpdir/repo
+ trap "rm -rf $tmpdir" EXIT
+ git clone --depth 1 --branch v${newVersion} -c advice.detachedHead=false https://github.com/$(getRepo) $repo
+ export GNUPGHOME=$tmpdir
++# Fetch GitHub's key
++gpg --keyserver keyserver.ubuntu.com --recv-keys B5690EEEBB952194
+ # Fetch Nicolas Dorier's key (64-bit key ID: 6618763EF09186FE)
+ gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys AB4CFA9895ACA0DBE27F6B346618763EF09186FE 2> /dev/null
+ # Fetch Andrew Camilleri's key (64-bit key ID: 8E5530D9D1C93097)

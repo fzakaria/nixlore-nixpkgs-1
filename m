@@ -1,31 +1,35 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "suntropez" <suntropez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php84Packages.composer: 2.8.1 -> 2.8.4
-Date: Fri, 10 Jan 2025 19:19:13 +0000
-Message-ID: <372696.c2583700237@nixpkgs.nixlore.dev>
-In-Reply-To: <372696@nixpkgs.nixlore.dev>
-References: <372696@nixpkgs.nixlore.dev>
+Subject: python39Packages.virtualenv -> time-machine-2.15 -> "Python 3.9 not supported"
+Date: Fri, 10 Jan 2025 19:23:21 +0000
+Message-ID: <372729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696#issuecomment-2583700237
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372729
+X-GitHub-Login: suntropez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the hash issue for php81Packages.psysh, php82Packages.psysh, php83Packages.psysh, php84Packages.psysh
-
+Within a Nix REPL of 24.11:
 ```
-checking for references to /build/ in /nix/store/vkvh16i2657w49a4farfp7dws27rwdc4-psysh-composer-repository-0.12.7...
-error: hash mismatch in fixed-output derivation '/nix/store/9gb0vf8y2y260f4bghxkvzxdsb8ds9gk-psysh-composer-repository-0.12.7.drv':
-         specified: sha256-i9x/4dJ798iwMciUdO6KdCkna3SrH+L1bKEpen4Ol00=
-            got:    sha256-ODUfR7PsM1YKkEIl4KEAHcY2irqlqMGlpvmEYV1M2jk=
-error: 1 dependencies of derivation '/nix/store/b6q8yp7wmyvi6ql9x9dvmw0hjm7896qd-psysh-0.12.7.drv' failed to build
+nix-repl> pkgs.python39Packages.virtualenv
 
-shrinking RPATHs of ELF executables and libraries in /nix/store/vkvh16i2657w49a4farfp7dws27rwdc4-psysh-composer-repository-0.12.7
-checking for references to /build/ in /nix/store/vkvh16i2657w49a4farfp7dws27rwdc4-psysh-composer-repository-0.12.7...
-error: hash mismatch in fixed-output derivation '/nix/store/yqg2kr66jmranwnrqcca7c0msjx3qmx8-psysh-composer-repository-0.12.7.drv':
-         specified: sha256-i9x/4dJ798iwMciUdO6KdCkna3SrH+L1bKEpen4Ol00=
-            got:    sha256-ODUfR7PsM1YKkEIl4KEAHcY2irqlqMGlpvmEYV1M2jk=
-error: 1 dependencies of derivation '/nix/store/hxlh9906z9ligs8jsi0hb7kdw81i8a2x-psysh-0.12.7.drv' failed to build
-
+error: time-machine-2.15.0 not supported for interpreter python3.9
 ```
+
+[This commit](https://github.com/NixOS/nixpkgs/commit/2188725eba1453342f8b9fb631ffa697e301cb96) has this changeset:
+```
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
+```
+
+However, upon consultation of both [the package in PyPI](https://pypi.org/project/time-machine/) and the [project home](https://github.com/adamchainz/time-machine/blob/main/CHANGELOG.rst) I'm left to believe `2.15` should be fine with `3.8`. The next version drops support for `3.8` but retains for `3.9`.
+
+I can PR the partial revert, however, something tells me there might be more to this :thinking: 
+
+cc @fabaff 
+
+[Someone else](https://discourse.nixos.org/t/once-again-stuck-when-updating-flake/56875) seems to have stumbled on this too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372729

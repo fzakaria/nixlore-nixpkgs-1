@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.python-mimeparse: 1.6.0 -> 2.0.0
-Date: Fri, 10 Jan 2025 15:09:39 +0000
-Message-ID: <372091.merged.1736521779@nixpkgs.nixlore.dev>
-In-Reply-To: <372091@nixpkgs.nixlore.dev>
-References: <372091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-skyline: init at 0.1.3
+Date: Fri, 10 Jan 2025 15:34:41 +0000
+Message-ID: <372227.r2542737099@nixpkgs.nixlore.dev>
+In-Reply-To: <372227@nixpkgs.nixlore.dev>
+References: <372227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372091
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372227#pullrequestreview-2542737099
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fde4c4ad30064b6f924fb276b94e9162ce748a24.
+Approved.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

@@ -1,23 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
-Date: Fri, 10 Jan 2025 00:08:05 +0000
-Message-ID: <363449.rc1909606217@nixpkgs.nixlore.dev>
-In-Reply-To: <363449.rc1900175832@nixpkgs.nixlore.dev>
-References: <363449@nixpkgs.nixlore.dev> <363449.rc1900175832@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 09:56:15 +0000
+Message-ID: <363449.c2582243569@nixpkgs.nixlore.dev>
+In-Reply-To: <363449@nixpkgs.nixlore.dev>
+References: <363449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1909606217
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#issuecomment-2582243569
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -91,7 +91,7 @@ let
->          && final.parsed.kernel == platform.parsed.kernel;
->        isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
->        # Derived meta-data
-> -      useLLVM = final.isFreeBSD || final.isOpenBSD;
-> +      useLLVM = final.isFreeBSD || final.isOpenBSD || final.isLLVMLibc;
-
-I figured out `pkgsLLVM.pkgsLLVMLibc` actually doesn't require the composable PR so it should eval right.
+Eval failure

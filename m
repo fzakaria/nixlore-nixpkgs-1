@@ -1,54 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "sidcha" <sidcha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mldonkey: fix the build with GCC 14
-Date: Fri, 10 Jan 2025 19:55:45 +0000
-Message-ID: <372734.patch.462b281abdfb@nixpkgs.nixlore.dev>
-In-Reply-To: <372734@nixpkgs.nixlore.dev>
-References: <372734@nixpkgs.nixlore.dev>
+Subject: Re: espup installed rust toolchains unusable: Could not start dynamically linked executable
+Date: Fri, 10 Jan 2025 19:56:02 +0000
+Message-ID: <372653.c2583876298@nixpkgs.nixlore.dev>
+In-Reply-To: <372653@nixpkgs.nixlore.dev>
+References: <372653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372734/commits/462b281abdfb1599de0d482ce22b72e39935c7db
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372653#issuecomment-2583876298
+X-GitHub-Login: sidcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #372716
----
- .../networking/p2p/mldonkey/default.nix           | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/p2p/mldonkey/default.nix b/pkgs/applications/networking/p2p/mldonkey/default.nix
-index 1f144f9577e2..797618e57333 100644
---- a/pkgs/applications/networking/p2p/mldonkey/default.nix
-+++ b/pkgs/applications/networking/p2p/mldonkey/default.nix
-@@ -5,6 +5,7 @@
-   fetchpatch,
-   ocamlPackages,
-   zlib,
-+  wget,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -40,12 +41,18 @@ stdenv.mkDerivation rec {
-   '';
- 
-   strictDeps = true;
--  nativeBuildInputs = with ocamlPackages; [
--    ocaml
--    camlp4
--  ];
-+  nativeBuildInputs =
-+    (with ocamlPackages; [
-+      ocaml
-+      camlp4
-+    ])
-+    ++ [ wget ];
-   buildInputs = (with ocamlPackages; [ num ]) ++ [ zlib ];
- 
-+  env = lib.optionalAttrs stdenv.cc.isGNU {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+  };
-+
-   meta = {
-     broken = stdenv.hostPlatform.isDarwin;
-     description = "Client for many p2p networks, with multiple frontends";
+I want to use the rust ecosytem for ESP32. But this issue can be closed.

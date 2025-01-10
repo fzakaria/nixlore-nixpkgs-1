@@ -1,38 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/7]_gnome-contacts:_47.0_=E2=86=92_47.1.1?=
-Date: Fri, 10 Jan 2025 22:39:31 +0000
-Message-ID: <372770.patch.afa9efbec484@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/7]_gnome-terminal:_3.54.1_=E2=86=92_3.54.2?=
+Date: Fri, 10 Jan 2025 22:39:32 +0000
+Message-ID: <372770.patch.c29743898b14@nixpkgs.nixlore.dev>
 In-Reply-To: <372770@nixpkgs.nixlore.dev>
 References: <372770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770/commits/afa9efbec48440f3515e1d5f0d14f891658ba755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770/commits/c29743898b14c4232382dcd20a4bc91394f860de
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-contacts/-/compare/47.0...47.1.1
-(cherry picked from commit f890fead3291fd76fa60e517cae0132449162120)
+https://gitlab.gnome.org/GNOME/gnome-terminal/-/compare/3.54.1...3.54.2
+(cherry picked from commit 1f427b5427a7d34fb61b9e9c997bd241999da3f6)
 ---
- pkgs/by-name/gn/gnome-contacts/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-terminal/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-contacts/package.nix b/pkgs/by-name/gn/gnome-contacts/package.nix
-index c3d05a378f42..5d319e2c8bc9 100644
---- a/pkgs/by-name/gn/gnome-contacts/package.nix
-+++ b/pkgs/by-name/gn/gnome-contacts/package.nix
-@@ -29,11 +29,11 @@
+diff --git a/pkgs/by-name/gn/gnome-terminal/package.nix b/pkgs/by-name/gn/gnome-terminal/package.nix
+index d5d0c055c059..4290300cbd1f 100644
+--- a/pkgs/by-name/gn/gnome-terminal/package.nix
++++ b/pkgs/by-name/gn/gnome-terminal/package.nix
+@@ -30,14 +30,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-contacts";
--  version = "47.0";
-+  version = "47.1.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-terminal";
+-  version = "3.54.1";
++  version = "3.54.2";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-contacts/${lib.versions.major version}/gnome-contacts-${version}.tar.xz";
--    hash = "sha256-JePG95coGIr6XwzV0L6F3EZ9EttqLZi1SvPfDctCkNA=";
-+    hash = "sha256-R+GuRbcEGgXV4nZJ2RLiwwAlYYisRg7cukaJnGYIpHg=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gnome-terminal";
+     rev = finalAttrs.version;
+-    hash = "sha256-1Lu/qaeMUL8QvZGIxq2iuI7lfZSB+jMjkI2Jg6qULI0=";
++    hash = "sha256-81dOdmIwa3OmuUTciTlearqic6bFMfiX1nvoIxJCt/M=";
    };
  
    nativeBuildInputs = [

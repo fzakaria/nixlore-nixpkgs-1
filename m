@@ -1,27 +1,15 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.runstats: init at 2.0.0
-Date: Fri, 10 Jan 2025 17:12:15 +0000
-Message-ID: <371277.rc1910679176@nixpkgs.nixlore.dev>
-In-Reply-To: <371277.rc1910602911@nixpkgs.nixlore.dev>
-References: <371277@nixpkgs.nixlore.dev> <371277.rc1910602911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.testBuildFailure: fix structuredAttrs support
+Date: Fri, 10 Jan 2025 17:23:26 +0000
+Message-ID: <371337.merged.1736529806@nixpkgs.nixlore.dev>
+In-Reply-To: <371337@nixpkgs.nixlore.dev>
+References: <371337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371277#discussion_r1910679176
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371337
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/runstats/default.nix b/pkgs/development/python-modules/runstats/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    repo = "python-runstats";
-> +    tag = "v${version}";
-> +    hash = "sha256-YF6S5w/ccWM08nl9inWGbaLKJ8/ivW6c7A9Ny20fldU=";
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +    cython
-
-No no, i thank you spending your time for reviewing.
+Merged into master as 38a0a52fb08dc3c991aa2420679620fc55385d7c.

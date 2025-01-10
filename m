@@ -1,39 +1,289 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyngrok: 7.2.2 -> 7.2.3
-Date: Fri, 10 Jan 2025 19:48:37 +0000
-Message-ID: <372732.patch.d769c20afb9d@nixpkgs.nixlore.dev>
-In-Reply-To: <372732@nixpkgs.nixlore.dev>
-References: <372732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.9.0 -> 0.9.1
+Date: Fri, 10 Jan 2025 19:53:20 +0000
+Message-ID: <372728.c2583863179@nixpkgs.nixlore.dev>
+In-Reply-To: <372728@nixpkgs.nixlore.dev>
+References: <372728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372732/commits/d769c20afb9d1d2a175f81aac1c0cabee9fa8980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372728#issuecomment-2583863179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyngrok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyngrok/default.nix b/pkgs/development/python-modules/pyngrok/default.nix
-index 13367e0246d9..88435a6b345c 100644
---- a/pkgs/development/python-modules/pyngrok/default.nix
-+++ b/pkgs/development/python-modules/pyngrok/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyngrok";
--  version = "7.2.2";
-+  version = "7.2.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9ynOuiYYI6sR9hYlVgRTGu78O+roN3rBon1TNTLTvBo=";
-+    hash = "sha256-zjPIo7Lubn9yftHJm12slHb/4ZBeq2uKpQapy+XXHU4=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372728`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+
+  :white_check_mark: 55 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python312Packages.ifcopenshell
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+
+  :white_check_mark: 55 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python312Packages.ifcopenshell
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- python312Packages.ifcopenshell
+
+  :x: 11 packages failed to build:
+
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+  :white_check_mark: 45 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- python312Packages.ifcopenshell
+
+  :x: 7 packages failed to build:
+
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+  :white_check_mark: 49 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist

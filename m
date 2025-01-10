@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.signageos.signageos-vscode-sops: change to mit license
-Date: Thu, 09 Jan 2025 23:06:49 +0000
-Message-ID: <369560.merged.1736464009@nixpkgs.nixlore.dev>
-In-Reply-To: <369560@nixpkgs.nixlore.dev>
-References: <369560@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: orca-slicer
+Date: Fri, 10 Jan 2025 08:02:38 +0000
+Message-ID: <369571.closed.1736496158@nixpkgs.nixlore.dev>
+In-Reply-To: <369571@nixpkgs.nixlore.dev>
+References: <369571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369571
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6af45486324ab924e094717f6b9d7b32e70a08f7.
+Closed.

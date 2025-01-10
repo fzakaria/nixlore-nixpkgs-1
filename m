@@ -1,26 +1,44 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 7.36.0 -> 7.37.0; signal-desktop(darwin): 7.36.0 -> 7.37.0
-Date: Fri, 10 Jan 2025 08:04:23 +0000
-Message-ID: <372584.c2582006164@nixpkgs.nixlore.dev>
-In-Reply-To: <372584@nixpkgs.nixlore.dev>
-References: <372584@nixpkgs.nixlore.dev>
+Subject: Ghostwriter segfault
+Date: Fri, 10 Jan 2025 08:09:12 +0000
+Message-ID: <372588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372584#issuecomment-2582006164
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372588
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
+```
+[     0.084 2312233 ghostwriter ] INFO      Backup files will be stored in "/home/pc/.local/share/ghostwriter/backups/"
+/tmp/nix-shell-2306081-0/rc : ligne 3 : 2312233 Segmentation fault      (core dumped)ghostwriter
+```
+## Steps To Reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`nix-shell -p kdePackages.ghostwriter --run ghostwriter`
 
-Command: `nixpkgs-review pr 372584`
+## Expected behavior
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- signal-desktop
+@ttuegel
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372588

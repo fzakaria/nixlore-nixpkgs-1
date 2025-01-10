@@ -1,17 +1,15 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at 0-unstable-2025-01-06
-Date: Fri, 10 Jan 2025 08:25:44 +0000
-Message-ID: <371817.c2582041729@nixpkgs.nixlore.dev>
-In-Reply-To: <371817@nixpkgs.nixlore.dev>
-References: <371817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 17.6.2 -> 17.7.1
+Date: Fri, 10 Jan 2025 09:14:11 +0000
+Message-ID: <371838.merged.1736500451@nixpkgs.nixlore.dev>
+In-Reply-To: <371838@nixpkgs.nixlore.dev>
+References: <371838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371817#issuecomment-2582041729
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371838
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I built them, but how do I test vst2's?
-
-I'm going to actually convert this to a draft while I bisect an issue, sorry for not doing proper QC, I promise to do them next time 😔.
+Merged into master as f754811cddbc6b500150abab4087423bcbe9328e.

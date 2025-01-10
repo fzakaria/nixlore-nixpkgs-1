@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] vim: 9.1.0905 -> 9.1.0990
-Date: Fri, 10 Jan 2025 23:23:17 +0000
-Message-ID: <372782.patch.ae6e24d9729f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] haskell.packages.ghc9121.jailbreak-cabal: 1.4 -> 1.4.1
+Date: Fri, 10 Jan 2025 23:23:18 +0000
+Message-ID: <372782.patch.9ba91047d161@nixpkgs.nixlore.dev>
 In-Reply-To: <372782@nixpkgs.nixlore.dev>
 References: <372782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782/commits/ae6e24d9729f393246f7f36fb99092b611987098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782/commits/9ba91047d1612e90f839aa5f4450fdf3f3d987ae
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows us to build packages that set `jailbreak = true` with GHC
+9.12. For other versions, this update doesn't change anything, so we can
+avoid the rebuild (making this change potentially cherry-pickable onto
+e.g. master or staging-next). The update will otherwise happen with a
+normal bump of the hackage tarball, rendering this override obsolete.
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-ghc-9.12.x.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 7d33dfe0a01b..d6a8185048bb 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0905";
-+  version = "9.1.0990";
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+index 8fea913cb2c9..582f46aa2425 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+@@ -58,6 +58,15 @@ self: super: {
+   xhtml = null;
  
-   outputs = [
-     "out"
-@@ -11,7 +11,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-sFsTONGeSocn1M8NZo5LjIhagmq/nR1zrGRN7p86Q4o=";
-+    hash = "sha256-KKjJCuGczwYP+NVx5f6YQRsKR0zW44ciNNvmjQ03ytM=";
-   };
- 
-   enableParallelBuilding = true;
+   # Version upgrades
++  jailbreak-cabal = overrideCabal {
++    # Manually update jailbreak-cabal to 1.4.1 (which supports Cabal >= 3.14)
++    # since Hackage bump containing it is tied up in the update to Stackage LTS 23.
++    version = "1.4.1";
++    sha256 = "0q6l608m965s6932xabm7v2kav5cxrihb5qcbrwz0c4xiwrz4l5x";
++
++    revision = null;
++    editedCabalFile = null;
++  } super.jailbreak-cabal;
+   htree = doDistribute self.htree_0_2_0_0;
+   primitive = doDistribute self.primitive_0_9_0_0;
+   splitmix = doDistribute self.splitmix_0_1_1;

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-ost: 1.1.6 -> 1.1.7
-Date: Fri, 10 Jan 2025 00:50:49 +0000
-Message-ID: <369882.c2581521996@nixpkgs.nixlore.dev>
-In-Reply-To: <369882@nixpkgs.nixlore.dev>
-References: <369882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygithub3: refactor
+Date: Fri, 10 Jan 2025 00:53:36 +0000
+Message-ID: <369730.merged.1736470416@nixpkgs.nixlore.dev>
+In-Reply-To: <369730@nixpkgs.nixlore.dev>
+References: <369730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369882#issuecomment-2581521996
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369730
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5066
+Merged into master as b920cb85005eccaf6f29081c014576bf5f67a3a1.

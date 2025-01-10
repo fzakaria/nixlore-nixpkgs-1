@@ -1,36 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "x-di" <x-di@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mldonkey: 3.1.7-2 -> 3.2.1
-Date: Fri, 10 Jan 2025 22:01:01 +0000
-Message-ID: <372745.rc1911512329@nixpkgs.nixlore.dev>
-In-Reply-To: <372745.patch.c86350d9916d@nixpkgs.nixlore.dev>
-References: <372745@nixpkgs.nixlore.dev> <372745.patch.c86350d9916d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cryfs_0.11.4_=E2=86=92_1.0.1?=
+Date: Fri, 10 Jan 2025 22:01:21 +0000
+Message-ID: <372761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372745#discussion_r1911512329
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372761
+X-GitHub-Login: x-di
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/mldonkey/default.nix b/pkgs/applications/networking/p2p/mldonkey/default.nix
-> @@ -2,52 +2,61 @@
-> [...]
->    pname = "mldonkey";
-> -  version = "3.1.7-2";
-> +  version = "3.2.1";
->  
->    src = fetchurl {
->      url = "https://ygrek.org/p/release/mldonkey/mldonkey-${version}.tar.bz2";
-> -    sha256 = "b926e7aa3de4b4525af73c88f1724d576b4add56ef070f025941dd51cb24a794";
-> +    hash = "sha256-nAvjl6shkyVvUve6+vIQvynJO7R1i7GBj0YzdjuZa8c=";
+## Package Information
 
-```nix
-  src = fetchFromGitHub {
-    owner = "ygrek";
-    repo = "mldonkey";
-    tag = "release-${lib.replaceStrings ["."] ["-"] version}";
-    hash = "sha256-Dbb7163CdqHY7/FJY2yWBFRudT+hTFT6fO4sFgt6C/A=";
-  };
-```
+- Package name:cryfs
+- Latest released version:1.0.1
+- Current version on the unstable channel:0.11.4
+- Current version on the stable/release channel:0.11.4
 
-It could be built from the sources directly since we are forced to generate the Makefile anyway.
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+@peterhoeg
+@c0bw3b
+@SigmaSquadron
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372761

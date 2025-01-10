@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp: 11.21.0 -> 11.22.0
-Date: Fri, 10 Jan 2025 07:18:45 +0000
-Message-ID: <372485.c2581945329@nixpkgs.nixlore.dev>
-In-Reply-To: <372485@nixpkgs.nixlore.dev>
-References: <372485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefoxpwa: 2.13.1 -> 2.13.2
+Date: Fri, 10 Jan 2025 07:22:48 +0000
+Message-ID: <372499.r2541707736@nixpkgs.nixlore.dev>
+In-Reply-To: <372499@nixpkgs.nixlore.dev>
+References: <372499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372485#issuecomment-2581945329
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372499#pullrequestreview-2541707736
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #372573
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

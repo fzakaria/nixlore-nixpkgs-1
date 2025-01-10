@@ -1,15 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet: default to source-built sdk/runtimes
-Date: Wed, 08 Jan 2025 19:39:12 +0000
-Message-ID: <363008.c2578486098@nixpkgs.nixlore.dev>
-In-Reply-To: <363008@nixpkgs.nixlore.dev>
-References: <363008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rstudio: build as electron app, add darwin support
+Date: Fri, 10 Jan 2025 20:56:50 +0000
+Message-ID: <362637.c2584150455@nixpkgs.nixlore.dev>
+In-Reply-To: <362637@nixpkgs.nixlore.dev>
+References: <362637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363008#issuecomment-2578486098
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362637#issuecomment-2584150455
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm converting this back to draft because the x86_64-darwin SDK builds are still timing out, and I don't want to break more things on that platform.  I've been able to build them locally in the past, but they're either deadlocking intermittently, or in some system-dependent way.  I haven't been able to test any of this on a native x86_64-darwin machine.
+> Electron is not cached ATM, so we need to wait for a bit to test it.
+
+Just as a fyi:
+
+You can usually base your PR on `nixos-unstable-small` or even `nixos-unstable`, target `master` and not run into merge-conflicts.
+
+In this case, for electron to be cached, you would use `nixos-unstable`.
+
+You can also rebase onto `nixos-unstable` locally, keep the remote as is, iterate and do your tests or whatever, and then rollback locally to the original base again.

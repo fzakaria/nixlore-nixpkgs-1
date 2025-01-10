@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.scikits-odes: 2.7.0 -> 3.1.0
-Date: Fri, 10 Jan 2025 09:26:20 +0000
-Message-ID: <369846.merged.1736501180@nixpkgs.nixlore.dev>
-In-Reply-To: <369846@nixpkgs.nixlore.dev>
-References: <369846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.matrix-client: refactor; python312Packages.matrix-api-async: remove
+Date: Fri, 10 Jan 2025 09:26:51 +0000
+Message-ID: <369839.merged.1736501211@nixpkgs.nixlore.dev>
+In-Reply-To: <369839@nixpkgs.nixlore.dev>
+References: <369839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369839
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf1a8b8133cc2f6d82eed2182e09f39b4230ff57.
+Merged into master as 13686cca42be6b33a20d35499ae895e6eb235384.

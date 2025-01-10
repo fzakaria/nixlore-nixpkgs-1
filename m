@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openscap: 1.4.0 -> 1.4.1
-Date: Fri, 10 Jan 2025 07:42:37 +0000
-Message-ID: <372144.merged.1736494957@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 07:42:38 +0000
+Message-ID: <372144.c2581976166@nixpkgs.nixlore.dev>
 In-Reply-To: <372144@nixpkgs.nixlore.dev>
 References: <372144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372144#issuecomment-2581976166
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 020356f56d60edde304fe67b7842210cf6ffde82.
+Merge completed (#306934)

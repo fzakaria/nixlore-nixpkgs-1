@@ -1,43 +1,44 @@
 From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] satysfiPackages.test: init at 0.0.1
-Date: Fri, 10 Jan 2025 04:27:34 +0000
-Message-ID: <372555.patch.9ae00eba4b3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] satysfiPackages.base: init at 1.6.0
+Date: Fri, 10 Jan 2025 04:27:35 +0000
+Message-ID: <372555.patch.df2b316e8b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <372555@nixpkgs.nixlore.dev>
 References: <372555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372555/commits/9ae00eba4b3cd571ae77ee0cfdfddf4585a91435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372555/commits/df2b316e8b0a02100400fbfde8eda1a9a1d20729
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../satysfi-packages/test/default.nix         | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/development/satysfi-packages/test/default.nix
+ .../satysfi-packages/base/default.nix         | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/development/satysfi-packages/base/default.nix
 
-diff --git a/pkgs/development/satysfi-packages/test/default.nix b/pkgs/development/satysfi-packages/test/default.nix
+diff --git a/pkgs/development/satysfi-packages/base/default.nix b/pkgs/development/satysfi-packages/base/default.nix
 new file mode 100644
-index 000000000000..83754ab6db49
+index 000000000000..51fbbd755265
 --- /dev/null
-+++ b/pkgs/development/satysfi-packages/test/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/satysfi-packages/base/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  satyrographosInstallHook,
++  satysfiPackages,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  name = "satysfi-test";
-+  version = "0.0.1";
++  name = "satysfi-base";
++  version = "1.6.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "zeptometer";
-+    repo = "satysfi-test";
++    owner = "nyuichi";
++    repo = "satysfi-base";
 +    tag = finalAttrs.version;
-+    hash = "sha256-pA2lwAnmGyfa1Q2k906S3WXMOSxMCaU1G1Bq+LMDyUg=";
++    hash = "sha256-bgWgGmuSHj/rlmNOtMX6o8E7RShvwnkK4hbqjChWF1U=";
 +  };
 +
 +  dontBuild = true;
@@ -45,8 +46,13 @@ index 000000000000..83754ab6db49
 +
 +  nativeBuildInputs = [ satyrographosInstallHook ];
 +
++  dependencies = with satysfiPackages; [
++    fonts-dejavu
++    test
++  ];
++
 +  meta = {
-+    description = "Write tests for SATySFi code";
++    description = "Complementary collection of useful functions and modules for SATySFi";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ momeemt ];

@@ -1,17 +1,15 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "mahtaran" <mahtaran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-ollama: init at 0.8.1
-Date: Wed, 08 Jan 2025 15:47:32 +0000
-Message-ID: <344746.c2578005699@nixpkgs.nixlore.dev>
-In-Reply-To: <344746@nixpkgs.nixlore.dev>
-References: <344746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-material-insiders: init at 9.5.40-insiders-4.53.14
+Date: Fri, 10 Jan 2025 22:27:59 +0000
+Message-ID: <344616.c2584548298@nixpkgs.nixlore.dev>
+In-Reply-To: <344616@nixpkgs.nixlore.dev>
+References: <344616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344746#issuecomment-2578005699
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344616#issuecomment-2584548298
+X-GitHub-Login: mahtaran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Am I missing something or this should have been packaged as a regular python package and not an application ? I guess that it is the same as `llm-gguf` in this regard.
-
-I guess this makes sense, I wasn't aware of this distinction. I'll apply it to #359379 then too.
+@misuzu apologies for taking a little while, but I have just rebased & updated this PR to the latest version of the package!

@@ -1,60 +1,47 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcl: 2.6.14 -> 2.7.0pre34
-Date: Fri, 10 Jan 2025 02:17:36 +0000
-Message-ID: <372536.patch.8cf2aaa3e18d@nixpkgs.nixlore.dev>
-In-Reply-To: <372536@nixpkgs.nixlore.dev>
-References: <372536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsixel: 1.10.3 -> 1.10.5
+Date: Fri, 10 Jan 2025 02:24:28 +0000
+Message-ID: <372537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372536/commits/8cf2aaa3e18d9580338b6d9736ed37b69228b403
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372537
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcl/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+This contains the [upstreamed](https://github.com/libsixel/libsixel/commit/c8c7f1b1cab7bd556f54787a5e409d2ddf86ea9f) fix for CVE-2021-45340, so we don't need the local patch anymore.
 
-diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
-index 600056072631..d5e586e1e803 100644
---- a/pkgs/development/compilers/gcl/default.nix
-+++ b/pkgs/development/compilers/gcl/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchgit,
-   mpfr,
-   m4,
-   binutils,
-@@ -26,11 +26,13 @@ assert stdenv.cc.libc != null;
- 
- stdenv.mkDerivation rec {
-   pname = "gcl";
--  version = "2.6.14";
-+  version = "2.7.0pre34";
- 
--  src = fetchurl {
--    url = "mirror://gnu/gcl/gcl-${version}.tar.gz";
--    hash = "sha256-CfNBfFEqoXM6Y4gJ06Y6wpDuuUSL6CeV9bZoG9MHNFo=";
-+  src = fetchgit {
-+    # url = "mirror://gnu/gcl/gcl-${version}.tar.gz";
-+    url = "git://git.savannah.gnu.org/gcl.git/";
-+    rev = "Version_" + (lib.replaceStrings [ "." ] [ "_" ] version);
-+    hash = "sha256-9ftolkgr458yycV0BzCuUQkuDkFMcSdr2LdMgb5NXdc=";
-   };
- 
-   buildInputs = [
-@@ -51,6 +53,10 @@ stdenv.mkDerivation rec {
-     texinfo
-   ];
- 
-+  strictDeps = true;
-+
-+  sourceRoot = "gcl/gcl";
-+
-   configureFlags = [
-     "--enable-ansi"
-   ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372537
+base-commit: 33bbc2e957dbe575605d0d09daebe2fbfcd2b3b1

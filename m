@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch most users from abandoned `libelf` to `elfutils`
-Date: Sun, 05 Jan 2025 23:06:56 +0000
-Message-ID: <271473.c2571782044@nixpkgs.nixlore.dev>
-In-Reply-To: <271473@nixpkgs.nixlore.dev>
-References: <271473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criticality_score: init at version v2.0.2
+Date: Fri, 10 Jan 2025 01:03:17 +0000
+Message-ID: <271236.closed.1736470997@nixpkgs.nixlore.dev>
+In-Reply-To: <271236@nixpkgs.nixlore.dev>
+References: <271236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271473#issuecomment-2571782044
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271236
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this something that needs to be supported in upstream elfutils? Or is this a nixpkgs specific issue?
-
-Yes, it's something that would need upstream support. See for instance https://github.com/avrdudes/avrdude/issues/1653 for Homebrew maintainers struggling with the same thing.
+Closed without merging.

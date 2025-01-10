@@ -1,17 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "teekuningas" <teekuningas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use dbus broker per default
-Date: Sat, 28 Dec 2024 16:21:04 +0000
-Message-ID: <299476.c2564372728@nixpkgs.nixlore.dev>
-In-Reply-To: <299476@nixpkgs.nixlore.dev>
-References: <299476@nixpkgs.nixlore.dev>
+Subject: Re: Battery drains quickly in s2idle sleep mode
+Date: Fri, 10 Jan 2025 08:27:26 +0000
+Message-ID: <299464.c2582044547@nixpkgs.nixlore.dev>
+In-Reply-To: <299464@nixpkgs.nixlore.dev>
+References: <299464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299476#issuecomment-2564372728
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299464#issuecomment-2582044547
+X-GitHub-Login: teekuningas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If other distros have reasons for switching other than "new shiny thing", I'd like to hear those and see whether they apply to us.
+You could try switching from RAID mode to AHCI mode in the BIOS. For some Dell laptops, like my Precision 5490, this change seems to prevent battery drain while in sleep mode. It helped me reduce the discharge rate from 3W to 0.5W in s2idle, so there was no need to force the deep mode.
 
-The [Fedora Proposal](https://fedoraproject.org/wiki/Changes/DbusBrokerAsTheDefaultDbusImplementation) is the best resource for this. Also, as this proposal is quite old, there might be other improvements.
+For reference, see: https://bugzilla.kernel.org/show_bug.cgi?id=211879.

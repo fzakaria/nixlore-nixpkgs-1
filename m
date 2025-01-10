@@ -1,13 +1,13 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hentai-at-home: 1.6.3 -> 1.6.4
-Date: Fri, 10 Jan 2025 05:41:19 +0000
-Message-ID: <364988.rc1909856234@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 07:47:05 +0000
+Message-ID: <364988.rc1909951417@nixpkgs.nixlore.dev>
 In-Reply-To: <364988.rc1905678156@nixpkgs.nixlore.dev>
 References: <364988@nixpkgs.nixlore.dev> <364988.rc1905678156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364988#discussion_r1909856234
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364988#discussion_r1909951417
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    makeWrapper ${jre_headless}/bin/java $out/bin/HentaiAtHome \
 > +    makeWrapper ${jdk_headless}/bin/java $out/bin/HentaiAtHome \
 
-I see, thanks for clarifying. I was just asking if nixpkgs jdk maintainers plan to change `java` path to something other than `${jdk}/bin/java` because if that's not the plan, I see no point in using `getExe`.
+This is not a practice related to this special case. It is generally more robust to use `getExe` rather than hardcoding the path with `/bin`.
+I agree that in this case, it will most likely never be important, so if you wish to keep it this way, that would be fine by me too.

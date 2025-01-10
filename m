@@ -1,20 +1,29 @@
 From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Fri, 10 Jan 2025 01:54:14 +0000
-Message-ID: <331011.r2541396805@nixpkgs.nixlore.dev>
-In-Reply-To: <331011@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 01:57:21 +0000
+Message-ID: <331011.rc1909672656@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#pullrequestreview-2541396805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1909672656
 X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+> @@ -1,93 +1,172 @@
+> [...]
+> +    # OSVersionDetectionFail when the sandbox is enabled.
+> +    __impureHostDeps = lib.optionals stdenv.hostPlatform.isDarwin [
+> +      "/System/Library/CoreServices/.SystemVersionPlatform.plist"
+> +      "/System/Library/CoreServices/SystemVersion.plist"
+> +    ];
+> +
+> +    preBuild = ''
+> +      export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-cache";
 
-Looking at wrapBintoolsWith and wrapCCWith's source code, it seems that ld should go in bintools instead of cc, and clang/clang++ must not be prefixed with targetPrefix to be wrapped correctly:
-https://github.com/NixOS/nixpkgs/blob/33bbc2e957dbe575605d0d09daebe2fbfcd2b3b1/pkgs/build-support/bintools-wrapper/default.nix#L233
-https://github.com/NixOS/nixpkgs/blob/33bbc2e957dbe575605d0d09daebe2fbfcd2b3b1/pkgs/build-support/cc-wrapper/default.nix#L393
-https://github.com/NixOS/nixpkgs/blob/33bbc2e957dbe575605d0d09daebe2fbfcd2b3b1/pkgs/build-support/cc-wrapper/default.nix#L407
+```suggestion
+      export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-cache"
+```

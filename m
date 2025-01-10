@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pygmt: 0.13.0 -> 0.14.0
-Date: Fri, 10 Jan 2025 17:20:18 +0000
-Message-ID: <372710.patch.bab178e0a387@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pygmt: modernize
+Date: Fri, 10 Jan 2025 17:20:19 +0000
+Message-ID: <372710.patch.4dd3edece448@nixpkgs.nixlore.dev>
 In-Reply-To: <372710@nixpkgs.nixlore.dev>
 References: <372710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372710/commits/bab178e0a38763f44187d3e6ea91c906a624377b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372710/commits/4dd3edece448c13d438aad6d8e952d64c8f5f660
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygmt/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pygmt/default.nix b/pkgs/development/python-modules/pygmt/default.nix
-index c48234d706ca..a584aeabd5b2 100644
+index a584aeabd5b2..3152281b0656 100644
 --- a/pkgs/development/python-modules/pygmt/default.nix
 +++ b/pkgs/development/python-modules/pygmt/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygmt";
--  version = "0.13.0";
-+  version = "0.14.0";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   version = "0.14.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "GenericMappingTools";
-     repo = "pygmt";
-     tag = "v${version}";
--    hash = "sha256-DO9KUlmt5EV+ioOSQ/BOcx4pP409f94dzmFwqK2MwMY=";
-+    hash = "sha256-8dzZuv9feiRyh3l8wV6+gYvc6N+yQnabgSbvw4ig+GY=";
-   };
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
  
-   postPatch = ''
+   src = fetchFromGitHub {
+     owner = "GenericMappingTools";
+@@ -35,9 +35,9 @@ buildPythonPackage rec {
+       --replace-fail "env.get(\"GMT_LIBRARY_PATH\")" "env.get(\"GMT_LIBRARY_PATH\", \"${gmt}/lib\")"
+   '';
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     numpy
+     netcdf4
+     pandas
+@@ -61,11 +61,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pygmt" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python interface for the Generic Mapping Tools";
+     homepage = "https://github.com/GenericMappingTools/pygmt";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+     changelog = "https://github.com/GenericMappingTools/pygmt/releases/tag/v${version}";
+-    maintainers = with maintainers; teams.geospatial.members;
++    maintainers = lib.teams.geospatial.members;
+   };
+ }

@@ -1,79 +1,36 @@
-From: "Oughie" <montgalletsabinpantin@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clock-rs: init at 0.1.213
+Subject: [PATCH 1/1] lighttpd: 1.4.76 -> 1.4.77
 Date: Fri, 10 Jan 2025 12:50:55 +0000
-Message-ID: <372638.patch.149b92adb577@nixpkgs.nixlore.dev>
-In-Reply-To: <372638@nixpkgs.nixlore.dev>
-References: <372638@nixpkgs.nixlore.dev>
+Message-ID: <372639.patch.9d670b9d81e2@nixpkgs.nixlore.dev>
+In-Reply-To: <372639@nixpkgs.nixlore.dev>
+References: <372639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372638/commits/149b92adb577f4ea1bce205ae5f5c932b4ef5318
-X-GitHub-Login: Oughie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372639/commits/9d670b9d81e22bfa99caae789c2584d37b4e8cf1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix      |  6 +++++
- pkgs/by-name/cl/clock-rs/package.nix | 36 ++++++++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/cl/clock-rs/package.nix
+ pkgs/by-name/li/lighttpd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a3cc89d57ed7..e69513aad045 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17147,6 +17147,12 @@
-     githubId = 108072;
-     name = "Slawomir Gonet";
+diff --git a/pkgs/by-name/li/lighttpd/package.nix b/pkgs/by-name/li/lighttpd/package.nix
+index 3d7bea50a1af..798a330dda69 100644
+--- a/pkgs/by-name/li/lighttpd/package.nix
++++ b/pkgs/by-name/li/lighttpd/package.nix
+@@ -34,11 +34,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lighttpd";
+-  version = "1.4.76";
++  version = "1.4.77";
+ 
+   src = fetchurl {
+     url = "https://download.lighttpd.net/lighttpd/releases-${lib.versions.majorMinor version}.x/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-jL9CluNzz9DO3+nZeHYLWwXFj9xASLTivK8KYayPUBE=";
++    sha256 = "sha256-rK+r2/oiZ9i2RS0D2F/dKmZSXz8Fo2p5tmRcAX8VYs4=";
    };
-+  oughie = {
-+    name = "Oughie";
-+    email = "oughery@gmail.com";
-+    github = "Oughie";
-+    githubId = 123173954;
-+  };
-   ovlach = {
-     email = "ondrej@vlach.xyz";
-     name = "Ondrej Vlach";
-diff --git a/pkgs/by-name/cl/clock-rs/package.nix b/pkgs/by-name/cl/clock-rs/package.nix
-new file mode 100644
-index 000000000000..eda88c996aa4
---- /dev/null
-+++ b/pkgs/by-name/cl/clock-rs/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "clock-rs";
-+  version = "0.1.213";
-+
-+  src = fetchFromGitHub {
-+    owner = "Oughie";
-+    repo = "clock-rs";
-+    rev = "v${version}";
-+    sha256 = "06spnadlgy7902bqhhi6019ay5y55qfrarsfidp938icali9q5pi";
-+  };
-+
-+  cargoHash = "sha256-ir/IwhREheMSdElLYqp3/zHE54BMAK5/7f5/wyTd1yc=";
-+
-+  meta = with lib; {
-+    description = "A modern, digital clock that effortlessly runs in your terminal.";
-+    longDescription = ''
-+      clock-rs is a terminal-based clock written in Rust, designed to be a new alternative to tty-clock.
-+      It supports all major platforms and offers several improvements, which include:
-+
-+      The use of a single configuration file to manage its settings, with the ability to overwrite them through the command line,
-+      Many additional features such as a timer and a stopwatch,
-+      And greater flexibility as well as better user experience!
-+    '';
-+    homepage = "https://github.com/Oughie/clock-rs";
-+    license = licenses.asl20;
-+    mainProgram = "clock-rs";
-+    maintainers = [ maintainers.Oughie ];
-+    platforms = platforms.all;
-+  };
-+}
+ 
+   separateDebugInfo = true;

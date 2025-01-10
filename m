@@ -1,15 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: test
-Date: Fri, 10 Jan 2025 11:27:18 +0000
-Message-ID: <372626.c2582485643@nixpkgs.nixlore.dev>
-In-Reply-To: <372626@nixpkgs.nixlore.dev>
-References: <372626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cura-appimage: init at 5.9.0
+Date: Fri, 10 Jan 2025 11:31:00 +0000
+Message-ID: <372614.rc1910246123@nixpkgs.nixlore.dev>
+In-Reply-To: <372614.rc1910152994@nixpkgs.nixlore.dev>
+References: <372614@nixpkgs.nixlore.dev> <372614.rc1910152994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372626#issuecomment-2582485643
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372614#discussion_r1910246123
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What?
+> diff --git a/pkgs/by-name/cu/cura-appimage/package.nix b/pkgs/by-name/cu/cura-appimage/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +        a="$(realpath "$a")"
+> +      fi
+> +      args+=("$a")
+> +    done
+> +    QT_QPA_PLATFORM=xcb exec "${curaAppimageToolsWrapped}/bin/${appimageBinName}" "''${args[@]}"
+> +  '';
+> +in
+> +stdenv.mkDerivation rec {
+
+It's failing the build

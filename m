@@ -1,15 +1,46 @@
-From: "djds" <djds@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.2.2 -> 3.2.3
-Date: Fri, 10 Jan 2025 06:11:12 +0000
-Message-ID: <365735.closed.1736489472@nixpkgs.nixlore.dev>
-In-Reply-To: <365735@nixpkgs.nixlore.dev>
-References: <365735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linuxManualConfig: forbid config errors on aarch64
+Date: Fri, 10 Jan 2025 18:46:27 +0000
+Message-ID: <366004.c2583565978@nixpkgs.nixlore.dev>
+In-Reply-To: <366004@nixpkgs.nixlore.dev>
+References: <366004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365735
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366004#issuecomment-2583565978
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This broke eval on riscv64-linux (staging-next):
+```
+% nix-build . -A pkgs.linux --system riscv64-linux --dry-run
+error:
+       … in the condition of the assert statement
+         at /home/misuzu/nixpkgs/lib/customisation.nix:417:9:
+          416|       drvPath =
+          417|         assert condition;
+             |         ^
+          418|         drv.drvPath;
+
+       … while evaluating a branch condition
+         at /home/misuzu/nixpkgs/pkgs/stdenv/generic/check-meta.nix:504:6:
+          503|       inherit (validity) valid;
+          504|   in if validity ? handled then validity else validity // {
+             |      ^
+          505|       # Throw an error if trying to evaluate a non-valid derivation
+
+       … while evaluating the option `settings':
+
+       … while evaluating definitions from `pkgs/os-specific/linux/kernel/common-config.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: undefined variable 'isLoongarch64'
+       at /home/misuzu/nixpkgs/pkgs/os-specific/linux/kernel/common-config.nix:512:51:
+          511|           || (lib.versionAtLeast version "6.2" && isAarch64 && !stdenv.cc.isClang)
+          512|           || (lib.versionAtLeast version "6.5" && isLoongarch64 && !stdenv.cc.isClang)
+             |                                                   ^
+          513|           || (lib.versionAtLeast version "6.10" && isRiscV64 && !stdenv.cc.isClang)
+```
+Reverting c4a1f9e4bbdf2a87e7985b22999ab07b189b2a69 fixes the issue

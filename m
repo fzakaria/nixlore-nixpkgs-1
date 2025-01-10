@@ -1,33 +1,24 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcegit: init at 2025.1
-Date: Fri, 10 Jan 2025 00:12:50 +0000
-Message-ID: <303865.rc1909608676@nixpkgs.nixlore.dev>
-In-Reply-To: <303865.rc1909435911@nixpkgs.nixlore.dev>
-References: <303865@nixpkgs.nixlore.dev> <303865.rc1909435911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
+Date: Fri, 10 Jan 2025 00:36:04 +0000
+Message-ID: <303849.c2581508908@nixpkgs.nixlore.dev>
+In-Reply-To: <303849@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#discussion_r1909608676
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2581508908
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sourcegit/package.nix b/pkgs/by-name/so/sourcegit/package.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +        --replace-fail "SOURCE_GIT_VERSION" "${finalAttrs.version}"
-> +
-> +      mkdir -p $out/Applications/SourceGit.app/Contents/MacOS
-> +      ln -s $out/bin/SourceGit $out/Applications/SourceGit.app/Contents/MacOS/SourceGit
-> +    '';
-> +
-> +  meta = {
-> +    changelog = "https://github.com/sourcegit-scm/sourcegit/releases/tag/${finalAttrs.src.tag}";
+pkgsMusl seems broken on NixOS:
 
-Yeah, working fixed-point packages is a bit annoying, especially when dealing with FOD hashes not being invalidated (because of the default `name = "source"`).
+```nix
+$ nix repl github:wolfgangwalther/nixpkgs/compose-pkgs-sets
+> system = lib.nixosSystem { system = "x86_64-linux"; modules = []; }
+> system.pkgs.pkgsMusl.stdenv.hostPlatform.libc
+"glibc"
+```
 
-I don't know how much fixed-point packages worsen the eval performance, but I like them otherwise.
-
-The main issue is that we are in a state inbetween totally fixed-point package definitions and (mostly) static package definitions. And new packages are being written in both styles every day.
-
-It doesn't help that most wrappers for mkDerivation ATM don't support passing in a fixed-point attrset.
+nixpkgs master prints "musl" as expected.

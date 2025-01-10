@@ -1,51 +1,23 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fastfetch:_2.33.0_=E2=86=92_2.34.0?=
-Date: Fri, 10 Jan 2025 00:13:05 +0000
-Message-ID: <372438.c2581486113@nixpkgs.nixlore.dev>
-In-Reply-To: <372438@nixpkgs.nixlore.dev>
-References: <372438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cspell-nvim: init at 2024-11-21
+Date: Fri, 10 Jan 2025 00:13:19 +0000
+Message-ID: <372514.c2581486353@nixpkgs.nixlore.dev>
+In-Reply-To: <372514@nixpkgs.nixlore.dev>
+References: <372514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372438#issuecomment-2581486113
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372514#issuecomment-2581486353
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372438`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fastfetch
-- fastfetch.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fastfetch
-- fastfetch.man
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- fastfetch
-- fastfetch.man
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- fastfetch
-- fastfetch.man
+Fails with 
+```
+E5108: Error executing lua ...-2024-11-21/lua/cspell/code_actions/make_add_to_json.lua:1: module 'plenary.path' not found:
+```
+and
+```
+E5108: Error executing lua ...cspell.nvim-2024-11-21/lua/cspell/diagnostics/parser.lua:1: module 'null-ls.helpers' not found:
+```
+although I added both `plenary-nvim` and `none-ls-nvim` to `dependencies`.

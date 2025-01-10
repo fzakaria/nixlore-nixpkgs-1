@@ -1,26 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upcloud-cli: init at 3.14.0
-Date: Thu, 09 Jan 2025 23:51:05 +0000
-Message-ID: <368124.c2581464918@nixpkgs.nixlore.dev>
-In-Reply-To: <368124@nixpkgs.nixlore.dev>
-References: <368124@nixpkgs.nixlore.dev>
+Subject: Re: Stirling-PDF OCR not working
+Date: Fri, 10 Jan 2025 03:32:25 +0000
+Message-ID: <368222.c2581672761@nixpkgs.nixlore.dev>
+In-Reply-To: <368222@nixpkgs.nixlore.dev>
+References: <368222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#issuecomment-2581464918
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368222#issuecomment-2581672761
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@David-Kopczynski Sorry for the late reply. May I ask which version of stirling-pdf you are using?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 368124`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- upcloud-cli
+When I deploy the service, the page showed `Error: 403 Forbidden This endpoint is disabled for path: /ocr-pdf`.

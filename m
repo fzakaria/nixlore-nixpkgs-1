@@ -1,15 +1,15 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] liburcu: 0.14.1 -> 0.15.0 (#366968)
-Date: Fri, 10 Jan 2025 23:22:48 +0000
-Message-ID: <372782.patch.c313aa19143c@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] libwebp: 1.4.0 -> 1.5.0 (#366783)
+Date: Fri, 10 Jan 2025 23:22:49 +0000
+Message-ID: <372782.patch.f22333bcea2a@nixpkgs.nixlore.dev>
 In-Reply-To: <372782@nixpkgs.nixlore.dev>
 References: <372782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782/commits/c313aa19143c698aa4ea422a23c7ddb796055e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782/commits/f22333bcea2ab504d074f5c54d41a251dc37d480
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c313aa19143c698aa4ea422a23c7ddb796055e95 is a merge and has no patch of its own.]
+[nixlore: commit f22333bcea2ab504d074f5c54d41a251dc37d480 is a merge and has no patch of its own.]

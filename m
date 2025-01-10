@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.53 -> 0.1.54
-Date: Fri, 10 Jan 2025 17:22:05 +0000
-Message-ID: <372646.merged.1736529725@nixpkgs.nixlore.dev>
-In-Reply-To: <372646@nixpkgs.nixlore.dev>
-References: <372646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twilio-cli: 5.22.7 -> 5.22.8
+Date: Fri, 10 Jan 2025 17:22:36 +0000
+Message-ID: <372644.r2543023533@nixpkgs.nixlore.dev>
+In-Reply-To: <372644@nixpkgs.nixlore.dev>
+References: <372644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372644#pullrequestreview-2543023533
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dec96033d929fe72bb204963aa876ead3f8bf039.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

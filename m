@@ -1,41 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/7]_aisleriot:_3.22.33_=E2=86=92_3.22.34?=
-Date: Fri, 10 Jan 2025 22:39:29 +0000
-Message-ID: <372770.patch.3af32653fc9d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/7]_gnome-calculator:_47.0_=E2=86=92_47.1?=
+Date: Fri, 10 Jan 2025 22:39:30 +0000
+Message-ID: <372770.patch.63a2687a0cea@nixpkgs.nixlore.dev>
 In-Reply-To: <372770@nixpkgs.nixlore.dev>
 References: <372770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770/commits/3af32653fc9d11c28a25973655c52b6ef7e3f0f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770/commits/63a2687a0cea08363253d31c515af5ec47d43f40
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/aisleriot/-/compare/3.22.33...3.22.34
-(cherry picked from commit c2f447fe520065f940e89433345e9c559c046ccf)
+https://gitlab.gnome.org/GNOME/gnome-calculator/-/compare/47.0...47.1
+(cherry picked from commit bd5b5231e1366c3b56e02e216af96a88bfddba5e)
 ---
- pkgs/by-name/ai/aisleriot/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-calculator/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ai/aisleriot/package.nix b/pkgs/by-name/ai/aisleriot/package.nix
-index 7b94a2f7f060..edc4e0c7d69f 100644
---- a/pkgs/by-name/ai/aisleriot/package.nix
-+++ b/pkgs/by-name/ai/aisleriot/package.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/by-name/gn/gnome-calculator/package.nix b/pkgs/by-name/gn/gnome-calculator/package.nix
+index 157ea3b2b3bf..e9f6d8c126c1 100644
+--- a/pkgs/by-name/gn/gnome-calculator/package.nix
++++ b/pkgs/by-name/gn/gnome-calculator/package.nix
+@@ -26,11 +26,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aisleriot";
--  version = "3.22.33";
-+  version = "3.22.34";
+ stdenv.mkDerivation rec {
+   pname = "gnome-calculator";
+-  version = "47.0";
++  version = "47.1";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "aisleriot";
-     rev = finalAttrs.version;
--    hash = "sha256-HylhDBgkAJrrs/r42v3aDNR8mBJaqnJHyY7T3QW1eWg=";
-+    hash = "sha256-XaEyh1ZXBvW/4tfuQyEFzvnE2Vv7+4lTUfeXoSCMnHM=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-calculator/${lib.versions.major version}/gnome-calculator-${version}.tar.xz";
+-    hash = "sha256-3s2yMoO12+70CVG2nq99S4DAw4gN2wGGP58PFVT4mYs=";
++    hash = "sha256-vp+SJ5m35+ZclzSLm35kf/4zyDG7OlHTniwWjSrcQOA=";
    };
  
    nativeBuildInputs = [

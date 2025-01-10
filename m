@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
-Date: Thu, 09 Jan 2025 21:55:00 +0000
-Message-ID: <363449.rc1909475963@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 00:08:05 +0000
+Message-ID: <363449.rc1909606217@nixpkgs.nixlore.dev>
 In-Reply-To: <363449.rc1900175832@nixpkgs.nixlore.dev>
 References: <363449@nixpkgs.nixlore.dev> <363449.rc1900175832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1909475963
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#discussion_r1909606217
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      useLLVM = final.isFreeBSD || final.isOpenBSD;
 > +      useLLVM = final.isFreeBSD || final.isOpenBSD || final.isLLVMLibc;
 
-Sounds good, except maybe then we should just wait for that PR to add this attr, so we don't make a breaking change to it later?  It'll still be possible to use LLVM libc by calling Nixpkgs with the appropriate triple.
+I figured out `pkgsLLVM.pkgsLLVMLibc` actually doesn't require the composable PR so it should eval right.

@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-pushgateway: 1.10.0 -> 1.11.0
-Date: Fri, 10 Jan 2025 01:01:27 +0000
-Message-ID: <372526.patch.9e3215b2b46b@nixpkgs.nixlore.dev>
-In-Reply-To: <372526@nixpkgs.nixlore.dev>
-References: <372526@nixpkgs.nixlore.dev>
+Subject: Build failure: envision-unwrapped
+Date: Fri, 10 Jan 2025 01:08:48 +0000
+Message-ID: <372527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372526/commits/9e3215b2b46b2f5d95a30d497892e658d29de039
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372527
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-pushgateway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/pr/prometheus-pushgateway/package.nix b/pkgs/by-name/pr/prometheus-pushgateway/package.nix
-index 08210d806f13..5d71ec9da6f5 100644
---- a/pkgs/by-name/pr/prometheus-pushgateway/package.nix
-+++ b/pkgs/by-name/pr/prometheus-pushgateway/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "pushgateway";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus";
-     repo = "pushgateway";
-     rev = "v${version}";
--    sha256 = "sha256-Avp5hWRdkM/vCz6B/b7uOrnYjFrN5UkE7siK0+ANO1Q=";
-+    sha256 = "sha256-VIqk5GxI5qFnsjeq6FL1UUd7lX3VLLhTcPlo4j8oL/c=";
-   };
- 
--  vendorHash = "sha256-cyZ/LzKB3UlyqzID9f6I4niwJ/sPIm2htVOn3Ik2HAY=";
-+  vendorHash = "sha256-PXJkjRg699tu/WPrFkekmAbGwPPHoUXaiYfxuju9Dwk=";
- 
-   ldflags = [
-     "-s"
+Steps to reproduce the behavior:
+
+1. Set `programs.envision.enable` to `true`
+2. Apply config, which builds envision
+
+## Build log
+
+Build Log
+```
+Using versionCheckHook
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/va9c8fxm3vggwsgaa9aznvrqkplhl36y-envision-e69a7a9
+source root is envision-e69a7a9
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/k575y7vmli70yyjz1m3fpb7hbm4xdlw1-support-headless-cli.patch
+patching file Cargo.lock
+patching file Cargo.toml
+patching file meson.build
+patching file src/constants.rs.in
+patching file src/main.rs
+Hunk #2 succeeded at 84 (offset 1 line).
+Hunk #3 succeeded at 122 (offset 1 line).
+patching file src/ui/cmdline_opts.rs
+Hunk #1 FAILED at 1.
+Hunk #2 FAILED at 8.
+Hunk #3 succeeded at 46 (offset 13 lines).
+Hunk #4 succeeded at 62 (offset 13 lines).
+Hunk #5 succeeded at 102 with fuzz 2 (offset 18 lines).
+2 out of 5 hunks FAILED -- saving rejects to file src/ui/cmdline_opts.rs.rej
+```
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.69, NixOS, 25.05 (Warbler), 25.05.20250104.8f3e1f8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/khbvilmsrv4l69nwd52h27j1mp44a0xi-source`
+
+## Notify maintainers
+
+@Pandapip1
+@Scrumplex
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372527

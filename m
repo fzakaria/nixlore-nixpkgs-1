@@ -1,28 +1,49 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php84Packages.composer: 2.8.1 -> 2.8.4
-Date: Fri, 10 Jan 2025 17:36:29 +0000
-Message-ID: <372696.rc1910704543@nixpkgs.nixlore.dev>
-In-Reply-To: <372696.patch.097aafd75d76@nixpkgs.nixlore.dev>
-References: <372696@nixpkgs.nixlore.dev> <372696.patch.097aafd75d76@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.llm-claude-3: init at 0.10
+Date: Fri, 10 Jan 2025 17:36:35 +0000
+Message-ID: <372713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696#discussion_r1910704543
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372713
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-> @@ -86,7 +97,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->  
->      outputHashMode = "recursive";
->      outputHashAlgo = "sha256";
-> -    outputHash = "sha256-FfFwx5E2LVDSqo2P31fqtvk2P30XnTm+TUqhNSHTt/M=";
-> +    outputHash = "sha256-RuHBpfU/QDIsVG5WvqfZqEiXStdtATyjyKmModR4PJQ=";
+This is a plugin for the already packaged `llm` software. There already exists a PR for this here: https://github.com/NixOS/nixpkgs/pull/327800 but it has not gone anywhere after multiple months. I've decided to fork and update it to the latest.
 
-When building this locally I get:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/v80nb8gymjpn5k9li4ssza4b3qihnkmr-composer-vendor-2.8.4.drv':
-         specified: sha256-RuHBpfU/QDIsVG5WvqfZqEiXStdtATyjyKmModR4PJQ=
-            got:    sha256-McyO3Z4PSyC6LiWt8rsXziAIbEqOhiaT77gUdzZ6tzw=
-```
+We also have other PRs that have been commited that add similr plugins at #359379 and #344746.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372713
+base-commit: b200f5b2bec55d1da9d9ade6ccd2524a1d795ddf

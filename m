@@ -1,45 +1,97 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-24.11] Manual backport of #372696 to release 24.11
-Date: Fri, 10 Jan 2025 20:56:36 +0000
-Message-ID: <372751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] php84Packages.composer: 2.8.1 -> 2.8.4
+Date: Fri, 10 Jan 2025 20:56:37 +0000
+Message-ID: <372751.patch.41ae527cd35d@nixpkgs.nixlore.dev>
+In-Reply-To: <372751@nixpkgs.nixlore.dev>
+References: <372751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372751/commits/41ae527cd35d380582f97d886b41942a52d96054
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+This release includes an extra patch to fix reproducible outputs, see https://github.com/composer/composer/pull/12090
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 097aafd75d76c22eeb6ed5c43c770e50e19c8e5c)
 ---
+ .../php-packages/composer/default.nix         | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372751
-base-commit: 202c851cddd45732751acf5a9c5bbd7ed6de4b26
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 1c430e5c2629..62135eea9e3c 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -2,12 +2,13 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  fetchpatch,
+   callPackage,
+   php,
+   unzip,
+   _7zz,
+   xz,
+-  git,
++  gitMinimal,
+   curl,
+   cacert,
+   makeBinaryWrapper,
+@@ -15,13 +16,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "composer";
+-  version = "2.8.1";
++  version = "2.8.4";
+ 
+   # Hash used by ../../../build-support/php/pkgs/composer-phar.nix to
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-kws3b70hR6Yj6ntwTrnTuLDWBymSIHqgU1qiH28FN44=";
++  passthru.pharHash = "sha256-xMTi4b6rDqBOC9BCpdu6n+2h+/XtoNNiA5WO3TQ8Coo=";
+ 
+   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
+     inherit (finalAttrs) version;
+@@ -31,10 +32,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "composer";
+     repo = "composer";
+-    rev = finalAttrs.version;
+-    hash = "sha256-5UcbEx1d5jEz73mTFTacifl6ykxm6yQw3wvkJQtINHs=";
++    tag = finalAttrs.version;
++    hash = "sha256-m4CfWWbrmMN0j27XaMx/KRbFjpW5iMMNUlAtzlrorJc=";
+   };
+ 
++  patches = [
++    # Fix an issue preventing reproducible builds
++    # This patch should be removed at the next release (2.8.5)
++    # More information at https://github.com/composer/composer/pull/12090
++    (fetchpatch {
++      url = "https://github.com/composer/composer/commit/7b1e983ce9a0b30a6369cda11a7d61cca9c1ce46.patch";
++      hash = "sha256-veBdfZxzgL/R3P87GpvxQc+es3AdpaKSzCX0DCzH63U=";
++    })
++  ];
++
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+   buildInputs = [ php ];
+@@ -86,7 +97,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-FfFwx5E2LVDSqo2P31fqtvk2P30XnTm+TUqhNSHTt/M=";
++    outputHash = "sha256-McyO3Z4PSyC6LiWt8rsXziAIbEqOhiaT77gUdzZ6tzw=";
+   };
+ 
+   installPhase = ''
+@@ -101,7 +112,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         lib.makeBinPath [
+           _7zz
+           curl
+-          git
++          gitMinimal
+           unzip
+           xz
+         ]

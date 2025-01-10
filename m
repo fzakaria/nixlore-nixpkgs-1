@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250107 -> 1.0.2.20250110
-Date: Fri, 10 Jan 2025 08:22:50 +0000
-Message-ID: <372579.c2582036840@nixpkgs.nixlore.dev>
-In-Reply-To: <372579@nixpkgs.nixlore.dev>
-References: <372579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.boto3-stubs: 1.35.95 -> 1.35.96, python313Packages.botocore-stubs: 1.35.95 -> 1.35.96
+Date: Fri, 10 Jan 2025 08:23:35 +0000
+Message-ID: <372580.c2582038188@nixpkgs.nixlore.dev>
+In-Reply-To: <372580@nixpkgs.nixlore.dev>
+References: <372580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372579#issuecomment-2582036840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372580#issuecomment-2582038188
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,32 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 372579`
+Command: `nixpkgs-review pr 372580`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 14 packages built:
 
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-- python313Packages.parsedmarc
-- python313Packages.parsedmarc.dist
-
-  :white_check_mark: 15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

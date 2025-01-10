@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-24.11] GNOME updates 2024-12-19
-Date: Fri, 10 Jan 2025 22:39:28 +0000
-Message-ID: <372770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/7]_aisleriot:_3.22.33_=E2=86=92_3.22.34?=
+Date: Fri, 10 Jan 2025 22:39:29 +0000
+Message-ID: <372770.patch.3af32653fc9d@nixpkgs.nixlore.dev>
+In-Reply-To: <372770@nixpkgs.nixlore.dev>
+References: <372770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770/commits/3af32653fc9d11c28a25973655c52b6ef7e3f0f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #366551.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://gitlab.gnome.org/GNOME/aisleriot/-/compare/3.22.33...3.22.34
+(cherry picked from commit c2f447fe520065f940e89433345e9c559c046ccf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/372770
-base-commit: de8b5aed7d79ca8643c15274687671dbc4bc582b
+ pkgs/by-name/ai/aisleriot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ai/aisleriot/package.nix b/pkgs/by-name/ai/aisleriot/package.nix
+index 7b94a2f7f060..edc4e0c7d69f 100644
+--- a/pkgs/by-name/ai/aisleriot/package.nix
++++ b/pkgs/by-name/ai/aisleriot/package.nix
+@@ -19,14 +19,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aisleriot";
+-  version = "3.22.33";
++  version = "3.22.34";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "aisleriot";
+     rev = finalAttrs.version;
+-    hash = "sha256-HylhDBgkAJrrs/r42v3aDNR8mBJaqnJHyY7T3QW1eWg=";
++    hash = "sha256-XaEyh1ZXBvW/4tfuQyEFzvnE2Vv7+4lTUfeXoSCMnHM=";
+   };
+ 
+   nativeBuildInputs = [

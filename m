@@ -1,49 +1,62 @@
-From: "moenchbohne" <moenchbohne@users.noreply.github.com>
+From: "moenchbohne" <122054278+moenchbohne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] deskthing: init at 0.10.3
-Date: Fri, 10 Jan 2025 15:50:57 +0000
-Message-ID: <372690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] deskthing: init at 0.10.3
+Date: Fri, 10 Jan 2025 15:50:58 +0000
+Message-ID: <372690.patch.d3cbbb422558@nixpkgs.nixlore.dev>
+In-Reply-To: <372690@nixpkgs.nixlore.dev>
+References: <372690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372690/commits/d3cbbb422558ae61208c774e74545b4d4d50de68
 X-GitHub-Login: moenchbohne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged the DeskThing App, which is a replacment for the EOL Spotify CarThing.
-
-https://deskthing.app/
-
-Its a really interesting and useful project and i took the opportunity to learn more about nix packaging.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/deskthing/default.nix | 36 +++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/de/deskthing/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372690
-base-commit: d802a1696047962c911a84bfcda7343ad4f100c5
+diff --git a/pkgs/by-name/de/deskthing/default.nix b/pkgs/by-name/de/deskthing/default.nix
+new file mode 100644
+index 000000000000..33f99f71f765
+--- /dev/null
++++ b/pkgs/by-name/de/deskthing/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++
++let
++  version = "0.10.3";
++  pname = "deskthing";
++
++  src = fetchurl {
++    url = "https://github.com/ItsRiprod/DeskThing/releases/download/v${version}-beta/deskthing-linux-${version}-setup.AppImage";
++    hash = "sha256-6MX1SeeZu3aLuqHaR94UMGfJ5IcgVSMseCay45no2Ts=";
++  };
++
++  appimageContents = appimageTools.extractType1 { inherit pname src; };
++in
++appimageTools.wrapType2 rec {
++  inherit pname version src;
++
++  #extraInstallCommands = ''
++  #  substituteInPlace $out/share/applications/${pname}.desktop \
++  #    --replace-fail 'Exec=AppRun' 'Exec=${meta.mainProgram}'
++  #'';
++
++  meta = {
++    description = "Configuration tool for the DeskThing";
++    homepage = "https://github.com/ItsRiprod/DeskThing";
++    downloadPage = "https://github.com/ItsRiprod/DeskThing/releases";
++    license = lib.licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ quentin ];
++    mainProgram = "deskthing";
++    platforms = [ "x86_64-linux" ];
++  };
++}
+\ No newline at end of file

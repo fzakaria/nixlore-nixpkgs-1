@@ -1,46 +1,70 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.blink-emoji-nvim: init at 2025-01-04
-Date: Fri, 10 Jan 2025 16:48:30 +0000
-Message-ID: <372705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.blink-emoji-nvim: init at 2025-01-04
+Date: Fri, 10 Jan 2025 16:48:31 +0000
+Message-ID: <372705.patch.f471445fe35c@nixpkgs.nixlore.dev>
+In-Reply-To: <372705@nixpkgs.nixlore.dev>
+References: <372705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372705/commits/f471445fe35ce3a2d695eb6215e028a7915c34e0
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/moyiz/blink-emoji.nvim
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372705
-base-commit: 04a29f7af8db45b13af7427512c67eccd636af89
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ac7f5cbe5cec..5b0d9679bb2a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1290,6 +1290,18 @@ final: prev:
+     meta.homepage = "https://github.com/Saghen/blink.compat/";
+   };
+ 
++  blink-emoji-nvim = buildVimPlugin {
++    pname = "blink-emoji.nvim";
++    version = "2025-01-04";
++    src = fetchFromGitHub {
++      owner = "moyiz";
++      repo = "blink-emoji.nvim";
++      rev = "81e6c080d1e64c9ef548534c51147fd8063481c8";
++      sha256 = "1kh5sblmnkspdjhcski2dghmkv2asw35k1cib1227h21rlalqc67";
++    };
++    meta.homepage = "https://github.com/moyiz/blink-emoji.nvim/";
++  };
++
+   blink-ripgrep-nvim = buildVimPlugin {
+     pname = "blink-ripgrep.nvim";
+     version = "2025-01-04";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 0b2222023a5f..c4e3678ada56 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -266,6 +266,10 @@ in
+     dependencies = [ self.copilot-lua ];
+   };
+ 
++  blink-emoji-nvim = super.blink-emoji-nvim.overrideAttrs {
++    dependencies = [ self.blink-cmp ];
++  };
++
+   bluloco-nvim = super.bluloco-nvim.overrideAttrs {
+     dependencies = [ self.lush-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b77212ae4d51..b8971349d6a3 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -104,6 +104,7 @@ https://github.com/max397574/better-escape.nvim/,,
+ https://github.com/LunarVim/bigfile.nvim/,,
+ https://github.com/APZelos/blamer.nvim/,HEAD,
+ https://github.com/giuxtaposition/blink-cmp-copilot/,HEAD,
++https://github.com/moyiz/blink-emoji.nvim/,HEAD,
+ https://github.com/mikavilpas/blink-ripgrep.nvim/,HEAD,
+ https://github.com/Saghen/blink.compat/,HEAD,
+ https://github.com/HampusHauffman/block.nvim/,HEAD,

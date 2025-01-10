@@ -1,20 +1,35 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at 0-unstable-2025-01-06
-Date: Fri, 10 Jan 2025 16:22:20 +0000
-Message-ID: <371817.c2583152492@nixpkgs.nixlore.dev>
-In-Reply-To: <371817@nixpkgs.nixlore.dev>
-References: <371817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statping-ng: init at 0.92.0
+Date: Fri, 10 Jan 2025 16:51:55 +0000
+Message-ID: <371906.c2583250979@nixpkgs.nixlore.dev>
+In-Reply-To: <371906@nixpkgs.nixlore.dev>
+References: <371906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371817#issuecomment-2583152492
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#issuecomment-2583250979
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I built them, but how do I test vst2's?
+@teto interesting, im running
+```(bash)
+nix-shell -p nixpkgs-review --run "nixpkgs-review pr 371906"
+```
+```(bash)
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+statping-ng
+```
+## `nixpkgs-review` result
 
-![Screenshot_20250111_010126](https://github.com/user-attachments/assets/9c748335-d7d2-4d46-8c44-75f3ad468491)
-Here's a screenshot of one of the plugins running in Bitwig, but I also know for a fact that Reaper also supports VST2.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think this is ready for final review.
+Command: `nixpkgs-review pr 371906`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- statping-ng

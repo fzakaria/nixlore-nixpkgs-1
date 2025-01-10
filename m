@@ -1,15 +1,47 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos-option: rewrite as a nix script, 2nd try
-Date: Fri, 10 Jan 2025 18:36:38 +0000
-Message-ID: <369151.c2583532442@nixpkgs.nixlore.dev>
-In-Reply-To: <369151@nixpkgs.nixlore.dev>
-References: <369151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lips: init at 1.0.0-beta.20
+Date: Fri, 10 Jan 2025 18:37:11 +0000
+Message-ID: <369206.c2583534528@nixpkgs.nixlore.dev>
+In-Reply-To: <369206@nixpkgs.nixlore.dev>
+References: <369206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369151#issuecomment-2583532442
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369206#issuecomment-2583534528
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/372722
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369206`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lips
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lips
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lips
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lips

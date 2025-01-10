@@ -1,17 +1,17 @@
-From: "staticssleever668" <staticssleever668@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch-ui: fix runtime crash
-Date: Fri, 10 Jan 2025 20:36:09 +0000
-Message-ID: <372352.r2543758683@nixpkgs.nixlore.dev>
-In-Reply-To: <372352@nixpkgs.nixlore.dev>
-References: <372352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.meraki: 1.53.0 -> 1.54.0
+Date: Fri, 10 Jan 2025 21:05:43 +0000
+Message-ID: <372185.r2543864374@nixpkgs.nixlore.dev>
+In-Reply-To: <372185@nixpkgs.nixlore.dev>
+References: <372185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372352#pullrequestreview-2543758683
-X-GitHub-Login: staticssleever668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372185#pullrequestreview-2543864374
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: staticssleever668 <staticssleever668@users.noreply.github.com>
+Reviewed-by: dylanmtaylor <dylanmtaylor@users.noreply.github.com>

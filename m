@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-pubsub: 2.27.1 -> 2.27.2
-Date: Fri, 10 Jan 2025 11:39:17 +0000
-Message-ID: <372603.merged.1736509157@nixpkgs.nixlore.dev>
-In-Reply-To: <372603@nixpkgs.nixlore.dev>
-References: <372603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.12.16 -> 0.12.18
+Date: Fri, 10 Jan 2025 11:42:52 +0000
+Message-ID: <372621.c2582513686@nixpkgs.nixlore.dev>
+In-Reply-To: <372621@nixpkgs.nixlore.dev>
+References: <372621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372603
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372621#issuecomment-2582513686
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859919e56a721a3a158242baa891e101673ce8ed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372621`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist

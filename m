@@ -1,26 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-build-vm: Remove Nixpkgs path dependency
-Date: Fri, 10 Jan 2025 07:36:56 +0000
-Message-ID: <372492.rc1909942849@nixpkgs.nixlore.dev>
-In-Reply-To: <372492.rc1909923188@nixpkgs.nixlore.dev>
-References: <372492@nixpkgs.nixlore.dev> <372492.rc1909923188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruff: 0.8.6 -> 0.9.0
+Date: Fri, 10 Jan 2025 07:37:30 +0000
+Message-ID: <372389.rc1909943336@nixpkgs.nixlore.dev>
+In-Reply-To: <372389.rc1909778657@nixpkgs.nixlore.dev>
+References: <372389@nixpkgs.nixlore.dev> <372389.rc1909778657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372492#discussion_r1909942849
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372389#discussion_r1909943336
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-build-vms/package.nix b/pkgs/by-name/ni/nixos-build-vms/package.nix
-> @@ -10,7 +10,7 @@ replaceVarsWith {
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
+> @@ -702,8 +702,7 @@ def wait_for_qmp_event(
 >  
->    replacements = {
->      inherit runtimeShell;
-> -    buildVms = ./build-vms.nix;
-> +    buildVms = "${./build-vms.nix}";
->    };
+>      def get_tty_text(self, tty: str) -> str:
+>          status, output = self.execute(
+> -            f"fold -w$(stty -F /dev/tty{tty} size | "
+> -            f"awk '{{print $2}}') /dev/vcs{tty}"
+> +            f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
 
-I am split on that, hence just the quick workaround. Especially when it did not look like any other replacement in your PR used paths.
-
-It might be useful to have real file system paths sometimes. Though, I guess one can always use `toString` in the caller, and `derivation` does copy paths passed to it to the store, so it might be better to do the same for consistency.
+Ooooh OK !

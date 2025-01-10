@@ -1,46 +1,62 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golds: 0.7.2 -> 0.7.4
-Date: Fri, 10 Jan 2025 11:50:56 +0000
-Message-ID: <372628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golds: 0.7.2 -> 0.7.4
+Date: Fri, 10 Jan 2025 11:50:57 +0000
+Message-ID: <372628.patch.c4cfe9bba53f@nixpkgs.nixlore.dev>
+In-Reply-To: <372628@nixpkgs.nixlore.dev>
+References: <372628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372628/commits/c4cfe9bba53f20887657a667a640b873b7d47685
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also link the update script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
+ pkgs/by-name/go/golds/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372628
-base-commit: c0b4b9614390535f61f103fff1e48255a588fa4b
+diff --git a/pkgs/by-name/go/golds/package.nix b/pkgs/by-name/go/golds/package.nix
+index 83f4aaa0ae7c..de811d147b9c 100644
+--- a/pkgs/by-name/go/golds/package.nix
++++ b/pkgs/by-name/go/golds/package.nix
+@@ -3,17 +3,18 @@
+   buildGoModule,
+   fetchFromGitHub,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ buildGoModule rec {
+   pname = "golds";
+-  version = "0.7.2";
++  version = "0.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "go101";
+     repo = "golds";
+     tag = "v${version}";
+-    hash = "sha256-ExvCVGWYAngasnDHVzBLeLmms4cFNcQ/KzuE4t3r36A=";
++    hash = "sha256-kVXr/5qJCTjpfRpz2mDIsMRirp5dT5aGo/BlLR9Qp0M=";
+   };
+ 
+   # nixpkgs is not using the go distpack archive and missing a VERSION file in the source
+@@ -21,7 +22,7 @@ buildGoModule rec {
+   # https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855322027
+   patches = [ ./info_module-gover.patch ];
+ 
+-  vendorHash = "sha256-omjHRZB/4VzPhc6RrFY11s6BRD69+Y4RRZ2XdeKbZf0=";
++  vendorHash = "sha256-Sy9O23iCW8voImPFQkqczPxqGyD5rf0/tKxaRDFgbSs=";
+ 
+   ldflags = [ "-s" ];
+ 
+@@ -29,6 +30,8 @@ buildGoModule rec {
+   versionCheckProgramArg = [ "--version" ];
+   doInstallCheck = true;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Experimental Go local docs server/generator and code reader implemented with some fresh ideas";
+     homepage = "https://github.com/go101/golds";

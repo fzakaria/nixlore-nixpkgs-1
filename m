@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.log-symbols: refactor
-Date: Fri, 10 Jan 2025 09:23:22 +0000
-Message-ID: <369856.merged.1736501002@nixpkgs.nixlore.dev>
-In-Reply-To: <369856@nixpkgs.nixlore.dev>
-References: <369856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.keyrings-google-artifactregistry-auth: refactor
+Date: Fri, 10 Jan 2025 09:24:08 +0000
+Message-ID: <369855.merged.1736501048@nixpkgs.nixlore.dev>
+In-Reply-To: <369855@nixpkgs.nixlore.dev>
+References: <369855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369855
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e114072cd59163a6f910dbeea4f1980f9c15c9e.
+Merged into master as 8e37e2ad5c2b0f76d13c112cfe9cee4a73ab53b4.

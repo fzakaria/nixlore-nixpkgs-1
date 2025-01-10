@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workcraft: 3.5.1 -> 3.5.2
-Date: Fri, 10 Jan 2025 16:40:33 +0000
-Message-ID: <372546.r2542939904@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 16:40:38 +0000
+Message-ID: <372546.merged.1736527238@nixpkgs.nixlore.dev>
 In-Reply-To: <372546@nixpkgs.nixlore.dev>
 References: <372546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372546#pullrequestreview-2542939904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372546
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2236d6386fc89bb06c13332cb07c2ab11c590077.

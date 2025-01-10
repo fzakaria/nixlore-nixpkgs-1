@@ -1,29 +1,20 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] desktop-file-utils: setup-hook.sh: add to *Phases __structuredAttrs-agnostically
-Date: Fri, 10 Jan 2025 15:46:00 +0000
-Message-ID: <372688.patch.a113f602cc5e@nixpkgs.nixlore.dev>
-In-Reply-To: <372688@nixpkgs.nixlore.dev>
-References: <372688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] rose-pine-gtk-theme: unstable-2022-09-01 -> 2.2.0
+Date: Fri, 10 Jan 2025 15:46:24 +0000
+Message-ID: <372689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372688/commits/a113f602cc5ecebfb00b59368704298bdc7b7236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372689
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 01dc95c6d28b9a9cf0eb8da945d2f36349a5c281)
----
- pkgs/by-name/de/desktop-file-utils/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #372450.
 
-diff --git a/pkgs/by-name/de/desktop-file-utils/setup-hook.sh b/pkgs/by-name/de/desktop-file-utils/setup-hook.sh
-index 728070e34581..af6b3fab34ee 100644
---- a/pkgs/by-name/de/desktop-file-utils/setup-hook.sh
-+++ b/pkgs/by-name/de/desktop-file-utils/setup-hook.sh
-@@ -3,4 +3,4 @@ mimeinfoPreFixupPhase() {
-     rm -f $out/share/applications/mimeinfo.cache
- }
- 
--preFixupPhases="${preFixupPhases-} mimeinfoPreFixupPhase"
-+appendToVar preFixupPhases mimeinfoPreFixupPhase
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372689
+base-commit: 362878b5cb7e44a2de012b4fe6ade4649f9b8f0e

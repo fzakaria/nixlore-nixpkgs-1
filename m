@@ -1,95 +1,61 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] php84Packages.composer: 2.8.1 -> 2.8.4
-Date: Fri, 10 Jan 2025 16:15:50 +0000
-Message-ID: <372696.patch.097aafd75d76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] php84Packages.psysh: 0.12.4 -> 0.12.7
+Date: Fri, 10 Jan 2025 16:15:51 +0000
+Message-ID: <372696.patch.8b110c184628@nixpkgs.nixlore.dev>
 In-Reply-To: <372696@nixpkgs.nixlore.dev>
 References: <372696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696/commits/097aafd75d76c22eeb6ed5c43c770e50e19c8e5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696/commits/8b110c184628ff959a60a6b856bbcc20949ddf0d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release includes an extra patch to fix reproducible outputs, see https://github.com/composer/composer/pull/12090
 ---
- .../php-packages/composer/default.nix         | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/development/php-packages/psysh/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 1c430e5c2629..62135eea9e3c 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -2,12 +2,13 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  fetchpatch,
-   callPackage,
-   php,
-   unzip,
-   _7zz,
-   xz,
--  git,
-+  gitMinimal,
-   curl,
-   cacert,
-   makeBinaryWrapper,
-@@ -15,13 +16,13 @@
+diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
+index ffa163168286..a574bcc0757e 100644
+--- a/pkgs/development/php-packages/psysh/default.nix
++++ b/pkgs/development/php-packages/psysh/default.nix
+@@ -7,19 +7,19 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "composer";
--  version = "2.8.1";
-+  version = "2.8.4";
+ let
+   pname = "psysh";
+-  version = "0.12.4";
++  version = "0.12.7";
  
-   # Hash used by ../../../build-support/php/pkgs/composer-phar.nix to
-   # use together with the version from this package to keep the
-   # bootstrap phar file up-to-date together with the end user composer
-   # package.
--  passthru.pharHash = "sha256-kws3b70hR6Yj6ntwTrnTuLDWBymSIHqgU1qiH28FN44=";
-+  passthru.pharHash = "sha256-xMTi4b6rDqBOC9BCpdu6n+2h+/XtoNNiA5WO3TQ8Coo=";
- 
-   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
-     inherit (finalAttrs) version;
-@@ -31,10 +32,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "composer";
-     repo = "composer";
--    rev = finalAttrs.version;
--    hash = "sha256-5UcbEx1d5jEz73mTFTacifl6ykxm6yQw3wvkJQtINHs=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-m4CfWWbrmMN0j27XaMx/KRbFjpW5iMMNUlAtzlrorJc=";
+     owner = "bobthecow";
+     repo = "psysh";
+-    rev = "v${version}";
+-    hash = "sha256-Zvo0QWHkQhYD9OeT8cgTo2AW5tClzQfwdohSUd8pRBQ=";
++    tag = "v${version}";
++    hash = "sha256-dgMUz7lB1XoJ08UvF9XMZGVXYcFK9sNnSb+pcwfeoqQ=";
    };
  
-+  patches = [
-+    # Fix an issue preventing reproducible builds
-+    # This patch should be removed at the next release (2.8.5)
-+    # More information at https://github.com/composer/composer/pull/12090
-+    (fetchpatch {
-+      url = "https://github.com/composer/composer/commit/7b1e983ce9a0b30a6369cda11a7d61cca9c1ce46.patch";
-+      hash = "sha256-veBdfZxzgL/R3P87GpvxQc+es3AdpaKSzCX0DCzH63U=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ makeBinaryWrapper ];
+   composerLock = fetchurl {
+     name = "composer.lock";
+     url = "https://github.com/bobthecow/psysh/releases/download/v${version}/composer-v${version}.lock";
+-    hash = "sha256-PQDWShzvTY8yF+OUPVJAV0HMx0/KnA03TDhZUM7ppXw=";
++    hash = "sha256-JYJksHKyKKhU248hLPaNXFCh3X+5QiT8iNKzeGc1ZPw=";
+   };
+ in
+ php.buildComposerProject2 (finalAttrs: {
+@@ -40,12 +40,12 @@ php.buildComposerProject2 (finalAttrs: {
  
-   buildInputs = [ php ];
-@@ -86,7 +97,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     preBuild = ''
+       composer config platform.php 7.4
+-      composer require --no-update symfony/polyfill-iconv:1.29 symfony/polyfill-mbstring:1.29
++      composer require --no-update symfony/polyfill-iconv:1.31 symfony/polyfill-mbstring:1.31
+       composer require --no-update --dev roave/security-advisories:dev-latest
+       composer update --lock --no-install
+     '';
  
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-FfFwx5E2LVDSqo2P31fqtvk2P30XnTm+TUqhNSHTt/M=";
-+    outputHash = "sha256-McyO3Z4PSyC6LiWt8rsXziAIbEqOhiaT77gUdzZ6tzw=";
+-    vendorHash = "sha256-tKy2A3dGGmZZzZF0JxtG6NYMfG/paQsuxAO1y3GfCsA=";
++    vendorHash = "sha256-ODUfR7PsM1YKkEIl4KEAHcY2irqlqMGlpvmEYV1M2jk=";
    };
  
-   installPhase = ''
-@@ -101,7 +112,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         lib.makeBinPath [
-           _7zz
-           curl
--          git
-+          gitMinimal
-           unzip
-           xz
-         ]
+   meta = {

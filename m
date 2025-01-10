@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: move the plugin patch from `plugins` to `withPlugins`
-Date: Fri, 10 Jan 2025 00:55:21 +0000
-Message-ID: <369770.merged.1736470521@nixpkgs.nixlore.dev>
-In-Reply-To: <369770@nixpkgs.nixlore.dev>
-References: <369770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] criticality-score: migrate from python3Packages; 1.0.8 -> 2.0.4
+Date: Fri, 10 Jan 2025 01:03:16 +0000
+Message-ID: <369711.merged.1736470996@nixpkgs.nixlore.dev>
+In-Reply-To: <369711@nixpkgs.nixlore.dev>
+References: <369711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369770
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369711
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffacb08c63d78e1d62fc206096569ba8995f26c6.
+Merged into master as af83783e21bcf46b29ec09e91ece6d92f5e650ca.

@@ -1,23 +1,20 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-11-25 -> 0-unstable-2025-01-10
-Date: Fri, 10 Jan 2025 22:31:55 +0000
-Message-ID: <372758.rc1911571789@nixpkgs.nixlore.dev>
-In-Reply-To: <372758.rc1911535696@nixpkgs.nixlore.dev>
-References: <372758@nixpkgs.nixlore.dev> <372758.rc1911535696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-24.11] GNOME updates 2024-12-19
+Date: Fri, 10 Jan 2025 22:39:28 +0000
+Message-ID: <372770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372758#discussion_r1911571789
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372770
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-> @@ -8,13 +8,13 @@
->  python3.pkgs.toPythonModule (
->    python3.pkgs.buildPythonApplication rec {
->      pname = "searxng";
-> -    version = "0-unstable-2024-11-25";
-> +    version = "0-unstable-2024-01-10";
+Bot-based backport to `release-24.11`, triggered by a label in #366551.
 
-ah. yes, right. thanks!
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372770
+base-commit: de8b5aed7d79ca8643c15274687671dbc4bc582b

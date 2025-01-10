@@ -1,27 +1,15 @@
 From: "oystercafe" <oystercafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] upcloud-cli: init at 3.14.0
-Date: Fri, 10 Jan 2025 10:40:55 +0000
-Message-ID: <368124.rc1910188498@nixpkgs.nixlore.dev>
-In-Reply-To: <368124.rc1909561554@nixpkgs.nixlore.dev>
-References: <368124@nixpkgs.nixlore.dev> <368124.rc1909561554@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 10:56:35 +0000
+Message-ID: <368124.c2582422422@nixpkgs.nixlore.dev>
+In-Reply-To: <368124@nixpkgs.nixlore.dev>
+References: <368124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#discussion_r1910188498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368124#issuecomment-2582422422
 X-GitHub-Login: oystercafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upcloud-cli/package.nix b/pkgs/by-name/up/upcloud-cli/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    repo = "upcloud-cli";
-> +    tag = "v${version}";
-> +    hash = "sha256-0hXqqLqZLX9zkRk6/sOh3/w+v5piuAV1277Nk6w1i6s=";
-> +  };
-> +
-> +  vendorHash = "sha256-Sl9D8PyqWfTBrPsVxJtLmU3Qxe5f3kpwd5Oi+5YZ4oo=";
-> +
-> +  meta = {
-
-okie dokie, added it 👍
+A new version came out in the meantime, so I just updated this PR to be 3.14.0 instead of waiting until this is merged and creating a separate update PR. Hope that's fine.

@@ -1,81 +1,171 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.camlp4: fix build
-Date: Fri, 10 Jan 2025 22:02:21 +0000
-Message-ID: <372762.patch.c9486e982820@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] heptagon: unpin ocaml 4.14
+Date: Fri, 10 Jan 2025 22:02:22 +0000
+Message-ID: <372762.patch.9f8ced3ab40e@nixpkgs.nixlore.dev>
 In-Reply-To: <372762@nixpkgs.nixlore.dev>
 References: <372762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372762/commits/c9486e982820c9028015148697d3120954e3a13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372762/commits/9f8ced3ab40ec343d4fded68d7767179cb49bcc5
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/ocaml/camlp4/default.nix            | 35 ++++++++++++++++---
- 1 file changed, 31 insertions(+), 4 deletions(-)
+ pkgs/by-name/he/heptagon/package.nix          | 65 +++++++++++++++++++
+ .../compilers/heptagon/default.nix            | 57 ----------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 65 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/he/heptagon/package.nix
+ delete mode 100644 pkgs/development/compilers/heptagon/default.nix
 
-diff --git a/pkgs/development/tools/ocaml/camlp4/default.nix b/pkgs/development/tools/ocaml/camlp4/default.nix
-index ac76bfba3f32..89cdc1eb6ec3 100644
---- a/pkgs/development/tools/ocaml/camlp4/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp4/default.nix
-@@ -4,10 +4,12 @@
-   fetchzip,
-   which,
-   ocaml,
-+  camlp-streams,
-   ocamlbuild,
-+  findlib,
- }:
- 
--if lib.versionAtLeast ocaml.version "4.15" then
-+if lib.versionAtLeast ocaml.version "5.4" then
-   throw "camlp4 is not available for OCaml ${ocaml.version}"
- else
- 
-@@ -66,6 +68,22 @@ else
-           version = "4.14+1";
-           sha256 = "sha256-cPN3GioZT/Zt6uzbjGUPEGVJcPQdsAnCkU/AQoPfvuo=";
-         };
-+        "5.0" = {
-+          version = "5.0";
-+          sha256 = "sha256-oZptFNPUEAq5YlcqAoDWfLghGMF9AN7E7hUN55SAX+4=";
-+        };
-+        "5.1" = {
-+          version = "5.1";
-+          sha256 = "sha256-Ubedjg3BeHA0bJbEalQN9eEk5+LRAI/er+8mWfVYchg=";
-+        };
-+        "5.2" = {
-+          version = "5.2";
-+          sha256 = "sha256-lzbc9xsgeYlbVf71O+PWYS14QivAH1aPdnvWhe0HHME=";
-+        };
-+        "5.3" = {
-+          version = "5.3";
-+          sha256 = "sha256-V/kKhTP9U4jWDFuQKuB7BS3XICg1lq/2Avj7UJR55+k=";
-+        };
-       }
-       .${ocaml.meta.branch};
-   in
-@@ -81,9 +99,18 @@ else
- 
-     strictDeps = true;
- 
--    nativeBuildInputs = [
--      which
--      ocaml
-+    nativeBuildInputs =
-+      [
-+        which
-+        ocaml
-+        ocamlbuild
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast ocaml.version "5.0") [
-+        findlib
-+      ];
+diff --git a/pkgs/by-name/he/heptagon/package.nix b/pkgs/by-name/he/heptagon/package.nix
+new file mode 100644
+index 000000000000..be1b69a3a263
+--- /dev/null
++++ b/pkgs/by-name/he/heptagon/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  makeWrapper,
++  ocamlPackages,
++  fetchpatch,
++}:
 +
-+    buildInputs = lib.optionals (lib.versionAtLeast ocaml.version "5.0") [
-+      camlp-streams
-       ocamlbuild
-     ];
++stdenv.mkDerivation (finalAttrs: {
++  pname = "heptagon";
++  version = "1.05.00";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.inria.fr";
++    owner = "synchrone";
++    repo = "heptagon";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-b4O48MQT3Neh8a1Z5wRgS701w6XrwpsbSMprlqTT+CE=";
++  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.inria.fr/synchrone/heptagon/-/commit/f10405e385ca25dc737727e0c210a44986929bf0.patch";
++      hash = "sha256-Sn55jEoRDYnEUg4SjuBDCNN4TNl2Dwn1fTjb9O8O1bo=";
++    })
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = with ocamlPackages; [
++    camlp4
++    findlib
++    makeWrapper
++    menhir
++    ocaml
++    ocamlbuild
++  ];
++
++  buildInputs = with ocamlPackages; [
++    camlp4
++    lablgtk
++    menhirLib
++    ocamlgraph
++  ];
++
++  # the heptagon library in lib/heptagon is not executable
++  postInstall = ''
++    find $out/lib/heptagon -type f -exec chmod -x {} \;
++  '';
++
++  postFixup = with ocamlPackages; ''
++    wrapProgram $out/bin/hepts \
++      --prefix CAML_LD_LIBRARY_PATH : "${lablgtk}/lib/ocaml/${ocaml.version}/site-lib/lablgtk2"
++  '';
++
++  meta = with lib; {
++    description = "Compiler for the Heptagon/BZR synchronous programming language";
++    homepage = "https://gitlab.inria.fr/synchrone/heptagon";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ wegank ];
++    mainProgram = "heptc";
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/development/compilers/heptagon/default.nix b/pkgs/development/compilers/heptagon/default.nix
+deleted file mode 100644
+index 0bfdb702aaaf..000000000000
+--- a/pkgs/development/compilers/heptagon/default.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  makeWrapper,
+-  ocamlPackages,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "heptagon";
+-  version = "1.05.00";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.inria.fr";
+-    owner = "synchrone";
+-    repo = "heptagon";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-b4O48MQT3Neh8a1Z5wRgS701w6XrwpsbSMprlqTT+CE=";
+-  };
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = with ocamlPackages; [
+-    camlp4
+-    findlib
+-    makeWrapper
+-    menhir
+-    ocaml
+-    ocamlbuild
+-  ];
+-
+-  buildInputs = with ocamlPackages; [
+-    camlp4
+-    lablgtk
+-    menhirLib
+-    ocamlgraph
+-  ];
+-
+-  # the heptagon library in lib/heptagon is not executable
+-  postInstall = ''
+-    find $out/lib/heptagon -type f -exec chmod -x {} \;
+-  '';
+-
+-  postFixup = with ocamlPackages; ''
+-    wrapProgram $out/bin/hepts \
+-      --prefix CAML_LD_LIBRARY_PATH : "${lablgtk}/lib/ocaml/${ocaml.version}/site-lib/lablgtk2"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Compiler for the Heptagon/BZR synchronous programming language";
+-    homepage = "https://gitlab.inria.fr/synchrone/heptagon";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ wegank ];
+-    mainProgram = "heptc";
+-    platforms = platforms.unix;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd1a3db79f56..57a4c19227c2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6358,10 +6358,6 @@ with pkgs;
+     inherit (emacs.pkgs.melpaStablePackages) irony;
+   };
  
+-  heptagon = callPackage ../development/compilers/heptagon {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+-  };
+-
+   openjfx17 = openjfx;
+   openjfx21 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "21"; };
+   openjfx23 = callPackage ../by-name/op/openjfx/package.nix { featureVersion = "23"; };

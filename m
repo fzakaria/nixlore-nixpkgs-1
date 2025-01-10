@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-udeps: 0.1.53 -> 0.1.54, move to pkgs/by-name
-Date: Fri, 10 Jan 2025 17:22:44 +0000
-Message-ID: <372664.c2583307431@nixpkgs.nixlore.dev>
-In-Reply-To: <372664@nixpkgs.nixlore.dev>
-References: <372664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudachi-rs: 0.6.9 -> 0.6.10
+Date: Fri, 10 Jan 2025 17:25:38 +0000
+Message-ID: <372682.r2543029048@nixpkgs.nixlore.dev>
+In-Reply-To: <372682@nixpkgs.nixlore.dev>
+References: <372682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372664#issuecomment-2583307431
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372682#pullrequestreview-2543029048
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging maintainers @B4dM4n @matthiasbeyer
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,47 +1,75 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pretix.plugins.mollie: init at 2.2.1
-Date: Fri, 10 Jan 2025 22:47:07 +0000
-Message-ID: <372772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretix.plugins.mollie: init at 2.2.1
+Date: Fri, 10 Jan 2025 22:47:08 +0000
+Message-ID: <372772.patch.2ae93bef2c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <372772@nixpkgs.nixlore.dev>
+References: <372772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372772/commits/2ae93bef2c2cee220ad07912f58201193f32c2a4
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the official Mollie plugin to the Pretix package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/pretix/plugins/default.nix |  2 ++
+ pkgs/by-name/pr/pretix/plugins/mollie.nix  | 36 ++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/mollie.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372772
-base-commit: a3c6ed7ad2649c1a55ffd94f7747e3176053b833
+diff --git a/pkgs/by-name/pr/pretix/plugins/default.nix b/pkgs/by-name/pr/pretix/plugins/default.nix
+index 5e3b8fa20142..12c9b6fa02bf 100644
+--- a/pkgs/by-name/pr/pretix/plugins/default.nix
++++ b/pkgs/by-name/pr/pretix/plugins/default.nix
+@@ -4,6 +4,8 @@
+ }:
+ 
+ {
++  mollie = callPackage ./mollie.nix { };
++
+   pages = callPackage ./pages.nix { };
+ 
+   passbook = callPackage ./passbook.nix { };
+diff --git a/pkgs/by-name/pr/pretix/plugins/mollie.nix b/pkgs/by-name/pr/pretix/plugins/mollie.nix
+new file mode 100644
+index 000000000000..da15098b01d2
+--- /dev/null
++++ b/pkgs/by-name/pr/pretix/plugins/mollie.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pretix-plugin-build,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pretix-mollie";
++  version = "2.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pretix";
++    repo = "pretix-mollie";
++    tag = "v${version}";
++    hash = "sha256-utrdFrE4XHDTi/45gUTFarD+PQoGIHc4gTkDR8dGu40=";
++  };
++
++  build-system = [
++    pretix-plugin-build
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "pretix_mollie"
++  ];
++
++  meta = {
++    description = "Mollie payments for pretix";
++    homepage = "https://github.com/pretix/pretix-mollie";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++}

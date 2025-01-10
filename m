@@ -1,45 +1,260 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proxysql: 2.6.0 -> 2.7.1
-Date: Fri, 10 Jan 2025 14:27:32 +0000
-Message-ID: <372666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proxysql: 2.6.0 -> 2.7.1 and fix build
+Date: Fri, 10 Jan 2025 14:27:33 +0000
+Message-ID: <372666.patch.28a3a358ab5d@nixpkgs.nixlore.dev>
+In-Reply-To: <372666@nixpkgs.nixlore.dev>
+References: <372666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372666/commits/28a3a358ab5dca2a020782e0623259e630826f6c
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/pr/proxysql/dont-phone-home.patch | 12 +--
+ pkgs/by-name/pr/proxysql/makefiles.patch      | 78 ++++++++++---------
+ pkgs/by-name/pr/proxysql/package.nix          | 17 +++-
+ 3 files changed, 62 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372666
-base-commit: fde4c4ad30064b6f924fb276b94e9162ce748a24
+diff --git a/pkgs/by-name/pr/proxysql/dont-phone-home.patch b/pkgs/by-name/pr/proxysql/dont-phone-home.patch
+index 5701d86b4b40..7c4244fd22f7 100644
+--- a/pkgs/by-name/pr/proxysql/dont-phone-home.patch
++++ b/pkgs/by-name/pr/proxysql/dont-phone-home.patch
+@@ -1,12 +1,12 @@
+ diff --git a/src/main.cpp b/src/main.cpp
+-index 39dfaa24..634b004b 100644
++index 382b4236..4e1ecc62 100644
+ --- a/src/main.cpp
+ +++ b/src/main.cpp
+-@@ -237,6 +237,7 @@ static char * main_check_latest_version() {
+- 
+- 
++@@ -201,6 +201,7 @@ static char * main_check_latest_version() {
++  * @return NULL.
++  */
+  void * main_check_latest_version_thread(void *arg) {
+ +	return NULL;
++ 	set_thread_name("CheckLatestVers");
++ 	// Fetch the latest version information
+  	char * latest_version = main_check_latest_version();
+- 	if (latest_version) {
+- 		if (
+diff --git a/pkgs/by-name/pr/proxysql/makefiles.patch b/pkgs/by-name/pr/proxysql/makefiles.patch
+index 6a6d003a6088..61cb744101ff 100644
+--- a/pkgs/by-name/pr/proxysql/makefiles.patch
++++ b/pkgs/by-name/pr/proxysql/makefiles.patch
+@@ -1,21 +1,29 @@
+ diff --git a/Makefile b/Makefile
+-index f8902b4f..57844bd7 100644
++index dd6b8c44..7a703858 100644
+ --- a/Makefile
+ +++ b/Makefile
+-@@ -59,11 +59,7 @@ endif
+- 
+- export MAKEOPT=-j ${NPROCS}
++@@ -73,10 +73,7 @@ endif
++ export MAKEOPT := -j${NPROCS}
+  
++ ### systemd
++-SYSTEMD := 0
+ -ifeq ($(wildcard /usr/lib/systemd/system), /usr/lib/systemd/system)
+--	SYSTEMD=1
+--else
+--	SYSTEMD=0
++-	SYSTEMD := 1
+ -endif
+-+SYSTEMD=1
+++SYSTEMD := 1
++ 
++ ### check user/group
+  USERCHECK := $(shell getent passwd proxysql)
+- GROUPCHECK := $(shell getent group proxysql)
++@@ -238,7 +235,7 @@ build_tap_test_debug: build_tap_tests_debug
++ build_tap_tests_debug: build_src_debug
++ 	cd test/tap && OPTZ="${O0} -ggdb -DDEBUG" CC=${CC} CXX=${CXX} ${MAKE} debug
+  
+-@@ -303,16 +299,10 @@ cleanbuild:
++-# ClickHouse build targets are now default build targets. 
+++# ClickHouse build targets are now default build targets.
++ # To maintain backward compatibility, ClickHouse targets are still available.
++ .PHONY: build_deps_clickhouse
++ build_deps_clickhouse: build_deps_default
++@@ -382,16 +379,10 @@ cleanbuild:
+  
+  .PHONY: install
+  install: src/proxysql
+@@ -36,11 +44,11 @@ index f8902b4f..57844bd7 100644
+  	install -m 0755 etc/init.d/proxysql /etc/init.d
+  ifeq ($(DISTRO),"CentOS Linux")
+ diff --git a/deps/Makefile b/deps/Makefile
+-index 710e070b..fd1352f6 100644
++index 25bcc603..8fafc224 100644
+ --- a/deps/Makefile
+ +++ b/deps/Makefile
+-@@ -69,10 +69,7 @@ default: $(tmpdefault)
+- 
++@@ -54,10 +54,7 @@ default: $(targets)
++ ### deps targets
+  
+  libinjection/libinjection/src/libinjection.a:
+ -	cd libinjection && rm -rf libinjection-*/ || true
+@@ -49,8 +57,8 @@ index 710e070b..fd1352f6 100644
+ -	cd libinjection/libinjection && patch -p1 < ../update-build-py3.diff
+  	cd libinjection/libinjection && patch -p1 < ../libinjection_sqli.c.patch
+  endif
+- ifeq ($(UNAME_S),Darwin)
+-@@ -86,11 +83,7 @@ libinjection: libinjection/libinjection/src/libinjection.a
++ ifeq ($(SYS_KERN),Darwin)
++@@ -71,11 +68,7 @@ libinjection: libinjection/libinjection/src/libinjection.a
+  
+  
+  libssl/openssl/libssl.a:
+@@ -61,17 +69,17 @@ index 710e070b..fd1352f6 100644
+ -#	cd libssl/openssl && patch crypto/asn1/a_time.c < ../a_time.c-multiplication-overflow.patch
+  	cd libssl/openssl && ./config no-ssl3 no-tests
+  	cd libssl/openssl && CC=${CC} CXX=${CXX} ${MAKE}
+- 	cd libssl/openssl && ln -s . lib # curl wants this path
+-@@ -108,8 +101,6 @@ ifeq ($(MIN_VERSION),$(lastword $(SORTED_VERSIONS)))
+- endif
++ 	cd libssl/openssl && ln -fs ./ lib # curl wants this path
++@@ -84,8 +77,6 @@ libssl: libssl/openssl/libssl.a
++ 
+  
+  libhttpserver/libhttpserver/build/src/.libs/libhttpserver.a: libmicrohttpd/libmicrohttpd/src/microhttpd/.libs/libmicrohttpd.a re2/re2/obj/libre2.a
+ -	cd libhttpserver && rm -rf libhttpserver-*/ || true
+ -	cd libhttpserver && tar -zxf libhttpserver-*.tar.gz
+- #ifeq ($(REQUIRE_PATCH), true)
+  	cd libhttpserver/libhttpserver && patch -p1 < ../noexcept.patch
+  	cd libhttpserver/libhttpserver && patch -p1 < ../re2_regex.patch
+-@@ -127,8 +118,6 @@ libhttpserver: libhttpserver/libhttpserver/build/src/.libs/libhttpserver.a
++ 	cd libhttpserver/libhttpserver && patch -p1 < ../final_val_post_process.patch
++@@ -103,8 +94,6 @@ libhttpserver: libhttpserver/libhttpserver/build/src/.libs/libhttpserver.a
+  
+  
+  libev/libev/.libs/libev.a:
+@@ -80,7 +88,7 @@ index 710e070b..fd1352f6 100644
+  	cd libev/libev && patch ev.c < ../ev.c-multiplication-overflow.patch
+  	cd libev/libev && ./configure
+  	cd libev/libev && CC=${CC} CXX=${CXX} ${MAKE}
+-@@ -144,8 +133,6 @@ coredumper/coredumper/src/libcoredumper.a:
++@@ -121,8 +110,6 @@ coredumper/coredumper/src/libcoredumper.a:
+  coredumper: coredumper/coredumper/src/libcoredumper.a
+  
+  curl/curl/lib/.libs/libcurl.a: libssl/openssl/libssl.a
+@@ -88,25 +96,18 @@ index 710e070b..fd1352f6 100644
+ -	cd curl && tar -zxf curl-*.tar.gz
+  #	cd curl/curl && ./configure --disable-debug --disable-ftp --disable-ldap --disable-ldaps --disable-rtsp --disable-proxy --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smb --disable-smtp --disable-gopher --disable-manual --disable-ipv6 --disable-sspi --disable-crypto-auth --disable-ntlm-wb --disable-tls-srp --without-nghttp2 --without-libidn2 --without-libssh2 --without-brotli --with-ssl=$(shell pwd)/../../libssl/openssl/ && CC=${CC} CXX=${CXX} ${MAKE}
+  	cd curl/curl && autoreconf -fi
+- ifeq ($(UNAME_S),Darwin)
+-@@ -157,16 +144,6 @@ curl: curl/curl/lib/.libs/libcurl.a
++ ifeq ($(SYS_KERN),Darwin)
++@@ -134,9 +121,6 @@ curl: curl/curl/lib/.libs/libcurl.a
+  
+  
+  libmicrohttpd/libmicrohttpd/src/microhttpd/.libs/libmicrohttpd.a:
+ -	cd libmicrohttpd && rm -rf libmicrohttpd-*/ || true
+--	cd libmicrohttpd && rm -f libmicrohttpd || true
+--ifeq ($(CENTOSVER),6)
+--	cd libmicrohttpd && ln -s libmicrohttpd-0.9.55 libmicrohttpd
+--	cd libmicrohttpd && tar -zxf libmicrohttpd-0.9.55.tar.gz
+--else
+--	cd libmicrohttpd && ln -s libmicrohttpd-0.9.75 libmicrohttpd
+--	cd libmicrohttpd && tar -zxf libmicrohttpd-0.9.75.tar.gz
++-	cd libmicrohttpd && tar -zxf libmicrohttpd-*.tar.gz
+ -#	cd libmicrohttpd/libmicrohttpd && patch src/microhttpd/connection.c < ../connection.c-snprintf-overflow.patch
+--endif
+  	cd libmicrohttpd/libmicrohttpd && ./configure --enable-https && CC=${CC} CXX=${CXX} ${MAKE}
+  
+  microhttpd: libmicrohttpd/libmicrohttpd/src/microhttpd/.libs/libmicrohttpd.a
+-@@ -182,8 +159,6 @@ cityhash: cityhash/cityhash/src/.libs/libcityhash.a
++@@ -152,8 +136,6 @@ cityhash: cityhash/cityhash/src/.libs/libcityhash.a
+  
+  
+  lz4/lz4/lib/liblz4.a:
+@@ -115,7 +116,7 @@ index 710e070b..fd1352f6 100644
+  	cd lz4/lz4 && CC=${CC} CXX=${CXX} ${MAKE}
+  
+  lz4: lz4/lz4/lib/liblz4.a
+-@@ -209,8 +184,6 @@ clickhouse-cpp: clickhouse-cpp/clickhouse-cpp/clickhouse/libclickhouse-cpp-lib-s
++@@ -171,8 +153,6 @@ clickhouse-cpp: clickhouse-cpp/clickhouse-cpp/clickhouse/libclickhouse-cpp-lib-s
+  
+  
+  libdaemon/libdaemon/libdaemon/.libs/libdaemon.a:
+@@ -124,7 +125,7 @@ index 710e070b..fd1352f6 100644
+  	cd libdaemon/libdaemon && patch -p0 < ../daemon_fork_umask.patch
+  	cd libdaemon/libdaemon && cp ../config.guess . && chmod +x config.guess && cp ../config.sub . && chmod +x config.sub && ./configure --disable-examples
+  	cd libdaemon/libdaemon && CC=${CC} CXX=${CXX} ${MAKE}
+-@@ -299,8 +272,6 @@ sqlite3: sqlite3/sqlite3/sqlite3.o
++@@ -256,8 +236,6 @@ sqlite3: sqlite3/sqlite3/sqlite3.o
+  
+  
+  libconfig/libconfig/lib/.libs/libconfig++.a:
+@@ -133,7 +134,7 @@ index 710e070b..fd1352f6 100644
+  	cd libconfig/libconfig && ./configure --disable-examples
+  	cd libconfig/libconfig && CC=${CC} CXX=${CXX} ${MAKE}
+  
+-@@ -308,9 +279,6 @@ libconfig: libconfig/libconfig/lib/.libs/libconfig++.a
++@@ -265,9 +243,6 @@ libconfig: libconfig/libconfig/lib/.libs/libconfig++.a
+  
+  
+  prometheus-cpp/prometheus-cpp/lib/libprometheus-cpp-core.a:
+@@ -143,7 +144,7 @@ index 710e070b..fd1352f6 100644
+  	cd prometheus-cpp/prometheus-cpp && patch -p1 < ../serial_exposer.patch
+  	cd prometheus-cpp/prometheus-cpp && patch -p1 < ../registry_counters_reset.patch
+  	cd prometheus-cpp/prometheus-cpp && patch -p1 < ../fix_old_distros.patch
+-@@ -339,8 +303,6 @@ re2: re2/re2/obj/libre2.a
++@@ -296,8 +271,6 @@ re2: re2/re2/obj/libre2.a
+  
+  
+  pcre/pcre/.libs/libpcre.a:
+@@ -152,3 +153,8 @@ index 710e070b..fd1352f6 100644
+  	cd pcre/pcre && patch pcretest.c < ../pcretest.c-multiplication-overflow.patch
+  	cd pcre/pcre && ./configure
+  	cd pcre/pcre && CC=${CC} CXX=${CXX} ${MAKE}
++@@ -334,4 +307,3 @@ cleanall:
++ 	cd cityhash && rm -rf cityhash-*/ || true
++ 	cd coredumper && rm -rf coredumper-*/ || true
++ .PHONY: cleanall
++-
+diff --git a/pkgs/by-name/pr/proxysql/package.nix b/pkgs/by-name/pr/proxysql/package.nix
+index edf8d11267dd..ca7ce16a8adc 100644
+--- a/pkgs/by-name/pr/proxysql/package.nix
++++ b/pkgs/by-name/pr/proxysql/package.nix
+@@ -33,13 +33,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "proxysql";
+-  version = "2.6.0";
++  version = "2.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sysown";
+     repo = "proxysql";
+     rev = finalAttrs.version;
+-    hash = "sha256-vFPTBSp5DPNRuhtSD34ah2074almS+jiYxBE1L9Pz6g=";
++    hash = "sha256-Ouz1SSc35gQaJcVQO95azkxNgLxuY712ELAwM5buEtY=";
+   };
+ 
+   patches = [
+@@ -154,7 +154,18 @@ stdenv.mkDerivation (finalAttrs: {
+               }
+               {
+                 f = "prometheus-cpp";
+-                p = prometheus-cpp;
++                p = prometheus-cpp.overrideAttrs (
++                  finalAttrs: _: {
++                    version = "1.1.0";
++
++                    src = fetchFromGitHub {
++                      owner = "jupp0r";
++                      repo = "prometheus-cpp";
++                      tag = "v${finalAttrs.version}";
++                      hash = "sha256-qx6oBxd0YrUyFq+7ArnKBqOwrl5X8RS9nErhRDUJ7+8=";
++                    };
++                  }
++                );
+               }
+             ]
+         )

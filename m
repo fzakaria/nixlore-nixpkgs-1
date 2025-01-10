@@ -1,15 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: move the plugin patch from `plugins` to `withPlugins`
-Date: Thu, 09 Jan 2025 19:27:41 +0000
-Message-ID: <369770.c2581091285@nixpkgs.nixlore.dev>
-In-Reply-To: <369770@nixpkgs.nixlore.dev>
-References: <369770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-ost: 1.1.6 -> 1.1.7
+Date: Fri, 10 Jan 2025 00:50:49 +0000
+Message-ID: <369882.c2581521996@nixpkgs.nixlore.dev>
+In-Reply-To: <369882@nixpkgs.nixlore.dev>
+References: <369882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369770#issuecomment-2581091285
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369882#issuecomment-2581521996
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq thanks, formatted now
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5066

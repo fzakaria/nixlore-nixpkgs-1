@@ -1,15 +1,15 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vscode-extensions.JohnnyMorganz.luau-lsp
-Date: Sun, 05 Jan 2025 07:09:42 +0000
-Message-ID: <335707.c2571527312@nixpkgs.nixlore.dev>
-In-Reply-To: <335707@nixpkgs.nixlore.dev>
-References: <335707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinxcontrib-jinjadomain: init at 0.5.1
+Date: Fri, 10 Jan 2025 16:40:01 +0000
+Message-ID: <335822.c2583218008@nixpkgs.nixlore.dev>
+In-Reply-To: <335822@nixpkgs.nixlore.dev>
+References: <335822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335707#issuecomment-2571527312
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335822#issuecomment-2583218008
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also like this but I think it'd be a good idea to also have a luau-lsp package with the CLI for non-vscode editors. If no one else is going to package on this I might give a try.
+Last comment still applies https://paste.fliegendewurst.eu/UI3Owd.log

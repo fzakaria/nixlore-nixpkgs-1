@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cie-middleware-linux: jre segfault on 24.11
-Date: Fri, 10 Jan 2025 22:30:16 +0000
-Message-ID: <372448.c2584556901@nixpkgs.nixlore.dev>
-In-Reply-To: <372448@nixpkgs.nixlore.dev>
-References: <372448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meld: 3.22.2 -> 3.22.3
+Date: Fri, 10 Jan 2025 22:43:19 +0000
+Message-ID: <372299.c2584614435@nixpkgs.nixlore.dev>
+In-Reply-To: <372299@nixpkgs.nixlore.dev>
+References: <372299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372448#issuecomment-2584556901
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372299#issuecomment-2584614435
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#372617 works for me, we could backport it
+Part of https://github.com/NixOS/nixpkgs/pull/372080

@@ -1,42 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sanaasim" <sanaasim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 2.2.1 -> 2.6.1
-Date: Fri, 10 Jan 2025 11:14:46 +0000
-Message-ID: <372625.patch.c79d2c82683d@nixpkgs.nixlore.dev>
-In-Reply-To: <372625@nixpkgs.nixlore.dev>
-References: <372625@nixpkgs.nixlore.dev>
+Subject: test
+Date: Fri, 10 Jan 2025 11:17:31 +0000
+Message-ID: <372626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372625/commits/c79d2c82683de02b5699ec15787c2564c927851a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372626
+X-GitHub-Login: sanaasim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+cmake_minimum_required(VERSION 3.15)
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index 4be308889b2e..4b2d44aafbbc 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "2.2.1";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-m7v31fG3ASbOFGv+IsV5IwnKyr+31i4yAAVpawvFHpo=";
-+    hash = "sha256-kMVVb5f8SEo/fc+PmRh1QskIxzbG+Y9gOufVvq5mN30=";
-   };
- 
--  vendorHash = "sha256-QIt7a+NVd3hubxKOA2kGjouBO5ve7qmIRTIVRpsXmdk=";
-+  vendorHash = "sha256-H4o38npYbF77NSO7EALjoH3EXdUCjIPDboWEhWE4hXo=";
- 
-   ldflags = [
-     "-s"
+# Project Name
+project(SplLogSample VERSION 1.0 LANGUAGES CXX)
+
+# Specify C++ standard
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Set default build type to Release
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+# Find fmt library
+find_package(fmt REQUIRED)
+
+# Include fmt as a target
+add_executable(SplLog_Sample.bin main.cpp)
+
+# Link libraries
+target_link_libraries(SplLog_Sample.bin PRIVATE fmt::fmt)
+
+# Enable warnings
+target_compile_options(SplLog_Sample.bin PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+# Set libc++ for Clang
+if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    target_compile_options(SplLog_Sample.bin PRIVATE -stdlib=libc++)
+    target_link_options(SplLog_Sample.bin PRIVATE -stdlib=libc++ -lc++abi)
+endif()
+
+#include <fmt/core.h>
+#include <fmt/chrono.h>
+#include <iostream>
+#include <chrono>
+
+int main() {
+    // Display a formatted message
+    fmt::print("Hello, {fmt}!\n");
+
+    // Display current time using fmt
+    auto now = std::chrono::system_clock::now();
+    fmt::print("Current time: {:%Y-%m-%d %H:%M:%S}\n", now);
+
+    // End program
+    std::cout << "Program finished successfully!" << std::endl;
+
+    return 0;
+}
+
+./SplLog_Sample.bin
+
+rm -rf build
+mkdir build
+cd build
+cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -G Ninja ..
+ninja
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372626

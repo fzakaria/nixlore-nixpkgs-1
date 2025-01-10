@@ -1,17 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitkraken:_10.5.0_=E2=86=92_10.6.0?=
-Date: Fri, 10 Jan 2025 13:53:57 +0000
-Message-ID: <372652.r2542494229@nixpkgs.nixlore.dev>
-In-Reply-To: <372652@nixpkgs.nixlore.dev>
-References: <372652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: 3.0.0 -> 3.0.2
+Date: Fri, 10 Jan 2025 13:54:10 +0000
+Message-ID: <372629.c2582763060@nixpkgs.nixlore.dev>
+In-Reply-To: <372629@nixpkgs.nixlore.dev>
+References: <372629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372652#pullrequestreview-2542494229
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372629#issuecomment-2582763060
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

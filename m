@@ -1,52 +1,68 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "Simon Gardling" <titaniumtown@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gpt4all: 3.4.2 -> 3.9.0
-Date: Fri, 10 Jan 2025 18:37:12 +0000
-Message-ID: <372723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] variant-lite: init at 2.0.0
+Date: Fri, 10 Jan 2025 18:37:13 +0000
+Message-ID: <372723.patch.77ad0f574f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <372723@nixpkgs.nixlore.dev>
+References: <372723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723/commits/77ad0f574f6dfb8d5c8d39d8cc1ae96c723b36db
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to init these packages as they are new dependencies to gpt4all:
-[variant-lite](https://github.com/martinmoene/variant-lite)
-[optional-lite](https://github.com/martinmoene/optional-lite)
-[string-view-lite](https://github.com/martinmoene/string-view-lite)
-[duckx](https://github.com/amiremohamadi/DuckX)
-
-Updated gpt4all to [3.9.0](https://github.com/nomic-ai/gpt4all/releases/tag/v3.9.0)
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/va/variant-lite/package.nix | 43 ++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/va/variant-lite/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372723
-base-commit: 91f1e05e59ec746cfd390eb5c6296b49ce05f73c
+diff --git a/pkgs/by-name/va/variant-lite/package.nix b/pkgs/by-name/va/variant-lite/package.nix
+new file mode 100644
+index 000000000000..4e8374440c6e
+--- /dev/null
++++ b/pkgs/by-name/va/variant-lite/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  gitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "variant-lite";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "martinmoene";
++    repo = "variant-lite";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zLyzNzeD0C4e7CYqCCsPzkqa2cH5pSbL9vNVIxdkEfc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  cmakeFlags = [
++    # https://github.com/martinmoene/variant-lite/issues/50
++    (lib.cmakeBool "VARIANT_LITE_OPT_BUILD_TESTS" false)
++  ];
++
++  doCheck = true;
++  passthru = {
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++
++  meta = {
++    description = "A C++17-like variant, a type-safe union for C++98, C++11 and later in a single-file header-only library";
++    homepage = "https://github.com/martinmoene/variant-lite";
++    changelog = "https://github.com/martinmoene/variant-lite/blob/v${finalAttrs.version}/CHANGES.txt";
++    license = lib.licenses.boost;
++    maintainers = with lib.maintainers; [ titaniumtown ];
++  };
++})

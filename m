@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.pulseaudio-qt: 1.6.1 -> 1.7.0
-Date: Fri, 10 Jan 2025 01:52:02 +0000
-Message-ID: <372533.patch.4c826d557bb0@nixpkgs.nixlore.dev>
-In-Reply-To: <372533@nixpkgs.nixlore.dev>
-References: <372533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: nativeCheckInputs -> checkInputs
+Date: Fri, 10 Jan 2025 01:52:49 +0000
+Message-ID: <372523.c2581578482@nixpkgs.nixlore.dev>
+In-Reply-To: <372523@nixpkgs.nixlore.dev>
+References: <372523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372533/commits/4c826d557bb0670918d88ee3634935cbfd44ff8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372523#issuecomment-2581578482
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/misc/pulseaudio-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/kde/misc/pulseaudio-qt/default.nix b/pkgs/kde/misc/pulseaudio-qt/default.nix
-index ae64cdd0e0f3..0160c98e7fc5 100644
---- a/pkgs/kde/misc/pulseaudio-qt/default.nix
-+++ b/pkgs/kde/misc/pulseaudio-qt/default.nix
-@@ -7,11 +7,11 @@
- }:
- mkKdeDerivation rec {
-   pname = "pulseaudio-qt";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/pulseaudio-qt/pulseaudio-qt-${version}.tar.xz";
--    hash = "sha256-8hvzDy/z5nDSBG+WYGncI/XmU/9Wus24kgwTdCZMvB4=";
-+    hash = "sha256-ahjbdt0rzD332ak3nAJSlYFyZLqh8u2Mqqx9pE4E6TE=";
-   };
- 
-   extraNativeBuildInputs = [ pkg-config ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372523`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.astroui
+- vimPlugins.fugit2-nvim
+- vimPlugins.lightline-bufferline
+- vimPlugins.nvim-nonicons
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.astroui
+- vimPlugins.fugit2-nvim
+- vimPlugins.lightline-bufferline
+- vimPlugins.nvim-nonicons
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.astroui
+- vimPlugins.fugit2-nvim
+- vimPlugins.lightline-bufferline
+- vimPlugins.nvim-nonicons
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.astroui
+- vimPlugins.fugit2-nvim
+- vimPlugins.lightline-bufferline
+- vimPlugins.nvim-nonicons
+- vimPluginsUpdater

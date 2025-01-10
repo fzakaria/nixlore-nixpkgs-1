@@ -1,15 +1,17 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.4.1 -> 1.4.2
-Date: Fri, 10 Jan 2025 17:24:10 +0000
-Message-ID: <372114.r2543026437@nixpkgs.nixlore.dev>
-In-Reply-To: <372114@nixpkgs.nixlore.dev>
-References: <372114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.3.1.5673 -> 6.2.11.5069 (x86_64-linux only)
+Date: Fri, 10 Jan 2025 17:29:35 +0000
+Message-ID: <372511.r2543035852@nixpkgs.nixlore.dev>
+In-Reply-To: <372511@nixpkgs.nixlore.dev>
+References: <372511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372114#pullrequestreview-2543026437
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372511#pullrequestreview-2543035852
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

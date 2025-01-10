@@ -1,15 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at 0-unstable-2025-01-06
-Date: Fri, 10 Jan 2025 06:07:48 +0000
-Message-ID: <371817.c2581851216@nixpkgs.nixlore.dev>
-In-Reply-To: <371817@nixpkgs.nixlore.dev>
-References: <371817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildFHSEnv: allow specifying `executableName` explicitly
+Date: Fri, 10 Jan 2025 06:10:00 +0000
+Message-ID: <371770.rc1909874904@nixpkgs.nixlore.dev>
+In-Reply-To: <371770.patch.2a2c0bf46f89@nixpkgs.nixlore.dev>
+References: <371770@nixpkgs.nixlore.dev> <371770.patch.2a2c0bf46f89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371817#issuecomment-2581851216
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371770#discussion_r1909874904
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built them, but how do I test vst2's?
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -12,9 +12,13 @@
+> [...]
+>  {
+> +  pname ? throw "You must provide either `name` or `pname`",
+> +  version ? throw "You must provide either `name` or `version`",
+> +  name ? "${pname}-${version}",
+>    runScript ? "bash",
+>    nativeBuildInputs ? [ ],
+>    extraInstallCommands ? "",
+> +  executableName ? args.pname or name,
+
+We *could* consider calling this just `executable` for simplicity's sake, although it might be a little ambiguous (?).

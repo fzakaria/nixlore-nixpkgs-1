@@ -1,39 +1,16 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsixel: 1.10.3 -> 1.10.5
-Date: Fri, 10 Jan 2025 23:06:44 +0000
-Message-ID: <372779.patch.b81c0b2e71f0@nixpkgs.nixlore.dev>
-In-Reply-To: <372779@nixpkgs.nixlore.dev>
-References: <372779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: 7.0.1 -> 8.0.0
+Date: Fri, 10 Jan 2025 23:09:07 +0000
+Message-ID: <372777.c2584726511@nixpkgs.nixlore.dev>
+In-Reply-To: <372777@nixpkgs.nixlore.dev>
+References: <372777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372779/commits/b81c0b2e71f018123e1756bcb1c9348cc9f82fd6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372777#issuecomment-2584726511
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97c78583923bcd16c0ab451e720b91bcb2cbf507)
----
- pkgs/by-name/li/libsixel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libsixel/package.nix b/pkgs/by-name/li/libsixel/package.nix
-index 3add0a77716d..eff6148ad508 100644
---- a/pkgs/by-name/li/libsixel/package.nix
-+++ b/pkgs/by-name/li/libsixel/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "libsixel";
--  version = "1.10.3";
-+  version = "1.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "libsixel";
-     repo = "libsixel";
-     rev = "v${version}";
--    sha256 = "1nny4295ipy4ajcxmmh04c796hcds0y7z7rv3qd17mj70y8j0r2d";
-+    hash = "sha256-obzBZAknN3N7+Bvtd0+JHuXcemVb7wRv+Pt4VjS6Bck=";
-   };
- 
-   buildInputs = [
+@Daru-san Only mildly related, but best place to do this i think. 
+Wanna give the desktop app thing another try? Since there has been an update, maybe something works differently now and the issue is fixed or at least easier to fix.

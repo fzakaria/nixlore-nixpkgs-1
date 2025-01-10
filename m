@@ -1,82 +1,87 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "Ypnose" <Ypnose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsixel: make linking against gd a choosable option.
-Date: Fri, 10 Jan 2025 16:27:15 +0000
-Message-ID: <372698.patch.a974e43a9086@nixpkgs.nixlore.dev>
-In-Reply-To: <372698@nixpkgs.nixlore.dev>
-References: <372698@nixpkgs.nixlore.dev>
+Subject: Build failure: alpine
+Date: Fri, 10 Jan 2025 16:32:02 +0000
+Message-ID: <372699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372698/commits/a974e43a90865245b2cd9a544299d8d7565f74a1
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372699
+X-GitHub-Login: Ypnose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsixel/package.nix | 32 ++++++++++++++++++++++------
- 1 file changed, 26 insertions(+), 6 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/li/libsixel/package.nix b/pkgs/by-name/li/libsixel/package.nix
-index 186920ccf282..76d028ced1e5 100644
---- a/pkgs/by-name/li/libsixel/package.nix
-+++ b/pkgs/by-name/li/libsixel/package.nix
-@@ -7,19 +7,33 @@
-   gdk-pixbuf,
-   gd,
-   pkg-config,
-+
-+  # Enable linking against image loading libraries as part of the
-+  # implementation of the sixel_helper_{load,write}_image_file() functions.
-+  # These helper functions are not needed for the main functionality of the
-+  # library to encode image buffers to sixels.
-+  #
-+  # libsixel already uses vendored stb image loading to provide basic
-+  # implementations, but also allows for the "gd" library to be linked for
-+  # a wider set of image formats.
-+  # This pulls in a large amount of deps bloating the resulting library.
-+  #
-+  # Default off, but configurable in case you really need it.
-+  withGd ? false,
- }:
--stdenv.mkDerivation rec {
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libsixel";
-   version = "1.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "libsixel";
-     repo = "libsixel";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-obzBZAknN3N7+Bvtd0+JHuXcemVb7wRv+Pt4VjS6Bck=";
-   };
- 
--  buildInputs = [
-+  buildInputs = lib.optionals withGd [
-     gdk-pixbuf
-     gd
-   ];
-@@ -34,8 +48,14 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dtests=enabled"
--    # build system seems to be broken here, it still seems to handle jpeg
--    # through some other ways.
-+    "-Dimg2sixel=enabled"
-+    "-Dsixel2png=enabled"
-+
-+    (lib.mesonEnable "gd" withGd)
-+
-+    # build system seems to be broken here; error message indicates pkconfig
-+    # issue.
-+    # Not to worry: jpeg and png are handled by the built-in stb and/or gd lib.
-     "-Djpeg=disabled"
-     "-Dpng=disabled"
-   ];
-@@ -47,4 +67,4 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     platforms = platforms.unix;
-   };
--}
-+})
+Steps to reproduce the behavior:
+
+1. build alpine
+
+## Build log
+
+Build Log
+```
+adrbklib.c: In function 'sort_addr_list':
+adrbklib.c:4705:64: error: passing argument 4 of 'qsort' from incompatible pointer type [-Wincompatible-pointer-types]
+ 4705 |     qsort((qsort_t *)list, (size_t)(p - list), sizeof(char *), cmp_addr);
+      |                                                                ^~~~~~~~
+      |                                                                |
+      |                                                                int (*)(const char *, const char *)
+In file included from ../include/system.h:42,
+                 from ../pith/headers.h:25,
+                 from adrbklib.c:14:
+/nix/store/kj8hbqx4ds9qm9mq7hyikxyfwwg13kzj-glibc-2.40-36-dev/include/stdlib.h:971:34: note: expected '__compar_fn_t' {aka 'int (*)(const void *, const void *)'} but argument is of type 'int (*)(const char *, const char *)'
+  971 |                    __compar_fn_t __compar) __nonnull ((1, 4));
+      |                    ~~~~~~~~~~~~~~^~~~~~~~
+adrbklib.c: In function 'adrbk_sort':
+adrbklib.c:4766:77: error: passing argument 4 of 'qsort' from incompatible pointer type [-Wincompatible-pointer-types]
+ 4765 |             (ab->sort_rule == AB_SORT_RULE_FULL_LISTS) ?
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                     
+ 4766 |                                                 cmp_cntr_by_full_lists_last :
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+      |                                                                             |
+      |                                                                             int (*)(const char *, const char *)
+ 4767 |             (ab->sort_rule == AB_SORT_RULE_FULL) ?
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                           
+ 4768 |                                                 cmp_cntr_by_full :
+      |                                                 ~~~~~~~~~~~~~~~~~~           
+ 4769 |             (ab->sort_rule == AB_SORT_RULE_NICK_LISTS) ?
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                     
+ 4770 |                                                 cmp_cntr_by_nick_lists_last :
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 4771 |             /* (ab->sort_rule == AB_SORT_RULE_NICK) */
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                       
+ 4772 |                                                 cmp_cntr_by_nick);
+      |                                                 ~~~~~~~~~~~~~~~~  
+```
+## Additional context
+
+`alpine` fails to build due to `-Wincompatible-pointer-types`. If I am not wrong, it was enabled by default with GCC 14.
+It was fixed in Debian : https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1074804
+
+## Metadata
+```
+$ nix-shell -p nix-info --run "nix-info -m"                                              
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.69, NixOS, 25.05 (Warbler), 25.05.20250108.bffc22e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/v0g0bxsd5gw6k0jz2855f8h7l1218925-source`
+```
+## Notify maintainers
+
+@rhendric
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372699

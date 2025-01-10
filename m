@@ -1,19 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.29 -> 7.30
-Date: Fri, 10 Jan 2025 09:02:29 +0000
-Message-ID: <372561.r2541871766@nixpkgs.nixlore.dev>
-In-Reply-To: <372561@nixpkgs.nixlore.dev>
-References: <372561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.mypy-boto3-*: updates
+Date: Fri, 10 Jan 2025 09:12:35 +0000
+Message-ID: <372598.c2582133634@nixpkgs.nixlore.dev>
+In-Reply-To: <372598@nixpkgs.nixlore.dev>
+References: <372598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372561#pullrequestreview-2541871766
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372598#issuecomment-2582133634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Works on x86_64 linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Command: `nixpkgs-review pr 372598`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.mypy-boto3-codebuild
+- python312Packages.mypy-boto3-codebuild.dist
+- python312Packages.mypy-boto3-compute-optimizer
+- python312Packages.mypy-boto3-compute-optimizer.dist
+- python312Packages.mypy-boto3-fms
+- python312Packages.mypy-boto3-fms.dist
+- python313Packages.mypy-boto3-codebuild
+- python313Packages.mypy-boto3-codebuild.dist
+- python313Packages.mypy-boto3-compute-optimizer
+- python313Packages.mypy-boto3-compute-optimizer.dist
+- python313Packages.mypy-boto3-fms
+- python313Packages.mypy-boto3-fms.dist

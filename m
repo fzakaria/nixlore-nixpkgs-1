@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] opam: fix opam sandboxing on nixos
-Date: Fri, 10 Jan 2025 10:36:00 +0000
-Message-ID: <372586.merged.1736505360@nixpkgs.nixlore.dev>
-In-Reply-To: <372586@nixpkgs.nixlore.dev>
-References: <372586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gx-nvim: init at 2025-01-07
+Date: Fri, 10 Jan 2025 10:40:07 +0000
+Message-ID: <372609.rc1910186493@nixpkgs.nixlore.dev>
+In-Reply-To: <372609.rc1910103104@nixpkgs.nixlore.dev>
+References: <372609@nixpkgs.nixlore.dev> <372609.rc1910103104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372586
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372609#discussion_r1910186493
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 01738efb78e5ab959bb3414fc1e18e12e9427cf9.
+> diff --git a/pkgs/applications/editors/vim/plugins/patches/gx-nvim/fix-paths.patch b/pkgs/applications/editors/vim/plugins/patches/gx-nvim/fix-paths.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/lua/gx/init.lua
+> ++++ b/lua/gx/init.lua
+> +@@ -73,7 +73,7 @@ local function get_open_browser_app()
+> +   if sysname == "Darwin" then
+> +     app = "open"
+> +   elseif sysname == "Linux" then
+> +-    app = "xdg-open"
+> ++    app = "@xdg-open@"
+
+I understand, thanks for the explanation!

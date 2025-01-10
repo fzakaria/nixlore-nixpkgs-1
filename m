@@ -1,211 +1,53 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eilvelia" <eilvelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mdformat: refactor
-Date: Fri, 10 Jan 2025 18:12:09 +0000
-Message-ID: <372674.c2583446612@nixpkgs.nixlore.dev>
-In-Reply-To: <372674@nixpkgs.nixlore.dev>
-References: <372674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tldr: 1.6.1 -> 3.3.0; switch to tldr-python-client
+Date: Fri, 10 Jan 2025 18:14:47 +0000
+Message-ID: <372718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372674#issuecomment-2583446612
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372718
+X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**Note**: This replaces [tldr-c-client](https://github.com/tldr-pages/tldr-c-client) for [tldr-python-client](https://github.com/tldr-pages/tldr-python-client). The c client is unmaintained; it is recommended to use other implementations of `tldr`. The last update of `tldr-c-client` was on Dec 13, 2023. The python client is mostly compatible with the c client (there is a client specification these implementations follow).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Some repology links:
 
-Command: `nixpkgs-review pr 372674`
+  - https://repology.org/project/tldr-python-client/versions
+  - https://repology.org/project/tldr-c-client/versions
+  - https://repology.org/project/tldr-unclassified/versions
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 16 packages failed to build:
-
-- python312Packages.mdformat-admon
-- python312Packages.mdformat-admon.dist
-- python312Packages.mdformat-gfm-alerts
-- python312Packages.mdformat-gfm-alerts.dist
-- python312Packages.mdformat-mkdocs
-- python312Packages.mdformat-mkdocs.dist
-- python312Packages.mdformat-toc
-- python312Packages.mdformat-toc.dist
-- python313Packages.mdformat-admon
-- python313Packages.mdformat-admon.dist
-- python313Packages.mdformat-gfm-alerts
-- python313Packages.mdformat-gfm-alerts.dist
-- python313Packages.mdformat-mkdocs
-- python313Packages.mdformat-mkdocs.dist
-- python313Packages.mdformat-toc
-- python313Packages.mdformat-toc.dist
-
-  :white_check_mark: 39 packages built:
-
-- mdformat
-- nbqa
-- nbqa.dist
-- python312Packages.mdformat
-- python312Packages.mdformat-beautysh
-- python312Packages.mdformat-beautysh.dist
-- python312Packages.mdformat-footnote
-- python312Packages.mdformat-footnote.dist
-- python312Packages.mdformat-frontmatter
-- python312Packages.mdformat-frontmatter.dist
-- python312Packages.mdformat-gfm
-- python312Packages.mdformat-gfm.dist
-- python312Packages.mdformat-nix-alejandra
-- python312Packages.mdformat-nix-alejandra.dist
-- python312Packages.mdformat-simple-breaks
-- python312Packages.mdformat-simple-breaks.dist
-- python312Packages.mdformat-tables
-- python312Packages.mdformat-tables.dist
-- python312Packages.mdformat.dist
-- python312Packages.mypy-boto3-builder
-- python312Packages.mypy-boto3-builder.dist
-- python313Packages.mdformat
-- python313Packages.mdformat-beautysh
-- python313Packages.mdformat-beautysh.dist
-- python313Packages.mdformat-footnote
-- python313Packages.mdformat-footnote.dist
-- python313Packages.mdformat-frontmatter
-- python313Packages.mdformat-frontmatter.dist
-- python313Packages.mdformat-gfm
-- python313Packages.mdformat-gfm.dist
-- python313Packages.mdformat-nix-alejandra
-- python313Packages.mdformat-nix-alejandra.dist
-- python313Packages.mdformat-simple-breaks
-- python313Packages.mdformat-simple-breaks.dist
-- python313Packages.mdformat-tables
-- python313Packages.mdformat-tables.dist
-- python313Packages.mdformat.dist
-- python313Packages.mypy-boto3-builder
-- python313Packages.mypy-boto3-builder.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :x: 16 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.mdformat-admon
-- python312Packages.mdformat-admon.dist
-- python312Packages.mdformat-gfm-alerts
-- python312Packages.mdformat-gfm-alerts.dist
-- python312Packages.mdformat-mkdocs
-- python312Packages.mdformat-mkdocs.dist
-- python312Packages.mdformat-toc
-- python312Packages.mdformat-toc.dist
-- python313Packages.mdformat-admon
-- python313Packages.mdformat-admon.dist
-- python313Packages.mdformat-gfm-alerts
-- python313Packages.mdformat-gfm-alerts.dist
-- python313Packages.mdformat-mkdocs
-- python313Packages.mdformat-mkdocs.dist
-- python313Packages.mdformat-toc
-- python313Packages.mdformat-toc.dist
-
-  :white_check_mark: 39 packages built:
-
-- mdformat
-- nbqa
-- nbqa.dist
-- python312Packages.mdformat
-- python312Packages.mdformat-beautysh
-- python312Packages.mdformat-beautysh.dist
-- python312Packages.mdformat-footnote
-- python312Packages.mdformat-footnote.dist
-- python312Packages.mdformat-frontmatter
-- python312Packages.mdformat-frontmatter.dist
-- python312Packages.mdformat-gfm
-- python312Packages.mdformat-gfm.dist
-- python312Packages.mdformat-nix-alejandra
-- python312Packages.mdformat-nix-alejandra.dist
-- python312Packages.mdformat-simple-breaks
-- python312Packages.mdformat-simple-breaks.dist
-- python312Packages.mdformat-tables
-- python312Packages.mdformat-tables.dist
-- python312Packages.mdformat.dist
-- python312Packages.mypy-boto3-builder
-- python312Packages.mypy-boto3-builder.dist
-- python313Packages.mdformat
-- python313Packages.mdformat-beautysh
-- python313Packages.mdformat-beautysh.dist
-- python313Packages.mdformat-footnote
-- python313Packages.mdformat-footnote.dist
-- python313Packages.mdformat-frontmatter
-- python313Packages.mdformat-frontmatter.dist
-- python313Packages.mdformat-gfm
-- python313Packages.mdformat-gfm.dist
-- python313Packages.mdformat-nix-alejandra
-- python313Packages.mdformat-nix-alejandra.dist
-- python313Packages.mdformat-simple-breaks
-- python313Packages.mdformat-simple-breaks.dist
-- python313Packages.mdformat-tables
-- python313Packages.mdformat-tables.dist
-- python313Packages.mdformat.dist
-- python313Packages.mypy-boto3-builder
-- python313Packages.mypy-boto3-builder.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :x: 16 packages failed to build:
-
-- python312Packages.mdformat-admon
-- python312Packages.mdformat-admon.dist
-- python312Packages.mdformat-gfm-alerts
-- python312Packages.mdformat-gfm-alerts.dist
-- python312Packages.mdformat-mkdocs
-- python312Packages.mdformat-mkdocs.dist
-- python312Packages.mdformat-toc
-- python312Packages.mdformat-toc.dist
-- python313Packages.mdformat-admon
-- python313Packages.mdformat-admon.dist
-- python313Packages.mdformat-gfm-alerts
-- python313Packages.mdformat-gfm-alerts.dist
-- python313Packages.mdformat-mkdocs
-- python313Packages.mdformat-mkdocs.dist
-- python313Packages.mdformat-toc
-- python313Packages.mdformat-toc.dist
-
-  :white_check_mark: 39 packages built:
-
-- mdformat
-- nbqa
-- nbqa.dist
-- python312Packages.mdformat
-- python312Packages.mdformat-beautysh
-- python312Packages.mdformat-beautysh.dist
-- python312Packages.mdformat-footnote
-- python312Packages.mdformat-footnote.dist
-- python312Packages.mdformat-frontmatter
-- python312Packages.mdformat-frontmatter.dist
-- python312Packages.mdformat-gfm
-- python312Packages.mdformat-gfm.dist
-- python312Packages.mdformat-nix-alejandra
-- python312Packages.mdformat-nix-alejandra.dist
-- python312Packages.mdformat-simple-breaks
-- python312Packages.mdformat-simple-breaks.dist
-- python312Packages.mdformat-tables
-- python312Packages.mdformat-tables.dist
-- python312Packages.mdformat.dist
-- python312Packages.mypy-boto3-builder
-- python312Packages.mypy-boto3-builder.dist
-- python313Packages.mdformat
-- python313Packages.mdformat-beautysh
-- python313Packages.mdformat-beautysh.dist
-- python313Packages.mdformat-footnote
-- python313Packages.mdformat-footnote.dist
-- python313Packages.mdformat-frontmatter
-- python313Packages.mdformat-frontmatter.dist
-- python313Packages.mdformat-gfm
-- python313Packages.mdformat-gfm.dist
-- python313Packages.mdformat-nix-alejandra
-- python313Packages.mdformat-nix-alejandra.dist
-- python313Packages.mdformat-simple-breaks
-- python313Packages.mdformat-simple-breaks.dist
-- python313Packages.mdformat-tables
-- python313Packages.mdformat-tables.dist
-- python313Packages.mdformat.dist
-- python313Packages.mypy-boto3-builder
-- python313Packages.mypy-boto3-builder.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/372718
+base-commit: c79c52d6ddeccbdfa7366d7cbd732d59ee33c36f

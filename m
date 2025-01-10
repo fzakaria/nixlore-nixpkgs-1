@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.runstats: init at 2.0.0
-Date: Fri, 10 Jan 2025 17:53:36 +0000
-Message-ID: <371277.r2543079007@nixpkgs.nixlore.dev>
-In-Reply-To: <371277@nixpkgs.nixlore.dev>
-References: <371277@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us on nix-os unstable won't launch and maxes out system memory usage
+Date: Fri, 10 Jan 2025 18:00:19 +0000
+Message-ID: <371488.c2583398770@nixpkgs.nixlore.dev>
+In-Reply-To: <371488@nixpkgs.nixlore.dev>
+References: <371488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371277#pullrequestreview-2543079007
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371488#issuecomment-2583398770
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks good to me. Thanks a lot and welcome to nixpkgs!
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+[Follow the PR tracker](https://nixpk.gs/pr-tracker.html?pr=372511) to see when the "fix" (which is just reverting back to a known-working copy of Zoom) lands in the various channels.

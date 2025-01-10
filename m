@@ -1,33 +1,60 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linux/common-config: disable FB_HYPERV when DRM_HYPERV is available
-Date: Fri, 10 Jan 2025 20:37:45 +0000
-Message-ID: <372743.patch.c00e9ebd9d2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/hyperv-guest: remove the now useless videoMode option
+Date: Fri, 10 Jan 2025 20:37:46 +0000
+Message-ID: <372743.patch.b20e6abfaf51@nixpkgs.nixlore.dev>
 In-Reply-To: <372743@nixpkgs.nixlore.dev>
 References: <372743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743/commits/c00e9ebd9d2a931518b2346bf25b7648c49c8344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743/commits/b20e6abfaf51eec59a154672344d0184e48840da
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is still for some reason preferred over DRM_HYPERV
-despite being objectively worse.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/virtualisation/hyperv-guest.nix | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 302325018eac..4fb187270ed3 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -525,6 +525,8 @@ let
-         DRM_I915_GVT_KVMGT = module;
-         # Enable Hyper-V Synthetic DRM Driver
-         DRM_HYPERV = whenAtLeast "5.14" module;
-+        # And disable the legacy framebuffer driver when we have the new one
-+        FB_HYPERV = whenAtLeast "5.14" no;
-       }
-       // lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
-         # enable HDMI-CEC on RPi boards
+diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
+index af7ef02bdcff..1bdf6ab29d39 100644
+--- a/nixos/modules/virtualisation/hyperv-guest.nix
++++ b/nixos/modules/virtualisation/hyperv-guest.nix
+@@ -6,22 +6,15 @@ let
+   cfg = config.virtualisation.hypervGuest;
+ 
+ in {
++  imports = [
++    (mkRemovedOptionModule [ "virtualisation" "hypervGuest" "videoMode" ]
++      "The video mode can now be configured via standard tools, or in Hyper-V VM settings."
++    )
++  ];
++
+   options = {
+     virtualisation.hypervGuest = {
+       enable = mkEnableOption "Hyper-V Guest Support";
+-
+-      videoMode = mkOption {
+-        type = types.str;
+-        default = "1152x864";
+-        example = "1024x768";
+-        description = ''
+-          Resolution at which to initialize the video adapter.
+-
+-          Supports screen resolution up to Full HD 1920x1080 with 32 bit color
+-          on Windows Server 2012, and 1600x1200 with 16 bit color on Windows
+-          Server 2008 R2 or earlier.
+-        '';
+-      };
+     };
+   };
+ 
+@@ -34,7 +27,7 @@ in {
+       initrd.availableKernelModules = [ "hyperv_keyboard" ];
+ 
+       kernelParams = [
+-        "video=hyperv_fb:${cfg.videoMode}" "elevator=noop"
++        "elevator=noop"
+       ];
+     };
+ 

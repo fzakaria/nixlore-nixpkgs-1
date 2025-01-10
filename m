@@ -1,44 +1,44 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] phpunit: 11.3.6 -> 11.5.2
-Date: Fri, 10 Jan 2025 20:56:41 +0000
-Message-ID: <372751.patch.fb0d571fa3da@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] phpPackages.phpstan: 1.11.8 -> 2.1.1
+Date: Fri, 10 Jan 2025 20:56:42 +0000
+Message-ID: <372751.patch.7f896629cc2a@nixpkgs.nixlore.dev>
 In-Reply-To: <372751@nixpkgs.nixlore.dev>
 References: <372751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372751/commits/fb0d571fa3daa820caf51fdb7ae93b5ac23588d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372751/commits/7f896629cc2a0c482d3f050f04fa7d029a80bfb5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d73a407a2bb72d94809b533b329c8654da8456d4)
+(cherry picked from commit 89d2e5eceb52dd9cfeb98b0d3d86a70badf2fae3)
 ---
- pkgs/by-name/ph/phpunit/package.nix | 8 ++++----
+ pkgs/development/php-packages/phpstan/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index dc3b9d470b2c..559db4ce04bd 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
+index 5701261ea371..349535b88b7b 100644
+--- a/pkgs/development/php-packages/phpstan/default.nix
++++ b/pkgs/development/php-packages/phpstan/default.nix
+@@ -6,16 +6,16 @@
  
  php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "11.3.6";
-+  version = "11.5.2";
+   pname = "phpstan";
+-  version = "1.11.8";
++  version = "2.1.1";
  
    src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
--    rev = finalAttrs.version;
--    hash = "sha256-bJdatRBrORR7KPcpRVIPYo2picQSfh8Pa0waeOZAH8Q=";
+     owner = "phpstan";
+     repo = "phpstan-src";
+-    rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-wF2OqJ0kg+wEjSq8mAyF5em5RAqjyXqKFkdAjxOrePM=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-0NVoaUFmmV4EtaErhaqLxJzCbD2WuMaVZC2OHG9+gSA=";
++    hash = "sha256-pc65TtMFsei338t73kjKO8agPhyvYfJrtKleQG7ZLlY=";
    };
  
--  vendorHash = "sha256-wRgYEwbvvEGCp7/Rat+WUkvv04JqFHssHXtJjeQZo3o=";
-+  vendorHash = "sha256-C1BmMURmAMQhDS6iAKC80wqZuYdSRPGyFpU9Jdr6snA=";
+-  vendorHash = "sha256-IHnPhV4H8xkonjllOGMmB0zibaGapc8XBrg4km/jKb4=";
++  vendorHash = "sha256-HclF1hXWKwfq+r897FV8XMG1I31RyppyDz5LdFj2Sbg=";
+   composerStrictValidation = false;
  
-   passthru = {
-     updateScript = nix-update-script { };
+   meta = {

@@ -1,17 +1,15 @@
-From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manim cannot be built on darwin
-Date: Fri, 10 Jan 2025 12:33:42 +0000
-Message-ID: <372032.c2582609309@nixpkgs.nixlore.dev>
-In-Reply-To: <372032@nixpkgs.nixlore.dev>
-References: <372032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/rl-2505: mention nvidia package change, add warning to Sway
+Date: Fri, 10 Jan 2025 13:36:57 +0000
+Message-ID: <371728.merged.1736516217@nixpkgs.nixlore.dev>
+In-Reply-To: <371728@nixpkgs.nixlore.dev>
+References: <371728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372032#issuecomment-2582609309
-X-GitHub-Login: lylythechosenone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371728
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fine on stable, but seems like it might be broken on unstable.
-
-I've been doing all of my builds with ALLOW_UNSUPPORTED_PLATFORM=1 and ALLOW_BROKEN=1 to weed out actual compilation errors from manufactured ones.
+Merged into master as d41d4be5c3244d8a54a89f474c86b3439842b108.

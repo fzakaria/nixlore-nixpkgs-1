@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.5 -> 0.3.6
-Date: Fri, 10 Jan 2025 22:16:20 +0000
-Message-ID: <372738.c2584499363@nixpkgs.nixlore.dev>
-In-Reply-To: <372738@nixpkgs.nixlore.dev>
-References: <372738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ayatana-indicator-messages: fix PIE hardening
+Date: Fri, 10 Jan 2025 22:18:02 +0000
+Message-ID: <372768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372738#issuecomment-2584499363
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372768
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we wait for the fix or... ?
+ref. #205031
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372768
+base-commit: fbb95ac8911d8c9d95a265e110021c73cafad0ed

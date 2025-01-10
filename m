@@ -1,74 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Thu, 09 Jan 2025 10:49:30 +0000
-Message-ID: <331011.c2579819667@nixpkgs.nixlore.dev>
-In-Reply-To: <331011@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 01:45:24 +0000
+Message-ID: <331011.rc1909661311@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#issuecomment-2579819667
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1909661311
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/zig/bintools.nix b/pkgs/development/compilers/zig/bintools.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +      inherit targetPrefix;
+> +    };
+> +
+> +    inherit zig;
+> +  }
+> +  ''
+> +    mkdir -p $out/bin
+> +    for tool in ar objcopy ranlib; do
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 331011`
-
----
-### `x86_64-linux`
-
-  :x: 13 packages failed to build:
-
-- backlight-auto
-- blackshades
-- colorstorm
-- cyber
-- dt
-- findup
-- zig_0_10
-- zig_0_10.doc
-- zig_0_11
-- zig_0_11.doc
-- zig_0_9
-- zig_0_9.doc
-- zon2nix
-
-  :white_check_mark: 33 packages built:
-
-- arocc
-- aroccPackages.latest-unwrapped
-- aroccStdenv
-- cargo-lambda
-- cargo-zigbuild
-- clipbuzz
-- emacsPackages.zig-mode
-- ghostty
-- ghostty.man
-- ghostty.shell_integration
-- ghostty.terminfo
-- ghostty.vim
-- glsl_analyzer
-- linuxwave
-- ly
-- mepo
-- minizign
-- ncdu
-- poop
-- river
-- river.man
-- rivercarro
-- superhtml
-- waylock
-- wayprompt
-- zf
-- zig
-- zig.doc
-- zigStdenv
-- zig_0_12
-- zig_0_12.doc
-- zls
-- ztags
+```suggestion
+    for tool in ar ld.lld objcopy ranlib; do
+```

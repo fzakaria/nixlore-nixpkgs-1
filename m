@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.8.1 -> 4.8.2, add rapiteanu as maintainer
-Date: Fri, 10 Jan 2025 19:05:48 +0000
-Message-ID: <371750.merged.1736535948@nixpkgs.nixlore.dev>
-In-Reply-To: <371750@nixpkgs.nixlore.dev>
-References: <371750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airwindows: init at 0-unstable-2025-01-06
+Date: Fri, 10 Jan 2025 19:33:56 +0000
+Message-ID: <371817.c2583769321@nixpkgs.nixlore.dev>
+In-Reply-To: <371817@nixpkgs.nixlore.dev>
+References: <371817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371750
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371817#issuecomment-2583769321
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ded47a3a41fa3c2e30f1f255ba5a7c8be0f2189.
+Squashing commits.

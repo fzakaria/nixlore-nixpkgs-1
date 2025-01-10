@@ -1,15 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: envision-unwrapped
-Date: Fri, 10 Jan 2025 04:11:34 +0000
-Message-ID: <372527.c2581704942@nixpkgs.nixlore.dev>
-In-Reply-To: <372527@nixpkgs.nixlore.dev>
-References: <372527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
+Date: Fri, 10 Jan 2025 04:12:02 +0000
+Message-ID: <372432.rc1909793691@nixpkgs.nixlore.dev>
+In-Reply-To: <372432@nixpkgs.nixlore.dev>
+References: <372432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372527#issuecomment-2581704942
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#discussion_r1909793691
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind, the patch _isn't_ applied by the module? I know that I have a module somewhere that does that and it's cursed and I should really make the patched derivation its own package so it gets built by nixpkgs-review. I'll fix the patch, and see how it was possible for this to get broken in the first place.
+> diff --git a/pkgs/by-name/xu/xunlei/package.nix b/pkgs/by-name/xu/xunlei/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  libXScrnSaver,
+> +}:
+> +
+> +let
+> +  sources = import ./sources.nix;
+> +
+> +  xunlei = stdenv.mkDerivation rec {
+> +    pname = "xunlei";
+
+This package is not provided by official xunlei website, maybe you can add a `-uos` suffix, like [wechat-uos](https://github.com/NixOS/nixpkgs/blob/bffc22eb12172e6db3c5dde9e3e5628f8e3e7912/pkgs/by-name/we/wechat-uos/package.nix#L137)

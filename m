@@ -1,17 +1,17 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-which-key: init at 0-unstable-2024-06-08
-Date: Fri, 10 Jan 2025 04:03:19 +0000
-Message-ID: <372455.c2581698143@nixpkgs.nixlore.dev>
-In-Reply-To: <372455@nixpkgs.nixlore.dev>
-References: <372455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uutils-coreutils: move to by-name, add versionCheckHook
+Date: Fri, 10 Jan 2025 04:05:03 +0000
+Message-ID: <372336.r2541505213@nixpkgs.nixlore.dev>
+In-Reply-To: <372336@nixpkgs.nixlore.dev>
+References: <372336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372455#issuecomment-2581698143
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372336#pullrequestreview-2541505213
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm.. currently running into an issue with getting the plugin to recognize the configuration files (upstream issue); whatever the default configuration it uses works fine but any changes made seems to be ignored by the plugin.
+Approved.
 
-https://github.com/alexwforsythe/tmux-which-key/issues/15
+Reviewed-by: drupol <drupol@users.noreply.github.com>

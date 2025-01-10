@@ -1,27 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syzkaller: init at 0-unstable-2024-01-09
-Date: Fri, 10 Jan 2025 20:57:02 +0000
-Message-ID: <372671.rc1911352568@nixpkgs.nixlore.dev>
-In-Reply-To: <372671.rc1911181672@nixpkgs.nixlore.dev>
-References: <372671@nixpkgs.nixlore.dev> <372671.rc1911181672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.5 -> 0.3.6
+Date: Fri, 10 Jan 2025 20:57:39 +0000
+Message-ID: <372738.c2584153701@nixpkgs.nixlore.dev>
+In-Reply-To: <372738@nixpkgs.nixlore.dev>
+References: <372738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372671#discussion_r1911352568
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372738#issuecomment-2584153701
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syzkaller/package.nix b/pkgs/by-name/sy/syzkaller/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  go,
-> +  ncurses,
-> +}:
-> +let
-> +  rev = "67d7ec0a69193b2acbb8cdb5109d5505a9128ac5";
-
-Yes, I very much agree.
+D'oh. @eeedean I forgot that the mergebot isn't working. Can you kick the tires on this for mac?

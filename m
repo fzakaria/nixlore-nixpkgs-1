@@ -1,59 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.internetarchive: 5.0.4 -> 5.1.0
-Date: Fri, 10 Jan 2025 16:58:49 +0000
-Message-ID: <372201.c2583266925@nixpkgs.nixlore.dev>
-In-Reply-To: <372201@nixpkgs.nixlore.dev>
-References: <372201@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts due to dconf profile
+Date: Fri, 10 Jan 2025 17:00:33 +0000
+Message-ID: <372216.c2583270331@nixpkgs.nixlore.dev>
+In-Reply-To: <372216@nixpkgs.nixlore.dev>
+References: <372216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372201#issuecomment-2583266925
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-2583270331
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372201`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- internetarchive (python312Packages.internetarchive)
-- python312Packages.tubeup
-- python313Packages.internetarchive
-- python313Packages.tubeup
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- internetarchive (python312Packages.internetarchive)
-- python312Packages.tubeup
-- python313Packages.internetarchive
-- python313Packages.tubeup
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- internetarchive (python312Packages.internetarchive)
-- python312Packages.tubeup
-- python313Packages.internetarchive
-- python313Packages.tubeup
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- internetarchive (python312Packages.internetarchive)
-- python312Packages.tubeup
-- python313Packages.internetarchive
-- python313Packages.tubeup
+Looks like I just needed to increase the disk size appropriately and delete `nixos.qcow2`.
+I'm not really sure it makes sense to spend more time on this if no one else is facing this issue though, and I can't really repro it easily, so I'll close it for now as reverting works for me.

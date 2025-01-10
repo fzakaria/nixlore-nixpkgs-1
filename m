@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] libsixel: 1.10.3 -> 1.10.5
-Date: Fri, 10 Jan 2025 23:06:43 +0000
-Message-ID: <372779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsixel: 1.10.3 -> 1.10.5
+Date: Fri, 10 Jan 2025 23:06:44 +0000
+Message-ID: <372779.patch.b81c0b2e71f0@nixpkgs.nixlore.dev>
+In-Reply-To: <372779@nixpkgs.nixlore.dev>
+References: <372779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372779/commits/b81c0b2e71f018123e1756bcb1c9348cc9f82fd6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #372537.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 97c78583923bcd16c0ab451e720b91bcb2cbf507)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/372779
-base-commit: 1dab772dd4a68a7bba5d9460685547ff8e17d899
+ pkgs/by-name/li/libsixel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsixel/package.nix b/pkgs/by-name/li/libsixel/package.nix
+index 3add0a77716d..eff6148ad508 100644
+--- a/pkgs/by-name/li/libsixel/package.nix
++++ b/pkgs/by-name/li/libsixel/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "libsixel";
+-  version = "1.10.3";
++  version = "1.10.5";
+ 
+   src = fetchFromGitHub {
+     owner = "libsixel";
+     repo = "libsixel";
+     rev = "v${version}";
+-    sha256 = "1nny4295ipy4ajcxmmh04c796hcds0y7z7rv3qd17mj70y8j0r2d";
++    hash = "sha256-obzBZAknN3N7+Bvtd0+JHuXcemVb7wRv+Pt4VjS6Bck=";
+   };
+ 
+   buildInputs = [

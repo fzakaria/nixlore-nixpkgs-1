@@ -1,47 +1,53 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnupg1orig: drop, perlPackages.GnuPG: drop
-Date: Fri, 10 Jan 2025 23:35:08 +0000
-Message-ID: <372786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.GnuPG: drop
+Date: Fri, 10 Jan 2025 23:35:09 +0000
+Message-ID: <372786.patch.e769ece3de1a@nixpkgs.nixlore.dev>
+In-Reply-To: <372786@nixpkgs.nixlore.dev>
+References: <372786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372786/commits/e769ece3de1acdf99ee5be45b8cabea0023f4e6a
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last upstream release of gnupg1 was 6 years ago and outside of an unused Perl package, there is no remaining usage within nixpkgs. Given it is a security sensitive package, it would be nice to remove it before running into issues.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It is still not compatible with GnuPG 2 and has no remaining usages
+within nixpkgs.
 ---
+ pkgs/top-level/perl-packages.nix | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372786
-base-commit: 2d48cf6771222c957e31eee9c7ee1be20caeb671
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6796f495eaf1..7162c0d4a942 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10984,22 +10984,6 @@ with self; {
+     };
+   };
+ 
+-  GnuPG = buildPerlPackage {
+-    pname = "GnuPG";
+-    version = "0.19";
+-    src = fetchurl {
+-      url = "mirror://cpan/authors/id/Y/YA/YANICK/GnuPG-0.19.tar.gz";
+-      hash = "sha256-r1Py0/Yyl+BGZ26uFKdilq/dKRDglyO2sRNwhiK3mJs=";
+-    };
+-    buildInputs = [ pkgs.gnupg1orig ];
+-    doCheck = false;
+-    meta = {
+-      description = "Perl interface to the GNU Privacy Guard";
+-      license = with lib.licenses; [ gpl2Plus ];
+-      mainProgram = "gpgmailtunl";
+-    };
+-  };
+-
+   GnuPGInterface = buildPerlPackage {
+     pname = "GnuPG-Interface";
+     version = "1.03";
+@@ -29530,4 +29514,5 @@ with self; {
+ 
+   Gtk2GladeXML = throw "Gtk2GladeXML has been removed"; # 2022-01-15
+   pcscperl = throw "'pcscperl' has been renamed to 'ChipcardPCSC'"; # Added 2023-12-07
++  GnuPG = throw "'GnuPG' has been removed"; # 2025-01-11
+ }

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "interdependence" <interdependence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.tsme-test: init at 6.6.68-unstable-2022-12-07
-Date: Wed, 08 Jan 2025 21:54:39 +0000
-Message-ID: <351062.merged.1736373279@nixpkgs.nixlore.dev>
-In-Reply-To: <351062@nixpkgs.nixlore.dev>
-References: <351062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.5.0 -> 1.7.1
+Date: Fri, 10 Jan 2025 21:07:31 +0000
+Message-ID: <351262.c2584195981@nixpkgs.nixlore.dev>
+In-Reply-To: <351262@nixpkgs.nixlore.dev>
+References: <351262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351062
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351262#issuecomment-2584195981
+X-GitHub-Login: interdependence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a04634d3e7409aeba2dc2cd53ffc678250cf0ae3.
+I have updated to the latest upstream release and hopefully either fixed or disabled the flaky tests.

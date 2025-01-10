@@ -1,63 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: nativeCheckInputs -> checkInputs
-Date: Fri, 10 Jan 2025 01:52:49 +0000
-Message-ID: <372523.c2581578482@nixpkgs.nixlore.dev>
-In-Reply-To: <372523@nixpkgs.nixlore.dev>
-References: <372523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Modular services
+Date: Fri, 10 Jan 2025 02:00:50 +0000
+Message-ID: <372170.c2581585799@nixpkgs.nixlore.dev>
+In-Reply-To: <372170@nixpkgs.nixlore.dev>
+References: <372170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372523#issuecomment-2581578482
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2581585799
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+About naming, it seems you haven't considered changing the 'services' part 🤔
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Systemd base resource names are `units` not `services`, and this terminology works for all resource types that systemd supports, like services, timer, target, socket, mount...
 
-Command: `nixpkgs-review pr 372523`
+So in our case we could have `system.units` ?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- vimPlugins.astroui
-- vimPlugins.fugit2-nvim
-- vimPlugins.lightline-bufferline
-- vimPlugins.nvim-nonicons
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- vimPlugins.astroui
-- vimPlugins.fugit2-nvim
-- vimPlugins.lightline-bufferline
-- vimPlugins.nvim-nonicons
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- vimPlugins.astroui
-- vimPlugins.fugit2-nvim
-- vimPlugins.lightline-bufferline
-- vimPlugins.nvim-nonicons
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- vimPlugins.astroui
-- vimPlugins.fugit2-nvim
-- vimPlugins.lightline-bufferline
-- vimPlugins.nvim-nonicons
-- vimPluginsUpdater
+Although this might easily increase the coverage support for types of manageable systemd resources, it might be too much for this proposal 🤔

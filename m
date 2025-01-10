@@ -1,62 +1,61 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] php84Packages.psysh: 0.12.4 -> 0.12.7
-Date: Fri, 10 Jan 2025 20:56:38 +0000
-Message-ID: <372751.patch.291da3a2a07f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] phpdocumentor: minor cleanup
+Date: Fri, 10 Jan 2025 20:56:39 +0000
+Message-ID: <372751.patch.121167f7a1fa@nixpkgs.nixlore.dev>
 In-Reply-To: <372751@nixpkgs.nixlore.dev>
 References: <372751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372751/commits/291da3a2a07f767af6fe8f10bd004e23c409bf9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372751/commits/121167f7a1faedbaddbdd6e61ea76b2515a694f4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b110c184628ff959a60a6b856bbcc20949ddf0d)
+(cherry picked from commit 709b0eaae01f651fcd8535b4c68fd6b3d61e81b4)
 ---
- pkgs/development/php-packages/psysh/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ph/phpdocumentor/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-index ffa163168286..a574bcc0757e 100644
---- a/pkgs/development/php-packages/psysh/default.nix
-+++ b/pkgs/development/php-packages/psysh/default.nix
-@@ -7,19 +7,19 @@
+diff --git a/pkgs/by-name/ph/phpdocumentor/package.nix b/pkgs/by-name/ph/phpdocumentor/package.nix
+index d67758673a10..7960dea77176 100644
+--- a/pkgs/by-name/ph/phpdocumentor/package.nix
++++ b/pkgs/by-name/ph/phpdocumentor/package.nix
+@@ -1,7 +1,8 @@
+-{ lib
+-, php
+-, fetchFromGitHub
+-, makeBinaryWrapper
++{
++  lib,
++  php,
++  fetchFromGitHub,
++  makeBinaryWrapper,
+ }:
  
- let
-   pname = "psysh";
--  version = "0.12.4";
-+  version = "0.12.7";
- 
+ php.buildComposerProject (finalAttrs: {
+@@ -11,7 +12,7 @@ php.buildComposerProject (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "bobthecow";
-     repo = "psysh";
--    rev = "v${version}";
--    hash = "sha256-Zvo0QWHkQhYD9OeT8cgTo2AW5tClzQfwdohSUd8pRBQ=";
-+    tag = "v${version}";
-+    hash = "sha256-dgMUz7lB1XoJ08UvF9XMZGVXYcFK9sNnSb+pcwfeoqQ=";
+     owner = "phpDocumentor";
+     repo = "phpDocumentor";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-zpAKygpxyKYfefa5ag76saTSQNLon/v3rYkl0Nj2+FM=";
    };
  
-   composerLock = fetchurl {
-     name = "composer.lock";
-     url = "https://github.com/bobthecow/psysh/releases/download/v${version}/composer-v${version}.lock";
--    hash = "sha256-PQDWShzvTY8yF+OUPVJAV0HMx0/KnA03TDhZUM7ppXw=";
-+    hash = "sha256-JYJksHKyKKhU248hLPaNXFCh3X+5QiT8iNKzeGc1ZPw=";
-   };
- in
- php.buildComposerProject2 (finalAttrs: {
-@@ -40,12 +40,12 @@ php.buildComposerProject2 (finalAttrs: {
+@@ -22,14 +23,10 @@ php.buildComposerProject (finalAttrs: {
  
-     preBuild = ''
-       composer config platform.php 7.4
--      composer require --no-update symfony/polyfill-iconv:1.29 symfony/polyfill-mbstring:1.29
-+      composer require --no-update symfony/polyfill-iconv:1.31 symfony/polyfill-mbstring:1.31
-       composer require --no-update --dev roave/security-advisories:dev-latest
-       composer update --lock --no-install
-     '';
+   nativeBuildInputs = [ makeBinaryWrapper ];
  
--    vendorHash = "sha256-tKy2A3dGGmZZzZF0JxtG6NYMfG/paQsuxAO1y3GfCsA=";
-+    vendorHash = "sha256-ODUfR7PsM1YKkEIl4KEAHcY2irqlqMGlpvmEYV1M2jk=";
-   };
+-  installPhase = ''
+-    runHook preInstall
+-
++  postInstall = ''
+     wrapProgram "$out/bin/phpdoc" \
+       --set-default APP_CACHE_DIR /tmp \
+       --set-default APP_LOG_DIR /tmp/log
+-
+-    runHook postInstall
+   '';
  
    meta = {

@@ -1,49 +1,47 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n98-magerun: upgrade script limit to 2.x tags
-Date: Fri, 10 Jan 2025 11:13:56 +0000
-Message-ID: <372624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n98-magerun: upgrade script limit to 2.x tags
+Date: Fri, 10 Jan 2025 11:13:57 +0000
+Message-ID: <372624.patch.5a681f2e92b0@nixpkgs.nixlore.dev>
+In-Reply-To: <372624@nixpkgs.nixlore.dev>
+References: <372624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372624/commits/5a681f2e92b02716c9d4fc4bebefc5f7a35e2cb0
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevent upgrade script from attempting to use 1.x tag. This package isn't actively maintained, so we shouldn't expect v3.
-
-Like https://github.com/NixOS/nixpkgs/pull/370255
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Prevent upgrade script from attempting to use 1.x tag.
+This package isn't actively maintained, so we shouldn't expect v3.
 ---
+ pkgs/by-name/n9/n98-magerun/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372624
-base-commit: 5ff65b08311247fb3d059e84cf54b1e914c87109
+diff --git a/pkgs/by-name/n9/n98-magerun/package.nix b/pkgs/by-name/n9/n98-magerun/package.nix
+index 2aadbf8a837b..c7012f32b1eb 100644
+--- a/pkgs/by-name/n9/n98-magerun/package.nix
++++ b/pkgs/by-name/n9/n98-magerun/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   php81,
++  nix-update-script,
+ }:
+ 
+ php81.buildComposerProject (finalAttrs: {
+@@ -17,6 +18,14 @@ php81.buildComposerProject (finalAttrs: {
+ 
+   vendorHash = "sha256-n608AY6AQdVuN3hfVQk02vJQ6hl/0+4LVBOsBL5o3+8=";
+ 
++  passthru.updateScript = nix-update-script {
++    # Excludes 1.x versions from the Github tags list
++    extraArgs = [
++      "--version-regex"
++      "^(2\\.(.*))"
++    ];
++  };
++
+   meta = {
+     changelog = "https://magerun.net/category/magerun/";
+     description = "Swiss army knife for Magento1/OpenMage developers";

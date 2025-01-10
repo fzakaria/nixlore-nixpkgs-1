@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonhoo" <jonhoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
-Date: Fri, 10 Jan 2025 13:54:43 +0000
-Message-ID: <372432.r2542493258@nixpkgs.nixlore.dev>
-In-Reply-To: <372432@nixpkgs.nixlore.dev>
-References: <372432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cago-hakari: 0.9.33 -> 0.9.35
+Date: Fri, 10 Jan 2025 13:58:57 +0000
+Message-ID: <372314.c2582772206@nixpkgs.nixlore.dev>
+In-Reply-To: <372314@nixpkgs.nixlore.dev>
+References: <372314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#pullrequestreview-2542493258
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372314#issuecomment-2582772206
+X-GitHub-Login: jonhoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Heh, I don't know about an honour, but always fun to meet someone who values what I've put out there :)
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Squashed and force-pushed 👍

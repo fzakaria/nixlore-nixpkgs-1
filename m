@@ -1,17 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "LinuxWhatA" <LinuxWhatA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: envision-unwrapped
-Date: Fri, 10 Jan 2025 04:19:24 +0000
-Message-ID: <372527.c2581711077@nixpkgs.nixlore.dev>
-In-Reply-To: <372527@nixpkgs.nixlore.dev>
-References: <372527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
+Date: Fri, 10 Jan 2025 04:21:03 +0000
+Message-ID: <372432.rc1909802368@nixpkgs.nixlore.dev>
+In-Reply-To: <372432.rc1909793691@nixpkgs.nixlore.dev>
+References: <372432@nixpkgs.nixlore.dev> <372432.rc1909793691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372527#issuecomment-2581711077
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#discussion_r1909802368
+X-GitHub-Login: LinuxWhatA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The plot thickens. I can't reproduce the failing derivation, even when enabling the envision NixOS module. It looks like you're on a fairly recent nixpkgs; can you update to the latest nixpkgs unstable just to make sure it wasn't a one-off regression?
+> diff --git a/pkgs/by-name/xu/xunlei/package.nix b/pkgs/by-name/xu/xunlei/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  libXScrnSaver,
+> +}:
+> +
+> +let
+> +  sources = import ./sources.nix;
+> +
+> +  xunlei = stdenv.mkDerivation rec {
+> +    pname = "xunlei";
 
-I checked the blame for the file; while I've submitted PRs against envision recently, none of them have been merged. The last version bump was a month ago, and the patch was added since then, iirc. Nothing should have changed to cause the patch to not apply.
+Okay, then I'll change it to `xunlei-uos`

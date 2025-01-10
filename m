@@ -1,52 +1,75 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.periodictable: 1.7.1 -> 2.0.2
-Date: Fri, 10 Jan 2025 14:07:39 +0000
-Message-ID: <372661.patch.1951dc2f1fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.periodictable: refactor
+Date: Fri, 10 Jan 2025 14:07:40 +0000
+Message-ID: <372661.patch.4f96879c9d8b@nixpkgs.nixlore.dev>
 In-Reply-To: <372661@nixpkgs.nixlore.dev>
 References: <372661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372661/commits/1951dc2f1fb4e90198ee7f2795de6b29190762aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372661/commits/4f96879c9d8bebd35ddc1a78886d6a4da55fb015
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-periodictable/periodictable/compare/refs/tags/v1.7.1...v2.0.2
 ---
- .../python-modules/periodictable/default.nix         | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/periodictable/default.nix  | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/periodictable/default.nix b/pkgs/development/python-modules/periodictable/default.nix
-index 31b5b0a4500f..5e6c229c2f7b 100644
+index 5e6c229c2f7b..1bde32797813 100644
 --- a/pkgs/development/python-modules/periodictable/default.nix
 +++ b/pkgs/development/python-modules/periodictable/default.nix
-@@ -1,6 +1,6 @@
- {
+@@ -2,8 +2,10 @@
    lib,
--  fetchPypi,
-+  fetchFromGitHub,
+   fetchFromGitHub,
    buildPythonPackage,
++  setuptools,
    numpy,
    pyparsing,
-@@ -10,14 +10,16 @@
- 
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+ }:
+@@ -11,9 +13,9 @@
  buildPythonPackage rec {
    pname = "periodictable";
--  version = "1.7.1";
-+  version = "2.0.2";
-   format = "setuptools";
+   version = "2.0.2";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Q9fbcjPWszli+D156lT0fDuSPT6DQDy8A/WPNTr0tSw=";
-+  src = fetchFromGitHub {
-+    owner = "python-periodictable";
-+    repo = "periodictable";
-+    tag = "v${version}";
-+    hash = "sha256-nI6hiLnqmVXT06pPkHCBEMTxZhfnZJqSImW3V9mJ4+8=";
+   src = fetchFromGitHub {
+     owner = "python-periodictable";
+@@ -22,19 +24,24 @@ buildPythonPackage rec {
+     hash = "sha256-nI6hiLnqmVXT06pPkHCBEMTxZhfnZJqSImW3V9mJ4+8=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     numpy
+     pyparsing
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "periodictable" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Extensible periodic table of the elements";
+     homepage = "https://github.com/pkienzle/periodictable";
+-    license = licenses.publicDomain;
+-    maintainers = with maintainers; [ rprospero ];
++    license = lib.licenses.publicDomain;
++    maintainers = with lib.maintainers; [ rprospero ];
+   };
+ }

@@ -1,17 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bdfresize: fix configure
-Date: Fri, 10 Jan 2025 22:18:59 +0000
-Message-ID: <368874.r2544095039@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 22:19:16 +0000
+Message-ID: <368874.c2584511381@nixpkgs.nixlore.dev>
 In-Reply-To: <368874@nixpkgs.nixlore.dev>
 References: <368874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368874#pullrequestreview-2544095039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368874#issuecomment-2584511381
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368874`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bdfresize
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bdfresize
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- bdfresize
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- bdfresize

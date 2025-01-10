@@ -1,115 +1,126 @@
-From: "Simon Gardling" <titaniumtown@proton.me>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gpt4all: 3.4.2 -> 3.9.0
-Date: Fri, 10 Jan 2025 18:37:17 +0000
-Message-ID: <372723.patch.192a52188cb7@nixpkgs.nixlore.dev>
-In-Reply-To: <372723@nixpkgs.nixlore.dev>
-References: <372723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] php84Packages.composer: 2.8.1 -> 2.8.4
+Date: Fri, 10 Jan 2025 18:41:17 +0000
+Message-ID: <372696.c2583549686@nixpkgs.nixlore.dev>
+In-Reply-To: <372696@nixpkgs.nixlore.dev>
+References: <372696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723/commits/192a52188cb7a31dd8482acb438e793f53d5d98e
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696#issuecomment-2583549686
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpt4all/package.nix | 46 ++++++++++++++++++-----------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
-index 118df97d6797..61921ee2d068 100644
---- a/pkgs/by-name/gp/gpt4all/package.nix
-+++ b/pkgs/by-name/gp/gpt4all/package.nix
-@@ -4,10 +4,15 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchurl,
--  fetchpatch,
-   cmake,
--  qt6,
-+  boost,
-   fmt,
-+  duckx,
-+  expected-lite,
-+  optional-lite,
-+  string-view-lite,
-+  variant-lite,
-+  qt6,
-   shaderc,
-   vulkan-headers,
-   wayland,
-@@ -18,14 +23,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpt4all";
--  version = "3.4.2";
-+  version = "3.9.0";
- 
-   src = fetchFromGitHub {
-     fetchSubmodules = true;
--    hash = "sha256-QzU22y6tt3UhazVSPcFuKejH4AV+mw7JExH61NtAKoM=";
-+    hash = "sha256-DbMoDdP7tEku3zZiCOmPz3iHQF5acg97gd+tLKoFu/o=";
-     owner = "nomic-ai";
-     repo = "gpt4all";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-   };
- 
-   embed_model = fetchurl {
-@@ -35,14 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./embedding-local.patch
--    (fetchpatch {
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/004-fix-build-with-qt-6.8.0.diff?h=gpt4all-chat&id=d14b12cb63fae95e578aa839a570189a23833051";
--      sha256 = "3Zur9KFn45f4dgAzOF7p1q42IdLqXwioN4zMiBbWbVU=";
--      # remove the `gpt4all-chat` part of the paths as sourceRoot is gpt4all-chat
--      stripLen = 1;
--    })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "duckx::duckx QXlsx" "duckx QXlsx"
-+  '';
-+
-   sourceRoot = "${finalAttrs.src.name}/gpt4all-chat";
- 
-   nativeBuildInputs =
-@@ -57,7 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs =
-     [
-+      expected-lite
-+      optional-lite
-+      string-view-lite
-+      variant-lite
-+      boost
-       fmt
-+      duckx
-       qt6.qtwayland
-       qt6.qtquicktimeline
-       qt6.qtsvg
-@@ -80,14 +90,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags =
-     [
--      "-DKOMPUTE_OPT_USE_BUILT_IN_VULKAN_HEADER=OFF"
--      "-DKOMPUTE_OPT_DISABLE_VULKAN_VERSION_CHECK=ON"
--      "-DKOMPUTE_OPT_USE_BUILT_IN_FMT=OFF"
--      "-DGGML_VULKAN=ON"
--      "-DGGML_KOMPUTE=ON"
-+      (lib.cmakeBool "KOMPUTE_OPT_USE_BUILT_IN_VULKAN_HEADER" false)
-+      (lib.cmakeBool "KOMPUTE_OPT_DISABLE_VULKAN_VERSION_CHECK" true)
-+      (lib.cmakeBool "KOMPUTE_OPT_USE_BUILT_IN_FMT" false)
-+
-+      # https://github.com/NixOS/nixpkgs/issues/298997
-+      # https://github.com/nomic-ai/gpt4all/issues/3468
-+      (lib.cmakeBool "LLMODEL_KOMPUTE" false)
-     ]
-     ++ lib.optionals (!cudaSupport) [
--      "-DLLMODEL_CUDA=OFF"
-+      (lib.cmakeBool "LLMODEL_CUDA" false)
-     ];
- 
-   postInstall = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372696`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- php81Packages.psysh
+- php82Packages.psysh
+- php83Packages.psysh
+- php84Packages.psysh
+
+  :white_check_mark: 94 packages built:
+
+- adminer
+- agorakit
+- bookstack
+- composer-require-checker
+- davis
+- firefly-iii
+- firefly-iii-data-importer
+- flarum
+- grocy
+- invoiceplane
+- kimai
+- laravel
+- librenms
+- movim
+- n98-magerun
+- n98-magerun2
+- paratest
+- pdepend
+- pest
+- phel
+- php81Packages.box (php82Packages.box ,php83Packages.box ,php84Packages.box)
+- php81Packages.castor
+- php81Packages.composer
+- php81Packages.composer-local-repo-plugin
+- php81Packages.cyclonedx-php-composer
+- php81Packages.deployer
+- php81Packages.grumphp
+- php81Packages.phan
+- php81Packages.phing
+- php81Packages.phive
+- php81Packages.php-codesniffer
+- php81Packages.php-cs-fixer
+- php81Packages.php-parallel-lint
+- php81Packages.phpinsights
+- php81Packages.phpmd
+- php81Packages.phpstan
+- php81Packages.psalm
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.deployer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.phpstan
+- php82Packages.psalm
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.deployer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.phpstan
+- php83Packages.psalm
+- php84Packages.castor
+- php84Packages.composer
+- php84Packages.composer-local-repo-plugin
+- php84Packages.cyclonedx-php-composer
+- php84Packages.deployer
+- php84Packages.grumphp
+- php84Packages.phan
+- php84Packages.phing
+- php84Packages.phive
+- php84Packages.php-codesniffer
+- php84Packages.php-cs-fixer
+- php84Packages.php-parallel-lint
+- php84Packages.phpinsights
+- php84Packages.phpmd
+- php84Packages.phpstan
+- php84Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- roave-backward-compatibility-check
+- robo
+- simplesamlphp
+- snipe-it
+- vimPlugins.phpactor

@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: add eval summary before requesting reviewers
-Date: Fri, 10 Jan 2025 18:29:38 +0000
-Message-ID: <371528.c2583508366@nixpkgs.nixlore.dev>
-In-Reply-To: <371528@nixpkgs.nixlore.dev>
-References: <371528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: 0.0.3836 -> 0.0.3894
+Date: Fri, 10 Jan 2025 19:32:05 +0000
+Message-ID: <371345.c2583761048@nixpkgs.nixlore.dev>
+In-Reply-To: <371345@nixpkgs.nixlore.dev>
+References: <371345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371528#issuecomment-2583508366
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371345#issuecomment-2583761048
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about [continue-on-error](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#jobsjob_idstepscontinue-on-error)
-
-That would still make the tag job itself green in that case. If we instead split the review request itself from "preparing the list of maintainers", we could put the condition "if more than 10 reviewers" into a GHA `if: ...` - this would give us a skipped visual appearance for that case.
+Adding @Aleksanaa - you merged the last couple of Verible updates.

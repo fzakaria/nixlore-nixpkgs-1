@@ -1,49 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.mdformat: refactor
-Date: Fri, 10 Jan 2025 14:53:19 +0000
-Message-ID: <372674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.mdformat: limit to newer Python release
+Date: Fri, 10 Jan 2025 14:53:20 +0000
+Message-ID: <372674.patch.3f2620e7b63e@nixpkgs.nixlore.dev>
+In-Reply-To: <372674@nixpkgs.nixlore.dev>
+References: <372674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372674/commits/3f2620e7b63e2fae7b9e81f22e78a22683e75db6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/executablebooks/mdformat/compare/refs/tags/0.7.19...0.7.21
-
-Changelog: https://github.com/executablebooks/mdformat/blob/0.7.21/docs/users/changelog.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/mdformat/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372674
-base-commit: 77e667a3ed58c9adca803216cbe9af61c84905a4
+diff --git a/pkgs/development/python-modules/mdformat/default.nix b/pkgs/development/python-modules/mdformat/default.nix
+index 393d877370c2..c9c3040424d9 100644
+--- a/pkgs/development/python-modules/mdformat/default.nix
++++ b/pkgs/development/python-modules/mdformat/default.nix
+@@ -2,12 +2,10 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  importlib-metadata,
+   markdown-it-py,
+   pytestCheckHook,
+   pythonOlder,
+   setuptools,
+-  tomli,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,7 +13,7 @@ buildPythonPackage rec {
+   version = "0.7.22";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "executablebooks";
+@@ -26,10 +24,7 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies =
+-    [ markdown-it-py ]
+-    ++ lib.optionals (pythonOlder "3.11") [ tomli ]
+-    ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
++  dependencies = [ markdown-it-py ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 

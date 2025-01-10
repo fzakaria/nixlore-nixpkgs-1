@@ -1,15 +1,15 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gx-nvim: init at 2025-01-07
-Date: Fri, 10 Jan 2025 09:59:50 +0000
-Message-ID: <372609.c2582253516@nixpkgs.nixlore.dev>
-In-Reply-To: <372609@nixpkgs.nixlore.dev>
-References: <372609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.rns: 0.8.8 -> 0.8.9
+Date: Fri, 10 Jan 2025 10:01:26 +0000
+Message-ID: <372595.merged.1736503286@nixpkgs.nixlore.dev>
+In-Reply-To: <372595@nixpkgs.nixlore.dev>
+References: <372595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372609#issuecomment-2582253516
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372595
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw that @chrishrb started working on this in #341240 again. Feel free to close this PR if you think we should just continue working on that PR instead.
+Merged into master as 104281915cdb8940f6424df6d4b4ef3267cccbdc.

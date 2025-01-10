@@ -1,13 +1,13 @@
-From: "orvitpng" <orvitpng@users.noreply.github.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] polymc-unwrapped: init at 7.0, polymc: init at 7.0
-Date: Fri, 10 Jan 2025 20:48:13 +0000
-Message-ID: <369915.rc1911329585@nixpkgs.nixlore.dev>
-In-Reply-To: <369915.rc1908704285@nixpkgs.nixlore.dev>
-References: <369915@nixpkgs.nixlore.dev> <369915.rc1908704285@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 21:20:21 +0000
+Message-ID: <369915.rc1911411410@nixpkgs.nixlore.dev>
+In-Reply-To: <369915.rc1908708329@nixpkgs.nixlore.dev>
+References: <369915@nixpkgs.nixlore.dev> <369915.rc1908708329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915#discussion_r1911329585
-X-GitHub-Login: orvitpng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915#discussion_r1911411410
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/po/polymc/package.nix b/pkgs/by-name/po/polymc/package.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +  xrandr,
+> +          gamemode.lib
+> +          mangohud-lib
+> +        ]
+> +        ++ additionalLibs;
 > +
-> +  jdks ? [
-> +    jdk21
-> +    jdk17
-> +    jdk8
-> +  ],
-> +  enableTweaks ? stdenv.hostPlatform.isLinux,
+> +      runtimePrograms = [
+> +        xrandr
+> +        mesa-demos
 
-Yes, now that I think back on it, gamemode being a compile dependency would make separating it be useful.
+Indeed - there exists `pkgs.glxinfo`, but that appears to be an alias to `mesa-demos`, which I was unaware of until now. Perhaps, we should still add a comment noting why this is included here.

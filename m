@@ -1,24 +1,91 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorta: cleanup
-Date: Fri, 10 Jan 2025 07:54:39 +0000
-Message-ID: <372512.rc1909958355@nixpkgs.nixlore.dev>
-In-Reply-To: <372512.rc1909945953@nixpkgs.nixlore.dev>
-References: <372512@nixpkgs.nixlore.dev> <372512.rc1909945953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add missing dependencies
+Date: Fri, 10 Jan 2025 07:59:11 +0000
+Message-ID: <372552.c2581998641@nixpkgs.nixlore.dev>
+In-Reply-To: <372552@nixpkgs.nixlore.dev>
+References: <372552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372512#discussion_r1909958355
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372552#issuecomment-2581998641
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
-> @@ -72,7 +79,9 @@ python3Packages.buildPythonApplication rec {
->      ''
->        export HOME=$(mktemp -d)
->        export FONTCONFIG_FILE=${fontsConf};
-> -      # For tests/test_misc.py::test_autostart
-> +    ''
-> +    # For tests/test_misc.py::test_autostart
+## `nixpkgs-review` result
 
-I agree with this change.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372552`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- vimPlugins.cmp-conjure
+- vimPlugins.conjure
+- vimPlugins.lispdocs-nvim
+- vimPlugins.neotest-gtest
+- vimPlugins.neotest-minitest
+- vimPlugins.neotest-rspec
+- vimPlugins.nvim-java
+- vimPlugins.nvim-java-test
+- vimPlugins.nvim-test
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.typescript-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- vimPlugins.cmp-conjure
+- vimPlugins.conjure
+- vimPlugins.lispdocs-nvim
+- vimPlugins.neotest-gtest
+- vimPlugins.neotest-minitest
+- vimPlugins.neotest-rspec
+- vimPlugins.nvim-java
+- vimPlugins.nvim-java-test
+- vimPlugins.nvim-test
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.typescript-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- vimPlugins.cmp-conjure
+- vimPlugins.conjure
+- vimPlugins.lispdocs-nvim
+- vimPlugins.neotest-gtest
+- vimPlugins.neotest-minitest
+- vimPlugins.neotest-rspec
+- vimPlugins.nvim-java
+- vimPlugins.nvim-java-test
+- vimPlugins.nvim-test
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.typescript-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- vimPlugins.cmp-conjure
+- vimPlugins.conjure
+- vimPlugins.lispdocs-nvim
+- vimPlugins.neotest-gtest
+- vimPlugins.neotest-minitest
+- vimPlugins.neotest-rspec
+- vimPlugins.nvim-java
+- vimPlugins.nvim-java-test
+- vimPlugins.nvim-test
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.typescript-nvim
+- vimPluginsUpdater

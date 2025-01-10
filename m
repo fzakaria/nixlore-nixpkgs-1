@@ -1,27 +1,31 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: init at 0.9.7
-Date: Fri, 10 Jan 2025 15:54:19 +0000
-Message-ID: <372249.rc1910570764@nixpkgs.nixlore.dev>
-In-Reply-To: <372249.rc1910420696@nixpkgs.nixlore.dev>
-References: <372249@nixpkgs.nixlore.dev> <372249.rc1910420696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvidia-container: fix cross-compilation for aarch64-linux
+Date: Fri, 10 Jan 2025 16:01:51 +0000
+Message-ID: <372148.rc1910582699@nixpkgs.nixlore.dev>
+In-Reply-To: <372148.patch.a5fef0d0f4bc@nixpkgs.nixlore.dev>
+References: <372148@nixpkgs.nixlore.dev> <372148.patch.a5fef0d0f4bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372249#discussion_r1910570764
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372148#discussion_r1910582699
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/by-name/li/libnvidia-container/package.nix b/pkgs/by-name/li/libnvidia-container/package.nix
+> @@ -84,12 +84,19 @@ stdenv.mkDerivation rec {
 > [...]
-> +    tag = "v${version}";
-> +    hash = "sha256-imox/aKbW4sUX3zZbegK2BrBnyZ8Sal91NkuTHCcXxQ=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  sourceRoot = "${src.name}/apps/readest-app";
-> +
-> +  cargoLock.lockFile = ./Cargo.lock;
+>        -e 's#all: shared static tools#all: shared tools#g' \
+>        -e '/$(INSTALL) -m 644 $(LIB_STATIC) $(DESTDIR)$(libdir)/d' \
+> -      -e '/$(INSTALL) -m 755 $(libdir)\/$(LIBGO_SHARED) $(DESTDIR)$(libdir)/d'
+> +      -e '/$(INSTALL) -m 755 $(libdir)\/$(LIBGO_SHARED) $(DESTDIR)$(libdir)/d' \
+> +      -e "s,pkg-config,$PKG_CONFIG,g"
+> +    sed -i mk/common.mk \
+> +      -e "s,objcopy,$OBJCOPY,g" \
+> +      -e "s,ldconfig,true,g"
 
-Could you please report this problem upstream?
+```suggestion
+    substituteInPlace mk/common.mk \
+      --replace-fail objcopy '$OBJCOPY' \
+      --replace-fail ldconfig true        
+```

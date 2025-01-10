@@ -1,30 +1,32 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] dotnetFixupHook: append *Phases with appendToVar
-Date: Fri, 10 Jan 2025 15:45:56 +0000
-Message-ID: <372688.patch.fb5f40941870@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] qt5.wrapQtAppsHook: append *Phases with appendToVar
+Date: Fri, 10 Jan 2025 15:45:57 +0000
+Message-ID: <372688.patch.71444745eec5@nixpkgs.nixlore.dev>
 In-Reply-To: <372688@nixpkgs.nixlore.dev>
 References: <372688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372688/commits/fb5f40941870492ae64e9ef5f69d6bc94b1cb48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372688/commits/71444745eec52fdc6075279171459ef70ba53726
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8d4a65cb17eb3ddec8f742f424a6d195500f281)
+(cherry picked from commit 3e7009dee38ccf8d188e5bbcc69df4fd656d5821)
 ---
- .../dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh       | 2 +-
+ pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh
-index 60e1e327274a..8d4315350ad5 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh
-@@ -97,5 +97,5 @@ dotnetFixupHook() {
+diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+index 94df0a1a8e66..413368268aa2 100644
+--- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+@@ -65,7 +65,7 @@ qtOwnPathsHook() {
+     qtHostPathHook "${!outputBin}"
  }
  
- if [[ -z "${dontFixup-}" && -z "${dontDotnetFixup-}" ]]; then
--    preFixupPhases+=" dotnetFixupHook"
-+    appendToVar preFixupPhases dotnetFixupHook
- fi
+-preFixupPhases+=" qtOwnPathsHook"
++appendToVar preFixupPhases qtOwnPathsHook
+ 
+ # Note: $qtWrapperArgs still gets defined even if ${dontWrapQtApps-} is set.
+ wrapQtAppsHook() {

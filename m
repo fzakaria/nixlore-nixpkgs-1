@@ -1,18 +1,51 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gx-nvim: init at 2025-01-07
-Date: Fri, 10 Jan 2025 13:06:16 +0000
-Message-ID: <372609.c2582672593@nixpkgs.nixlore.dev>
-In-Reply-To: <372609@nixpkgs.nixlore.dev>
-References: <372609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmcfp: 1.3.3 -> 1.3.4
+Date: Fri, 10 Jan 2025 13:06:50 +0000
+Message-ID: <372635.c2582673625@nixpkgs.nixlore.dev>
+In-Reply-To: <372635@nixpkgs.nixlore.dev>
+References: <372635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372609#issuecomment-2582672593
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372635#issuecomment-2582673625
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I am not 100% sure about whether something should be done about macos (darwin) as well. So I'd be happy for input here.
+## `nixpkgs-review` result
 
-`open` should be fine on Darwin. 
-Afaik, it's built-in.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372635`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dssp
+- libmcfp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dssp
+- libmcfp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dssp
+- libmcfp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dssp
+- libmcfp

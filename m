@@ -1,40 +1,17 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus-cpp: pin Boost 1.86
-Date: Fri, 10 Jan 2025 22:14:14 +0000
-Message-ID: <372767.patch.4d419c4b9323@nixpkgs.nixlore.dev>
-In-Reply-To: <372767@nixpkgs.nixlore.dev>
-References: <372767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exo: 0-unstable-2024-12-28 -> 0.0.4-alpha
+Date: Fri, 10 Jan 2025 22:14:39 +0000
+Message-ID: <372766.r2544084278@nixpkgs.nixlore.dev>
+In-Reply-To: <372766@nixpkgs.nixlore.dev>
+References: <372766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372767/commits/4d419c4b932398f274bae21171c58d49bafaba01
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372766#pullrequestreview-2544084278
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbus-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/db/dbus-cpp/package.nix b/pkgs/by-name/db/dbus-cpp/package.nix
-index 96086f64dcfb..b9ab77c35dd5 100644
---- a/pkgs/by-name/db/dbus-cpp/package.nix
-+++ b/pkgs/by-name/db/dbus-cpp/package.nix
-@@ -5,7 +5,7 @@
-   fetchpatch,
-   gitUpdater,
-   testers,
--  boost,
-+  boost186,
-   cmake,
-   dbus,
-   doxygen,
-@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    boost
-+    boost186 # uses boost/asio/io_service.hpp
-     lomiri.cmake-extras
-     dbus
-     libxml2
+Reviewed-by: drupol <drupol@users.noreply.github.com>

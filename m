@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lief: 0.16.1 -> 0.16.2
-Date: Fri, 10 Jan 2025 22:00:31 +0000
-Message-ID: <372760.patch.149bea5a93b1@nixpkgs.nixlore.dev>
-In-Reply-To: <372760@nixpkgs.nixlore.dev>
-References: <372760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mldonkey: 3.1.7-2 -> 3.2.1
+Date: Fri, 10 Jan 2025 22:01:01 +0000
+Message-ID: <372745.rc1911512329@nixpkgs.nixlore.dev>
+In-Reply-To: <372745.patch.c86350d9916d@nixpkgs.nixlore.dev>
+References: <372745@nixpkgs.nixlore.dev> <372745.patch.c86350d9916d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372760/commits/149bea5a93b1f455d119f4358a8139d2e8a93b3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372745#discussion_r1911512329
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lief/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/p2p/mldonkey/default.nix b/pkgs/applications/networking/p2p/mldonkey/default.nix
+> @@ -2,52 +2,61 @@
+> [...]
+>    pname = "mldonkey";
+> -  version = "3.1.7-2";
+> +  version = "3.2.1";
+>  
+>    src = fetchurl {
+>      url = "https://ygrek.org/p/release/mldonkey/mldonkey-${version}.tar.bz2";
+> -    sha256 = "b926e7aa3de4b4525af73c88f1724d576b4add56ef070f025941dd51cb24a794";
+> +    hash = "sha256-nAvjl6shkyVvUve6+vIQvynJO7R1i7GBj0YzdjuZa8c=";
 
-diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-index 9825b14896a5..209c9b194ddf 100644
---- a/pkgs/development/libraries/lief/default.nix
-+++ b/pkgs/development/libraries/lief/default.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "lief";
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "lief-project";
-     repo = "LIEF";
-     rev = version;
--    sha256 = "sha256-Mq3IC1EbJpAwqHpiByFwdWl/rUOvv+oOtLgJ6dx7/P0=";
-+    sha256 = "sha256-5T/lTtmm3jwkxoFU/8Cl+hPcysZOwnWWqVQ91D5G0LA=";
-   };
- 
-   outputs = [ "out" "py" ];
+```nix
+  src = fetchFromGitHub {
+    owner = "ygrek";
+    repo = "mldonkey";
+    tag = "release-${lib.replaceStrings ["."] ["-"] version}";
+    hash = "sha256-Dbb7163CdqHY7/FJY2yWBFRudT+hTFT6fO4sFgt6C/A=";
+  };
+```
+
+It could be built from the sources directly since we are forced to generate the Makefile anyway.

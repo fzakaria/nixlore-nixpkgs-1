@@ -1,34 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretix.plugins.mollie: init at 2.2.1
-Date: Fri, 10 Jan 2025 22:54:12 +0000
-Message-ID: <372772.rc1911616535@nixpkgs.nixlore.dev>
-In-Reply-To: <372772.patch.2ae93bef2c2c@nixpkgs.nixlore.dev>
-References: <372772@nixpkgs.nixlore.dev> <372772.patch.2ae93bef2c2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-default-settings: fix cross build
+Date: Fri, 10 Jan 2025 22:56:13 +0000
+Message-ID: <372774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372772#discussion_r1911616535
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372774
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/pretix/plugins/mollie.nix b/pkgs/by-name/pr/pretix/plugins/mollie.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Mollie payments for pretix";
-> +    homepage = "https://github.com/pretix/pretix-mollie";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ hexa ];
-> +  };
+Also fixes regular strictDeps build, ref. #178468
 
-```suggestion
-  meta = {
-    description = "Mollie payments for pretix";
-    homepage = "https://github.com/pretix/pretix-mollie";
-    license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ hexa ];
-  };
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372774
+base-commit: 61b77b92ab78c6c4eed66823ef619a1cbe0337c4

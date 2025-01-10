@@ -1,49 +1,45 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Oughie" <Oughie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.lukko: fix ofd locking on 32bit Linux platforms
-Date: Fri, 10 Jan 2025 13:16:48 +0000
-Message-ID: <372642.patch.5350a9001bb8@nixpkgs.nixlore.dev>
-In-Reply-To: <372642@nixpkgs.nixlore.dev>
-References: <372642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clock-rs: init at 0.1.213
+Date: Fri, 10 Jan 2025 13:17:48 +0000
+Message-ID: <372643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372642/commits/5350a9001bb87314d3e43f5c20bbe103f7eadea4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372643
+X-GitHub-Login: Oughie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting the patch:
+## Things done
 
-> Previously, OFD locking was broken on 32-bit, because it would somehow
-> end up using the 64-bit fcntl() function, but pass it 32-bit off_t
-> values in struct flock.  To fix this, tell libc to use always use
-> 64-bit file offsets.
->
-> This is the same fix that was applied for a similar issue in GHC.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(cherry picked from commit 4ba7115786978c632868a6861496b7085c14ed94)
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b95f1c9b658c..06a838e5b575 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -323,6 +323,16 @@ self: super: {
-   ghc-datasize = disableLibraryProfiling super.ghc-datasize;
-   ghc-vis = disableLibraryProfiling super.ghc-vis;
- 
-+  # Fix 32bit struct being used for 64bit syscall on 32bit platforms
-+  # https://github.com/haskellari/lukko/issues/15
-+  lukko = appendPatches [
-+    (fetchpatch {
-+      name = "lukko-ofd-locking-32bit.patch";
-+      url = "https://github.com/haskellari/lukko/pull/32/commits/4e69ffad996c3771f50017b97375af249dd17c85.patch";
-+      sha256 = "0n8vig48irjz0jckc20dzc23k16fl5hznrc0a81y02ms72msfwi1";
-+    })
-+  ] super.lukko;
-+
-   # Fixes compilation for basement on i686 for GHC >= 9.4
-   # https://github.com/haskell-foundation/foundation/pull/573
-   # Patch would not work for GHC >= 9.2 where it breaks compilation on x86_64
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372643
+base-commit: a77a23d95b2fc007ff2f44360d871b275c8635c3

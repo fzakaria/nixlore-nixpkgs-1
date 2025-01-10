@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Octelly" <Octelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.4.1 -> 1.4.2
-Date: Fri, 10 Jan 2025 19:19:04 +0000
-Message-ID: <372114.c2583699396@nixpkgs.nixlore.dev>
-In-Reply-To: <372114@nixpkgs.nixlore.dev>
-References: <372114@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gimp-with-plugins-2.10.38's dependency gimp-plugin-bimp-2.6
+Date: Fri, 10 Jan 2025 19:23:47 +0000
+Message-ID: <372113.c2583722309@nixpkgs.nixlore.dev>
+In-Reply-To: <372113@nixpkgs.nixlore.dev>
+References: <372113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372114#issuecomment-2583699396
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372113#issuecomment-2583722309
+X-GitHub-Login: Octelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+oops! missed that

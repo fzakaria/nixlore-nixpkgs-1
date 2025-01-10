@@ -1,42 +1,47 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-browser: 14.0.3 -> 14.0.4
-Date: Fri, 10 Jan 2025 20:26:01 +0000
-Message-ID: <372741.patch.494388ccceff@nixpkgs.nixlore.dev>
-In-Reply-To: <372741@nixpkgs.nixlore.dev>
-References: <372741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: cleanup
+Date: Fri, 10 Jan 2025 20:28:20 +0000
+Message-ID: <372740.c2584026910@nixpkgs.nixlore.dev>
+In-Reply-To: <372740@nixpkgs.nixlore.dev>
+References: <372740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372741/commits/494388ccceff429a8dfa7d074f15bc84f2cac861
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372740#issuecomment-2584026910
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/14.0.4
-(cherry picked from commit cf5a83cfb8a4cf826e3529a933a8fbb582919b28)
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 35b5445ddffd..75bd291a4aae 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "14.0.3";
-+  version = "14.0.4";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-Kv69Q6o/Ww64yA8y5J3JXIV48A2B08YhNE9ib/UuA0o=";
-+      hash = "sha256-Y1miKLvVagEVyMeDyGMuk2iYqT3d6f9nxm39RGPPzDM=";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372740`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arti
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arti
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arti
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arti

@@ -1,27 +1,45 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gx-nvim: init at 2025-01-07
-Date: Fri, 10 Jan 2025 10:40:07 +0000
-Message-ID: <372609.rc1910186493@nixpkgs.nixlore.dev>
-In-Reply-To: <372609.rc1910103104@nixpkgs.nixlore.dev>
-References: <372609@nixpkgs.nixlore.dev> <372609.rc1910103104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cie-middleware-linux: 1.5.2 -> 1.5.6
+Date: Fri, 10 Jan 2025 10:42:08 +0000
+Message-ID: <372617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372609#discussion_r1910186493
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372617
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/patches/gx-nvim/fix-paths.patch b/pkgs/applications/editors/vim/plugins/patches/gx-nvim/fix-paths.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/lua/gx/init.lua
-> ++++ b/lua/gx/init.lua
-> +@@ -73,7 +73,7 @@ local function get_open_browser_app()
-> +   if sysname == "Darwin" then
-> +     app = "open"
-> +   elseif sysname == "Linux" then
-> +-    app = "xdg-open"
-> ++    app = "@xdg-open@"
+Fix https://github.com/NixOS/nixpkgs/issues/372444
 
-I understand, thanks for the explanation!
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- Tested:
+  - [x] logging into www.cartaidentita.interno.gov.it
+  - [x] signing a file (CAdES)
+  - [x] verifying a signature (CAdES)
+- [x] Tested basic functionality of all binary files
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372617
+base-commit: 8cde48031da322bb1039740d72816fde20aea25f

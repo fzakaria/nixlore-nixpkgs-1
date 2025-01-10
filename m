@@ -1,16 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 7.36.0 -> 7.37.0; signal-desktop(darwin): 7.36.0 -> 7.37.0
+Subject: [PATCH 1/2] signal-desktop: 7.36.0 -> 7.37.0
 Date: Fri, 10 Jan 2025 20:11:49 +0000
-Message-ID: <372584.c2583951370@nixpkgs.nixlore.dev>
-In-Reply-To: <372584@nixpkgs.nixlore.dev>
-References: <372584@nixpkgs.nixlore.dev>
+Message-ID: <372737.patch.773d62a4b4b8@nixpkgs.nixlore.dev>
+In-Reply-To: <372737@nixpkgs.nixlore.dev>
+References: <372737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372584#issuecomment-2583951370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372737/commits/773d62a4b4b807aa91e88bc9b405b9069007a074
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #372737
+(cherry picked from commit 39e846d6cd4ff092b5c156d3f45e7802b4a145f0)
+---
+ pkgs/by-name/si/signal-desktop/signal-desktop.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop.nix b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+index 37d925e75a6a..2d6051d90cb1 100644
+--- a/pkgs/by-name/si/signal-desktop/signal-desktop.nix
++++ b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.36.0";
++  version = "7.37.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-5p9Vnxj53jOZbEirWamwv4Fkm/fMLeLfV93GDrV8XuA=";
++  hash = "sha256-rxBT8hJjtblCOx66QW16wE+dFdZKcg2DNeSlz6Y/TQQ=";
+ }

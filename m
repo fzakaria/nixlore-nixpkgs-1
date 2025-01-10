@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] oterm: fix runtime error
-Date: Fri, 10 Jan 2025 14:45:24 +0000
-Message-ID: <371271.rc1910474517@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 15:41:11 +0000
+Message-ID: <371271.rc1910550955@nixpkgs.nixlore.dev>
 In-Reply-To: <371271.rc1909905928@nixpkgs.nixlore.dev>
 References: <371271@nixpkgs.nixlore.dev> <371271.rc1909905928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371271#discussion_r1910474517
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371271#discussion_r1910550955
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +  pythonOlder,
 > +  python3Packages,
 
-`hatchling` and `textualeffects` are both python modules, so we don't need python3Packages here.
+I don't know how to fix this then...
+
+![image](https://github.com/user-attachments/assets/2b5cbfb2-7f2e-441f-bcf6-952ad07fa1dd)
+
+and
+
+![image](https://github.com/user-attachments/assets/020e8a8a-cec5-4c96-8479-0a7240e6e780)

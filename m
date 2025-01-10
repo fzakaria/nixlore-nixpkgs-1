@@ -1,35 +1,15 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arouteserver: disable copyright year test
-Date: Fri, 10 Jan 2025 11:04:10 +0000
-Message-ID: <372622.patch.1e23a08b8f54@nixpkgs.nixlore.dev>
-In-Reply-To: <372622@nixpkgs.nixlore.dev>
-References: <372622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-dash: 4.8.1 -> 4.9.0
+Date: Fri, 10 Jan 2025 11:04:57 +0000
+Message-ID: <372620.c2582441072@nixpkgs.nixlore.dev>
+In-Reply-To: <372620@nixpkgs.nixlore.dev>
+References: <372620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372622/commits/1e23a08b8f548e24b1a25fc39dfd364cddd3f95e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372620#issuecomment-2582441072
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81e43efe2804065aef1e3e18d7b7bceb79aa787c)
----
- pkgs/by-name/ar/arouteserver/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/ar/arouteserver/package.nix b/pkgs/by-name/ar/arouteserver/package.nix
-index 99c976e8ec71..19f6df88a431 100644
---- a/pkgs/by-name/ar/arouteserver/package.nix
-+++ b/pkgs/by-name/ar/arouteserver/package.nix
-@@ -48,6 +48,11 @@ python3Packages.buildPythonPackage rec {
- 
-   pytestFlagsArray = [ "tests/static" ];
- 
-+  disabledTests = [
-+    # disable copyright year check of files
-+    "current_year"
-+  ];
-+
-   meta = {
-     description = "Automatically build (and test) feature-rich configurations for BGP route servers";
-     mainProgram = "arouteserver";
+@NixOS/nixpkgs-merge-bot merge

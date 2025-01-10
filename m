@@ -1,28 +1,28 @@
 From: "Simon Gardling" <titaniumtown@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] optional-lite: init at 3.6.0
-Date: Fri, 10 Jan 2025 18:37:14 +0000
-Message-ID: <372723.patch.22d656db36ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] string-view-lite: init at 1.8.0
+Date: Fri, 10 Jan 2025 18:37:15 +0000
+Message-ID: <372723.patch.a436a9dd6d61@nixpkgs.nixlore.dev>
 In-Reply-To: <372723@nixpkgs.nixlore.dev>
 References: <372723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723/commits/22d656db36abc30512136328e43426a48c5fac8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723/commits/a436a9dd6d6164ccc7cdd28c82809856bf17551d
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/optional-lite/package.nix | 39 +++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/op/optional-lite/package.nix
+ pkgs/by-name/st/string-view-lite/package.nix | 38 ++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/st/string-view-lite/package.nix
 
-diff --git a/pkgs/by-name/op/optional-lite/package.nix b/pkgs/by-name/op/optional-lite/package.nix
+diff --git a/pkgs/by-name/st/string-view-lite/package.nix b/pkgs/by-name/st/string-view-lite/package.nix
 new file mode 100644
-index 000000000000..aa07b6be1936
+index 000000000000..afcb1354ef1d
 --- /dev/null
-+++ b/pkgs/by-name/op/optional-lite/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/st/string-view-lite/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  stdenv,
@@ -33,14 +33,14 @@ index 000000000000..aa07b6be1936
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "optional-lite";
-+  version = "3.6.0";
++  pname = "string-view-lite";
++  version = "1.8.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "martinmoene";
-+    repo = "optional-lite";
++    repo = "string-view-lite";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qmKuxYc0cpoOtRRb4okJZ8pYPvzQid1iqBctnhGlz6M=";
++    hash = "sha256-hXm3MLskeZzTegSj79dQV+VcwBatT1VIAUydjisd19U=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -49,15 +49,14 @@ index 000000000000..aa07b6be1936
 +  ];
 +
 +  doCheck = true;
-+
 +  passthru = {
 +    updateScript = gitUpdater { rev-prefix = "v"; };
 +  };
 +
 +  meta = {
-+    description = "A C++17-like optional, a nullable object for C++98, C++11 and later in a single-file header-only library";
-+    homepage = "https://github.com/martinmoene/optional-lite";
-+    changelog = "https://github.com/martinmoene/optional-lite/blob/v${finalAttrs.version}/CHANGES.txt";
++    description = "A C++17-like string_view for C++98, C++11 and later in a single-file header-only library";
++    homepage = "https://github.com/martinmoene/string-view-lite";
++    changelog = "https://github.com/martinmoene/string-view-lite/blob/v${finalAttrs.version}/CHANGES.txt";
 +    license = lib.licenses.boost;
 +    maintainers = with lib.maintainers; [ titaniumtown ];
 +  };

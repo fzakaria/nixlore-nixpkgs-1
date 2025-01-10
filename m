@@ -1,50 +1,202 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] satyrographosInstallHook: init
-Date: Fri, 10 Jan 2025 04:27:29 +0000
-Message-ID: <372555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] satysfiPackages.satyrographosInstallHook: init
+Date: Fri, 10 Jan 2025 04:27:30 +0000
+Message-ID: <372555.patch.a273fd3eda86@nixpkgs.nixlore.dev>
+In-Reply-To: <372555@nixpkgs.nixlore.dev>
+References: <372555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372555/commits/a273fd3eda868c1060a2bab5beb91875f1caf62f
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zr-tex8r/satysfi-zrbase
-
-satysfi-zrbase is a collection of packages for [SATySFi](https://github.com/gfngfn/SATySFi). There are no packages in nixpkgs, but it is inconvenient for SATySFi users because we have to install the OCaml ecosystem for installation.
-This derivation makes the library files (.satyg and .satyh) available in `$out/share/satysfi`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../satyrographosInstallHook/default.nix      |  27 ++++
+ .../satyrographos-install-hook.sh             | 142 ++++++++++++++++++
+ 2 files changed, 169 insertions(+)
+ create mode 100644 pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix
+ create mode 100644 pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372555
-base-commit: 93c5687db93db5796d1193956026e809628ad34b
+diff --git a/pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix b/pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix
+new file mode 100644
+index 000000000000..a1538fe46778
+--- /dev/null
++++ b/pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  makeSetupHook,
++  python3,
++  python3Packages,
++  bash,
++}:
++makeSetupHook {
++  name = "satyrographosInstallHook";
++
++  passthru.provides.setupHook = true;
++
++  propagatedBuildInputs = [
++    python3
++    python3Packages.sexpdata
++  ];
++
++  substitutions = {
++    shell = "${bash}/bin/bash";
++  };
++
++  meta = {
++    description = "Install hook for Satyrographos";
++    maintainers = with lib.maintainers; [ momeemt ];
++  };
++} ./satyrographos-install-hook.sh
++
+diff --git a/pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh b/pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh
+new file mode 100644
+index 000000000000..18e9f6c80934
+--- /dev/null
++++ b/pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh
+@@ -0,0 +1,142 @@
++#!@shell@
++
++satyrographosInstallHook() {
++    local srcPath="$1"
++    local dstPath="$2"
++    mkdir -p "$dstPath"
++    cat <<EOF > ./satyrographos-install-hook.py
++#!/usr/bin/env python3
++
++import sys
++import sexpdata
++import shutil
++import os
++
++def parse(data, src_path, out_path):
++    if not isinstance(data, list):
++        return
++
++    for item in data:
++        if not isinstance(item, list) or len(item) <= 0:
++            continue
++        head = item[0]
++        if head == sexpdata.Symbol('version'):
++            parse_version(item)
++        elif head == sexpdata.Symbol('library'):
++            parse_library(item, src_path, out_path)
++        elif head == sexpdata.Symbol('libraryDoc'):
++            parse_library_doc(item, src_path, out_path)
++        else:
++            raise Exception('Unsupported item: ' + str(item))
++
++def parse_version(data):
++    version = data[1]
++    version = str(version)
++    if version != '0.0.2':
++        raise Exception('Unsupported version: ' + version + ', expected 0.0.2')
++
++def parse_library(data, src_path, out_path):
++    if not isinstance(data, list):
++        return
++
++    library_name = None
++    for item in data:
++        if not isinstance(item, list) or len(item) <= 0:
++            continue
++        head = item[0]
++        if head == sexpdata.Symbol('name'):
++            library_name = item[1]
++        elif head == sexpdata.Symbol('version'):
++            pass
++        elif head == sexpdata.Symbol('sources'):
++            if library_name is None:
++                raise Exception('Library name is not defined')
++            parse_library_sources(item[1], library_name, src_path, out_path)
++        elif head == sexpdata.Symbol('opam'):
++            pass
++        elif head == sexpdata.Symbol('dependencies'):
++            pass
++        elif head == sexpdata.Symbol('compatibility'):
++            pass
++        else:
++            raise Exception('Unsupported item: ' + str(item))
++
++def parse_library_sources(data, library_name, src_path, out_path):
++    print("parse_library_sources: ", data, library_name, src_path, out_path)
++    if not isinstance(data, list):
++        return
++
++    for item in data:
++        head = item[0]
++        if head == sexpdata.Symbol('font'):
++            dst = item[1]
++            src = item[2]
++            dst_dir = out_path + '/dist/fonts/' + library_name + '/'
++            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
++            shutil.copy2(src_path + '/' + src, dst_dir + dst)
++        elif head == sexpdata.Symbol('fontDir'):
++            src = item[1]
++            dst_dir = out_path + '/dist/fonts/' + library_name + '/'
++            os.makedirs(os.path.dirname(dst_dir), exist_ok=True)
++            shutil.copytree(src_path + '/' + src, dst_dir, dirs_exist_ok=True)
++        elif head == sexpdata.Symbol('hash'):
++            dst = item[1]
++            src = item[2]
++            dst_dir = out_path + '/dist/hash/'
++            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
++            shutil.copy2(src_path + '/' + src, dst_dir + dst)
++        elif head == sexpdata.Symbol('md'):
++            dst = item[1]
++            src = item[2]
++            dst_dir = out_path + '/dist/md/' + library_name + '/'
++            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
++            shutil.copy2(src_path + '/' + src, dst_dir + dst)
++        elif head == sexpdata.Symbol('package'):
++            dst = item[1]
++            src = item[2]
++            dst_dir = out_path + '/dist/packages/' + library_name + '/'
++            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
++            shutil.copy2(src_path + '/' + src, dst_dir + dst)
++        elif head == sexpdata.Symbol('packageDir'):
++            src = item[1]
++            dst_dir = out_path + '/dist/packages/' + library_name + '/'
++            os.makedirs(os.path.dirname(dst_dir), exist_ok=True)
++            shutil.copytree(src_path + '/' + src, dst_dir, dirs_exist_ok=True)
++        elif head == sexpdata.Symbol('file'):
++            dst = item[1]
++            src = item[2]
++            dst_dir = out_path + '/dist/'
++            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
++            shutil.copy2(src_path + '/' + src, dst_dir + dst)
++        else:
++            raise Exception('Unsupported item: ' + str(item))
++
++def parse_library_doc(data, src_path, out_path):
++    pass
++
++def main():
++    src_path = sys.argv[1]
++    out_path = sys.argv[2]
++    satyristes_path = src_path + '/Satyristes'
++    with open(satyristes_path, 'r', encoding='utf-8') as f:
++        content = f.read()
++        data = sexpdata.loads(f'({content})')
++    parse(data, src_path, out_path)
++
++if __name__ == '__main__':
++    main()
++EOF
++    patchShebangs .
++    python3 satyrographos-install-hook.py "$srcPath" "$dstPath"
++}
++
++defaultSatyrographosInstallPhase() {
++  runHook preInstall
++  satyrographosInstallHook "$src" "$out/share/satysfi"
++  runHook postInstall
++}
++
++if [ -z "${installPhase-}" ]; then
++    installPhase=defaultSatyrographosInstallPhase
++fi
++

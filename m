@@ -1,53 +1,87 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nartsisss" <nartsiss+git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cargo-udeps: 0.1.53 -> 0.1.54, move to pkgs/by-name
-Date: Fri, 10 Jan 2025 14:21:41 +0000
-Message-ID: <372664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cargo-udeps: 0.1.53 -> 0.1.54
+Date: Fri, 10 Jan 2025 14:21:42 +0000
+Message-ID: <372664.patch.1a2c39bd84b7@nixpkgs.nixlore.dev>
+In-Reply-To: <372664@nixpkgs.nixlore.dev>
+References: <372664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372664/commits/1a2c39bd84b7cdd5977dad474b008f1abf04bd3f
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update to [0.1.54 ](https://github.com/est31/cargo-udeps/releases/tag/v0.1.54) ([diff](https://github.com/est31/cargo-udeps/compare/v0.1.53...v0.1.54))
-- Move to `pkgs/by-name/`
-- Use `tag` instead of `rev`
-- Use SRI `hash`
-- Remove old apple sdks (now in stdenv by default)
-- Refactor meta, remove `with lib;`
-- Add changelog url
-- Add `nix-update-script`
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/rust/cargo-udeps/default.nix        | 24 +++++--------------
+ pkgs/top-level/all-packages.nix               |  6 ++---
+ 2 files changed, 9 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372664
-base-commit: 41871e4d510eb1675da0655a6a7cf4e7eae44c47
+diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
+index 1ad27f4a9b99..15b725204d71 100644
+--- a/pkgs/development/tools/rust/cargo-udeps/default.nix
++++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
+@@ -1,40 +1,28 @@
+ {
+   lib,
+-  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
+   openssl,
+-  CoreServices,
+-  Security,
+-  libiconv,
+-  SystemConfiguration,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-udeps";
+-  version = "0.1.53";
++  version = "0.1.54";
+ 
+   src = fetchFromGitHub {
+     owner = "est31";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-l5r0ZbF3LlGzJgMt0rPizzP0ZBLJQNLGBynPw4nAwMc=";
++    repo = "cargo-udeps";
++    tag = "v${version}";
++    hash = "sha256-R4t1mzXX95rVbEuHvoAnxxEYt7XYg+Bmr8Mh4LIhnMs=";
+   };
+ 
+-  cargoHash = "sha256-XRK26pYVUVOUAQsWxIhY2m5bwSIqCMBZ2r34eN3RQiE=";
++  cargoHash = "sha256-DigRCz9BicNI+bkEwdJEKy9i0pT9HAhLsN56hAbEzUI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   # TODO figure out how to use provided curl instead of compiling curl from curl-sys
+-  buildInputs =
+-    [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      CoreServices
+-      Security
+-      libiconv
+-      SystemConfiguration
+-    ];
++  buildInputs = [ openssl ];
+ 
+   # Requires network access
+   doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a73f126419bc..e2c5784e702c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6775,9 +6775,9 @@ with pkgs;
+   cargo-rdme = callPackage ../by-name/ca/cargo-rdme/package.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  cargo-udeps = callPackage ../development/tools/rust/cargo-udeps {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+-  };
++
++  cargo-udeps = callPackage ../development/tools/rust/cargo-udeps { };
++  
+   cargo-vet = callPackage ../development/tools/rust/cargo-vet {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

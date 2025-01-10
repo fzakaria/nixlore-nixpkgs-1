@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash_unit: 2.3.1 -> 2.3.2
-Date: Fri, 10 Jan 2025 16:14:42 +0000
-Message-ID: <372118.c2583123725@nixpkgs.nixlore.dev>
-In-Reply-To: <372118@nixpkgs.nixlore.dev>
-References: <372118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvidia-container: fix cross-compilation for aarch64-linux
+Date: Fri, 10 Jan 2025 16:16:33 +0000
+Message-ID: <372148.rc1910604703@nixpkgs.nixlore.dev>
+In-Reply-To: <372148.rc1910582699@nixpkgs.nixlore.dev>
+References: <372148@nixpkgs.nixlore.dev> <372148.rc1910582699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372118#issuecomment-2583123725
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372148#discussion_r1910604703
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/li/libnvidia-container/package.nix b/pkgs/by-name/li/libnvidia-container/package.nix
+> @@ -84,12 +84,19 @@ stdenv.mkDerivation rec {
+> [...]
+>        -e 's#all: shared static tools#all: shared tools#g' \
+>        -e '/$(INSTALL) -m 644 $(LIB_STATIC) $(DESTDIR)$(libdir)/d' \
+> -      -e '/$(INSTALL) -m 755 $(libdir)\/$(LIBGO_SHARED) $(DESTDIR)$(libdir)/d'
+> +      -e '/$(INSTALL) -m 755 $(libdir)\/$(LIBGO_SHARED) $(DESTDIR)$(libdir)/d' \
+> +      -e "s,pkg-config,$PKG_CONFIG,g"
+> +    sed -i mk/common.mk \
+> +      -e "s,objcopy,$OBJCOPY,g" \
+> +      -e "s,ldconfig,true,g"
+
+`--replace-fail objcopy '$(OBJCOPY')` then ;)

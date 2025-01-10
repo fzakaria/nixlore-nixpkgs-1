@@ -1,126 +1,49 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php84Packages.composer: 2.8.1 -> 2.8.4
-Date: Fri, 10 Jan 2025 18:41:17 +0000
-Message-ID: <372696.c2583549686@nixpkgs.nixlore.dev>
-In-Reply-To: <372696@nixpkgs.nixlore.dev>
-References: <372696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zammad: 6.4.0 -> 6.4.1
+Date: Fri, 10 Jan 2025 18:47:01 +0000
+Message-ID: <372724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696#issuecomment-2583549686
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372724
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://zammad.com/en/releases/6-4-1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Includes security fix for [ZAA-2024-05](https://zammad.com/en/advisories/zaa-2024-05)
 
-Command: `nixpkgs-review pr 372696`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- php81Packages.psysh
-- php82Packages.psysh
-- php83Packages.psysh
-- php84Packages.psysh
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 94 packages built:
-
-- adminer
-- agorakit
-- bookstack
-- composer-require-checker
-- davis
-- firefly-iii
-- firefly-iii-data-importer
-- flarum
-- grocy
-- invoiceplane
-- kimai
-- laravel
-- librenms
-- movim
-- n98-magerun
-- n98-magerun2
-- paratest
-- pdepend
-- pest
-- phel
-- php81Packages.box (php82Packages.box ,php83Packages.box ,php84Packages.box)
-- php81Packages.castor
-- php81Packages.composer
-- php81Packages.composer-local-repo-plugin
-- php81Packages.cyclonedx-php-composer
-- php81Packages.deployer
-- php81Packages.grumphp
-- php81Packages.phan
-- php81Packages.phing
-- php81Packages.phive
-- php81Packages.php-codesniffer
-- php81Packages.php-cs-fixer
-- php81Packages.php-parallel-lint
-- php81Packages.phpinsights
-- php81Packages.phpmd
-- php81Packages.phpstan
-- php81Packages.psalm
-- php82Packages.castor
-- php82Packages.composer
-- php82Packages.composer-local-repo-plugin
-- php82Packages.cyclonedx-php-composer
-- php82Packages.deployer
-- php82Packages.grumphp
-- php82Packages.phan
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.castor
-- php83Packages.composer
-- php83Packages.composer-local-repo-plugin
-- php83Packages.cyclonedx-php-composer
-- php83Packages.deployer
-- php83Packages.grumphp
-- php83Packages.phan
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.phpstan
-- php83Packages.psalm
-- php84Packages.castor
-- php84Packages.composer
-- php84Packages.composer-local-repo-plugin
-- php84Packages.cyclonedx-php-composer
-- php84Packages.deployer
-- php84Packages.grumphp
-- php84Packages.phan
-- php84Packages.phing
-- php84Packages.phive
-- php84Packages.php-codesniffer
-- php84Packages.php-cs-fixer
-- php84Packages.php-parallel-lint
-- php84Packages.phpinsights
-- php84Packages.phpmd
-- php84Packages.phpstan
-- php84Packages.psalm
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- roave-backward-compatibility-check
-- robo
-- simplesamlphp
-- snipe-it
-- vimPlugins.phpactor
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372724
+base-commit: fd9f1d9998c465c07e3b2a7cf8ab35420cd636cb

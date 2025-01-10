@@ -1,42 +1,17 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_calibre_7.22_=E2=86=92_7.24?=
-Date: Fri, 10 Jan 2025 17:34:32 +0000
-Message-ID: <372712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] php84Packages.composer: 2.8.1 -> 2.8.4
+Date: Fri, 10 Jan 2025 17:35:04 +0000
+Message-ID: <372696.c2583326841@nixpkgs.nixlore.dev>
+In-Reply-To: <372696@nixpkgs.nixlore.dev>
+References: <372696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372712
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696#issuecomment-2583326841
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+> Does the composer load order fix affect hashes of any packages using builder2?
 
-- Package name: calibre
-- Latest released version: 7.24
-- Current version on the unstable channel: 7.22
-- Current version on the stable/release channel: 7.21
-
-## Checklist
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@pSub
-
-https://calibre-ebook.com/whats-new
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/372712
+I just tried a few things, and nothing has changed (PHPUnit, PHPStan, PSalm).

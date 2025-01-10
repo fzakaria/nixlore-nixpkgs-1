@@ -1,36 +1,58 @@
 From: "Celibistrial" <Celibistrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: maccel
-Date: Fri, 10 Jan 2025 07:36:25 +0000
-Message-ID: <372577@nixpkgs.nixlore.dev>
+Subject: Re: Package request: maccel
+Date: Fri, 10 Jan 2025 07:37:01 +0000
+Message-ID: <372577.c2581968898@nixpkgs.nixlore.dev>
+In-Reply-To: <372577@nixpkgs.nixlore.dev>
+References: <372577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372577#issuecomment-2581968898
 X-GitHub-Login: Celibistrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+My (failed) attempt at packaging the driver
+```
+{
+  stdenv,
+  klibcShrunk,
+  lib,
+  fetchFromGitHub,
+  kernel,
+}:
+stdenv.mkDerivation rec {
+  pname = "maccel";
+  version = "0.2.1";
 
-Mouse acceleration driver and kernel module for Linux. (Along with a TUI to adjust parameters)
+  src = fetchFromGitHub {
+    owner = "Gnarus-G";
+    repo = "maccel";
+    rev = "v${version}";
+    hash = "sha256-j6rxNGhRRah6RkZc0KORJfwSgpSQONMK2LgZ5WBMWxA=";
+  };
 
-## Metadata
-
-* homepage URL: https://www.maccel.org/
-* source URL: https://github.com/Gnarus-G/maccel
-* license: gpl2
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/372577
+  sourceRoot = "source/";
+  hardeningDisable = ["pic" "format"];
+  prePatch = ''
+    substituteInPlace Makefile \
+      --replace "sudo" ""
+  '';
+  nativeBuildInputs = [
+    kernel.moduleBuildDependencies
+    klibcShrunk
+  ];
+  makeFlags = [
+    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "MODULEDIR=$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/usb"
+    "DRIVERDIR=${src}/driver/"
+    "CC=${stdenv.cc.targetPrefix}gcc"
+  ];
+  meta = {
+    description = "Mouse acceleration driver and kernel module for Linux.";
+    homepage = "https://www.maccel.org/";
+    license = lib.licenses.gpl2;
+    platforms = lib.platforms.linux;
+  };
+}
+```

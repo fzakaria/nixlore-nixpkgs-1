@@ -1,15 +1,47 @@
-From: "LinuxWhatA" <LinuxWhatA@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xunlei-uos: init at 1.0.0.5
-Date: Fri, 10 Jan 2025 09:36:17 +0000
-Message-ID: <372432.c2582190921@nixpkgs.nixlore.dev>
-In-Reply-To: <372432@nixpkgs.nixlore.dev>
-References: <372432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magento-cloud: init at 1.46.1
+Date: Fri, 10 Jan 2025 09:48:55 +0000
+Message-ID: <372239.c2582222557@nixpkgs.nixlore.dev>
+In-Reply-To: <372239@nixpkgs.nixlore.dev>
+References: <372239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372432#issuecomment-2582190921
-X-GitHub-Login: LinuxWhatA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372239#issuecomment-2582222557
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, will test the proposed changes later and revise the commit to `xunlei-uos`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372239`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- magento-cloud
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- magento-cloud
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magento-cloud
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magento-cloud

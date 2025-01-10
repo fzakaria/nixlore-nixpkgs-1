@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arti: cleanup
-Date: Fri, 10 Jan 2025 20:28:20 +0000
-Message-ID: <372740.c2584026910@nixpkgs.nixlore.dev>
-In-Reply-To: <372740@nixpkgs.nixlore.dev>
-References: <372740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syzkaller: init at 0-unstable-2024-01-09
+Date: Fri, 10 Jan 2025 20:29:01 +0000
+Message-ID: <372671.rc1911275264@nixpkgs.nixlore.dev>
+In-Reply-To: <372671.rc1911189477@nixpkgs.nixlore.dev>
+References: <372671@nixpkgs.nixlore.dev> <372671.rc1911189477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372740#issuecomment-2584026910
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372671#discussion_r1911275264
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sy/syzkaller/package.nix b/pkgs/by-name/sy/syzkaller/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    go
+> +    ncurses
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace Makefile \
+> +      --replace-fail '$(shell git rev-parse HEAD)' '${rev}' \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372740`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arti
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arti
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- arti
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- arti
+fyi: this needs `finalAttrs.src.rev`

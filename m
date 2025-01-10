@@ -1,18 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Modular services
-Date: Fri, 10 Jan 2025 08:31:20 +0000
-Message-ID: <372170.c2582051765@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vorta: cleanup
+Date: Fri, 10 Jan 2025 08:38:41 +0000
+Message-ID: <372512.rc1910002154@nixpkgs.nixlore.dev>
+In-Reply-To: <372512.rc1909945953@nixpkgs.nixlore.dev>
+References: <372512@nixpkgs.nixlore.dev> <372512.rc1909945953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2582051765
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372512#discussion_r1910002154
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> units
+> diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
+> @@ -72,7 +79,9 @@ python3Packages.buildPythonApplication rec {
+>      ''
+>        export HOME=$(mktemp -d)
+>        export FONTCONFIG_FILE=${fontsConf};
+> -      # For tests/test_misc.py::test_autostart
+> +    ''
+> +    # For tests/test_misc.py::test_autostart
 
-This feature isn't really about systemd units. For instance, the `process` options are applicable to any init system or process supervisor, and it is possible to write modular services that support all such systems (by sticking to portable options) or supporting specific systems by feature testing (`config = ... // optionalAttrs (options?systemd) ...;` or other, nicer mechanisms).
-Similarly, `assertions` and `warnings` are a configuration management facility that goes beyond systemd, but more significantly, so are the [capabilities listed](https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2578436433) by @aanderse.
+Hard to read or not, subjective or not, I believe that those comments shouldn't end up in the final derivation. But OK, since there is no established rule in the project about this, I would not consider this as a blocker and move on.

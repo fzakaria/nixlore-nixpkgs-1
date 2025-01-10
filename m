@@ -1,15 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-roborock: 2.8.5 -> 2.9.0
-Date: Fri, 10 Jan 2025 11:18:28 +0000
-Message-ID: <372592.merged.1736507908@nixpkgs.nixlore.dev>
-In-Reply-To: <372592@nixpkgs.nixlore.dev>
-References: <372592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gx-nvim: init at 2025-01-07
+Date: Fri, 10 Jan 2025 11:23:30 +0000
+Message-ID: <372609.c2582479211@nixpkgs.nixlore.dev>
+In-Reply-To: <372609@nixpkgs.nixlore.dev>
+References: <372609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372592
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372609#issuecomment-2582479211
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef0e7d84591d34fcf13531bd89ffad487e749183.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372609`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater

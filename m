@@ -1,87 +1,48 @@
-From: "Ypnose" <Ypnose@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: alpine
-Date: Fri, 10 Jan 2025 16:32:02 +0000
-Message-ID: <372699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Don't use hostPackages.{autoconf,automake} as build tools
+Date: Fri, 10 Jan 2025 16:32:05 +0000
+Message-ID: <372700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372699
-X-GitHub-Login: Ypnose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372700
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Clean up automake/autoconf usage which cause build autotools for target during cross compiling, which cause
+unnessesary build of `automake-aarch64-linux` during cross-compilation
 
-Steps to reproduce the behavior:
+## Things done
 
-1. build alpine
-
-## Build log
-
-Build Log
-```
-adrbklib.c: In function 'sort_addr_list':
-adrbklib.c:4705:64: error: passing argument 4 of 'qsort' from incompatible pointer type [-Wincompatible-pointer-types]
- 4705 |     qsort((qsort_t *)list, (size_t)(p - list), sizeof(char *), cmp_addr);
-      |                                                                ^~~~~~~~
-      |                                                                |
-      |                                                                int (*)(const char *, const char *)
-In file included from ../include/system.h:42,
-                 from ../pith/headers.h:25,
-                 from adrbklib.c:14:
-/nix/store/kj8hbqx4ds9qm9mq7hyikxyfwwg13kzj-glibc-2.40-36-dev/include/stdlib.h:971:34: note: expected '__compar_fn_t' {aka 'int (*)(const void *, const void *)'} but argument is of type 'int (*)(const char *, const char *)'
-  971 |                    __compar_fn_t __compar) __nonnull ((1, 4));
-      |                    ~~~~~~~~~~~~~~^~~~~~~~
-adrbklib.c: In function 'adrbk_sort':
-adrbklib.c:4766:77: error: passing argument 4 of 'qsort' from incompatible pointer type [-Wincompatible-pointer-types]
- 4765 |             (ab->sort_rule == AB_SORT_RULE_FULL_LISTS) ?
-      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                     
- 4766 |                                                 cmp_cntr_by_full_lists_last :
-      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-      |                                                                             |
-      |                                                                             int (*)(const char *, const char *)
- 4767 |             (ab->sort_rule == AB_SORT_RULE_FULL) ?
-      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                           
- 4768 |                                                 cmp_cntr_by_full :
-      |                                                 ~~~~~~~~~~~~~~~~~~           
- 4769 |             (ab->sort_rule == AB_SORT_RULE_NICK_LISTS) ?
-      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                     
- 4770 |                                                 cmp_cntr_by_nick_lists_last :
-      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 4771 |             /* (ab->sort_rule == AB_SORT_RULE_NICK) */
-      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                       
- 4772 |                                                 cmp_cntr_by_nick);
-      |                                                 ~~~~~~~~~~~~~~~~  
-```
-## Additional context
-
-`alpine` fails to build due to `-Wincompatible-pointer-types`. If I am not wrong, it was enabled by default with GCC 14.
-It was fixed in Debian : https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1074804
-
-## Metadata
-```
-$ nix-shell -p nix-info --run "nix-info -m"                                              
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.69, NixOS, 25.05 (Warbler), 25.05.20250108.bffc22e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/v0g0bxsd5gw6k0jz2855f8h7l1218925-source`
-```
-## Notify maintainers
-
-@rhendric
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/372699
+GitHub: https://github.com/NixOS/nixpkgs/pull/372700
+base-commit: 6bd054ba85fe0d84f803bc3c16505a9e0738c859

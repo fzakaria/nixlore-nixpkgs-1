@@ -1,16 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: move shellcheck validation to passthru.tests.shellcheck
-Date: Fri, 10 Jan 2025 22:27:42 +0000
-Message-ID: <372722.c2584547585@nixpkgs.nixlore.dev>
-In-Reply-To: <372722@nixpkgs.nixlore.dev>
-References: <372722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-11-25 -> 0-unstable-2025-01-10
+Date: Fri, 10 Jan 2025 22:31:55 +0000
+Message-ID: <372758.rc1911571789@nixpkgs.nixlore.dev>
+In-Reply-To: <372758.rc1911535696@nixpkgs.nixlore.dev>
+References: <372758@nixpkgs.nixlore.dev> <372758.rc1911535696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372722#issuecomment-2584547585
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372758#discussion_r1911571789
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu it would be useful if we would not need ghc as a build dependency in general to build nixos-option.
-Could you just move the check to `passthru.tests` instead? Than we also don't need the complex testing logic.
+> diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+> @@ -8,13 +8,13 @@
+>  python3.pkgs.toPythonModule (
+>    python3.pkgs.buildPythonApplication rec {
+>      pname = "searxng";
+> -    version = "0-unstable-2024-11-25";
+> +    version = "0-unstable-2024-01-10";
+
+ah. yes, right. thanks!

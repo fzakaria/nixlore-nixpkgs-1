@@ -1,33 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pygmt: 0.13.0 -> 0.14.0
-Date: Fri, 10 Jan 2025 17:55:53 +0000
-Message-ID: <372710.r2543089459@nixpkgs.nixlore.dev>
-In-Reply-To: <372710@nixpkgs.nixlore.dev>
-References: <372710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] php84Packages.composer: 2.8.1 -> 2.8.4
+Date: Fri, 10 Jan 2025 17:56:38 +0000
+Message-ID: <372696.rc1910736414@nixpkgs.nixlore.dev>
+In-Reply-To: <372696.rc1910704543@nixpkgs.nixlore.dev>
+References: <372696@nixpkgs.nixlore.dev> <372696.rc1910704543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372710#pullrequestreview-2543089459
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372696#discussion_r1910736414
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+> @@ -86,7 +97,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>  
+>      outputHashMode = "recursive";
+>      outputHashAlgo = "sha256";
+> -    outputHash = "sha256-FfFwx5E2LVDSqo2P31fqtvk2P30XnTm+TUqhNSHTt/M=";
+> +    outputHash = "sha256-RuHBpfU/QDIsVG5WvqfZqEiXStdtATyjyKmModR4PJQ=";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372710`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python313Packages.pygmt
-- python313Packages.pygmt.dist
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+You were right, I missed that one somehow.

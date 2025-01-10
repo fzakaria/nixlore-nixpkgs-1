@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] python312Packages.zope: update and modernize
-Date: Fri, 10 Jan 2025 16:24:54 +0000
-Message-ID: <369331.merged.1736526294@nixpkgs.nixlore.dev>
-In-Reply-To: <369331@nixpkgs.nixlore.dev>
-References: <369331@nixpkgs.nixlore.dev>
+Subject: Re: Error on tab completion for mise
+Date: Fri, 10 Jan 2025 17:49:36 +0000
+Message-ID: <369472.closed.1736531376@nixpkgs.nixlore.dev>
+In-Reply-To: <369472@nixpkgs.nixlore.dev>
+References: <369472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369331
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369472
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a2ea703f6d973c7f566ed914b06a7568f6f0a6c2.
+Closed.

@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sourcegit: init at 2025.1
-Date: Thu, 09 Jan 2025 23:30:58 +0000
-Message-ID: <303865.rc1909583448@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 00:12:50 +0000
+Message-ID: <303865.rc1909608676@nixpkgs.nixlore.dev>
 In-Reply-To: <303865.rc1909435911@nixpkgs.nixlore.dev>
 References: <303865@nixpkgs.nixlore.dev> <303865.rc1909435911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#discussion_r1909583448
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#discussion_r1909608676
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    changelog = "https://github.com/sourcegit-scm/sourcegit/releases/tag/${finalAttrs.src.tag}";
 
-> The same could be said for using `src.rev` as well, and that's pretty common
+Yeah, working fixed-point packages is a bit annoying, especially when dealing with FOD hashes not being invalidated (because of the default `name = "source"`).
 
-I've normally seen that done _without_ using `finalAttrs`, so it wouldn't be affected by overrides.
+I don't know how much fixed-point packages worsen the eval performance, but I like them otherwise.
 
-I haven't managed to find any guidance on when we should use fixed vs overridable references to attrs.
+The main issue is that we are in a state inbetween totally fixed-point package definitions and (mostly) static package definitions. And new packages are being written in both styles every day.
 
-Instead, I usually see strong opinions banded around without any real explanation or justification 😥
+It doesn't help that most wrappers for mkDerivation ATM don't support passing in a fixed-point attrset.

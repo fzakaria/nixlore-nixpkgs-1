@@ -1,22 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangojuice: 0.7.9 -> 0.8.0
-Date: Fri, 10 Jan 2025 09:13:46 +0000
-Message-ID: <372564.c2582136212@nixpkgs.nixlore.dev>
-In-Reply-To: <372564@nixpkgs.nixlore.dev>
-References: <372564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitlab: 17.6.2 -> 17.7.1
+Date: Fri, 10 Jan 2025 09:14:50 +0000
+Message-ID: <372602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372564#issuecomment-2582136212
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@pluiedev merge failed:
-```
-502 Bad Gateway: {
-  "message": "Server Error"
-}
+Bot-based backport to `release-24.11`, triggered by a label in #371838.
 
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372602
+base-commit: 72b5f9dcf31105221f94550e3eb177646b2271c8

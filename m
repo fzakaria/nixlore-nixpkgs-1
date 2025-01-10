@@ -1,27 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syzkaller: init at 0-unstable-2024-01-09
-Date: Fri, 10 Jan 2025 20:29:01 +0000
-Message-ID: <372671.rc1911275264@nixpkgs.nixlore.dev>
-In-Reply-To: <372671.rc1911189477@nixpkgs.nixlore.dev>
-References: <372671@nixpkgs.nixlore.dev> <372671.rc1911189477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mldonkey: fix the build with GCC 14
+Date: Fri, 10 Jan 2025 20:30:20 +0000
+Message-ID: <372734.rc1911278903@nixpkgs.nixlore.dev>
+In-Reply-To: <372734.patch.462b281abdfb@nixpkgs.nixlore.dev>
+References: <372734@nixpkgs.nixlore.dev> <372734.patch.462b281abdfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372671#discussion_r1911275264
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372734#discussion_r1911278903
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syzkaller/package.nix b/pkgs/by-name/sy/syzkaller/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/networking/p2p/mldonkey/default.nix b/pkgs/applications/networking/p2p/mldonkey/default.nix
+> @@ -40,12 +41,18 @@ stdenv.mkDerivation rec {
 > [...]
-> +  nativeBuildInputs = [
-> +    go
-> +    ncurses
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace-fail '$(shell git rev-parse HEAD)' '${rev}' \
+> -    camlp4
+> -  ];
+> +  nativeBuildInputs =
+> +    (with ocamlPackages; [
+> +      ocaml
+> +      camlp4
+> +    ])
+> +    ++ [ wget ];
 
-fyi: this needs `finalAttrs.src.rev`
+I don't think `wget` is needed, though?

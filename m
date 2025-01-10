@@ -1,34 +1,19 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.color-operations: 0.1.4 -> 0.1.6
-Date: Fri, 10 Jan 2025 11:40:03 +0000
-Message-ID: <346505.c2582509211@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jan 2025 11:47:36 +0000
+Message-ID: <346505.r2542245910@nixpkgs.nixlore.dev>
 In-Reply-To: <346505@nixpkgs.nixlore.dev>
 References: <346505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346505#issuecomment-2582509211
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346505#pullrequestreview-2542245910
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you @autra . PR looks good and it unbreaking the package.
 
-Command: `nixpkgs-review pr 346505`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.color-operations
-- python312Packages.color-operations.dist
-- python313Packages.color-operations
-- python313Packages.color-operations.dist
+Reviewed-by: imincik <imincik@users.noreply.github.com>

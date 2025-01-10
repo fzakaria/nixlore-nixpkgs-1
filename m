@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 3.0.22 -> 3.0.23
-Date: Fri, 10 Jan 2025 07:27:22 +0000
-Message-ID: <372539.merged.1736494042@nixpkgs.nixlore.dev>
-In-Reply-To: <372539@nixpkgs.nixlore.dev>
-References: <372539@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.gevent
+Date: Fri, 10 Jan 2025 07:29:07 +0000
+Message-ID: <372323.c2581958056@nixpkgs.nixlore.dev>
+In-Reply-To: <372323@nixpkgs.nixlore.dev>
+References: <372323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372539
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372323#issuecomment-2581958056
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4beb631500da532de4a066f9704be98f3fc0a9b6.
+#370939 might address this already

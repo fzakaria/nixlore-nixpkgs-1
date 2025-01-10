@@ -1,28 +1,28 @@
 From: "Simon Gardling" <titaniumtown@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] string-view-lite: init at 1.8.0
-Date: Fri, 10 Jan 2025 18:37:15 +0000
-Message-ID: <372723.patch.a436a9dd6d61@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] duckx: init at 1.2.2
+Date: Fri, 10 Jan 2025 18:37:16 +0000
+Message-ID: <372723.patch.1abd560a083a@nixpkgs.nixlore.dev>
 In-Reply-To: <372723@nixpkgs.nixlore.dev>
 References: <372723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723/commits/a436a9dd6d6164ccc7cdd28c82809856bf17551d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372723/commits/1abd560a083afc717c74a8426fc435631d39f66c
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/string-view-lite/package.nix | 38 ++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/st/string-view-lite/package.nix
+ pkgs/by-name/du/duckx/package.nix | 41 +++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/du/duckx/package.nix
 
-diff --git a/pkgs/by-name/st/string-view-lite/package.nix b/pkgs/by-name/st/string-view-lite/package.nix
+diff --git a/pkgs/by-name/du/duckx/package.nix b/pkgs/by-name/du/duckx/package.nix
 new file mode 100644
-index 000000000000..afcb1354ef1d
+index 000000000000..70133b9813e3
 --- /dev/null
-+++ b/pkgs/by-name/st/string-view-lite/package.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/du/duckx/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  stdenv,
@@ -31,16 +31,15 @@ index 000000000000..afcb1354ef1d
 +  ninja,
 +  gitUpdater,
 +}:
-+
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "string-view-lite";
-+  version = "1.8.0";
++  pname = "duckx";
++  version = "1.2.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "martinmoene";
-+    repo = "string-view-lite";
++    owner = "amiremohamadi";
++    repo = "DuckX";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hXm3MLskeZzTegSj79dQV+VcwBatT1VIAUydjisd19U=";
++    hash = "sha256-qRqYcBi/a2tUSlLAa7DKPqwQsctw5/0hjV/Og1pHPQU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -48,16 +47,20 @@ index 000000000000..afcb1354ef1d
 +    ninja
 +  ];
 +
-+  doCheck = true;
++  cmakeFlags = [
++    # https://github.com/amiremohamadi/DuckX/issues/92
++    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "14")
++  ];
++
 +  passthru = {
 +    updateScript = gitUpdater { rev-prefix = "v"; };
 +  };
 +
 +  meta = {
-+    description = "A C++17-like string_view for C++98, C++11 and later in a single-file header-only library";
-+    homepage = "https://github.com/martinmoene/string-view-lite";
-+    changelog = "https://github.com/martinmoene/string-view-lite/blob/v${finalAttrs.version}/CHANGES.txt";
-+    license = lib.licenses.boost;
++    description = "C++ library for creating and modifying Microsoft Word (.docx) files";
++    homepage = "https://github.com/amiremohamadi/DuckX";
++    changelog = "https://github.com/amiremohamadi/DuckX/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ titaniumtown ];
 +  };
 +})

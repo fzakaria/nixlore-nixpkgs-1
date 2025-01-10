@@ -1,43 +1,22 @@
-From: "Emily" <vcs@emily.moe>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] fizz: 2024.12.09.00 -> 2025.01.06.00
-Date: Fri, 10 Jan 2025 23:23:45 +0000
-Message-ID: <372782.patch.71658f5160f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Git: v2.47.1 -> v2.48.0
+Date: Fri, 10 Jan 2025 23:23:46 +0000
+Message-ID: <372782.c2584793457@nixpkgs.nixlore.dev>
 In-Reply-To: <372782@nixpkgs.nixlore.dev>
 References: <372782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782/commits/71658f5160f9ad8785c29c569cea021dcbffcf03
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372782#issuecomment-2584793457
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebookincubator/fizz/compare/refs/tags/v2024.12.09.00...v2025.01.06.00
-
-Changelog: https://github.com/facebookincubator/fizz/releases/tag/v2025.01.06.00
----
- pkgs/by-name/fi/fizz/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index 5698813aeeac..7079baf88e2a 100644
---- a/pkgs/by-name/fi/fizz/package.nix
-+++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -26,7 +26,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fizz";
--  version = "2024.12.09.00";
-+  version = "2025.01.06.00";
- 
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebookincubator";
-     repo = "fizz";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fdaNIGndj3tCbMHE+nVtw+aTxrlaftz6gs9VFs1ANqs=";
-+    hash = "sha256-ENMWP4CkJHe6Z0qsRNkmgw8NcYQvduAs7jIZLwirsCs=";
-   };
- 
-   nativeBuildInputs = [
+The PR's base branch is set to master, but 1092 commits from the staging branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the staging branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 3f14b8543b706eefcc086b69c744f3e0445806dc 008195f69b3a6f7d06c8c8b1df12c080261fcd79
+  git push --force-with-lease
+  ```

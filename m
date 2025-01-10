@@ -1,15 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jesec-rtorrent: 0.9.8-r16 -> 0.9.8-r16-unstable-2023-07-21
-Date: Thu, 09 Jan 2025 23:56:13 +0000
-Message-ID: <371676.c2581469405@nixpkgs.nixlore.dev>
-In-Reply-To: <371676@nixpkgs.nixlore.dev>
-References: <371676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bat: 0.24.0 -> 0.25.0
+Date: Fri, 10 Jan 2025 01:07:01 +0000
+Message-ID: <371913.merged.1736471221@nixpkgs.nixlore.dev>
+In-Reply-To: <371913@nixpkgs.nixlore.dev>
+References: <371913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371676#issuecomment-2581469405
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371913
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using it with flood, so yes, the rpc.
+Merged into master as 684f237fe7699649b453b0944c1487dd037983ca.

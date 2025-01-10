@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vvenc: 1.12.1 -> 1.13.0-rc1
-Date: Fri, 10 Jan 2025 14:50:54 +0000
-Message-ID: <363972.closed.1736520654@nixpkgs.nixlore.dev>
-In-Reply-To: <363972@nixpkgs.nixlore.dev>
-References: <363972@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: proxysql
+Date: Fri, 10 Jan 2025 16:50:20 +0000
+Message-ID: <363946.c2583245813@nixpkgs.nixlore.dev>
+In-Reply-To: <363946@nixpkgs.nixlore.dev>
+References: <363946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363972
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363946#issuecomment-2583245813
+X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+These will be fixed with #372666 and #372678.

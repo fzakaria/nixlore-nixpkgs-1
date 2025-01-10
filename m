@@ -1,15 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.imap-tools: 1.8.0 -> 1.9.0
-Date: Fri, 10 Jan 2025 21:44:07 +0000
-Message-ID: <372754.merged.1736545447@nixpkgs.nixlore.dev>
-In-Reply-To: <372754@nixpkgs.nixlore.dev>
-References: <372754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.0.3 -> 14.0.4
+Date: Fri, 10 Jan 2025 21:48:53 +0000
+Message-ID: <372741.r2544011045@nixpkgs.nixlore.dev>
+In-Reply-To: <372741@nixpkgs.nixlore.dev>
+References: <372741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372754
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372741#pullrequestreview-2544011045
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac6e2cf184a073a0c7b638ad6f8f2396f6fd25a.
+Approved.
+
+Both browsers work.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372741`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mullvad-browser
+- tor-browser
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

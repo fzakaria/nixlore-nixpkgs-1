@@ -1,202 +1,125 @@
 From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] satysfiPackages.satyrographosInstallHook: init
-Date: Fri, 10 Jan 2025 04:27:30 +0000
-Message-ID: <372555.patch.a273fd3eda86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] satysfiPackages.mergeSatysfiHash: init
+Date: Fri, 10 Jan 2025 04:27:31 +0000
+Message-ID: <372555.patch.f5fcb65d7b9c@nixpkgs.nixlore.dev>
 In-Reply-To: <372555@nixpkgs.nixlore.dev>
 References: <372555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372555/commits/a273fd3eda868c1060a2bab5beb91875f1caf62f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372555/commits/f5fcb65d7b9c989a51f0bb11a9d301e763b3ae7a
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../satyrographosInstallHook/default.nix      |  27 ++++
- .../satyrographos-install-hook.sh             | 142 ++++++++++++++++++
- 2 files changed, 169 insertions(+)
- create mode 100644 pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix
- create mode 100644 pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh
+ .../mergeSatysfiHash/default.nix              | 31 ++++++++++
+ .../mergeSatysfiHash/mergeSatysfiHash.py      | 61 +++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/satysfi-packages/mergeSatysfiHash/default.nix
+ create mode 100644 pkgs/development/satysfi-packages/mergeSatysfiHash/mergeSatysfiHash.py
 
-diff --git a/pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix b/pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix
+diff --git a/pkgs/development/satysfi-packages/mergeSatysfiHash/default.nix b/pkgs/development/satysfi-packages/mergeSatysfiHash/default.nix
 new file mode 100644
-index 000000000000..a1538fe46778
+index 000000000000..8afb3c9cebb4
 --- /dev/null
-+++ b/pkgs/development/satysfi-packages/satyrographosInstallHook/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/satysfi-packages/mergeSatysfiHash/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  makeSetupHook,
++  stdenv,
 +  python3,
-+  python3Packages,
-+  bash,
 +}:
-+makeSetupHook {
-+  name = "satyrographosInstallHook";
++stdenv.mkDerivation {
++  name = "mergeSatysfiHash";
 +
-+  passthru.provides.setupHook = true;
++  src = ./.;
++
++  dontBuild = true;
 +
 +  propagatedBuildInputs = [
 +    python3
-+    python3Packages.sexpdata
 +  ];
 +
-+  substitutions = {
-+    shell = "${bash}/bin/bash";
-+  };
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp $src/mergeSatysfiHash.py $out/bin/mergeSatysfiHash
++    patchShebangs $out/bin
++    chmod +x $out/bin/mergeSatysfiHash
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "Install hook for Satyrographos";
++    description = "Merge SATySFi hash files";
++    mainProgram = "mergeSatysfiHash";
 +    maintainers = with lib.maintainers; [ momeemt ];
 +  };
-+} ./satyrographos-install-hook.sh
-+
-diff --git a/pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh b/pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh
++}
+diff --git a/pkgs/development/satysfi-packages/mergeSatysfiHash/mergeSatysfiHash.py b/pkgs/development/satysfi-packages/mergeSatysfiHash/mergeSatysfiHash.py
 new file mode 100644
-index 000000000000..18e9f6c80934
+index 000000000000..66932a73af32
 --- /dev/null
-+++ b/pkgs/development/satysfi-packages/satyrographosInstallHook/satyrographos-install-hook.sh
-@@ -0,0 +1,142 @@
-+#!@shell@
-+
-+satyrographosInstallHook() {
-+    local srcPath="$1"
-+    local dstPath="$2"
-+    mkdir -p "$dstPath"
-+    cat <<EOF > ./satyrographos-install-hook.py
++++ b/pkgs/development/satysfi-packages/mergeSatysfiHash/mergeSatysfiHash.py
+@@ -0,0 +1,61 @@
 +#!/usr/bin/env python3
 +
 +import sys
-+import sexpdata
-+import shutil
++import re
 +import os
 +
-+def parse(data, src_path, out_path):
-+    if not isinstance(data, list):
-+        return
++line_pattern = re.compile(
++    r'^\s*"([^"]+)"\s*:\s*<(Single|Collection):\s*(\{.*\})\s*>(,?)\s*$'
++)
 +
-+    for item in data:
-+        if not isinstance(item, list) or len(item) <= 0:
++def parse_hash_file(path: str) -> dict[str, tuple[str, str]]:
++    mapping = {}
++    if not os.path.exists(path):
++        return mapping
++    with open(path, "r", encoding="utf-8") as f:
++        lines = f.read().splitlines()
++    if len(lines) >= 1 and lines[0].strip() == "{":
++        lines = lines[1:]
++    if len(lines) >= 1 and lines[-1].strip() == "}":
++        lines = lines[:-1]
++    for line in lines:
++        line = line.strip()
++        if not line:
 +            continue
-+        head = item[0]
-+        if head == sexpdata.Symbol('version'):
-+            parse_version(item)
-+        elif head == sexpdata.Symbol('library'):
-+            parse_library(item, src_path, out_path)
-+        elif head == sexpdata.Symbol('libraryDoc'):
-+            parse_library_doc(item, src_path, out_path)
-+        else:
-+            raise Exception('Unsupported item: ' + str(item))
-+
-+def parse_version(data):
-+    version = data[1]
-+    version = str(version)
-+    if version != '0.0.2':
-+        raise Exception('Unsupported version: ' + version + ', expected 0.0.2')
-+
-+def parse_library(data, src_path, out_path):
-+    if not isinstance(data, list):
-+        return
-+
-+    library_name = None
-+    for item in data:
-+        if not isinstance(item, list) or len(item) <= 0:
++        m = line_pattern.match(line)
++        if not m:
 +            continue
-+        head = item[0]
-+        if head == sexpdata.Symbol('name'):
-+            library_name = item[1]
-+        elif head == sexpdata.Symbol('version'):
-+            pass
-+        elif head == sexpdata.Symbol('sources'):
-+            if library_name is None:
-+                raise Exception('Library name is not defined')
-+            parse_library_sources(item[1], library_name, src_path, out_path)
-+        elif head == sexpdata.Symbol('opam'):
-+            pass
-+        elif head == sexpdata.Symbol('dependencies'):
-+            pass
-+        elif head == sexpdata.Symbol('compatibility'):
-+            pass
-+        else:
-+            raise Exception('Unsupported item: ' + str(item))
++        key = m.group(1)
++        typ = m.group(2)
++        payload = m.group(3)
++        mapping[key] = (typ, payload)
++    return mapping
 +
-+def parse_library_sources(data, library_name, src_path, out_path):
-+    print("parse_library_sources: ", data, library_name, src_path, out_path)
-+    if not isinstance(data, list):
-+        return
++def write_hash_file(path: str, mapping: dict[str, tuple[str, str]]):
++    items = list(mapping.items())
++    with open(path, "w", encoding="utf-8") as f:
++        f.write("{\n")
++        for i, (key, (typ, payload)) in enumerate(items):
++            comma = "," if i < len(items) - 1 else ""
++            line = f'  "{key}" : <{typ}: {payload}>{comma}\n'
++            f.write(line)
++        f.write("}\n")
 +
-+    for item in data:
-+        head = item[0]
-+        if head == sexpdata.Symbol('font'):
-+            dst = item[1]
-+            src = item[2]
-+            dst_dir = out_path + '/dist/fonts/' + library_name + '/'
-+            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
-+            shutil.copy2(src_path + '/' + src, dst_dir + dst)
-+        elif head == sexpdata.Symbol('fontDir'):
-+            src = item[1]
-+            dst_dir = out_path + '/dist/fonts/' + library_name + '/'
-+            os.makedirs(os.path.dirname(dst_dir), exist_ok=True)
-+            shutil.copytree(src_path + '/' + src, dst_dir, dirs_exist_ok=True)
-+        elif head == sexpdata.Symbol('hash'):
-+            dst = item[1]
-+            src = item[2]
-+            dst_dir = out_path + '/dist/hash/'
-+            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
-+            shutil.copy2(src_path + '/' + src, dst_dir + dst)
-+        elif head == sexpdata.Symbol('md'):
-+            dst = item[1]
-+            src = item[2]
-+            dst_dir = out_path + '/dist/md/' + library_name + '/'
-+            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
-+            shutil.copy2(src_path + '/' + src, dst_dir + dst)
-+        elif head == sexpdata.Symbol('package'):
-+            dst = item[1]
-+            src = item[2]
-+            dst_dir = out_path + '/dist/packages/' + library_name + '/'
-+            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
-+            shutil.copy2(src_path + '/' + src, dst_dir + dst)
-+        elif head == sexpdata.Symbol('packageDir'):
-+            src = item[1]
-+            dst_dir = out_path + '/dist/packages/' + library_name + '/'
-+            os.makedirs(os.path.dirname(dst_dir), exist_ok=True)
-+            shutil.copytree(src_path + '/' + src, dst_dir, dirs_exist_ok=True)
-+        elif head == sexpdata.Symbol('file'):
-+            dst = item[1]
-+            src = item[2]
-+            dst_dir = out_path + '/dist/'
-+            os.makedirs(os.path.dirname(dst_dir + dst), exist_ok=True)
-+            shutil.copy2(src_path + '/' + src, dst_dir + dst)
-+        else:
-+            raise Exception('Unsupported item: ' + str(item))
-+
-+def parse_library_doc(data, src_path, out_path):
-+    pass
++def merge_hash_files(old_file: str, new_file: str, out_file: str):
++    old_map = parse_hash_file(old_file)
++    new_map = parse_hash_file(new_file)
++    old_map.update(new_map)
++    write_hash_file(out_file, old_map)
 +
 +def main():
-+    src_path = sys.argv[1]
-+    out_path = sys.argv[2]
-+    satyristes_path = src_path + '/Satyristes'
-+    with open(satyristes_path, 'r', encoding='utf-8') as f:
-+        content = f.read()
-+        data = sexpdata.loads(f'({content})')
-+    parse(data, src_path, out_path)
++    if len(sys.argv) < 4:
++        print("Usage: mergeSatysfiHash OLD_FILE NEW_FILE OUT_FILE")
++        sys.exit(1)
++    old_file = sys.argv[1]
++    new_file = sys.argv[2]
++    out_file = sys.argv[3]
++    merge_hash_files(old_file, new_file, out_file)
 +
-+if __name__ == '__main__':
++if __name__ == "__main__":
 +    main()
-+EOF
-+    patchShebangs .
-+    python3 satyrographos-install-hook.py "$srcPath" "$dstPath"
-+}
-+
-+defaultSatyrographosInstallPhase() {
-+  runHook preInstall
-+  satyrographosInstallHook "$src" "$out/share/satysfi"
-+  runHook postInstall
-+}
-+
-+if [ -z "${installPhase-}" ]; then
-+    installPhase=defaultSatyrographosInstallPhase
-+fi
 +

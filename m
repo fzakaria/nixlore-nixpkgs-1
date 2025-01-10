@@ -1,47 +1,92 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "crertel" <chris@kedagital.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmstudio: 0.3.5 -> 0.3.6
-Date: Fri, 10 Jan 2025 20:17:32 +0000
-Message-ID: <372738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmstudio: 0.3.5 -> 0.3.6
+Date: Fri, 10 Jan 2025 20:17:33 +0000
+Message-ID: <372738.patch.0e1a95e5a1f7@nixpkgs.nixlore.dev>
+In-Reply-To: <372738@nixpkgs.nixlore.dev>
+References: <372738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372738/commits/0e1a95e5a1f77ebe46fd69c2436742368079628c
 X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates to [0.3.6 rev 8](https://lmstudio.ai/blog/lmstudio-v0.3.6).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lm/lmstudio/darwin.nix  | 26 ++++++++++++++++++++++++--
+ pkgs/by-name/lm/lmstudio/linux.nix   |  4 ++--
+ pkgs/by-name/lm/lmstudio/package.nix |  4 ++--
+ 3 files changed, 28 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372738
-base-commit: b621926eb44bbefee7a044b9f11beda2c426d526
+diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+index 7948b936f94c..4f32b73f6f63 100644
+--- a/pkgs/by-name/lm/lmstudio/darwin.nix
++++ b/pkgs/by-name/lm/lmstudio/darwin.nix
+@@ -11,8 +11,8 @@ stdenv.mkDerivation {
+   inherit meta pname version;
+ 
+   src = fetchurl {
+-    url = "https://releases.lmstudio.ai/darwin/arm64/${version}/${rev}/LM-Studio-${version}-arm64.dmg";
+-    hash = "sha256-XPaXIWd/Xl3i5dS+5WY9OEIB9PNWe5y9C1MwoZMDht0=";
++    url = "https://installers.lmstudio.ai/darwin/arm64/${version}-${rev}/LM-Studio-${version}-${rev}-arm64.dmg";
++    hash = "sha256-x4IRT1PjBz9eafmwNRyLVq+4/Rkptz6RVWDFdRrGnGY=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];
+@@ -25,4 +25,26 @@ stdenv.mkDerivation {
+     cp -r *.app $out/Applications
+     runHook postInstall
+   '';
++
++  # LM Studio ships Scripts inside the App Bundle, which may be messed up by standard fixups
++  dontFixup = true;
++
++  # undmg doesn't support APFS and 7zz does break the xattr. Took that approach from https://github.com/NixOS/nixpkgs/blob/a3c6ed7ad2649c1a55ffd94f7747e3176053b833/pkgs/by-name/in/insomnia/package.nix#L52
++  unpackCmd = ''
++    echo "Creating temp directory"
++    mnt=$(TMPDIR=/tmp mktemp -d -t nix-XXXXXXXXXX)
++    function finish {
++      echo "Ejecting temp directory"
++      /usr/bin/hdiutil detach $mnt -force
++      rm -rf $mnt
++    }
++    # Detach volume when receiving SIG "0"
++    trap finish EXIT
++    # Mount DMG file
++    echo "Mounting DMG file into \"$mnt\""
++    /usr/bin/hdiutil attach -nobrowse -mountpoint $mnt $curSrc
++    # Copy content to local dir for later use
++    echo 'Copying extracted content into "sourceRoot"'
++    cp -a $mnt/LM\ Studio.app $PWD/
++  '';
+ }
+diff --git a/pkgs/by-name/lm/lmstudio/linux.nix b/pkgs/by-name/lm/lmstudio/linux.nix
+index 18328a1972dc..35ec1655ed81 100644
+--- a/pkgs/by-name/lm/lmstudio/linux.nix
++++ b/pkgs/by-name/lm/lmstudio/linux.nix
+@@ -8,8 +8,8 @@
+ }:
+ let
+   src = fetchurl {
+-    url = "https://releases.lmstudio.ai/linux/x86/${version}/${rev}/LM_Studio-${version}.AppImage";
+-    hash = "sha256-ylUS6WrGavNW1WbroBnCLeeMBeBX41ontwKeQLug6/s=";
++    url = "https://installers.lmstudio.ai/linux/x64/${version}-${rev}/LM-Studio-${version}-${rev}-x64.AppImage";
++    hash = "sha256-laROBUr1HLoaQT6rYhhhulR1KZuKczNomKbrXXkDANY=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+index 0df6732d9a0c..b1f157ed8e46 100644
+--- a/pkgs/by-name/lm/lmstudio/package.nix
++++ b/pkgs/by-name/lm/lmstudio/package.nix
+@@ -6,8 +6,8 @@
+ }:
+ let
+   pname = "lmstudio";
+-  version = "0.3.5";
+-  rev = "2";
++  version = "0.3.6";
++  rev = "8";
+   meta = {
+     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+     homepage = "https://lmstudio.ai/";

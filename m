@@ -1,12 +1,12 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] aalib: cleanup, config.{sub,guess} updated by stdenv hook now
-Date: Fri, 10 Jan 2025 16:32:07 +0000
-Message-ID: <372700.patch.1c29d68344a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ladspaPlugins: fix cross-compilation for aarch64
+Date: Fri, 10 Jan 2025 16:32:08 +0000
+Message-ID: <372700.patch.81806a9294ea@nixpkgs.nixlore.dev>
 In-Reply-To: <372700@nixpkgs.nixlore.dev>
 References: <372700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372700/commits/1c29d68344a8365367f9f01aa29af4641f89a2eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372700/commits/81806a9294ea300a3e0161b9e0901b6a156361f4
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
 ---
- pkgs/by-name/if/iftop/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/applications/audio/ladspa-plugins/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/if/iftop/package.nix b/pkgs/by-name/if/iftop/package.nix
-index ea33e56f5b35..2ba0eeef875f 100644
---- a/pkgs/by-name/if/iftop/package.nix
-+++ b/pkgs/by-name/if/iftop/package.nix
-@@ -4,7 +4,6 @@
-   fetchurl,
-   ncurses,
-   libpcap,
+diff --git a/pkgs/applications/audio/ladspa-plugins/default.nix b/pkgs/applications/audio/ladspa-plugins/default.nix
+index 3544d18878d0..2548696fb9a5 100644
+--- a/pkgs/applications/audio/ladspa-plugins/default.nix
++++ b/pkgs/applications/audio/ladspa-plugins/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
 -  automake,
-   nixosTests,
- }:
- 
-@@ -21,10 +20,6 @@ stdenv.mkDerivation rec {
-   # "libgcc_s.so.1 must be installed for pthread_cancel to work".
-   LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-lgcc_s";
- 
--  preConfigure = ''
--    cp ${automake}/share/automake*/config.{sub,guess} config
--  '';
--
+   fftw,
+   ladspaH,
+   libxml2,
+@@ -25,19 +24,20 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
++    perlPackages.perl
++    perlPackages.XMLParser
+   ];
    buildInputs = [
-     ncurses
-     libpcap
+     fftw
+     ladspaH
+     libxml2
+-    perlPackages.perl
+-    perlPackages.XMLParser
+   ];
+ 
+-  patchPhase = ''
++  postPatch = ''
+     patchShebangs .
+-    patchShebangs ./metadata/
+-    cp ${automake}/share/automake-*/mkinstalldirs .
++    substituteInPlace util/Makefile.am --replace-fail "ranlib" "$RANLIB"
++    substituteInPlace gsm/Makefile.am --replace-fail "ranlib" "$RANLIB"
++    substituteInPlace gverb/Makefile.am --replace-fail "ranlib" "$RANLIB"
+   '';
+ 
+   meta = with lib; {

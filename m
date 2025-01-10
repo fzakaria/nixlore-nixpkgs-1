@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jwt-cli: refactor
-Date: Fri, 10 Jan 2025 11:20:48 +0000
-Message-ID: <371254.merged.1736508048@nixpkgs.nixlore.dev>
-In-Reply-To: <371254@nixpkgs.nixlore.dev>
-References: <371254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cargo-hakari_0.9.33_=E2=86=92_0.9.35?=
+Date: Fri, 10 Jan 2025 14:06:18 +0000
+Message-ID: <371364.closed.1736517978@nixpkgs.nixlore.dev>
+In-Reply-To: <371364@nixpkgs.nixlore.dev>
+References: <371364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371254
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371364
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 113da45159c3ba1bedc9663e27d3174435db76bf.
+Closed.

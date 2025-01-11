@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nealfennimore" <nealfennimore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] rabbitmq-server: Fix building on Darwin
-Date: Sat, 11 Jan 2025 15:58:44 +0000
-Message-ID: <371871.merged.1736611124@nixpkgs.nixlore.dev>
-In-Reply-To: <371871@nixpkgs.nixlore.dev>
-References: <371871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.frigate: 5.3.0 -> 5.6.0
+Date: Sat, 11 Jan 2025 16:21:54 +0000
+Message-ID: <371866.rc1912082812@nixpkgs.nixlore.dev>
+In-Reply-To: <371866.patch.02599cffa667@nixpkgs.nixlore.dev>
+References: <371866@nixpkgs.nixlore.dev> <371866.patch.02599cffa667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371871
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371866#discussion_r1912082812
+X-GitHub-Login: nealfennimore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8692b59f76b4bd22dd9268fa03a64c544e9d0445.
+> diff --git a/pkgs/development/python-modules/hass-web-proxy-lib/default.nix b/pkgs/development/python-modules/hass-web-proxy-lib/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "hass-web-proxy-lib";
+> +  version = "0.0.7";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dermotduffy";
+> +    repo = "hass-web-proxy-lib";
+> +    rev = "f96dfdec6e24275dc83b462a3471d89509f3d42a";
+
+FYI not versioned on github

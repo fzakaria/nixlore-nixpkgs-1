@@ -1,47 +1,49 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] strongswan: set --sysconfdir=/etc
-Date: Sat, 11 Jan 2025 16:05:44 +0000
-Message-ID: <372967.patch.a1b51db699be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/strongswan-swanctl: link strongswan.conf to /etc
+Date: Sat, 11 Jan 2025 16:05:45 +0000
+Message-ID: <372967.patch.57f519943960@nixpkgs.nixlore.dev>
 In-Reply-To: <372967@nixpkgs.nixlore.dev>
 References: <372967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372967/commits/a1b51db699bed0dec7697f7c24dbd64153a212d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372967/commits/57f51994396021cbbb3a963addc2024ec81e9a4e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/strongswan/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../networking/strongswan-swanctl/module.nix        | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/st/strongswan/package.nix b/pkgs/by-name/st/strongswan/package.nix
-index 9972af91f1f9..dfbac679e284 100644
---- a/pkgs/by-name/st/strongswan/package.nix
-+++ b/pkgs/by-name/st/strongswan/package.nix
-@@ -49,7 +49,9 @@ stdenv.mkDerivation rec {
-     '';
- 
-   configureFlags =
--    [ "--enable-swanctl"
-+    [
-+      "--sysconfdir=/etc"
-+      "--enable-swanctl"
-       "--enable-cmd"
-       "--enable-openssl"
-       "--enable-eap-sim" "--enable-eap-sim-file" "--enable-eap-simaka-pseudonym"
-@@ -93,10 +95,9 @@ stdenv.mkDerivation rec {
-       "--disable-scripts"
+diff --git a/nixos/modules/services/networking/strongswan-swanctl/module.nix b/nixos/modules/services/networking/strongswan-swanctl/module.nix
+index e6b5f6ffdeaf..22a219bd8985 100644
+--- a/nixos/modules/services/networking/strongswan-swanctl/module.nix
++++ b/nixos/modules/services/networking/strongswan-swanctl/module.nix
+@@ -42,6 +42,7 @@ in  {
      ];
  
--  postInstall = ''
--    # this is needed for l2tp
--    echo "include /etc/ipsec.secrets" >> $out/etc/ipsec.secrets
--  '';
-+  installFlags = [
-+    "sysconfdir=${placeholder "out"}/etc"
-+  ];
+     environment.etc."swanctl/swanctl.conf".source = configFile;
++    environment.etc."strongswan.conf".text = cfg.strongswan.extraConfig;
  
-   NIX_LDFLAGS = lib.optionalString stdenv.cc.isGNU "-lgcc_s" ;
- 
+     # The swanctl command complains when the following directories don't exist:
+     # See: https://wiki.strongswan.org/projects/strongswan/wiki/Swanctldirectory
+@@ -67,14 +68,10 @@ in  {
+       wants    = [ "network-online.target" ];
+       after    = [ "network-online.target" ];
+       path     = with pkgs; [ kmod iproute2 iptables util-linux ];
+-      environment = {
+-        STRONGSWAN_CONF = pkgs.writeTextFile {
+-          name = "strongswan.conf";
+-          text = cfg.strongswan.extraConfig;
+-        };
+-        SWANCTL_DIR = "/etc/swanctl";
+-      };
+-      restartTriggers = [ config.environment.etc."swanctl/swanctl.conf".source ];
++      restartTriggers = [
++        config.environment.etc."swanctl/swanctl.conf".source
++        config.environment.etc."strongswan.conf".source
++      ];
+       serviceConfig = {
+         ExecStart     = "${cfg.package}/sbin/charon-systemd";
+         Type          = "notify";

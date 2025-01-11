@@ -1,58 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.33.0 -> 1.33.1
-Date: Sat, 11 Jan 2025 04:23:31 +0000
-Message-ID: <372829.patch.aa887f0fd02c@nixpkgs.nixlore.dev>
-In-Reply-To: <372829@nixpkgs.nixlore.dev>
-References: <372829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wit-bindgen: 0.36.0 -> 0.37.0
+Date: Sat, 11 Jan 2025 04:26:28 +0000
+Message-ID: <372826.r2544531204@nixpkgs.nixlore.dev>
+In-Reply-To: <372826@nixpkgs.nixlore.dev>
+References: <372826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372829/commits/aa887f0fd02cd077374f400f8de1f4446f704287
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372826#pullrequestreview-2544531204
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/influxdata/telegraf/compare/v1.33.0...v1.33.1
+Approved.
 
-Changelog: https://github.com/influxdata/telegraf/blob/v1.33.1/CHANGELOG.md
----
- pkgs/by-name/te/telegraf/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@NixOS/nixpkgs-merge-bot merge
 
-diff --git a/pkgs/by-name/te/telegraf/package.nix b/pkgs/by-name/te/telegraf/package.nix
-index 94bfffaddeb0..5b89365b9de1 100644
---- a/pkgs/by-name/te/telegraf/package.nix
-+++ b/pkgs/by-name/te/telegraf/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGo123Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   nixosTests,
-   stdenv,
-@@ -8,9 +8,9 @@
-   telegraf,
- }:
- 
--buildGo123Module rec {
-+buildGoModule rec {
-   pname = "telegraf";
--  version = "1.33.0";
-+  version = "1.33.1";
- 
-   subPackages = [ "cmd/telegraf" ];
- 
-@@ -18,10 +18,10 @@ buildGo123Module rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    hash = "sha256-Psrhm854/9xywJlWKBGDbKMq6R3kVb2DGKI+c04PaLI=";
-+    hash = "sha256-35L83l1aa7TDis0bZss4xBrciK1QEofkKY04JInmRmo=";
-   };
- 
--  vendorHash = "sha256-QEg6vDghz6CWHsLs745kxt959+b3cj45Tjfb3moryzM=";
-+  vendorHash = "sha256-JGG+IIYC0JKjetkrgTS6gwhk0/ehvSIxZi6ts234Gi4=";
-   proxyVendor = true;
- 
-   ldflags = [
+Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>

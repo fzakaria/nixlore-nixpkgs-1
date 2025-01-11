@@ -1,15 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.meraki: 1.53.0 -> 1.54.0
-Date: Sat, 11 Jan 2025 01:54:15 +0000
-Message-ID: <372185.merged.1736560455@nixpkgs.nixlore.dev>
-In-Reply-To: <372185@nixpkgs.nixlore.dev>
-References: <372185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freedv: refactor
+Date: Sat, 11 Jan 2025 02:07:00 +0000
+Message-ID: <372482.c2585004078@nixpkgs.nixlore.dev>
+In-Reply-To: <372482@nixpkgs.nixlore.dev>
+References: <372482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372185
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372482#issuecomment-2585004078
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 435133a0af4ae3b33a3d2e7f369d20a16f6b6c84.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372482`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freedv

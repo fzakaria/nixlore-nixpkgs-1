@@ -1,20 +1,44 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] build(deps): bump actions/create-github-app-token from 1.11.0 to 1.11.1
-Date: Sat, 11 Jan 2025 13:57:50 +0000
-Message-ID: <372932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump actions/create-github-app-token from 1.11.0 to 1.11.1 (#371397)
+Date: Sat, 11 Jan 2025 13:57:51 +0000
+Message-ID: <372932.patch.aaa48e94ff7c@nixpkgs.nixlore.dev>
+In-Reply-To: <372932@nixpkgs.nixlore.dev>
+References: <372932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372932/commits/aaa48e94ff7c2a59761835114b7e627b8d3d578f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #371397.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 1.11.0 to 1.11.1.
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Commits](https://github.com/actions/create-github-app-token/compare/v1.11.0...c1a285145b9d317df6ced56c09f525b5c2b6f755)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/372932
-base-commit: 1925ad63dfc70bca6eca4cd8af3c5baf0e85f1cb
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit ebdb307d51e998a7755bf02731dafd230d27ddd6)
+---
+ .github/workflows/eval.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 62505af39dd2..64969dc2b426 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -234,7 +234,7 @@ jobs:
+     steps:
+       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
+       # Can't use the token received from permissions above, because it can't get enough permissions
+-      - uses: actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69 # v1.11.0
++      - uses: actions/create-github-app-token@c1a285145b9d317df6ced56c09f525b5c2b6f755 # v1.11.1
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_APP_ID }}

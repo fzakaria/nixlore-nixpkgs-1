@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.11] unbound: 1.21.1 -> 1.22.0
-Date: Sat, 11 Jan 2025 14:45:04 +0000
-Message-ID: <363704.closed.1736606704@nixpkgs.nixlore.dev>
-In-Reply-To: <363704@nixpkgs.nixlore.dev>
-References: <363704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update armv5 and armv6 bootstrap tools
+Date: Sat, 11 Jan 2025 18:17:27 +0000
+Message-ID: <364050.merged.1736619447@nixpkgs.nixlore.dev>
+In-Reply-To: <364050@nixpkgs.nixlore.dev>
+References: <364050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363704
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364050
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bf54c45249c91fc9969bf53dc473a34c5445fce0.

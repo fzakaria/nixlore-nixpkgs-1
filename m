@@ -1,13 +1,13 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hentai-at-home: 1.6.3 -> 1.6.4
-Date: Sat, 11 Jan 2025 07:49:18 +0000
-Message-ID: <364988.rc1911925799@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 09:13:41 +0000
+Message-ID: <364988.rc1911944456@nixpkgs.nixlore.dev>
 In-Reply-To: <364988.rc1905678156@nixpkgs.nixlore.dev>
 References: <364988@nixpkgs.nixlore.dev> <364988.rc1905678156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364988#discussion_r1911925799
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364988#discussion_r1911944456
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    makeWrapper ${jre_headless}/bin/java $out/bin/HentaiAtHome \
 > +    makeWrapper ${jdk_headless}/bin/java $out/bin/HentaiAtHome \
 
-I see. IMHO `getExe` adds cognitive overhead for derivations with more than one binary, because you need to check the `mainProgram`. And the choice of `mainProgram` is arguable (e.g. it may be more sensible to set to `javac` for `jdk` and `java` for `jre`, though I know `jre` is just alias of `jdk` these days)
+Yes, use the absolute path if you prefer. I am fine with this choice.

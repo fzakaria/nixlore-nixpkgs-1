@@ -1,181 +1,47 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages: fixes after GCC update to version 14
-Date: Sat, 11 Jan 2025 10:02:33 +0000
-Message-ID: <372893.patch.d036ecdd71cb@nixpkgs.nixlore.dev>
-In-Reply-To: <372893@nixpkgs.nixlore.dev>
-References: <372893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.5.16 -> 0.5.17
+Date: Sat, 11 Jan 2025 10:07:53 +0000
+Message-ID: <372894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372893/commits/d036ecdd71cbfbaa41ade7a66a4bf4ec72821c58
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372894
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/lablgtk3/default.nix        |  2 +-
- .../ocaml-modules/labltk/default.nix          | 10 ++++--
- .../ocaml-modules/linenoise/default.nix       |  2 +-
- .../ocaml-modules/stdcompat/default.nix       |  2 ++
- pkgs/top-level/ocaml-packages.nix             | 36 ++++++++++++++-----
- 5 files changed, 39 insertions(+), 13 deletions(-)
+https://github.com/astral-sh/uv/releases/tag/0.5.17
 
-diff --git a/pkgs/development/ocaml-modules/lablgtk3/default.nix b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-index 56eff5d0e164..872da0e0d113 100644
---- a/pkgs/development/ocaml-modules/lablgtk3/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-@@ -13,7 +13,7 @@ buildDunePackage rec {
-   version = "3.1.5";
-   pname = "lablgtk3";
- 
--  minimalOCamlVersion = "4.05";
-+  minimalOCamlVersion = "4.06";
- 
-   src = fetchurl {
-     url = "https://github.com/garrigue/lablgtk/releases/download/${version}/lablgtk3-${version}.tbz";
-diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
-index 2bd7444fb8ae..b7e00aec4908 100644
---- a/pkgs/development/ocaml-modules/labltk/default.nix
-+++ b/pkgs/development/ocaml-modules/labltk/default.nix
-@@ -1,5 +1,6 @@
- {
-   stdenv,
-+  gcc13Stdenv,
-   lib,
-   makeWrapper,
-   fetchzip,
-@@ -11,6 +12,7 @@
- }:
- 
- let
-+  defaultStdenv = stdenv;
-   params =
-     let
-       mkNewParam =
-@@ -18,9 +20,10 @@ let
-           version,
-           sha256,
-           rev ? version,
-+          stdenv ? defaultStdenv,
-         }:
-         {
--          inherit version;
-+          inherit stdenv version;
-           src = fetchzip {
-             url = "https://github.com/garrigue/labltk/archive/${rev}.tar.gz";
-             inherit sha256;
-@@ -32,15 +35,18 @@ let
-         version = "8.06.4";
-         rev = "labltk-8.06.4";
-         sha256 = "03xwnnnahb2rf4siymzqyqy8zgrx3h26qxjgbp5dh1wdl7n02c7g";
-+        stdenv = gcc13Stdenv;
-       };
-       "4.07" = mkNewParam {
-         version = "8.06.5";
-         rev = "1b71e2c6f3ae6847d3d5e79bf099deb7330fb419";
-         sha256 = "02vchmrm3izrk7daldd22harhgrjhmbw6i1pqw6hmfmrmrypypg2";
-+        stdenv = gcc13Stdenv;
-       };
-       _8_06_7 = mkNewParam {
-         version = "8.06.7";
-         sha256 = "1cqnxjv2dvw9csiz4iqqyx6rck04jgylpglk8f69kgybf7k7xk2h";
-+        stdenv = gcc13Stdenv;
-       };
-       "4.08" = _8_06_7;
-       "4.09" = _8_06_7;
-@@ -78,7 +84,7 @@ let
-     or (throw "labltk is not available for OCaml ${ocaml.version}");
- in
- 
--stdenv.mkDerivation rec {
-+param.stdenv.mkDerivation rec {
-   inherit (param) version src;
-   pname = "ocaml${ocaml.version}-labltk";
- 
-diff --git a/pkgs/development/ocaml-modules/linenoise/default.nix b/pkgs/development/ocaml-modules/linenoise/default.nix
-index 62516a727486..05596866b070 100644
---- a/pkgs/development/ocaml-modules/linenoise/default.nix
-+++ b/pkgs/development/ocaml-modules/linenoise/default.nix
-@@ -9,7 +9,7 @@ buildDunePackage rec {
-   pname = "linenoise";
-   version = "1.5.1";
- 
--  minimalOCamlVersion = "4.03";
-+  minimalOCamlVersion = "4.06";
- 
-   src = fetchFromGitHub {
-     owner = "fxfactorial";
-diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
-index b2d5e3e89eec..dd1a26e1ebac 100644
---- a/pkgs/development/ocaml-modules/stdcompat/default.nix
-+++ b/pkgs/development/ocaml-modules/stdcompat/default.nix
-@@ -13,6 +13,8 @@ lib.throwIf (lib.versionAtLeast ocaml.version "5.2")
-     pname = "stdcompat";
-     version = "19";
- 
-+    minimalOCamlVersion = "4.06";
-+
-     src = fetchurl {
-       url = "https://github.com/thierry-martinez/stdcompat/releases/download/v${version}/stdcompat-${version}.tar.gz";
-       sha256 = "sha256-DKQGd4nnIN6SPls6hcA/2Jvc7ivYNpeMU6rYsVc1ClU=";
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a123db4bd185..b22904c70080 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -452,7 +452,9 @@ let
- 
-     either = callPackage ../development/ocaml-modules/either { };
- 
--    elina = callPackage ../development/ocaml-modules/elina { };
-+    elina = callPackage ../development/ocaml-modules/elina {
-+      stdenv = pkgs.gcc13Stdenv;
-+    };
- 
-     eliom = callPackage ../development/ocaml-modules/eliom { };
- 
-@@ -2063,21 +2065,37 @@ in let inherit (pkgs) callPackage; in rec
- {
-   inherit mkOcamlPackages;
- 
--  ocamlPackages_4_00_1 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.00.1.nix { });
-+  ocamlPackages_4_00_1 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.00.1.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
--  ocamlPackages_4_01_0 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.01.0.nix { });
-+  ocamlPackages_4_01_0 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.01.0.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
--  ocamlPackages_4_02 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.02.nix { });
-+  ocamlPackages_4_02 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.02.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
--  ocamlPackages_4_03 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.03.nix { });
-+  ocamlPackages_4_03 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.03.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
--  ocamlPackages_4_04 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.04.nix { });
-+  ocamlPackages_4_04 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.04.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
--  ocamlPackages_4_05 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.05.nix { });
-+  ocamlPackages_4_05 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.05.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
--  ocamlPackages_4_06 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.06.nix { });
-+  ocamlPackages_4_06 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.06.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
--  ocamlPackages_4_07 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.07.nix { });
-+  ocamlPackages_4_07 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.07.nix {
-+    stdenv = pkgs.gcc13Stdenv;
-+  });
- 
-   ocamlPackages_4_08 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.08.nix { });
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372894
+base-commit: ad2781b7a079fe7419f4357b67d21b7cc192b26f

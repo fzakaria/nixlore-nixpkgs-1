@@ -1,86 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.withings-api: refactor
-Date: Sat, 11 Jan 2025 12:15:21 +0000
-Message-ID: <372914.patch.34310888b2c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.twentemilieu: migrate to pytest-cov-stub
+Date: Sat, 11 Jan 2025 12:15:22 +0000
+Message-ID: <372914.patch.88334fc9e8b7@nixpkgs.nixlore.dev>
 In-Reply-To: <372914@nixpkgs.nixlore.dev>
 References: <372914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372914/commits/34310888b2c27f7a62dda1ae51dcf59751e5153d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372914/commits/88334fc9e8b78bd2a256f01772e2d91a1808cd0e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/withings-api/default.nix   | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../python-modules/twentemilieu/default.nix          | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/withings-api/default.nix b/pkgs/development/python-modules/withings-api/default.nix
-index 8f35b3798f7e..9c589fd060e8 100644
---- a/pkgs/development/python-modules/withings-api/default.nix
-+++ b/pkgs/development/python-modules/withings-api/default.nix
-@@ -1,21 +1,22 @@
+diff --git a/pkgs/development/python-modules/twentemilieu/default.nix b/pkgs/development/python-modules/twentemilieu/default.nix
+index f91d96c0658e..4f0c5322a73f 100644
+--- a/pkgs/development/python-modules/twentemilieu/default.nix
++++ b/pkgs/development/python-modules/twentemilieu/default.nix
+@@ -1,14 +1,15 @@
  {
    lib,
-+  arrow,
-   buildPythonPackage,
+-  buildPythonPackage,
 -  pythonOlder,
-   fetchFromGitHub,
+-  fetchFromGitHub,
+   aiohttp,
+-  yarl,
+   aresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
    poetry-core,
--  arrow,
--  requests-oauthlib,
--  typing-extensions,
-   pydantic,
--  responses,
+   pytest-asyncio,
 +  pytest-cov-stub,
    pytestCheckHook,
 +  pythonOlder,
-+  requests-oauthlib,
-+  responses,
-+  typing-extensions,
++  yarl,
  }:
  
  buildPythonPackage rec {
-   pname = "withings-api";
-   version = "2.4.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -28,13 +29,12 @@ buildPythonPackage rec {
+@@ -26,8 +27,8 @@ buildPythonPackage rec {
+   };
  
    postPatch = ''
++    # Upstream is creating GitHub releases without version
      substituteInPlace pyproject.toml \
--      --replace 'requests-oauth = ">=0.4.1"' ''' \
--      --replace 'addopts = "--capture no --cov ./withings_api --cov-report html:build/coverage_report --cov-report term --cov-report xml:build/coverage.xml"' '''
-+      --replace-fail 'requests-oauth = ">=0.4.1"' '''
+-      --replace "--cov" "" \
+       --replace '"0.0.0"' '"${version}"'
    '';
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     arrow
-     requests-oauthlib
-     typing-extensions
-@@ -42,13 +42,17 @@ buildPythonPackage rec {
-   ];
- 
+@@ -41,6 +42,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
 +    pytest-cov-stub
      pytestCheckHook
-     responses
    ];
  
-+  pythonImportsCheck = [ "withings_api" ];
-+
-   meta = with lib; {
-     description = "Library for the Withings Health API";
-     homepage = "https://github.com/vangorra/python_withings_api";
-+    changelog = "https://github.com/vangorra/python_withings_api/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kittywitch ];
-     broken = versionAtLeast pydantic.version "2";

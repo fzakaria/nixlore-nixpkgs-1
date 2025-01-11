@@ -1,15 +1,17 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umu-launcher[-unwrapped]: init at 1.1.4
-Date: Sat, 11 Jan 2025 18:03:24 +0000
-Message-ID: <369259.c2585359673@nixpkgs.nixlore.dev>
-In-Reply-To: <369259@nixpkgs.nixlore.dev>
-References: <369259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsocks: fix build with GCC 14
+Date: Sat, 11 Jan 2025 18:15:12 +0000
+Message-ID: <369474.r2545126401@nixpkgs.nixlore.dev>
+In-Reply-To: <369474@nixpkgs.nixlore.dev>
+References: <369474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369259#issuecomment-2585359673
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369474#pullrequestreview-2545126401
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the 2 of you, but I couldn't find @beh-10257
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

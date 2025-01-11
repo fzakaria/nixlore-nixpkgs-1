@@ -1,30 +1,47 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] music-assistant: relax pillow dep
-Date: Sat, 11 Jan 2025 22:14:11 +0000
-Message-ID: <373052.patch.f61971ddefdf@nixpkgs.nixlore.dev>
-In-Reply-To: <373052@nixpkgs.nixlore.dev>
-References: <373052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] television: 0.8.6 -> 0.9.1
+Date: Sat, 11 Jan 2025 22:16:00 +0000
+Message-ID: <372995.c2585462728@nixpkgs.nixlore.dev>
+In-Reply-To: <372995@nixpkgs.nixlore.dev>
+References: <372995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373052/commits/f61971ddefdf7caf943e654720e7eb9ee6beeb55
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372995#issuecomment-2585462728
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/music-assistant/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 1ae97c9d5e46..0f44fd276625 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -63,6 +63,7 @@ python.pkgs.buildPythonApplication rec {
-     "cryptography"
-     "mashumaro"
-     "orjson"
-+    "pillow"
-     "xmltodict"
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372995`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- television

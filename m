@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] util-linux: 2.39.4 -> 2.40.2
-Date: Fri, 10 Jan 2025 17:41:30 +0000
-Message-ID: <333467.c2583337010@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 04:18:37 +0000
+Message-ID: <333467.c2585058710@nixpkgs.nixlore.dev>
 In-Reply-To: <333467@nixpkgs.nixlore.dev>
 References: <333467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333467#issuecomment-2583337010
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333467#issuecomment-2585058710
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested the boot of one of my devices (lvm with xfs inside luks) with util-linux 2.40.3. Still doesn't boot. Will later search again for an issue or report it (even though I don't really know where to start)
+Can we get some movement on this? @alyssais @vcunat IIRC it needs to go through staging.
+
+I think my bcachefs-tools is now officially 1 year out of date lol.
+
+@leona-ya boot with kernel parameter `boot.debug1devices` and manually mount it, run dmesg etc. I have xfs + luks on my laptop, so maybe I can test as well, just don't want to spend ages compiling.

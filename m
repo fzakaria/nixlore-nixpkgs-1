@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.questionary: 2.0.1 -> 2.1.0
-Date: Sat, 11 Jan 2025 17:08:51 +0000
-Message-ID: <369647.merged.1736615331@nixpkgs.nixlore.dev>
-In-Reply-To: <369647@nixpkgs.nixlore.dev>
-References: <369647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gam: 6.58 -> 7.21.01
+Date: Sat, 11 Jan 2025 17:51:14 +0000
+Message-ID: <369799.c2585356194@nixpkgs.nixlore.dev>
+In-Reply-To: <369799@nixpkgs.nixlore.dev>
+References: <369799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369799#issuecomment-2585356194
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2ee6c4e61b3380310dec50fd60643160f9ba077.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5075

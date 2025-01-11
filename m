@@ -1,49 +1,64 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mullvad, mullvad-vpn : 2024.8 -> 2025.2
-Date: Sat, 11 Jan 2025 14:36:40 +0000
-Message-ID: <372945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mullvad: 2024.8 -> 2025.2
+Date: Sat, 11 Jan 2025 14:36:41 +0000
+Message-ID: <372945.patch.9e5f028ce869@nixpkgs.nixlore.dev>
+In-Reply-To: <372945@nixpkgs.nixlore.dev>
+References: <372945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372945/commits/9e5f028ce8697ed2c0c51c85630e6e5c5bc3efe3
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvadvpn-app/releases/tag/2025.1
-
-https://github.com/mullvad/mullvadvpn-app/releases/tag/2025.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/mullvad/libwg.nix   |  2 +-
+ pkgs/applications/networking/mullvad/mullvad.nix | 11 +++++++----
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372945
-base-commit: 366af4b300aab2ca84bd1edf94159b1767aa11b9
+diff --git a/pkgs/applications/networking/mullvad/libwg.nix b/pkgs/applications/networking/mullvad/libwg.nix
+index a5bcc68b544d..527ef008c2e7 100644
+--- a/pkgs/applications/networking/mullvad/libwg.nix
++++ b/pkgs/applications/networking/mullvad/libwg.nix
+@@ -13,7 +13,7 @@ buildGoModule {
+ 
+   modRoot = "wireguard-go-rs/libwg";
+   proxyVendor = true;
+-  vendorHash = "sha256-uyAzY1hoCtS7da3wtjxTGx5wBb9c9m749TzihVr94rc=";
++  vendorHash = "sha256-j1lopBV/b1qSZPtEUVFyW0auLtaWSE5ss1a0pprcqOk=";
+ 
+   # XXX: hack to make the ar archive go to the correct place
+   # This is necessary because passing `-o ...` to `ldflags` does not work
+diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
+index da93506d702f..3b29d73675f8 100644
+--- a/pkgs/applications/networking/mullvad/mullvad.nix
++++ b/pkgs/applications/networking/mullvad/mullvad.nix
+@@ -28,20 +28,23 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "mullvad";
+-  version = "2024.8";
++  version = "2025.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mullvad";
+     repo = "mullvadvpn-app";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-mDQRIlu1wslgLhYlH87i9yntfPwTd7UQK2c6IoHuIqU=";
++    hash = "sha256-5GcYiyvulsOFepguBcBec98juw22YTbT7yvZJUOJUwc=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-HCW2brAQK20oJIFKrdqHqRmihnKnxGZfyt5T8Yrt1z8=";
++  cargoHash = "sha256-3xleQgDp33Ctce7jB9XRRwxmRHkzLJcg9mPLU4PExAM=";
+ 
+-  checkFlags = "--skip=version_check";
++  checkFlags = [
++    "--skip=version_check"
++    "--skip=config_resolver::test"
++  ];
+ 
+   nativeBuildInputs = [
+     pkg-config

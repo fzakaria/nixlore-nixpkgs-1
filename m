@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipxe: 1.21.1-unstable-2024-12-18 -> 1.21.1-unstable-2025-01-10
-Date: Sat, 11 Jan 2025 06:19:15 +0000
-Message-ID: <372848.patch.c684d31eaf9c@nixpkgs.nixlore.dev>
-In-Reply-To: <372848@nixpkgs.nixlore.dev>
-References: <372848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-24.11] qt6.qtwebengine: fix build on darwin
+Date: Sat, 11 Jan 2025 06:42:16 +0000
+Message-ID: <372849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372848/commits/c684d31eaf9ce34a7f2457205c96848841c0ca3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372849
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipxe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- make the `AppleClang` substitution unconditional
+- Disable metal shader compilation
+- Use clang 17
 
-diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
-index 2a1618da34ae..046b9f34f304 100644
---- a/pkgs/by-name/ip/ipxe/package.nix
-+++ b/pkgs/by-name/ip/ipxe/package.nix
-@@ -49,7 +49,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ipxe";
--  version = "1.21.1-unstable-2024-12-18";
-+  version = "1.21.1-unstable-2025-01-10";
- 
-   nativeBuildInputs = [
-     gnu-efi
-@@ -67,8 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ipxe";
-     repo = "ipxe";
--    rev = "83ba34076ad4ca79be81a71f25303b340c60e7b8";
--    hash = "sha256-nzAU9ZaUa+D6tBv2mq8mXRGCY7dDeSURPVUjJ1Jy7Vg=";
-+    rev = "d88eb0a1935942cdeccd3efee38f9765d2f1c235";
-+    hash = "sha256-R6ytWBqs0ntOtlc8K4C3gXtDRBa1hf7kpWTRZz9/h4s=";
-   };
- 
-   # Calling syslinux on a FAT image isn't going to work on Aarch64.
+CC @emilazy
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372849
+base-commit: ffa89e36dd6d53e9a22acd52e27e14b383cc1243

@@ -1,17 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging 24.11] vim: 9.1.0787 -> 9.1.1006
-Date: Sat, 11 Jan 2025 17:32:57 +0000
-Message-ID: <372981.c2585351265@nixpkgs.nixlore.dev>
-In-Reply-To: <372981@nixpkgs.nixlore.dev>
-References: <372981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] pocket-casts: update electron pin; move to pkgs/by-name/
+Date: Sat, 11 Jan 2025 17:37:16 +0000
+Message-ID: <372992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372981#issuecomment-2585351265
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372992
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commits are not picked with the `-x` flag, meaning they don't refer to the commit they were picked from.
+Bot-based backport to `release-24.11`, triggered by a label in #372095.
 
-Ah, so in order to have this be a PR "in order", the staging PR must be merged first?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372992
+base-commit: 34fcc8ba257f64be86cbc95a6f7cd5e1e0072276

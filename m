@@ -1,17 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.42 -> 1.1.43
-Date: Sat, 11 Jan 2025 01:19:55 +0000
-Message-ID: <372295.r2544380070@nixpkgs.nixlore.dev>
-In-Reply-To: <372295@nixpkgs.nixlore.dev>
-References: <372295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _9base: fix build on x86_64-linux
+Date: Sat, 11 Jan 2025 01:24:49 +0000
+Message-ID: <372313.merged.1736558689@nixpkgs.nixlore.dev>
+In-Reply-To: <372313@nixpkgs.nixlore.dev>
+References: <372313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372295#pullrequestreview-2544380070
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372313
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Merged into master as b619b2909788b4e5a026ef9f097f424d8613253f.

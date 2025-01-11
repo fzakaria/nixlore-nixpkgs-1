@@ -1,52 +1,48 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 131.0.6778.204 -> 131.0.6778.264
-Date: Sat, 11 Jan 2025 16:06:51 +0000
-Message-ID: <372969.patch.f263ab2ad08d@nixpkgs.nixlore.dev>
-In-Reply-To: <372969@nixpkgs.nixlore.dev>
-References: <372969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.weconnect-mqtt: refactor, python312Packages.withings-api: refactor, python312Packages.twentemilieu: migrate to pytest-cov-stub
+Date: Sat, 11 Jan 2025 16:07:10 +0000
+Message-ID: <372914.c2585317045@nixpkgs.nixlore.dev>
+In-Reply-To: <372914@nixpkgs.nixlore.dev>
+References: <372914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372969/commits/f263ab2ad08d84a27ae49e594c55b513ab76ea18
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372914#issuecomment-2585317045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 606252167f9cea23b9018ae2769b2f72ec8d7b03)
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 3f8cf6769957..00274e7a8a3c 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -166,11 +166,11 @@ let
- 
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "131.0.6778.204";
-+    version = "131.0.6778.264";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-vAZUFufRfvkRsbXnqWD4zE3hgTWbhFqDlauXN7m6mIw=";
-+      hash = "sha256-zfPXkfjnvVGO09X4eqTii7rPwieMEsQMy9p9tXb5fDU=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -266,11 +266,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "131.0.6778.205";
-+    version = "131.0.6778.265";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/adzhzymuuqppdtyulfwtrtnxa2oq_131.0.6778.205/GoogleChrome-131.0.6778.205.dmg";
--      hash = "sha256-5YkibnlOv3QLa+Ni8qZG+qvcucpTCilfATcv3wrBPZo=";
-+      url = "http://dl.google.com/release2/chrome/accjagybvz5mf6voljw3khsklaaa_131.0.6778.265/GoogleChrome-131.0.6778.265.dmg";
-+      hash = "sha256-mHfBmBJVlUYQf8UnCBBTbgizTuV/IucXg2H+i4zhnPU=";
-     };
- 
-     dontPatch = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372914`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.withings-api
+- python312Packages.withings-api.dist
+- python313Packages.withings-api
+- python313Packages.withings-api.dist
+
+  :white_check_mark: 16 packages built:
+
+- home-assistant-component-tests.twentemilieu
+- home-assistant-custom-components.volkswagen_we_connect_id
+- python312Packages.twentemilieu
+- python312Packages.twentemilieu.dist
+- python312Packages.weconnect
+- python312Packages.weconnect-mqtt
+- python312Packages.weconnect-mqtt.dist
+- python312Packages.weconnect.dist
+- python313Packages.twentemilieu
+- python313Packages.twentemilieu.dist
+- python313Packages.weconnect
+- python313Packages.weconnect-mqtt
+- python313Packages.weconnect-mqtt.dist
+- python313Packages.weconnect.dist
+- vwsfriend
+- vwsfriend.dist

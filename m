@@ -1,37 +1,33 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: 3.13.3 -> 3.13.5
-Date: Sat, 11 Jan 2025 09:53:55 +0000
-Message-ID: <372891.patch.1c4cadc0a81f@nixpkgs.nixlore.dev>
-In-Reply-To: <372891@nixpkgs.nixlore.dev>
-References: <372891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.types-docutils: 0.21.0.20240907 -> 0.21.0.20241128
+Date: Sat, 11 Jan 2025 09:56:55 +0000
+Message-ID: <372889.c2585188682@nixpkgs.nixlore.dev>
+In-Reply-To: <372889@nixpkgs.nixlore.dev>
+References: <372889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372891/commits/1c4cadc0a81f534b997af6e48ffd51dc5a90824f
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372889#issuecomment-2585188682
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelaboratory <misileminecord@gmail.com>
----
- pkgs/by-name/cm/cmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index cae5089ffdfc..0ca8cf87762d 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString isMinimalBuild "-minimal"
-     + lib.optionalString cursesUI "-cursesUI"
-     + lib.optionalString qt5UI "-qt5UI";
--  version = "3.31.3";
-+  version = "3.31.5";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
--    hash = "sha256-+sRbxtQQtJsxE6uGYHSIjWyencgaFBh0RG6yOaw4y4c=";
-+    hash = "sha256-ZvtToUVki+VrRvqejMreOk0N/JLkAeUs52va0f6kPSc=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372889`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- rstcheck (python312Packages.rstcheck)
+- rstcheck.dist (python312Packages.rstcheck.dist)
+- python312Packages.types-docutils
+- python312Packages.types-docutils.dist
+- python313Packages.rstcheck
+- python313Packages.rstcheck.dist
+- python313Packages.types-docutils
+- python313Packages.types-docutils.dist

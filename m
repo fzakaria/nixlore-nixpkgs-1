@@ -1,98 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.lazr: update & refactor
-Date: Sat, 11 Jan 2025 10:29:02 +0000
-Message-ID: <372858.c2585196448@nixpkgs.nixlore.dev>
-In-Reply-To: <372858@nixpkgs.nixlore.dev>
-References: <372858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openldap: fix tests
+Date: Sat, 11 Jan 2025 10:33:30 +0000
+Message-ID: <372899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372858#issuecomment-2585196448
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372899
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Try to fix #372569.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 372858`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python313Packages.breezy
-- python313Packages.breezy.dist
-- python313Packages.check-manifest
-- python313Packages.check-manifest.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 66 packages built:
-
-- breezy (python312Packages.breezy)
-- breezy.dist (python312Packages.breezy.dist)
-- cabal2nix
-- charmcraft
-- charmcraft.dist
-- devpi-client
-- devpi-client.dist
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- haskellPackages.cabal2nix-unstable
-- hydra
-- hydra.doc
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- mailman
-- mailman-hyperkitty
-- mailman-hyperkitty.dist
-- mailman.dist
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
-- python312Packages.check-manifest
-- python312Packages.check-manifest.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-archives
-- python312Packages.craft-archives.dist
-- python312Packages.launchpadlib
-- python312Packages.launchpadlib.dist
-- python312Packages.lazr-config
-- python312Packages.lazr-config.dist
-- python312Packages.lazr-delegates
-- python312Packages.lazr-delegates.dist
-- python312Packages.lazr-restfulclient
-- python312Packages.lazr-restfulclient.dist
-- python312Packages.lazr-uri
-- python312Packages.lazr-uri.dist
-- python312Packages.wadllib
-- python312Packages.wadllib.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-archives
-- python313Packages.craft-archives.dist
-- python313Packages.launchpadlib
-- python313Packages.launchpadlib.dist
-- python313Packages.lazr-config
-- python313Packages.lazr-config.dist
-- python313Packages.lazr-delegates
-- python313Packages.lazr-delegates.dist
-- python313Packages.lazr-restfulclient
-- python313Packages.lazr-restfulclient.dist
-- python313Packages.lazr-uri
-- python313Packages.lazr-uri.dist
-- python313Packages.wadllib
-- python313Packages.wadllib.dist
-- rockcraft
-- rockcraft.dist
-- silver-platter
-- silver-platter.dist
-- snapcraft
-- snapcraft.dist
-- vcstool
-- vcstool.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372899
+base-commit: ad2781b7a079fe7419f4357b67d21b7cc192b26f

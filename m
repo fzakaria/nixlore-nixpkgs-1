@@ -1,53 +1,48 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cura-appimage: init at 5.9.0
-Date: Sat, 11 Jan 2025 10:18:15 +0000
-Message-ID: <372614.c2585194053@nixpkgs.nixlore.dev>
-In-Reply-To: <372614@nixpkgs.nixlore.dev>
-References: <372614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal_1_15: init at 1.15.1
+Date: Sat, 11 Jan 2025 10:18:40 +0000
+Message-ID: <372897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372614#issuecomment-2585194053
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372897
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To get automatic updates
-```diff
-diff --git a/pkgs/by-name/cu/cura-appimage/package.nix b/pkgs/by-name/cu/cura-appimage/package.nix
-index c5b4f16297c9..8957584b3163 100644
---- a/pkgs/by-name/cu/cura-appimage/package.nix
-+++ b/pkgs/by-name/cu/cura-appimage/package.nix
-@@ -7,9 +7,10 @@
-   appimageTools,
-   copyDesktopItems,
-   makeDesktopItem,
-+  nix-update-script,
- }:
- 
--let
-+stdenvNoCC.mkDerivation rec {
-   pname = "cura-appimage";
-   version = "5.9.0";
- 
-@@ -52,9 +53,7 @@ let
-     done
-     QT_QPA_PLATFORM=xcb exec "${curaAppimageToolsWrapped}/bin/${appimageBinName}" "''${args[@]}"
-   '';
--in
--stdenvNoCC.mkDerivation rec {
--  inherit pname version;
-+
-   dontUnpack = true;
- 
-   nativeBuildInputs = [ copyDesktopItems ];
-@@ -107,6 +106,8 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=([56789].+)" ]; };
-+
-   meta = {
-     description = "3D printing software";
-     homepage = "https://github.com/ultimaker/cura";
-```
+https://github.com/crystal-lang/crystal/releases/tag/1.15.0
+https://github.com/crystal-lang/crystal/releases/tag/1.15.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372897
+base-commit: 730c3a8ddf044683369f6184e47a23431f19823d

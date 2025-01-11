@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpdocumentor: 3.5.3 -> 3.6.0
-Date: Fri, 10 Jan 2025 21:59:34 +0000
-Message-ID: <367691.c2584426721@nixpkgs.nixlore.dev>
-In-Reply-To: <367691@nixpkgs.nixlore.dev>
-References: <367691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opengamepadui: init at 0.35.7
+Date: Sat, 11 Jan 2025 08:08:17 +0000
+Message-ID: <368017.rc1911927895@nixpkgs.nixlore.dev>
+In-Reply-To: <368017.patch.931f637cfa1b@nixpkgs.nixlore.dev>
+References: <368017@nixpkgs.nixlore.dev> <368017.patch.931f637cfa1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367691#issuecomment-2584426721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017#discussion_r1911927895
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/programs/opengamepadui.nix b/nixos/modules/programs/opengamepadui.nix
+> @@ -0,0 +1,266 @@
+> [...]
+> +    '';
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    hardware.graphics = {
+> +      # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
+> +      enable = true;
+> +      enable32Bit = true;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-367691-to-release-24.11 origin/release-24.11
-cd .worktree/backport-367691-to-release-24.11
-git switch --create backport-367691-to-release-24.11
-git cherry-pick -x d88d2c2a0e6fa8adf7ef38fcfe2f9415e334c1d6
-```
+This prevents use on aarch64-linux. Is it absolutely needed?

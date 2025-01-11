@@ -1,27 +1,31 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amnezia-vpn: init at 4.8.2.3; nixos/programs/amnezia-vpn: init
-Date: Sat, 11 Jan 2025 14:35:21 +0000
-Message-ID: <367972.rc1912060003@nixpkgs.nixlore.dev>
-In-Reply-To: <367972.rc1901318924@nixpkgs.nixlore.dev>
-References: <367972@nixpkgs.nixlore.dev> <367972.rc1901318924@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 14:43:31 +0000
+Message-ID: <367972.c2585290435@nixpkgs.nixlore.dev>
+In-Reply-To: <367972@nixpkgs.nixlore.dev>
+References: <367972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367972#discussion_r1912060003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367972#issuecomment-2585290435
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +    kdePackages.qtsvg
-> +    kdePackages.qt5compat
-> +  ];
-> +
-> +  qtWrapperArgs = [
-> +    ''--prefix PATH : ${
-> +      lib.makeBinPath [
-> +        busybox
+## `nixpkgs-review` result
 
-Might make sense to use `procps` and `iproute2` instead. Not sure, didn't test
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367972`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- amnezia-vpn

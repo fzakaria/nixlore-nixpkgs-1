@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-cognitiveservices: 13.5.0 -> 13.6.0
-Date: Sat, 11 Jan 2025 21:28:35 +0000
-Message-ID: <373027.merged.1736630915@nixpkgs.nixlore.dev>
-In-Reply-To: <373027@nixpkgs.nixlore.dev>
-References: <373027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmrender-resurrect: 0.1 -> 0.3
+Date: Sat, 11 Jan 2025 21:29:33 +0000
+Message-ID: <373034.r2545277878@nixpkgs.nixlore.dev>
+In-Reply-To: <373034@nixpkgs.nixlore.dev>
+References: <373034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373027
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373034#pullrequestreview-2545277878
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c349d6af2c898643e45023e7d046675722dbfc70.
+Approved.
+
+Reviewed-by: lromor <lromor@users.noreply.github.com>

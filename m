@@ -1,17 +1,15 @@
-From: "snaakey" <snaakey@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_akkoma:_3.13.2_=E2=86=92_3.14.1?=
-Date: Sat, 11 Jan 2025 23:58:29 +0000
-Message-ID: <371220.r2545309112@nixpkgs.nixlore.dev>
-In-Reply-To: <371220@nixpkgs.nixlore.dev>
-References: <371220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-source: copy node_headers.tar to new 'header' output
+Date: Sat, 11 Jan 2025 23:58:33 +0000
+Message-ID: <371189.c2585484053@nixpkgs.nixlore.dev>
+In-Reply-To: <371189@nixpkgs.nixlore.dev>
+References: <371189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371220#pullrequestreview-2545309112
-X-GitHub-Login: snaakey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371189#issuecomment-2585484053
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: snaakey <snaakey@users.noreply.github.com>
+I'd like to see this fix backported, if there are no objections.

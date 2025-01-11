@@ -1,44 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] lesspipe: 2.11 -> 2.14
-Date: Sat, 11 Jan 2025 17:58:42 +0000
-Message-ID: <372222.c2585358179@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 17:59:02 +0000
+Message-ID: <372222.merged.1736618342@nixpkgs.nixlore.dev>
 In-Reply-To: <372222@nixpkgs.nixlore.dev>
 References: <372222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372222#issuecomment-2585358179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372222
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372222`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lesspipe
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lesspipe
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lesspipe
-
----
-
-Building just lesspipe works, though.
+Merged into release-24.11 as dd5e982095a1c1749a39196508a037080d82b37c.

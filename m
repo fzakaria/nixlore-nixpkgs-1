@@ -1,41 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kbdharun" <kbdharun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.sqlalchemy: 2.0.36 -> 2.0.37
-Date: Sat, 11 Jan 2025 16:56:16 +0000
-Message-ID: <372982.patch.2b1e87e1ecb8@nixpkgs.nixlore.dev>
-In-Reply-To: <372982@nixpkgs.nixlore.dev>
-References: <372982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldr: 1.6.1 -> 3.3.0; switch to tldr-python-client
+Date: Sat, 11 Jan 2025 17:00:00 +0000
+Message-ID: <372718.r2545082574@nixpkgs.nixlore.dev>
+In-Reply-To: <372718@nixpkgs.nixlore.dev>
+References: <372718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372982/commits/2b1e87e1ecb829fa76c1a326eca16a1896788083
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372718#pullrequestreview-2545082574
+X-GitHub-Login: kbdharun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_37
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 39ef2c069326..44a129176dfe 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage rec {
-   pname = "sqlalchemy";
--  version = "2.0.36";
-+  version = "2.0.37";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-i1yyAVBXz0efAdpFvUPvdzS+4IRU94akmePoprb8Is0=";
-+    hash = "sha256-KyYENF0c+Ki3k0Ba8v0quY86Jqi6EN3d0onHmzFnSOw=";
-   };
- 
-   postPatch = ''
+LGTM, thanks for the change.
+
+I am a maintainer with the upstream project and the Python client is actively maintained and compliant with the latest client specification. It is also officially packaged across various Linux distributions, the C client is indeed currently unmaintained and is lagging from the client specification a lot so IG we can open a discussion to archive it upstream (since no new contributors/maintainers have raised interest for it).
+
+Regarding the C client (in other repos), we already have updated our Homebrew references in README and Wiki to point to our Rust client (as a drop in replacement). So the main Homebrew package in future there too can be updated to the Python client (like here) or Rust client (that is packaged under Nix too [here](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/tl/tlrc)).
+
+---
+
+For those unaware about tldr clients and working, the Python client uses a Git first and cache next approach (i.e. fetches the page from GitHub first then updates the cache for offline use so the latest version is always showed). But the Rust client works similarly to the C one with a cache first approach where the page's archive is downloaded fully to the cache then displayed (and real-time changes are dependent on user's update interval configuration).
+
+Reviewed-by: kbdharun <kbdharun@users.noreply.github.com>

@@ -1,45 +1,101 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [BACKPORT]bilibili: 1.15.2-2 -> 1.16.1-3
-Date: Sat, 11 Jan 2025 12:43:37 +0000
-Message-ID: <372922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bilibili: 1.15.2-2: 1.16.1-1
+Date: Sat, 11 Jan 2025 12:43:38 +0000
+Message-ID: <372922.patch.c59736ed9a27@nixpkgs.nixlore.dev>
+In-Reply-To: <372922@nixpkgs.nixlore.dev>
+References: <372922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372922/commits/c59736ed9a27565a49e598893c7d7ea8d906c3ad
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0d0f0be9478a493c4712a9bfccdccb47486a95e3)
 ---
+ pkgs/by-name/bi/bilibili/package.nix |  9 ++++++---
+ pkgs/by-name/bi/bilibili/sources.nix |  6 ++++++
+ pkgs/by-name/bi/bilibili/update.sh   | 27 +++++++++++++++++++++++++++
+ 3 files changed, 39 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/bi/bilibili/sources.nix
+ create mode 100755 pkgs/by-name/bi/bilibili/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372922
-base-commit: a187a7760fb84ca6ccf0b5b2bddc06a6ce995b34
+diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
+index fb6a23d4dbc1..c9cea1640a1e 100644
+--- a/pkgs/by-name/bi/bilibili/package.nix
++++ b/pkgs/by-name/bi/bilibili/package.nix
+@@ -8,15 +8,16 @@
+   commandLineArgs ? "",
+ }:
+ let
+-  version = "1.15.2-2";
++  sources = import ./sources.nix;
++  version = sources.version;
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/msojocs/bilibili-linux/releases/download/v${version}/io.github.msojocs.bilibili_${version}_amd64.deb";
+-      hash = "sha256-juAhvdeLzjHDs59eS+wwUn3OmnDecC17Vclp0Q0LtJw=";
++      hash = sources.x86_64-hash;
+     };
+     aarch64-linux = fetchurl {
+       url = "https://github.com/msojocs/bilibili-linux/releases/download/v${version}/io.github.msojocs.bilibili_${version}_arm64.deb";
+-      hash = "sha256-8o0MX0Ih07KQ9wE+nonSZaupSOuUVyuoIbdHYmR29mc=";
++      hash = sources.arm64-hash;
+     };
+   };
+   src =
+@@ -46,6 +47,8 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = {
+     description = "Electron-based bilibili desktop client";
+     homepage = "https://github.com/msojocs/bilibili-linux";
+diff --git a/pkgs/by-name/bi/bilibili/sources.nix b/pkgs/by-name/bi/bilibili/sources.nix
+new file mode 100644
+index 000000000000..476439b8c8ce
+--- /dev/null
++++ b/pkgs/by-name/bi/bilibili/sources.nix
+@@ -0,0 +1,6 @@
++# Generated by ./update.sh - do not update manually!
++{
++  version = "1.16.1-1";
++  arm64-hash = "sha256-2pdrzOkF3Ni8Cjwrkevv8QmXioGFtNIHkUF/x+NoZIo=";
++  x86_64-hash = "sha256-yAC1CZEOjip80fBbmor4bCOlEtyXMA1R3Hnxvmj56IQ=";
++}
+diff --git a/pkgs/by-name/bi/bilibili/update.sh b/pkgs/by-name/bi/bilibili/update.sh
+new file mode 100755
+index 000000000000..5bd8dea6fdfd
+--- /dev/null
++++ b/pkgs/by-name/bi/bilibili/update.sh
+@@ -0,0 +1,27 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash --pure --keep GITHUB_TOKEN -p nix git curl cacert nix-prefetch-git jq
++
++set -euo pipefail
++
++cd $(readlink -e $(dirname "${BASH_SOURCE[0]}"))
++
++payload=$(curl https://api.github.com/repos/msojocs/bilibili-linux/releases/latest)
++version=$(jq -r .tag_name <<< "$payload" | cut -c 2-)
++amd64_url=https://github.com/msojocs/bilibili-linux/releases/download/v${version}/io.github.msojocs.bilibili_${version}_amd64.deb
++arm64_url=https://github.com/msojocs/bilibili-linux/releases/download/v${version}/io.github.msojocs.bilibili_${version}_arm64.deb
++
++amd64_hash=$(nix-prefetch-url $amd64_url)
++arm64_hash=$(nix-prefetch-url $arm64_url)
++
++# use friendlier hashes
++amd64_hash=$(nix hash convert --to sri --hash-algo sha256 "$amd64_hash")
++arm64_hash=$(nix hash convert --to sri --hash-algo sha256 "$arm64_hash")
++
++cat >sources.nix <<EOF
++# Generated by ./update.sh - do not update manually!
++{
++  version = "$version";
++  arm64-hash = "$arm64_hash";
++  x86_64-hash = "$amd64_hash";
++}
++EOF

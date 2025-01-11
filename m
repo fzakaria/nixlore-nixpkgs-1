@@ -1,25 +1,27 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Update logreader warning description
-Date: Sat, 11 Jan 2025 11:18:52 +0000
-Message-ID: <372187.rc1911967070@nixpkgs.nixlore.dev>
-In-Reply-To: <372187@nixpkgs.nixlore.dev>
-References: <372187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cbmc: 6.4.0 -> 6.4.1, fix darwin, drop unnecessary cadical dependency
+Date: Sat, 11 Jan 2025 12:02:35 +0000
+Message-ID: <372193.rc1911985069@nixpkgs.nixlore.dev>
+In-Reply-To: <372193.rc1908830550@nixpkgs.nixlore.dev>
+References: <372193@nixpkgs.nixlore.dev> <372193.rc1908830550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372187#discussion_r1911967070
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372193#discussion_r1911985069
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-> @@ -524,9 +524,6 @@
->    "module-services-nextcloud-known-warnings": [
->      "index.html#module-services-nextcloud-known-warnings"
->    ],
-> -  "module-services-nextcloud-warning-logreader": [
-> -    "index.html#module-services-nextcloud-warning-logreader"
-> -  ],
+> diff --git a/pkgs/by-name/cb/cbmc/package.nix b/pkgs/by-name/cb/cbmc/package.nix
+> @@ -91,30 +92,36 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  passthru.tests.version = testers.testVersion {
+> -    package = cbmc;
+> -    command = "cbmc --version";
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  doInstallCheck = true;
+> +  versionCheckProgram = "${placeholder "out"}/bin/cbmc";
 
-Could you instead prepend an entry here that points to a section in the release notes stating why this was removed?
-cc @fricklerhandwerk
+I think in general it's discouraged to rely on `pname` (e.g. in src https://github.com/NixOS/nixpkgs/issues/277994). I think it applies in this case as well. More fitting would be `meta.mainProgram`, but `cbmc` doesn't have a primary binary. Being a bit more explicit in this case doesn't hurt.

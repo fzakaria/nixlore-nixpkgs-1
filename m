@@ -1,19 +1,17 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.38.0 -> 1.39.0
-Date: Sat, 11 Jan 2025 06:50:13 +0000
-Message-ID: <372825.r2544582001@nixpkgs.nixlore.dev>
-In-Reply-To: <372825@nixpkgs.nixlore.dev>
-References: <372825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pik: 0.13.0 -> 0.14.0
+Date: Sat, 11 Jan 2025 06:59:45 +0000
+Message-ID: <372839.c2585124900@nixpkgs.nixlore.dev>
+In-Reply-To: <372839@nixpkgs.nixlore.dev>
+References: <372839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372825#pullrequestreview-2544582001
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372839#issuecomment-2585124900
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@NixOS/nixpkgs-merge-bot merge
 
-LGTM
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+Works well 👍

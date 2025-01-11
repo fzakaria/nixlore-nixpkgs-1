@@ -1,15 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xsane
-Date: Sat, 11 Jan 2025 18:01:29 +0000
-Message-ID: <370011.closed.1736618489@nixpkgs.nixlore.dev>
-In-Reply-To: <370011@nixpkgs.nixlore.dev>
-References: <370011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xc: 0.8.0 -> 0.8.5, tweak, add update script and sanity checks
+Date: Sat, 11 Jan 2025 18:26:41 +0000
+Message-ID: <369830.r2545128132@nixpkgs.nixlore.dev>
+In-Reply-To: <369830@nixpkgs.nixlore.dev>
+References: <369830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369830#pullrequestreview-2545128132
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

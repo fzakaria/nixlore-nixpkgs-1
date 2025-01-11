@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape crashes on start-up when wacom tablet is plugged
-Date: Sat, 11 Jan 2025 20:58:14 +0000
-Message-ID: <365168.closed.1736629094@nixpkgs.nixlore.dev>
-In-Reply-To: <365168@nixpkgs.nixlore.dev>
-References: <365168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] racket: refactor and add features, 8.14 -> 8.15, mark Darwin as `badPlatforms`
+Date: Sat, 11 Jan 2025 21:42:01 +0000
+Message-ID: <365194.r2545295950@nixpkgs.nixlore.dev>
+In-Reply-To: <365194@nixpkgs.nixlore.dev>
+References: <365194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365168
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194#pullrequestreview-2545295950
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

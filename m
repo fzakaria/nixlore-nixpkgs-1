@@ -1,17 +1,15 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attic-client: use fetchCargoVendor
-Date: Sat, 11 Jan 2025 18:49:01 +0000
-Message-ID: <371937.c2585373704@nixpkgs.nixlore.dev>
-In-Reply-To: <371937@nixpkgs.nixlore.dev>
-References: <371937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: unpin LLVM17
+Date: Sat, 11 Jan 2025 19:00:29 +0000
+Message-ID: <371741.merged.1736622029@nixpkgs.nixlore.dev>
+In-Reply-To: <371741@nixpkgs.nixlore.dev>
+References: <371741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371937#issuecomment-2585373704
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371741
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't know `useFetchCargoVendor` but the change looks good to me. I've tried pushing one path using the client built from this PR and it seems to work.
-
-Thanks for the review
+Merged into master as d3bc2b3dac65fd974d98d63dc6621a73f6086657.

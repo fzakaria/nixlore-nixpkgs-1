@@ -1,17 +1,30 @@
-From: "kinnison" <kinnison@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: Correct patchelf patch's use of create_dir
-Date: Sat, 11 Jan 2025 09:13:35 +0000
-Message-ID: <372866.c2585168103@nixpkgs.nixlore.dev>
-In-Reply-To: <372866@nixpkgs.nixlore.dev>
-References: <372866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pypalazzetti: 0.1.15 -> 0.1.16
+Date: Sat, 11 Jan 2025 09:13:36 +0000
+Message-ID: <372871.c2585168107@nixpkgs.nixlore.dev>
+In-Reply-To: <372871@nixpkgs.nixlore.dev>
+References: <372871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372866#issuecomment-2585168103
-X-GitHub-Login: kinnison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372871#issuecomment-2585168107
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I put the label, the backport bot just picked it up. You get label permissions if you join the NixOS org as a maintainer.
+## `nixpkgs-review` result
 
-Thanks for doing that - I only have a couple of patches in nixpkgs so far -- not sure *yet* I feel comfortable requesting maintainership access. 😀
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372871`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.palazzetti
+- python312Packages.pypalazzetti
+- python312Packages.pypalazzetti.dist
+- python313Packages.pypalazzetti
+- python313Packages.pypalazzetti.dist

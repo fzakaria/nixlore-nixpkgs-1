@@ -1,22 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
-Date: Sat, 11 Jan 2025 10:01:26 +0000
-Message-ID: <364167.rc1911957679@nixpkgs.nixlore.dev>
-In-Reply-To: <364167.patch.cad7c1213ce1@nixpkgs.nixlore.dev>
-References: <364167@nixpkgs.nixlore.dev> <364167.patch.cad7c1213ce1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] onnxruntime: 1.18.1 -> 1.20.1; eigen: 3.4.0 -> 3.4.0-unstable-2022-05-19
+Date: Sat, 11 Jan 2025 11:41:21 +0000
+Message-ID: <364362.rc1911969923@nixpkgs.nixlore.dev>
+In-Reply-To: <364362.patch.10c193946760@nixpkgs.nixlore.dev>
+References: <364362@nixpkgs.nixlore.dev> <364362.patch.10c193946760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#discussion_r1911957679
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364362#discussion_r1911969923
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -264,7 +268,6 @@ let
->                  --add-flags "rehash"
->              ''
->          + ''
-> -
+> diff --git a/pkgs/development/cuda-modules/cudnn-frontend/CMakeLists.txt b/pkgs/development/cuda-modules/cudnn-frontend/CMakeLists.txt
 
-If you revert this deletion, it should not rebuild the original openssl.
+Is this https://github.com/NVIDIA/cudnn-frontend/blob/ee971b18ee428ff55b444ac93876cfbd377d304f/CMakeLists.txt? Why do we have to vendor it, and if we do how do we appropriately attribute it
+
+CC @ConnorBaker

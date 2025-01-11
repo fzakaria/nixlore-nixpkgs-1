@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpdocumentor: update and fix hash
-Date: Sat, 11 Jan 2025 17:20:37 +0000
-Message-ID: <372987.c2585347946@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 17:20:45 +0000
+Message-ID: <372987.c2585347998@nixpkgs.nixlore.dev>
 In-Reply-To: <372987@nixpkgs.nixlore.dev>
 References: <372987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372987#issuecomment-2585347946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372987#issuecomment-2585347998
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

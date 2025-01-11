@@ -1,496 +1,87 @@
-From: "Emily" <git@emilylange.de>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/rustic: init module"
-Date: Sat, 11 Jan 2025 21:08:47 +0000
-Message-ID: <373035.patch.e7e042124259@nixpkgs.nixlore.dev>
-In-Reply-To: <373035@nixpkgs.nixlore.dev>
-References: <373035@nixpkgs.nixlore.dev>
+Subject: Build failure: wealthfolio
+Date: Sat, 11 Jan 2025 21:12:35 +0000
+Message-ID: <373036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373035/commits/e7e04212425991f8a2dd9af7ef77946bbb1d0eb4
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373036
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2505.section.md   |   2 -
- nixos/modules/module-list.nix                 |   1 -
- nixos/modules/services/backup/rustic.nix      | 444 ------------------
- 3 files changed, 447 deletions(-)
- delete mode 100644 nixos/modules/services/backup/rustic.nix
+## Steps to reproduce
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index f04bc955e56b..97e0ca92469f 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -99,8 +99,6 @@
- 
- - [git-worktree-switcher](https://github.com/mateusauler/git-worktree-switcher), switch between git worktrees with speed. Available as [programs.git-worktree-switcher](#opt-programs.git-worktree-switcher.enable)
- 
--- [rustic](https://github.com/rustic-rs/rustic), a Rust-based backup tool. Available as [services.rustic](#opt-services.rustic.enable).
--
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
- ## Backward Incompatibilities {#sec-release-25.05-incompatibilities}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bb309ae02b21..b5b6fd8c0e2f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -429,7 +429,6 @@
-   ./services/backup/restic-rest-server.nix
-   ./services/backup/restic.nix
-   ./services/backup/rsnapshot.nix
--  ./services/backup/rustic.nix
-   ./services/backup/sanoid.nix
-   ./services/backup/syncoid.nix
-   ./services/backup/tarsnap.nix
-diff --git a/nixos/modules/services/backup/rustic.nix b/nixos/modules/services/backup/rustic.nix
-deleted file mode 100644
-index c0497dc4b00d..000000000000
---- a/nixos/modules/services/backup/rustic.nix
-+++ /dev/null
-@@ -1,444 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--
--let
--  tomlFormat = pkgs.formats.toml { };
--
--  cfg = config.services.rustic;
--  configFiles = lib.mapAttrs (k: v: tomlFormat.generate "rustic-${k}.toml" v) cfg.profiles;
--
--  commonOpts =
--    v:
--    if v ? files then
--      v.files
--    else if v ? command then
--      v.command
--    else if v ? postgres then
--      v.postgres
--    else
--      throw "unexpected: backup has none of the authorized types";
--
--  backupType =
--    v:
--    if v ? files then
--      "files"
--    else if v ? command then
--      "command"
--    else if v ? postgres then
--      "postgres"
--    else
--      throw "unexpected: backup has none of the authorized types";
--
--  backupConfigToCmd =
--    k: v:
--    let
--      o = commonOpts v;
--      profileArgs = lib.concatMapStrings (s: " -P \"${s}\"") o.useProfiles;
--      extraArgs = lib.concatMapStrings (s: " \"${s}\"") o.extraArgs;
--      genericArgs = profileArgs + extraArgs;
--
--      sourcesArgs = lib.concatMapStrings (s: " ${s}") v.files.sources;
--      asPathArg = lib.optionalString (v.files.asPath != null) " --as-path \"${v.files.asPath}\"";
--      ifFilesArgs = lib.optionalString (v ? files) (sourcesArgs + asPathArg);
--
--      commandArg = " --stdin-command \"${v.command.command}\" -"; # stdin-command requires adding `-` as a source
--      stdinFilenameArg = lib.optionalString (
--        v.command.filename != null
--      ) " --stdin-filename \"${v.command.filename}\"";
--      ifCommandArgs = lib.optionalString (v ? command) (commandArg + stdinFilenameArg);
--
--      pipeJsonIntoCmd =
--        if o.pipeJsonInto ? nothing then
--          ""
--        else if o.pipeJsonInto ? command then
--          " --json | ${o.pipeJsonInto.command} \"$1\""
--        else if o.pipeJsonInto ? prometheus then
--          " --json | ${prometheusWriteScript o.pipeJsonInto.prometheus.nodeExporterCollectorFolder} \"$1\""
--        else
--          throw "unexpected: pipeJsonInto has none of the authorized types";
--    in
--    if v ? postgres then
--      let
--        systemctl = "${config.systemd.package}/bin/systemctl";
--      in
--      pkgs.writeScript "rustic-postgres-starter-${k}" ''
--        #!${pkgs.bash}/bin/bash
--        set -euo pipefail
--
--        ${systemctl} start --no-block rustic-postgres-globals-${k}.service
--
--        ${pkgs.sudo}/bin/sudo -u postgres \
--          ${config.services.postgresql.package}/bin/psql \
--          -c 'SELECT datname FROM pg_database' \
--          --csv \
--          | tail -n +2 \
--          | grep -Ev '^template0$' \
--          | xargs -I {} \
--          ${systemctl} start --no-block rustic-postgres-db-${k}@{}.service
--      ''
--    else
--      pkgs.writeScript "rustic-backup-${k}" ''
--        #!${pkgs.bash}/bin/bash
--        set -euo pipefail
--
--        TZ="" ${cfg.package}/bin/rustic backup${ifFilesArgs + ifCommandArgs + genericArgs + pipeJsonIntoCmd}
--      '';
--
--  prometheusNumericMetrics = [
--    "files_new"
--    "files_changed"
--    "files_unmodified"
--    "total_files_processed"
--    "total_bytes_processed"
--    "dirs_new"
--    "dirs_changed"
--    "dirs_unmodified"
--    "total_dirs_processed"
--    "total_dirsize_processed"
--    "data_blobs"
--    "tree_blobs"
--    "data_added"
--    "data_added_packed"
--    "data_added_files"
--    "data_added_files_packed"
--    "data_added_trees"
--    "data_added_trees_packed"
--    "backup_duration"
--    "total_duration"
--  ];
--
--  prometheusTimeMetrics = [
--    "backup_start"
--    "backup_end"
--  ];
--
--  prometheusAllMetrics = prometheusNumericMetrics ++ prometheusTimeMetrics;
--
--  prometheusJqTemplate = lib.concatMapStrings (m: ''
--    rustic_backup_${m}{id=\"{{id}}\"} {{${m}}}
--  '') prometheusAllMetrics;
--
--  prometheusWriteScript =
--    f:
--    pkgs.writeScript "rustic-write-to-prometheus" ''
--      #!${pkgs.bash}/bin/bash
--      set -euo pipefail
--
--      ${pkgs.jq}/bin/jq -r --arg template "${prometheusJqTemplate}" '
--        . as $json
--        | $template
--        | gsub("{{id}}"; "'"$1"'")
--        ${lib.concatMapStrings (
--          m: ''| gsub("{{${m}}}"; $json.summary.${m} | tostring)''
--        ) prometheusNumericMetrics}
--        ${lib.concatMapStrings
--          # jq's `fromdate` builtins do not support sub-second accuracy (as of early 2025)
--          (
--            m: ''| gsub("{{${m}}}"; $json.summary.${m} | sub(".[0-9]{9}Z"; "Z") | fromdateiso8601 | tostring)''
--          )
--          prometheusTimeMetrics
--        }
--      ' > "${f}/rustic-backup-$1.prom.next"
--      mv "${f}/rustic-backup-$1.prom.next" "${f}/rustic-backup-$1.prom"
--    '';
--
--  commonOptions = {
--    startAt = lib.mkOption {
--      type = with lib.types; either (listOf str) str;
--      description = ''
--        Time(s) at which to run this operation.
--
--        The format is documented in `man systemd.time`.
--      '';
--    };
--
--    useProfiles = lib.mkOption {
--      type = lib.types.listOf lib.types.str;
--      default = [ ];
--      description = "Config profiles to use";
--    };
--
--    extraArgs = lib.mkOption {
--      type = lib.types.listOf lib.types.str;
--      default = [ ];
--      description = "Extra command-line arguments to pass to the `rustic` call.";
--    };
--  };
--
--  commonBackupOptions = commonOptions // {
--    pipeJsonInto = lib.mkOption {
--      description = "Command that will be called on the JSON result of `rustic backup`.";
--      default = {
--        nothing = { };
--      };
--      type = lib.types.attrTag {
--        nothing = lib.mkOption {
--          description = "Do nothing with the result.";
--          type = lib.types.unspecified;
--        };
--
--        command = lib.mkOption {
--          description = ''
--            Run a command on the result.
--
--            It will be called with the JSON result on standard input, and an identifier of
--            the backup section as an argument. You can pass any other arguments eg. as tags,
--            which rustic will return in its JSON output.
--          '';
--          type = lib.types.str;
--        };
--
--        prometheus = lib.mkOption {
--          description = "Write the result as prometheus metrics.";
--          type = lib.types.submodule {
--            options.nodeExporterCollectorFolder = lib.mkOption {
--              type = lib.types.path;
--              description = ''
--                Folder that is exported by the node exporter, and in which the metrics should be placed.
--
--                This should be configured in the node exporter as `--collector.textfile.directory=`.
--              '';
--            };
--          };
--        };
--      };
--    };
--  };
--in
--{
--  options.services.rustic = {
--    enable = lib.mkEnableOption "rustic";
--    package = lib.mkPackageOption pkgs "rustic" { };
--
--    checkProfiles = lib.mkOption {
--      type = lib.types.bool;
--      default = true;
--      description = ''
--        If enabled, checks that the generated rustic profiles are valid.
--
--        Note that imports that cannot be resolved are accepted. This allows
--        the recommended setup of using an imported file that only root can read
--        to store the passwords.
--      '';
--    };
--
--    profiles = lib.mkOption {
--      type = lib.types.attrsOf tomlFormat.type;
--      default = { };
--      description = ''
--        Configuration files for rustic, see
--        <https://github.com/rustic-rs/rustic/blob/main/config/README.md>
--        for supported settings.
--
--        The `rustic` profile will be the one used by default.
--
--        Note that this will be world-readable in the nix store, so do not put
--        your passwords here! Instead, you should write them somewhere safe, and
--        then set, eg. if you put it in `/root/rustic-passwords.toml`:
--        ```nix
--        global.use-profiles = ["/root/rustic-passwords"];
--        ```
--      '';
--    };
--
--    backups = lib.mkOption {
--      default = { };
--      description = ''
--        Backup configurations.
--
--        Each key is the name of the backup, and the value is the parameters
--        with which this backup will be run. This allows setting multiple backups
--        running at different intervals, and backing up different folders or
--        databases.
--      '';
--      type = lib.types.attrsOf (
--        lib.types.attrTag {
--          files = lib.mkOption {
--            description = "Backup files and directories.";
--            type = lib.types.submodule {
--              options = commonBackupOptions // {
--                sources = lib.mkOption {
--                  type = lib.types.listOf lib.types.path;
--                  default = [ ];
--                  description = ''
--                    List of sources to backup.
--
--                    Defaults to the ones defined in the relevant configuration files.
--                  '';
--                };
--
--                asPath = lib.mkOption {
--                  type = lib.types.nullOr lib.types.str;
--                  default = null;
--                  description = "Manually set the backup path in snapshot";
--                };
--              };
--            };
--          };
--
--          command = lib.mkOption {
--            description = "Backup the output of a command.";
--            type = lib.types.submodule {
--              options = commonBackupOptions // {
--                command = lib.mkOption {
--                  type = lib.types.str;
--                  description = "Command of which to backup the output";
--                };
--
--                filename = lib.mkOption {
--                  type = lib.types.nullOr lib.types.str;
--                  default = null;
--                  description = ''
--                    Filename to use in the backup.
--
--                    Defaults to the profile-provided filename, or `stdin`.
--                  '';
--                };
--              };
--            };
--          };
--
--          postgres = lib.mkOption {
--            description = ''
--              Backup all postgresql databases.
--
--              Use a custom `command` using `pg_dump` if you want to backup a single
--              database.
--
--              This backs up globals and individual databases in independent files.
--            '';
--            type = lib.types.submodule {
--              options = commonBackupOptions // {
--                prefix = lib.mkOption {
--                  type = lib.types.str;
--                  default = "/postgres";
--                  description = "Path prefix for the dumps.";
--                };
--              };
--            };
--          };
--        }
--      );
--    };
--
--    checks = lib.mkOption {
--      default = { };
--      description = ''
--        Check configurations.
--
--        Each key is the name of the check, and the value is the parameters
--        with which this check will be run. This allows setting multiple check
--        running at different intervals, eg. a frequent metadata-only check and
--        an infrequent full-data check.
--      '';
--      type = lib.types.attrsOf (lib.types.submodule { options = commonOptions; });
--    };
--
--    prune = commonOptions // {
--      enable = lib.mkEnableOption "rustic-prune";
--    };
--  };
--
--  config = lib.mkIf cfg.enable {
--    system.checks = lib.optional cfg.checkProfiles (
--      pkgs.runCommand "rustic-profiles-check" { } ''
--        ${lib.concatMapStrings (p: ''
--          ln -s ${p} ./rustic-config-for-checking.toml
--          ${cfg.package}/bin/rustic show-config -P rustic-config-for-checking > /dev/null
--          rm ./rustic-config-for-checking.toml
--        '') (lib.attrValues configFiles)}
--        touch $out
--      ''
--    );
--
--    environment.systemPackages = [ cfg.package ];
--
--    environment.etc = lib.mapAttrs' (k: v: {
--      name = "rustic/${k}.toml";
--      value.source = v;
--    }) configFiles;
--
--    systemd.services =
--      lib.concatMapAttrs (
--        k: v:
--        {
--          "rustic-backup-${k}" = {
--            serviceConfig = {
--              Type = "oneshot";
--              User = "root";
--              ExecStart = "${backupConfigToCmd k v} ${backupType v}-${k}";
--            };
--            startAt = (commonOpts v).startAt;
--          };
--        }
--        // lib.optionalAttrs (v ? postgres) {
--          "rustic-postgres-globals-${k}" = {
--            serviceConfig = {
--              Type = "oneshot";
--              User = "root";
--              ExecStart = "${
--                backupConfigToCmd k {
--                  command = v.postgres // {
--                    filename = "${v.postgres.prefix}/globals.sql";
--                    command = "${pkgs.sudo}/bin/sudo -u postgres ${config.services.postgresql.package}/bin/pg_dumpall --globals-only";
--                  };
--                }
--              } postgres-globals-${k}";
--            };
--          };
--
--          "rustic-postgres-db-${k}@" = {
--            serviceConfig = {
--              Type = "oneshot";
--              User = "root";
--              ExecStart = "${
--                backupConfigToCmd k {
--                  command = v.postgres // {
--                    filename = "$3";
--                    command = "${pkgs.sudo}/bin/sudo -u postgres ${config.services.postgresql.package}/bin/pg_dump $2";
--                  };
--                }
--              } 'postgres-db-${k}-%i' '%i' '${v.postgres.prefix}/db/%i.sql'";
--            };
--          };
--        }
--      ) cfg.backups
--      // lib.concatMapAttrs (
--        k: v:
--        let
--          profiles = lib.concatMapStrings (p: " -P \"${p}\"") v.useProfiles;
--          extraArgs = lib.concatMapStrings (a: " \"${a}\"") v.extraArgs;
--        in
--        {
--          "rustic-check-${k}" = {
--            serviceConfig = {
--              Type = "oneshot";
--              User = "root";
--              ExecStart = "${cfg.package}/bin/rustic check${profiles}${extraArgs}";
--            };
--            startAt = v.startAt;
--          };
--        }
--      ) cfg.checks
--      // lib.optionalAttrs cfg.prune.enable (
--        let
--          profiles = lib.concatMapStrings (p: " -P \"${p}\"") cfg.prune.useProfiles;
--          extraArgs = lib.concatMapStrings (a: " \"${a}\"") cfg.prune.extraArgs;
--        in
--        {
--          "rustic-prune" = {
--            serviceConfig = {
--              Type = "oneshot";
--              User = "root";
--              ExecStart = "${cfg.package}/bin/rustic forget --prune${profiles}${extraArgs}";
--            };
--            startAt = cfg.prune.startAt;
--          };
--        }
--      );
--  };
--}
+Steps to reproduce the behavior:
+
+1. build *wealthfolio*
+
+## Build log
+
+Build Log
+```
+       last 25 log lines:
+       >    Compiling wealthfolio-app v1.0.22 (/build/source/src-tauri)
+       >    Compiling async-trait v0.1.83
+       >    Compiling dashmap v6.1.0
+       >    Compiling fern v0.7.0
+       >    Compiling os_pipe v1.2.1
+       >    Compiling shared_child v1.0.1
+       >    Compiling pango v0.18.3
+       >    Compiling gdk-pixbuf v0.18.5
+       >    Compiling soup3 v0.5.0
+       >    Compiling minisign-verify v0.2.2
+       >    Compiling dotenvy v0.15.7
+       >    Compiling gdk v0.18.0
+       >    Compiling gdkx11 v0.18.0
+       >    Compiling webkit2gtk v2.0.1
+       >    Compiling tao v0.30.8
+       >    Compiling muda v0.15.1
+       >    Compiling diesel v2.2.4
+       >    Compiling rusqlite v0.32.1
+       >    Compiling diesel_migrations v2.2.0
+       >    Compiling wealthfolio_core v1.0.22 (/build/source/src-core)
+       >     Finished `release` profile [optimized] target(s) in 2m 54s
+       >     Built application at: /build/source/target/x86_64-unknown-linux-gnu/release/Wealthfolio
+       >     Bundling Wealthfolio_1.0.22_amd64.deb (/build/source/target/x86_64-unknown-linux-gnu/release/bundle/deb/Wealthfolio_1.0.22_amd64.deb)
+       >     Error failed to bundle project:
+       >     - Unable to find a bundled project for the updater
+```
+## Additional context
+
+nixpkgs @ 376250fab39653e93864b4dfd9ab161751fbe430
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.6-xanmod1, NixOS, 25.05 (Warbler), 25.05.20241231.8c60ad1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/nat/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/nat/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/nat/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/nat/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/store/arqxm6ci4xzml4g52spynpzfqdw28gnb-gnome-settings-daemon-47.2/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/6dxshp2qaas92v7d36baf7y95q0v98dn-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/95v4bpzacycl70wlclpzc0b81pznl741-source`
+```
+## Notify maintainers
+
+@kilianar
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373036

@@ -1,26 +1,31 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Geary's WebkitGTK bwrap sandboxing crashes
-Date: Sat, 11 Jan 2025 20:38:06 +0000
-Message-ID: <372459.c2585401070@nixpkgs.nixlore.dev>
-In-Reply-To: <372459@nixpkgs.nixlore.dev>
-References: <372459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: run when base branch changed
+Date: Sat, 11 Jan 2025 21:01:27 +0000
+Message-ID: <372475.c2585406947@nixpkgs.nixlore.dev>
+In-Reply-To: <372475@nixpkgs.nixlore.dev>
+References: <372475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372459#issuecomment-2585401070
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372475#issuecomment-2585406947
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Found the issue. 
+> Tested the concepts, but not the final PR in that constellation, yet.
 
-For some insane reason, back when I was hacking away in a nix-build env, a `/usr/local` folder was created. bwrap's `--try-bind-ro` does not account for the file existing but having a permission denied, and thus fails in this particular case.
+Now tested. Forgot to pass through permission for the tag job, fixed.
 
-I'm unsure if this is something that we should fix. 
+It works. Here's how:
 
-bwrap *does* seem to indicate that this is intended behaviour, as seen in their `--help`:
+- When changing the title of a PR, we get a single skipped job:
+![20250111-215242-061778333](https://github.com/user-attachments/assets/7406a942-1afa-46a7-92ff-2675045dfd67)
+  Because this is triggered via a different workflow file, the successful jobs from before are still visible and are not removed.
+- When changing the base branch of the PR, we get additional jobs. Example:
+![20250111-215609-456517845](https://github.com/user-attachments/assets/c576658e-29db-479b-8ff5-7d660020e455)
+All the jobs that are new for the base branch change are prefixed with "Edited / Base /". In this example we can see that the old job from before are also not replaced, thus the eval from before is still running. We can't prevent them from still showing up, but we can eventually skip the jobs that are still running with something like https://github.com/NixOS/nixpkgs/pull/357990#discussion_r1911969908.
 
-```
-    --ro-bind-try SRC DEST       Equal to --ro-bind but ignores non-existent SRC
-```
-note the non-existent, but not the other cases.
+Not visible on the second screenshot, yet: We are also running eval again after the base branch change, which is the point of all of this:
+![20250111-215947-822711236](https://github.com/user-attachments/assets/3d42d429-482a-4af3-a90c-c0dbdfbb9b86)
+
+All of that happened in https://github.com/wolfgangwalther/nixpkgs/pull/632.

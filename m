@@ -1,31 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: init at 4.8.2.3; nixos/programs/amnezia-vpn: init
-Date: Sat, 11 Jan 2025 14:43:31 +0000
-Message-ID: <367972.c2585290435@nixpkgs.nixlore.dev>
-In-Reply-To: <367972@nixpkgs.nixlore.dev>
-References: <367972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] More string fixes
+Date: Sat, 11 Jan 2025 15:40:55 +0000
+Message-ID: <367757.c2585306503@nixpkgs.nixlore.dev>
+In-Reply-To: <367757@nixpkgs.nixlore.dev>
+References: <367757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367972#issuecomment-2585290435
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367757#issuecomment-2585306503
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367972`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- amnezia-vpn
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-367757-to-release-24.11 origin/release-24.11
+cd .worktree/backport-367757-to-release-24.11
+git switch --create backport-367757-to-release-24.11
+git cherry-pick -x 603733851b49b83987db01cc20a3a126af10209f dd7d5339f7ef4901f7b92b944dc80ebc6ba49550
+```

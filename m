@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport: fix datalad issue
-Date: Sat, 11 Jan 2025 18:10:20 +0000
-Message-ID: <372997.c2585361748@nixpkgs.nixlore.dev>
-In-Reply-To: <372997@nixpkgs.nixlore.dev>
-References: <372997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprutils: 0.3.2 -> 0.3.3
+Date: Sat, 11 Jan 2025 18:14:50 +0000
+Message-ID: <372976.merged.1736619290@nixpkgs.nixlore.dev>
+In-Reply-To: <372976@nixpkgs.nixlore.dev>
+References: <372976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372997#issuecomment-2585361748
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372976
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5076
+Merged into master as b5247487441375fd9f1c8fa11e97c0ba49e65fd8.

@@ -1,17 +1,16 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us on nix-os unstable won't launch and maxes out system memory usage
-Date: Sat, 11 Jan 2025 17:37:35 +0000
-Message-ID: <371488.c2585352484@nixpkgs.nixlore.dev>
-In-Reply-To: <371488@nixpkgs.nixlore.dev>
-References: <371488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lesspipe: 2.14 -> 2.17
+Date: Sat, 11 Jan 2025 18:41:29 +0000
+Message-ID: <371214.c2585371571@nixpkgs.nixlore.dev>
+In-Reply-To: <371214@nixpkgs.nixlore.dev>
+References: <371214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371488#issuecomment-2585352484
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371214#issuecomment-2585371571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't it be left open? Reverting to an old version (with known issues on linux) does not seem like a fix but rather a temporary workaround.
-
-Seems like an appropriate scenario to use the flatpak until it's fixed.
+Successfully created backport PR for `release-24.11`:
+- #373001

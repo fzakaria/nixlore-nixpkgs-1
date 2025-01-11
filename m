@@ -1,58 +1,49 @@
-From: "WillPower3309" <WillPower3309@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bug: nixos/autossh: Failed to determine user credentials: No such process
-Date: Sat, 11 Jan 2025 20:26:55 +0000
-Message-ID: <373024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.libcst: 1.5.1 -> 1.6.0
+Date: Sat, 11 Jan 2025 20:29:00 +0000
+Message-ID: <373025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373024
-X-GitHub-Login: WillPower3309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373025
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Diff: https://github.com/Instagram/LibCST/compare/refs/tags/v1.5.1...v1.6.0
 
-The autossh module has the following issue when building, if setting `user` to the name of a non pre-existing user:
+Changelog: https://github.com/Instagram/LibCST/blob/v1.6.0/CHANGELOG.md
 
-```
-Jan 11 15:15:54 server systemd[1]: Started AutoSSH session (plex-tunnel).
-Jan 11 15:15:54 server (autossh)[288520]: autossh-plex-tunnel.service: Failed to determine user credentials: No such process
-Jan 11 15:15:54 server (autossh)[288520]: autossh-plex-tunnel.service: Failed at step USER spawning /nix/store/hklrrlwx6j75ba6pidkw13qq7dy5djix-autossh-1.4g/bin/autossh: No such process
-Jan 11 15:15:54 server systemd[1]: autossh-plex-tunnel.service: Main process exited, code=exited, status=217/USER
-Jan 11 15:15:54 server systemd[1]: autossh-plex-tunnel.service: Failed with result 'exit-code'.
-the following new units were started: local-fs.target, remote-fs.target
-warning: the following units failed: autossh-plex-tunnel.service
-```
+## Things done
 
-## Steps to reproduce
-
-Steps to reproduce the behavior:
-
-1. use a basic autossh config, with a *new user*, such as:
-```
-    autossh.sessions = [{
-      extraArguments = "";
-      monitoringPort = 32400;
-      name = "plex-tunnel";
-      user = "plex-tunnel";
-    }];
-```
-2. try to build the config
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.20240925.fe866c6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.7`
- - nixpkgs: `/nix/store/p278fw1vxcvf6vp93bd8sqmimvl9b5ws-source`
-
-## Notes
-
-Related fix for immich module: https://github.com/NixOS/nixpkgs/pull/345126
-
-The fix for this is likely just to create the user if it doesn't exist as is done in other modules
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373024
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373025
+base-commit: 514ec34b5fbe53a6c98686aa168aef928e75939d

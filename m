@@ -1,38 +1,19 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] pantheon.switchboard-plug-wacom: fix cross build
+Subject: [PATCH 00/10] [Backport release-24.11] workflows: small refactors
 Date: Sat, 11 Jan 2025 14:12:02 +0000
-Message-ID: <372938.patch.5bc833a17bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <372938@nixpkgs.nixlore.dev>
-References: <372938@nixpkgs.nixlore.dev>
+Message-ID: <372939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372938/commits/5bc833a17bf55dd1af197afb288856ddf27af169
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372939
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Manual backport of #371216. I left out the two commits touching only the periodic-merge workflow, because this is a scheduled workflow running only from the master branch anyway.
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
-index 9fb0562e02fa..bb96b4a8add9 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
-@@ -7,6 +7,7 @@
-   ninja,
-   pkg-config,
-   vala,
-+  gettext,
-   glib,
-   granite7,
-   gtk4,
-@@ -30,6 +31,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
-+    gettext # msgfmt
-     meson
-     ninja
-     pkg-config
+With this, we don't have any diff between the workflow files on master and release-24.11 right now, except for the periodic-merge ofc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372939
+base-commit: e2e9bcba0031a21f7597ec8fac0909619028a73d

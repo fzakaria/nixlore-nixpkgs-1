@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wit-bindgen: 0.36.0 -> 0.37.0
-Date: Sat, 11 Jan 2025 04:16:42 +0000
-Message-ID: <372826.patch.00f06e621ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <372826@nixpkgs.nixlore.dev>
-References: <372826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix optional-dependencies in mkPythonEditablePackage
+Date: Sat, 11 Jan 2025 04:21:08 +0000
+Message-ID: <372827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372826/commits/00f06e621ec303441d96169a59afc4380772b22f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372827
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The problem is that optional-dependencies looks something like:
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index 8f4a9e1ef219..8dac08abc2fd 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wit-bindgen";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${version}";
--    hash = "sha256-Ebg5llC7w2YoHqs3UatZbC5gVi6L9zGuEkzqhJhGXh4=";
-+    hash = "sha256-T+9T8hyp2YCZnklh6SP5LtdYIo3kMK6z/LCfbrN77rw=";
-   };
- 
--  cargoHash = "sha256-NgKxDUYWMib0+HpuuXh2znRcYVVo30VRXPHPIkW6rpk=";
-+  cargoHash = "sha256-+CXwJNSg7wJF471SnxR5Ob/yhQaFxUR3xfAtlgO3nJY=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+    optional-dependencies = {
+        extra1 = [ package1 package2 ];
+    };
+
+And the goal is to transform that into some JSON that works as a pyproject file. So, its supposed to look something like:
+
+    {
+        "optional-dependencies": {
+            "extra1": [ "package1" "package2" ]
+        }
+    }
+
+Previously, we were trying to do that converstion with:
+
+    optional-dependencies = lib.mapAttrs (_: lib.getName) optional-dependencies;
+
+The problem is that we're calling lib.getName on the array of dependencies. Instead, we convert the code to call lib.getName on each individual dependency in the array.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372827
+base-commit: 55e0b798c50eee79abb69936683a2a5f3a58409b

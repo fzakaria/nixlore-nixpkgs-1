@@ -1,52 +1,186 @@
 From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lesspipe: 2.14 -> 2.17
-Date: Sat, 11 Jan 2025 18:41:28 +0000
-Message-ID: <373001.patch.7bacef156ef3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lesspipe: reformat
+Date: Sat, 11 Jan 2025 18:41:29 +0000
+Message-ID: <373001.patch.88c94ff02ee5@nixpkgs.nixlore.dev>
 In-Reply-To: <373001@nixpkgs.nixlore.dev>
 References: <373001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373001/commits/7bacef156ef34c0f556bf870cc59d7ad7e26d7e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373001/commits/88c94ff02ee53479fae765e5fb7973551e77858a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b487410b65093fdb9de269b0b86aeee1ca481d3)
+(cherry picked from commit 7233b53e3c3d484f7f29eca9073135dbf1a871b3)
 ---
- pkgs/by-name/le/lesspipe/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/by-name/le/lesspipe/package.nix | 155 +++++++++++++--------------
+ 1 file changed, 77 insertions(+), 78 deletions(-)
 
 diff --git a/pkgs/by-name/le/lesspipe/package.nix b/pkgs/by-name/le/lesspipe/package.nix
-index 3124d58d20fc..6fd7514739ea 100644
+index 6fd7514739ea..751db720e49c 100644
 --- a/pkgs/by-name/le/lesspipe/package.nix
 +++ b/pkgs/by-name/le/lesspipe/package.nix
-@@ -21,13 +21,13 @@
+@@ -85,85 +85,84 @@ stdenv.mkDerivation rec {
+       ];
+       fake = {
+         # script guards usage behind has_cmd test function, it's safe to leave these external and optional
+-        external =
+-          [
+-            "cpio"
+-            "isoinfo"
+-            "cabextract"
+-            "bsdtar"
+-            "rpm2cpio"
+-            "bsdtar"
+-            "unzip"
+-            "ar"
+-            "unrar"
+-            "rar"
+-            "7zr"
+-            "7za"
+-            "isoinfo"
+-            "gzip"
+-            "bzip2"
+-            "lzip"
+-            "lzma"
+-            "xz"
+-            "brotli"
+-            "compress"
+-            "zstd"
+-            "lz4"
+-            "archive_color"
+-            "bat"
+-            "batcat"
+-            "pygmentize"
+-            "source-highlight"
+-            "vimcolor"
+-            "code2color"
++        external = [
++          "cpio"
++          "isoinfo"
++          "cabextract"
++          "bsdtar"
++          "rpm2cpio"
++          "bsdtar"
++          "unzip"
++          "ar"
++          "unrar"
++          "rar"
++          "7zr"
++          "7za"
++          "isoinfo"
++          "gzip"
++          "bzip2"
++          "lzip"
++          "lzma"
++          "xz"
++          "brotli"
++          "compress"
++          "zstd"
++          "lz4"
++          "archive_color"
++          "bat"
++          "batcat"
++          "pygmentize"
++          "source-highlight"
++          "vimcolor"
++          "code2color"
  
- stdenv.mkDerivation rec {
-   pname = "lesspipe";
--  version = "2.14";
-+  version = "2.17";
- 
-   src = fetchFromGitHub {
-     owner = "wofr06";
-     repo = "lesspipe";
-     rev = "v${version}";
--    hash = "sha256-SEFyiKxfKC2Rx5tQ2OK8zEiCBFex2kZUY/vnnDsdCoc=";
-+    hash = "sha256-afJuTByGUMU6kFqGGa3pbPaFVdYGcJYiR0RfDNYNgDk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -162,11 +162,7 @@ stdenv.mkDerivation rec {
-             "zlib-flate"
-             "lessfilter"
-             "snap"
--          ]
--          ++ lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD) [
--            # resholve only identifies this on darwin/bsd
--            # call site is guarded by || so it's safe to leave dynamic
--            "locale"
-+            "locale" # call site is guarded by || so it's safe to leave dynamic
-           ];
+-            "w3m"
+-            "lynx"
+-            "elinks"
+-            "html2text"
+-            "xmq"
+-            "dtc"
+-            "pdftotext"
+-            "pdftohtml"
+-            "pdfinfo"
+-            "ps2ascii"
+-            "procyon"
+-            "ccze"
+-            "mdcat"
+-            "pandoc"
+-            "docx2txt"
+-            "libreoffice"
+-            "pptx2md"
+-            "mdcat"
+-            "xlscat"
+-            "odt2txt"
+-            "wvText"
+-            "catdoc"
+-            "broken_catppt"
+-            "sxw2txt"
+-            "groff"
+-            "mandoc"
+-            "unrtf"
+-            "dvi2tty"
+-            "pod2text"
+-            "perldoc"
+-            "h5dump"
+-            "ncdump"
+-            "matdump"
+-            "djvutxt"
+-            "openssl"
+-            "gpg"
+-            "plistutil"
+-            "plutil"
+-            "id3v2"
+-            "csvlook"
+-            "csvtable"
+-            "jq"
+-            "zlib-flate"
+-            "lessfilter"
+-            "snap"
+-            "locale" # call site is guarded by || so it's safe to leave dynamic
+-          ];
++          "w3m"
++          "lynx"
++          "elinks"
++          "html2text"
++          "xmq"
++          "dtc"
++          "pdftotext"
++          "pdftohtml"
++          "pdfinfo"
++          "ps2ascii"
++          "procyon"
++          "ccze"
++          "mdcat"
++          "pandoc"
++          "docx2txt"
++          "libreoffice"
++          "pptx2md"
++          "mdcat"
++          "xlscat"
++          "odt2txt"
++          "wvText"
++          "catdoc"
++          "broken_catppt"
++          "sxw2txt"
++          "groff"
++          "mandoc"
++          "unrtf"
++          "dvi2tty"
++          "pod2text"
++          "perldoc"
++          "h5dump"
++          "ncdump"
++          "matdump"
++          "djvutxt"
++          "openssl"
++          "gpg"
++          "plistutil"
++          "plutil"
++          "id3v2"
++          "csvlook"
++          "csvtable"
++          "jq"
++          "zlib-flate"
++          "lessfilter"
++          "snap"
++          "locale" # call site is guarded by || so it's safe to leave dynamic
++        ];
          builtin = [ "setopt" ];
        };
+       execer = [

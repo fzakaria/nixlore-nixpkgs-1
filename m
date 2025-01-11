@@ -1,17 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lesspipe: 2.11 -> 2.14
-Date: Sat, 11 Jan 2025 17:54:02 +0000
-Message-ID: <372222.c2585356993@nixpkgs.nixlore.dev>
-In-Reply-To: <372222@nixpkgs.nixlore.dev>
-References: <372222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.8.6 -> 0.9.1
+Date: Sat, 11 Jan 2025 17:56:53 +0000
+Message-ID: <372398.c2585357742@nixpkgs.nixlore.dev>
+In-Reply-To: <372398@nixpkgs.nixlore.dev>
+References: <372398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372222#issuecomment-2585356993
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372398#issuecomment-2585357742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why, but this doesn't want to be built on the community builder at all.
-
-I possibly need an aarch64-linux builder, but don't really know why.
+Successfully created backport PR for `release-24.11`:
+- #372995

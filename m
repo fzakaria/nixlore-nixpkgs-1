@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.33.0 -> 1.33.1
-Date: Sat, 11 Jan 2025 15:33:00 +0000
-Message-ID: <372829.r2544875213@nixpkgs.nixlore.dev>
-In-Reply-To: <372829@nixpkgs.nixlore.dev>
-References: <372829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-menu: 0.1.6 -> 0.1.7
+Date: Sat, 11 Jan 2025 15:33:30 +0000
+Message-ID: <372828.r2544876351@nixpkgs.nixlore.dev>
+In-Reply-To: <372828@nixpkgs.nixlore.dev>
+References: <372828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372829#pullrequestreview-2544875213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372828#pullrequestreview-2544876351
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

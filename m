@@ -1,36 +1,17 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/installation-device: add jq.all to extraDependencies
-Date: Sat, 11 Jan 2025 13:25:14 +0000
-Message-ID: <372931.patch.9270d7cbb6d5@nixpkgs.nixlore.dev>
-In-Reply-To: <372931@nixpkgs.nixlore.dev>
-References: <372931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scholaread: init at 1.1.31
+Date: Sat, 11 Jan 2025 13:25:26 +0000
+Message-ID: <372668.c2585269022@nixpkgs.nixlore.dev>
+In-Reply-To: <372668@nixpkgs.nixlore.dev>
+References: <372668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372931/commits/9270d7cbb6d5cab7d403819df811092713f599f8
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372668#issuecomment-2585269022
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discovered in https://github.com/NixOS/nixpkgs/pull/372931, we need the dev output of jq for closureInfo. We opt to add the whole thing.
----
- nixos/modules/profiles/installation-device.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-index a4e5a4aac790..7fcd525263b1 100644
---- a/nixos/modules/profiles/installation-device.nix
-+++ b/nixos/modules/profiles/installation-device.nix
-@@ -102,10 +102,10 @@ with lib;
-         stdenv
-         stdenvNoCC # for runCommand
-         busybox
--        jq # for closureInfo
-         # For boot.initrd.systemd
-         makeInitrdNGTool
--      ];
-+      ]
-+      ++ jq.all; # for closureInfo
- 
-     boot.swraid.enable = true;
-     # remove warning about unset mail
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5073

@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-process-exporter: 0.8.4 -> 0.8.5
-Date: Sat, 11 Jan 2025 15:36:04 +0000
-Message-ID: <372822.c2585305189@nixpkgs.nixlore.dev>
-In-Reply-To: <372822@nixpkgs.nixlore.dev>
-References: <372822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-fast-build: 1.0.0 -> 1.1.0
+Date: Sat, 11 Jan 2025 15:36:19 +0000
+Message-ID: <372910.c2585305265@nixpkgs.nixlore.dev>
+In-Reply-To: <372910@nixpkgs.nixlore.dev>
+References: <372910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372822#issuecomment-2585305189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372910#issuecomment-2585305265
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372910`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nix-fast-build
+- nix-fast-build.dist

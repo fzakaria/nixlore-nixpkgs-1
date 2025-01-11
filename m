@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luminous-ttv: 0.5.7 -> 0.5.8
-Date: Sat, 11 Jan 2025 15:57:08 +0000
-Message-ID: <372948.merged.1736611028@nixpkgs.nixlore.dev>
-In-Reply-To: <372948@nixpkgs.nixlore.dev>
-References: <372948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cura-appimage: init at 5.9.0
+Date: Sat, 11 Jan 2025 15:58:47 +0000
+Message-ID: <372614.c2585311456@nixpkgs.nixlore.dev>
+In-Reply-To: <372614@nixpkgs.nixlore.dev>
+References: <372614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372948
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372614#issuecomment-2585311456
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 388106df4328fea80ad4851fe9fe47efd5f02ebb.
+I get the same error, but I can open files just fine. I set `GTK_USE_PORTAL=1` which might be related.

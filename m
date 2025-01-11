@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: fix darwin
-Date: Sat, 11 Jan 2025 21:14:15 +0000
-Message-ID: <371275.c2585425523@nixpkgs.nixlore.dev>
-In-Reply-To: <371275@nixpkgs.nixlore.dev>
-References: <371275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: 0.0.3836 -> 0.0.3894
+Date: Sat, 11 Jan 2025 21:38:41 +0000
+Message-ID: <371345.r2545293265@nixpkgs.nixlore.dev>
+In-Reply-To: <371345@nixpkgs.nixlore.dev>
+References: <371345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371275#issuecomment-2585425523
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371345#pullrequestreview-2545293265
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can it be some weird Rosetta quirk that causes the segfault on `x86_64-darwin`?
+Approved.
 
-Maybe. It's best if you report the failures upstream, but anyway, we can totally disable those tests on `[x86_64-]darwin`.
+Changes LGTM. Builds on x64 Linux
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

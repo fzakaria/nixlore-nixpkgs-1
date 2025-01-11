@@ -1,16 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.8.6 -> 0.9.1
-Date: Sat, 11 Jan 2025 17:56:53 +0000
-Message-ID: <372398.c2585357742@nixpkgs.nixlore.dev>
-In-Reply-To: <372398@nixpkgs.nixlore.dev>
-References: <372398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] lesspipe: 2.11 -> 2.14
+Date: Sat, 11 Jan 2025 17:58:42 +0000
+Message-ID: <372222.c2585358179@nixpkgs.nixlore.dev>
+In-Reply-To: <372222@nixpkgs.nixlore.dev>
+References: <372222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372398#issuecomment-2585357742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372222#issuecomment-2585358179
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #372995
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372222`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lesspipe
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lesspipe
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lesspipe
+
+---
+
+Building just lesspipe works, though.

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-ctl: init at 1.1.0
-Date: Sat, 11 Jan 2025 18:30:11 +0000
-Message-ID: <365486.merged.1736620211@nixpkgs.nixlore.dev>
-In-Reply-To: <365486@nixpkgs.nixlore.dev>
-References: <365486@nixpkgs.nixlore.dev>
+Subject: Re: Inkscape crashes on start-up when wacom tablet is plugged
+Date: Sat, 11 Jan 2025 20:58:14 +0000
+Message-ID: <365168.c2585406080@nixpkgs.nixlore.dev>
+In-Reply-To: <365168@nixpkgs.nixlore.dev>
+References: <365168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365486
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365168#issuecomment-2585406080
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1b2ee80984e84c52f9eab3e35fce85f016cb323.
+#366809 was merged. You can follow the status here: https://nixpk.gs/pr-tracker.html?pr=366809

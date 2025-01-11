@@ -1,37 +1,130 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/systemd: include sshd in PATH if openssh is enabled
-Date: Sat, 11 Jan 2025 16:39:13 +0000
-Message-ID: <372979.patch.aab69d7f19b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/sshd: move key generation into its own systemd unit
+Date: Sat, 11 Jan 2025 16:39:14 +0000
+Message-ID: <372979.patch.63842ed33359@nixpkgs.nixlore.dev>
 In-Reply-To: <372979@nixpkgs.nixlore.dev>
 References: <372979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/aab69d7f19b3caf747c2ee3d8a32effae05a795c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/63842ed333591c070d3aa96d3369785796eb0c9a
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables systemd-ssh-generator to find the sshd binary.
 ---
- nixos/modules/system/boot/systemd.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../modules/services/networking/ssh/sshd.nix  | 77 +++++++++----------
+ 1 file changed, 37 insertions(+), 40 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 7ae06b509a50..e80164da2b11 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -628,7 +628,12 @@ in
-       systemd.managerEnvironment = {
-         # Doesn't contain systemd itself - everything works so it seems to use the compiled-in value for its tools
-         # util-linux is needed for the main fsck utility wrapping the fs-specific ones
--        PATH = lib.makeBinPath (config.system.fsPackages ++ [cfg.package.util-linux]);
-+        PATH = lib.makeBinPath (
-+          config.system.fsPackages
-+          ++ [cfg.package.util-linux]
-+          # systemd-ssh-generator needs sshd in PATH
-+          ++ lib.optional config.services.openssh.enable config.services.openssh.package
-+        );
-         LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
-         TZDIR = "/etc/zoneinfo";
-         # If SYSTEMD_UNIT_PATH ends with an empty component (":"), the usual unit load path will be appended to the contents of the variable
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index ddab9f24b0b8..bdf8872e9579 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -565,40 +565,16 @@ in
+         service =
+           { description = "SSH Daemon";
+             wantedBy = lib.optional (!cfg.startWhenNeeded) "multi-user.target";
+-            after = [ "network.target" ];
++            after = [ "network.target" "sshd-keygen.service" ];
++            wants = [ "sshd-keygen.service" ];
+             stopIfChanged = false;
+-            path = [ cfg.package pkgs.gawk ];
++            path = [ cfg.package ];
+             environment.LD_LIBRARY_PATH = nssModulesPath;
+ 
+             restartTriggers = lib.optionals (!cfg.startWhenNeeded) [
+               config.environment.etc."ssh/sshd_config".source
+             ];
+ 
+-            preStart =
+-              ''
+-                # Make sure we don't write to stdout, since in case of
+-                # socket activation, it goes to the remote side (#19589).
+-                exec >&2
+-
+-                ${lib.flip lib.concatMapStrings cfg.hostKeys (k: ''
+-                  if ! [ -s "${k.path}" ]; then
+-                      if ! [ -h "${k.path}" ]; then
+-                          rm -f "${k.path}"
+-                      fi
+-                      mkdir -p "$(dirname '${k.path}')"
+-                      chmod 0755 "$(dirname '${k.path}')"
+-                      ssh-keygen \
+-                        -t "${k.type}" \
+-                        ${lib.optionalString (k ? bits) "-b ${toString k.bits}"} \
+-                        ${lib.optionalString (k ? rounds) "-a ${toString k.rounds}"} \
+-                        ${lib.optionalString (k ? comment) "-C '${k.comment}'"} \
+-                        ${lib.optionalString (k ? openSSHFormat && k.openSSHFormat) "-o"} \
+-                        -f "${k.path}" \
+-                        -N ""
+-                  fi
+-                '')}
+-              '';
+-
+             serviceConfig =
+               { ExecStart =
+                   (lib.optionalString cfg.startWhenNeeded "-") +
+@@ -613,14 +589,11 @@ in
+                 Restart = "always";
+                 Type = "simple";
+               });
+-
+           };
+       in
+-
+-      if cfg.startWhenNeeded then {
+-
+-        sockets.sshd =
+-          { description = "SSH Socket";
++      {
++        sockets.sshd = lib.mkIf cfg.startWhenNeeded {
++          description = "SSH Socket";
+             wantedBy = [ "sockets.target" ];
+             socketConfig.ListenStream = if cfg.listenAddresses != [] then
+               lib.concatMap
+@@ -633,14 +606,38 @@ in
+             socketConfig.Accept = true;
+             # Prevent brute-force attacks from shutting down socket
+             socketConfig.TriggerLimitIntervalSec = 0;
++        };
++        services."sshd@" = lib.mkIf cfg.startWhenNeeded service;
++        services.sshd = lib.mkIf (! cfg.startWhenNeeded) service;
++
++        services.sshd-keygen = {
++          description = "SSH Host Keys Generation";
++          unitConfig = {
++            ConditionFileNotEmpty = map (k: "|!${k.path}") cfg.hostKeys;
+           };
+-
+-        services."sshd@" = service;
+-
+-      } else {
+-
+-        services.sshd = service;
+-
++          serviceConfig = {
++            Type = "oneshot";
++          };
++          path = [ cfg.package ];
++          script =
++            lib.flip lib.concatMapStrings cfg.hostKeys (k: ''
++              if ! [ -s "${k.path}" ]; then
++                  if ! [ -h "${k.path}" ]; then
++                      rm -f "${k.path}"
++                  fi
++                  mkdir -p "$(dirname '${k.path}')"
++                  chmod 0755 "$(dirname '${k.path}')"
++                  ssh-keygen \
++                    -t "${k.type}" \
++                    ${lib.optionalString (k ? bits) "-b ${toString k.bits}"} \
++                    ${lib.optionalString (k ? rounds) "-a ${toString k.rounds}"} \
++                    ${lib.optionalString (k ? comment) "-C '${k.comment}'"} \
++                    ${lib.optionalString (k ? openSSHFormat && k.openSSHFormat) "-o"} \
++                    -f "${k.path}" \
++                    -N ""
++              fi
++            '');
++        };
+       };
+ 
+     networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall cfg.ports;

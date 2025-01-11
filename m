@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 8.6.1 -> 8.7.0
-Date: Sat, 11 Jan 2025 13:07:12 +0000
-Message-ID: <372833.c2585263422@nixpkgs.nixlore.dev>
-In-Reply-To: <372833@nixpkgs.nixlore.dev>
-References: <372833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onboard: fix cross build
+Date: Sat, 11 Jan 2025 13:12:41 +0000
+Message-ID: <372927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372833#issuecomment-2585263422
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372927
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372927
+base-commit: bb0237e7cd0d8acf4ae95151ddbc6ea142407820

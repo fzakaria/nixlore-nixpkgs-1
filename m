@@ -1,30 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mattermost-desktop: 5.9.0 -> 5.10.2; build from source
-Date: Sat, 11 Jan 2025 20:24:10 +0000
-Message-ID: <370210.rc1912214930@nixpkgs.nixlore.dev>
-In-Reply-To: <370210.patch.a95cc2b35bbd@nixpkgs.nixlore.dev>
-References: <370210@nixpkgs.nixlore.dev> <370210.patch.a95cc2b35bbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffizer: init at 2.13.1
+Date: Sat, 11 Jan 2025 22:09:09 +0000
+Message-ID: <370378.rc1912257222@nixpkgs.nixlore.dev>
+In-Reply-To: <370378.patch.377ca5c199d2@nixpkgs.nixlore.dev>
+References: <370378@nixpkgs.nixlore.dev> <370378.patch.377ca5c199d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370210#discussion_r1912214930
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370378#discussion_r1912257222
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-> @@ -1,76 +1,93 @@
+> diff --git a/pkgs/by-name/ff/ffizer/package.nix b/pkgs/by-name/ff/ffizer/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +    };
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
->      description = "Mattermost Desktop client";
->      mainProgram = "mattermost-desktop";
->      homepage = "https://about.mattermost.com/";
+> +  buildInputs =
+> +    [
+> +      libgit2
+> +      openssl
+> +      zlib
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
+> +      darwin.apple_sdk.frameworks.Security
 
 ```suggestion
-    homepage = "https://about.mattermost.com/";
-    changelog = "https://github.com/mattermost/desktop/releases/tag/${src.tag}";
 ```
+Very likely no longer needed

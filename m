@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update armv5 and armv6 bootstrap tools
-Date: Sat, 11 Jan 2025 18:19:09 +0000
-Message-ID: <364050.c2585364274@nixpkgs.nixlore.dev>
-In-Reply-To: <364050@nixpkgs.nixlore.dev>
-References: <364050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.4 -> 1.0.0
+Date: Sat, 11 Jan 2025 20:30:44 +0000
+Message-ID: <363649.c2585399208@nixpkgs.nixlore.dev>
+In-Reply-To: <363649@nixpkgs.nixlore.dev>
+References: <363649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364050#issuecomment-2585364274
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363649#issuecomment-2585399208
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien I suppose you can handle the backport yourself?
+Closing in favour of #373026.

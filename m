@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.getjump: 2.6.1 -> 2.7.1
-Date: Sat, 11 Jan 2025 22:10:35 +0000
-Message-ID: <373049.c2585461578@nixpkgs.nixlore.dev>
-In-Reply-To: <373049@nixpkgs.nixlore.dev>
-References: <373049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-ls: cleanup
+Date: Sat, 11 Jan 2025 22:12:55 +0000
+Message-ID: <372936.merged.1736633575@nixpkgs.nixlore.dev>
+In-Reply-To: <372936@nixpkgs.nixlore.dev>
+References: <372936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373049#issuecomment-2585461578
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372936
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373049`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.getjump
-- python312Packages.getjump.dist
-- python313Packages.getjump
-- python313Packages.getjump.dist
+Merged into master as 647aa67868b14512b9587a5efb8f940257502ff4.

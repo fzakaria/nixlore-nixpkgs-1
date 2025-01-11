@@ -1,79 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ipoupaille" <ipoupaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioshelly: 12.2.0 -> 12.3.1
-Date: Sat, 11 Jan 2025 09:34:25 +0000
-Message-ID: <372875.c2585173232@nixpkgs.nixlore.dev>
-In-Reply-To: <372875@nixpkgs.nixlore.dev>
-References: <372875@nixpkgs.nixlore.dev>
+Subject: xfce.Ristretto can not open heif images
+Date: Sat, 11 Jan 2025 09:35:51 +0000
+Message-ID: <372885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372875#issuecomment-2585173232
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372885
+X-GitHub-Login: ipoupaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ristretto can not open heif images (nixos 24.11).
+libheif is missing in GDK_PIXBUF_MODULE_FILE in postInstall.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+My workaround:
+```nix
+pkgs.xfce.ristretto.overrideAttrs (oldAttrs: rec {
+  postInstall = ''
+    # Pull in JXL and WebP support for ristretto.
+    # In postInstall to run before gappsWrapperArgsHook.
+    export GDK_PIXBUF_MODULE_FILE="${
+      pkgs.gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+        extraLoaders = with pkgs; [
+          libjxl
+          librsvg
+          webp-pixbuf-loader
+          libheif.out
+        ];
+      }
+    }"
+  '';
+})
+```
 
-Command: `nixpkgs-review pr 372875`
+GDK_PIXBUF_MODULE_FILE seem to be very problematic everywhere
+[](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+GDK_PIXBUF_MODULE_FILE&type=issues)
+
+I found no way without recompilation to change it.
+
+It would be great to have for example two packages. The first one ristretto.unwrapped, and the second one ristretto (wrapped), depending on programs.gdk-pixbuf.modulePackages. This one might be built locally.
+
+Another way may be to not override existing GDK_PIXBUF_MODULE_FILE in wrapper if exists. But I am not sure it would work as the variable in all wrapped applications seems to be by default only with svg.
+
+@bobby285271 
+@romildo 
+@musfay
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.eq3btsmart
-
-  :white_check_mark: 50 packages built:
-
-- home-assistant-component-tests.acaia
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.gardena_bluetooth
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.husqvarna_automower_ble
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.idasen_desk
-- home-assistant-component-tests.improv_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.iron_os
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.lamarzocco
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.leaone
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.melnor
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.motionblinds_ble
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.private_ble_device
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.shelly
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- home-assistant-component-tests.zeroconf
-- python312Packages.aioshelly
-- python312Packages.aioshelly.dist
-- python313Packages.aioshelly
-- python313Packages.aioshelly.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/372885

@@ -1,15 +1,16 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quickgui: fix build error
-Date: Sat, 11 Jan 2025 04:52:43 +0000
-Message-ID: <372045.merged.1736571163@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 04:53:21 +0000
+Message-ID: <372045.c2585068422@nixpkgs.nixlore.dev>
 In-Reply-To: <372045@nixpkgs.nixlore.dev>
 References: <372045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372045
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372045#issuecomment-2585068422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29b829472483e5597a2e89494a0ad57e77f7ffac.
+Successfully created backport PR for `release-24.11`:
+- #372836

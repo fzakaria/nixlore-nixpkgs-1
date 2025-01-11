@@ -1,15 +1,19 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: fix tests
-Date: Sat, 11 Jan 2025 13:34:15 +0000
-Message-ID: <372899.closed.1736602455@nixpkgs.nixlore.dev>
-In-Reply-To: <372899@nixpkgs.nixlore.dev>
-References: <372899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.tumbler, xfce.ristretto: Add HEIF support
+Date: Sat, 11 Jan 2025 13:42:12 +0000
+Message-ID: <372912.r2544848234@nixpkgs.nixlore.dev>
+In-Reply-To: <372912@nixpkgs.nixlore.dev>
+References: <372912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372899
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372912#pullrequestreview-2544848234
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

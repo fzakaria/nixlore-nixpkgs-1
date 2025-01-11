@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.busylight-for-humans: 0.33.0 -> 0.33.2
-Date: Sat, 11 Jan 2025 19:36:51 +0000
-Message-ID: <373015.patch.35c29c2e9c67@nixpkgs.nixlore.dev>
-In-Reply-To: <373015@nixpkgs.nixlore.dev>
-References: <373015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superfile: 1.1.7 -> 1.1.7.1
+Date: Sat, 11 Jan 2025 19:44:19 +0000
+Message-ID: <372563.r2545137542@nixpkgs.nixlore.dev>
+In-Reply-To: <372563@nixpkgs.nixlore.dev>
+References: <372563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373015/commits/35c29c2e9c67e7306387e1ef6d797e6cca562894
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372563#pullrequestreview-2545137542
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/JnyJny/busylight/compare/refs/tags/0.33.0...0.33.2
+Approved.
 
-Changelog: https://github.com/JnyJny/busylight/releases/tag/0.33.2
----
- .../python-modules/busylight-for-humans/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/busylight-for-humans/default.nix b/pkgs/development/python-modules/busylight-for-humans/default.nix
-index e4e9fd2337fc..bbc5d3ac2bbe 100644
---- a/pkgs/development/python-modules/busylight-for-humans/default.nix
-+++ b/pkgs/development/python-modules/busylight-for-humans/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "busylight-for-humans";
--  version = "0.33.0";
-+  version = "0.33.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "JnyJny";
-     repo = "busylight";
-     tag = version;
--    hash = "sha256-gwhN8aFwxRdA6fPuCDVdBJ8yl8Zq6DAfSRW88Yk7IUk=";
-+    hash = "sha256-66XJumC++/Wa6hY/A3m6IR2ALCH4vLSut9ERW8msLY4=";
-   };
- 
-   build-system = [ poetry-core ];
+Reviewed-by: redyf <redyf@users.noreply.github.com>

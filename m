@@ -1,12 +1,12 @@
 From: "thinceller" <thinceller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.ddc-source-file: init at 2024-09-24
-Date: Sat, 11 Jan 2025 15:42:45 +0000
-Message-ID: <372961.patch.80d566199120@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.ddc-fuzzy: init at 2025-01-07
+Date: Sat, 11 Jan 2025 15:42:46 +0000
+Message-ID: <372961.patch.4b5fd0d45758@nixpkgs.nixlore.dev>
 In-Reply-To: <372961@nixpkgs.nixlore.dev>
 References: <372961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372961/commits/80d566199120bfc56ab815f5101fca334c35951e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372961/commits/4b5fd0d457583129544fe7453780b96a4bec87e1
 X-GitHub-Login: thinceller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,37 +19,37 @@ Content-Transfer-Encoding: 8bit
  3 files changed, 17 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 8d83b8bc091f..7b6d01956a8b 100644
+index 7b6d01956a8b..bae415717142 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3125,6 +3125,18 @@ final: prev:
-     meta.homepage = "https://github.com/Shougo/ddc-source-around/";
+@@ -3113,6 +3113,18 @@ final: prev:
+     meta.homepage = "https://github.com/Shougo/ddc-filter-sorter_rank/";
    };
  
-+  ddc-source-file = buildVimPlugin {
-+    pname = "ddc-source-file";
-+    version = "2024-09-24";
++  ddc-fuzzy = buildVimPlugin {
++    pname = "ddc-fuzzy";
++    version = "2025-01-07";
 +    src = fetchFromGitHub {
-+      owner = "LumaKernel";
-+      repo = "ddc-source-file";
-+      rev = "34b362d45957183b4ec99d618a19a5f5f517c365";
-+      sha256 = "070k693x8di1safyrb1dbki626akmnpi25wzvjnjd4vvvknzwbj8";
++      owner = "tani";
++      repo = "ddc-fuzzy";
++      rev = "963f18c14bdb19f3925af0f7f775725be4438f3b";
++      sha256 = "0gwxicn3bpci0q0yb802wf2fzbmxggk6d74vgqr62fvlxhwamggk";
 +    };
-+    meta.homepage = "https://github.com/LumaKernel/ddc-source-file/";
++    meta.homepage = "https://github.com/tani/ddc-fuzzy/";
 +  };
 +
-   ddc-source-lsp = buildVimPlugin {
-     pname = "ddc-source-lsp";
-     version = "2024-11-27";
+   ddc-source-around = buildVimPlugin {
+     pname = "ddc-source-around";
+     version = "2024-12-28";
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index a4f2879d9f0e..54a4214b0526 100644
+index 54a4214b0526..3a0d4f566e5e 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -912,6 +912,10 @@ in
+@@ -916,6 +916,10 @@ in
      dependencies = [ self.ddc-vim ];
    };
  
-+  ddc-source-file = super.ddc-source-file.overrideAttrs {
++  ddc-fuzzy = super.ddc-fuzzy.overrideAttrs {
 +    dependencies = [ self.ddc-vim ];
 +  };
 +
@@ -57,14 +57,14 @@ index a4f2879d9f0e..54a4214b0526 100644
      dependencies = [ self.nvim-yarp ];
    };
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 40ec389937ab..16ebf82949c4 100644
+index 16ebf82949c4..2e3be4aeff1a 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -258,6 +258,7 @@ https://github.com/nvimdev/dashboard-nvim/,,
+@@ -257,6 +257,7 @@ https://github.com/rizzatti/dash.vim/,HEAD,
+ https://github.com/nvimdev/dashboard-nvim/,,
  https://github.com/Shougo/ddc-filter-matcher_head/,HEAD,
  https://github.com/Shougo/ddc-filter-sorter_rank/,HEAD,
++https://github.com/tani/ddc-fuzzy/,HEAD,
  https://github.com/Shougo/ddc-source-around/,HEAD,
-+https://github.com/LumaKernel/ddc-source-file/,HEAD,
+ https://github.com/LumaKernel/ddc-source-file/,HEAD,
  https://github.com/Shougo/ddc-source-lsp/,HEAD,
- https://github.com/Shougo/ddc-ui-native/,HEAD,
- https://github.com/Shougo/ddc-ui-pum/,HEAD,

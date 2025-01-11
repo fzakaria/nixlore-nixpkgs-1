@@ -1,31 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opengamepadui: init at 0.35.7
-Date: Sat, 11 Jan 2025 08:15:14 +0000
-Message-ID: <368017.rc1911928717@nixpkgs.nixlore.dev>
-In-Reply-To: <368017.rc1911927895@nixpkgs.nixlore.dev>
-References: <368017@nixpkgs.nixlore.dev> <368017.rc1911927895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: remove explicit nvimRequireCheck
+Date: Sat, 11 Jan 2025 12:35:40 +0000
+Message-ID: <367801.rc1912008439@nixpkgs.nixlore.dev>
+In-Reply-To: <367801.patch.3125697e8cc9@nixpkgs.nixlore.dev>
+References: <367801@nixpkgs.nixlore.dev> <367801.patch.3125697e8cc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017#discussion_r1911928717
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367801#discussion_r1912008439
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/opengamepadui.nix b/nixos/modules/programs/opengamepadui.nix
-> @@ -0,0 +1,266 @@
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -350,15 +333,15 @@ in
 > [...]
-> +    '';
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    hardware.graphics = {
-> +      # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
-> +      enable = true;
-> +      enable32Bit = true;
+>  
+>    cmake-tools-nvim = super.cmake-tools-nvim.overrideAttrs {
+>      dependencies = [ self.plenary-nvim ];
+> -    nvimRequireCheck = "cmake-tools";
+>    };
+>  
+>    cmd-parser-nvim = super.cmd-parser-nvim.overrideAttrs {
+> +    # Has cmd-parser.init.test matched from lua/cmd-parser/init.test.lua
 
-Then how about
-
-```suggestion
-      enable32Bit = pkgs.stdenv.hostPlatform.isx86_64;
-```
+Maybe ignore all files that end in `.test.lua`? (Not a requirement, just a suggestion)

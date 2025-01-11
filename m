@@ -1,49 +1,69 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ejabberd: use beamPackages for rebar3WithPlugins
-Date: Sat, 11 Jan 2025 14:27:32 +0000
-Message-ID: <372942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ejabberd: use beamPackages for rebar3WithPlugins
+Date: Sat, 11 Jan 2025 14:27:33 +0000
+Message-ID: <372942.patch.85d43a191c3c@nixpkgs.nixlore.dev>
+In-Reply-To: <372942@nixpkgs.nixlore.dev>
+References: <372942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372942/commits/85d43a191c3c3335fcd2200f0aed255bbc791729
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed one place in my previous PR. This did not cause a rebuild, showing nothing actually changes, but is necessary for cases where the beam version is changed.
-
-I may look into removing rebar3 from the top-level attribute set. It's much cleaner to use it from a beamPackages set, especially now that we have multiple versions.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ej/ejabberd/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372942
-base-commit: 961818751809fbc3122a39f197974739699c5c40
+diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
+index 1ea6e18fb3b8..5a2b939eff67 100644
+--- a/pkgs/by-name/ej/ejabberd/package.nix
++++ b/pkgs/by-name/ej/ejabberd/package.nix
+@@ -17,10 +17,8 @@
+   gd,
+   autoreconfHook,
+   gawk,
+-  rebar3WithPlugins,
+   fetchFromGitHub,
+   fetchgit,
+-  fetchHex,
+   beamPackages,
+   nixosTests,
+   withMysql ? false,
+@@ -40,6 +38,8 @@
+ }:
+ 
+ let
++  inherit (beamPackages) buildRebar3 fetchHex rebar3WithPlugins;
++
+   ctlpath = lib.makeBinPath [
+     bash
+     gnused
+@@ -50,7 +50,7 @@ let
+     procps
+   ];
+ 
+-  provider_asn1 = beamPackages.buildRebar3 {
++  provider_asn1 = buildRebar3 {
+     name = "provider_asn1";
+     version = "0.3.0";
+     src = fetchHex {
+@@ -60,7 +60,7 @@ let
+     };
+     beamDeps = [ ];
+   };
+-  rebar3_hex = beamPackages.buildRebar3 {
++  rebar3_hex = buildRebar3 {
+     name = "rebar3_hex";
+     version = "7.0.7";
+     src = fetchHex {
+@@ -73,7 +73,7 @@ let
+ 
+   allBeamDeps = import ./rebar-deps.nix {
+     inherit fetchHex fetchgit fetchFromGitHub;
+-    builder = lib.makeOverridable beamPackages.buildRebar3;
++    builder = lib.makeOverridable buildRebar3;
+ 
+     overrides = final: prev: {
+       jiffy = prev.jiffy.override { buildPlugins = [ beamPackages.pc ]; };

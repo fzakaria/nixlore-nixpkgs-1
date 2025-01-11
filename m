@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] electron{-source,-bin,-chromedriver}: 32.2.7 -> 32.2.8, 33.3.0 -> 33.3.1
-Date: Sat, 11 Jan 2025 17:24:05 +0000
-Message-ID: <371868.c2585348970@nixpkgs.nixlore.dev>
-In-Reply-To: <371868@nixpkgs.nixlore.dev>
-References: <371868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: fix test errors
+Date: Sat, 11 Jan 2025 17:31:23 +0000
+Message-ID: <371815.c2585350876@nixpkgs.nixlore.dev>
+In-Reply-To: <371815@nixpkgs.nixlore.dev>
+References: <371815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371868#issuecomment-2585348970
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371815#issuecomment-2585350876
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #372990
+I just ran your flake @Mic92 and it works for me too. Thank you for adding in this patch.

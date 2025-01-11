@@ -1,27 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman-desktop: 1.13.2 -> 1.15.0
-Date: Wed, 08 Jan 2025 06:31:52 +0000
-Message-ID: <361460.rc1906545103@nixpkgs.nixlore.dev>
-In-Reply-To: <361460.rc1896540669@nixpkgs.nixlore.dev>
-References: <361460@nixpkgs.nixlore.dev> <361460.rc1896540669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] deltachat-desktop: 1.46.8 -> 1.48.0
+Date: Sat, 11 Jan 2025 16:02:48 +0000
+Message-ID: <361532.c2585313210@nixpkgs.nixlore.dev>
+In-Reply-To: <361532@nixpkgs.nixlore.dev>
+References: <361532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361460#discussion_r1906545103
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361532#issuecomment-2585313210
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/podman-desktop/default.nix b/pkgs/applications/virtualization/podman-desktop/default.nix
-> @@ -3,30 +3,30 @@
-> [...]
->    };
->  
-> -  pnpmDeps = pnpm.fetchDeps {
-> -    inherit (finalAttrs) pname version src;
-> -    hash = "sha256-LPsNRd1c/cQeyBn3LZKnKeAsZ981sOkLYTnXIZL82LA=";
-> +  pnpmDeps = pnpm_9.fetchDeps {
-> +    inherit (finalAttrs) pname version src patches;
-> +    hash = "sha256-EzkAcd84JEBq6eDkh9XCGfCyeo5r2vpZSIvb2hqpsBU=";
-
-Might be related to https://github.com/NixOS/nixpkgs/pull/350063?
+Tested again, still failing on x86_64-darwin.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gam: 6.58 -> 7.21.01
-Date: Sat, 11 Jan 2025 17:51:14 +0000
-Message-ID: <369799.c2585356194@nixpkgs.nixlore.dev>
-In-Reply-To: <369799@nixpkgs.nixlore.dev>
-References: <369799@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xsane
+Date: Sat, 11 Jan 2025 18:01:29 +0000
+Message-ID: <370011.closed.1736618489@nixpkgs.nixlore.dev>
+In-Reply-To: <370011@nixpkgs.nixlore.dev>
+References: <370011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369799#issuecomment-2585356194
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370011
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5075
+Closed.

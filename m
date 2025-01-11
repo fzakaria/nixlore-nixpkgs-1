@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.20.0 -> 2.20.1
-Date: Sat, 11 Jan 2025 12:28:27 +0000
-Message-ID: <372553.c2585244555@nixpkgs.nixlore.dev>
-In-Reply-To: <372553@nixpkgs.nixlore.dev>
-References: <372553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid-helper: init at 0.1.2
+Date: Sat, 11 Jan 2025 13:25:26 +0000
+Message-ID: <372516.c2585269026@nixpkgs.nixlore.dev>
+In-Reply-To: <372516@nixpkgs.nixlore.dev>
+References: <372516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372553#issuecomment-2585244555
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372516#issuecomment-2585269026
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5073

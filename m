@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-process-exporter: 0.8.4 -> 0.8.5
-Date: Sat, 11 Jan 2025 15:35:16 +0000
-Message-ID: <372822.merged.1736609716@nixpkgs.nixlore.dev>
-In-Reply-To: <372822@nixpkgs.nixlore.dev>
-References: <372822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] prometheus-process-exporter: 0.8.4 -> 0.8.5
+Date: Sat, 11 Jan 2025 15:35:51 +0000
+Message-ID: <372958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372822
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372958
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96bce1cb736163294688768d36e04f946a938779.
+Bot-based backport to `release-24.11`, triggered by a label in #372822.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372958
+base-commit: ac7d6430f78e776f6faffb736c3662ace5e939a1

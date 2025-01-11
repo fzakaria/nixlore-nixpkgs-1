@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-proxy-virtwl: 0-unstable-2024-06-17 -> 0-unstable-2025-01-07
-Date: Sat, 11 Jan 2025 15:11:56 +0000
-Message-ID: <372711.merged.1736608316@nixpkgs.nixlore.dev>
-In-Reply-To: <372711@nixpkgs.nixlore.dev>
-References: <372711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apt, dpkg: fix cross build
+Date: Sat, 11 Jan 2025 15:13:41 +0000
+Message-ID: <372955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372711
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372955
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6b2e03fe29262488a569d7253c3ade6a32de9d4.
+Also fix regular strictDeps, ref. #178468
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372955
+base-commit: d6b2e03fe29262488a569d7253c3ade6a32de9d4

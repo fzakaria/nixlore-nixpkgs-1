@@ -1,23 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hyperv-guest: drop fb_hyperv in favor of drm_hyperv
-Date: Sat, 11 Jan 2025 21:35:47 +0000
-Message-ID: <372743.rc1912241297@nixpkgs.nixlore.dev>
-In-Reply-To: <372743.rc1912241191@nixpkgs.nixlore.dev>
-References: <372743@nixpkgs.nixlore.dev> <372743.rc1912241191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onboard: Remove maintainer
+Date: Sat, 11 Jan 2025 21:36:38 +0000
+Message-ID: <373017.c2585453356@nixpkgs.nixlore.dev>
+In-Reply-To: <373017@nixpkgs.nixlore.dev>
+References: <373017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372743#discussion_r1912241297
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373017#issuecomment-2585453356
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -525,6 +525,8 @@ let
->          DRM_I915_GVT_KVMGT = module;
->          # Enable Hyper-V Synthetic DRM Driver
->          DRM_HYPERV = whenAtLeast "5.14" module;
-> +        # And disable the legacy framebuffer driver
-> +        FB_HYPERV = no;
-
-Yes, it does. I'll update this after we confirm it works.
+If you are no longer using any nix do you also want to remove your entry in the `maintainers-list.nix` (assuming this is the correct entry https://github.com/NixOS/nixpkgs/blob/8a6a6d3992e19b1d902d54efa517fcc719534329/maintainers/maintainer-list.nix#L11065 )?

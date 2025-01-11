@@ -1,18 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] treewide: replace `git` with `gitMinimal`
-Date: Sat, 11 Jan 2025 08:53:37 +0000
-Message-ID: <370895.c2585162534@nixpkgs.nixlore.dev>
-In-Reply-To: <370895@nixpkgs.nixlore.dev>
-References: <370895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lacuscore: 1.12.6 -> 1.12.7
+Date: Sat, 11 Jan 2025 09:32:51 +0000
+Message-ID: <370736.c2585172927@nixpkgs.nixlore.dev>
+In-Reply-To: <370736@nixpkgs.nixlore.dev>
+References: <370736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370895#issuecomment-2585162534
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370736#issuecomment-2585172927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fcff431ba53a2aec882993bfc95a96fd926b6fec `pre-commit: replace git with gitMinimal` caused a minor eval test failre. Proposed a fix as:
-> - https://github.com/NixOS/nixpkgs/pull/372859
+## `nixpkgs-review` result
 
-Thanks for fixing it promptly !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370736`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- lacus
+- lacus.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist

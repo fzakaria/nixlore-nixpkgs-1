@@ -1,26 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlog: 0.40.1 -> 0.41.1
-Date: Sat, 11 Jan 2025 15:29:43 +0000
-Message-ID: <372954.c2585303260@nixpkgs.nixlore.dev>
-In-Reply-To: <372954@nixpkgs.nixlore.dev>
-References: <372954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dstp: 0.4.0 -> 0.4.23
+Date: Sat, 11 Jan 2025 15:31:40 +0000
+Message-ID: <372837.r2544872173@nixpkgs.nixlore.dev>
+In-Reply-To: <372837@nixpkgs.nixlore.dev>
+References: <372837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372954#issuecomment-2585303260
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372837#pullrequestreview-2544872173
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372954`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- qlog
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

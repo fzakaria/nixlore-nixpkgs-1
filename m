@@ -1,113 +1,60 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixos/sshd: always ship a sshd@.service unit for systemd-ssh-generator(1)
-Date: Sat, 11 Jan 2025 16:39:15 +0000
-Message-ID: <372979.patch.afeb76d62879@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nixos/sshd: enable root ssh authorized_keys provisioning
+Date: Sat, 11 Jan 2025 16:39:16 +0000
+Message-ID: <372979.patch.0ea1aedc4d43@nixpkgs.nixlore.dev>
 In-Reply-To: <372979@nixpkgs.nixlore.dev>
 References: <372979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/afeb76d6287955bc8c638365ebefe71a1fd7302a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/0ea1aedc4d43a2ad7521e344eb6806d9605ce861
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This enables provisioning of root ssh keys with systemd credentials
+(e.g. passed in via smbios strings or kernel params)
 ---
- .../modules/services/networking/ssh/sshd.nix  | 77 +++++++++++--------
- 1 file changed, 45 insertions(+), 32 deletions(-)
+ nixos/modules/services/networking/ssh/sshd.nix | 6 ++++++
+ nixos/tests/openssh.nix                        | 3 ---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index bdf8872e9579..3bfa5a554731 100644
+index 3bfa5a554731..42014f52aab8 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -561,36 +561,6 @@ in
+@@ -560,6 +560,12 @@ in
+         "ssh/sshd_config".source = sshconf;
        };
  
++    systemd.tmpfiles.settings."ssh-root-provision" = {
++      "/root"."d-" = { user = "root"; group = ":root"; mode = ":700"; };
++      "/root/.ssh"."d-" = { user = "root"; group = ":root"; mode = ":700"; };
++      "/root/.ssh/authorized_keys"."f^" = { user = "root"; group = ":root"; mode = ":600"; argument = "ssh.authorized_keys.root"; };
++    };
++
      systemd =
--      let
--        service =
--          { description = "SSH Daemon";
--            wantedBy = lib.optional (!cfg.startWhenNeeded) "multi-user.target";
--            after = [ "network.target" "sshd-keygen.service" ];
--            wants = [ "sshd-keygen.service" ];
--            stopIfChanged = false;
--            path = [ cfg.package ];
--            environment.LD_LIBRARY_PATH = nssModulesPath;
--
--            restartTriggers = lib.optionals (!cfg.startWhenNeeded) [
--              config.environment.etc."ssh/sshd_config".source
--            ];
--
--            serviceConfig =
--              { ExecStart =
--                  (lib.optionalString cfg.startWhenNeeded "-") +
--                  "${cfg.package}/bin/sshd " + (lib.optionalString cfg.startWhenNeeded "-i ") +
--                  "-D " +  # don't detach into a daemon process
--                  "-f /etc/ssh/sshd_config";
--                KillMode = "process";
--              } // (if cfg.startWhenNeeded then {
--                StandardInput = "socket";
--                StandardError = "journal";
--              } else {
--                Restart = "always";
--                Type = "simple";
--              });
--          };
--      in
        {
          sockets.sshd = lib.mkIf cfg.startWhenNeeded {
-           description = "SSH Socket";
-@@ -607,8 +577,51 @@ in
-             # Prevent brute-force attacks from shutting down socket
-             socketConfig.TriggerLimitIntervalSec = 0;
-         };
--        services."sshd@" = lib.mkIf cfg.startWhenNeeded service;
--        services.sshd = lib.mkIf (! cfg.startWhenNeeded) service;
-+
-+        services."sshd@" = {
-+          description = "SSH per-connection Daemon";
-+          after = [ "network.target" "sshd-keygen.service" ];
-+          wants = [ "sshd-keygen.service" ];
-+          stopIfChanged = false;
-+          path = [ cfg.package ];
-+          environment.LD_LIBRARY_PATH = nssModulesPath;
-+
-+          serviceConfig = {
-+            Type = "notify";
-+            ExecStart = lib.concatStringsSep " " [
-+              "-${lib.getExe' cfg.package "sshd"}"
-+              "-i"
-+              "-D"
-+              "-f /etc/ssh/sshd_config"
-+            ];
-+            KillMode = "process";
-+            StandardInput = "socket";
-+            StandardError = "journal";
-+          };
-+        };
-+
-+        services.sshd = lib.mkIf (! cfg.startWhenNeeded) {
-+          description = "SSH Daemon";
-+          wantedBy = [ "multi-user.target" ];
-+          after = [ "network.target" "sshd-keygen.service" ];
-+          wants = [ "sshd-keygen.service" ];
-+          stopIfChanged = false;
-+          path = [ cfg.package ];
-+          environment.LD_LIBRARY_PATH = nssModulesPath;
-+
-+          restartTriggers = [ config.environment.etc."ssh/sshd_config".source ];
-+
-+          serviceConfig = {
-+            Type = "notify";
-+            Restart = "always";
-+            ExecStart = lib.concatStringsSep " " [
-+              (lib.getExe' cfg.package "sshd")
-+              "-D"
-+              "-f" "/etc/ssh/sshd_config"
-+            ];
-+            KillMode = "process";
-+          };
-+        };
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index d420c482ca7f..92829001f2dd 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -174,7 +174,6 @@ in {
+     server_lazy_socket.wait_for_unit("sshd.socket", timeout=30)
  
-         services.sshd-keygen = {
-           description = "SSH Host Keys Generation";
+     with subtest("manual-authkey"):
+-        client.succeed("mkdir -m 700 /root/.ssh")
+         client.succeed(
+             '${pkgs.openssh}/bin/ssh-keygen -t ed25519 -f /root/.ssh/id_ed25519 -N ""'
+         )
+@@ -184,9 +183,7 @@ in {
+         public_key = public_key.strip()
+         client.succeed("chmod 600 /root/.ssh/id_ed25519")
+ 
+-        server.succeed("mkdir -m 700 /root/.ssh")
+         server.succeed("echo '{}' > /root/.ssh/authorized_keys".format(public_key))
+-        server_lazy.succeed("mkdir -m 700 /root/.ssh")
+         server_lazy.succeed("echo '{}' > /root/.ssh/authorized_keys".format(public_key))
+ 
+         client.wait_for_unit("network.target")

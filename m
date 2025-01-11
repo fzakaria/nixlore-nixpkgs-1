@@ -1,130 +1,113 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/sshd: move key generation into its own systemd unit
-Date: Sat, 11 Jan 2025 16:39:14 +0000
-Message-ID: <372979.patch.63842ed33359@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos/sshd: always ship a sshd@.service unit for systemd-ssh-generator(1)
+Date: Sat, 11 Jan 2025 16:39:15 +0000
+Message-ID: <372979.patch.afeb76d62879@nixpkgs.nixlore.dev>
 In-Reply-To: <372979@nixpkgs.nixlore.dev>
 References: <372979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/63842ed333591c070d3aa96d3369785796eb0c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/afeb76d6287955bc8c638365ebefe71a1fd7302a
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/ssh/sshd.nix  | 77 +++++++++----------
- 1 file changed, 37 insertions(+), 40 deletions(-)
+ .../modules/services/networking/ssh/sshd.nix  | 77 +++++++++++--------
+ 1 file changed, 45 insertions(+), 32 deletions(-)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index ddab9f24b0b8..bdf8872e9579 100644
+index bdf8872e9579..3bfa5a554731 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -565,40 +565,16 @@ in
-         service =
-           { description = "SSH Daemon";
-             wantedBy = lib.optional (!cfg.startWhenNeeded) "multi-user.target";
--            after = [ "network.target" ];
-+            after = [ "network.target" "sshd-keygen.service" ];
-+            wants = [ "sshd-keygen.service" ];
-             stopIfChanged = false;
--            path = [ cfg.package pkgs.gawk ];
-+            path = [ cfg.package ];
-             environment.LD_LIBRARY_PATH = nssModulesPath;
- 
-             restartTriggers = lib.optionals (!cfg.startWhenNeeded) [
-               config.environment.etc."ssh/sshd_config".source
-             ];
- 
--            preStart =
--              ''
--                # Make sure we don't write to stdout, since in case of
--                # socket activation, it goes to the remote side (#19589).
--                exec >&2
--
--                ${lib.flip lib.concatMapStrings cfg.hostKeys (k: ''
--                  if ! [ -s "${k.path}" ]; then
--                      if ! [ -h "${k.path}" ]; then
--                          rm -f "${k.path}"
--                      fi
--                      mkdir -p "$(dirname '${k.path}')"
--                      chmod 0755 "$(dirname '${k.path}')"
--                      ssh-keygen \
--                        -t "${k.type}" \
--                        ${lib.optionalString (k ? bits) "-b ${toString k.bits}"} \
--                        ${lib.optionalString (k ? rounds) "-a ${toString k.rounds}"} \
--                        ${lib.optionalString (k ? comment) "-C '${k.comment}'"} \
--                        ${lib.optionalString (k ? openSSHFormat && k.openSSHFormat) "-o"} \
--                        -f "${k.path}" \
--                        -N ""
--                  fi
--                '')}
--              '';
--
-             serviceConfig =
-               { ExecStart =
-                   (lib.optionalString cfg.startWhenNeeded "-") +
-@@ -613,14 +589,11 @@ in
-                 Restart = "always";
-                 Type = "simple";
-               });
--
-           };
-       in
--
--      if cfg.startWhenNeeded then {
--
--        sockets.sshd =
--          { description = "SSH Socket";
-+      {
-+        sockets.sshd = lib.mkIf cfg.startWhenNeeded {
-+          description = "SSH Socket";
-             wantedBy = [ "sockets.target" ];
-             socketConfig.ListenStream = if cfg.listenAddresses != [] then
-               lib.concatMap
-@@ -633,14 +606,38 @@ in
-             socketConfig.Accept = true;
-             # Prevent brute-force attacks from shutting down socket
-             socketConfig.TriggerLimitIntervalSec = 0;
-+        };
-+        services."sshd@" = lib.mkIf cfg.startWhenNeeded service;
-+        services.sshd = lib.mkIf (! cfg.startWhenNeeded) service;
-+
-+        services.sshd-keygen = {
-+          description = "SSH Host Keys Generation";
-+          unitConfig = {
-+            ConditionFileNotEmpty = map (k: "|!${k.path}") cfg.hostKeys;
-           };
--
--        services."sshd@" = service;
--
--      } else {
--
--        services.sshd = service;
--
-+          serviceConfig = {
-+            Type = "oneshot";
-+          };
-+          path = [ cfg.package ];
-+          script =
-+            lib.flip lib.concatMapStrings cfg.hostKeys (k: ''
-+              if ! [ -s "${k.path}" ]; then
-+                  if ! [ -h "${k.path}" ]; then
-+                      rm -f "${k.path}"
-+                  fi
-+                  mkdir -p "$(dirname '${k.path}')"
-+                  chmod 0755 "$(dirname '${k.path}')"
-+                  ssh-keygen \
-+                    -t "${k.type}" \
-+                    ${lib.optionalString (k ? bits) "-b ${toString k.bits}"} \
-+                    ${lib.optionalString (k ? rounds) "-a ${toString k.rounds}"} \
-+                    ${lib.optionalString (k ? comment) "-C '${k.comment}'"} \
-+                    ${lib.optionalString (k ? openSSHFormat && k.openSSHFormat) "-o"} \
-+                    -f "${k.path}" \
-+                    -N ""
-+              fi
-+            '');
-+        };
+@@ -561,36 +561,6 @@ in
        };
  
-     networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall cfg.ports;
+     systemd =
+-      let
+-        service =
+-          { description = "SSH Daemon";
+-            wantedBy = lib.optional (!cfg.startWhenNeeded) "multi-user.target";
+-            after = [ "network.target" "sshd-keygen.service" ];
+-            wants = [ "sshd-keygen.service" ];
+-            stopIfChanged = false;
+-            path = [ cfg.package ];
+-            environment.LD_LIBRARY_PATH = nssModulesPath;
+-
+-            restartTriggers = lib.optionals (!cfg.startWhenNeeded) [
+-              config.environment.etc."ssh/sshd_config".source
+-            ];
+-
+-            serviceConfig =
+-              { ExecStart =
+-                  (lib.optionalString cfg.startWhenNeeded "-") +
+-                  "${cfg.package}/bin/sshd " + (lib.optionalString cfg.startWhenNeeded "-i ") +
+-                  "-D " +  # don't detach into a daemon process
+-                  "-f /etc/ssh/sshd_config";
+-                KillMode = "process";
+-              } // (if cfg.startWhenNeeded then {
+-                StandardInput = "socket";
+-                StandardError = "journal";
+-              } else {
+-                Restart = "always";
+-                Type = "simple";
+-              });
+-          };
+-      in
+       {
+         sockets.sshd = lib.mkIf cfg.startWhenNeeded {
+           description = "SSH Socket";
+@@ -607,8 +577,51 @@ in
+             # Prevent brute-force attacks from shutting down socket
+             socketConfig.TriggerLimitIntervalSec = 0;
+         };
+-        services."sshd@" = lib.mkIf cfg.startWhenNeeded service;
+-        services.sshd = lib.mkIf (! cfg.startWhenNeeded) service;
++
++        services."sshd@" = {
++          description = "SSH per-connection Daemon";
++          after = [ "network.target" "sshd-keygen.service" ];
++          wants = [ "sshd-keygen.service" ];
++          stopIfChanged = false;
++          path = [ cfg.package ];
++          environment.LD_LIBRARY_PATH = nssModulesPath;
++
++          serviceConfig = {
++            Type = "notify";
++            ExecStart = lib.concatStringsSep " " [
++              "-${lib.getExe' cfg.package "sshd"}"
++              "-i"
++              "-D"
++              "-f /etc/ssh/sshd_config"
++            ];
++            KillMode = "process";
++            StandardInput = "socket";
++            StandardError = "journal";
++          };
++        };
++
++        services.sshd = lib.mkIf (! cfg.startWhenNeeded) {
++          description = "SSH Daemon";
++          wantedBy = [ "multi-user.target" ];
++          after = [ "network.target" "sshd-keygen.service" ];
++          wants = [ "sshd-keygen.service" ];
++          stopIfChanged = false;
++          path = [ cfg.package ];
++          environment.LD_LIBRARY_PATH = nssModulesPath;
++
++          restartTriggers = [ config.environment.etc."ssh/sshd_config".source ];
++
++          serviceConfig = {
++            Type = "notify";
++            Restart = "always";
++            ExecStart = lib.concatStringsSep " " [
++              (lib.getExe' cfg.package "sshd")
++              "-D"
++              "-f" "/etc/ssh/sshd_config"
++            ];
++            KillMode = "process";
++          };
++        };
+ 
+         services.sshd-keygen = {
+           description = "SSH Host Keys Generation";

@@ -1,19 +1,27 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Thu, 09 Jan 2025 08:51:14 +0000
-Message-ID: <360662.r2539111995@nixpkgs.nixlore.dev>
-In-Reply-To: <360662@nixpkgs.nixlore.dev>
-References: <360662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: 0.5.1 -> 0.5.4
+Date: Sat, 11 Jan 2025 10:54:51 +0000
+Message-ID: <360651.rc1911964081@nixpkgs.nixlore.dev>
+In-Reply-To: <360651.rc1902252042@nixpkgs.nixlore.dev>
+References: <360651@nixpkgs.nixlore.dev> <360651.rc1902252042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#pullrequestreview-2539111995
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360651#discussion_r1911964081
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
+> @@ -1,127 +1,70 @@
+> [...]
+>  
+>    nativeBuildInputs = [
+> -    cmake
+> +    cargo-tauri.hook
+> +    nodejs
+>      pkg-config
+> -    cargo-tauri_1
+>      wrapGAppsHook3
 
-It works well on my side.
-
-Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>
+kindly bump this PR

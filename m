@@ -1,34 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-128-unwrapped: 128.5.2esr -> 128.6.0esr
-Date: Sat, 11 Jan 2025 08:06:55 +0000
-Message-ID: <372860.patch.c0cd1a19ba68@nixpkgs.nixlore.dev>
-In-Reply-To: <372860@nixpkgs.nixlore.dev>
-References: <372860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jikken: 0.8.1 -> 0.8.1-develop
+Date: Sat, 11 Jan 2025 08:14:33 +0000
+Message-ID: <372798.closed.1736583273@nixpkgs.nixlore.dev>
+In-Reply-To: <372798@nixpkgs.nixlore.dev>
+References: <372798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372860/commits/c0cd1a19ba680cca16f94cf07246c234f5994147
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372798
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3aa025a907f122093d574c440be70fea3da21194)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index e478c56c0222..70c8e06fa04a 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -93,8 +93,8 @@ rec {
-   thunderbird-esr = thunderbird-128;
- 
-   thunderbird-128 = common {
--    version = "128.5.2esr";
--    sha512 = "cbfd4b1a7245c2a2f6ef9b2cf69d95a8095eba855755d00fd397351b21ad504733084d6f41801f4114be7015332b8db65e5290bec45f5321efc753412b9acecc";
-+    version = "128.6.0esr";
-+    sha512 = "a561eac0bf0b8c72f3337ccebcde9099c342d1b31ce2b1f31096f1f805a195c49d627cf726cd56d41b21ec292d96fd577e8f226fcb24d8b13e0d773fc334b073";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-128";
+Closed without merging.

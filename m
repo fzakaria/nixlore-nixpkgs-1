@@ -1,20 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] lesspipe: 2.14 -> 2.17
-Date: Sat, 11 Jan 2025 18:41:27 +0000
-Message-ID: <373001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lesspipe: 2.14 -> 2.17
+Date: Sat, 11 Jan 2025 18:41:28 +0000
+Message-ID: <373001.patch.7bacef156ef3@nixpkgs.nixlore.dev>
+In-Reply-To: <373001@nixpkgs.nixlore.dev>
+References: <373001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373001/commits/7bacef156ef34c0f556bf870cc59d7ad7e26d7e8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #371214.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4b487410b65093fdb9de269b0b86aeee1ca481d3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/373001
-base-commit: dd5e982095a1c1749a39196508a037080d82b37c
+ pkgs/by-name/le/lesspipe/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/le/lesspipe/package.nix b/pkgs/by-name/le/lesspipe/package.nix
+index 3124d58d20fc..6fd7514739ea 100644
+--- a/pkgs/by-name/le/lesspipe/package.nix
++++ b/pkgs/by-name/le/lesspipe/package.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lesspipe";
+-  version = "2.14";
++  version = "2.17";
+ 
+   src = fetchFromGitHub {
+     owner = "wofr06";
+     repo = "lesspipe";
+     rev = "v${version}";
+-    hash = "sha256-SEFyiKxfKC2Rx5tQ2OK8zEiCBFex2kZUY/vnnDsdCoc=";
++    hash = "sha256-afJuTByGUMU6kFqGGa3pbPaFVdYGcJYiR0RfDNYNgDk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -162,11 +162,7 @@ stdenv.mkDerivation rec {
+             "zlib-flate"
+             "lessfilter"
+             "snap"
+-          ]
+-          ++ lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD) [
+-            # resholve only identifies this on darwin/bsd
+-            # call site is guarded by || so it's safe to leave dynamic
+-            "locale"
++            "locale" # call site is guarded by || so it's safe to leave dynamic
+           ];
+         builtin = [ "setopt" ];
+       };

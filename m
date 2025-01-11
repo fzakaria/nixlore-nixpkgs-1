@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy: 2.1.5 -> 2.1.7
-Date: Sat, 11 Jan 2025 18:27:43 +0000
-Message-ID: <372974.merged.1736620063@nixpkgs.nixlore.dev>
-In-Reply-To: <372974@nixpkgs.nixlore.dev>
-References: <372974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arouteserver: 1.23.1 -> 1.23.2
+Date: Sat, 11 Jan 2025 18:31:47 +0000
+Message-ID: <372725.r2545128751@nixpkgs.nixlore.dev>
+In-Reply-To: <372725@nixpkgs.nixlore.dev>
+References: <372725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372974
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372725#pullrequestreview-2545128751
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4e306a1a0f295bd8edde740f74ad52376e33d83.
+Approved.
+
+Tested at DD-IX, works without issues.
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>

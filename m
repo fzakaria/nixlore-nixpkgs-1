@@ -1,17 +1,42 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayatana-indicator-messages: fix PIE hardening
-Date: Sat, 11 Jan 2025 19:48:48 +0000
-Message-ID: <372768.c2585388929@nixpkgs.nixlore.dev>
-In-Reply-To: <372768@nixpkgs.nixlore.dev>
-References: <372768@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_schismtracker_20240809_=E2=86=92_20241226?=
+Date: Sat, 11 Jan 2025 19:55:40 +0000
+Message-ID: <373016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372768#issuecomment-2585388929
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373016
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure seems to be due to [these](https://github.com/AyatanaIndicators/ayatana-indicator-messages/blob/db8e5282f87db28de01614fae551bcdf2fa68331/tests/CMakeLists.txt#L35) [hardcoded](https://github.com/AyatanaIndicators/ayatana-indicator-messages/blob/db8e5282f87db28de01614fae551bcdf2fa68331/tests/CMakeLists.txt#L62) `-no-pie` flags for linking two of the test executables. I'll check if upstream could just drop these, as building with and without `hardeningEnable = [ "pie" ]` seems to work fine after dropping these.
+## Package information
 
-Edit: Suggested in https://github.com/AyatanaIndicators/ayatana-indicator-messages/pull/39 .
+- Package name: schismtracker
+- Latest released version: 20241226
+- Current version on the unstable channel: 20240809
+- Current version on the stable/release channel: 20240809
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@ftrvxmtrx
+
+https://github.com/schismtracker/schismtracker/releases/tag/20241226
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/373016

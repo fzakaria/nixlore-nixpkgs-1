@@ -1,30 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] barman: disable failing test
-Date: Sat, 11 Jan 2025 22:02:47 +0000
-Message-ID: <373050.patch.f38ed82a0b98@nixpkgs.nixlore.dev>
-In-Reply-To: <373050@nixpkgs.nixlore.dev>
-References: <373050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pylibjpeg-libjpeg: 2.2.0 -> 2.3.0
+Date: Sat, 11 Jan 2025 22:03:52 +0000
+Message-ID: <373051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373050/commits/f38ed82a0b987e14faae185b66187a5fa8cfeb88
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373051
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/barman/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Also prepares for #371828
 
-diff --git a/pkgs/by-name/ba/barman/package.nix b/pkgs/by-name/ba/barman/package.nix
-index 20f31c7eaca4..291ad440a3ee 100644
---- a/pkgs/by-name/ba/barman/package.nix
-+++ b/pkgs/by-name/ba/barman/package.nix
-@@ -50,6 +50,7 @@ python3Packages.buildPythonApplication rec {
-     [
-       # Assertion error
-       "test_help_output"
-+      "test_exits_on_unsupported_target"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # FsOperationFailed
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373051
+base-commit: 299f4adc1cd0edb0f2f25108e1ca72dc49abd5f6

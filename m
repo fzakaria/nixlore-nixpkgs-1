@@ -1,21 +1,52 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ArtemYurlov" <ArtemYurlov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Added new Game pkg for War Thunder, an MMO tank/plane/warship simulator with a native linux client.
-Date: Sat, 11 Jan 2025 17:38:00 +0000
-Message-ID: <372991.c2585352619@nixpkgs.nixlore.dev>
-In-Reply-To: <372991@nixpkgs.nixlore.dev>
-References: <372991@nixpkgs.nixlore.dev>
+Subject: Allow patches to chromium package
+Date: Sat, 11 Jan 2025 17:38:10 +0000
+Message-ID: <372993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372991#issuecomment-2585352619
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372993
+X-GitHub-Login: ArtemYurlov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You seriously need to rebase / squash those commits into one. Nobody wants to read this commit history of 89 commits with swearwords in every 3rd or so.
+## The problem
+At the moment we cannot patch chromium, e.g. with something like
+```
+{ pkgs ? import <nixpkgs> {} }:
+pkgs.chromium.override {
+  browser = pkgs.chromium.browser.overrideAttrs (oldAttrs: {
+    patches = (oldAttrs.patches or []) ++ [ ./my_patch.patch ];
+  });
+}
+```
+this does not work because `chromium.browser` is hard-coded in a local scope before the final `stdenv.mkDerivation`, so it never sees the override.
 
-Please, also go through https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md. This needs to target master, needs proper commit + PR titles etc.
+## Solution
+Add a `browser ? null` parameter as input in chromium/default.nix
+```
+{ newScope
+# ...
+, pkgs
+, browser ? null
+}:
 
-Several CI jobs are failing, giving you feedback on what needs to be improved as well: You need to run nixfmt, put this in `/pkgs/by-name/...` etc.
+let
+  # Instead of unconditionally pulling chromium.browser from below,
+  #    pick the "browser" we were passed if non-null, or use the default.
+  chromium = rec {
+    browser = if browser != null
+      then browser
+      else callPackage ./browser.nix {
+        inherit ungoogled enableWideVine ...;
+      };
+  };
+```
+Please let me know if I'm missing an existing way to patch the browser.
 
-I suggest you start reading up on the contributing guide and fix as much as you can.
+Thanks!
+
+cc @networkException @emilylange
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/372993

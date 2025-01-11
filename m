@@ -1,16 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.freetype-py: 2.1.0.post1 -> 2.3.0
-Date: Sat, 11 Jan 2025 02:41:49 +0000
-Message-ID: <372656.c2585029659@nixpkgs.nixlore.dev>
-In-Reply-To: <372656@nixpkgs.nixlore.dev>
-References: <372656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.lazy: 1.4 -> 1.6
+Date: Sat, 11 Jan 2025 02:43:22 +0000
+Message-ID: <372649.merged.1736563402@nixpkgs.nixlore.dev>
+In-Reply-To: <372649@nixpkgs.nixlore.dev>
+References: <372649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372656#issuecomment-2585029659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372649
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`freetype-py 2.4.0` seems to break `fontbakery`.
-https://github.com/fonttools/fontbakery/issues/4143
+Merged into master as 55e0b798c50eee79abb69936683a2a5f3a58409b.

@@ -1,50 +1,37 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/ssh: include systemd-ssh-proxy config
-Date: Sat, 11 Jan 2025 16:39:12 +0000
-Message-ID: <372979.patch.5e43294735d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/systemd: include sshd in PATH if openssh is enabled
+Date: Sat, 11 Jan 2025 16:39:13 +0000
+Message-ID: <372979.patch.aab69d7f19b3@nixpkgs.nixlore.dev>
 In-Reply-To: <372979@nixpkgs.nixlore.dev>
 References: <372979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/5e43294735d2abe036eef0a8922bfe67bac65929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979/commits/aab69d7f19b3caf747c2ee3d8a32effae05a795c
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This enables systemd-ssh-generator to find the sshd binary.
 ---
- nixos/modules/programs/ssh.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/modules/system/boot/systemd.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index fbc59c09a68f..0faf14fd4c29 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -49,6 +49,15 @@ in
-         description = "Whether to configure SSH_ASKPASS in the environment.";
-       };
- 
-+      systemd-ssh-proxy.enable = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Whether to enable systemd's ssh proxy plugin.
-+          See {manpage}`systemd-ssh-proxy(1)`.
-+        '';
-+      };
-+
-       askPassword = lib.mkOption {
-         type = lib.types.str;
-         default = "${pkgs.x11_ssh_askpass}/libexec/x11-ssh-askpass";
-@@ -332,6 +341,11 @@ in
-       # Custom options from `extraConfig`, to override generated options
-       ${cfg.extraConfig}
- 
-+      ${lib.optionalString cfg.systemd-ssh-proxy.enable ''
-+        # See systemd-ssh-proxy(1)
-+        Include ${config.systemd.package}/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
-+      ''}
-+
-       # Generated options from other settings
-       Host *
-       GlobalKnownHostsFile ${builtins.concatStringsSep " " knownHostsFiles}
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 7ae06b509a50..e80164da2b11 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -628,7 +628,12 @@ in
+       systemd.managerEnvironment = {
+         # Doesn't contain systemd itself - everything works so it seems to use the compiled-in value for its tools
+         # util-linux is needed for the main fsck utility wrapping the fs-specific ones
+-        PATH = lib.makeBinPath (config.system.fsPackages ++ [cfg.package.util-linux]);
++        PATH = lib.makeBinPath (
++          config.system.fsPackages
++          ++ [cfg.package.util-linux]
++          # systemd-ssh-generator needs sshd in PATH
++          ++ lib.optional config.services.openssh.enable config.services.openssh.package
++        );
+         LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
+         TZDIR = "/etc/zoneinfo";
+         # If SYSTEMD_UNIT_PATH ends with an empty component (":"), the usual unit load path will be appended to the contents of the variable

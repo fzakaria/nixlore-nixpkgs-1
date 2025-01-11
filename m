@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.mini-snippets: init at 2025-01-11
-Date: Sat, 11 Jan 2025 21:45:24 +0000
-Message-ID: <373032.merged.1736631924@nixpkgs.nixlore.dev>
-In-Reply-To: <373032@nixpkgs.nixlore.dev>
-References: <373032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onboard: Remove maintainer
+Date: Sat, 11 Jan 2025 21:45:28 +0000
+Message-ID: <373017.c2585455316@nixpkgs.nixlore.dev>
+In-Reply-To: <373017@nixpkgs.nixlore.dev>
+References: <373017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373032
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373017#issuecomment-2585455316
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c17afacb50b712c2b6bf1218d83c6cf72a15aa44.
+> If you are no longer using any nix do you also want to remove your entry in the `maintainers-list.nix` (assuming this is the correct entry
+> 
+> https://github.com/NixOS/nixpkgs/blob/8a6a6d3992e19b1d902d54efa517fcc719534329/maintainers/maintainer-list.nix#L11065
+> 
+> )?
+
+Thanks I missed that, pushed a new commit.

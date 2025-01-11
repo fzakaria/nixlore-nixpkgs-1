@@ -1,17 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate fetchgit `rev = "refs/tags/..."` to `tag`
-Date: Sat, 11 Jan 2025 17:05:07 +0000
-Message-ID: <368177.c2585343040@nixpkgs.nixlore.dev>
-In-Reply-To: <368177@nixpkgs.nixlore.dev>
-References: <368177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: init at 5.8.3
+Date: Sat, 11 Jan 2025 17:10:37 +0000
+Message-ID: <368375.c2585344706@nixpkgs.nixlore.dev>
+In-Reply-To: <368375@nixpkgs.nixlore.dev>
+References: <368375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368177#issuecomment-2585343040
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368375#issuecomment-2585344706
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried cherrypicking the treewide, but 1000+ conflicts made me instead resort to running the script again, it's going to take a while.
+## `nixpkgs-review` result
 
-I adapted the script to only migrate the ones that now use `tag` on master. I also plan on comparing a full `nix-env ... --out-path ...` json from before and after the treewide to ensure no eval failures are introduced. Why CI doesn't tell us about those i don't know
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368375`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ayugram-desktop

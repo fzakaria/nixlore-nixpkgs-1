@@ -1,21 +1,29 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Fri, 10 Jan 2025 18:34:32 +0000
-Message-ID: <287852.r2543273755@nixpkgs.nixlore.dev>
-In-Reply-To: <287852@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 07:31:47 +0000
+Message-ID: <287852.rc1911923417@nixpkgs.nixlore.dev>
+In-Reply-To: <287852.rc1509635530@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev> <287852.rc1509635530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#pullrequestreview-2543273755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1911923417
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
+> @@ -0,0 +1,146 @@
+> [...]
+> +    [ libogg libvorbis openal openssl pcre udis86 zlib ] ++
+> +    (optionals guiSupport [
+> +      cairo
+> +      freealut
+> +      gdk-pixbuf
+> +      glib
+> +      gnome2.gtkglext
+> +      gtk2-x11
 
-I read through the code and built the `painter` Factor application mentioned in the documentation; all looks good.
+One drawback of `gtk2` is the lack of `wrapGAppsHook2` in Nixpkgs. The `painter` built mentioned in the documentation doesn't support input methods in the environment, and it cannot be worked around simply by `wrapGAppsHook3.override { gtk3 = gtk2; }` as the `wrapGAppsHook4` does.
 
-It would still be great if we could eventually stop depending on the directory layout and the name of the unpacked source directory, but that probably requires the upstream support of out-of-tree vocabulary to become mature (as discussed in https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1719833533). For now, let's make Factor packaging possible by merging this.
-
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+As an input method user (the Dvorak layout and Chewing), I hope this can be improved in future changes.

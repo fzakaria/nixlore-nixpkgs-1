@@ -1,48 +1,55 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] almo: 0.9.5-alpha -> 0.9.6-alpha
-Date: Sat, 11 Jan 2025 07:58:51 +0000
-Message-ID: <372857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] almo: 0.9.5-alpha -> 0.9.6-alpha Changelog: https://github.com/abap34/almo/releases/tag/v0.9.6-alpha Diff: https://github.com/abap34/almo/compare/v0.9.5-alpha...v0.9.6-alpha
+Date: Sat, 11 Jan 2025 07:58:52 +0000
+Message-ID: <372857.patch.2097821a0045@nixpkgs.nixlore.dev>
+In-Reply-To: <372857@nixpkgs.nixlore.dev>
+References: <372857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372857/commits/2097821a004529fac8e8562dc5469b18db2d53da
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/abap34/almo/releases/tag/v0.9.6-alpha
-Diff: https://github.com/abap34/almo/compare/v0.9.5-alpha...v0.9.6-alpha
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/almo/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372857
-base-commit: 97b67d41b556dc2a551092386c6a6bf8a1363990
+diff --git a/pkgs/by-name/al/almo/package.nix b/pkgs/by-name/al/almo/package.nix
+index 6c7e2c516ff1..b9b9480d9ea1 100644
+--- a/pkgs/by-name/al/almo/package.nix
++++ b/pkgs/by-name/al/almo/package.nix
+@@ -5,18 +5,15 @@
+   gcc,
+   python312Packages,
+ }:
+-let
+-  version = "0.9.5-alpha";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "almo";
+-  inherit version;
++  version = "0.9.6-alpha";
+ 
+   src = fetchFromGitHub {
+     owner = "abap34";
+     repo = "almo";
+-    tag = "v${version}";
+-    sha256 = "sha256-Cz+XDJmdp+utzwm1c7ThTNS6kfNF6r4B16tnGQSCVMc=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eNigZUeUz6ZjQsn+0S6+Orv0WoLbqGgoA3+wG5ZcSBI=";
+   };
+ 
+   buildInputs = [
+@@ -45,7 +42,8 @@ stdenv.mkDerivation {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+     homepage = "https://github.com/abap34/almo";
++    changelog = "https://github.com/abap34/almo/releases/tag/${finalAttrs.src.tag}";
+     maintainers = with lib.maintainers; [ momeemt ];
+     mainProgram = "almo";
+   };
+-}
++})

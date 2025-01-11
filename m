@@ -1,19 +1,74 @@
-From: "kleifgch" <kleifgch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud-Client did not start: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
-Date: Sat, 11 Jan 2025 01:31:38 +0000
-Message-ID: <368365.c2584985950@nixpkgs.nixlore.dev>
-In-Reply-To: <368365@nixpkgs.nixlore.dev>
-References: <368365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.asyncssh: 2.17.0 -> 2.19.0
+Date: Sat, 11 Jan 2025 10:38:01 +0000
+Message-ID: <368212.c2585198589@nixpkgs.nixlore.dev>
+In-Reply-To: <368212@nixpkgs.nixlore.dev>
+References: <368212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368365#issuecomment-2584985950
-X-GitHub-Login: kleifgch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368212#issuecomment-2585198589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is some progress. The errors with `QGuiApplication` and `nextcloud.gui.application` are non-fatal bugs in Nextcloud, so we can ignore them for now. Just to be clear: Does `nixGL nextcloud` actually exit after the output you reported? If it keeps running, is there some behavior you expect but do not observe?
+## `nixpkgs-review` result
 
-If there is still some problem, i would next take care of the module loading failure. Things to try:
-- It seems that xapp is specific to Linux Mint/Cinnamon. According to [this](https://docs.gtk.org/gtk3/running.html#environment-variables) the system is probably configured to include the module via the environment variables `GTK3_MODULES`, `GTK_MODULES` or a GTK setting called `gtk-modules`. You could try to find out which of those settings is responsible and (temporarily) disable it. Or...
-- ... you explicitly include the system libs in the search path. To do this, make sure that `libxapp1` is still installed. IIUC, this should install a file at `/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libxapp-gtk3-module.so` (verify this). Then try to launch Nextcloud with something like `env GTK_PATH=/usr/lib/x86_64-linux-gnu nixGL nextcloud`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368212`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+
+  :x: 16 packages failed to build:
+
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- python312Packages.dvc-ssh
+- python312Packages.dvc-ssh.dist
+- python312Packages.sshfs
+- python312Packages.sshfs.dist
+- python313Packages.dvc-ssh
+- python313Packages.dvc-ssh.dist
+- python313Packages.gto
+- python313Packages.gto.dist
+- python313Packages.scmrepo
+- python313Packages.scmrepo.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- python313Packages.sshfs
+- python313Packages.sshfs.dist
+
+  :white_check_mark: 25 packages built:
+
+- dvc (python312Packages.dvc)
+- dvc.dist (python312Packages.dvc.dist)
+- home-assistant-component-tests.asuswrt
+- python312Packages.aioasuswrt
+- python312Packages.aioasuswrt.dist
+- python312Packages.asyncssh
+- python312Packages.asyncssh.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.gto
+- python312Packages.gto.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.scmrepo
+- python312Packages.scmrepo.dist
+- spyder (python312Packages.spyder)
+- spyder.dist (python312Packages.spyder.dist)
+- python313Packages.aioasuswrt
+- python313Packages.aioasuswrt.dist
+- python313Packages.asyncssh
+- python313Packages.asyncssh.dist

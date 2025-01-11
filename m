@@ -1,15 +1,35 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.geoalchemy2: 0.16.0 -> 0.17.0
-Date: Sat, 11 Jan 2025 15:27:23 +0000
-Message-ID: <372776.merged.1736609243@nixpkgs.nixlore.dev>
-In-Reply-To: <372776@nixpkgs.nixlore.dev>
-References: <372776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] migrate-to-uv: init at 0.2.1
+Date: Sat, 11 Jan 2025 15:27:59 +0000
+Message-ID: <372744.c2585302837@nixpkgs.nixlore.dev>
+In-Reply-To: <372744@nixpkgs.nixlore.dev>
+References: <372744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372776
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372744#issuecomment-2585302837
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02e77dd9e107fa919ffe2b090386a09dfd9e1058.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372744`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- migrate-to-uv
+- migrate-to-uv.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- migrate-to-uv
+- migrate-to-uv.dist

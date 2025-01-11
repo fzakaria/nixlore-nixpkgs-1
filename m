@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] baikal: init at 0.10.1
-Date: Sat, 11 Jan 2025 01:13:24 +0000
-Message-ID: <370473.r2544376328@nixpkgs.nixlore.dev>
-In-Reply-To: <370473@nixpkgs.nixlore.dev>
-References: <370473@nixpkgs.nixlore.dev>
+Subject: Re: pkg cockpit: error enabling admin controls when using cockpit from a different machine within the same network
+Date: Sat, 11 Jan 2025 01:44:37 +0000
+Message-ID: <370118.c2584991336@nixpkgs.nixlore.dev>
+In-Reply-To: <370118@nixpkgs.nixlore.dev>
+References: <370118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370473#pullrequestreview-2544376328
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370118#issuecomment-2584991336
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tested it in my instance
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+It is having this issue :| https://github.com/cockpit-project/cockpit/issues/20150

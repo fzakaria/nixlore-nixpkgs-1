@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgbouncer: 1.23.1 -> 1.24.0
-Date: Sat, 11 Jan 2025 01:02:43 +0000
-Message-ID: <372807.patch.2c47cfa4ed05@nixpkgs.nixlore.dev>
-In-Reply-To: <372807@nixpkgs.nixlore.dev>
-References: <372807@nixpkgs.nixlore.dev>
+Subject: Re: Unable to add SSH key password into gnome-keyring
+Date: Sat, 11 Jan 2025 01:12:20 +0000
+Message-ID: <372802.c2584976783@nixpkgs.nixlore.dev>
+In-Reply-To: <372802@nixpkgs.nixlore.dev>
+References: <372802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372807/commits/2c47cfa4ed05b293d81fab6f9132662297b38628
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372802#issuecomment-2584976783
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgbouncer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ok, probably this is my fault, just `ssh` to something triggers correct dialog as well. It's just `ssh-add`  what triggers the incorrect dialog.
 
-diff --git a/pkgs/by-name/pg/pgbouncer/package.nix b/pkgs/by-name/pg/pgbouncer/package.nix
-index b3ee07147c84..90ae5b91d429 100644
---- a/pkgs/by-name/pg/pgbouncer/package.nix
-+++ b/pkgs/by-name/pg/pgbouncer/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgbouncer";
--  version = "1.23.1";
-+  version = "1.24.0";
- 
-   src = fetchurl {
-     url = "https://www.pgbouncer.org/downloads/files/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-GWO0lyMdmlYKYtJm5KLq5ogatAGFPZPl0pLDdA7sUIQ=";
-+    hash = "sha256-52rflBoxkaQW4iPAss2/cxWe74CioyMUr2+9guQaHUE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+I guess it works as intended, `ssh-add` just cannot ask the agent to unlock the key.
+
+The "correct" method to trigger the right dialog would be: 
+
+```
+echo 1 | ssh-keygen -Y sign -f ~/.ssh/id_ed25519 -n dummy -
+```

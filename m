@@ -1,27 +1,23 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
-Date: Fri, 20 Dec 2024 18:40:55 +0000
-Message-ID: <272838.rc1894270705@nixpkgs.nixlore.dev>
-In-Reply-To: <272838.rc1796855475@nixpkgs.nixlore.dev>
-References: <272838@nixpkgs.nixlore.dev> <272838.rc1796855475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip2: update patch URL
+Date: Sat, 11 Jan 2025 19:41:15 +0000
+Message-ID: <272640.rc1912189556@nixpkgs.nixlore.dev>
+In-Reply-To: <272640.patch.ab3f8547cbdd@nixpkgs.nixlore.dev>
+References: <272640@nixpkgs.nixlore.dev> <272640.patch.ab3f8547cbdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#discussion_r1894270705
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272640#discussion_r1912189556
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -15329,6 +15329,35 @@ self: super: with self; {
-> [...]
-> +          disabledTests = oldAttrs.disabledTests or []
-> +          # these fail on Darwin:
-> +          # https://github.com/jax-ml/ml_dtypes/issues/47#issuecomment-1483821629
-> +          ++ lib.optionals stdenv.isDarwin [
-> +            "testBetweenCustomTypes_bfloat16" "testPredicateUfunc_bfloat16"
-> +          ];
-> +        })
-> +      );
+> diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+> @@ -25,7 +25,7 @@ in {
+>  
+>    patches = [
+>      (fetchurl {
+> -      url = "https://ftp.suse.com/pub/people/sbrabec/bzip2/for_downstream/bzip2-1.0.6.2-autoconfiscated.patch";
+> +      url = "ftp://ftp.suse.com/pub/people/sbrabec/bzip2/for_downstream/bzip2-1.0.6.2-autoconfiscated.patch";
 
-Update: As of the latest `master` branch, `2.16` still requires the `protobuf` pinning. Currently investigating this. I still assume the expression will be smaller on subsequent updates.
+I can't get the file using this url. Does `fetchurl` really support the `ftp://` scheme?

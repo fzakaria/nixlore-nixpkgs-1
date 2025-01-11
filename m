@@ -1,31 +1,35 @@
 From: "John" <johnramsden@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Remove maintainer
-Date: Sat, 11 Jan 2025 19:56:06 +0000
-Message-ID: <373017.patch.d460f87f4e6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Remove John Ramsden from maintainer-list
+Date: Sat, 11 Jan 2025 19:56:07 +0000
+Message-ID: <373017.patch.c178a265e228@nixpkgs.nixlore.dev>
 In-Reply-To: <373017@nixpkgs.nixlore.dev>
 References: <373017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373017/commits/d460f87f4e6e84cacb8065764c696df8ee0c0c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373017/commits/c178a265e2289838fb07b9ecd7581075fe45df40
 X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/onboard/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/on/onboard/package.nix b/pkgs/by-name/on/onboard/package.nix
-index 1db2da7e1d48..c384413a352f 100644
---- a/pkgs/by-name/on/onboard/package.nix
-+++ b/pkgs/by-name/on/onboard/package.nix
-@@ -191,7 +191,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     homepage = "https://launchpad.net/onboard";
-     description = "Onscreen keyboard useful for tablet PC users and for mobility impaired users";
--    maintainers = with maintainers; [ johnramsden ];
-+    maintainers = with maintainers; [ ];
-     license = licenses.gpl3;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b504c989f4df..edb95e8d48ae 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11062,12 +11062,6 @@
+     github = "johnpyp";
+     githubId = 20625636;
    };
- }
+-  johnramsden = {
+-    email = "johnramsden@riseup.net";
+-    github = "johnramsden";
+-    githubId = 8735102;
+-    name = "John Ramsden";
+-  };
+   johnrichardrinehart = {
+     email = "johnrichardrinehart@gmail.com";
+     github = "johnrichardrinehart";

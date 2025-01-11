@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-auth: 4.2.3 -> 4.2.4
-Date: Sat, 11 Jan 2025 22:05:39 +0000
-Message-ID: <372873.merged.1736633139@nixpkgs.nixlore.dev>
-In-Reply-To: <372873@nixpkgs.nixlore.dev>
-References: <372873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.graphql-relay: relax poetry-core pin
+Date: Sat, 11 Jan 2025 22:07:33 +0000
+Message-ID: <373045.merged.1736633253@nixpkgs.nixlore.dev>
+In-Reply-To: <373045@nixpkgs.nixlore.dev>
+References: <373045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372873
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373045
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e4661fd5cf31e066dae663164048d680027c077.
+Merged into staging-next as d63e09014e8b2524fcd6c338b52fab4605da8f42.

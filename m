@@ -1,30 +1,28 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.graphql-relay: relax poetry-core pin
-Date: Sat, 11 Jan 2025 21:59:44 +0000
-Message-ID: <373045.patch.bb0f32b7ef1a@nixpkgs.nixlore.dev>
-In-Reply-To: <373045@nixpkgs.nixlore.dev>
-References: <373045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ladspaPlugins: fix cross build
+Date: Sat, 11 Jan 2025 22:00:30 +0000
+Message-ID: <373046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373045/commits/bb0f32b7ef1a46b9153c4bf7746d63d4c22e42de
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373046
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/graphql-relay/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Also fixes regular strictDeps build, ref. #178468
 
-diff --git a/pkgs/development/python-modules/graphql-relay/default.nix b/pkgs/development/python-modules/graphql-relay/default.nix
-index a358ab4fe914..1d53dc62587d 100644
---- a/pkgs/development/python-modules/graphql-relay/default.nix
-+++ b/pkgs/development/python-modules/graphql-relay/default.nix
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
-   #
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-+      --replace-fail "poetry_core>=1,<2" "poetry-core" \
-       --replace ', "setuptools>=59,<70"' ""
-   '';
- 
+https://paste.fliegendewurst.eu/T6+7Zb.log
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: and cross to aarch64
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/373046
+base-commit: 299f4adc1cd0edb0f2f25108e1ca72dc49abd5f6

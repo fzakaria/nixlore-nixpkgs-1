@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.prometheus-client: ignore tests that fail in darwin sandbox
-Date: Sat, 11 Jan 2025 10:21:39 +0000
-Message-ID: <370974.rc1911960046@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 10:42:38 +0000
+Message-ID: <370974.rc1911962659@nixpkgs.nixlore.dev>
 In-Reply-To: <370974.rc1911959628@nixpkgs.nixlore.dev>
 References: <370974@nixpkgs.nixlore.dev> <370974.rc1911959628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370974#discussion_r1911960046
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370974#discussion_r1911962659
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-it is already set on line 29-30
+Oh I missed it. And it's not enough ?

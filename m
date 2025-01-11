@@ -1,17 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam no longer starts due to dconf profile
-Date: Sat, 11 Jan 2025 18:57:12 +0000
-Message-ID: <372216.c2585376171@nixpkgs.nixlore.dev>
-In-Reply-To: <372216@nixpkgs.nixlore.dev>
-References: <372216@nixpkgs.nixlore.dev>
+Subject: Re: Geary's WebkitGTK bwrap sandboxing crashes
+Date: Sat, 11 Jan 2025 20:38:06 +0000
+Message-ID: <372459.c2585401070@nixpkgs.nixlore.dev>
+In-Reply-To: <372459@nixpkgs.nixlore.dev>
+References: <372459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-2585376171
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372459#issuecomment-2585401070
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I 100% get it, but reproducing in a VM seems to prove difficult due to not being able to build my config directly (`sops-nix` conflicts with `build-vm` for example). I can share additional info, but not sure what else might be relevant honestly. Although I realised one bit that may be relevant - I use swayfx not sway in my actual config, i.e. `programs.sway.package = pkgs.swayfx;`
+@jtojnar Found the issue. 
 
-Once I'm at my machine I'll look into the other bits you mentioned. Should I email the email listed in your profile for sharing the coredump?
+For some insane reason, back when I was hacking away in a nix-build env, a `/usr/local` folder was created. bwrap's `--try-bind-ro` does not account for the file existing but having a permission denied, and thus fails in this particular case.
+
+I'm unsure if this is something that we should fix. 
+
+bwrap *does* seem to indicate that this is intended behaviour, as seen in their `--help`:
+
+```
+    --ro-bind-try SRC DEST       Equal to --ro-bind but ignores non-existent SRC
+```
+note the non-existent, but not the other cases.

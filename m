@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: imagemagick
-Date: Sat, 11 Jan 2025 10:47:22 +0000
-Message-ID: <372900.closed.1736592442@nixpkgs.nixlore.dev>
-In-Reply-To: <372900@nixpkgs.nixlore.dev>
-References: <372900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] perlPackages.ImageMagick: use same version as main imagemagick package
+Date: Sat, 11 Jan 2025 10:48:20 +0000
+Message-ID: <372903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372900
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-24.11`, triggered by a label in #372231.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372903
+base-commit: 0afe9e58639bd6e20513ebc5d346a24bfd8801dd

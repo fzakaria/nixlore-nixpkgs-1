@@ -1,35 +1,15 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/request-reviews: Fix code owner requests for filenames with spaces
-Date: Sat, 11 Jan 2025 14:00:47 +0000
-Message-ID: <372933.patch.01dcbcedda41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/request-reviews: Fix code owner requests for filenames with spaces
+Date: Sat, 11 Jan 2025 14:01:07 +0000
+Message-ID: <372933.merged.1736604067@nixpkgs.nixlore.dev>
 In-Reply-To: <372933@nixpkgs.nixlore.dev>
 References: <372933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372933/commits/01dcbcedda41d592e1c30dc6b82c079c5f20e9d2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372933
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discovered in https://github.com/NixOS/nixpkgs/pull/368656#issuecomment-2564266513
-
-(cherry picked from commit 33257a9d7c400cef3ba7f0ee0b9b27ea30c31aae)
----
- ci/request-reviews/get-code-owners.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/ci/request-reviews/get-code-owners.sh b/ci/request-reviews/get-code-owners.sh
-index f447e2a7e597..13a377429b92 100755
---- a/ci/request-reviews/get-code-owners.sh
-+++ b/ci/request-reviews/get-code-owners.sh
-@@ -36,7 +36,8 @@ declare -A users=()
- for file in "${touchedFiles[@]}"; do
-     result=$(codeowners --file "$tmp"/codeowners "$file")
- 
--    read -r file owners <<< "$result"
-+    # Remove the file prefix and trim the surrounding spaces
-+    read -r owners <<< "${result#"$file"}"
-     if [[ "$owners" == "(unowned)" ]]; then
-         log "File $file is unowned"
-         continue
+Merged into release-24.11 as e2e9bcba0031a21f7597ec8fac0909619028a73d.

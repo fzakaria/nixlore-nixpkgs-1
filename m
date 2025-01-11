@@ -1,19 +1,38 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [Backport release-24.11] workflows: small refactors
-Date: Sat, 11 Jan 2025 14:12:02 +0000
-Message-ID: <372939@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] pantheon.switchboard-plug-power: fix strictDeps build
+Date: Sat, 11 Jan 2025 14:12:03 +0000
+Message-ID: <372938.patch.48df1c6e7415@nixpkgs.nixlore.dev>
+In-Reply-To: <372938@nixpkgs.nixlore.dev>
+References: <372938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372939
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372938/commits/48df1c6e7415ce03913ada5daab609a7c5f5b198
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #371216. I left out the two commits touching only the periodic-merge workflow, because this is a scheduled workflow running only from the master branch anyway.
-
-With this, we don't have any diff between the workflow files on master and release-24.11 right now, except for the periodic-merge ofc.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/372939
-base-commit: e2e9bcba0031a21f7597ec8fac0909619028a73d
+ pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
+index 8c89bae1d427..7c9078ad9b6b 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
+@@ -9,6 +9,7 @@
+   vala,
+   libadwaita,
+   libgee,
++  gettext,
+   gnome-settings-daemon,
+   granite7,
+   gtk4,
+@@ -31,6 +32,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
++    gettext # msgfmt
+     meson
+     ninja
+     pkg-config

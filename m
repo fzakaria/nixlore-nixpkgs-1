@@ -1,60 +1,50 @@
-From: "42willow" <42willow@users.noreply.github.com>
+From: "cbarrete" <cbarrete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `lightburn`: incompatible Qt library
-Date: Sat, 11 Jan 2025 23:35:32 +0000
-Message-ID: <373062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add rust-project to the buck2 package
+Date: Sat, 11 Jan 2025 23:42:04 +0000
+Message-ID: <373063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373062
-X-GitHub-Login: 42willow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373063
+X-GitHub-Login: cbarrete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-```nix
-Cannot mix incompatible Qt library (5.15.15) with this library (5.15.17)
-zsh: abort (core dumped)  lightburn
-```
-The Qt library for lightburn needs to be pinned to `5.15.15`
+This is not added as a separate package for a few reasons:
+- It is part of the official (though pre-release) Buck2 distribution.
+- It has not yet been renamed to `buck2-rust-project`, and the package name `rust-project` might be too confusing to have in Nixpkgs.
+- The extra 4.4M are arguably not a dealbreaker. Most Buck2 projects are likely to be complex enough that the extra disk/network usage would be marginal.
 
-## Steps to reproduce
+## Things done
 
-Steps to reproduce the behavior:
-
-1. `export QT_PLUGIN_PATH=""; export QML_IMPORT_PATH=""; export NIXPKGS_ALLOW_UNFREE=1; export QT_QPA_PLATFORM=""; nix run nixpkgs#lightburn --impure`
-2. incompatible Qt library error is produced
-
-## Expected behavior
-
-Lightburn should run as expected
-
-## Additional context
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/graphics/lightburn/default.nix
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.69, NixOS, 24.11 (Vicuna), 24.11.20250106.3f0a8ac`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/fz4h8yz3qr83p6cfhisgj02knjqg6nxs-source`
-
-## Notify maintainers
-
-@q3k
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/373062
+GitHub: https://github.com/NixOS/nixpkgs/pull/373063
+base-commit: 885f84c0cac19d84af78663b7e139ea8ca3b5d58

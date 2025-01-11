@@ -1,45 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orchis-theme: add more options
-Date: Sat, 11 Jan 2025 02:29:43 +0000
-Message-ID: <372816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orchis-theme: add more options
+Date: Sat, 11 Jan 2025 02:29:44 +0000
+Message-ID: <372816.patch.5d7d98189b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <372816@nixpkgs.nixlore.dev>
+References: <372816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372816/commits/5d7d98189b6c40e7ec61a7800ecb88526c516f1a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/or/orchis-theme/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372816
-base-commit: e636b63a917fa75595dc41a46568e4ceb419b2a6
+diff --git a/pkgs/by-name/or/orchis-theme/package.nix b/pkgs/by-name/or/orchis-theme/package.nix
+index fcb63679336b..ddbdefc12a5d 100644
+--- a/pkgs/by-name/or/orchis-theme/package.nix
++++ b/pkgs/by-name/or/orchis-theme/package.nix
+@@ -7,6 +7,10 @@
+   gtk-engine-murrine,
+   sassc,
+   border-radius ? null, # Suggested: 2 < value < 16
++  theme ? [ "all" ],
++  color ? [ ],
++  icon ? [ "nixos" ],
++  size ? [ ],
+   tweaks ? [ ], # can be "solid" "compact" "black" "primary" "macos" "submenu" "nord|dracula"
+   withWallpapers ? false,
+ }:
+@@ -62,7 +66,11 @@ lib.checkListOfEnum "${pname}: theme tweaks" validTweaks tweaks
+ 
+     installPhase = ''
+       runHook preInstall
+-      bash install.sh -d $out/share/themes -t all \
++      bash install.sh -d $out/share/themes \
++        ${lib.optionalString (theme != [ ]) "--theme " + builtins.toString theme} \
++        ${lib.optionalString (color != [ ]) "--color " + builtins.toString color} \
++        ${lib.optionalString (icon != [ ]) "--icon " + builtins.toString icon} \
++        ${lib.optionalString (size != [ ]) "--size " + builtins.toString size} \
+         ${lib.optionalString (tweaks != [ ]) "--tweaks " + builtins.toString tweaks} \
+         ${lib.optionalString (border-radius != null) (
+           "--round " + builtins.toString border-radius + "px"

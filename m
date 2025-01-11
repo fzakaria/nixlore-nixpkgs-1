@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.81 -> 1.81.1
+Subject: [PATCH 1/1] google-chrome: 131.0.6778.204 -> 131.0.6778.264
 Date: Sat, 11 Jan 2025 16:06:51 +0000
-Message-ID: <372968.patch.6741f33710eb@nixpkgs.nixlore.dev>
-In-Reply-To: <372968@nixpkgs.nixlore.dev>
-References: <372968@nixpkgs.nixlore.dev>
+Message-ID: <372969.patch.f263ab2ad08d@nixpkgs.nixlore.dev>
+In-Reply-To: <372969@nixpkgs.nixlore.dev>
+References: <372969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372968/commits/6741f33710eb599270b57cdcd858da9b285cf1a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372969/commits/f263ab2ad08d84a27ae49e594c55b513ab76ea18
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 28656fa022e3af898d26b376acc2a078e24e5974)
+(cherry picked from commit 606252167f9cea23b9018ae2769b2f72ec8d7b03)
 ---
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 97244f532733..09cbd82adf6d 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -41,13 +41,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.81";
-+  version = "1.81.1";
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 3f8cf6769957..00274e7a8a3c 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -166,11 +166,11 @@ let
  
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VRT/8rlLI3J/w8hPJ+g7UYSczbRwemz6R8bO+HLAiMM=";
-+    hash = "sha256-Ndi7EQ4Idh946iQuf1mFluLh+9SEfTRtIu8uYN9uHpE=";
-   };
+   linux = stdenv.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "131.0.6778.204";
++    version = "131.0.6778.264";
  
-   enableParallelBuilding = true;
+     src = fetchurl {
+       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
+-      hash = "sha256-vAZUFufRfvkRsbXnqWD4zE3hgTWbhFqDlauXN7m6mIw=";
++      hash = "sha256-zfPXkfjnvVGO09X4eqTii7rPwieMEsQMy9p9tXb5fDU=";
+     };
+ 
+     # With strictDeps on, some shebangs were not being patched correctly
+@@ -266,11 +266,11 @@ let
+ 
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "131.0.6778.205";
++    version = "131.0.6778.265";
+ 
+     src = fetchurl {
+-      url = "http://dl.google.com/release2/chrome/adzhzymuuqppdtyulfwtrtnxa2oq_131.0.6778.205/GoogleChrome-131.0.6778.205.dmg";
+-      hash = "sha256-5YkibnlOv3QLa+Ni8qZG+qvcucpTCilfATcv3wrBPZo=";
++      url = "http://dl.google.com/release2/chrome/accjagybvz5mf6voljw3khsklaaa_131.0.6778.265/GoogleChrome-131.0.6778.265.dmg";
++      hash = "sha256-mHfBmBJVlUYQf8UnCBBTbgizTuV/IucXg2H+i4zhnPU=";
+     };
+ 
+     dontPatch = true;

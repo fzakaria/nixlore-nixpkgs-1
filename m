@@ -1,39 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.periodictable: 1.7.1 -> 2.0.2
-Date: Sat, 11 Jan 2025 08:56:24 +0000
-Message-ID: <372661.c2585163146@nixpkgs.nixlore.dev>
-In-Reply-To: <372661@nixpkgs.nixlore.dev>
-References: <372661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: Correct patchelf patch's use of create_dir
+Date: Sat, 11 Jan 2025 08:59:17 +0000
+Message-ID: <372866.merged.1736585957@nixpkgs.nixlore.dev>
+In-Reply-To: <372866@nixpkgs.nixlore.dev>
+References: <372866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372661#issuecomment-2585163146
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372866
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372661`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.cppe
-- python312Packages.cppe.dist
-- python312Packages.periodictable
-- python312Packages.periodictable.dist
-- python312Packages.polarizationsolver
-- python312Packages.polarizationsolver.dist
-- python312Packages.pyscf
-- python312Packages.pyscf.dist
-- python312Packages.simple-dftd3
-- python312Packages.simple-dftd3.dist
-- python313Packages.periodictable
-- python313Packages.periodictable.dist
-- python313Packages.polarizationsolver
-- python313Packages.polarizationsolver.dist
+Merged into master as 312c5523cd51285b8aae45e9d10905298ca762a3.

@@ -1,43 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pypalazzetti: 0.1.15 -> 0.1.16
-Date: Sat, 11 Jan 2025 09:00:06 +0000
-Message-ID: <372871.patch.0c09c48e61c7@nixpkgs.nixlore.dev>
-In-Reply-To: <372871@nixpkgs.nixlore.dev>
-References: <372871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250110 -> 1.0.2.20250111
+Date: Sat, 11 Jan 2025 09:01:28 +0000
+Message-ID: <372863.c2585164476@nixpkgs.nixlore.dev>
+In-Reply-To: <372863@nixpkgs.nixlore.dev>
+References: <372863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372871/commits/0c09c48e61c70fe2d312977d18b9cb94a950be16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372863#issuecomment-2585164476
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dotvav/py-palazzetti-api/compare/refs/tags/v0.1.15...v0.1.16
+## `nixpkgs-review` result
 
-Changelog: https://github.com/dotvav/py-palazzetti-api/blob/refs/tags/v0.1.16/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372863`
+
 ---
- pkgs/development/python-modules/pypalazzetti/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pypalazzetti/default.nix b/pkgs/development/python-modules/pypalazzetti/default.nix
-index 335e1a0bc9ce..ad588f95e455 100644
---- a/pkgs/development/python-modules/pypalazzetti/default.nix
-+++ b/pkgs/development/python-modules/pypalazzetti/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypalazzetti";
--  version = "0.1.15";
-+  version = "0.1.16";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "dotvav";
-     repo = "py-palazzetti-api";
-     tag = "v${version}";
--    hash = "sha256-gqJZVlX060BMbTbkbpK6UMnM71Mr06sNHX++ObI3Y5Y=";
-+    hash = "sha256-JYTrZ1Ty9y+yvoeVXus1qqNFnB0NmczCz6Kq2PjpiLk=";
-   };
- 
-   build-system = [ setuptools ];
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

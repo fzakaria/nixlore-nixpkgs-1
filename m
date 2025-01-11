@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kinnison" <kinnison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smbmap: 1.10.5 -> 1.10.7
-Date: Sat, 11 Jan 2025 09:08:52 +0000
-Message-ID: <372800.merged.1736586532@nixpkgs.nixlore.dev>
-In-Reply-To: <372800@nixpkgs.nixlore.dev>
-References: <372800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: Correct patchelf patch's use of create_dir
+Date: Sat, 11 Jan 2025 09:09:39 +0000
+Message-ID: <372866.c2585167097@nixpkgs.nixlore.dev>
+In-Reply-To: <372866@nixpkgs.nixlore.dev>
+References: <372866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372800
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372866#issuecomment-2585167097
+X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffe1d084b2343b9b8ee2ae94b641ae2232fb18ba.
+@FliegendeWurst Thanks for jumping on this so quickly - what should I do to request this is backported to 24.11 too?

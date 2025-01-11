@@ -1,15 +1,15 @@
-From: "pizzapim" <pizzapim@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.28.2.4885 -> 1.29.2.4915
-Date: Sat, 11 Jan 2025 23:05:29 +0000
-Message-ID: <372321.c2585473256@nixpkgs.nixlore.dev>
-In-Reply-To: <372321@nixpkgs.nixlore.dev>
-References: <372321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: no maintainer reviews in draft mode
+Date: Sat, 11 Jan 2025 23:20:52 +0000
+Message-ID: <372479.c2585476573@nixpkgs.nixlore.dev>
+In-Reply-To: <372479@nixpkgs.nixlore.dev>
+References: <372479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372321#issuecomment-2585473256
-X-GitHub-Login: pizzapim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372479#issuecomment-2585476573
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+One scenario where no-ping-draft-mode was used is «make pull request against master, run CI, oh no too many rebuilds, draft, retarget to staging, undraft».

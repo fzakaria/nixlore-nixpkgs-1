@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] balena-cli: fix build by using an older nodejs
-Date: Sat, 11 Jan 2025 21:39:27 +0000
-Message-ID: <372092.c2585454054@nixpkgs.nixlore.dev>
-In-Reply-To: <372092@nixpkgs.nixlore.dev>
-References: <372092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: mark as broken on darwin
+Date: Sat, 11 Jan 2025 21:48:46 +0000
+Message-ID: <372517.c2585456239@nixpkgs.nixlore.dev>
+In-Reply-To: <372517@nixpkgs.nixlore.dev>
+References: <372517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372092#issuecomment-2585454054
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372517#issuecomment-2585456239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @lelgenio per https://github.com/NixOS/nixpkgs/pull/336644 and the minor change to `npmHooks.npmInstallHook`.
+I pulled away all the cleanup stuff and left only the addition of `darwin` to `meta.badPlatforms`.
+So normally, we could merge this directly.

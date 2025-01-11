@@ -1,17 +1,31 @@
-From: "hunabku94" <hunabku94@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug on Floorp browser (no translation available, KDE theme break)
-Date: Tue, 07 Jan 2025 08:30:12 +0000
-Message-ID: <286009.c2574674826@nixpkgs.nixlore.dev>
-In-Reply-To: <286009@nixpkgs.nixlore.dev>
-References: <286009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper-sws-extension: init at 2.12.1
+Date: Sat, 11 Jan 2025 01:00:36 +0000
+Message-ID: <285832.c2584971165@nixpkgs.nixlore.dev>
+In-Reply-To: <285832@nixpkgs.nixlore.dev>
+References: <285832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286009#issuecomment-2574674826
-X-GitHub-Login: hunabku94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285832#issuecomment-2584971165
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue in 24.11 and unstable.
+> ```
+> error: builder for '/nix/store/f1nxh28lkfqwf3hmwv9vcg6r3csc9ggy-reaper-sws-extension-2.12.1.drv' failed with exit code 1;
+>        last 10 log lines:
+>        > -- Detecting CXX compile features
+>        > -- Detecting CXX compile features - done
+>        > CMake Error at CMakeLists.txt:44 (message):
+>        >   reaper_plugin_functions.h cannot be found in /build/source/vendor.
+>        >
+>        >   Generate it using the following REAPER action: [developer] Write C++ API
+>        >   functions header.
+>        >
+>        > 
+>        > -- Configuring incomplete, errors occurred!
+>        For full logs, run 'nix log /nix/store/f1nxh28lkfqwf3hmwv9vcg6r3csc9ggy-reaper-sws-extension-2.12.1.drv'.
+> ```
 
-On whatever Desktop Environment
+This error is still happening, you probably also need the [reaper-sdk](https://github.com/justinfrankel/reaper-sdk)

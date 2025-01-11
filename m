@@ -1,37 +1,119 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-beta-unwrapped: 133.0b9 -> 135.0b3
-Date: Sat, 11 Jan 2025 20:00:57 +0000
-Message-ID: <373019.patch.618bff4e7a24@nixpkgs.nixlore.dev>
-In-Reply-To: <373019@nixpkgs.nixlore.dev>
-References: <373019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.auditwheel: refactor
+Date: Sat, 11 Jan 2025 20:00:58 +0000
+Message-ID: <373013.c2585391812@nixpkgs.nixlore.dev>
+In-Reply-To: <373013@nixpkgs.nixlore.dev>
+References: <373013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373019/commits/618bff4e7a2434e0703bb5036eda3927b6eddf60
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373013#issuecomment-2585391812
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 89c3cfa1ce11ca51ae3c812c4fe0efaeabf28356)
----
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index 94d41a2a869d..a1b0ce27b0b6 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox-beta";
--  version = "133.0b9";
-+  version = "135.0b3";
-   applicationName = "Mozilla Firefox Beta";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "2c950f04730666387a84b25cfe3afbd93b53988608345a062c8b538619e895c274049fe557a604e86f7ea5744ae2a50dc9c448a20664f0d7308949422a453ae9";
-+    sha512 = "2d6f04b929257532ac3883f6c16f063718c66acaf0c131d1f449f4a0de947d061ca772a3388f02b9122649ba27474500db287a9b4b7a0cc53a1639805c7f3064";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373013`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :x: 18 packages failed to build:
+
+- python313Packages.batchspawner
+- python313Packages.batchspawner.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.dockerspawner
+- python313Packages.dockerspawner.dist
+- python313Packages.jupyterhub
+- python313Packages.jupyterhub-ldapauthenticator
+- python313Packages.jupyterhub-ldapauthenticator.dist
+- python313Packages.jupyterhub-systemdspawner
+- python313Packages.jupyterhub-systemdspawner.dist
+- python313Packages.jupyterhub-tmpauthenticator
+- python313Packages.jupyterhub-tmpauthenticator.dist
+- python313Packages.jupyterhub.dist
+- python313Packages.oauthenticator
+- python313Packages.oauthenticator.dist
+- python313Packages.reflex
+- python313Packages.reflex.dist
+
+  :white_check_mark: 66 packages built:
+
+- auditwheel (python312Packages.auditwheel)
+- auditwheel.dist (python312Packages.auditwheel.dist)
+- changedetection-io
+- changedetection-io.dist
+- lacus
+- lacus.dist
+- pentestgpt
+- pentestgpt.dist
+- pinnwand
+- pinnwand.dist
+- python312Packages.batchspawner
+- python312Packages.batchspawner.dist
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.dockerspawner
+- python312Packages.dockerspawner.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.jupyterhub
+- python312Packages.jupyterhub-ldapauthenticator
+- python312Packages.jupyterhub-ldapauthenticator.dist
+- python312Packages.jupyterhub-systemdspawner
+- python312Packages.jupyterhub-systemdspawner.dist
+- python312Packages.jupyterhub-tmpauthenticator
+- python312Packages.jupyterhub-tmpauthenticator.dist
+- python312Packages.jupyterhub.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.oauthenticator
+- python312Packages.oauthenticator.dist
+- python312Packages.playwright
+- python312Packages.playwright-stealth
+- python312Packages.playwright-stealth.dist
+- python312Packages.playwright.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist
+- python312Packages.pycookiecheat
+- python312Packages.pycookiecheat.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.reflex
+- python312Packages.reflex.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.auditwheel
+- python313Packages.auditwheel.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.playwright
+- python313Packages.playwright-stealth
+- python313Packages.playwright-stealth.dist
+- python313Packages.playwright.dist
+- python313Packages.playwrightcapture
+- python313Packages.playwrightcapture.dist
+- python313Packages.pycookiecheat
+- python313Packages.pycookiecheat.dist
+- python313Packages.pytest-playwright
+- python313Packages.pytest-playwright.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- shot-scraper
+- shot-scraper.dist
+- theharvester
+- theharvester.dist
+- urlwatch
+- urlwatch.dist

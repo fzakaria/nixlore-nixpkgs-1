@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] bottles: 51.13 -> 51.15
-Date: Sat, 11 Jan 2025 17:24:19 +0000
-Message-ID: <366437.merged.1736616259@nixpkgs.nixlore.dev>
-In-Reply-To: <366437@nixpkgs.nixlore.dev>
-References: <366437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird: 2.16 -> 3.0.0
+Date: Sat, 11 Jan 2025 20:46:18 +0000
+Message-ID: <366136.c2585403044@nixpkgs.nixlore.dev>
+In-Reply-To: <366136@nixpkgs.nixlore.dev>
+References: <366136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366437
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366136#issuecomment-2585403044
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 34fcc8ba257f64be86cbc95a6f7cd5e1e0072276.
+Okay, i've updated #366190 accordingly. :)

@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modelscan: 0.8.1 -> 0.8.3
-Date: Sat, 11 Jan 2025 16:21:30 +0000
-Message-ID: <372971.patch.8b01bcec6234@nixpkgs.nixlore.dev>
-In-Reply-To: <372971@nixpkgs.nixlore.dev>
-References: <372971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] telegram-desktop: 5.9.0 -> 5.10.0
+Date: Sat, 11 Jan 2025 16:23:57 +0000
+Message-ID: <372972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372971/commits/8b01bcec62344c45fff4883e4fbcb10b973789ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modelscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #370884.
 
-diff --git a/pkgs/by-name/mo/modelscan/package.nix b/pkgs/by-name/mo/modelscan/package.nix
-index a71ca94e2592..a80b370a485f 100644
---- a/pkgs/by-name/mo/modelscan/package.nix
-+++ b/pkgs/by-name/mo/modelscan/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "modelscan";
--  version = "0.8.1";
-+  version = "0.8.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "protectai";
-     repo = "modelscan";
-     tag = "v${version}";
--    hash = "sha256-90VnIVQFjtKgLCHc+tmOtDdgJP8aaH4h5ZiOOejnXgQ=";
-+    hash = "sha256-MhwXarjIHZgSC7G7+XevVyCflM/SiaNagJMhzLvs1Uc=";
-   };
- 
-   build-system = with python3.pkgs; [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/372972
+base-commit: a5878ad81e6a22479f4f72946ce06fe64e3d1923

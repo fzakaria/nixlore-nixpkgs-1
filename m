@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.elementpath: 4.5.0 -> 4.6.0
-Date: Sat, 11 Jan 2025 19:31:50 +0000
-Message-ID: <364152.c2585384622@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 20:53:32 +0000
+Message-ID: <364152.c2585404891@nixpkgs.nixlore.dev>
 In-Reply-To: <364152@nixpkgs.nixlore.dev>
 References: <364152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364152#issuecomment-2585384622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364152#issuecomment-2585404891
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,12 +43,7 @@ Command: `nixpkgs-review pr 364152`
 - python313Packages.pysaml2.dist
 - seahub
 
-  :x: 2 packages failed to build:
-
-- cynthion
-- cynthion.dist
-
-  :white_check_mark: 87 packages built:
+  :white_check_mark: 89 packages built:
 
 - ansible (python312Packages.ansible-core)
 - ansible-later
@@ -65,6 +60,8 @@ Command: `nixpkgs-review pr 364152`
 - changedetection-io.dist
 - cve-bin-tool
 - cve-bin-tool.dist
+- cynthion
+- cynthion.dist
 - glasgow
 - glasgow.dist
 - home-assistant-component-tests.fints

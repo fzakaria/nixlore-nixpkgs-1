@@ -1,30 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.env-canada: 0.7.2 -> 0.8.0
-Date: Sat, 11 Jan 2025 21:22:01 +0000
-Message-ID: <372331.c2585438402@nixpkgs.nixlore.dev>
-In-Reply-To: <372331@nixpkgs.nixlore.dev>
-References: <372331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flax: disable failing tests on darwin
+Date: Sat, 11 Jan 2025 21:22:42 +0000
+Message-ID: <372122.rc1912239642@nixpkgs.nixlore.dev>
+In-Reply-To: <372122.rc1912238998@nixpkgs.nixlore.dev>
+References: <372122@nixpkgs.nixlore.dev> <372122.rc1912238998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372331#issuecomment-2585438402
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372122#discussion_r1912239642
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
+> @@ -1,5 +1,6 @@
+>  {
+>    lib,
+> +  stdenv,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372331`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.environment_canada
-- python312Packages.env-canada
-- python312Packages.env-canada.dist
-- python313Packages.env-canada
-- python313Packages.env-canada.dist
+Sure, done. I have no idea why I added this...

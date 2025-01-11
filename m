@@ -1,17 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.5 -> 0.3.6
-Date: Sat, 11 Jan 2025 15:20:23 +0000
-Message-ID: <372738.r2544861532@nixpkgs.nixlore.dev>
-In-Reply-To: <372738@nixpkgs.nixlore.dev>
-References: <372738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uchmviewer: init at 8.4
+Date: Sat, 11 Jan 2025 15:21:03 +0000
+Message-ID: <372943.c2585301023@nixpkgs.nixlore.dev>
+In-Reply-To: <372943@nixpkgs.nixlore.dev>
+References: <372943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372738#pullrequestreview-2544861532
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372943#issuecomment-2585301023
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372943`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer

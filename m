@@ -1,56 +1,39 @@
-From: "kinnison" <kinnison@users.noreply.github.com>
+From: "Daniel Silverstone" <dsilvers@digital-scurf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustup: Correct patchelf patch's use of create_dir
-Date: Sat, 11 Jan 2025 08:48:08 +0000
-Message-ID: <372866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustup: Correct patchelf patch's use of create_dir
+Date: Sat, 11 Jan 2025 08:48:09 +0000
+Message-ID: <372866.patch.375f84002b99@nixpkgs.nixlore.dev>
+In-Reply-To: <372866@nixpkgs.nixlore.dev>
+References: <372866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372866/commits/375f84002b9901ea59a98f30b5af1b6a7b46f565
 X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When updating a toolchain using `rustup update stable` one gets error messages along the lines of:
-```
-warning: failed to wrap `ld.lld`: failed to create unwrapped directory
+When updating a toolchain (rustup update stable) the previously
+created wrapped ld.lld causes the new setup to fail.  This is
+not ideal as it either is a spurious error, or it indicates
+that the update has failed when it shouldn't have.
 
-Caused by:
-    File exists (os error 17)
-```
-These errors are either spurious or else indicative of a deeper problem.  I researched the patch we use and discovered that we use `std::fs::create_dir()` to create the unwrapped directory which, during an upgrade (rather than fresh install) will indeed already exist.
+By using create_dir_all instead of create_dir, we avoid this problem.
 
-This patch swaps that out in the patch for `std::fs::create_dir_all()` which should behave as the patch author seems to have intended.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Daniel Silverstone <dsilvers@digital-scurf.org>
 ---
+ .../tools/rust/rustup/0001-dynamically-patchelf-binaries.patch  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372866
-base-commit: 06093ba52ddbc9986b3c7779c1e3226bb1ea25cd
+diff --git a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+index c3d3b5f8d7b1..ecd8eb3837f9 100644
+--- a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
++++ b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+@@ -23,7 +23,7 @@ index dfccc661..85233f3b 100644
+ +    let mut unwrapped_name = path.file_name().unwrap().to_string_lossy().to_string();
+ +    unwrapped_name.push_str("-unwrapped");
+ +    let unwrapped_dir = path.with_file_name(unwrapped_name);
+-+    fs::create_dir(&unwrapped_dir).context("failed to create unwrapped directory")?;
+++    fs::create_dir_all(&unwrapped_dir).context("failed to create unwrapped directory")?;
+ +    let mut unwrapped_lld = unwrapped_dir;
+ +    unwrapped_lld.push(dest_lld_path.file_name().unwrap());
+ +    fs::rename(dest_lld_path, &unwrapped_lld).context("failed to move file")?;

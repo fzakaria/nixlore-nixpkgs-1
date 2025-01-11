@@ -1,47 +1,75 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ente-auth: 4.2.3 -> 4.2.4
-Date: Sat, 11 Jan 2025 09:13:23 +0000
-Message-ID: <372873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ente-auth: 4.2.3 -> 4.2.4
+Date: Sat, 11 Jan 2025 09:13:24 +0000
+Message-ID: <372873.patch.4e79bd353981@nixpkgs.nixlore.dev>
+In-Reply-To: <372873@nixpkgs.nixlore.dev>
+References: <372873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372873/commits/4e79bd35398151d242e544eb2663974939696914
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/ente-io/ente/releases/tag/auth-v4.2.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/en/ente-auth/package.nix       |  4 ++--
+ pkgs/by-name/en/ente-auth/pubspec.lock.json | 14 ++++++++++++--
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372873
-base-commit: b04cafd0302ae4b08fbb21864e702fd1ed598652
+diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
+index 1870c8143547..ea4ed5f51237 100644
+--- a/pkgs/by-name/en/ente-auth/package.nix
++++ b/pkgs/by-name/en/ente-auth/package.nix
+@@ -17,14 +17,14 @@ let
+ in
+ flutter324.buildFlutterApplication rec {
+   pname = "ente-auth";
+-  version = "4.2.3";
++  version = "4.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ente-io";
+     repo = "ente";
+     sparseCheckout = [ "auth" ];
+     tag = "auth-v${version}";
+-    hash = "sha256-G+uSEEJUD8mq8d7FJRKSHjpcFsILZJmtpgBmtpQYP58=";
++    hash = "sha256-bjFCmMPD983iY6X3lFSeQXmVArSMw80yAW5D6Viwofs=";
+   };
+ 
+   sourceRoot = "${src.name}/auth";
+diff --git a/pkgs/by-name/en/ente-auth/pubspec.lock.json b/pkgs/by-name/en/ente-auth/pubspec.lock.json
+index d04282297104..dfbe0b416411 100644
+--- a/pkgs/by-name/en/ente-auth/pubspec.lock.json
++++ b/pkgs/by-name/en/ente-auth/pubspec.lock.json
+@@ -561,11 +561,11 @@
+       "dependency": "direct main",
+       "description": {
+         "name": "file_picker",
+-        "sha256": "167bb619cdddaa10ef2907609feb8a79c16dfa479d3afaf960f8e223f754bf12",
++        "sha256": "c904b4ab56d53385563c7c39d8e9fa9af086f91495dfc48717ad84a42c3cf204",
+         "url": "https://pub.dev"
+       },
+       "source": "hosted",
+-      "version": "8.1.2"
++      "version": "8.1.7"
+     },
+     "file_saver": {
+       "dependency": "direct main",
+@@ -1623,6 +1623,16 @@
+       "source": "hosted",
+       "version": "4.1.0"
+     },
++    "scan": {
++      "dependency": "direct main",
++      "description": {
++        "name": "scan",
++        "sha256": "b343ec36f863a88d41eb4c174b810c055c6bd1f1822b2188ab31aab684fb7cdb",
++        "url": "https://pub.dev"
++      },
++      "source": "hosted",
++      "version": "1.6.0"
++    },
+     "screen_retriever": {
+       "dependency": "transitive",
+       "description": {

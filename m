@@ -1,49 +1,97 @@
-From: "delliottxyz" <delliottxyz@users.noreply.github.com>
+From: "Darragh Elliott" <me@delliott.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gokapi: init at 1.9.6
-Date: Sat, 11 Jan 2025 12:02:18 +0000
-Message-ID: <372911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gokapi: init at 1.9.6
+Date: Sat, 11 Jan 2025 12:02:19 +0000
+Message-ID: <372911.patch.9fe236c0ec54@nixpkgs.nixlore.dev>
+In-Reply-To: <372911@nixpkgs.nixlore.dev>
+References: <372911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372911/commits/9fe236c0ec547a0539601aacd38c306d23939edc
 X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add gokapi, a convenient service for generating links to file downloads.
-
-Adds package derivation, module, and tests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/gokapi/package.nix | 72 ++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/go/gokapi/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372911
-base-commit: fb9fa6f4393a55d514a82fea26ded0acee90be70
+diff --git a/pkgs/by-name/go/gokapi/package.nix b/pkgs/by-name/go/gokapi/package.nix
+new file mode 100644
+index 000000000000..05e904344edb
+--- /dev/null
++++ b/pkgs/by-name/go/gokapi/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nixosTests,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGoModule rec {
++  pname = "gokapi";
++  version = "1.9.6";
++
++  src = fetchFromGitHub {
++    owner = "Forceu";
++    repo = "Gokapi";
++    tag = "v${version}";
++    hash = "sha256-RDEvKh3tUun7wt1nhtCim95wEN9V9RlztZ9zcw9nS1o=";
++  };
++
++  vendorHash = "sha256-9GRAlgng+yq7q0VQz374jIOCjeDIIDD631BglM/FsQQ=";
++
++  preBuild = ''
++    # This is the go generate is ran in the upstream builder, but we have to run the components seperately for things to work.
++    # go generate ./...
++    # Hopefully at some point this is no longer necessary
++
++    # Enter package dir, to match behaviour of go:generate
++    cd ./cmd/gokapi/
++    go run "../../build/go-generate/updateVersionNumbers.go"
++    # Ran by go-generate, but breaks build in nix
++    # As it tries to download "golang.org/x/exp/slices"
++    # go run "../../build/go-generate/updateProtectedUrls.go"
++    go run "../../build/go-generate/buildWasm.go"
++    # Must specify go root to import wasm_exec.js
++    GOROOT="$(go env GOROOT)" go run "../../build/go-generate/copyStaticFiles.go"
++    # Return to toplevel before build
++    cd ../..
++  '';
++
++  subPackages = [
++    "cmd/gokapi"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) gokapi;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Lightweight selfhosted Firefox Send alternative without public upload. AWS S3 supported";
++    homepage = "https://github.com/Forceu/Gokapi";
++    changelog = "https://github.com/Forceu/Gokapi/releases/tag/v${version}";
++    license = lib.licenses.agpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      delliott
++    ];
++    mainProgram = "gokapi";
++  };
++}

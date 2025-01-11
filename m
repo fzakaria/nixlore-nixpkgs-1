@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bretek" <bretek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/periodic-merges: use nix-backport app's token when merging
-Date: Sat, 11 Jan 2025 11:06:18 +0000
-Message-ID: <372041.c2585204973@nixpkgs.nixlore.dev>
-In-Reply-To: <372041@nixpkgs.nixlore.dev>
-References: <372041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rzls: init at 9.0.0-preview.25052.3
+Date: Sat, 11 Jan 2025 11:09:28 +0000
+Message-ID: <371569.c2585205672@nixpkgs.nixlore.dev>
+In-Reply-To: <371569@nixpkgs.nixlore.dev>
+References: <371569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372041#issuecomment-2585204973
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371569#issuecomment-2585205672
+X-GitHub-Login: bretek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be great to start a little docs section in perhaps `ci/README.md` on the apps :)
+> Just remember to run nixfmt again and we should be good
 
-I guess they could go to .github/workflows/README.md after #371216 is merged, since the "permissions" topic is touched there already.
+Ran nixfmt, checks now pass

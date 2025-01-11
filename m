@@ -1,38 +1,86 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dpkg: fix cross build
-Date: Sat, 11 Jan 2025 15:13:42 +0000
-Message-ID: <372955.patch.1d1cebde0fc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apt: fix cross build
+Date: Sat, 11 Jan 2025 15:13:43 +0000
+Message-ID: <372955.patch.e289913bf53d@nixpkgs.nixlore.dev>
 In-Reply-To: <372955@nixpkgs.nixlore.dev>
 References: <372955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372955/commits/1d1cebde0fc0cdf57e8032cb39762d8c69567c71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372955/commits/e289913bf53d3012d79cca3cbb300944dc65d61b
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dp/dpkg/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ap/apt/package.nix | 33 +++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/dp/dpkg/package.nix b/pkgs/by-name/dp/dpkg/package.nix
-index dc12b465987b..0516effef955 100644
---- a/pkgs/by-name/dp/dpkg/package.nix
-+++ b/pkgs/by-name/dp/dpkg/package.nix
-@@ -49,10 +49,14 @@ stdenv.mkDerivation rec {
-     for i in $(find . -name Makefile.in); do
-       substituteInPlace $i --replace "install-data-local:" "disabled:" ;
-     done
-+
-+    # Skip check broken when cross-compiling.
-+    substituteInPlace configure \
-+      --replace-fail 'as_fn_error $? "cannot find a GNU tar program"' "#"
-   '';
+diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
+index 2e0e68c13ea7..e28dde96197e 100644
+--- a/pkgs/by-name/ap/apt/package.nix
++++ b/pkgs/by-name/ap/apt/package.nix
+@@ -49,13 +49,23 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
  
-   postPatch = ''
--    patchShebangs .
-+    patchShebangs --host .
+-  nativeBuildInputs = [
+-    cmake
+-    gtest
+-    (lib.getBin libxslt)
+-    pkg-config
+-    triehash
+-  ];
++  nativeBuildInputs =
++    [
++      cmake
++      dpkg # dpkg-architecture
++      gettext # msgfmt
++      gtest
++      (lib.getBin libxslt)
++      pkg-config
++      triehash
++      perlPackages.perl
++    ]
++    ++ lib.optionals withDocs [
++      docbook_xml_dtd_45
++      doxygen
++      perlPackages.Po4a
++      w3m
++    ];
  
-     # Dpkg commands sometimes calls out to shell commands
-     substituteInPlace lib/dpkg/dpkg.h \
+   buildInputs =
+     [
+@@ -64,30 +74,25 @@ stdenv.mkDerivation (finalAttrs: {
+       db
+       dpkg
+       gnutls
++      gtest
+       libgcrypt
+       libgpg-error
+       libseccomp
+       libtasn1
+       lz4
+       p11-kit
+-      perlPackages.perl
+       udev
+       xxHash
+       xz
+       zstd
+     ]
+-    ++ lib.optionals withDocs [
+-      docbook_xml_dtd_45
+-      doxygen
+-      perlPackages.Po4a
+-      w3m
+-    ]
+     ++ lib.optionals withNLS [
+       gettext
+     ];
+ 
+   cmakeFlags = [
+     (lib.cmakeOptionType "filepath" "BERKELEY_INCLUDE_DIRS" "${lib.getDev db}/include")
++    (lib.cmakeOptionType "filepath" "DPKG_DATADIR" "${dpkg}/share/dpkg")
+     (lib.cmakeOptionType "filepath" "DOCBOOK_XSL" "${docbook_xsl}/share/xml/docbook-xsl")
+     (lib.cmakeOptionType "filepath" "GNUTLS_INCLUDE_DIR" "${lib.getDev gnutls}/include")
+     (lib.cmakeFeature "DROOT_GROUP" "root")

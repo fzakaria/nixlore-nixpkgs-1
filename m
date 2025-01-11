@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.scipy: 1.14.1 -> 1.15.1
-Date: Sat, 11 Jan 2025 15:53:09 +0000
-Message-ID: <370923.merged.1736610789@nixpkgs.nixlore.dev>
-In-Reply-To: <370923@nixpkgs.nixlore.dev>
-References: <370923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiddify-app: fix incorrect license
+Date: Sat, 11 Jan 2025 16:21:48 +0000
+Message-ID: <370943.r2544991401@nixpkgs.nixlore.dev>
+In-Reply-To: <370943@nixpkgs.nixlore.dev>
+References: <370943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370923
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370943#pullrequestreview-2544991401
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c5923ba97104bd1b4bcfa426b42b2132c37d8ac5.
+Changes requested.
+
+This should target master first and be discussed there, before backporting to stable.

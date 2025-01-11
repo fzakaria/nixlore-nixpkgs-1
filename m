@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.periodictable: 1.7.1 -> 2.0.2
-Date: Sat, 11 Jan 2025 09:06:41 +0000
-Message-ID: <372661.merged.1736586401@nixpkgs.nixlore.dev>
-In-Reply-To: <372661@nixpkgs.nixlore.dev>
-References: <372661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] static-web-server: 2.34.0 -> 2.35.0
+Date: Sat, 11 Jan 2025 09:07:16 +0000
+Message-ID: <372841.r2544611653@nixpkgs.nixlore.dev>
+In-Reply-To: <372841@nixpkgs.nixlore.dev>
+References: <372841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372661
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372841#pullrequestreview-2544611653
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cfc1fcd1b9ba5182231b29bb933e10d9a3a1dd1.
+Approved.
+
+Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>

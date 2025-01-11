@@ -1,17 +1,24 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.frigate: 5.3.0 -> 5.6.0
-Date: Sat, 11 Jan 2025 16:35:48 +0000
-Message-ID: <371866.r2545016028@nixpkgs.nixlore.dev>
-In-Reply-To: <371866@nixpkgs.nixlore.dev>
-References: <371866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.frigate-hass-card: init at 6.1.2
+Date: Sat, 11 Jan 2025 16:59:28 +0000
+Message-ID: <371860.rc1912095643@nixpkgs.nixlore.dev>
+In-Reply-To: <371860.rc1908047005@nixpkgs.nixlore.dev>
+References: <371860@nixpkgs.nixlore.dev> <371860.rc1908047005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371866#pullrequestreview-2545016028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371860#discussion_r1912095643
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/frigate-hass-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/frigate-hass-card/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchzip,
+> +}:
+> +stdenv.mkDerivation rec {
 
-We're super interested in running the test suite, given that we relax requirement pins fairly often, and it's best to have some code to run, so that we notice when something breaks at runtime.
+Meh, in that case, please add a TODO to migrate to the source build once we have support for the yarn berry lockfile format.

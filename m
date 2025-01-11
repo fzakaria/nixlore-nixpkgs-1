@@ -1,12 +1,12 @@
 From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opengamepadui: init at 0.35.7
-Date: Sat, 11 Jan 2025 12:49:25 +0000
-Message-ID: <368017.rc1912022515@nixpkgs.nixlore.dev>
-In-Reply-To: <368017.patch.8999ddeb1af4@nixpkgs.nixlore.dev>
-References: <368017@nixpkgs.nixlore.dev> <368017.patch.8999ddeb1af4@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jan 2025 12:51:51 +0000
+Message-ID: <368017.rc1912025569@nixpkgs.nixlore.dev>
+In-Reply-To: <368017.rc1912022515@nixpkgs.nixlore.dev>
+References: <368017@nixpkgs.nixlore.dev> <368017.rc1912022515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017#discussion_r1912022515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368017#discussion_r1912025569
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.gpl3Only;
 > +    platforms = lib.platforms.linux;
 
-The Makefile of OpenGamepadUI is tied to x86_64, so platforms should be restricted to just `x86_64-linux`.
+It compiles on aarch64-linux, but it generates an x86_64-linux executable:
 
-https://github.com/ShadowBlip/OpenGamepadUI/blob/dccb96705cc622948dbe9f09008d808c3d69b384/Makefile#L111
+```
+$ file /nix/store/*-opengamepadui-0.35.4/share/opengamepadui/opengamepad-ui.x86_64
+/nix/store/0x13bbsy7jik93kh1ilkx5w2chf6sjx2-opengamepadui-0.35.4/share/opengamepadui/opengamepad-ui.x86_64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.15.0, stripped
+```

@@ -1,10 +1,12 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "Palmer Cox" <p@lmercox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix optional-dependencies in mkPythonEditablePackage
-Date: Sat, 11 Jan 2025 04:21:08 +0000
-Message-ID: <372827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix optional-dependencies in mkPythonEditablePackage
+Date: Sat, 11 Jan 2025 04:21:09 +0000
+Message-ID: <372827.patch.a7f1305bc150@nixpkgs.nixlore.dev>
+In-Reply-To: <372827@nixpkgs.nixlore.dev>
+References: <372827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372827/commits/a7f1305bc1500fd406a0c8a339aa9b971f423341
 X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,8 @@ The problem is that optional-dependencies looks something like:
         extra1 = [ package1 package2 ];
     };
 
-And the goal is to transform that into some JSON that works as a pyproject file. So, its supposed to look something like:
+And the goal is to transform that into some JSON that works as a
+pyproject file. So, its supposed to look something like:
 
     {
         "optional-dependencies": {
@@ -28,38 +31,23 @@ Previously, we were trying to do that converstion with:
 
     optional-dependencies = lib.mapAttrs (_: lib.getName) optional-dependencies;
 
-The problem is that we're calling lib.getName on the array of dependencies. Instead, we convert the code to call lib.getName on each individual dependency in the array.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The problem is that we're calling lib.getName on the array of
+dependencies. Instead, we convert the code to call lib.getName on each
+individual dependency in the array.
 ---
+ pkgs/development/interpreters/python/editable.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/372827
-base-commit: 55e0b798c50eee79abb69936683a2a5f3a58409b
+diff --git a/pkgs/development/interpreters/python/editable.nix b/pkgs/development/interpreters/python/editable.nix
+index df63bbd14fe3..2a492e54c301 100644
+--- a/pkgs/development/interpreters/python/editable.nix
++++ b/pkgs/development/interpreters/python/editable.nix
+@@ -50,7 +50,7 @@ let
+         entry-points
+         ;
+       dependencies = map lib.getName dependencies';
+-      optional-dependencies = lib.mapAttrs (_: lib.getName) optional-dependencies;
++      optional-dependencies = lib.mapAttrs (_: map lib.getName) optional-dependencies;
+     };
+ 
+     # Allow empty package

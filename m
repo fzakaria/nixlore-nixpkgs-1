@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-fast-build: 1.0.0 -> 1.1.0
-Date: Sat, 11 Jan 2025 15:36:19 +0000
-Message-ID: <372910.c2585305265@nixpkgs.nixlore.dev>
-In-Reply-To: <372910@nixpkgs.nixlore.dev>
-References: <372910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jedi-language-server: 0.42.0 -> 0.43.1
+Date: Sat, 11 Jan 2025 15:36:23 +0000
+Message-ID: <372750.merged.1736609783@nixpkgs.nixlore.dev>
+In-Reply-To: <372750@nixpkgs.nixlore.dev>
+References: <372750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372910#issuecomment-2585305265
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372750
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372910`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nix-fast-build
-- nix-fast-build.dist
+Merged into master as f648c1316b47cb3374163760431ff6ed6849fa15.

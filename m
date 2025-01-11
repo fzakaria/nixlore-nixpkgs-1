@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.zeroconf: 0.136.2 -> 0.139.0
-Date: Sat, 11 Jan 2025 22:26:25 +0000
-Message-ID: <372326.merged.1736634385@nixpkgs.nixlore.dev>
-In-Reply-To: <372326@nixpkgs.nixlore.dev>
-References: <372326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.28.2.4885 -> 1.29.2.4915
+Date: Sat, 11 Jan 2025 23:05:29 +0000
+Message-ID: <372321.c2585473256@nixpkgs.nixlore.dev>
+In-Reply-To: <372321@nixpkgs.nixlore.dev>
+References: <372321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372321#issuecomment-2585473256
+X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ccc16903170a00c6e9959e3dc294ad7776773bb.
+LGTM
